@@ -3,14 +3,14 @@
 // single-flight data collector. (The no-JS flash-cookie handler and the
 // generic halves of collection — target resolution, X-Revalidate parsing,
 // cookie folding — moved upstream; they are covered in the runtime's suite.)
-import { foldSetCookies } from "@solidjs/web/server-functions/server";
+import { foldSetCookies } from "@novajs/web/server-functions/server";
 import { query } from "../../src/data/query.js";
 import { createFlightDataCollector } from "../../src/server.js";
 import { serverRouteComponent } from "../../src/serverRouteComponent.js";
 import type { RouteDefinition } from "../../src/types.js";
 
 const getNotes = query(async () => ["note-1"], "notes");
-const getUser = query(async () => ({ name: "solid" }), "user");
+const getUser = query(async () => ({ name: "nova" }), "user");
 const getUserById = query(async (id: string) => ({ id }), "userById");
 
 const routes: RouteDefinition[] = [
@@ -81,7 +81,7 @@ describe("createFlightDataCollector (preload runner)", () => {
     const response = new Response(null, { headers: { "X-Revalidate": "user" } });
     const data: any = await collect(event as any, createOutcome(event, response) as any);
     expect(Object.keys(data)).toEqual(["user[]"]);
-    expect(await data["user[]"]).toEqual({ name: "solid" });
+    expect(await data["user[]"]).toEqual({ name: "nova" });
   });
 
   test("collects everything for routes newly entered via redirect", async () => {
@@ -112,7 +112,7 @@ describe("createFlightDataCollector (preload runner)", () => {
   });
 
   test("the collection pass runs on the outcome's folded cookie state", async () => {
-    const { getRequestEvent } = await import("@solidjs/web");
+    const { getRequestEvent } = await import("@novajs/web");
     const seen: (string | null | undefined)[] = [];
     const probe = createFlightDataCollector({
       routes: [
@@ -260,7 +260,7 @@ describe("createFlightDataCollector (shared-parent fold)", () => {
 // call the client is showing — the same function id and router-derived args
 // — so a mutation's single-flight response addresses the mounted region.
 describe("createFlightDataCollector (server component routes)", () => {
-  const SERVER_FUNCTION_METADATA = Symbol.for("solid.ServerFunctionMetadata");
+  const SERVER_FUNCTION_METADATA = Symbol.for("nova.ServerFunctionMetadata");
   const calls: unknown[] = [];
   const storyRoute = Object.assign(
     async (args: unknown) => {

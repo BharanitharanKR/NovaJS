@@ -1,6 +1,6 @@
 // Action path: a cancellable checkout saga.
 //
-// `placeOrder` is a Solid action whose steps are Effect programs. Reads top
+// `placeOrder` is a Nova action whose steps are Effect programs. Reads top
 // to bottom like Effect.gen — but each `yield*` is also a transaction
 // boundary: the optimistic status writes between steps commit atomically per
 // step and auto-revert when the action settles. Cancel (or a typed decline)
@@ -22,7 +22,7 @@ import {
   Loading,
   refresh,
   Show
-} from "solid-js";
+} from "nova-js";
 import {
   CardDeclinedError,
   chargeCard,
@@ -36,7 +36,7 @@ import {
   type Order,
   type Reservation
 } from "./api";
-import { ActionInterruptedError, effectAction } from "./solid-effect";
+import { ActionInterruptedError, effectAction } from "./nova-effect";
 
 type Phase = "idle" | "reserving" | "charging" | "finalizing";
 
@@ -122,7 +122,7 @@ export function Checkout() {
       <header>
         <h2>Checkout saga</h2>
         <p>
-          Three Effect steps inside one Solid action transaction. Cancel mid-charge (it takes ~2.6s)
+          Three Effect steps inside one Nova action transaction. Cancel mid-charge (it takes ~2.6s)
           or toggle the decline: the fiber is interrupted, compensations run server-side, and the
           optimistic UI reverts — automatically on both sides.
         </p>

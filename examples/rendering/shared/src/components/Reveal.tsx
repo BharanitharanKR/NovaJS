@@ -1,4 +1,4 @@
-import { createMemo, createSignal, Loading, Reveal, Show, type RevealOrder } from "solid-js";
+import { createMemo, createSignal, Loading, Reveal, Show, type RevealOrder } from "nova-js";
 
 function delayedValue<T>(ms: number, value: T): Promise<T> {
   return new Promise(resolve => setTimeout(() => resolve(value), ms));

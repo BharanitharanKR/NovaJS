@@ -1,15 +1,15 @@
-# solid-refresh fixtures
+# nova-refresh fixtures
 
 Each fixture directory contains:
 
 - `code.{js,jsx,tsx}` — the input module.
-- `options.json` — optional overrides merged over the vite-plugin-solid
+- `options.json` — optional overrides merged over the @novajs/vite-plugin
   defaults (`{ bundler: "vite", fixRender: true, jsx: false }`). This is the
   option surface the Babel plugin exposes (`bundler`, `granular`,
   `fixRender`); `importSource` is native-only and tested separately in
   `refresh-options.test.js`.
 - `expected.js` — the **frozen reference**: the output of the actual
-  solid-refresh Babel plugin (`solid-refresh@0.8.0-next.7`,
+  nova-refresh Babel plugin (`solid-refresh@0.8.0-next.7`,
   `dist/babel.mjs`), normalized through the harness's Babel re-print
   (printer cosmetics only — literal raws, shorthand, import aliasing,
   comments stripped). These files are the spec for the native pass.
@@ -40,7 +40,7 @@ that change.
 
 The `call-expr-*` fixtures are **native-first** (deliberate divergence from
 the frozen Babel reference, like the merged-function handling): call-shaped
-component registration (#3090) does not exist in the frozen solid-refresh
+component registration (#3090) does not exist in the frozen nova-refresh
 plugin, so their `expected.js` was generated from the native output
 (normalized through the same harness re-print) and reviewed as the spec.
 
@@ -96,7 +96,7 @@ pass's intended output, not the plugin's):
   plugin's `jsx: true` extraction (`extractJSXExpressionFromRef`
   safe-wraps identifier refs but lets member expressions fall into a
   props getter that the runtime's non-function ref fallback then
-  assigns to). Under `jsx: false` — the only mode vite-plugin-solid uses
+  assigns to). Under `jsx: false` — the only mode @novajs/vite-plugin uses
   and the only mode the native pass accepts — JSX is never rewritten, so
   `ref={props.setRef}` passes through verbatim and the code path is
   unreachable. The fixture locks the pass-through in.

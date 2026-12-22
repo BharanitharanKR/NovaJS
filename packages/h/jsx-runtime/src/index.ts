@@ -1,4 +1,4 @@
-import h from "@solidjs/h";
+import h from "@novajs/h";
 export type { JSX } from "./jsx.d.ts";
 import type { JSX } from "./jsx.d.ts";
 

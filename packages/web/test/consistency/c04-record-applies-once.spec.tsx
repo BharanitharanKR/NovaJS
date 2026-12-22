@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  *
  * C4 — a record applies exactly once, in any drain order.
@@ -23,8 +23,8 @@
  * counted through `frame:applied` (reason "morph") and the DOM frames.
  */
 import { afterEach, describe, expect, test, vi } from "vitest";
-import { createRenderEffect } from "solid-js";
-import { hydrate } from "@solidjs/web";
+import { createRenderEffect } from "nova-js";
+import { hydrate } from "@novajs/web";
 import {
   bootPage,
   fillHtml,

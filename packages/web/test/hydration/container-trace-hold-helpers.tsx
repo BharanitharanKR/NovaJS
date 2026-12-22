@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  *
  * Shared fixture for the container-trace HOLD specs (the traces tier,
  * document face — frames savings pass §3 row C3, S1's hold re-based onto the
@@ -50,14 +50,14 @@
  */
 import { expect, vi } from "vitest";
 import { createStream } from "seroval";
-import { createSignal, flush, Loading, untrack } from "solid-js";
+import { createSignal, flush, Loading, untrack } from "nova-js";
 import { getFrameHost, installServerComponents } from "../../frames/src/client.js";
 import { prepareTier, tierLoads } from "../../frames/src/frame-client.js";
 
 /**
  * The server rendered under `hold/thread`; a spec picks its own fid per
  * test (the frames client remembers claimed boundaries per worker, and
- * solid's fragment ledger keys by hydration id), and every key below is
+ * nova's fragment ledger keys by hydration id), and every key below is
  * rebuilt from it — fids only ever appear inside prefix-scoped keys.
  */
 export const FID = "hold/thread";
@@ -73,17 +73,17 @@ export const FID = "hold/thread";
  */
 export const P_BEFORE = `<p _hk=0 class="after">after</p>`;
 export const frameHtml = (fid: string = FID) =>
-  `<solid-frame data-fid="${fid}" style="display:contents"><ul class="thread">` +
+  `<nova-frame data-fid="${fid}" style="display:contents"><ul class="thread">` +
   `<li><!--slot:comment#c1:start--><div _hk=sc-${fid}-comment#c1-0 class="c"><b>c1</b><!--$--><span _hk=sc-${fid}-comment#c1-2000 class="name">Ada</span><!--/--><button>0</button></div><!--slot:comment#c1:end--></li>` +
   `<li><!--slot:note#0:start--><em _hk=sc-${fid}-note#0-0>n1</em><!--slot:note#0:end--></li>` +
   `<li><!--slot:comment#c2:start--><div _hk=sc-${fid}-comment#c2-0 class="c"><b>c2</b><!--$--><span _hk=sc-${fid}-comment#c2-2000 class="name">Grace</span><!--/--><button>0</button></div><!--slot:comment#c2:end--></li>` +
   `<li><!--slot:note#1:start--><em _hk=sc-${fid}-note#1-0>n2</em><!--slot:note#1:end--></li>` +
-  `</ul></solid-frame>`;
+  `</ul></nova-frame>`;
 export const FRAME_HTML = frameHtml();
 export const P_AFTER = `<p _hk=3 class="after">after</p>`;
 
 export const traceState = () =>
-  (globalThis as any)[Symbol.for("solid.container-trace-state")] as
+  (globalThis as any)[Symbol.for("nova.container-trace-state")] as
     | { materializeTrace?: Function }
     | undefined;
 

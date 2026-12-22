@@ -3,9 +3,9 @@
 // of Standard Schema validators (zod, valibot, arktype — mixable per key),
 // and the plugin exposes the validated values through two virtual modules:
 //
-// - `virtual:solid-env/server`: every var; importable only from server
+// - `virtual:nova-env/server`: every var; importable only from server
 //   module graphs (a client-graph import is a hard error naming the importer).
-// - `virtual:solid-env/client`: the `client` side only, whose keys must
+// - `virtual:nova-env/client`: the `client` side only, whose keys must
 //   carry the public env prefix (`VITE_` unless `envPrefix` says otherwise).
 //
 // Validation runs at config/build time in node only, against Vite's
@@ -17,7 +17,7 @@
 // Client values are baked into the bundles as validated plain JSON —
 // that's what the public `VITE_` prefix means — so no validator library
 // ever reaches a browser bundle. Server values are NOT baked anywhere:
-// `virtual:solid-env/server` reads `process.env` at module init (server boot)
+// `virtual:nova-env/server` reads `process.env` at module init (server boot)
 // and validates through the user's own schema, which only the server
 // module graph imports. Platform-injected vars that don't exist at build
 // time work, secrets rotate without a rebuild, and no secret value exists
@@ -31,7 +31,7 @@
 //
 // A failed validation fails the build; in dev it renders Vite's error
 // overlay with the per-key report (the virtual modules throw it on load)
-// and `.env*`/schema edits revalidate live. A `solid-env.d.ts` is generated
+// and `.env*`/schema edits revalidate live. A `nova-env.d.ts` is generated
 // next to the schema file so both virtual modules are fully typed by
 // inference from the user's own schema — no manual declarations.
 //
@@ -57,8 +57,8 @@ import {
 } from 'vite';
 import { exactIds } from './hook-filters.js';
 
-export const CLIENT_ENV_ID = 'virtual:solid-env/client';
-export const SERVER_ENV_ID = 'virtual:solid-env/server';
+export const CLIENT_ENV_ID = 'virtual:nova-env/client';
+export const SERVER_ENV_ID = 'virtual:nova-env/server';
 // The IDs before the stable release; imports of them fail naming the new one.
 const RENAMED_ENV_IDS: Record<string, string> = {
   'virtual:env/client': CLIENT_ENV_ID,
@@ -73,7 +73,7 @@ const ENV_FILE_CANDIDATES = ['env.ts', 'env.js'];
 // Generated ambient types, written next to the schema file. Deliberately
 // NOT `env.d.ts`: a declaration file sharing the schema file's stem would
 // shadow it in TS resolution (and self-reference its own `typeof import`).
-const GENERATED_TYPES_FILE = 'solid-env.d.ts';
+const GENERATED_TYPES_FILE = 'nova-env.d.ts';
 
 /**
  * The minimal structural slice of the Standard Schema v1 interface
@@ -133,7 +133,7 @@ function isStandardSchema(value: unknown): value is StandardSchemaLike {
  * changes, recreating the plugin instances inside the same node process:
  * the new instance must be able to clear the old instance's fold.
  */
-const FOLDED_KEYS = Symbol.for('@solidjs/vite-plugin:env-folded-keys');
+const FOLDED_KEYS = Symbol.for('@novajs/vite-plugin:env-folded-keys');
 function foldedKeys(): Set<string> {
   const holder = globalThis as { [FOLDED_KEYS]?: Set<string> };
   return (holder[FOLDED_KEYS] ??= new Set());
@@ -156,7 +156,7 @@ function formatValidationError(
 ): string {
   const lines = issues.map(({ key, message }) => `  ✗ ${key}: ${message}`);
   return (
-    `[@solidjs/vite-plugin] env validation failed (${issues.length} issue${
+    `[@novajs/vite-plugin] env validation failed (${issues.length} issue${
       issues.length === 1 ? '' : 's'
     }) — schema: ${envFile}, mode: ${mode}\n\n` +
     lines.join('\n') +
@@ -189,7 +189,7 @@ function assertSchemaShape(
 ): EnvSchema {
   if (!exported || typeof exported !== 'object') {
     throw new Error(
-      `[@solidjs/vite-plugin] ${envFile} must default-export an object of the shape ` +
+      `[@novajs/vite-plugin] ${envFile} must default-export an object of the shape ` +
         `{ server?: { VAR: schema }, client?: { VITE_VAR: schema } } where every schema ` +
         `is a Standard Schema validator (zod, valibot, arktype, ...). Got: ${
           exported === null ? 'null' : typeof exported
@@ -200,7 +200,7 @@ function assertSchemaShape(
   for (const key of Object.keys(schema)) {
     if (key !== 'server' && key !== 'client') {
       throw new Error(
-        `[@solidjs/vite-plugin] unknown key "${key}" in ${envFile}: the env schema takes ` +
+        `[@novajs/vite-plugin] unknown key "${key}" in ${envFile}: the env schema takes ` +
           `only \`server\` and \`client\` maps of Standard Schema validators.`,
       );
     }
@@ -210,14 +210,14 @@ function assertSchemaShape(
     if (shape === undefined) continue;
     if (!shape || typeof shape !== 'object') {
       throw new Error(
-        `[@solidjs/vite-plugin] \`${side}\` in ${envFile} must be an object mapping variable ` +
+        `[@novajs/vite-plugin] \`${side}\` in ${envFile} must be an object mapping variable ` +
           `names to Standard Schema validators.`,
       );
     }
     for (const [key, validator] of Object.entries(shape)) {
       if (!isStandardSchema(validator)) {
         throw new Error(
-          `[@solidjs/vite-plugin] ${side}.${key} in ${envFile} is not a Standard Schema ` +
+          `[@novajs/vite-plugin] ${side}.${key} in ${envFile} is not a Standard Schema ` +
             `validator (no callable \`~standard.validate\`). Any zod/valibot/arktype ` +
             `schema qualifies; plain values and functions don't.`,
         );
@@ -229,7 +229,7 @@ function assertSchemaShape(
     if (!envPrefixes.some((prefix) => key.startsWith(prefix))) {
       const wanted = envPrefixes[0] ?? 'VITE_';
       throw new Error(
-        `[@solidjs/vite-plugin] client env var "${key}" in ${envFile} must carry the public ` +
+        `[@novajs/vite-plugin] client env var "${key}" in ${envFile} must carry the public ` +
           `env prefix ("${envPrefixes.join('" or "')}") — client vars are baked into the ` +
           `browser bundle. Rename it to "${wanted}${key}", or move it to \`server\` if it ` +
           `is a secret.`,
@@ -237,7 +237,7 @@ function assertSchemaShape(
     }
     if (typed.server && key in typed.server) {
       throw new Error(
-        `[@solidjs/vite-plugin] "${key}" is defined in both \`server\` and \`client\` in ` +
+        `[@novajs/vite-plugin] "${key}" is defined in both \`server\` and \`client\` in ` +
           `${envFile}; a variable belongs to exactly one side (\`client\` vars are ` +
           `visible to the server too).`,
       );
@@ -253,7 +253,7 @@ function assertSchemaShape(
     if (prefix) {
       const bare = key.slice(prefix.length);
       throw new Error(
-        `[@solidjs/vite-plugin] server env var "${key}" in ${envFile} carries the public ` +
+        `[@novajs/vite-plugin] server env var "${key}" in ${envFile} carries the public ` +
           `env prefix "${prefix}". Vite exposes every "${prefix}"-prefixed variable to ` +
           `the browser through import.meta.env no matter which side declares it, so a ` +
           `\`server\` entry cannot keep it secret. ` +
@@ -268,7 +268,7 @@ function assertSchemaShape(
 }
 
 /**
- * Generates the ambient `solid-env.d.ts` next to the schema file. The file
+ * Generates the ambient `nova-env.d.ts` next to the schema file. The file
  * is self-contained: it infers each variable's type from the user's own
  * schema through the Standard Schema `~standard.types.output` phantom, so
  * any compliant validator library yields full types with no per-library
@@ -303,7 +303,7 @@ function generateTypes(schema: EnvSchema, envFileAbs: string): void {
   ];
 
   const content =
-    `// Generated by @solidjs/vite-plugin (env) — do not edit.\n` +
+    `// Generated by @novajs/vite-plugin (env) — do not edit.\n` +
     `// Regenerated on every dev server and build start from ${path.basename(envFileAbs)}.\n` +
     `// Keep this file (and the schema) inside your tsconfig "include".\n\n` +
     moduleBlock(CLIENT_ENV_ID, clientFields) +
@@ -317,7 +317,7 @@ function generateTypes(schema: EnvSchema, envFileAbs: string): void {
   } catch (error) {
     const reason = error instanceof Error ? `: ${error.message}` : '';
     console.warn(
-      `[@solidjs/vite-plugin] could not write ${GENERATED_TYPES_FILE} next to the env schema` +
+      `[@novajs/vite-plugin] could not write ${GENERATED_TYPES_FILE} next to the env schema` +
         `${reason} — the virtual env modules stay untyped until it can be written.`,
     );
   }
@@ -347,12 +347,12 @@ export function envPlugin(option: boolean | string | undefined): Plugin[] {
     if (typeof option === 'string') {
       const absolute = path.isAbsolute(option) ? option : path.resolve(root, option);
       if (!existsSync(absolute)) {
-        throw new Error(`[@solidjs/vite-plugin] env does not exist: ${option}`);
+        throw new Error(`[@novajs/vite-plugin] env does not exist: ${option}`);
       }
       const relative = path.relative(root, absolute).split(path.sep).join('/');
       if (relative.startsWith('..')) {
         throw new Error(
-          `[@solidjs/vite-plugin] env must live inside the Vite root: ${option}`,
+          `[@novajs/vite-plugin] env must live inside the Vite root: ${option}`,
         );
       }
       envFileAbs = absolute;
@@ -371,7 +371,7 @@ export function envPlugin(option: boolean | string | undefined): Plugin[] {
     }
     if (option === true) {
       throw new Error(
-        `[@solidjs/vite-plugin] env is enabled but no schema file was found: add ` +
+        `[@novajs/vite-plugin] env is enabled but no schema file was found: add ` +
           `${ENV_FILE_CANDIDATES.join(' or ')} at the project root (default-exporting ` +
           `{ server, client } maps of Standard Schema validators), or point env ` +
           `at a path.`,
@@ -391,7 +391,7 @@ export function envPlugin(option: boolean | string | undefined): Plugin[] {
       } catch (error) {
         const reason = error instanceof Error ? `\n\nCause: ${error.message}` : '';
         throw new Error(
-          `[@solidjs/vite-plugin] could not load the env schema at ${envFile}. It must be a ` +
+          `[@novajs/vite-plugin] could not load the env schema at ${envFile}. It must be a ` +
             `server-side module default-exporting { server?, client? } maps of Standard ` +
             `Schema validators.${reason}`,
         );
@@ -444,7 +444,7 @@ export function envPlugin(option: boolean | string | undefined): Plugin[] {
           // build time can go async on real values).
           if (side === 'server') {
             throw new Error(
-              `[@solidjs/vite-plugin] server env var "${key}" in ${envFile} uses an async ` +
+              `[@novajs/vite-plugin] server env var "${key}" in ${envFile} uses an async ` +
                 `validator (validate() returned a Promise). Server env is validated ` +
                 `synchronously at boot — the generated module contains no top-level ` +
                 `await, so server bundles work on non-esnext targets — which async ` +
@@ -483,7 +483,7 @@ export function envPlugin(option: boolean | string | undefined): Plugin[] {
         );
       }
       config.logger.warn(
-        `\n[@solidjs/vite-plugin] server env not valid at build time (deferred to boot ` +
+        `\n[@novajs/vite-plugin] server env not valid at build time (deferred to boot ` +
           `validation — server env is read from process.env at runtime):\n` +
           issues.map(({ key, message }) => `  ⚠ ${key}: ${message}`).join('\n') +
           '\n',
@@ -516,7 +516,7 @@ export function envPlugin(option: boolean | string | undefined): Plugin[] {
 
   function serverOnlyError(importer?: string): string {
     return (
-      `[@solidjs/vite-plugin] ${SERVER_ENV_ID} is server-only and was imported from the ` +
+      `[@novajs/vite-plugin] ${SERVER_ENV_ID} is server-only and was imported from the ` +
       `client module graph` +
       (importer ? ` (by ${importer})` : '') +
       `. Server env values must never reach the browser bundle: import ` +
@@ -534,7 +534,7 @@ export function envPlugin(option: boolean | string | undefined): Plugin[] {
   function envModuleCode(values: Record<string, unknown>) {
     return {
       code:
-        `// Generated by @solidjs/vite-plugin (env)\n` +
+        `// Generated by @novajs/vite-plugin (env)\n` +
         `export const env = Object.freeze(${JSON.stringify(values)});\n` +
         `export default env;`,
       moduleType: 'js' as const,
@@ -565,7 +565,7 @@ export function envPlugin(option: boolean | string | undefined): Plugin[] {
     if (!serverKeys.length) {
       return {
         code:
-          `// Generated by @solidjs/vite-plugin (env) — server env.\n` +
+          `// Generated by @novajs/vite-plugin (env) — server env.\n` +
           `${baked}\n` +
           `export const env = Object.freeze(__env);\n` +
           `export default env;`,
@@ -574,7 +574,7 @@ export function envPlugin(option: boolean | string | undefined): Plugin[] {
     }
     return {
       code: [
-        `// Generated by @solidjs/vite-plugin (env) — server env.`,
+        `// Generated by @novajs/vite-plugin (env) — server env.`,
         `// Server values are read from process.env and validated at boot;`,
         `// client (public) values are baked at build time. Boot validation is`,
         `// synchronous on purpose: a top-level await here would force esnext`,
@@ -595,7 +595,7 @@ export function envPlugin(option: boolean | string | undefined): Plugin[] {
         `}`,
         `if (__issues.length) {`,
         `  throw new Error(`,
-        `    '[@solidjs/vite-plugin] server env validation failed at boot (' + __issues.length +`,
+        `    '[@novajs/vite-plugin] server env validation failed at boot (' + __issues.length +`,
         `    ' issue' + (__issues.length === 1 ? '' : 's') + ') \\u2014 schema: ' + ${JSON.stringify(envFile)} +`,
         `    '\\n\\n' + __issues.join('\\n') +`,
         `    '\\n\\nServer env is read from process.env at boot, not baked at build time: set the ' +`,
@@ -611,7 +611,7 @@ export function envPlugin(option: boolean | string | undefined): Plugin[] {
 
   const plugins: Plugin[] = [
     {
-      name: 'solid:env',
+      name: 'nova:env',
 
       config(userConfig, env) {
         root = path.resolve(userConfig.root || process.cwd());
@@ -674,7 +674,7 @@ export function envPlugin(option: boolean | string | undefined): Plugin[] {
         if (!enabled) return null;
         if (source in RENAMED_ENV_IDS) {
           this.error(
-            `[@solidjs/vite-plugin] \`${source}\` has been renamed to \`${RENAMED_ENV_IDS[source]}\`.`,
+            `[@novajs/vite-plugin] \`${source}\` has been renamed to \`${RENAMED_ENV_IDS[source]}\`.`,
           );
         }
         if (source === CLIENT_ENV_ID) return RESOLVED_CLIENT_ENV_ID;
@@ -767,7 +767,7 @@ export function envPlugin(option: boolean | string | undefined): Plugin[] {
               hot?.send({ type: 'full-reload' });
             }
             if (!failed) {
-              config.logger.info(`[@solidjs/vite-plugin] env revalidated (${envFile})`);
+              config.logger.info(`[@novajs/vite-plugin] env revalidated (${envFile})`);
             }
           }, 100);
         };
@@ -811,7 +811,7 @@ export function envPlugin(option: boolean | string | undefined): Plugin[] {
         }
         if (leaks.length) {
           this.error(
-            `[@solidjs/vite-plugin] server env values leaked into client chunks:\n` +
+            `[@novajs/vite-plugin] server env values leaked into client chunks:\n` +
               leaks.map((leak) => `  ✗ ${leak}`).join('\n') +
               `\n\nServer env values belong to the server process only (they are not even ` +
               `baked into the server bundle). Check for hand-inlined values and imports of ` +

@@ -1,4 +1,4 @@
-# HackerNews — Solid Server Components
+# HackerNews — Nova Server Components
 
 A real HackerNews client where the server owns the markup: story lists,
 threads, and user pages are server components that arrive as HTML, and the

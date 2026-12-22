@@ -1,13 +1,13 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  *
  * Server half of #4042. The preview's site sits behind async setup, so the
  * server mints its site id after the docs site's. Writes the artifact the
  * hydration spec replays.
  */
 import { describe, expect, test } from "vitest";
-import { Loading } from "solid-js";
-import { dynamic } from "@solidjs/web";
+import { Loading } from "nova-js";
+import { dynamic } from "@novajs/web";
 import { frameTransformDirectResult, ServerComponentPlugin } from "../../frames/src/frame-sink.js";
 import { frameAddress } from "../../server-functions/src/shared.js";
 import { ARTIFACT, FID, makeApp } from "../harness/site-order-hydration-4042.jsx";
@@ -25,7 +25,7 @@ describe("sites minted out of mount order (#4042) — server render", () => {
     } as any);
     const full = shell + rest;
     writeArtifact(ARTIFACT, { name: ARTIFACT, shell, rest });
-    const frames = [...full.matchAll(/<solid-frame\b[^>]*>/g)].map(m => m[0]);
+    const frames = [...full.matchAll(/<nova-frame\b[^>]*>/g)].map(m => m[0]);
     expect(frames.length).toBe(2);
     // Visual order is preview then docs, but the preview's id was minted second.
     expect(frames[0]).toContain(`data-fid="${FID}~2"`);

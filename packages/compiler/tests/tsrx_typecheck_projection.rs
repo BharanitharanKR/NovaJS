@@ -2,7 +2,7 @@
 #![cfg(all(feature = "tsrx", not(feature = "node")))]
 
 use oxc_sourcemap::SourceMap;
-use solidjs_compiler::{
+use novajs_compiler::{
     CompileOptions, Syntax, TsrxEmbeddedRegionKind, TsrxTypecheckProjection,
     TsrxTypecheckProjectionOptions, compile, project_tsrx_for_typecheck,
 };
@@ -47,7 +47,7 @@ fn projects_callback_bindings_as_authored() {
 }"#;
     let output = project(source);
 
-    assert!(output.code.contains("from \"solid-js\""));
+    assert!(output.code.contains("from \"nova-js\""));
     assert!(output.code.contains("<__tsrx_For0"));
     assert!(output.code.contains("<__tsrx_Errored0"));
     assert!(
@@ -116,7 +116,7 @@ fn projects_callback_bindings_as_authored() {
 }
 
 #[test]
-fn rejects_destructuring_where_solid_passes_an_accessor() {
+fn rejects_destructuring_where_nova_passes_an_accessor() {
     // Destructuring an accessor has nothing to destructure. Both the runtime
     // compile and the typecheck projection fail at semantic lowering with the
     // same diagnostic, pointing at the pattern (#3474).
@@ -277,7 +277,7 @@ fn tooling_rejects_authored_lazy_destructuring() {
     assert!(
         error
             .message()
-            .contains("Solid's TSRX frontend does not support authored lazy destructuring"),
+            .contains("Nova's TSRX frontend does not support authored lazy destructuring"),
         "{error}"
     );
 }
@@ -300,7 +300,7 @@ fn projects_dynamic_tags_and_scoped_styles() {
         "{}",
         output.code
     );
-    assert!(output.code.contains("from \"@solidjs/web\""));
+    assert!(output.code.contains("from \"@novajs/web\""));
     assert!(!output.code.contains("<style>"));
     let hash = output.css_hash.as_deref().expect("scope hash");
     assert!(output.code.contains(hash));

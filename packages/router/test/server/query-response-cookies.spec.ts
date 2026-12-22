@@ -1,5 +1,5 @@
-import { createRequestEvent, createSSRResponse, respond } from "@solidjs/web";
-import { provideRequestEvent } from "@solidjs/web/storage";
+import { createRequestEvent, createSSRResponse, respond } from "@novajs/web";
+import { provideRequestEvent } from "@novajs/web/storage";
 import { vi } from "vitest";
 import { query } from "../../src/data/query.js";
 

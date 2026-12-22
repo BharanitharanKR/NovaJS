@@ -1,7 +1,7 @@
 // Typed path nodes as `href` during SSR: the server runtime stringifies
 // URL-bearing objects on the attribute, so anchors carry the built URL in
 // markup with no claim machinery involved (server claims are no-ops).
-import { renderToString } from "@solidjs/web";
+import { renderToString } from "@novajs/web";
 import { createRouter } from "../../src/index.js";
 
 describe("SSR anchors", () => {

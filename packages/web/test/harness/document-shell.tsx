@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  *
  * Shared source for the document-shell hydration pattern tests (#3000).
  *
@@ -15,8 +15,8 @@
  * the dom generate by test/hydration/document-shell.spec.tsx (which hydrates
  * against that same markup) — so the constant can't drift from either side.
  */
-import { createSignal, createMemo, Loading, NoHydration, Hydration, Show } from "solid-js";
-import { useHead, type JSX } from "@solidjs/web";
+import { createSignal, createMemo, Loading, NoHydration, Hydration, Show } from "nova-js";
+import { useHead, type JSX } from "@novajs/web";
 
 export function App() {
   const [count, setCount] = createSignal(0);

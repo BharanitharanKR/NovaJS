@@ -1,6 +1,6 @@
-import { $$component as _$$component } from "solid-refresh";
-import { $$refresh as _$$refresh } from "solid-refresh";
-import { $$registry as _$$registry } from "solid-refresh";
+import { $$component as _$$component } from "nova-refresh";
+import { $$refresh as _$$refresh } from "nova-refresh";
+import { $$registry as _$$registry } from "nova-refresh";
 const _REGISTRY = _$$registry();
 const Other = _$$component(_REGISTRY, "Other", function Other() {
   return <A x={2} />;

@@ -1,7 +1,7 @@
 //@ts-nocheck
 import type { RequestEvent, RequestEventLocals, ResponseStub } from "./client.js";
 import type { JSX } from "../jsx/jsx.js";
-import type { ServerErrorSite } from "solid-js";
+import type { ServerErrorSite } from "nova-js";
 
 /**
  * Where a server-side failure was met, as the server error hook hears it —
@@ -82,10 +82,10 @@ export type PreloadLink = PreloadLinkAttributes &
   );
 
 /**
- * Static asset graph consumed by the SSR pipeline. This is Solid's own
+ * Static asset graph consumed by the SSR pipeline. This is Nova's own
  * contract — a parsed Vite client manifest satisfies it structurally
  * (unknown fields pass through untyped), but any bundler integration can
- * produce it. Only these fields are ever read: `preloads` is Solid's
+ * produce it. Only these fields are ever read: `preloads` is Nova's
  * extension slot for explicit typed links the integration selects.
  *
  * Keys are module ids, except `_`-prefixed metadata strings: `_base` (the
@@ -165,7 +165,7 @@ export type CSPNonce = string | { script: string | false; style: string | false 
  *
  * @example
  * ```tsx
- * import { renderToString } from "@solidjs/web";
+ * import { renderToString } from "@novajs/web";
  *
  * const html = renderToString(() => <App />);
  * res.send(`<!doctype html><html><body><div id="root">${html}</div></body></html>`);
@@ -218,7 +218,7 @@ export function renderToString<T>(
  *
  * @example
  * ```tsx
- * import { renderToStream } from "@solidjs/web";
+ * import { renderToStream } from "@novajs/web";
  *
  * // Node:
  * renderToStream(() => <App />).pipe(res);
@@ -259,7 +259,7 @@ export function renderToStream<T>(
      * through the stream itself and apply in the browser. The resolved
      * `useHead` title is a literal `<title>` tag in the string: a host that
      * writes its own `<title>` should route it through `useHead` instead
-     * (one source, precedence resolved by Solid), or place this string
+     * (one source, precedence resolved by Nova), or place this string
      * ahead of its tag. Not called when the shell has a `</head>`
      * (splicing is automatic then).
      */
@@ -397,13 +397,13 @@ export function composeMiddleware(
 }
 
 /**
- * Compiler primitive — emitted by Solid's JSX compiler for tagged-template
+ * Compiler primitive — emitted by Nova's JSX compiler for tagged-template
  * SSR output. Not meant for hand-written code.
  * @internal
  */
 export function ssr(template: string[] | string, ...nodes: any[]): { t: string } {}
 /**
- * Compiler primitive — emitted by Solid's JSX compiler for SSR element
+ * Compiler primitive — emitted by Nova's JSX compiler for SSR element
  * output. Not meant for hand-written code.
  * @internal
  */

@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  *
  * C11 — a trace materializes to one value, equal to its oracle.
@@ -11,7 +11,7 @@
  * timed; one trace materializes to one store however many readers revive
  * it."
  *
- * Mechanism meant to carry it: solid/src/client/hydration.ts
+ * Mechanism meant to carry it: nova/src/client/hydration.ts
  * `materializeContainerTrace` (the raw-stream branch: `.on()` replays the
  * buffer synchronously into a queue the projection's compute drains, one
  * version bump per live emission, `applyPatches` per batch) and
@@ -21,7 +21,7 @@
  * The oracle is `applyPatches` reproduced here over a plain value: the wire
  * shape is a tuple per patch — `[path, value]` sets, `[path]` deletes
  * (`splice(i, 1)` on arrays), `[path, value, 1]` inserts (`splice(i, 0, v)`).
- * The materializer is the frames client's traces tier (`@solidjs/web/frames/
+ * The materializer is the frames client's traces tier (`@novajs/web/frames/
  * trace`, loaded through `prepareTier("trace")` — plan step C3); these cells
  * run with it RESIDENT (`readyMaterializer` warms it as the production host
  * has it once that load has settled). The load itself, and the hold while
@@ -29,8 +29,8 @@
  * specs under test/hydration.
  */
 import { afterEach, describe, expect, test } from "vitest";
-import { createRoot, flush, NotReadyError } from "solid-js";
-import { hydrate } from "@solidjs/web";
+import { createRoot, flush, NotReadyError } from "nova-js";
+import { hydrate } from "@novajs/web";
 import { installServerComponents } from "../../frames/src/client.js";
 import { prepareTier } from "../../frames/src/frame-client.js";
 import {
@@ -51,7 +51,7 @@ import {
 
 type Patch = [path: (string | number)[], value?: unknown, insert?: 1];
 
-/** `applyPatches` (solid/src/client/hydration.ts) over a plain value. */
+/** `applyPatches` (nova/src/client/hydration.ts) over a plain value. */
 function oracleApply(target: any, patches: Patch[]) {
   for (const patch of patches) {
     const path = patch[0];

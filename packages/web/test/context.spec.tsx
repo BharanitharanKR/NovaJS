@@ -1,10 +1,10 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 import { describe, expect, it } from "vitest";
 
-import { createContext, useContext, Show, Errored } from "solid-js";
+import { createContext, useContext, Show, Errored } from "nova-js";
 import { render } from "../src/index.js";
 
 describe("Testing Context", () => {

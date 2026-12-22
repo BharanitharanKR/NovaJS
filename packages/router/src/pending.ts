@@ -1,4 +1,4 @@
-import { createMemo, DEV, isPending, latest, NotReadyError, runWithOwner } from "solid-js";
+import { createMemo, DEV, isPending, latest, NotReadyError, runWithOwner } from "nova-js";
 import type { LinksPlugin, LocationChange, RouterContext } from "./types.js";
 import { linkMatcher } from "./utils.js";
 
@@ -7,7 +7,7 @@ import { linkMatcher } from "./utils.js";
  * `useLinkState().pending` and the `pendingLinks` claims plugin. `isPending`
  * and `latest` are UI affordances — the router's own coordination reads its
  * location writes and their `onSettled` instead — so an app that renders
- * none of these never bundles Solid's verdict machinery.
+ * none of these never bundles Nova's verdict machinery.
  */
 
 const routing = new WeakMap<RouterContext, () => boolean>();
@@ -70,7 +70,7 @@ export function linkPending(
  *
  * @example
  * ```ts
- * import { createRouter, pendingLinks } from "@solidjs/router";
+ * import { createRouter, pendingLinks } from "@novajs/router";
  *
  * const Router = createRouter({ routes, links: pendingLinks });
  * // CSS: a[data-pending] { opacity: .6 }

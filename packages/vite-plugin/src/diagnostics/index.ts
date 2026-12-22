@@ -1,22 +1,22 @@
 /**
  * Agent diagnostics surface (dev serve only).
  *
- * Enabled automatically when the app declares `@solidjs/diagnostics` in
+ * Enabled automatically when the app declares `@novajs/diagnostics` in
  * its package.json (the `diagnostics` option overrides: `true` forces it
  * on and errors if the package is missing, `false` opts out entirely).
  *
  * Three pieces:
  * - an injected client module (virtual, imported by index.html or the
  *   start-mode client entry) that installs the in-page bridge from the
- *   app's own `@solidjs/diagnostics` and answers requests over Vite's
+ *   app's own `@novajs/diagnostics` and answers requests over Vite's
  *   WebSocket custom events;
  * - a collector that forwards requests to the page and correlates
  *   responses by id;
- * - an HTTP endpoint (`/__solid/diagnostics`) fronting that round-trip so
+ * - an HTTP endpoint (`/__nova/diagnostics`) fronting that round-trip so
  *   any out-of-process consumer (agent, MCP tool, curl) can drive capture
  *   sessions without holding a WebSocket.
  *
- * `@solidjs/diagnostics` is deliberately a type-only dependency of this
+ * `@novajs/diagnostics` is deliberately a type-only dependency of this
  * plugin: the runtime bridge always comes from the app's own installed
  * copy, so plugin releases and diagnostics releases stay uncoupled. The
  * wire constants are re-declared here with types imported from the
@@ -29,25 +29,25 @@ import { type Plugin, withFilter } from 'vite';
 import { escapeRegExp, exactIds } from '../hook-filters.js';
 import { joinBase } from '../http.js';
 
-type Protocol = typeof import('@solidjs/diagnostics/protocol');
-const DIAGNOSTICS_ENDPOINT: Protocol['DIAGNOSTICS_ENDPOINT'] = '/__solid/diagnostics';
-const REQUEST_EVENT: Protocol['DIAGNOSTICS_REQUEST_EVENT'] = 'solid:diagnostics:request';
-const RESPONSE_EVENT: Protocol['DIAGNOSTICS_RESPONSE_EVENT'] = 'solid:diagnostics:response';
+type Protocol = typeof import('@novajs/diagnostics/protocol');
+const DIAGNOSTICS_ENDPOINT: Protocol['DIAGNOSTICS_ENDPOINT'] = '/__nova/diagnostics';
+const REQUEST_EVENT: Protocol['DIAGNOSTICS_REQUEST_EVENT'] = 'nova:diagnostics:request';
+const RESPONSE_EVENT: Protocol['DIAGNOSTICS_RESPONSE_EVENT'] = 'nova:diagnostics:response';
 
-type DiagnosticsResponse = import('@solidjs/diagnostics/protocol').DiagnosticsResponse;
+type DiagnosticsResponse = import('@novajs/diagnostics/protocol').DiagnosticsResponse;
 
-export const DIAGNOSTICS_PACKAGE = '@solidjs/diagnostics';
-export const DIAGNOSTICS_CLIENT_ID = 'virtual:solid-diagnostics/client';
+export const DIAGNOSTICS_PACKAGE = '@novajs/diagnostics';
+export const DIAGNOSTICS_CLIENT_ID = 'virtual:nova-diagnostics/client';
 
 const METHODS = ['begin', 'end', 'active', 'whyDidRun', 'costs'] as const satisfies readonly (
-  | import('@solidjs/diagnostics/protocol').DiagnosticsMethod
+  | import('@novajs/diagnostics/protocol').DiagnosticsMethod
 )[];
 
 /** How long the endpoint waits for a page to answer before failing the call. */
 const RESPONSE_TIMEOUT_MS = 10_000;
 
 /**
- * Whether the app *declares* `@solidjs/diagnostics` — the auto-enable
+ * Whether the app *declares* `@novajs/diagnostics` — the auto-enable
  * signal. Declaration in the nearest package.json (walking up from the
  * Vite root, so a `client/` root still finds the app manifest) rather
  * than node_modules presence: presence-based detection escapes the app
@@ -146,7 +146,7 @@ function readJsonBody(req: IncomingMessage): Promise<unknown> {
   });
 }
 
-export function solidDiagnostics(mode: true | 'auto' = 'auto'): Plugin {
+export function novaDiagnostics(mode: true | 'auto' = 'auto'): Plugin {
   let root = process.cwd();
   let base = '/';
   // Resolved at configResolved: explicit `true` is unconditional (missing
@@ -155,7 +155,7 @@ export function solidDiagnostics(mode: true | 'auto' = 'auto'): Plugin {
   let enabled = mode === true;
 
   const plugin: Plugin = {
-    name: 'solid:diagnostics',
+    name: 'nova:diagnostics',
     // Dev-serve only: the channels this fronts exist in dev builds only.
     // Test mode excluded — vitest (including browser mode) runs a dev
     // serve, and injecting the bridge into test pages perturbs suites
@@ -199,7 +199,7 @@ export function solidDiagnostics(mode: true | 'auto' = 'auto'): Plugin {
         });
         if (!resolved || resolved.id.startsWith('__vite-optional-peer-dep:')) {
           this.error(
-            `[@solidjs/vite-plugin] the diagnostics surface requires ${DIAGNOSTICS_PACKAGE} ` +
+            `[@novajs/vite-plugin] the diagnostics surface requires ${DIAGNOSTICS_PACKAGE} ` +
               'installed in the app (it provides the in-page bridge). Install it as a ' +
               'development dependency, or set `diagnostics: false` to opt out.',
           );
@@ -244,11 +244,11 @@ export function solidDiagnostics(mode: true | 'auto' = 'auto'): Plugin {
           ? new URL(DIAGNOSTICS_ENDPOINT, local).href
           : DIAGNOSTICS_ENDPOINT;
         server.config.logger.info(
-          `  ➜  Solid diagnostics: ${endpoint} ` +
+          `  ➜  Nova diagnostics: ${endpoint} ` +
             `(GET status; POST {"method":"begin"|"end"|"whyDidRun"|"costs"})` +
             (mode === 'auto' ? ' — auto-enabled; `diagnostics: false` opts out' : '') +
             `\n  ➜  Agent skills: node_modules/${DIAGNOSTICS_PACKAGE}/skills/agent-loops/SKILL.md, ` +
-            `node_modules/solid-js/skills/reactivity-diagnostics/SKILL.md`,
+            `node_modules/nova-js/skills/reactivity-diagnostics/SKILL.md`,
         );
       };
 

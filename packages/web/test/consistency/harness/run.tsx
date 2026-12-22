@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  *
  * `runScenario`: build the page a scenario describes (with `support.ts`'s
  * `bootPage` — the production host, the shipped document runtime, the real
@@ -9,8 +9,8 @@
  * is namespaced by a per-run counter where it is keyed by name.
  */
 import { vi } from "vitest";
-import { createSignal, flush, untrack } from "solid-js";
-import { hydrate } from "@solidjs/web";
+import { createSignal, flush, untrack } from "nova-js";
+import { hydrate } from "@novajs/web";
 import { installServerComponents } from "../../../frames/src/client.js";
 import { prepareTier } from "../../../frames/src/frame-client.js";
 import {

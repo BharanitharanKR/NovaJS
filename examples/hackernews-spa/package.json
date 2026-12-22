@@ -3,7 +3,7 @@
   "description": "The SSR-SPA comparison baseline for the hackernews server-components example: the SAME app — same routes, same components, same data — but server functions return JSON and client components render everything, with the standard hydration data blob",
   "version": "0.0.0",
   "private": true,
-  "author": "Ryan Carniato",
+  "author": "NovaJS contributors",
   "license": "MIT",
   "type": "module",
   "scripts": {
@@ -13,12 +13,16 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@solidjs/router": "2.0.0-next.42",
-    "@solidjs/web": "workspace:*",
-    "solid-js": "workspace:*"
+    "@novajs/router": "workspace:^",
+    "@novajs/web": "workspace:*",
+    "nova-js": "workspace:*"
   },
   "devDependencies": {
-    "@solidjs/vite-plugin": "3.0.0-next.50",
+    "@novajs/vite-plugin": "workspace:*",
     "vite": "^8.0.0"
-  }
+  },
+  "contributors": [
+    "Ryan Carniato",
+    "SolidJS contributors"
+  ]
 }

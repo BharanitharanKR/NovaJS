@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 // #5095: after a list's re-ask fails, its Show re-runs and the old For row
@@ -18,7 +18,7 @@ import {
   createMemo,
   createOptimisticStore,
   flush
-} from "solid-js";
+} from "nova-js";
 import { render } from "../src/index.js";
 const tick = async () => {
   for (let i = 0; i < 4; i++) {

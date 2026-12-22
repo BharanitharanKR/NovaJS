@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  *
  * #4042: the server minted the preview's site id after the docs site's
@@ -10,8 +10,8 @@
  * One page per file: the frames client's boundary index is module state.
  */
 import { expect, test, vi } from "vitest";
-import { enableHydration, flush } from "solid-js";
-import { hydrate } from "@solidjs/web";
+import { enableHydration, flush } from "nova-js";
+import { hydrate } from "@novajs/web";
 import { installServerComponents } from "../../frames/src/client.js";
 import { createServerReference } from "../../server-functions/src/client.js";
 import { makeHost } from "../lifecycle-matrix/harness.js";
@@ -63,8 +63,8 @@ test("sites minted out of mount order each adopt their own element (#4042)", asy
 
   applyChunk(container, shell, true);
   if (rest) applyChunk(container, rest, false);
-  const previewFrame = container.querySelector("#preview solid-frame")!;
-  const docsFrame = container.querySelector("#docs solid-frame")!;
+  const previewFrame = container.querySelector("#preview nova-frame")!;
+  const docsFrame = container.querySelector("#docs nova-frame")!;
   expect(previewFrame.textContent).toBe("preview original");
   expect(docsFrame.textContent).toBe("documentation");
 
@@ -86,8 +86,8 @@ test("sites minted out of mount order each adopt their own element (#4042)", asy
   await drain();
   await drain();
 
-  expect(container.querySelector("#docs solid-frame")!.textContent).toBe("documentation");
-  expect(container.querySelector("#preview solid-frame")!.textContent).toBe("preview updated");
+  expect(container.querySelector("#docs nova-frame")!.textContent).toBe("documentation");
+  expect(container.querySelector("#preview nova-frame")!.textContent).toBe("preview updated");
 
   dispose();
   container.remove();

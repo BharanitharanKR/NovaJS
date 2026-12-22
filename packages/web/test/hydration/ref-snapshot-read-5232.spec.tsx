@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  *
  * #5232: a ref callback that reads a signal whose value differs from the
@@ -11,8 +11,8 @@
  * (ssr generate, hydratable); a lowered `<Show>` numbers its keys differently.
  */
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
-import { createSignal, enableHydration, Errored, flush, Loading, Show } from "solid-js";
-import { Dynamic, hydrate, render } from "@solidjs/web";
+import { createSignal, enableHydration, Errored, flush, Loading, Show } from "nova-js";
+import { Dynamic, hydrate, render } from "@novajs/web";
 
 enableHydration();
 

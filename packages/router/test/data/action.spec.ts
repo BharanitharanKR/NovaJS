@@ -1,4 +1,4 @@
-import { createEffect, createRoot, flush } from "solid-js";
+import { createEffect, createRoot, flush } from "nova-js";
 import { vi } from "vitest";
 import {
   formAction,
@@ -151,7 +151,7 @@ describe("action", () => {
     expect(fromA.url).toBe(move.with("a", "x").url);
   });
 
-  // actions are invoked outside `createRoot` — as of Solid 2.0.0-beta.18 calling an
+  // actions are invoked outside `createRoot` — as of Nova 2.0.0-beta.18 calling an
   // action inside an owned scope throws ACTION_CALLED_IN_OWNED_SCOPE in dev
   test("should execute action and create submission", async () => {
     const testAction = formAction(async (data: string) => {
@@ -284,8 +284,8 @@ describe("action", () => {
 
   test("should support onSubmit writing to an optimistic primitive", async () => {
     return createRoot(async () => {
-      const solid = (await import("solid-js")) as any;
-      const [value, setValue] = solid.createOptimistic("initial");
+      const nova = (await import("nova-js")) as any;
+      const [value, setValue] = nova.createOptimistic("initial");
       const testAction = formAction(async (next: string) => {
         // A28 (5): an optimistic write becomes the override at the flush that
         // carries it — the mutation's synchronous plain read, in the same tick

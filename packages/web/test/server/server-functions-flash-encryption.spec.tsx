@@ -10,7 +10,7 @@
  * deployment-wide secret.
  *
  * The key resolves in order: `configureServerFunctionsServer({ secret })`,
- * then `globalThis.__SOLID_SECRET__` (the internal contract the Solid
+ * then `globalThis.__NOVA_SECRET__` (the internal contract the Nova
  * bundler plugin fills with a per-build random key), then nothing — and
  * with nothing the flash is WITHHELD, never sent in the clear: the no-JS
  * post still redirects, only the outcome echo is missing.
@@ -28,7 +28,7 @@ import {
   configureServerFunctionsServer,
   decodeFlashCookie,
   encodeFlashCookie
-} from "@solidjs/web/server-functions/server";
+} from "@novajs/web/server-functions/server";
 
 function pairOf(setCookie: string | null) {
   expect(setCookie).not.toBeNull();
@@ -50,7 +50,7 @@ function loginForm() {
 }
 
 afterEach(() => {
-  delete (globalThis as any).__SOLID_SECRET__;
+  delete (globalThis as any).__NOVA_SECRET__;
 });
 
 // NOTE: order matters within this file. The no-key describe runs first
@@ -73,7 +73,7 @@ describe("without a key there is no flash — withheld, never plaintext", () => 
 
 describe("under the bundler-injected key the value is opaque", () => {
   function withKey(key = "spec-deployment-key") {
-    (globalThis as any).__SOLID_SECRET__ = key;
+    (globalThis as any).__NOVA_SECRET__ = key;
   }
 
   it("never carries the submitted input or the outcome in the clear", async () => {
@@ -152,12 +152,12 @@ describe("under the bundler-injected key the value is opaque", () => {
 
 describe("the configured secret outranks the global", () => {
   it("a cookie encrypted under the option survives the global's removal", async () => {
-    (globalThis as any).__SOLID_SECRET__ = "the-global-key";
+    (globalThis as any).__NOVA_SECRET__ = "the-global-key";
     configureServerFunctionsServer({ secret: "the-configured-secret" });
     const pair = pairOf(await encodeFlashCookie("/login", { ok: true }, []));
 
     // had the encode used the global, this decode would now fail
-    delete (globalThis as any).__SOLID_SECRET__;
+    delete (globalThis as any).__NOVA_SECRET__;
     expect((await decodeFlashCookie(pair))?.result).toEqual({ ok: true });
   });
 });

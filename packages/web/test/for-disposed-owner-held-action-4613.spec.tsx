@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  *
  * #4613: a filter keys a region (`<For each={[filter()]}>`) and an action
@@ -11,7 +11,7 @@
  * back to life in the torn-down region (`RUN_WITH_DISPOSED_OWNER`, twice).
  * A disposed reader is no reader (F-3, D-11): it never runs again.
  */
-import { render } from "@solidjs/web";
+import { render } from "@novajs/web";
 import {
   action,
   createOptimisticStore,
@@ -21,7 +21,7 @@ import {
   For,
   Loading,
   refresh
-} from "solid-js";
+} from "nova-js";
 import { afterEach, expect, it, vi } from "vitest";
 
 const tick = async () => {

@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 import { describe, expect, test } from "vitest";
@@ -12,7 +12,7 @@ import {
   createOptimistic,
   createSignal,
   flush
-} from "solid-js";
+} from "nova-js";
 import { render } from "../src/index.js";
 
 const tick = async () => {

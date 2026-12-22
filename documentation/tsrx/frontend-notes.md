@@ -1,8 +1,8 @@
 # TSRX Frontend — Stage 0 Findings
 
-Research notes for adding a TSRX syntax frontend to `@solidjs/babel-plugin` and
-`@solidjs/compiler`. The lowering rules below were verified by running
-`@tsrx/solid` (the official Solid target, our semantic oracle) against real
+Research notes for adding a TSRX syntax frontend to `@novajs/babel-plugin` and
+`@novajs/compiler`. The lowering rules below were verified by running
+`@tsrx/solid` (the official Nova target, our semantic oracle) against real
 samples, then cross-checked against this repo's current 2.0 RC APIs.
 
 ## Version pins
@@ -11,7 +11,7 @@ samples, then cross-checked against this repo's current 2.0 RC APIs.
 | ------------------ | ------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | TSRX specification | Draft / June 7, 2026 (first edition)                                | Snapshot in `tsrx-specification-snapshot.md`                                                                                                           |
 | `@tsrx/core`       | 0.1.61                                                              | Official parser (acorn + `@sveltejs/acorn-typescript` + TSRXPlugin). ESTree AST + TSRX nodes. Babel-side parser.                                       |
-| `@tsrx/solid`      | 0.1.61                                                              | Oracle only — we do not port it. Peer-deps `solid-js`/`@solidjs/web` `2.0.0-beta.15`.                                                                  |
+| `@tsrx/solid`      | 0.1.61                                                              | Oracle only — we do not port it. Peer-deps `nova-js`/`@novajs/web` `2.0.0-beta.15`.                                                                  |
 | `oxc-tsrx`         | rev `6be6a8c7773407c84f79fad0e3f7d192b72e8102` (v0.6.0, 2026-08-23) | Rust-side parser. Git dependency (not on crates.io): crates `tsrx_parser_engine`, `tsrx_syntax`, `tsrx_tape_schema`, `oxc_adapter` (feature `parser`). |
 
 ### Oxc duplication
@@ -43,15 +43,15 @@ The runtime compiler does not parse source on behalf of editor or lint tools.
 Experimental TSRX support therefore has three coordinated, independently
 versioned paths:
 
-1. `@solidjs/vite-plugin` selects the Babel or native Solid runtime compiler.
+1. `@novajs/vite-plugin` selects the Babel or native Nova runtime compiler.
 2. `@tsrx/typescript-plugin` currently uses `@tsrx/solid`'s
    `compile_to_volar_mappings` entry for editor services and `tsrx-tsc`.
-   `@solidjs/compiler` now also exposes a host-independent
+   `@novajs/compiler` now also exposes a host-independent
    `projectTsrxForTypecheck` foundation: compiler-owned post-rewrite TSX, an
    authored source map, style sidecars, and parser-authored embedded regions.
    Generated control-flow and dynamic-element helpers receive collision-safe
    imports, so the projection can be checked directly under the host project's
-   Solid JSX configuration.
+   Nova JSX configuration.
    It also returns exact equal-text authored/generated ranges. The
    `@tsrx/solid` adapter attaches Volar capabilities to those fail-closed
    ranges and retains its parser AST for document symbols; older compiler
@@ -64,7 +64,7 @@ versioned paths:
    safe fixes back to authored ranges.
 
 `@tsrx/solid`'s virtual projection models the source-level callback contract
-exactly as Solid's compilers do: `@for` item/index and `@catch` error bindings
+exactly as Nova's compilers do: `@for` item/index and `@catch` error bindings
 are the accessors `For` and `Errored` hand out, and the author reads them as
 `item()` / `err()` (#3474). Both projections emit the same `(item, i) =>` /
 `(err, reset) =>` arrows, so they agree on every binding's type. Compiler,
@@ -77,11 +77,11 @@ complete enough to be the primary checker.
 
 ## Lowering contract (oracle-verified, adapted to 2.0 RC)
 
-All flow-control imports come from `solid-js`; `dynamic` from `@solidjs/web`.
-Solid keeps property reads and accessor calls explicit: bindings pass through
+All flow-control imports come from `nova-js`; `dynamic` from `@novajs/web`.
+Nova keeps property reads and accessor calls explicit: bindings pass through
 to `For` / `Errored` exactly as authored and nothing is rewritten after the
 lowering. Parsers that still produce `&{}` / `&[]` (TSRX has since removed the
-sigil from the language) are rejected by the Solid target with an explicit
+sigil from the language) are rejected by the Nova target with an explicit
 diagnostic; there is no lazy lowering on this target.
 
 | TSRX                                                           | Lowering                                                                                                           | Verified oracle output                                 |
@@ -98,8 +98,8 @@ diagnostic; there is no lazy lowering on this target.
 | `@try { C } @pending { P } @catch (e, reset) { E }`            | `<Errored fallback={(e, reset) => E}><Loading fallback={P}>C</Loading></Errored>`                                  | yes — `e` is the `ErrorAccessor`, read as `e()`        |
 | `<{expr}>…</{expr}>`                                           | `const TsrxDynamic_N = dynamic(() => expr)` hoisted into scope, used as component                                  | yes                                                    |
 | `{name}` prop shorthand                                        | `name={name}`                                                                                                      | yes                                                    |
-| Authored `&{ … }` / `&[ … ]` patterns                          | Rejected by the Solid target with an explicit diagnostic                                                           | no lowering on this target                             |
-| Destructured `@for` item with `index`/`key`, or `@catch` error | Rejected with a diagnostic — Solid passes an accessor there, so there is nothing to destructure                    | default keyed `@for` still destructures the raw item   |
+| Authored `&{ … }` / `&[ … ]` patterns                          | Rejected by the Nova target with an explicit diagnostic                                                           | no lowering on this target                             |
+| Destructured `@for` item with `index`/`key`, or `@catch` error | Rejected with a diagnostic — Nova passes an accessor there, so there is nothing to destructure                    | default keyed `@for` still destructures the raw item   |
 | Scoped `<style>` blocks                                        | Removed from JSX; scoped/pruned CSS returned separately and matching native/dynamic elements receive `tsrx-<hash>` | yes; Babel metadata and native result expose CSS/hash  |
 | Native TSRX source maps                                        | Compose codegen mappings through exact authored projection ranges; generated-only ranges remain unmapped           | yes; original filename/source content preserved        |
 | Guard `if (!x) return null;` before render                     | Preserved as ordinary statements                                                                                   | yes                                                    |
@@ -110,12 +110,12 @@ diagnostic; there is no lazy lowering on this target.
 receives an accessor item in every non-default mode (plus an accessor index
 under a custom key). Earlier RCs hid that: the frontends rewrote every read of
 those bindings into a call and turned destructured patterns into synthetic
-`__lazyN` parameters. That was the implicit lazy-binding idea the Solid target
+`__lazyN` parameters. That was the implicit lazy-binding idea the Nova target
 already rejected for `&{}` / `&[]` — a binding that reads like a value but is
 a function, with nothing at the use site saying which — and it made
 `projectTsrxForTypecheck` disagree with `@tsrx/solid` on the type of `item`
 and `err`. Both frontends now pass the bindings through untouched; the author
-writes `item()`, `i()`, `err()` as in JSX. A destructuring pattern where Solid
+writes `item()`, `i()`, `err()` as in JSX. A destructuring pattern where Nova
 passes an accessor is rejected at semantic lowering with a shared diagnostic.
 
 ### Stage 2 findings (Babel frontend implementation)
@@ -131,7 +131,7 @@ passes an accessor is rejected at semantic lowering with a shared diagnostic.
   destructuring pattern in the item position of a non-default `@for` and in
   the `@catch` error position with a fixed message shared byte-for-byte with
   the Rust frontend, and still rejects authored `&{}` / `&[]` before
-  desugaring. There is no lazy lowering step on the Solid target.
+  desugaring. There is no lazy lowering step on the Nova target.
 - **Dynamic tags lower to the `Dynamic` builtIn** (`<Dynamic component={expr}
 …>`), not `@tsrx/solid`'s hoisted `dynamic()` factory — semantically
   equivalent (web's `Dynamic` wraps `dynamic()`), uniform with the other
@@ -159,7 +159,7 @@ lowering**:
    TSRX source — the only TSRX grammar authority on the Rust side; its
    diagnostics surface as-is; unsupported syntax fails closed.
 2. `semantic.rs` lowers the parser-interchange `FlatTape` into
-   `SolidTsrxModule`: typed code blocks, if chains, for loops (including
+   `NovaTsrxModule`: typed code blocks, if chains, for loops (including
    computed callback mode), switches, and try/pending/catch clauses with
    authored UTF-8 spans. It structurally validates required fields and records
    typed dynamic, style, raw-script, and shorthand sites. It rejects authored
@@ -168,16 +168,16 @@ lowering**:
    `FlatTape` itself is not the compiler IR.
 3. `leaf.rs` asks `tsrx_syntax` for a legal parser scaffold and parses it once
    with crates.io oxc 0.144. The scaffold is only a carrier for authored
-   JavaScript, TypeScript, and JSX leaves; it is not a Solid-JSX desugaring and
+   JavaScript, TypeScript, and JSX leaves; it is not a Nova-JSX desugaring and
    is never reparsed.
-4. `lower.rs` consumes `SolidTsrxModule`, clones authored leaves with rebased
+4. `lower.rs` consumes `NovaTsrxModule`, clones authored leaves with rebased
    UTF-8 spans, and constructs code blocks, controls, dynamic elements,
    shorthand attributes, raw scripts, and scoped-style edits directly with
    `AstBuilder`. Every parser scaffold must be consumed before the program can
    enter the shared compiler.
 5. Nothing is rewritten after the lowering: callback bindings are the
    authored identifiers. `spans.rs` only clears generated (or, without source
-   maps, all) spans. No generated Solid-JSX text is parsed.
+   maps, all) spans. No generated Nova-JSX text is parsed.
 6. Native source maps use authored spans on cloned leaves. Generated-only
    nodes are unspanned, so mappings cannot bleed across compiler-created
    structure.
@@ -188,7 +188,7 @@ lowering**:
    come from typed parser sites. Rust ranges remain authored UTF-8 bytes; the
    N-API adapter converts them to JavaScript UTF-16 string offsets.
 
-`SolidTsrxModule` is internal compiler architecture, not a stable exported
+`NovaTsrxModule` is internal compiler architecture, not a stable exported
 `Node` API. This stage deliberately avoids both a second JavaScript semantic
 implementation and a runtime dependency on `@tsrx/core` or `@tsrx/solid`.
 
@@ -215,7 +215,7 @@ parser remain intentionally scoped to the public type-checking/tooling path.
 
 - **Lazy `&` patterns:** TSRX removed the sigil from the language
   ([Removing lazy destructuring](https://tsrx.dev/blog/removing-lazy-destructuring)).
-  The pinned parsers here still recognize it; the Solid target rejects it
+  The pinned parsers here still recognize it; the Nova target rejects it
   and does not carry a lowering.
 - **Expression-position statement containers:** the v0.6.0 parser gap was
   fixed in [tsrx-org/oxc#34](https://github.com/tsrx-org/oxc/pull/34).
@@ -231,7 +231,7 @@ parser remain intentionally scoped to the public type-checking/tooling path.
    paths are untouched.
 2. Parse with the foreign parser (`@tsrx/core` / `oxc-tsrx`).
 3. Babel desugars on its ESTree path. The Rust frontend lowers FlatTape into
-   `SolidTsrxModule`, loads authored standard-language leaves once, and lowers
+   `NovaTsrxModule`, loads authored standard-language leaves once, and lowers
    TSRX constructs directly into `oxc_ast::Program`.
 4. Existing shared lowering (`shared/` + `dom`/`ssr`/`universal`) runs
    unchanged; builtIns handling picks up `Show`/`For`/`Switch`/`Match`/

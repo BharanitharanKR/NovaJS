@@ -16,7 +16,7 @@ import {
   serverRouteComponent,
   type RouteParams,
   type ServerRouteArgs
-} from "@solidjs/router";
+} from "@novajs/router";
 import { format } from "date-fns";
 import * as db from "~/server/db";
 import EditButton from "~/components/EditButton";

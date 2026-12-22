@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  *
  * #4936: a `<Show>` whose `when` is a prop and whose callback renders the
@@ -10,8 +10,8 @@
  * component under a callback, so the child is made once, by `when`'s read.
  */
 import { describe, expect, test } from "vitest";
-import { createSignal, flush, Show } from "solid-js";
-import { render } from "@solidjs/web";
+import { createSignal, flush, Show } from "nova-js";
+import { render } from "@novajs/web";
 
 describe("#4936: a prop `when` read by a Show callback", () => {
   test("a JSX child is made once and is the node rendered", () => {

@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 // Frames consume `live` (Stage 8, slice B3): the document's answer for a
@@ -7,7 +7,7 @@
 // client indexes the page's boundaries once per module instance (extended
 // only by reveals), so this page must be the module's first.
 import { beforeAll, describe, expect, test } from "vitest";
-import { createRoot, Loading } from "solid-js";
+import { createRoot, Loading } from "nova-js";
 import { dynamic } from "../src/index.js";
 import { installServerComponents } from "../frames/src/client.js";
 import { prepareTier } from "../frames/src/frame-client.js";
@@ -37,9 +37,9 @@ describe("frames consume live: the document's answer outside a hydration scope",
     const FID = "frames-live/showing";
     const container = document.createElement("div");
     container.innerHTML =
-      `<solid-frame data-fid="${FID}" style="display:contents">` +
+      `<nova-frame data-fid="${FID}" style="display:contents">` +
       articleHtml("document") +
-      "</solid-frame>";
+      "</nova-frame>";
     document.body.appendChild(container);
     (globalThis as any)._$HY = { events: [], completed: new WeakSet(), r: {}, fe() {}, done: true };
     const { host } = makeHost();
@@ -65,8 +65,8 @@ describe("frames consume live: the document's answer outside a hydration scope",
     await pump();
     // Adopted: the document's element (where the server put it) is the
     // mount's, with its markup; the reader is not on its fallback.
-    const frameEl = container.querySelector(`solid-frame[data-fid="${FID}"]`)!;
-    expect(container.querySelectorAll("solid-frame").length).toBe(1);
+    const frameEl = container.querySelector(`nova-frame[data-fid="${FID}"]`)!;
+    expect(container.querySelectorAll("nova-frame").length).toBe(1);
     expect(container.querySelector("h1")!.textContent).toBe("document");
     const h1 = container.querySelector("h1")!;
     expect(div.textContent).not.toContain("shell-fallback");
@@ -80,7 +80,7 @@ describe("frames consume live: the document's answer outside a hydration scope",
     held[0].send({ type: "start", id: address, version: 1 });
     held[0].send({ type: "html", id: address, version: 1, html: articleHtml("live") });
     await until(() => container.querySelector("h1")!.textContent === "live");
-    expect(container.querySelector("solid-frame")).toBe(frameEl);
+    expect(container.querySelector("nova-frame")).toBe(frameEl);
     expect(container.querySelector("h1")).toBe(h1);
     expect(mounts).toBe(1);
     expect(div.textContent).not.toContain("shell-fallback");

@@ -8,7 +8,7 @@ import replace from "@rollup/plugin-replace";
 // fires on the first Serialized body, never at module scope — JSON-fast-path
 // responses skip the codec entirely). These single-file outputs can't
 // code-split, so the dynamic import resolves to the public
-// `@solidjs/web/serialization` entry instead: the app's bundler splits the
+// `@novajs/web/serialization` entry instead: the app's bundler splits the
 // package boundary into a lazy chunk, and the codec instance is the SAME
 // module custom plugins are authored against (the entry exists for exactly
 // that identity guarantee). Dynamic imports only — the serialization entry's
@@ -18,13 +18,13 @@ const externalizeLazySerializer = {
   name: "externalize-lazy-serializer",
   resolveDynamicImport(specifier) {
     if (typeof specifier === "string" && /[\\/]serializer\.js$/.test(specifier)) {
-      return { id: "@solidjs/web/serialization", external: true };
+      return { id: "@novajs/web/serialization", external: true };
     }
     // The decode half (deserializeStream, frames data tables): reading a
     // payload never needs the encode machinery, so those late-loads resolve
     // to the decode-only entry (~6.5 vs ~13 kB gz).
     if (typeof specifier === "string" && /[\\/]serializer-decode\.js$/.test(specifier)) {
-      return { id: "@solidjs/web/serialization/decode", external: true };
+      return { id: "@novajs/web/serialization/decode", external: true };
     }
     return null;
   }
@@ -48,16 +48,16 @@ const plugins = [
   })
 ];
 
-// Two literals, three tiers (mirrors solid-js and @solidjs/signals):
-//   dev      "_SOLID_DEV_" true   "_SOLID_OBSERVE_" true   (*.dev.*)
-//   observe  "_SOLID_DEV_" false  "_SOLID_OBSERVE_" true   (*.observe.*)
+// Two literals, three tiers (mirrors nova-js and @novajs/signals):
+//   dev      "_NOVA_DEV_" true   "_NOVA_OBSERVE_" true   (*.dev.*)
+//   observe  "_NOVA_DEV_" false  "_NOVA_OBSERVE_" true   (*.observe.*)
 //   prod     both false                                    (default)
 // Every build replaces both; an unreplaced literal is truthy and takes the
 // dev branch in production (#2982).
 const replaceFlags = (isDev, isObserve) =>
   replace({
-    '"_SOLID_DEV_"': isDev,
-    '"_SOLID_OBSERVE_"': isObserve,
+    '"_NOVA_DEV_"': isDev,
+    '"_NOVA_OBSERVE_"': isObserve,
     preventAssignment: true,
     delimiters: ["", ""]
   });
@@ -85,7 +85,7 @@ const externalizeSharedTransport = {
     // read the one instance the loop wrote.
     if (!importer || !/[\\/](frame-transport|wire-tier)\.(js|ts)$/.test(importer)) return null;
     if (source === "../../server-functions/src/shared.js" || source === "../../src/response.js") {
-      return { id: "@solidjs/web/server-functions/client", external: true };
+      return { id: "@novajs/web/server-functions/client", external: true };
     }
     return null;
   }
@@ -103,15 +103,15 @@ const externalizeSharedClient = {
   resolveId(source, importer) {
     if (!importer || !/[\\/]rich-args\.(js|ts)$/.test(importer)) return null;
     if (source === "./client.js" || source === "./shared.js") {
-      return { id: "@solidjs/web/server-functions/client", external: true };
+      return { id: "@novajs/web/server-functions/client", external: true };
     }
     return null;
   }
 };
 
 // The frames TIER entries (`frames/src/trace-tier.ts` →
-// `@solidjs/web/frames/trace`, `frames/src/regions-tier.ts` →
-// `@solidjs/web/frames/regions`; loaded by the frames client through
+// `@novajs/web/frames/trace`, `frames/src/regions-tier.ts` →
+// `@novajs/web/frames/regions`; loaded by the frames client through
 // `prepareTier(name)`) wire themselves into the eager frames client: the
 // traces tier sets the shared host's `revive` (`getFrameHost()`) at install,
 // the regions tier binds frames (`createFrame`) the parent frame's host
@@ -127,7 +127,7 @@ const externalizeFramesClient = {
   name: "externalize-frames-client",
   resolveId(source, importer) {
     if (!importer || !/[\\/](trace|regions|wire)-tier\.(js|ts)$/.test(importer)) return null;
-    if (source === "./client.js") return { id: "@solidjs/web/frames", external: true };
+    if (source === "./client.js") return { id: "@novajs/web/frames", external: true };
     return null;
   }
 };
@@ -145,7 +145,7 @@ const externalizeFramesClient = {
 //   - its shared wire layer (framing, addressing, the streaming codec
 //     entry) — same instance as the handler's by the same reasoning;
 //   - the SSR runtime itself: compiled SSR output renders through
-//     `@solidjs/web` (`ssr`, the owner tree, `ssrSelect` / `ssrOption`), and
+//     `@novajs/web` (`ssr`, the owner tree, `ssrSelect` / `ssrOption`), and
 //     a bundled copy kept its own module state — `<select value>` inside a
 //     server component once streamed unresolved that way.
 //
@@ -165,10 +165,10 @@ const externalizeFramesServerRuntime = {
       source === "../../server-functions/src/server.js" ||
       source === "../../server-functions/src/shared.js"
     ) {
-      return { id: "@solidjs/web/server-functions/server", external: true };
+      return { id: "@novajs/web/server-functions/server", external: true };
     }
     if (source === "../../src/server.js" || source === "../../src/response.js") {
-      return { id: "@solidjs/web", external: true };
+      return { id: "@novajs/web", external: true };
     }
     return null;
   }
@@ -195,7 +195,7 @@ export default [
   {
     input: "src/index.ts",
     output: { file: "dist/web.js", format: "es" },
-    external: ["solid-js", "solid-js/internal"],
+    external: ["nova-js", "nova-js/internal"],
     plugins: [replaceDev(false)].concat(plugins)
   },
   {
@@ -207,13 +207,13 @@ export default [
     // and falls through to prod under `observe`.
     input: "src/index.ts",
     output: { file: "dist/web.observe.js", format: "es" },
-    external: ["solid-js", "solid-js/internal"],
+    external: ["nova-js", "nova-js/internal"],
     plugins: [replaceFlags(false, true)].concat(plugins)
   },
   {
     // Prod server build — the default node/worker/deno artifact for the main
-    // entry. `_SOLID_DEV_` must strip to false here: without the replace, babel
-    // constant-folds the truthy "_SOLID_DEV_" string literal and the artifact
+    // entry. `_NOVA_DEV_` must strip to false here: without the replace, babel
+    // constant-folds the truthy "_NOVA_DEV_" string literal and the artifact
     // permanently takes the DEV branch of every gate — most damaging the
     // committed-stub header guard, which is spec'd to throw in dev but
     // console.error + no-op in prod, so the shipped bundle turned a late
@@ -222,13 +222,13 @@ export default [
     // scan can't catch this: the folding erases the marker either way).
     input: "src/index.server.ts",
     output: { file: "dist/server.js", format: "es" },
-    external: ["solid-js", "solid-js/internal", "stream", "seroval", "seroval-plugins/web"],
+    external: ["nova-js", "nova-js/internal", "stream", "seroval", "seroval-plugins/web"],
     plugins: [replaceDev(false)].concat(plugins)
   },
   {
     // Dev server build (`development` condition nested under node/worker/deno
     // in package.json — nested because top-level `node` would match first).
-    // Until this existed the 26 `_SOLID_DEV_` gates in src/server.ts (head and
+    // Until this existed the 26 `_NOVA_DEV_` gates in src/server.ts (head and
     // preload descriptor validation, useHead warnings, the late-header throw)
     // were stripped from the only server artifact and never ran outside the
     // test suite. Same shape as server-functions/dist/server.dev below.
@@ -236,45 +236,45 @@ export default [
     // artifact must THROW on a late header write where prod reports and drops.
     input: "src/index.server.ts",
     output: { file: "dist/server.dev.js", format: "es" },
-    external: ["solid-js", "solid-js/internal", "stream", "seroval", "seroval-plugins/web"],
+    external: ["nova-js", "nova-js/internal", "stream", "seroval", "seroval-plugins/web"],
     plugins: [replaceDev(true)].concat(plugins)
   },
   {
     // Observe server build (`observe` condition nested under node/worker/deno
     // like `development`): the server observe surface — `OBSERVE.server`
     // population in src/server-observe.ts — survives at production speed
-    // while every `_SOLID_DEV_` check folds out. Pairs with solid-js's
+    // while every `_NOVA_DEV_` check folds out. Pairs with nova-js's
     // dist/server.observe.* so `OBSERVE` is one live object across the hop.
     input: "src/index.server.ts",
     output: { file: "dist/server.observe.js", format: "es" },
-    external: ["solid-js", "solid-js/internal", "stream", "seroval", "seroval-plugins/web"],
+    external: ["nova-js", "nova-js/internal", "stream", "seroval", "seroval-plugins/web"],
     plugins: [replaceFlags(false, true)].concat(plugins)
   },
   {
     input: "src/index.ts",
     output: { file: "dist/web.dev.js", format: "es" },
-    external: ["solid-js", "solid-js/internal"],
+    external: ["nova-js", "nova-js/internal"],
     plugins: [replaceDev(true)].concat(plugins)
   },
   {
     input: "storage/src/index.ts",
     output: { file: "storage/dist/storage.js", format: "es" },
-    external: ["@solidjs/web"],
+    external: ["@novajs/web"],
     plugins
   },
-  // @solidjs/web/performance-tracks — the Chrome Performance panel adapter
+  // @novajs/web/performance-tracks — the Chrome Performance panel adapter
   // over the attribution engine's records. Three tiers like the main entry:
   // the prod artifact folds to `enablePerformanceTracks = () => noop` behind
-  // `"_SOLID_OBSERVE_"` (the engine it would subscribe to is inert there),
+  // `"_NOVA_OBSERVE_"` (the engine it would subscribe to is inert there),
   // observe paints with `console.timeStamp`, dev adds the rich
-  // `performance.measure` tooltips by default. `solid-js/attribution` stays
+  // `performance.measure` tooltips by default. `nova-js/attribution` stays
   // external so the adapter subscribes to the ONE engine the app's build
   // resolved (dev/observe real, prod inert) — a bundled copy would be a
   // second engine hearing nothing.
   {
     input: "performance-tracks/src/index.ts",
     output: { file: "performance-tracks/dist/performance-tracks.js", format: "es" },
-    external: ["solid-js", "solid-js/attribution", "@solidjs/web"],
+    external: ["nova-js", "nova-js/attribution", "@novajs/web"],
     // Once the body has folded, the externals are unused; both are
     // `sideEffects: false` packages, so the bare imports go too and the
     // prod artifact is the no-op alone.
@@ -284,13 +284,13 @@ export default [
   {
     input: "performance-tracks/src/index.ts",
     output: { file: "performance-tracks/dist/performance-tracks.observe.js", format: "es" },
-    external: ["solid-js", "solid-js/attribution", "@solidjs/web"],
+    external: ["nova-js", "nova-js/attribution", "@novajs/web"],
     plugins: [replaceFlags(false, true)].concat(plugins)
   },
   {
     input: "performance-tracks/src/index.ts",
     output: { file: "performance-tracks/dist/performance-tracks.dev.js", format: "es" },
-    external: ["solid-js", "solid-js/attribution", "@solidjs/web"],
+    external: ["nova-js", "nova-js/attribution", "@novajs/web"],
     plugins: [replaceDev(true)].concat(plugins)
   },
   {
@@ -309,7 +309,7 @@ export default [
     external: ["seroval", "seroval-plugins/web"],
     plugins
   },
-  // @solidjs/web/server-functions client — the wire layer, three tiers like
+  // @novajs/web/server-functions client — the wire layer, three tiers like
   // the main entry: the `"call"` record's emitter (src/observe.ts) survives
   // in the observe and dev artifacts and folds out of prod. The literal
   // must be replaced in every build — unreplaced it is a truthy string and
@@ -317,19 +317,19 @@ export default [
   {
     input: "server-functions/src/client.ts",
     output: { file: "server-functions/dist/client.js", format: "es" },
-    external: ["solid-js/internal", "seroval", "seroval-plugins/web"],
+    external: ["nova-js/internal", "seroval", "seroval-plugins/web"],
     plugins: [replaceDev(false)].concat(plugins)
   },
   {
     input: "server-functions/src/client.ts",
     output: { file: "server-functions/dist/client.observe.js", format: "es" },
-    external: ["solid-js/internal", "seroval", "seroval-plugins/web"],
+    external: ["nova-js/internal", "seroval", "seroval-plugins/web"],
     plugins: [replaceFlags(false, true)].concat(plugins)
   },
   {
     input: "server-functions/src/client.ts",
     output: { file: "server-functions/dist/client.dev.js", format: "es" },
-    external: ["solid-js/internal", "seroval", "seroval-plugins/web"],
+    external: ["nova-js/internal", "seroval", "seroval-plugins/web"],
     plugins: [replaceDev(true)].concat(plugins)
   },
   {
@@ -339,17 +339,17 @@ export default [
     // and pulls the serializer write half through the shared instance.
     input: "server-functions/src/rich-args.ts",
     output: { file: "server-functions/dist/rich-args.js", format: "es" },
-    external: ["@solidjs/web/server-functions/client", "seroval", "seroval-plugins/web"],
+    external: ["@novajs/web/server-functions/client", "seroval", "seroval-plugins/web"],
     plugins: [externalizeSharedClient].concat(plugins)
   },
   {
-    // Prod build: `_SOLID_DEV_` strips to false, which is what gates the
+    // Prod build: `_NOVA_DEV_` strips to false, which is what gates the
     // handler's error sanitization (plain thrown server-function errors
     // become a generic Error) and its dev-only diagnostic bodies. This is
     // the default resolution — plain node, production bundles.
     input: "server-functions/src/server.ts",
     output: { file: "server-functions/dist/server.js", format: "es" },
-    external: ["solid-js", "solid-js/internal", "seroval", "seroval-plugins/web"],
+    external: ["nova-js", "nova-js/internal", "seroval", "seroval-plugins/web"],
     plugins: [replaceDev(false)].concat(plugins)
   },
   {
@@ -359,7 +359,7 @@ export default [
     // mirroring the frames client's dev/prod split.
     input: "server-functions/src/server.ts",
     output: { file: "server-functions/dist/server.dev.js", format: "es" },
-    external: ["solid-js", "solid-js/internal", "seroval", "seroval-plugins/web"],
+    external: ["nova-js", "nova-js/internal", "seroval", "seroval-plugins/web"],
     plugins: [replaceDev(true)].concat(plugins)
   },
   {
@@ -369,17 +369,17 @@ export default [
     // under node/worker/deno, exactly like `development`.
     input: "server-functions/src/server.ts",
     output: { file: "server-functions/dist/server.observe.js", format: "es" },
-    external: ["solid-js", "solid-js/internal", "seroval", "seroval-plugins/web"],
+    external: ["nova-js", "nova-js/internal", "seroval", "seroval-plugins/web"],
     plugins: [replaceFlags(false, true)].concat(plugins)
   },
-  // @solidjs/web/frames — the server-component transport. The client half
+  // @novajs/web/frames — the server-component transport. The client half
   // bundles the frame runtime (store/morph/host/transport; frame-client is
   // importless by design — cross-bundle seams like the element-claim
   // registry and the FRAME brand ride registered symbols, so this copy and
   // dist/web.js agree by construction). The server-function CLIENT is the
   // exception: it carries the transport config as module state, so it must
   // stay external — the dist imports the same built instance the compiled
-  // reference proxies call through (`@solidjs/web/server-functions`, client
+  // reference proxies call through (`@novajs/web/server-functions`, client
   // half). Bundling a private copy breaks instance identity AND lets rollup
   // tree-shake the `configureServerFunctionsClient` call away (this entry
   // never calls the copy's readers, so the config write looks
@@ -392,36 +392,36 @@ export default [
     input: "frames/src/client.ts",
     output: { file: "frames/dist/client.js", format: "es" },
     external: [
-      "solid-js",
-      "solid-js/internal",
-      "@solidjs/web",
+      "nova-js",
+      "nova-js/internal",
+      "@novajs/web",
       "seroval",
       "seroval-plugins/web",
-      "@solidjs/web/server-functions/client",
+      "@novajs/web/server-functions/client",
       // Lazily imported (`prepareData`): the codec loads only when a `data`
       // chunk actually arrives, so the frames client ships seroval-free.
-      "@solidjs/web/serialization/decode",
+      "@novajs/web/serialization/decode",
       // Lazily imported (`tierLoaders.trace`, through `prepareTier`): the
-      // traces tier — solid's container-trace materializer (the store
+      // traces tier — nova's container-trace materializer (the store
       // engine's one edge into a server-component page) and the plugin's
       // client half — loads behind the server's announcement or the first
       // adopt-time record whose args carry a trace. Its own entry below.
-      "@solidjs/web/frames/trace",
+      "@novajs/web/frames/trace",
       // Lazily imported (`tierLoaders.regions`): the regions tier — nested
       // server-content regions (`{$frame}` args) — loads behind the
       // server's announcement or the first record naming a region. Its own
       // entry below.
-      "@solidjs/web/frames/regions",
+      "@novajs/web/frames/regions",
       // Lazily imported (`tierLoaders.assets`): the assets tier — the head
       // mirror a segment's assets record drives. Its own entry below.
-      "@solidjs/web/frames/assets",
+      "@novajs/web/frames/assets",
       // Lazily imported (`tierLoaders.wire`): the live wire tier — a
       // `live()` loop's connection (join / open / supersede, the SSE
       // reader, the lifetime told to the loop, the have-list ledger and the
       // resume request). Its own entry below.
-      "@solidjs/web/frames/wire"
+      "@novajs/web/frames/wire"
     ],
-    // Prod build: strip `_SOLID_DEV_` like the main `dist/web.js` entry, so the
+    // Prod build: strip `_NOVA_DEV_` like the main `dist/web.js` entry, so the
     // frame runtime's dev checks/warnings (marker-integrity diagnostics) do
     // not ship. The dev build below keeps them, selected via the `frames`
     // export's `development` condition — mirroring `web.js`/`dev.js`.
@@ -436,16 +436,16 @@ export default [
     input: "frames/src/client.ts",
     output: { file: "frames/dist/client.observe.js", format: "es" },
     external: [
-      "solid-js",
-      "@solidjs/web",
+      "nova-js",
+      "@novajs/web",
       "seroval",
       "seroval-plugins/web",
-      "@solidjs/web/server-functions/client",
-      "@solidjs/web/serialization/decode",
-      "@solidjs/web/frames/trace",
-      "@solidjs/web/frames/regions",
-      "@solidjs/web/frames/assets",
-      "@solidjs/web/frames/wire"
+      "@novajs/web/server-functions/client",
+      "@novajs/web/serialization/decode",
+      "@novajs/web/frames/trace",
+      "@novajs/web/frames/regions",
+      "@novajs/web/frames/assets",
+      "@novajs/web/frames/wire"
     ],
     plugins: [replaceFlags(false, true), externalizeSharedTransport]
       .concat(plugins)
@@ -453,49 +453,49 @@ export default [
   },
   {
     // Dev build (`development` export condition): keeps the frame runtime's
-    // `_SOLID_DEV_` diagnostics for marker-corruption / CDN-strip debugging.
+    // `_NOVA_DEV_` diagnostics for marker-corruption / CDN-strip debugging.
     input: "frames/src/client.ts",
     output: { file: "frames/dist/client.dev.js", format: "es" },
     external: [
-      "solid-js",
-      "solid-js/internal",
-      "@solidjs/web",
+      "nova-js",
+      "nova-js/internal",
+      "@novajs/web",
       "seroval",
       "seroval-plugins/web",
-      "@solidjs/web/server-functions/client",
-      "@solidjs/web/serialization/decode",
-      "@solidjs/web/frames/trace",
-      "@solidjs/web/frames/regions",
-      "@solidjs/web/frames/assets",
-      "@solidjs/web/frames/wire"
+      "@novajs/web/server-functions/client",
+      "@novajs/web/serialization/decode",
+      "@novajs/web/frames/trace",
+      "@novajs/web/frames/regions",
+      "@novajs/web/frames/assets",
+      "@novajs/web/frames/wire"
     ],
     plugins: [replaceDev(true), externalizeSharedTransport]
       .concat(plugins)
       .concat(assertFramesClientTransport)
   },
   {
-    // The traces tier (`@solidjs/web/frames/trace`, frames/src/trace-tier.ts):
+    // The traces tier (`@novajs/web/frames/trace`, frames/src/trace-tier.ts):
     // the container tier's client half as a lazy chunk the frames client
     // loads through `prepareTier("trace")`. Bundles the plugin's client half
     // (frame-container-plugin.js: the shared hook state, the memo, the
-    // marker test, the revive walk); solid's materializer stays the external
-    // `solid-js/internal/container-trace` entry so the app's bundler can
+    // marker test, the revive walk); nova's materializer stays the external
+    // `nova-js/internal/container-trace` entry so the app's bundler can
     // give the store engine to this chunk (bundled here it would be a second
     // engine). The eager client entry is external by instance (see
-    // externalizeFramesClient). No `_SOLID_DEV_` gates of its own, so one
+    // externalizeFramesClient). No `_NOVA_DEV_` gates of its own, so one
     // build serves every condition.
     input: "frames/src/trace-tier.ts",
     output: { file: "frames/dist/trace.js", format: "es" },
     external: [
-      "solid-js",
-      "solid-js/internal",
-      "solid-js/internal/container-trace",
-      "@solidjs/web"
+      "nova-js",
+      "nova-js/internal",
+      "nova-js/internal/container-trace",
+      "@novajs/web"
     ],
     plugins: [externalizeFramesClient].concat(plugins)
   },
   {
-    // The regions tier (`@solidjs/web/frames/regions`, frames/src/regions-tier.ts):
+    // The regions tier (`@novajs/web/frames/regions`, frames/src/regions-tier.ts):
     // nested server-content regions as a lazy chunk the frames client loads
     // through `prepareTier("regions")` — the per-frame region cache,
     // discovery in an adopted interior, the `{$frame}` arm of arg
@@ -504,27 +504,27 @@ export default [
     // (`eachInRange`, `makeFrameElement`, `isFrameElement`); the eager
     // client entry is external by instance (see externalizeFramesClient) —
     // `createFrame` must be the runtime the app's host routes to. No
-    // `_SOLID_DEV_` gates of its own, so one build serves every condition.
+    // `_NOVA_DEV_` gates of its own, so one build serves every condition.
     input: "frames/src/regions-tier.ts",
     output: { file: "frames/dist/regions.js", format: "es" },
-    external: ["solid-js", "solid-js/internal", "@solidjs/web"],
+    external: ["nova-js", "nova-js/internal", "@novajs/web"],
     plugins: [externalizeFramesClient].concat(plugins)
   },
   {
-    // The assets tier (`@solidjs/web/frames/assets`, frames/src/assets-tier.ts):
+    // The assets tier (`@novajs/web/frames/assets`, frames/src/assets-tier.ts):
     // the head mirror a segment's assets record drives — the stylesheet
     // gate, module / typed preloads, inline styles — as a lazy chunk the
     // frames client loads through `prepareTier("assets")` (plan step C5).
     // Import-free (its one import is a type), so nothing is external and no
     // instance seam applies: the module's exports are the dispatch the
     // eager client calls off the resident stamp, with the frame handed in.
-    // No `_SOLID_DEV_` gates of its own, so one build serves every condition.
+    // No `_NOVA_DEV_` gates of its own, so one build serves every condition.
     input: "frames/src/assets-tier.ts",
     output: { file: "frames/dist/assets.js", format: "es" },
     plugins
   },
   {
-    // The live wire tier (`@solidjs/web/frames/wire`, frames/src/wire-tier.ts):
+    // The live wire tier (`@novajs/web/frames/wire`, frames/src/wire-tier.ts):
     // what a `live()` loop's connection needs of the frames transport — the
     // per-address connection (join / open / supersede), the SSE reader
     // selection and the connection's lifetime told to the loop, the
@@ -539,16 +539,16 @@ export default [
     // (externalizeSharedTransport — the loop's `LIVE_WIRE` slot, the
     // `ChunkReader`, `frameAddress`, `isEventStream`; one instance). Its
     // two literals from frame-transport.ts (the have-list header name and
-    // budget) bundle as its own copy. No `_SOLID_DEV_` gates of its own, so
+    // budget) bundle as its own copy. No `_NOVA_DEV_` gates of its own, so
     // one build serves every condition.
     input: "frames/src/wire-tier.ts",
     output: { file: "frames/dist/wire.js", format: "es" },
-    external: ["solid-js", "solid-js/internal", "@solidjs/web"],
+    external: ["nova-js", "nova-js/internal", "@novajs/web"],
     plugins: [externalizeFramesClient, externalizeSharedTransport].concat(plugins)
   },
   {
     // Prod build, like the main server entry above: the sink's own
-    // `_SOLID_DEV_` gates (and the bundled observe emitters') must strip —
+    // `_NOVA_DEV_` gates (and the bundled observe emitters') must strip —
     // without the replace babel folds the truthy literal into the dev branch,
     // the same build-mode bug as #2982. The SSR runtime and the
     // server-function runtime come from the external entries, whose tier the
@@ -556,31 +556,31 @@ export default [
     input: "frames/src/server.ts",
     output: { file: "frames/dist/server.js", format: "es" },
     external: [
-      "solid-js",
-      "solid-js/internal",
+      "nova-js",
+      "nova-js/internal",
       "stream",
       "seroval",
       "seroval-plugins/web",
-      "@solidjs/web",
-      "@solidjs/web/server-functions/server"
+      "@novajs/web",
+      "@novajs/web/server-functions/server"
     ],
     plugins: [replaceDev(false), externalizeFramesServerRuntime].concat(plugins)
   },
   {
     // Dev server build for frames (`development` nested under node/worker/deno
     // in the `./frames` export and the `./frames/server` subpath). The dev
-    // SSR runtime arrives through `@solidjs/web` under the same condition
+    // SSR runtime arrives through `@novajs/web` under the same condition
     // (dist/server.dev.js); this artifact keeps the sink's own gates live.
     input: "frames/src/server.ts",
     output: { file: "frames/dist/server.dev.js", format: "es" },
     external: [
-      "solid-js",
-      "solid-js/internal",
+      "nova-js",
+      "nova-js/internal",
       "stream",
       "seroval",
       "seroval-plugins/web",
-      "@solidjs/web",
-      "@solidjs/web/server-functions/server"
+      "@novajs/web",
+      "@novajs/web/server-functions/server"
     ],
     plugins: [replaceDev(true), externalizeFramesServerRuntime].concat(plugins)
   },
@@ -592,13 +592,13 @@ export default [
     input: "frames/src/server.ts",
     output: { file: "frames/dist/server.observe.js", format: "es" },
     external: [
-      "solid-js",
-      "solid-js/internal",
+      "nova-js",
+      "nova-js/internal",
       "stream",
       "seroval",
       "seroval-plugins/web",
-      "@solidjs/web",
-      "@solidjs/web/server-functions/server"
+      "@novajs/web",
+      "@novajs/web/server-functions/server"
     ],
     plugins: [replaceFlags(false, true), externalizeFramesServerRuntime].concat(plugins)
   }

@@ -1,6 +1,6 @@
 // Minimal repro: `isPending` defers superseded-flight teardown.
 //
-// When a memo's async-iterable flight is superseded, Solid normally closes
+// When a memo's async-iterable flight is superseded, Nova normally closes
 // the stale iterator (`it.return()`) immediately at recompute — verified here
 // with a plain reader, with a fresh-mounted reader, and with a reader under
 // `createLoadingBoundary` using `latest`. But adding a single

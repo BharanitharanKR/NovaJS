@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  *
  * `lazy()`'s `preload()` and `moduleUrl` × concurrent renders. Both are
  * called outside the component's own render — a router warming a route, a
@@ -14,8 +14,8 @@
  * the render that resolved it.
  */
 import { describe, expect, test } from "vitest";
-import { renderToStream, renderToString } from "@solidjs/web";
-import { createMemo, getOwner, lazy, runWithOwner, type Owner } from "solid-js";
+import { renderToStream, renderToString } from "@novajs/web";
+import { createMemo, getOwner, lazy, runWithOwner, type Owner } from "nova-js";
 
 function delay(ms: number) {
   return new Promise(r => setTimeout(r, ms));

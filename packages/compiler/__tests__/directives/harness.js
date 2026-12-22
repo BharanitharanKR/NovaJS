@@ -22,7 +22,7 @@ const babel = createRequire(path.join(babelPkgDir, "package.json"))("@babel/core
 
 // The compiler is pointed at the frozen runtime ABI:
 // registerServerReference / createServerReference from a configurable module.
-const RUNTIME = "@solidjs/web/server-functions";
+const RUNTIME = "@novajs/web/server-functions";
 const ROOT = "/project";
 const DIRECTIVE = "use server";
 

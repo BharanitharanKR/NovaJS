@@ -2,7 +2,7 @@
  * #3662 — signals-level reduction of the playground: two overlapping
  * optimistic actions move separate cards into the same filtered keyed
  * `mapArray`; each row carries a nested computation (the <Show> stand-in),
- * and the "DOM" is @solidjs/web's `insert` shape — an OUTER render effect
+ * and the "DOM" is @novajs/web's `insert` shape — an OUTER render effect
  * tracking the list that builds an INNER, `schedule: true` effect inside its
  * compute to unwrap the rows' accessors and publish the frame.
  *

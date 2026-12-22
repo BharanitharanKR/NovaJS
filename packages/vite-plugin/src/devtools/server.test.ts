@@ -1,7 +1,7 @@
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'fs';
 import { tmpdir } from 'os';
 import path from 'path';
-import { configureServerErrors, reportRequestFailure } from '@solidjs/web';
+import { configureServerErrors, reportRequestFailure } from '@novajs/web';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { devtoolsConnectCode, devtoolsMountModuleCode } from './index.js';
 import {
@@ -62,12 +62,12 @@ describe('readPackageVersion', () => {
   it('finds a package installed above the root', () => {
     const workspace = makeDirectory();
     writeFile(
-      path.join(workspace, 'node_modules/solid-js/package.json'),
+      path.join(workspace, 'node_modules/nova-js/package.json'),
       JSON.stringify({ version: '2.0.0' }),
     );
     const root = path.join(workspace, 'apps/site');
     mkdirSync(root, { recursive: true });
-    expect(readPackageVersion(root, 'solid-js')).toBe('2.0.0');
+    expect(readPackageVersion(root, 'nova-js')).toBe('2.0.0');
     expect(readPackageVersion(root, 'vite')).toBeUndefined();
   });
 });
@@ -175,9 +175,9 @@ describe('listenToServerErrors', () => {
 describe('devtoolsConnectCode', () => {
   it('connects only when the devtools release has connectDevServer', () => {
     const code = devtoolsConnectCode().join('\n');
-    expect(code).toContain(`import * as __solidDevtools from '@solidjs/start-devtools';`);
-    expect(code).toContain(`typeof __solidDevtools.connectDevServer === 'function'`);
-    expect(code).toContain('__solidDevtools.connectDevServer(import.meta.hot)');
+    expect(code).toContain(`import * as __novaDevtools from '@solidjs/start-devtools';`);
+    expect(code).toContain(`typeof __novaDevtools.connectDevServer === 'function'`);
+    expect(code).toContain('__novaDevtools.connectDevServer(import.meta.hot)');
   });
 
   it('connects before the mount module mounts the toolbar', () => {

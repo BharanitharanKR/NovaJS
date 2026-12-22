@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  *
  * Server half of #3889. Renders one server-component factory at two sites
  * and writes the artifact the hydration spec replays.
@@ -8,7 +8,7 @@ import { describe, expect, test } from "vitest";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { renderToStream } from "@solidjs/web";
+import { renderToStream } from "@novajs/web";
 import { frameTransformDirectResult, ServerComponentPlugin } from "../../frames/src/frame-sink.js";
 import { ARTIFACT, FID, makeApp, makeMultisite } from "../harness/multisite-hydration-3889.jsx";
 

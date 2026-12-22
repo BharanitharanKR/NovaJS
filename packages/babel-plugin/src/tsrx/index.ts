@@ -3,10 +3,10 @@
  *
  * Routes `.tsrx` sources (or any source when `syntax: "tsrx"`) through
  * `@tsrx/core`'s parser + semantic analysis, processes scoped styles with
- * core's CSS helpers, desugars every TSRX construct to Solid builtIn JSX, and
+ * core's CSS helpers, desugars every TSRX construct to Nova builtIn JSX, and
  * converts the result to a Babel `File` for the unchanged JSX pipeline.
  * Bindings pass through as authored; authored lazy destructuring is rejected
- * for the Solid target.
+ * for the Nova target.
  *
  * `@tsrx/core` is an optional peer dependency loaded lazily on first TSRX
  * routing, so plain JSX users never pay for it.
@@ -37,7 +37,7 @@ function loadTsrxCore(): TsrxCore {
   if (core) return core;
   if (typeof require !== "function") {
     throw new Error(
-      "@solidjs/babel-plugin: TSRX support requires a CommonJS environment with `require` available."
+      "@novajs/babel-plugin: TSRX support requires a CommonJS environment with `require` available."
     );
   }
   try {
@@ -46,12 +46,12 @@ function loadTsrxCore(): TsrxCore {
     const err = error as { code?: string; message?: string };
     if (err.code === "MODULE_NOT_FOUND") {
       throw new Error(
-        "@solidjs/babel-plugin: compiling .tsrx sources requires the optional peer dependency `@tsrx/core`. Install it with your package manager (e.g. `pnpm add -D @tsrx/core`)."
+        "@novajs/babel-plugin: compiling .tsrx sources requires the optional peer dependency `@tsrx/core`. Install it with your package manager (e.g. `pnpm add -D @tsrx/core`)."
       );
     }
     if (err.code === "ERR_REQUIRE_ESM" || err.code === "ERR_REQUIRE_ASYNC_MODULE") {
       throw new Error(
-        "@solidjs/babel-plugin: loading `@tsrx/core` synchronously requires Node.js >= 22.12 (require(esm) support)."
+        "@novajs/babel-plugin: loading `@tsrx/core` synchronously requires Node.js >= 22.12 (require(esm) support)."
       );
     }
     throw error;
@@ -71,7 +71,7 @@ export function isTsrxSource(syntax: SyntaxOption | undefined, filename: unknown
 }
 
 /** Parse TSRX source text into a Babel `File` with all TSRX constructs
- * lowered to Solid builtIn JSX. */
+ * lowered to Nova builtIn JSX. */
 export function parseTsrx(code: string, filename?: string, babelMajor = 7): TsrxBabelFile {
   const tsrx = loadTsrxCore();
   const program = tsrx.parseModule(code, filename ?? "module.tsrx");

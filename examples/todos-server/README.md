@@ -1,4 +1,4 @@
-# Todos — TodoMVC as a Solid Server Component
+# Todos — TodoMVC as a Nova Server Component
 
 The [../todos](../todos) example, with the list moved to the server. The
 list is one `"use server"` query that returns a component

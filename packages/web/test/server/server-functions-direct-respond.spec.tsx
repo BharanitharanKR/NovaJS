@@ -13,15 +13,15 @@
  */
 import { AsyncLocalStorage } from "node:async_hooks";
 import { afterAll, afterEach, beforeAll, describe, expect, it } from "vitest";
-import { ResponseEnvelope, createRequestEvent, isResponseEnvelope, respond } from "@solidjs/web";
+import { ResponseEnvelope, createRequestEvent, isResponseEnvelope, respond } from "@novajs/web";
 import {
   configureServerFunctionsServer,
   createServerReference
-} from "@solidjs/web/server-functions/server";
-import { frameTransformDirectResult } from "@solidjs/web/frames/server";
+} from "@novajs/web/server-functions/server";
+import { frameTransformDirectResult } from "@novajs/web/frames/server";
 
-const RequestContext = Symbol.for("solid.RequestContext");
-const SERVER_COMPONENT = Symbol.for("solid.server-component");
+const RequestContext = Symbol.for("nova.RequestContext");
+const SERVER_COMPONENT = Symbol.for("nova.server-component");
 const requestContext = new AsyncLocalStorage<any>();
 
 beforeAll(() => {
@@ -72,7 +72,7 @@ describe("respond() is a Response", () => {
     expect(envelope.body).toBeNull();
   });
 
-  it("answers a dispatcher that knows nothing of Solid", async () => {
+  it("answers a dispatcher that knows nothing of Nova", async () => {
     // The fetch-style API dispatch convention (filesystem-routing's): a
     // Response passes through, anything else is JSON-encoded.
     const dispatch = (result: unknown) =>

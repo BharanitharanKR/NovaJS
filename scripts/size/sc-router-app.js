@@ -1,7 +1,7 @@
 // The base server-component page under a router: sc-base-app plus what an
-// application page ships to route — `@solidjs/router` 2.0 (the Solid 2 line,
+// application page ships to route — `@novajs/router` 2.0 (the Nova 2 line,
 // `2.0.0-next.*`, installed by this directory's own package.json; its
-// `solid-js` / `@solidjs/web` imports route to the dists through pageAlias
+// `nova-js` / `@novajs/web` imports route to the dists through pageAlias
 // like every other import here). `createRouter` with two routes — one with a
 // `preload`, one whose component is the page's `lazy()` chunk — rendered as
 // the hydrated root through the instance with a render-prop layout, and
@@ -17,11 +17,11 @@
 // router's navigation core reads `isPending` / `latest`; this page does not
 // opt in — it measures a router whose app renders no pending state (the
 // scenario's ledger note has the opt-in's cost).
-import { hydrate, Show, For, Loading, Errored, createComponent } from "@solidjs/web";
-import { createSignal, createMemo, lazy, dynamicComponent } from "solid-js";
-import { installServerComponents } from "@solidjs/web/frames";
-import { createServerReference } from "@solidjs/web/server-functions/client";
-import { createRouter, useNavigate } from "@solidjs/router";
+import { hydrate, Show, For, Loading, Errored, createComponent } from "@novajs/web";
+import { createSignal, createMemo, lazy, dynamicComponent } from "nova-js";
+import { installServerComponents } from "@novajs/web/frames";
+import { createServerReference } from "@novajs/web/server-functions/client";
+import { createRouter, useNavigate } from "@novajs/router";
 
 installServerComponents();
 const getStory = createServerReference("story", "getStory");

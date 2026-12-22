@@ -1,9 +1,9 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 
-// Client CSS reveal gating, end-to-end through the Solid core: useHead
+// Client CSS reveal gating, end-to-end through the Nova core: useHead
 // warms a registered stylesheet as `rel="preload"` at discovery and its
 // gating compute reads the load promise through the `waitAsset` seam
 // (src/core.ts), so the boundary/transition machinery holds the reveal until
@@ -12,7 +12,7 @@
 // dispatched manually and server-loaded sheets model `.sheet` directly —
 // same technique as the runtime's own head.spec.js.
 import { describe, expect, test, vi } from "vitest";
-import { createSignal, isPending, Loading, flush } from "solid-js";
+import { createSignal, isPending, Loading, flush } from "nova-js";
 import { acquireAsset, render, useHead } from "../src/index.js";
 
 function Route(props: { name: string; css: string }) {

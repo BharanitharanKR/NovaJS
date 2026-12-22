@@ -1,4 +1,4 @@
-import { createEffect, createMemo, createRoot, createSignal, flush } from "@solidjs/signals";
+import { createEffect, createMemo, createRoot, createSignal, flush } from "@novajs/signals";
 import {
   assertBudget,
   assertBudgetFile,

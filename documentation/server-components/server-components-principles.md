@@ -2,8 +2,8 @@
 
 **Status:** Accepted design basis for the post-`0.50.0-next.35` architecture pass.
 **Audience:** anyone changing `frame-client.js`, `frame-transport.js`, `frame-sink.js`, the
-document inline scripts in `server.js`, or Solid's frames integration
-(`@solidjs/web/frames`, `solid-js` hydration).
+document inline scripts in `server.js`, or Nova's frames integration
+(`@novajs/web/frames`, `nova-js` hydration).
 **Relationship to other docs:** [`server-components.md`](server-components.md) is the
 usage-first spec, [`frame-streams-rfc.md`](frame-streams-rfc.md) is the wire format.
 This document sits underneath both: it states the axioms the system is derived from,
@@ -40,7 +40,7 @@ Meanwhile the client surface reached ~3,400 lines / 8.5 KB min+gzip and the CI s
 ceiling was ratcheted upward nearly every round. Ratcheting a guard to match actuals
 is the guard failing.
 
-The async work in Solid 2.0 established the antidote: state the axioms, derive the
+The async work in Nova 2.0 established the antidote: state the axioms, derive the
 mechanism set from them, and delete everything that exists only to compensate for a
 mechanism that shouldn't exist. This is that pass for server components.
 
@@ -52,20 +52,20 @@ Everything below is derived from one equivalence, seven statements, and one live
 rule. A mechanism that cannot cite an axiom is a bug in the architecture even if it
 fixes a bug in the behavior. **And (2026-10-05): a mechanism that cites only A3–A7
 for something the hold model already decides is likewise a bug — cite the L2 rule.**
-A1–A7 are SC-internal; each one is the SC *form* of a rule Solid 2 already has
+A1–A7 are SC-internal; each one is the SC *form* of a rule Nova 2 already has
 (named per axiom below), and a mechanism that satisfies the SC form while
 duplicating what the core rule already provides — a second version space, a second
 gate, a second "done" — has cited the wrong document.
 
 - **A0 — Equivalence** (maintainer, 2026-10-05). *"SCs are no different than other
-  rendered data."* *"Hydration ending follows non-SC Solid 2."* *"SCs participate in
+  rendered data."* *"Hydration ending follows non-SC Nova 2."* *"SCs participate in
   `<Loading>` until their first flush the same way, and can have their own internal
   loading states the client doesn't care about."* A server component's output —
   frame markup, records, traces — is async rendered data, and
   [`packages/signals/docs/SPEC-ASYNC-SEMANTICS.md`](../../packages/signals/docs/SPEC-ASYNC-SEMANTICS.md)
   (the L2 hold model: rulings 1–9 and the A-rules) is the governing document for
-  anything async in this layer, with `documentation/solid-2.0/05-async-data.md` for
-  the `<Loading>` rules and `solid-js` hydration for "done": **the frames layer adds
+  anything async in this layer, with `documentation/nova-2.0/05-async-data.md` for
+  the `<Loading>` rules and `nova-js` hydration for "done": **the frames layer adds
   a transport, never a second model.** Outward, a frame is one async value — the
   enclosing `<Loading>` and hydration-done wait for its first flush, a refetch or
   switch is a new question under the supersession rules; inward, its server
@@ -311,7 +311,7 @@ binding's **wire shape**, never its liveness:
      in-place mutation keeps identity while changing content, so
      snapshot-per-frame back-references pin *stale* serializations.
      Immutable updates make snapshots cheap; in-place updates make patches
-     cheap — Solid chose in-place, so the aligned wire format is the
+     cheap — Nova chose in-place, so the aligned wire format is the
      mutation log, which is also the single-copy answer: snapshot once,
      deltas after.
    - *The producer already ships:* projection hydration wraps the draft in a
@@ -437,7 +437,7 @@ is a different async and keeps the fragment model wholesale: one is markup the
 server owns, the other is data the client owns.
 
 **Status — the value tier (case 2) is implemented** (`dr2-value-tier`
-branches, dom-expressions + solid, verified end-to-end in the chat example):
+branches, dom-expressions + nova, verified end-to-end in the chat example):
 
 - *Server:* the record never waits — promises and async iterables serialize
   through the codec as pending data refs (seroval streams resolutions/yields);
@@ -463,7 +463,7 @@ branches, dom-expressions + solid, verified end-to-end in the chat example):
 above was built call-driven-first; `createDocumentSlotProps` (the t=0
 face, where the *server* is the consumer and the fill renders inline into
 the document) predates DR-2, so its behavior was probed empirically and
-then completed (`document-face-arg-tiers.spec.tsx`, solid-web server
+then completed (`document-face-arg-tiers.spec.tsx`, nova-web server
 suite; the shim-backed twins in the runtime's own
 `frame-server-component.spec.js`):
 
@@ -493,7 +493,7 @@ suite; the shim-backed twins in the runtime's own
   later yields are the adopted client's story, per §10 of
   generator-only-model.md) and the record ships the complete sequence.
   Both are SEATS on the runtime's shared multicast of the source
-  (`shareAsyncIterable`, solid-js/server: one pump, a log trimmed to the
+  (`shareAsyncIterable`, nova-js/server: one pump, a log trimmed to the
   slowest open seat, the last seat out closes the source) — the same seat
   the server component's own memo over that source takes, and the same one
   the border walk (`toBorderForm`) hands the serializer for an iterable
@@ -514,7 +514,7 @@ the adopted client's record read).
 
 **Status — case 1 (expression bindings) is implemented**
 (`dr2-expression-bindings` branches, stacked on the value tier, verified
-end-to-end through Solid's SSR compile). The watched tier is live: `<props.slot
+end-to-end through Nova's SSR compile). The watched tier is live: `<props.slot
 thing={thing()} />` — the compiled getter, the common authored form — now
 re-evaluates at every commit the response observes and re-emits the
 occurrence's record when the value changed, for the response window. What
@@ -719,7 +719,7 @@ exists to undo another mechanism's consequences; deletes with its cause.
 | 16 | `#refArgsUnchanged` value-compare | A5 | **Done (Stage 2):** the #547 `$frame`-addition leniency deleted with unified records; the plain value-compare stays (it is the dedupe, not the patch). |
 | 17 | `$ref`/`$frame` arg resolution + per-stream tables | A1/A3 | Derived; table scoping revisited under per-address stores (§5.2). |
 | 18 | Region discovery from markup (`#discoverRegions`) | A5 | **Done (Stage 2, first half):** with A5, used regions have records on every transport; discovery remains only as claim wiring — and membership is now structural (outermost dotted id in this interior), not producer-prefix-matched, so address-keyed mounts adopt fn-id-prefixed markup. |
-| 19 | Region bind/rebind/`renameRegion` (wire-id renames) | A3 | Compensatory: regions become store substructure keyed `(parent address, occurrence, arg)` (§5.3); wire-relative renames delete **with that normalization — not before it.** Frames savings pass C4 (2026-10-06) found the rename LIVE, not dead: a single-flight response renders a shown boundary's regions under the call's address while a direct response and the document render them under the function id, so a flight refresh renames every region of the boundary (`preview`'s region check anticipates it; `lifecycle-matrix/call-driven-args` › regions and `frames-optimistic-hold` pin the rebind). C4 moved bind / rename into the regions tier chunk (`@solidjs/web/frames/regions`: `bind`, `rename`, the rename arm of `resolve`) — 0 eager bytes — and left the deletion to S7's store-boundary normalization. |
+| 19 | Region bind/rebind/`renameRegion` (wire-id renames) | A3 | Compensatory: regions become store substructure keyed `(parent address, occurrence, arg)` (§5.3); wire-relative renames delete **with that normalization — not before it.** Frames savings pass C4 (2026-10-06) found the rename LIVE, not dead: a single-flight response renders a shown boundary's regions under the call's address while a direct response and the document render them under the function id, so a flight refresh renames every region of the boundary (`preview`'s region check anticipates it; `lifecycle-matrix/call-driven-args` › regions and `frames-optimistic-hold` pin the rebind). C4 moved bind / rename into the regions tier chunk (`@novajs/web/frames/regions`: `bind`, `rename`, the rename arm of `resolve`) — 0 eager bytes — and left the deletion to S7's store-boundary normalization. |
 | 20 | `hy.r` occlusion absorption (adopt-time fake chunks) | A5/A6 | Compensatory. Deletes: occluded content is ordinary records in the one buffer, drained by the one consumer (DR-4). |
 | 21 | Segment reveal + placeholder discovery (`#revealSegment`) | A6 | Derived — and becomes the only implementation (DR-4). |
 | 22 | Stylesheet gating + modulepreload | A6/L1 | Derived — unchanged, one instance instead of two. |
@@ -731,9 +731,9 @@ exists to undo another mechanism's consequences; deletes with its cause.
 | 28 | `COMPONENT_HANDOFF` brand + `forwards` map | — | **Done (Stage 2):** deleted. `dynamic` keeps its instance on component equality and delivers the address into per-site signals. |
 | 29 | `ServerComponentPlugin` + flight codec refs | A1 | Derived — unchanged (component references serialize as addresses, never markup-as-data). |
 | 30 | Single-flight application (`applyFlightResponse`) | A3 | Derived, simplified: regions address stores directly; no mount lookup, no per-frame `as`. |
-| 31 | `slotsFor`/`claimRender`/reactive insert (Solid) | A2 | Derived; the claim-scope tracking hole (#2967's second bug) is fixed by construction: claims wrap the insert *call*, reads stay tracked. |
+| 31 | `slotsFor`/`claimRender`/reactive insert (Nova) | A2 | Derived; the claim-scope tracking hole (#2967's second bug) is fixed by construction: claims wrap the insert *call*, reads stay tracked. |
 | 32 | Document boot: boundary index/claim/wait (`documentBoundary`) | A2/A6 | **Done (Stage 3):** "may a boundary still arrive" is the ledger's answer (`_$HY.fr.pending()`), reveal/exhaustion arrive by subscription; the `pl-*` document scans and `_$HY.fe` patch deleted. |
-| 33 | Per-stream seroval tables (Solid `tables`) | A3 | Derived; keyed by address root (§5.2). |
+| 33 | Per-stream seroval tables (Nova `tables`) | A3 | Derived; keyed by address root (§5.2). |
 | 34 | Boundary resume/scope capture (hydration.ts) | A2 | Derived — unchanged (multi-root hydrate is orthogonal). |
 | 35 | Fragment reveal policy + claim registry (`_$HY.f`, `claimFragment`, `hasPendingFragment`) | — | **Done (Stage 3):** restructured into the fragment ledger (declared/settled/revealed/claimed/held, one Map) that also answers row 32 and detects truncation (§5.5); the ad-hoc claim/held Sets deleted into it. `hasPendingFragment` (claimRender's range-scoped template check) stays — the range is its own record. |
 
@@ -929,7 +929,7 @@ is compensatory by definition — fix the cause instead.
 - `frame-streams-rfc.md` §"Versioning" gains the per-address, client-stamped
   clarification of §5.2; §"Slot usage tracking and the streaming-occlusion case"
   is superseded by §5.8's one-rule record shape.
-- The open questions in Solid RFC 11 (`documentation/solid-2.0/11-server-components.md`)
+- The open questions in Nova RFC 11 (`documentation/nova-2.0/11-server-components.md`)
   resolve as: reverse templating — constrained by DR-3; router retention — absorbed
   into A3/A4 (warm stores); template/block payload mode — unaffected, still a
   post-stabilization optimization; stabilization criteria — this document's
@@ -947,7 +947,7 @@ is compensatory by definition — fix the cause instead.
    - #2968 (records resolvable before adopt sync): the *symptom* fix is interim;
      A5 removes the timing skew that causes it.
 2. **Stage 2 — DR-1 + A5** (identity split + record shape) in dom-expressions and
-   `@solidjs/web/frames`. Wire changes acceptable; the feature is experimental.
+   `@novajs/web/frames`. Wire changes acceptable; the feature is experimental.
    **Done:** A5 producer (t=0 records stream-identical, every region as a
    `$frame` ref) + consumer patch deletions; resident-store host (buffer/
    retention/sibling-seeding subsumed); identity split (per-function
@@ -956,8 +956,8 @@ is compensatory by definition — fix the cause instead.
    deleted). Verified end-to-end on notes + hackernews (navigation, search
    state retention, single-flight save, rapid history, preload isolation).
 3. **Stage 3 — DR-4** (one reveal owner). Touches `server.js` inline scripts and
-   Solid hydration; the largest single surgery.
-   **Done** (as refined in DR-4 above): the fragment ledger in Solid's hydration
+   Nova hydration; the largest single surgery.
+   **Done** (as refined in DR-4 above): the fragment ledger in Nova's hydration
    runtime (declared `_fr` records + seroval settlement + the inline `_$HY.v`
    reveal mark) published as `_$HY.fr`; frames document adoption reads/subscribes
    instead of scanning for `pl-*` templates and patching `_$HY.fe`; document
@@ -1062,7 +1062,7 @@ retired as a pole and survives only as potential authoring sugar.
      Correct-but-static is the accepted degraded mode at t=0; catch-up
      liveness is Stage 4's upgrade, not a Stage 3 repair.
    - Matrix rows and docs: **done** — engine cells in dom-expressions
-     `frame-live-holes.spec.js`, integration cells in solid-web
+     `frame-live-holes.spec.js`, integration cells in nova-web
      (`frame-live-holes*.spec.tsx`), rows in the lifecycle matrix's
      "Live markup holes" section.
 4. **Stage 4 — Liveness at t=0.** **Built (2026-08-09, the
@@ -1156,7 +1156,7 @@ retired as a pole and survives only as potential authoring sugar.
    `"use server"` calls) is scoped separately and comes first.
    **Design drafted 2026-09-22 (§9.5); pulled ahead of Stage 7.** The
    data-API prerequisite has landed (`live()` in
-   `@solidjs/web/server-functions`, with its reconnect loop), and a
+   `@novajs/web/server-functions`, with its reconnect loop), and a
    frame render already stays connected to any unbounded source it
    reads — what is missing is the warranty. The design revises the
    seed on one line: liveness is declared, by `live` at the export,
@@ -1190,7 +1190,7 @@ it completes a story; Stage 7 can land before, after, or alongside.
 
 Ordering note (revised 2026-08-18): Stage 6 is the next target and
 now *precedes* optimism — it is dependency-shallow (a compiler round
-plus the existing claim engine; no solid-core or transaction changes)
+plus the existing claim engine; no nova-core or transaction changes)
 and carries standalone value (event wiring, third-party mounts, the
 chat demo's copy button). Stage 7 consumes Stage 6's anchors and its
 re-assertion rides the same sweep. Stage 8 is independent afterward; it
@@ -1202,19 +1202,19 @@ lands before the action transaction settles.
 
 **Parked here (2026-08-11), state of the world for whoever resumes:**
 Stages 1–5 are built, merged to `next` in both repos, and released
-(dom-expressions `0.50.0-next.41`; the paired solid release verified
+(dom-expressions `0.50.0-next.41`; the paired nova release verified
 against it — full suites plus browser passes over the chat and notes
 examples). Nothing is in flight: no unmerged branches, no uncommitted
-work; the `container-traces` worktree branches (`solid-dr2/`,
+work; the `container-traces` worktree branches (`nova-dr2/`,
 `dom-expressions-dr2/` siblings of the main checkouts) are fully folded
 into `next` and exist only as workspaces. Development pairing
-convention: solid's `pnpm-workspace.yaml` gains a
+convention: nova's `pnpm-workspace.yaml` gains a
 `'@dom-expressions/runtime': link:../dom-expressions-dr2/packages/runtime`
 override marked DO NOT COMMIT; commits that touch the lockfile drop the
 link, run `pnpm install --lockfile-only`, commit, then restore it.
-Release-order invariant: dom-expressions publishes before solid bumps
-its pins; solid's turbo cache can report a suite green without running
-it — force-execute `packages/solid-web` and `packages/solid` tests when
+Release-order invariant: dom-expressions publishes before nova bumps
+its pins; nova's turbo cache can report a suite green without running
+it — force-execute `packages/nova-web` and `packages/nova` tests when
 verifying a release.
 
 Still parked, deliberately: generator authoring sugar (the ledger's
@@ -1245,7 +1245,7 @@ day (the internal-claims section below records why; the sketch
 survives in git history). One grammar remains: a prop, used in a
 JSX position. Stage 6 also moved *ahead* of optimism in the roadmap:
 it is dependency-shallow (one compiler round plus the claim engine
-that already exists — no transaction machinery, no solid-core
+that already exists — no transaction machinery, no nova-core
 changes) and carries standalone value. Names remain provisional.
 
 **The reframe that makes this one stage.** Functions already cross
@@ -1314,7 +1314,7 @@ surviving element. The owner is the client component that passed the
 prop, so `onCleanup` works and context resolves.
 
 Two contract lines that fall out (2026-08-18). *Function form only*:
-client Solid's assignment refs (`ref={myEl}`, `ref={els[i]}`)
+client Nova's assignment refs (`ref={myEl}`, `ref={els[i]}`)
 compile to assignments and cannot cross the border — the
 `ServerComponent` type says `(el: T) => void`, not `Ref<T>`. And
 *no array refs*: the array idiom exists client-side because refs
@@ -1357,7 +1357,7 @@ serves N rows with identity read off the element (`data-id`, the
 `_key` already there) — one handler, many elements,
 identity-at-the-element *is* delegation, so the implementation
 should literally delegate. No `addEventListener` per element:
-the existing delegated-event up-walk (the same seam client Solid's
+the existing delegated-event up-walk (the same seam client Nova's
 `delegateEvents` uses, which the router already sequences itself
 after) additionally checks the marker attribute and resolves the
 occurrence's binding table at dispatch. What falls out:
@@ -1372,7 +1372,7 @@ occurrence's binding table at dispatch. What falls out:
   through a hole re-emission is live the instant it hits the DOM.
   Event props work in exactly the territory previously written off
   to attribute claims.
-- *Solid semantics, not a third dialect.* Riding the client
+- *Nova semantics, not a third dialect.* Riding the client
   delegation seam inherits retargeted `currentTarget`,
   `preventDefault`/`stopPropagation` behavior, and ordering against
   the router's document-level handlers — a server-element handler
@@ -1381,18 +1381,18 @@ occurrence's binding table at dispatch. What falls out:
   carry (the dead window before a frame's binding table arrives is
   what remains, and it is hydration's dead window, same answer).
 - *Non-bubbling events keep the old plan.* `focus`/`blur`/media
-  events can't delegate (same constraint as client Solid): those few
+  events can't delegate (same constraint as client Nova): those few
   fall back to per-element attachment through the claim path, or the
   bubbling variants (`focusin`/`focusout`).
 
 Decided 2026-08-18: supported — a server component accepting `onX`
-props reads exactly like normal Solid. The earlier "events are sugar
+props reads exactly like normal Nova. The earlier "events are sugar
 over the ref marker" framing inverted: events are the *cheaper*
 tier, and by usage weight the bigger one (Datastar's catalog audit:
 `data-on` is their interaction workhorse and maps entirely here;
 their materialization tier — intersect/resize/scroll-into-view/init
 — is the small set that genuinely needs refs; half their attributes
-are the client-reactive-state layer Solid natively is, or `predict`'s
+are the client-reactive-state layer Nova natively is, or `predict`'s
 transaction-scoped slice of it). Refs remain the powerful tier for
 element-in-hand at materialization: mounts, observers, measurement.
 
@@ -1485,7 +1485,7 @@ post-processed content that needs *materialization-time* behavior
 unsupported.
 
 **RC-freeze compatibility (2026-08-13, still binding).** The claim
-trio is frozen public API — `@solidjs/web`'s client entry wholesale
+trio is frozen public API — `@novajs/web`'s client entry wholesale
 re-exports the runtime client, so `registerElementClaim`/
 `claimElement`/`claimElementTree` and their semantics (handlers
 observe the navigation-relevant set: `a[href]`, `form[action]`) are
@@ -1694,7 +1694,7 @@ including `data-*`/`aria-*`, the property-vs-attribute heuristics
 (`attr:`/`prop:`/`bool:`) for free — **plus four relational content
 keys**: `before`, `prepend`, `append`, `after` (the platform blessed
 exactly this set: they are `insertAdjacentHTML`'s positions). An
-author who can write a Solid attribute expression can write a
+author who can write a Nova attribute expression can write a
 prediction; nothing outside that vocabulary exists to learn. Two
 carve-outs, both dev-warned: behavior-shaped keys (`ref`, `on*`) are
 excluded — behavior is Stage 6's job with its own element-scoped
@@ -1875,11 +1875,11 @@ per-key baseline capture; content keys are the fill machinery
 (marker ranges, foreign skip — shipped) plus a transaction-scoped
 `createRoot`; re-assertion and re-targeting are consumers of the
 Stage 6 claim sweep; settlement hooks into the transaction machinery
-solid already runs. Nothing from the imperative draft's expensive
+nova already runs. Nothing from the imperative draft's expensive
 tier — snapshots, restore-morph with property overrides, replay-wave
 scheduling, per-run disposable roots, mutation capture — survives as
 a requirement. dom-expressions owns the applier, ranges, and sweep
-consumers; solid-web binds registration to Solid's transactions.
+consumers; nova-web binds registration to Nova's transactions.
 
 **Open questions.**
 
@@ -2167,7 +2167,7 @@ const toggleAll = action(function* (ids: string[], completed: boolean) {
   yield toggleAllTodos(ids, completed);
 });
 
-// `dynamicComponent` is imported from `solid-js`.
+// `dynamicComponent` is imported from `nova-js`.
 const Todos = dynamicComponent(() => getTodos(filter()));
 
 <Todos
@@ -2244,7 +2244,7 @@ transaction, however it arrives.*
   of the 08-18 text — baseline capture, transaction-scoped range
   owners, sweep consumers, settlement hooks — goes to zero because
   the client owns the value instead of borrowing it. Overlapping
-  actions hold separate lanes as everywhere else in Solid.
+  actions hold separate lanes as everywhere else in Nova.
 - *Live-safe by construction.* A server patch delivers new args; the
   derivation reruns with intent still on top. This is the case
   `predict` had to engineer (re-assertion riding the claim sweep)
@@ -2445,7 +2445,7 @@ untouched; parity is free.
 - *Args duplication.* Whether an occurrence can scope args for
   several fills on one element tree, or whether two calls is simply
   the honest cost.
-- *Fill-returned handlers.* Apply through client `spread` (Solid's
+- *Fill-returned handlers.* Apply through client `spread` (Nova's
   own delegated handlers) or route into the `_bnd` binding table so
   server elements keep one event mechanism. Both ride the same
   up-walk; the one-owner rule already prevents double-fire.
@@ -2519,13 +2519,13 @@ record; at t = 0 run the fill and serialize its output), the claim
 engine (a scope per marked element receiving reactive args), client
 `spread` (unchanged), the morph (skip client-owned keys on matched
 elements — the same class of exception as foreign ranges). The optimistic engine is
-`@solidjs/signals`' existing `createOptimistic`/`createOptimisticStore`,
+`@novajs/signals`' existing `createOptimistic`/`createOptimisticStore`,
 imported by the app that uses them.
 
 **Consequences for the roadmap.** Stage 7 is "attribute slots," not
 "predictions." It is shallower than Stage 6 was — runtime only, no
 compiler round, the claim engine plus `ssrElement`; no transaction
-machinery, no solid-core changes — and independent of Stage 8 in
+machinery, no nova-core changes — and independent of Stage 8 in
 both directions.
 The size-harness "hydrating + stores" row stops being Stage 7's
 floor: a frames page carries the optimistic engine only if the app
@@ -2618,7 +2618,7 @@ element and every owned value across a server class change and an
 args re-emission; a dropped row disposes its fills; both event
 delivery and `checked`/`hidden` property-reflected attributes behave.
 The test harness surfaced one thing worth knowing: the frames client
-binds through the packaged `@solidjs/web` instance (`spread`,
+binds through the packaged `@novajs/web` instance (`spread`,
 `insert`, `delegateEvents`), so a jsdom spec that renders through
 `../src` has two delegation registries and fill-returned handlers
 never fire — render through the packaged entry (the spec does). Not
@@ -2660,7 +2660,7 @@ against the dev server, document SSR and hydration included:
   as the SPA would show; noted, not a slots matter.
 
 Two runtime bugs fell out, both fixed on the branch:
-`@solidjs/compiler`'s spread path passed `$key` through unrenamed
+`@novajs/compiler`'s spread path passed `$key` through unrenamed
 (server markup carried a literal `$key`, so keyed morphs lost row
 identity; the template path and Babel were right), and `dynamic`'s
 kept-resolution delivery — a signal write — ran inside its own
@@ -2815,7 +2815,7 @@ const rowFor = (p: { id: string; completed: boolean }): RowBehavior => ({
 ```
 
 `TodoRow` is one component, compiled twice like every isomorphic
-Solid component always has been. The server passes it an attribute slot;
+Nova component always has been. The server passes it an attribute slot;
 the client passes it the fill's result directly. It cannot tell the
 difference and does not need to: on the server its attribute
 positions bind branded stand-ins that serialize at t = 0 and go
@@ -3086,7 +3086,7 @@ option and host `delegate` plumbing that served `_bnd` resolution,
 and the direct `onX={props.onX}` / `ref={props.x}` spelling on
 server intrinsics (a function-valued prop read at a position is now
 a dev error naming the attribute-slot spelling). Added: `AttributeSlot<P, J>`
-(`@solidjs/web/frames`, both faces); the `_s:*` marker family; one
+(`@novajs/web/frames`, both faces); the `_s:*` marker family; one
 diagnostic code, `ATTRIBUTE_SLOT_POSITION` (dev: a server-local function
 or a spread where a slot value belongs, a slot value stringified
 outside a bindable position, a reserved key in a fill's output);
@@ -3180,7 +3180,7 @@ the text above, the build is right and the text is amended here:
   hint): the message says the server has no value to decide with
   and the decision belongs in the fill. Truthiness has no hook — a
   stand-in is an object — which is why the rule above is stated as
-  one sentence, and why `@solidjs/web` ships it as a skill
+  one sentence, and why `@novajs/web` ships it as a skill
   (`skills/server-components/SKILL.md`, in the package's `files`)
   where an agent writing a server component will read it.
 - *Marker grammar as built.* `_s:<attribute>="<occurrence>:<key>"`;
@@ -3552,7 +3552,7 @@ and the `<!--_s:t=…-->` text pairs, the server stand-ins
 (`slotValue`, `SLOT_VALUE`), the compiled `ssrClaim` hole and the
 claims arming behind it, what the `serverComponents` compiler option
 compiled (Babel and native still accept the option, and ignore it),
-the lazy bind tier (`@solidjs/web/frames/bind`) and its `"bind"` tier
+the lazy bind tier (`@novajs/web/frames/bind`) and its `"bind"` tier
 announcement, and the `BINDING_SLOT_POSITION` diagnostic. A slot is
 one thing again: a client component the client places at a position
 in the server's markup (`<props.x />`), with its `slot:<id>:start/end`
@@ -3580,7 +3580,7 @@ and a contract with failure, not a transport feature.
 **Scope split (decided the same night).** Server-component liveness
 (this section) is distinct from the data-API question: what a
 top-level async iterator returned from a plain `"use server"` call
-means as a Solid data primitive (consumption semantics, SSR, sharing,
+means as a Nova data primitive (consumption semantics, SSR, sharing,
 reconnection). The data layer is prioritized FIRST and investigated
 separately; the frames value tier should ride whatever it decides.
 This seed covers the frame/markup face only.

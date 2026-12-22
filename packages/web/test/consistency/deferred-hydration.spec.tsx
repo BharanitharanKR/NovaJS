@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  *
  * Deferred hydration — the frames client's default for adopted occurrences.
@@ -18,8 +18,8 @@
  * off (test/setup-frames-eager.ts); this file turns it on.
  */
 import { afterAll, afterEach, beforeAll, describe, expect, test, vi } from "vitest";
-import { createSignal, flush } from "solid-js";
-import { hydrate } from "@solidjs/web";
+import { createSignal, flush } from "nova-js";
+import { hydrate } from "@novajs/web";
 import { setDeferredHydration } from "../../frames/src/client.js";
 import {
   bootPage,

@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 /**
@@ -12,8 +12,8 @@
  * (`heldRead`). The typed text stays; the landing writes the bound value.
  */
 import { afterEach, expect, test, vi } from "vitest";
-import { createMemo, createSignal, flush, For, isPending, latest, Loading } from "solid-js";
-import { render } from "@solidjs/web";
+import { createMemo, createSignal, flush, For, isPending, latest, Loading } from "nova-js";
+import { render } from "@novajs/web";
 
 const tick = (ms = 0) => new Promise(r => setTimeout(r, ms));
 let dispose: (() => void) | undefined;

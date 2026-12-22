@@ -1,10 +1,10 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  */
 import { describe, expect, test } from "vitest";
-import { renderToString, ssrElement, dynamic } from "@solidjs/web";
-import { createMemo, createComponent } from "solid-js";
-import type { JSX } from "@solidjs/web";
+import { renderToString, ssrElement, dynamic } from "@novajs/web";
+import { createMemo, createComponent } from "nova-js";
+import type { JSX } from "@novajs/web";
 
 const SEP = "<!--!$-->";
 // Keys out, and any whitespace left behind in the opening tag (#3382).

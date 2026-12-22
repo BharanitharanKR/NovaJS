@@ -4,8 +4,8 @@
 // action answers without a redirect, the collector reruns the route of the
 // page the form was posted from in data-only mode, and the list's fresh
 // markup folds into the mutation's own response.
-import { configureServerFunctionsServer } from "@solidjs/web/server-functions/server";
-import { createFlightDataCollector } from "@solidjs/router/server";
+import { configureServerFunctionsServer } from "@novajs/web/server-functions/server";
+import { createFlightDataCollector } from "@novajs/router/server";
 import { Router } from "./router";
 
 configureServerFunctionsServer({

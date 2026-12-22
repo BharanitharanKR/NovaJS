@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 // #4834: a heading memo reads a still-loading `detail` memo and a rename
@@ -20,7 +20,7 @@ import {
   createSignal,
   refresh,
   flush
-} from "solid-js";
+} from "nova-js";
 import { render } from "../src/index.js";
 
 const tick = async () => {

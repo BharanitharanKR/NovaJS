@@ -1,10 +1,10 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  */
 import { describe, expect, test } from "vitest";
-import { Loading, renderToStream, type ServerErrorContext } from "@solidjs/web";
-import { createHydrationSerializer } from "@solidjs/web/serialization";
-import { NotReadyError, createMemo, createProjection } from "solid-js";
+import { Loading, renderToStream, type ServerErrorContext } from "@novajs/web";
+import { createHydrationSerializer } from "@novajs/web/serialization";
+import { NotReadyError, createMemo, createProjection } from "nova-js";
 
 const TICK = 10;
 

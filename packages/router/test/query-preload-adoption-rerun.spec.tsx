@@ -11,8 +11,8 @@
 //
 // The loop ends when two reads land in the same millisecond, so the clock is
 // pinned here: +1ms per `Date.now()` call, frozen after 10 calls.
-import { createMemo, Loading } from "solid-js";
-import { render } from "@solidjs/web";
+import { createMemo, Loading } from "nova-js";
+import { render } from "@novajs/web";
 import { vi } from "vitest";
 import { createRouter, memoryHistory, query, useNavigate, usePreloadRoute } from "../src/index.js";
 

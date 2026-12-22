@@ -1,10 +1,10 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 import { expect, test } from "vitest";
-import { action, createSignal, enableHydration } from "solid-js";
-import { hydrate } from "@solidjs/web";
+import { action, createSignal, enableHydration } from "nova-js";
+import { hydrate } from "@novajs/web";
 
 enableHydration();
 

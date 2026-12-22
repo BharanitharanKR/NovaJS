@@ -1,16 +1,16 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 // Lifecycle matrix — mount kind: FRESH CALL-DRIVEN MOUNT, crossed with the
 // SLOT OCCURRENCE, CLIENT STATE SURVIVAL and CLEANUP/DISPOSAL dimensions.
 // The "re-call path" cells use a consumer-constructed raw frame
-// (createFrameElement): through solid-web's slotsFor every invoked
+// (createFrameElement): through nova-web's slotsFor every invoked
 // occurrence registers live props (ctx.onUpdate), so the frame-level
 // re-call path is unreachable from dynamic() by construction — see
 // MATRIX.md.
 import { afterEach, describe, expect, test, vi } from "vitest";
-import { createMemo, createRoot, createSignal, flush, Loading, onCleanup } from "solid-js";
+import { createMemo, createRoot, createSignal, flush, Loading, onCleanup } from "nova-js";
 import { dynamic } from "../../src/index.js";
 import { installServerComponents, createFrameElement } from "../../frames/src/client.js";
 import { createServerReference } from "../../server-functions/src/client.js";
@@ -465,14 +465,14 @@ describe("call-driven/cleanup-disposal", () => {
 
 // A raw slot callback owns its range: it places its output before the
 // range's end marker over `ctx.existing` (the frame never writes an
-// interior — a Solid fill does the same through `insert`).
+// interior — a Nova fill does the same through `insert`).
 function fillRange(ctx: any, node: Node) {
   for (const n of ctx.existing) n.remove();
   ctx.range.end.before(node);
 }
 
 describe("raw-frame/re-call-path", () => {
-  // Through solid-web's slotsFor every invoked occurrence registers
+  // Through nova-web's slotsFor every invoked occurrence registers
   // ctx.onUpdate (live props), so a stream args-change NEVER re-calls there.
   // The frame-level re-call contract still exists for consumers whose slot
   // callbacks don't register updaters — pin it with a raw frame.

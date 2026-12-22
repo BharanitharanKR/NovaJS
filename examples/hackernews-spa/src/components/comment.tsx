@@ -1,4 +1,4 @@
-import { Component, For, Show } from "solid-js";
+import { Component, For, Show } from "nova-js";
 import { CommentDefinition } from "~/types";
 
 const Comment: Component<{ comment: CommentDefinition }> = props => {

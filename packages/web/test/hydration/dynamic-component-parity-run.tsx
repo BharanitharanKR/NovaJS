@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  *
  * `dynamicComponent` — client half. Replays the artifacts
  * test/server/dynamic-component-parity.spec.tsx wrote (the page rendered
@@ -13,8 +13,8 @@
  * index and claim set are module state.
  */
 import { expect, vi } from "vitest";
-import { flush } from "solid-js";
-import { hydrate } from "@solidjs/web";
+import { flush } from "nova-js";
+import { hydrate } from "@novajs/web";
 import { installServerComponents } from "../../frames/src/client.js";
 import { createServerReference } from "../../server-functions/src/client.js";
 import { makeHost } from "../lifecycle-matrix/harness.js";
@@ -80,7 +80,7 @@ export async function runParity(variant: Variant, via: Via) {
   const nodes = () => ({
     panel: container.querySelector("#panel"),
     panelButton: container.querySelector("#panel-counter"),
-    frame: container.querySelector(`solid-frame[data-fid="${FID}"]`),
+    frame: container.querySelector(`nova-frame[data-fid="${FID}"]`),
     article: container.querySelector("#content"),
     h1: container.querySelector("h1"),
     noteButton: container.querySelector("#note-counter")

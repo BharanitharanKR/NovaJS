@@ -1,5 +1,5 @@
-import { claimElement, setAttribute } from "@solidjs/web";
-import { createRoot, createSignal } from "solid-js";
+import { claimElement, setAttribute } from "@novajs/web";
+import { createRoot, createSignal } from "nova-js";
 import { vi } from "vitest";
 import { setRouterFormHandler, setupNativeEvents } from "../../src/data/events.js";
 import { eagerPreload, intentPreload, tapPreload, viewportPreload } from "../../src/preload.js";
@@ -657,7 +657,7 @@ describe("form submit lazy fallback", () => {
   });
 
   test("does not intercept server-action posts when server components are off", () => {
-    vi.stubGlobal("__SOLID_SERVER_COMPONENTS__", false);
+    vi.stubGlobal("__NOVA_SERVER_COMPONENTS__", false);
     try {
       mount();
 

@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 
@@ -7,7 +7,7 @@
 // the entry module duplicated the rendered tree (each save appended another
 // copy of the app) instead of replacing it.
 //
-// The solid-refresh Babel transform's `fixRender` feature rewrites top-level
+// The nova-refresh Babel transform's `fixRender` feature rewrites top-level
 // `render(...)` calls in a hot module to
 //
 //   const _cleanup = render(() => <App />, root);
@@ -19,8 +19,8 @@
 // the module body, then fires the old module's accept callback — and asserts
 // the container ends up with exactly one tree.
 import { afterEach, describe, expect, test } from "vitest";
-import { createComponent, createSignal, flush } from "solid-js";
-import { $$component, $$refresh, $$registry } from "solid-js/refresh";
+import { createComponent, createSignal, flush } from "nova-js";
+import { $$component, $$refresh, $$registry } from "nova-js/refresh";
 import { render } from "../src/index.js";
 
 /**

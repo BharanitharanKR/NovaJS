@@ -7,9 +7,9 @@
 // says which messages it has (`seen`), and a bubble steps aside the moment
 // its id is among them — by derivation, in the same update that brings the
 // server's own row.
-import { createSignal, For, latest, Show } from "solid-js";
-import { formAction } from "@solidjs/router";
-import { redirect } from "@solidjs/web";
+import { createSignal, For, latest, Show } from "nova-js";
+import { formAction } from "@novajs/router";
+import { redirect } from "@novajs/web";
 import * as db from "~/server/db";
 import * as generations from "~/server/generations";
 

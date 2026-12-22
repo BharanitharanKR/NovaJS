@@ -3,7 +3,7 @@
 Status: SKETCH ONLY. Nothing here is implemented. Drafted 2026-09-06 to give a
 concrete shape to the "observability-vendor consumption" track that
 `documentation/archive/plans/agent-diagnostics-plan.md` deliberately keeps separate
-from `@solidjs/diagnostics`. The intended first external consumer is Sentry;
+from `@novajs/diagnostics`. The intended first external consumer is Sentry;
 the design must not depend on that.
 
 Related work this builds on (all dev-only today):
@@ -29,7 +29,7 @@ INP attribution via Long Animation Frames ("this script blocked N ms"). The
 ceiling is _which component / which script_. None of it can say _why_, whether
 the work changed anything, or what the user did to pay for it.
 
-Solid's runtime is the dependency graph, so the attribution engine reads
+Nova's runtime is the dependency graph, so the attribution engine reads
 causality off structure rather than inferring it:
 
 - **Per re-run**: cause chain down to the root write, self/total time,
@@ -48,7 +48,7 @@ causality off structure rather than inferring it:
   text that names the fix.
 
 The narrative: **observability that explains, not measures.** One vocabulary
-from the dev console, to CI budgets (`@solidjs/diagnostics`), to a production
+from the dev console, to CI budgets (`@novajs/diagnostics`), to a production
 issue — the same code, the same repair text.
 
 This doc is about the third leg: what it takes to get these facts out of a
@@ -65,8 +65,8 @@ whether they need dev checks or ride the observe wiring.
 1. **Everything is dev-gated.** `DEV` is `undefined` in `dist/prod`
    (`packages/signals/src/core/dev.ts`); `attrHooks` call sites sit behind
    `__DEV__` and fold out of prod, verified byte-identical by the size
-   scenarios (`scripts/size/.size-limit.js`). `@solidjs/web`'s interaction
-   wrapping at the two dispatch sites is behind `"_SOLID_DEV_"`.
+   scenarios (`scripts/size/.size-limit.js`). `@novajs/web`'s interaction
+   wrapping at the two dispatch sites is behind `"_NOVA_DEV_"`.
    `captureArtifact` throws on a prod build by design.
 2. **Bundle size is budgeted and ratcheted.** Any prod-resident byte needs an
    audit note. The established win is relocation into pay-for-use modules,
@@ -85,7 +85,7 @@ whether they need dev checks or ride the observe wiring.
    vendor SDK is one more subscriber to the event feeds (`OBSERVE.records`,
    `OBSERVE.diagnostics`), never a fork of the engine — and not an
    implementer of the engine's hook table, which is internal to
-   `@solidjs/signals`.
+   `@novajs/signals`.
 
 ---
 
@@ -99,7 +99,7 @@ installs an engine, and every core site is the same one-liner,
 observability share **100% of the hook surface**; the only question is whether
 the sites survive the build. The surface is small and well-delineated:
 
-- **Core hook sites (`@solidjs/signals`)**: 16 on `next` (`core.ts` 8,
+- **Core hook sites (`@novajs/signals`)**: 16 on `next` (`core.ts` 8,
   `async.ts` 6, `store.ts` 2); **29 on `diagnostics-expansion`** (adds
   `scheduler.ts` 6 — holds/settle/merge, `action.ts` 4 — step start/end,
   `effect.ts` 3 — effect run start/end). All outside `try` per the #2883 rule.
@@ -110,10 +110,10 @@ the sites survive the build. The surface is small and well-delineated:
   counter) — the always-on graph-size warnings and the engine's lower-threshold `HUGE_FAN_OUT` read those.
   (An earlier draft kept live `_subCount`/`_depCount` fields per node; they
   forked node shapes and were removed.)
-- **Web runtime (`@solidjs/web`)**: 3 `withInteraction` wrap sites
+- **Web runtime (`@novajs/web`)**: 3 `withInteraction` wrap sites
   (`attachDelegatedEvent`, and the two `addEvent` branches) behind
-  `"_SOLID_DEV_"`.
-- **Component labels (`solid-js`)**: 1 site (`client/core.ts` sets
+  `"_NOVA_DEV_"`.
+- **Component labels (`nova-js`)**: 1 site (`client/core.ts` sets
   `owner._name = "<Name>"`), the source of `ownerPath`.
 
 Total: **~40 sites** that constitute the observability wiring. Contrast with
@@ -151,10 +151,10 @@ tree-shaking cannot remove a runtime check, so every app pays the bytes above
 and the #2883 "prod folds every site out" invariant is abandoned.
 
 **(iii) App-defined constant, single build** — ship the sites guarded by an
-_unreplaced_ global (`__SOLID_OBSERVE__`) that the app's bundler `define`s,
+_unreplaced_ global (`__NOVA_OBSERVE__`) that the app's bundler `define`s,
 the way `process.env.NODE_ENV` worked for React. Folds out when the app
 defines it `false`; present when `true`. Problems: an app with no `define`
-gets a `ReferenceError` unless every site is `typeof __SOLID_OBSERVE__ !==
+gets a `ReferenceError` unless every site is `typeof __NOVA_OBSERVE__ !==
 "undefined" && ...`, which no longer folds without the define and costs a
 `typeof` per site; and it moves a library build decision into every app's
 bundler config, which is the failure mode export conditions were adopted to
@@ -179,8 +179,8 @@ A third build flavor alongside `dist/dev` and `dist/prod`: `dist/profiling`
   counters (needed by the engine's `HUGE_FAN_OUT` threshold), the `_name` field, and `emitDiagnostic`
   with `DiagnosticEvent` typing. The engine itself (`attribution.ts`) stays
   pay-for-use: not loaded unless a consumer calls `enable()`.
-- `@solidjs/web` mirrors it: the `withInteraction` wrappers at
-  `attachDelegatedEvent` and `addEvent` gate on `__OBSERVE__ || _SOLID_DEV_`.
+- `@novajs/web` mirrors it: the `withInteraction` wrappers at
+  `attachDelegatedEvent` and `addEvent` gate on `__OBSERVE__ || _NOVA_DEV_`.
 - Resolved by an export condition (`"profiling"` / `"observe"`), the same
   mechanism that already selects `development` vs `default`. Vite/Vinxi
   config opts in; the default prod build is untouched and stays byte-identical
@@ -195,7 +195,7 @@ not "always on."
 ### Option B — Promote the hook sites into the base prod build
 
 Strategy (ii) above. Simplest for consumers (no build opt-in), but every
-Solid app pays the bytes and the checks, and the "prod folds every site out"
+Nova app pays the bytes and the checks, and the "prod folds every site out"
 invariant that #2883 fought for is abandoned. Ruled out for a first cut;
 revisit only if A proves the demand and the measured cost is noise. The
 measurement is cheap: a scratch worktree that swaps `__DEV__` for a second
@@ -222,20 +222,20 @@ per dispatch, children as below.
 
 ```
 name:        "click on button#next \"Next →\""      // InteractionRef type+target
-op:          "ui.solid.interaction"
+op:          "ui.nova.interaction"
 start/end:   InteractionRef.at → last effect that traces back to it
 attributes:
-  solid.interaction.type       "click"
-  solid.interaction.target     "button#next \"Next →\""
-  solid.runs                   340        // re-runs caused, synchronous
-  solid.self_ms                22.4       // summed self-time of those runs
-  solid.wasted_ms              21.9       // runs whose value did not change
-  solid.held_ms                712        // time its writes sat behind async
-  solid.silent_ms              712        // held with no acknowledgment
-  solid.owner_path             ["<App>", "<Pager>"]   // of the handler's owner
+  nova.interaction.type       "click"
+  nova.interaction.target     "button#next \"Next →\""
+  nova.runs                   340        // re-runs caused, synchronous
+  nova.self_ms                22.4       // summed self-time of those runs
+  nova.wasted_ms              21.9       // runs whose value did not change
+  nova.held_ms                712        // time its writes sat behind async
+  nova.silent_ms              712        // held with no acknowledgment
+  nova.owner_path             ["<App>", "<Pager>"]   // of the handler's owner
 children:
-  op "ui.solid.hold"           one per HoldEvent (see 4.2)
-  op "ui.solid.rerun"          only for runs above a per-span threshold
+  op "ui.nova.hold"           one per HoldEvent (see 4.2)
+  op "ui.nova.rerun"          only for runs above a per-span threshold
                                (selfMs ≥ N or changed === false ∧ selfMs ≥ M);
                                never every run — that is the noise vendors
                                already tell React users to turn off.
@@ -250,15 +250,15 @@ per-dispatch form.
 
 ```
 name:        "held: page (1 → 2) on posts"
-op:          "ui.solid.hold"
+op:          "ui.nova.hold"
 start/end:   interaction.at (or first parked flush) → transition completion
 attributes:
-  solid.hold.writes            [{ name: "page", prev: "1", value: "2" }]
-  solid.hold.blockers          ["posts"]
-  solid.hold.acknowledged_by   ["isPending:posts"]   // [] = silent
-  solid.hold.painted           0                     // paintedDuringHold
-  solid.hold.action            false
-  solid.hold.flushes           3
+  nova.hold.writes            [{ name: "page", prev: "1", value: "2" }]
+  nova.hold.blockers          ["posts"]
+  nova.hold.acknowledged_by   ["isPending:posts"]   // [] = silent
+  nova.hold.painted           0                     // paintedDuringHold
+  nova.hold.action            false
+  nova.hold.flushes           3
 ```
 
 ### 4.3 Finding (from `DiagnosticEvent`)
@@ -290,7 +290,7 @@ build.
 
 Serialized as-is: since observe-tier-plan PR B the event carries `nodeId`
 instead of the live `node` (in-process consumers get the node as the
-listener's second argument, `live`), so `@solidjs/diagnostics` stores `RerunEvent` itself. Attached to the interaction
+listener's second argument, `live`), so `@novajs/diagnostics` stores `RerunEvent` itself. Attached to the interaction
 span only above thresholds (4.1); otherwise folded into the span's aggregates.
 
 ### 4.5 Cause chain (from `ChangeRecord`)
@@ -388,25 +388,25 @@ fix once, for every consumer — not something to compute vendor-side.
 
 ---
 
-## 8. What is Solid's to build vs. the vendor's
+## 8. What is Nova's to build vs. the vendor's
 
-Solid (this repo):
+Nova (this repo):
 
 0. **Server dev build first** — `documentation/archive/plans/server-dev-build-plan.md`.
-   There is no server dev build today: `solid-js`'s server entry has no
-   `_SOLID_DEV_` replace and fires its warnings unconditionally in prod;
-   `@solidjs/web`'s server entry has 26 dev gates that are stripped in the
+   There is no server dev build today: `nova-js`'s server entry has no
+   `_NOVA_DEV_` replace and fires its warnings unconditionally in prod;
+   `@novajs/web`'s server entry has 26 dev gates that are stripped in the
    only artifact that ships. Every server item below needs a dev channel to
    exist before a prod one can.
-1. Observe build flavor + export condition for `@solidjs/signals`, `solid-js`,
-   `@solidjs/web` (§3A). Size scenario and cap for it.
+1. Observe build flavor + export condition for `@novajs/signals`, `nova-js`,
+   `@novajs/web` (§3A). Size scenario and cap for it.
 2. `subscribeHolds` on the engine; confirm every feed is subscribable, not
    poll-only. (Done: every engine record, `hold` included, is a type on
    `OBSERVE.records`.)
 3. Component-root labeling in the observe build; compiler `name` emission for
    user primitives (already a plan item).
 4. Serializable projections as exported types (`RerunEvent` is already
-   serializable and is what `@solidjs/diagnostics` stores; the finding/hold/interaction projections should
+   serializable and is what `@novajs/diagnostics` stores; the finding/hold/interaction projections should
    live next to it — the plan already says protocol types publish from
    there).
 5. An enabled-engine overhead benchmark.
@@ -462,11 +462,11 @@ Vendor (e.g. `@sentry/solid`):
   span-arrangement heuristics over the trace; none know what a streaming SSR
   boundary is.
 
-### 9.2 What Solid's server runtime already exposes
+### 9.2 What Nova's server runtime already exposes
 
 Verified against `next` (file:line as of 2026-09-06):
 
-- **Request context**: `provideRequestEvent` (`@solidjs/web/storage`,
+- **Request context**: `provideRequestEvent` (`@novajs/web/storage`,
   `storage/src/index.ts:34`) on `AsyncLocalStorage`; `getRequestEvent()` /
   `peekRequestEvent()` (`server.ts:4510–4537`); augmentable
   `RequestEventLocals` (`server.ts:257`) — the natural carrier for a trace id.
@@ -488,7 +488,7 @@ Verified against `next` (file:line as of 2026-09-06):
   head flushed is a dev throw / prod `console.error` + no-op
   (`server.ts:4588–4594`, #2982); header value cap
   `RESPONSE_HEADER_VALUE_LIMIT = 4096` (`response.ts:149`).
-- **Server reactive facade** (`packages/solid/src/server/`): per-`Loading`
+- **Server reactive facade** (`packages/nova/src/server/`): per-`Loading`
   boundary discovery → await → settle/reveal (`hydration.ts:176–317`);
   `[SERVER_WRITE]` once-per-category warnings for signal/store/optimistic
   writes on the server (`signals.ts:677–696`). **No exported waiting-count or
@@ -502,7 +502,7 @@ Verified against `next` (file:line as of 2026-09-06):
   tag/structure warnings (`:1795–1870`), orphaned nodes (`:1716`), preload
   failure → client fallback (`:1763`), `createElement`-during-hydration
   (`:278`). Asset gate `$dfc` releases on load _or_ error with no timeout
-  (`:1062`). Multi-root pending-boundary registry (`solid/client/hydration.ts`
+  (`:1062`). Multi-root pending-boundary registry (`nova/client/hydration.ts`
   `:204–258`, #2917). **No time-to-hydrate measurement.**
 
 ### 9.3 Detected internally, not surfaced
@@ -531,7 +531,7 @@ Ordered by leverage:
 
 1. **Trace id on the request event.** Read `traceparent` (W3C) and, if
    present, `sentry-trace`/`baggage` in `provideRequestEvent` or a tiny
-   `@solidjs/web/storage` helper; stash on `event.locals`; expose
+   `@novajs/web/storage` helper; stash on `event.locals`; expose
    `getTraceContext()`. Emit it out via `Server-Timing:
 traceparent;desc="00-…"` at head commit (`commitResponseStub` /
    `createSSRResponse`) — the header, not a `<meta>` tag, because frames and
@@ -539,11 +539,11 @@ traceparent;desc="00-…"` at head commit (`commitResponseStub` /
    turns every span below into one trace with the browser's interaction span
    (§4.1 gains `trace_id`).
 2. **Server-function spans for free.** A default `wrapInvocation` in the
-   observe build that opens a span `rpc.solid.server_function` named by
+   observe build that opens a span `rpc.nova.server_function` named by
    function id, tagged `direct`, with decode/invoke/encode phases as
    attributes, and links to the incoming trace. Errors captured with the
    _unsanitized_ message on the server side (sanitization is for the wire, not
-   for telemetry). This is the "Next.js can't, Solid does" headline.
+   for telemetry). This is the "Next.js can't, Nova does" headline.
 3. **Boundary spans on streaming SSR.** One span per `Loading` boundary from
    discovery to reveal (`hydration.ts` settle → sink `reveal`), attributes:
    depth, number of async sources awaited, bytes flushed, whether it was
@@ -666,7 +666,7 @@ are proposals; thresholds follow the engine's tiering (`info` advisory,
   the tag/structure warnings at `:1795–1870` become one structured finding:
   expected/actual tag, `ownerPath`, marker id. Sentry's "Hydration Error"
   issue type is React-shaped and reconstructs the diff from replay because
-  React gives it nothing structured; Solid can hand it the node.
+  React gives it nothing structured; Nova can hand it the node.
 - `HYDRATION_CLIENT_FALLBACK` — _wiring, promote._ Preload failure led to
   client render (`:1763`): the asset URL and boundary. This is the
   "hydration silently became CSR" event that currently shows only as a slower
@@ -696,7 +696,7 @@ observe track:
   `component.ts:123/284–298/380` about lazy modules missing from the asset
   map / missing `$$moduleUrl` are three message texts for one condition.
 - Frames/server `console.warn` sites generally: every one should route
-  through `emitDiagnostic` so `@solidjs/diagnostics` budgets can see them.
+  through `emitDiagnostic` so `@novajs/diagnostics` budgets can see them.
   `emitDiagnostic` does not exist on the server side today (§9.2); the
   server facade needs the same `DiagnosticEvent` channel, dev-gated the same
   way.
@@ -705,7 +705,7 @@ observe track:
 
 ## 11. What this is not
 
-- Not component tracking. Solid components run once; mount/update spans
+- Not component tracking. Nova components run once; mount/update spans
   would be empty or wrong, and vendors already tell React users to disable
   update spans for noise. The unit is the interaction, not the component.
 - Not a devtools GUI. Same substrate, separate front-end (plan non-goal).
@@ -729,7 +729,7 @@ observe track:
   an option. The last is tempting but makes "prod" mean two things.
 - Whether hold spans should nest under the interaction span or be siblings
   linked by id — depends on how the vendor's INP view attributes child time.
-- **Server-side engine**: the server facade (`packages/solid/src/server/`) has
+- **Server-side engine**: the server facade (`packages/nova/src/server/`) has
   no `emitDiagnostic`, no `attrHooks`, and no `DEV` object. §9.4 and §10.2
   assume a server-side hook surface shaped like the client's. Whether that is
   the same `attribution-hooks.ts` interface with a server engine, or a smaller
@@ -741,7 +741,7 @@ observe track:
   coupling; the alternative is `provideRequestEvent` accepting a
   `traceContext` the host adapter extracted. Leaning: W3C in the runtime,
   vendor headers in the adapter.
-- Whether the reference adapter (§8.6) lives in `@solidjs/diagnostics` or a
+- Whether the reference adapter (§8.6) lives in `@novajs/diagnostics` or a
   new `@solidjs/observe`. Leaning diagnostics until a second consumer exists,
   mirroring the plan's extraction triggers.
 - Which of the §10 codes are worth doing _before_ the observe build exists,

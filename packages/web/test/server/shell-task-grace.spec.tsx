@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  */
 // The shell waits one task for pending fragments before it flushes: data that
 // resolves on the next turn of the event loop (an in-memory cache behind a
@@ -7,8 +7,8 @@
 // template and no reveal. 1.x behaved the same; 2.0 had only a handful of
 // microtask turns, so any read that crossed a task streamed its fallback.
 import { describe, expect, test } from "vitest";
-import { renderToStream } from "@solidjs/web";
-import { createMemo, Loading } from "solid-js";
+import { renderToStream } from "@novajs/web";
+import { createMemo, Loading } from "nova-js";
 
 function collect(code: () => any): { chunks: string[]; done: Promise<string> } {
   const chunks: string[] = [];

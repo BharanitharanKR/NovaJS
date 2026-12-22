@@ -27,7 +27,7 @@ import type { PluginConfig } from "../config";
  * JSX expression).
  */
 
-const SOLID_SOURCES = new Set(["solid-js", "@solidjs/web"]);
+const NOVA_SOURCES = new Set(["nova-js", "@novajs/web"]);
 
 type ElementPath = NodePath<t.JSXElement>;
 
@@ -37,7 +37,7 @@ export function lowerShow(program: NodePath<t.Program>, config: PluginConfig): v
       // Exit: an inner `<Show>` lowers first, so an outer one copies its
       // already-lowered children.
       exit(path) {
-        if (solidName(path, path.node.openingElement.name, config) !== "Show") return;
+        if (novaName(path, path.node.openingElement.name, config) !== "Show") return;
         const form = formAt(path);
         if (!form) return;
         const ternary = showTernary(path, config);
@@ -57,8 +57,8 @@ export function lowerShow(program: NodePath<t.Program>, config: PluginConfig): v
   });
 }
 
-/** The Solid export a JSX tag or callee resolves to, if any. */
-function solidName(path: NodePath, name: t.Node, config: PluginConfig): string | undefined {
+/** The Nova export a JSX tag or callee resolves to, if any. */
+function novaName(path: NodePath, name: t.Node, config: PluginConfig): string | undefined {
   if (!t.isJSXIdentifier(name) && !t.isIdentifier(name)) return undefined;
   const binding = path.scope.getBinding(name.name);
   if (!binding) {
@@ -75,7 +75,7 @@ function importedName(binding: Binding, config: PluginConfig): string | undefine
   if (!t.isImportSpecifier(spec) || !t.isImportDeclaration(decl)) return undefined;
   if (decl.importKind === "type" || spec.importKind === "type") return undefined;
   const source = decl.source.value;
-  if (!SOLID_SOURCES.has(source) && source !== config.moduleName) return undefined;
+  if (!NOVA_SOURCES.has(source) && source !== config.moduleName) return undefined;
   return t.isIdentifier(spec.imported) ? spec.imported.name : spec.imported.value;
 }
 
@@ -276,7 +276,7 @@ function callbackBody(
 /**
  * Whether reading an expression again gives the same value with nothing run
  * in between: names, store members, literals, operators, and calls of a
- * `const` signal or memo getter from Solid.
+ * `const` signal or memo getter from Nova.
  */
 function isPlainRead(path: NodePath, config: PluginConfig): boolean {
   const node = path.node;
@@ -315,12 +315,12 @@ function isPlainRead(path: NodePath, config: PluginConfig): boolean {
   return false;
 }
 
-/** A `const` getter of `createSignal`/`createMemo` from Solid, never reassigned. */
+/** A `const` getter of `createSignal`/`createMemo` from Nova, never reassigned. */
 function isAccessor(callee: NodePath, config: PluginConfig): boolean {
   return made(callee, config, "createMemo", "createSignal");
 }
 
-/** A member chain (or plain read) whose root object is a Solid store. */
+/** A member chain (or plain read) whose root object is a Nova store. */
 function storeRooted(object: NodePath, config: PluginConfig): boolean {
   object = unwrapPath(object);
   if (object.isIdentifier())
@@ -333,7 +333,7 @@ function storeRooted(object: NodePath, config: PluginConfig): boolean {
 
 /**
  * Whether `id` names a `const`, never reassigned, that `single(...)` returns
- * or that is the first element `[x] = tuple(...)` destructures, both Solid's.
+ * or that is the first element `[x] = tuple(...)` destructures, both Nova's.
  */
 function made(id: NodePath, config: PluginConfig, single: string, ...tuple: string[]): boolean {
   if (!id.isIdentifier()) return false;

@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  *
  * #3971: an `async` entry can run hydrate() while the parser is still inside
@@ -12,8 +12,8 @@
  *   <main _hk=0><p>one</p><!--$--><button _hk=1 disabled>edit</button><!--/--></main>
  */
 import { afterEach, describe, expect, test } from "vitest";
-import { createSignal, enableHydration, flush } from "solid-js";
-import { hydrate } from "@solidjs/web";
+import { createSignal, enableHydration, flush } from "nova-js";
+import { hydrate } from "@novajs/web";
 
 enableHydration();
 

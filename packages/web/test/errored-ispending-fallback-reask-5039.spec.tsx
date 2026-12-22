@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 // #5039: a failed re-ask staged under a hold reaches its Errored once nothing
@@ -17,7 +17,7 @@ import {
   createOptimisticStore,
   isPending,
   flush
-} from "solid-js";
+} from "nova-js";
 import { render } from "../src/index.js";
 const tick = async () => {
   for (let i = 0; i < 4; i++) {

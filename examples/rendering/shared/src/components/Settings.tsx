@@ -1,5 +1,5 @@
-import { createSignal, createUniqueId } from "solid-js";
-import { Portal } from "@solidjs/web";
+import { createSignal, createUniqueId } from "nova-js";
+import { Portal } from "@novajs/web";
 
 const Settings = () => {
   const [text, setText] = createSignal("Hi");

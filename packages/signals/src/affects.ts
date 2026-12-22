@@ -110,7 +110,7 @@ export function affects(target: any, key?: PropertyKey): void {
   if (!node) {
     if (__DEV__)
       invalid(
-        "affects() expects a Solid source accessor or a store. Pass the store proxy (optionally " +
+        "affects() expects a Nova source accessor or a store. Pass the store proxy (optionally " +
           "with a property key) or the original accessor, not a wrapper function or an already-read value."
       );
     return;

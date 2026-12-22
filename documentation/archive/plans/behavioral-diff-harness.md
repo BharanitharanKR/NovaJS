@@ -21,7 +21,7 @@ recorded streams per scripted scenario, all JSONL with `formatVersion`:
 2. **DOM observations** — per step: a normalized snapshot digest of the
    regions the scenario declares it cares about (`observe: ["#list", ".header"]`),
    not raw MutationObserver streams. Mutation streams differ wildly between
-   frameworks (VDOM replaces nodes; Solid mutates in place) — the equivalence
+   frameworks (VDOM replaces nodes; Nova mutates in place) — the equivalence
    claim is about _settled DOM state per step_, not the mutation path.
 3. **Network trace** — per step: requests issued (method, URL pattern, body
    digest) and responses consumed. On record this doubles as a fixture
@@ -51,8 +51,8 @@ half of the acceptance gate).
 - Snapshot digest granularity: full serialized subtree vs structural hash
   with on-demand expansion (leaning: store full normalized subtree, hash for
   quick compare).
-- Where it lives: with the port project, not in `@solidjs/diagnostics` —
-  it is framework-comparative tooling, not a Solid channel. Revisit if a
+- Where it lives: with the port project, not in `@novajs/diagnostics` —
+  it is framework-comparative tooling, not a Nova channel. Revisit if a
   second consumer appears.
 - Whether the interaction script format should just be Playwright code with
   a step-marker helper instead of a bespoke DSL (leaning: yes — step markers

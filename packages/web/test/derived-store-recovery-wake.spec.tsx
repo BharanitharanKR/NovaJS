@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 // async-gen campaign 1 (seed 3289), E3 store twin, minimized case 1: a
@@ -9,7 +9,7 @@
 // (JSX grouping never changes the result). The signals-side pin is
 // `packages/signals/tests/derived-store-recovery-wake.test.ts`.
 import { describe, expect, test } from "vitest";
-import { createMemo, createSignal, createStore, Errored, latest, Loading } from "solid-js";
+import { createMemo, createSignal, createStore, Errored, latest, Loading } from "nova-js";
 import { render } from "../src/index.js";
 
 const settle = async () => {

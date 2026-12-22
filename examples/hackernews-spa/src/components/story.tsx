@@ -1,4 +1,4 @@
-import { Component, Show } from "solid-js";
+import { Component, Show } from "nova-js";
 
 import type { StoryDefinition } from "../types";
 

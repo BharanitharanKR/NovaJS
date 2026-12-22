@@ -1,11 +1,11 @@
-// Start mode's per-request render inputs, declared on @solidjs/web's request
+// Start mode's per-request render inputs, declared on @novajs/web's request
 // event. The generated handler reads both after the middleware chain ran
 // down to the page render; the generated entries pass the nonce to
 // renderToStream.
-import type { CSPNonce, RequestEvent, ResponseStub } from '@solidjs/web';
-import type { Component } from 'solid-js';
+import type { CSPNonce, RequestEvent, ResponseStub } from '@novajs/web';
+import type { Component } from 'nova-js';
 
-declare module '@solidjs/web' {
+declare module '@novajs/web' {
   interface RequestEvent {
     /**
      * Start mode: the CSP nonce for this request's page render. It reaches
@@ -38,7 +38,7 @@ declare module '@solidjs/web' {
  * `Response`. `nativeEvent` is the platform's raw request object when the
  * server entry passed one (the plugin's dev and preview middlewares and the
  * emitted `node.js` pass the Node `IncomingMessage`), so narrow it before use.
- * `@solidjs/web` types `getRequestEvent()` as the base `RequestEvent`, which
+ * `@novajs/web` types `getRequestEvent()` as the base `RequestEvent`, which
  * has neither field; cast its result to this type in start-mode code.
  */
 export type StartRequestEvent = RequestEvent & {

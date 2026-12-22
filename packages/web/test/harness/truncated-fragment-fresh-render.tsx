@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  *
  * Three <Loading> boundaries whose content creates its own async reads, so
  * the shell carries each read's record still pending. The chunk at 5 ms
@@ -15,8 +15,8 @@
  * Compiled with both generates: test/server/truncated-fragment-fresh-render.gen.spec.tsx
  * writes the chunks test/hydration/truncated-fragment-fresh-render.spec.tsx replays.
  */
-import { createMemo, Errored, Loading } from "solid-js";
-import { isServer } from "@solidjs/web";
+import { createMemo, Errored, Loading } from "nova-js";
+import { isServer } from "@novajs/web";
 
 const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));
 const RealPromise = Promise;

@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  *
  * #3932: one server function called at three sites with different arguments,
  * the docs-page shape (a highlighted block per call). Each call returns its
@@ -10,8 +10,8 @@
  * in-process answer per call) and test/hydration/multicall-hydration-3932.spec.tsx
  * (dom compile, the same tree over the server reference).
  */
-import { Loading } from "solid-js";
-import { dynamic } from "@solidjs/web";
+import { Loading } from "nova-js";
+import { dynamic } from "@novajs/web";
 
 export const FID = "multicall-3932";
 export const ARTIFACT = "multicall-hydration-3932";

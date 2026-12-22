@@ -1,7 +1,7 @@
-/** @jsxImportSource @solidjs/web */
+/** @jsxImportSource @novajs/web */
 
-import type { ParentProps } from "solid-js";
-import { Portal } from "@solidjs/web";
+import type { ParentProps } from "nova-js";
+import { Portal } from "@novajs/web";
 
 const text = document.createTextNode("hello");
 const span = document.createElement("span");

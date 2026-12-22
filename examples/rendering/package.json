@@ -1,9 +1,9 @@
 {
   "name": "rendering-example",
-  "description": "Example of the different Solid render modes (string SSR, streaming SSR, client-only)",
+  "description": "Example of the different Nova render modes (string SSR, streaming SSR, client-only)",
   "version": "0.0.0",
   "private": true,
-  "author": "Ryan Carniato",
+  "author": "NovaJS contributors",
   "license": "MIT",
   "type": "module",
   "scripts": {
@@ -20,12 +20,16 @@
     "clean": "rimraf */dist/"
   },
   "devDependencies": {
-    "@solidjs/vite-plugin": "3.0.0-next.50",
-    "@solidjs/web": "workspace:*",
+    "@novajs/vite-plugin": "workspace:*",
+    "@novajs/web": "workspace:*",
     "@types/node": "^25.6.0",
     "rimraf": "^3.0.2",
-    "solid-js": "workspace:*",
+    "nova-js": "workspace:*",
     "typescript": "^6.0.2",
     "vite": "^8.0.0"
-  }
+  },
+  "contributors": [
+    "Ryan Carniato",
+    "SolidJS contributors"
+  ]
 }

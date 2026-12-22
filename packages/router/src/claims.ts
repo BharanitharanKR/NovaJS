@@ -1,5 +1,5 @@
-import { hasServerLinkState, isServer, registerElementClaim, setLinkClaim } from "@solidjs/web";
-import { createRenderEffect, getOwner, isHydrating, onCleanup, untrack } from "solid-js";
+import { hasServerLinkState, isServer, registerElementClaim, setLinkClaim } from "@novajs/web";
+import { createRenderEffect, getOwner, isHydrating, onCleanup, untrack } from "nova-js";
 import type { LinksPlugin, RouterContext } from "./types.js";
 import { isUnderBase, linkMatcher, plainHref } from "./utils.js";
 

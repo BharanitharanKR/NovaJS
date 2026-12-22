@@ -32,7 +32,7 @@ function diagnostics(source: string): string[] {
         module: 'esnext',
         moduleResolution: 'bundler',
         types: ['node'],
-        paths: { '@solidjs/vite-plugin': [path.join(root, 'src/index.ts')] },
+        paths: { '@novajs/vite-plugin': [path.join(root, 'src/index.ts')] },
       },
       files: ['consumer.ts', path.join(root, 'virtual-modules.d.ts')],
     }),
@@ -49,12 +49,12 @@ function diagnostics(source: string): string[] {
     .map((diagnostic) => diagnostic.replace(/^[^:]+: error TS\d+: /, '').trim());
 }
 
-it('types virtual:solid-manifest as the build manifest or the dev resolver', () => {
+it('types virtual:nova-manifest as the build manifest or the dev resolver', () => {
   expect(
     diagnostics(`
-      import manifest from 'virtual:solid-manifest';
-      import type { DevAssetResolver, ViteManifest } from '@solidjs/vite-plugin';
-      import type { renderToStream } from '@solidjs/web';
+      import manifest from 'virtual:nova-manifest';
+      import type { DevAssetResolver, ViteManifest } from '@novajs/vite-plugin';
+      import type { renderToStream } from '@novajs/web';
 
       const options: NonNullable<Parameters<typeof renderToStream>[1]> = { manifest };
       if (manifest.resolve) {
@@ -72,8 +72,8 @@ it('types virtual:solid-manifest as the build manifest or the dev resolver', () 
 
 it('does not let the union pass as a build manifest without narrowing', () => {
   const errors = diagnostics(`
-    import manifest from 'virtual:solid-manifest';
-    import type { ViteManifest } from '@solidjs/vite-plugin';
+    import manifest from 'virtual:nova-manifest';
+    import type { ViteManifest } from '@novajs/vite-plugin';
     export const built: ViteManifest = manifest;
   `);
   expect(errors.join('\n')).toContain("is not assignable to type 'ViteManifest'");
@@ -82,15 +82,15 @@ it('does not let the union pass as a build manifest without narrowing', () => {
 it('types the server-function handler options, so a typo fails', () => {
   expect(
     diagnostics(`
-      import { handleServerFunctionRequest } from 'virtual:solid-server-function-handler';
-      import { handleRequest } from 'virtual:solid-ssr-handler';
+      import { handleServerFunctionRequest } from 'virtual:nova-server-function-handler';
+      import { handleRequest } from 'virtual:nova-ssr-handler';
       const request = new Request('http://localhost/_server');
       handleServerFunctionRequest(request, { event: { nativeEvent: {} }, onError: () => {} });
       handleRequest(request, { serverFunctions: { event: { nativeEvent: {} } } });
     `),
   ).toEqual([]);
   const errors = diagnostics(`
-    import { handleServerFunctionRequest } from 'virtual:solid-server-function-handler';
+    import { handleServerFunctionRequest } from 'virtual:nova-server-function-handler';
     handleServerFunctionRequest(new Request('http://localhost/_server'), { evnet: {} });
   `);
   expect(errors.join('\n')).toContain("'evnet' does not exist");
@@ -99,7 +99,7 @@ it('types the server-function handler options, so a typo fails', () => {
 it('accepts Babel options and rejects a wrong plugins type', () => {
   const errors = diagnostics(`
     import type { TransformOptions } from '@babel/core';
-    import type { BabelOptions } from '@solidjs/vite-plugin';
+    import type { BabelOptions } from '@novajs/vite-plugin';
     declare const babel: TransformOptions;
     export const typed: BabelOptions = babel;
     export const literal: BabelOptions = { plugins: [['x', {}]], sourceMaps: true };

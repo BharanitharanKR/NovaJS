@@ -1,10 +1,10 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 
 // Faithful multi-module simulation of Vite's HMR client driving the
-// solid-js/refresh runtime plus @solidjs/web `render`, modeled on
+// nova-js/refresh runtime plus @novajs/web `render`, modeled on
 // vite/src/shared/hmr.ts semantics:
 //
 // - dataMap persists per module path across executions
@@ -31,8 +31,8 @@ import {
   createSignal,
   flush,
   useContext
-} from "solid-js";
-import { $$component, $$refresh, $$registry } from "solid-js/refresh";
+} from "nova-js";
+import { $$component, $$refresh, $$registry } from "nova-js/refresh";
 import { render, delegateEvents } from "../src/index.js";
 
 type Accept = (mod?: unknown) => void;
@@ -130,7 +130,7 @@ describe("multi-boundary Vite HMR flow (solid-refresh#85 / vite-plugin-solid#202
 
   function defineApp(sim: ViteSim) {
     // src/provider.tsx — plain factory, no registered components, not
-    // self-accepting (the solid-refresh transform leaves it untouched).
+    // self-accepting (the nova-refresh transform leaves it untouched).
     sim.define("provider", () => {
       const Ctx = createContext<{ name: string }>();
       function Provider(props: { name: string; children?: any }) {

@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  *
  * #4166: a `<Loading>` that `<Show when={latest(n) > 0}>` mounts during a
@@ -8,7 +8,7 @@
  * lands.
  */
 import { expect, test } from "vitest";
-import { Loading, Show, action, createSignal, flush, latest } from "solid-js";
+import { Loading, Show, action, createSignal, flush, latest } from "nova-js";
 import { render } from "../src/index.js";
 
 async function settle() {

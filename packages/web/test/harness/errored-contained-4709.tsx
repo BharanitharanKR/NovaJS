@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  *
  * Fixtures for #4709 (review): a streamed memo (no `deferStream`) whose
  * rejection an `<Errored>` contains before the first flush, with an error
@@ -10,8 +10,8 @@
  * test/hydration/errored-contained-hydration-4709.spec.tsx. The same
  * component runs on both sides: `env.client` picks what `ask` answers.
  */
-import { createMemo } from "solid-js";
-import { Errored } from "@solidjs/web";
+import { createMemo } from "nova-js";
+import { Errored } from "@novajs/web";
 
 export const env: {
   client: boolean;

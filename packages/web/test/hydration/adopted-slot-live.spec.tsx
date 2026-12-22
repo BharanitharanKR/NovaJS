@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  *
  * The slot range of an adopted document boundary stays LIVE.
@@ -25,8 +25,8 @@
  * so the untracked window this pins never opens in the plain client config.
  */
 import { afterEach, describe, expect, test, vi } from "vitest";
-import { createSignal, flush } from "solid-js";
-import { hydrate } from "@solidjs/web";
+import { createSignal, flush } from "nova-js";
+import { hydrate } from "@novajs/web";
 import { installServerComponents, createFrameHost } from "../../frames/src/client.js";
 import { createJSONDataTable } from "../../serialization/src/serializer.js";
 
@@ -57,11 +57,11 @@ describe("adopted slot range", () => {
     // with no claimable elements of its own (#2964).
     const container = document.createElement("div");
     container.innerHTML =
-      `<solid-frame data-fid="${FID}" style="display:contents">` +
+      `<nova-frame data-fid="${FID}" style="display:contents">` +
       "<article><!--slot:children:start-->" +
       '<template id="pl-4242"></template>waiting<!--pl-4242-->' +
       "<!--slot:children:end--></article>" +
-      "</solid-frame>";
+      "</nova-frame>";
     document.body.appendChild(container);
     (globalThis as any)._$HY = { events: [], completed: new WeakSet(), r: {}, fe() {} };
     vi.stubGlobal("fetch", () => {
@@ -76,7 +76,7 @@ describe("adopted slot range", () => {
     await settle();
     flush();
 
-    const frame = container.querySelector(`solid-frame[data-fid="${FID}"]`)!;
+    const frame = container.querySelector(`nova-frame[data-fid="${FID}"]`)!;
     expect(frame.textContent).toContain("waiting");
 
     // Whatever the claim settled on, the source moving is what has to land.

@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  *
  * Server half of test/hydration/nav-before-resume.spec.tsx:
  * renders the router-shaped page and writes its shell plus each later chunk.
@@ -10,7 +10,7 @@ import { createNavApp } from "../harness/nav-before-resume.jsx";
 import { recordStream, writeArtifact } from "./artifact-recorder.js";
 
 const storage = new AsyncLocalStorage<any>();
-(globalThis as any)[Symbol.for("solid.RequestContext")] = storage;
+(globalThis as any)[Symbol.for("nova.RequestContext")] = storage;
 
 test("render nav-before-resume chunks", async () => {
   const { App } = createNavApp();

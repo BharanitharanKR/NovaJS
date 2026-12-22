@@ -6,9 +6,9 @@ attribution and coverage errors in the preceding work (§9 lists them); the
 auditor should treat every claim here as unverified until argued from the code.
 
 Repos/branches involved:
-- `solid-edit-script` worktree, branch `store-edit-script` (solid monorepo)
+- `nova-edit-script` worktree, branch `store-edit-script` (nova monorepo)
 - `dom-expressions-patch` worktree, branch `stage4-ssr` (compilers + runtime)
-- Design record: `packages/solid-signals/DESIGN-PATCH-CHANNEL.md` (§16 has the
+- Design record: `packages/nova-signals/DESIGN-PATCH-CHANNEL.md` (§16 has the
   identity ruling this builds on)
 
 ---
@@ -17,13 +17,13 @@ Repos/branches involved:
 
 1. **Self-declaration (runtime).** `For` is an ordinary component. Inside its
    own body it attaches `$ll = { each, row }` to the accessor it returns
-   (`packages/solid/src/client/flow.ts`). Nothing detects For; it opts in. Any
+   (`packages/nova/src/client/flow.ts`). Nothing detects For; it opts in. Any
    list primitive may attach the same marker.
 2. **Marker check (runtime).** dom-expressions `insert` offers any function
    accessor carrying `$ll` to `driveList`; a `false` return falls through to
    calling the accessor (classic mapArray path).
 3. **Shape proof (compile time, inert).** The compiler stamps
-   (`rowProof`, `Symbol.for("solid.pure-row")`) any single-param function whose
+   (`rowProof`, `Symbol.for("nova.pure-row")`) any single-param function whose
    body is exactly one compiled template with all dynamics landing in one
    patch body on the param. Stamping is applied by syntax anywhere, carries no
    meaning until a driver consults it, and involves no knowledge of For,
@@ -194,7 +194,7 @@ For engaged lists with `identity: fn` and accessor-variant rows:
    partial ≤ ~0.50 (recovering the retracted numbers under honest semantics),
    with deep+driver numbers unchanged.
 3. Compiler parity suite green with accessor-row fixtures added (Babel ≡ Oxc).
-4. Full test matrix green (signals/solid/web incl. hydration claim specs).
+4. Full test matrix green (signals/nova/web incl. hydration claim specs).
 5. Coverage report artifact: compiled fixture corpus, listing every `For` row
    and its status (raw-stamped / accessor-stamped / unstamped+why) — the
    audit trail for what each grammar admits, diffable across future changes.

@@ -1,10 +1,10 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 import { describe, expect, test } from "vitest";
-import { createMemo, createSignal, flush, Loading } from "solid-js";
-import { render } from "@solidjs/web";
+import { createMemo, createSignal, flush, Loading } from "nova-js";
+import { render } from "@novajs/web";
 
 const delay = <T = void,>(ms: number, value?: T) => new Promise<T>(r => setTimeout(r, ms, value));
 function snapshot(div: HTMLElement) {

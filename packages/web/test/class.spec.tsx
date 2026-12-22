@@ -1,10 +1,10 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 import { describe, expect, test } from "vitest";
-import { className, render } from "@solidjs/web";
-import { createSignal, flush } from "solid-js";
+import { className, render } from "@novajs/web";
+import { createSignal, flush } from "nova-js";
 
 describe("class", () => {
   test("removes spread class keys that match Object.prototype properties", () => {

@@ -9,11 +9,11 @@
 // order the transform visits functions (post-bubble program order — the
 // repeated-names fixture pins that order byte-for-byte). The name is a JS
 // identifier and never contains `-`, so `id.split("-")[1]` is always the
-// file hash — vite-plugin-solid's dev server relies on exactly that read.
+// file hash — @novajs/vite-plugin's dev server relies on exactly that read.
 //
 // This suite is the differential half: expected ids are computed here by an
 // INDEPENDENT implementation — the xxhash32 the retired Babel pass used
-// (hoisted from solid-start, still the normative hash) plus the documented
+// (hoisted from nova-start, still the normative hash) plus the documented
 // format — and compared against what `transformDirectives` reports. A
 // change to the hash, the relative-path derivation, or the format turns
 // this red even if the frozen fixtures were regenerated wholesale.
@@ -21,7 +21,7 @@
 const path = require("path");
 const { transformDirectives } = require(path.resolve(__dirname, ".."));
 
-// --- Independent xxhash32 (Jason Dent's, via solid-start / the retired
+// --- Independent xxhash32 (Jason Dent's, via nova-start / the retired
 // --- Babel implementation in vite-plugin-solid@c052963e) -------------------
 
 const PRIME32_1 = 2654435761;
@@ -117,7 +117,7 @@ const hashHex = input => xxHash32(input, 0).toString(16);
 
 // --- Compiling --------------------------------------------------------------
 
-const RUNTIME = "@solidjs/web/server-functions";
+const RUNTIME = "@novajs/web/server-functions";
 
 function ids(source, { filename, root, mode = "server" }) {
   const result = transformDirectives(source, {

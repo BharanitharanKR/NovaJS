@@ -1,9 +1,9 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 import { describe, expect, test } from "vitest";
-import { createMemo, createRoot, createSignal, Show, flush, isPending } from "solid-js";
+import { createMemo, createRoot, createSignal, Show, flush, isPending } from "nova-js";
 import { render } from "../src/index.js";
 
 describe("Testing an only child show control flow", () => {

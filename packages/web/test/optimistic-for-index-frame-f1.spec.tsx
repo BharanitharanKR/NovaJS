@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  *
  * The optimistic frame through an index-mode <For> — matrix finding F1
@@ -29,7 +29,7 @@ import {
   flush,
   For,
   type Accessor
-} from "solid-js";
+} from "nova-js";
 import { render } from "../src/index.js";
 
 interface Card {

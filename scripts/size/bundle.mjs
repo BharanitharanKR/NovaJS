@@ -29,10 +29,10 @@
 //
 // Compiled scenarios (2026-10-05): a scenario with `compile` is written as
 // JSX under fixtures/ and compiled here, at measure time, by the native
-// @solidjs/compiler of the checkout being measured (packagesRoot — the
+// @novajs/compiler of the checkout being measured (packagesRoot — the
 // compare job's base checkout builds its own compiler, so a compiler-only
 // change moves these scenarios on the comparison, as it should). Client DOM
-// output with the production posture @solidjs/vite-plugin uses
+// output with the production posture @novajs/vite-plugin uses
 // (`generate: "dom"`, `dev: false`, `hydratable` from the scenario, every
 // other option at the compiler's default). The entry and every `.jsx`
 // module it reaches are compiled; the output is handed to Rolldown as plain

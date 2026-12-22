@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  *
  * C1 (claim once, under the producer's keys) through the claim window: an
@@ -12,7 +12,7 @@
  * the root that holds the frame, not the one that hydrated last.
  */
 import { afterEach, describe, expect, test, vi } from "vitest";
-import { hydrate } from "@solidjs/web";
+import { hydrate } from "@novajs/web";
 import {
   bootPage,
   fillHtml,

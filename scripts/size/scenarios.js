@@ -36,13 +36,13 @@
 //
 // Subpath aliases first: Rolldown's alias matches like Vite's — the first
 // entry that equals the specifier or prefixes it at a `/` wins — so the bare
-// `solid-js` entry would otherwise remap `solid-js/internal` (the seams the
-// runtimes consume — packages/solid/src/internal.ts) to `solid.js/internal`.
+// `nova-js` entry would otherwise remap `nova-js/internal` (the seams the
+// runtimes consume — packages/nova/src/internal.ts) to `nova.js/internal`.
 const alias = {
-  "solid-js/internal": "../../packages/solid/dist/internal.js",
-  "solid-js": "../../packages/solid/dist/solid.js",
-  "@solidjs/web": "../../packages/web/dist/web.js",
-  "@solidjs/signals": "../../packages/signals/dist/prod/index.js"
+  "nova-js/internal": "../../packages/nova/dist/internal.js",
+  "nova-js": "../../packages/nova/dist/nova.js",
+  "@novajs/web": "../../packages/web/dist/web.js",
+  "@novajs/signals": "../../packages/signals/dist/prod/index.js"
 };
 
 // The three floor caps, the two server-component page caps and the two
@@ -64,21 +64,21 @@ const floorMinified = Object.fromEntries(
 
 // Server-component PAGES (audit §1): everything such a page ships eagerly,
 // nothing external — the frames client and the server-function transport
-// resolve to their dists alongside solid-js/web/signals. The seroval codec
+// resolve to their dists alongside nova-js/web/signals. The seroval codec
 // is a dynamic import in both clients and a separate chunk in production;
 // Rolldown splits it the same way, so it shows up in the report as a lazy
 // chunk at its true size and stays out of the cap. (Under size-limit the
 // specifiers resolved to a stub because esbuild did not split there.) The
-// frames client's TRACES TIER (`@solidjs/web/frames/trace` — plan step C3,
-// 2026-10-06: solid's container-trace materializer, reached through its own
-// `solid-js/internal/container-trace` entry, plus the plugin's client half;
+// frames client's TRACES TIER (`@novajs/web/frames/trace` — plan step C3,
+// 2026-10-06: nova's container-trace materializer, reached through its own
+// `nova-js/internal/container-trace` entry, plus the plugin's client half;
 // the store engine's one edge into these pages) is its second dynamic import
 // and reports the same way: `trace.js` is the tier + the engine, lazy, not
-// counted; its REGIONS TIER (`@solidjs/web/frames/regions` — plan step C4,
+// counted; its REGIONS TIER (`@novajs/web/frames/regions` — plan step C4,
 // 2026-10-06: nested server-content regions) is the third, `regions.js`,
-// and its ASSETS TIER (`@solidjs/web/frames/assets` — plan step C5,
+// and its ASSETS TIER (`@novajs/web/frames/assets` — plan step C5,
 // 2026-10-06: the stylesheet gate, module / typed preloads, inline styles)
-// the fourth, `assets.js`, and its LIVE WIRE TIER (`@solidjs/web/frames/wire`
+// the fourth, `assets.js`, and its LIVE WIRE TIER (`@novajs/web/frames/wire`
 // — plan step C2, 2026-10-06: a `live()` loop's connection — join / open /
 // supersede, the SSE reader, the lifetime told to the loop, the have-list
 // ledger and the resume request) the fifth, `wire.js` — each lazy, not
@@ -86,25 +86,25 @@ const floorMinified = Object.fromEntries(
 // removed, 2026-10-16.) The "frames: eager client consumer" scenario measures the
 // package; these measure the page.
 // Subpath aliases first (see above) — the tier specifiers before
-// `@solidjs/web/frames` and `solid-js/internal`, which would otherwise
+// `@novajs/web/frames` and `nova-js/internal`, which would otherwise
 // swallow them.
 const pageAlias = {
-  "@solidjs/web/frames/trace": "../../packages/web/frames/dist/trace.js",
-  "@solidjs/web/frames/regions": "../../packages/web/frames/dist/regions.js",
-  "@solidjs/web/frames/assets": "../../packages/web/frames/dist/assets.js",
-  "@solidjs/web/frames/wire": "../../packages/web/frames/dist/wire.js",
-  "solid-js/internal/container-trace": "../../packages/solid/dist/container-trace.js",
-  "@solidjs/web/server-functions/client": "../../packages/web/server-functions/dist/client.js",
-  "@solidjs/web/server-functions": "../../packages/web/server-functions/dist/client.js",
-  "@solidjs/web/frames": "../../packages/web/frames/dist/client.js",
-  "@solidjs/web/serialization/decode": "../../packages/web/serialization/dist/decode.js",
-  "@solidjs/web/serialization": "../../packages/web/serialization/dist/serialization.js",
+  "@novajs/web/frames/trace": "../../packages/web/frames/dist/trace.js",
+  "@novajs/web/frames/regions": "../../packages/web/frames/dist/regions.js",
+  "@novajs/web/frames/assets": "../../packages/web/frames/dist/assets.js",
+  "@novajs/web/frames/wire": "../../packages/web/frames/dist/wire.js",
+  "nova-js/internal/container-trace": "../../packages/nova/dist/container-trace.js",
+  "@novajs/web/server-functions/client": "../../packages/web/server-functions/dist/client.js",
+  "@novajs/web/server-functions": "../../packages/web/server-functions/dist/client.js",
+  "@novajs/web/frames": "../../packages/web/frames/dist/client.js",
+  "@novajs/web/serialization/decode": "../../packages/web/serialization/dist/decode.js",
+  "@novajs/web/serialization": "../../packages/web/serialization/dist/serialization.js",
   ...alias
 };
 
-// The `solid` export condition (2026-10-08): how a Vite application resolves
-// `@solidjs/router` — @solidjs/vite-plugin puts `solid` ahead of the client
-// defaults (`['solid', ...defaultClientConditions]`), so the router's
+// The `nova` export condition (2026-10-08): how a Vite application resolves
+// `@novajs/router` — @novajs/vite-plugin puts `nova` ahead of the client
+// defaults (`['nova', ...defaultClientConditions]`), so the router's
 // `exports["."]` selects `dist/index.jsx` and its per-module output (two of
 // them JSX, compiled by the app's compiler — here the measured checkout's,
 // hydratable, through the scenario's `compile`) instead of the flat
@@ -114,70 +114,70 @@ const pageAlias = {
 // edge to `data/action`, `data/query`, signals' `action` and the flight
 // consumer; a Vite app ships that as a lazy chunk. Rolldown's own browser set
 // is `["import", "browser", "default"]`; `conditions` replaces it, so the set
-// is spelled out with `solid` first. Only the router has a `solid` condition
+// is spelled out with `nova` first. Only the router has a `nova` condition
 // in these graphs — seroval and everything else resolve as before.
-const solidConditions = ["solid", "import", "browser", "default"];
+const novaConditions = ["nova", "import", "browser", "default"];
 
 // Observe tier (documentation/archive/plans/observe-tier-plan.md): the artifacts the
 // `observe` export condition selects — wiring kept (attribution hook sites,
 // owner labels, edge counters, the diagnostics channel), checks folded. Its
 // scenario measures what a production observability build ships; the prod
 // scenarios above it must not move because of the tier's existence.
-// Subpath aliases are listed first: the bare `solid-js` entry would otherwise
-// swallow `solid-js/attribution` (see the matching note above).
+// Subpath aliases are listed first: the bare `nova-js` entry would otherwise
+// swallow `nova-js/attribution` (see the matching note above).
 const observeAlias = {
-  "solid-js/attribution": "../../packages/solid/dist/attribution.js",
-  "solid-js/internal": "../../packages/solid/dist/internal.js",
-  "@solidjs/signals/attribution": "../../packages/signals/dist/observe/attribution.js",
-  "solid-js": "../../packages/solid/dist/solid.observe.js",
-  "@solidjs/web": "../../packages/web/dist/web.observe.js",
-  "@solidjs/signals": "../../packages/signals/dist/observe/index.js"
+  "nova-js/attribution": "../../packages/nova/dist/attribution.js",
+  "nova-js/internal": "../../packages/nova/dist/internal.js",
+  "@novajs/signals/attribution": "../../packages/signals/dist/observe/attribution.js",
+  "nova-js": "../../packages/nova/dist/nova.observe.js",
+  "@novajs/web": "../../packages/web/dist/web.observe.js",
+  "@novajs/signals": "../../packages/signals/dist/observe/index.js"
 };
 
 // The frames scenario measures the EAGER graph a server-component consumer
 // ships: the frames client entry plus the server-function transport it
-// carries. `@solidjs/web/serialization` (the seroval codec, ~13 KB gz) is
+// carries. `@novajs/web/serialization` (the seroval codec, ~13 KB gz) is
 // external because it loads lazily via the host's `prepareData` hook — a
 // static seroval import creeping back into either dist blows this limit
 // (or fails resolution outright), which is the regression this guards.
-// No `alias` spread: `solid-js`/`@solidjs/web` are external here, and the
-// "@solidjs/web" alias would prefix-clobber the subpath specifiers before
+// No `alias` spread: `nova-js`/`@novajs/web` are external here, and the
+// "@novajs/web" alias would prefix-clobber the subpath specifiers before
 // `external` could match them. Only the bundled transport needs routing.
 const framesAlias = {
-  "@solidjs/web/server-functions/client": "../../packages/web/server-functions/dist/client.js"
+  "@novajs/web/server-functions/client": "../../packages/web/server-functions/dist/client.js"
 };
 const framesExternal = [
-  "solid-js",
-  "solid-js/internal",
+  "nova-js",
+  "nova-js/internal",
   // The traces tier: lazily imported by the frames client (plan step C3,
   // 2026-10-06) — external like the codec, so this scenario keeps measuring
-  // the eager graph alone; its own `solid-js` entry rides with it. The
+  // the eager graph alone; its own `nova-js` entry rides with it. The
   // regions tier (C4), the assets tier (C5) and the live wire tier (C2)
   // likewise.
-  "solid-js/internal/container-trace",
-  "@solidjs/web/frames/trace",
-  "@solidjs/web/frames/regions",
-  "@solidjs/web/frames/assets",
-  "@solidjs/web/frames/wire",
-  "@solidjs/web",
-  "@solidjs/web/serialization",
-  "@solidjs/web/serialization/decode"
+  "nova-js/internal/container-trace",
+  "@novajs/web/frames/trace",
+  "@novajs/web/frames/regions",
+  "@novajs/web/frames/assets",
+  "@novajs/web/frames/wire",
+  "@novajs/web",
+  "@novajs/web/serialization",
+  "@novajs/web/serialization/decode"
 ];
 
 // Server entry (2026-09-30): what a server bundle (Vite SSR, a Worker) keeps
-// of `@solidjs/web`. `solid-js` and `@solidjs/web` route to the artifacts
-// their `node` export condition selects (dist/server.js); `solid-js/internal`
-// has one artifact for every condition and re-enters `solid-js` through this
-// alias. Nothing is external — seroval resolves from @solidjs/web's own
+// of `@novajs/web`. `nova-js` and `@novajs/web` route to the artifacts
+// their `node` export condition selects (dist/server.js); `nova-js/internal`
+// has one artifact for every condition and re-enters `nova-js` through this
+// alias. Nothing is external — seroval resolves from @novajs/web's own
 // dependency edge and is bundled, as the page scenarios bundle it (there it
 // splits into a lazy chunk; the server entry imports it statically). The
 // scenarios pin `platform: "node"` and Rolldown's node conditions without
 // `development`, so seroval resolves to its production build.
 const serverAlias = {
-  "solid-js/internal": "../../packages/solid/dist/internal.js",
-  "solid-js": "../../packages/solid/dist/server.js",
-  "@solidjs/web": "../../packages/web/dist/server.js",
-  "@solidjs/signals": "../../packages/signals/dist/prod/index.js"
+  "nova-js/internal": "../../packages/nova/dist/internal.js",
+  "nova-js": "../../packages/nova/dist/server.js",
+  "@novajs/web": "../../packages/web/dist/server.js",
+  "@novajs/signals": "../../packages/signals/dist/prod/index.js"
 };
 const serverConditions = ["import", "node", "default"];
 
@@ -493,7 +493,7 @@ module.exports = [
     // records its pre-write value and is held like any other write. The
     // cold half is a function; the hot path pays one `snapshotCaptureActive`
     // read. +120 B minified in the retained core (same +120 in every
-    // scenario below). Store engine, solid, web: 0 B.
+    // scenario below). Store engine, nova, web: 0 B.
     // A lane frame is the run's (#3662, 2026-09-26): 9.82 -> 9.94 KB,
     // measured at 9,922 B against `next`'s 9,800 (+122 B; 102 B over the
     // cap). Core-retained: recompute's parking site flags an effect's lane
@@ -1710,27 +1710,27 @@ module.exports = [
     // linkChild on reawaken, the freeze branch in prepareComputed, and
     // disposeChildren's post-disposal sibling read (+63 B minified in the
     // signals core, see the core floor note); the rest is mangler/brotli
-    // layout. 0 B in solid and web.
+    // layout. 0 B in nova and web.
     // A node disposed during its own pass stays disposed, the pass void
     // (#3621, 2026-09-23): 12.55 -> 12.60 KB, measured at 12,552 B against
     // `next`'s 12,522 (+30 B; +2 over the cap). The signals core's +72 B
     // minified (see the core floor note): recompute's `finally` mask carries
     // REACTIVE_DISPOSED and the pass returns on it — `clearDeps`, the flight
-    // retire, the lane restore. 0 B in solid and web.
+    // retire, the lane restore. 0 B in nova and web.
     // Observability surface prune (2026-09-24): 12.60 -> 12.61 KB, measured
     // at 12,603 B against `records-channel`'s 12,581 (+22 B; +3 over the
     // cap). Layout drift only: the minified output is the same 35,497 B and
     // differs only in which short names the mangler hands out — the prod
-    // export sets changed (`ownerPath`/`diagnosticGuideUrl` off `solid-js`,
-    // `setConsoleFooter` on `@solidjs/signals`), all of it tree-shaken here.
+    // export sets changed (`ownerPath`/`diagnosticGuideUrl` off `nova-js`,
+    // `setConsoleFooter` on `@novajs/signals`), all of it tree-shaken here.
     // An independent gzip -9 of the two bundles: 13,868 vs 13,866. 0 B retained.
     // Stage 8 Phase A live transport (#3653, 2026-09-25): 12.61 -> 12.67
     // KB, measured at 12,655 B against `next`'s 12,592 (+63 B; 45 B over
     // the cap). Per-module metafile: the signals core is the ONLY module
     // that moved (+120 B minified, `captureWriteSnapshot` behind
-    // `setSignal`, see the core floor note); the 153 B of solid.js and the
+    // `setSignal`, see the core floor note); the 153 B of nova.js and the
     // whole of web.js retained here are byte-identical. The per-scope
-    // takeover in solid's hydration wrappers is not reached from `render`.
+    // takeover in nova's hydration wrappers is not reached from `render`.
     // A lane frame is the run's (#3662, 2026-09-26): 12.67 -> 12.78 KB,
     // measured at 12,725 B against `next`'s 12,619 (+106 B). Core-retained ripple of the
     // lane-frame sites — see the core floor note.
@@ -1976,20 +1976,20 @@ module.exports = [
     // write of `onError` onto the root owner is the only prod-floor cost).
     // `_parent` reserved from property mangling (2026-09-16): 19.80 -> 19.85 KB,
     // measured at 19,825 B. It is the second cross-package owner field beside
-    // `_name`: solid-js walks it on signals' owners (hydration's snapshot
+    // `_name`: nova-js walks it on signals' owners (hydration's snapshot
     // root — which the prod build was mis-marking while it was mangled) and
-    // the core walks it on solid-js's server owners (`ownerPath`,
+    // the core walks it on nova-js's server owners (`ownerPath`,
     // `OBSERVE.exclude`). ~+40 B across the prod scenarios; the observe ones
     // moved by gzip noise or shrank.
     // Hydration claim-path trim (#3513, 2026-09-17): measured at 19,931 B against
     // current `next`'s 19,849 (+82). One indexed childNodes claim pass replaces
     // iterator-copy + compaction; frame ancestry is queried once per root.
     // Hydration writes land as client renders (#3504, 2026-09-17): 19.95 -> 20.05 KB,
-    // measured at 20,044 B rebased over #3513 (+113 B). solid-js's createRoot
+    // measured at 20,044 B rebased over #3513 (+113 B). nova-js's createRoot
     // gains the hydration slot indirection the other primitives have plus a
     // hydrating body that marks the snapshot root; a resume window records its
     // boundary owner and `sharedConfig.isClaiming` walks `_parent` to it;
-    // @solidjs/web's isHydrating consults it. 0 B in the signals floor.
+    // @novajs/web's isHydrating consults it. 0 B in the signals floor.
     // Shared read predicates (DESIGN-CONSOLIDATION move 3b step 1, 2026-09-17):
     // readerSeesCommitted / visibleOverride / one hasActiveOverride. Minified
     // signals: core +13 B, +createStore -38 B, full bundle -72 B; brotli on the
@@ -2040,7 +2040,7 @@ module.exports = [
     // rc.10: on follows the frame (#3540): 20,663 B against `next`'s 20,542
     // (+121 B). Core: the drain move (core floor note); boundaries: the same
     // `_rearm` / `_swap(lane)` / lane-aware on-node / `_settled` as the CSR
-    // note. Solid: `<Errored on>` and its hydration-wrapper threading are
+    // note. Nova: `<Errored on>` and its hydration-wrapper threading are
     // gone. 0 B in web.
     // A pending fallback's boundary is judged before the verdict (#3540,
     // 2026-09-22): 20.70 -> 20.75 KB, measured at 20,731 B against `next`'s
@@ -2059,11 +2059,11 @@ module.exports = [
     // normalised diff before attributing a future move here to the tier.
     // Quiet hybrid handoff (#3574, 2026-09-22): 20.75 -> 20.80 KB, measured
     // at 20,781 B against `next`'s 20,737 (+44 B), rebased over #3595 and the
-    // performance tracks. Solid only: the shared store hydration adapter's
+    // performance tracks. Nova only: the shared store hydration adapter's
     // `wrapFirstYield` step 0 + `quietAnswer` (see the store-family note).
     // Memo/signal hybrid handoff waits for the landing (memo-shaped #3574,
     // 2026-09-22): 20.80 -> 20.85 KB, measured at 20,843 B against `next`'s
-    // 20,781 (+62 B). Solid only: hydrateSignalLike's hybrid branch grows
+    // 20,781 (+62 B). Nova only: hydrateSignalLike's hybrid branch grows
     // the store's landing-gated adoption (adoptedAnswerStream, rule-4
     // supersession, rule-3 authority transfer) in place of the
     // withHydrationGate creation flip; the quiet run reuses wrapFirstYield
@@ -2074,14 +2074,14 @@ module.exports = [
     // Inherited: `next` at ed60f054a already measures 20,883 (33 B over
     // this cap) — #3606's `runDisposal` detach-before-run in the signals
     // core landed over #3605's 20,843 without a bump (its PR CI ran on the
-    // pre-#3605 base). This PR: +36 B, solid only — the fragment ledger
+    // pre-#3605 base). This PR: +36 B, nova only — the fragment ledger
     // holds a boundary's resume until a `$dfs`-parked swap lands
     // (`fragmentParked`, `whenRevealed`; `fragmentPending` reuses the parked
     // test). 0 B in web: `waitAsset`'s `{ transparent: true }` and the
     // hydrating skip in `gateHeadResource` are not in this fixture.
     // Null owner takes the transparent path; hybrid latches for non-stream
     // shapes (#3609, 2026-09-23): no bump, measured at 21,088 B against
-    // `next`'s 21,056 (+32 B) rebased over #3615. Solid only — the
+    // `next`'s 21,056 (+32 B) rebased over #3615. Nova only — the
     // `noHydrationId()` guards (commit 1) and hydrateSignalLike dropping
     // its creation-time gate flip on non-iterable hybrid shapes (commit 2);
     // see the with-stores note for the breakdown. Brotli layout: the same
@@ -2090,7 +2090,7 @@ module.exports = [
     // 2026-09-23): 20.95 -> 21.00 KB, measured at 20,981 B against `next`'s
     // 20,907 (+74 B) with the minified bundle 10 B SMALLER (61,324 vs
     // 61,334): the one code change is a token removal — `Errored`'s fallback
-    // call drops its `&& f.length` guard (solid only, client and server
+    // call drops its `&& f.length` guard (nova only, client and server
     // dists) — and an identifier-normalised diff of the two bundles is that
     // single statement. The delta is esbuild's mangled-name assignment
     // shifting under brotli (as in the performance-tracks note above); the
@@ -2098,12 +2098,12 @@ module.exports = [
     // A held derivation is not a proposal (#3612, 2026-09-23): 21.00 -> 21.10
     // KB, measured at 21,055 B against `next`'s 20,986 (+69 B). The signals
     // core's `heldDerivation` / `rederiveHeld` behind `setMemo` (+150 B
-    // minified, see the core floor note). 0 B in solid and web.
+    // minified, see the core floor note). 0 B in nova and web.
     // Stage 8 Phase A live transport (#3653, 2026-09-25): 21.10 -> 21.32
     // KB, measured at 21,308 B against `next`'s 21,067 (+241 B; 208 B over
-    // the cap). +710 B minified, two modules: solid.js +590 (14,133 ->
+    // the cap). +710 B minified, two modules: nova.js +590 (14,133 ->
     // 14,723) and the signals core +120 (see the core floor note). The
-    // solid bytes are the hydration wrappers' per-scope live takeover
+    // nova bytes are the hydration wrappers' per-scope live takeover
     // (`readSerializedOrCompute` → `takeOver`): the one page-wide
     // `liveGate` becomes a gate per open snapshot scope (`openScopes`,
     // `liveGates`, `nodeGate`, `liveScopeOf`; `openLiveScope` /
@@ -2175,7 +2175,7 @@ module.exports = [
     // (floor-caps.json), measured at 17,728 B against `next` @ 49a8dca84's
     // 17,672 (+56 B; 18 B over the cap; +59 B minified, 52,567 -> 52,626) —
     // the C3 hold (frames-rulings 3.1, ruled: hydration-done counts the
-    // frames client's holds): `sharedConfig.holdBoundary` in solid-js, one
+    // frames client's holds): `sharedConfig.holdBoundary` in nova-js, one
     // assignment wrapping initBoundaryResume + checkHydrationComplete. Cap set
     // at the 0.01 KB step at or below measured + 10 B; recorded minified
     // 52,626 B. Accepted by the maintainer (2026-10-06, "pay the cost for
@@ -2184,7 +2184,7 @@ module.exports = [
     // 17.73 -> 17.85 KB (floor-caps.json), measured at 17,840 B by CI (Size
     // run 37666601776) against `next` @ 3c7631a0e's 17,713 (+127 B; 110 B over
     // the cap; +168 B minified, 52,673 -> 52,841; recorded 52,626 -> 52,841) —
-    // `sharedConfig.hydrateWindow` in solid-js (A2b, frames-rulings 3.2 "Cost
+    // `sharedConfig.hydrateWindow` in nova-js (A2b, frames-rulings 3.2 "Cost
     // as landed": the claim window's scope capture for post-done claim
     // fidelity) and the fragment ownership predicate `_$HY.fa` read by
     // `fragmentPolicy` (A5′, rulings 3.3 claimant by rendering). Cap set at
@@ -2426,7 +2426,7 @@ module.exports = [
     // `next`'s 28815 (+46 — the reset walk in boundaries.ts, retained wherever
     // Loading is; the PR alone measured 28848 against the pre-#3464 `next`,
     // 2 B under, and the three fixes that landed meanwhile used the room).
-    // Seams behind `solid-js/internal` (#3470, 2026-09-15): 28.90 -> 28.95 KB,
+    // Seams behind `nova-js/internal` (#3470, 2026-09-15): 28.90 -> 28.95 KB,
     // measured at 28901 B against `next`'s 28861 (+40). Mangler noise, not
     // cost: the minified bundle is byte-identical (89072 B both sides) and
     // differs only in which short names the minifier hands out — the extra
@@ -2456,7 +2456,7 @@ module.exports = [
     // current `next`'s 29,985 (+56). Same one-pass claim/frame-query trade as the
     // no-store hydration scenario; the store engine itself is unchanged.
     // Hydration writes land as client renders (#3504, 2026-09-17): 30.05 -> 30.15 KB,
-    // measured at 30,107 B rebased over #3513 (+66 B); the solid-js createRoot /
+    // measured at 30,107 B rebased over #3513 (+66 B); the nova-js createRoot /
     // resume-window claim gate, see the hydrating (no stores) note. 0 B in the
     // signals floor.
     // Error hook thrower/boundary paths (2026-09-17): 30.15 -> 30.25 KB,
@@ -2497,10 +2497,10 @@ module.exports = [
     // `on` is a dependency list; re-arm at the finalize (#3540, 2026-09-21):
     // 30,765 B, +15 B over the cap. Core: `pendingRearms` / `queueRearm` /
     // the finalize drain replace `keyComputed`'s value compare and
-    // `_prevOn` (a near wash in boundaries.ts); solid: `<Errored on>` threaded
+    // `_prevOn` (a near wash in boundaries.ts); nova: `<Errored on>` threaded
     // through the hydration wrapper to createErrorBoundary's options.
     // rc.10: on follows the frame (#3540): 30,844 B against `next`'s 30,739
-    // (+105 B) — the same core + boundaries + solid deltas as the entry
+    // (+105 B) — the same core + boundaries + nova deltas as the entry
     // above; brotli's context over the larger bundle lands 20 B differently
     // from the entry above's -3 B. 0 B in the store engine.
     // Lazy memo relink + dead-owner freeze (#3555, 2026-09-22): 30.90 ->
@@ -2508,7 +2508,7 @@ module.exports = [
     // linkChild on reawaken, the freeze branch in prepareComputed, and
     // disposeChildren's post-disposal sibling read (+63 B minified in the
     // signals core, see the core floor note); the rest is mangler/brotli
-    // layout. 0 B in the store engine, solid, or web.
+    // layout. 0 B in the store engine, nova, or web.
     // Draft valid until superseded or disposed (#3585, proj R37,
     // 2026-09-22): 30.95 -> 31.1 KB, measured at 31,058 B against `next`'s
     // 30,901 (+157 B). Real bytes are +60 minified: `schedule()` records
@@ -2525,7 +2525,7 @@ module.exports = [
     // Quiet hybrid handoff (#3574, 2026-09-22): 30,985 B against `next`'s
     // 31,058 (-73 B: the same added source as the no-stores entry's +44 B,
     // landing negative under brotli's layout over this larger bundle), cap
-    // unchanged at 31.1 KB. Solid
+    // unchanged at 31.1 KB. Nova
     // only, in the shared store hydration adapter: `wrapFirstYield` lands a
     // synchronous step 0 (the adopted answer) ahead of the source's duplicate
     // first yield, and `quietAnswer` gives the promise-shaped handoff the same
@@ -2535,10 +2535,10 @@ module.exports = [
     // 2026-09-22): 31.1 -> 31.15 KB, measured at 31,134 B against `next`'s
     // 30,985 (+149 B; the same +62 B of source as the no-stores entry — the
     // prior entry's brotli layout swing over this bundle reversing, so the
-    // two handoff PRs net +76 B here against +106 B no-stores). Solid only,
+    // two handoff PRs net +76 B here against +106 B no-stores). Nova only,
     // in hydrateSignalLike (see the no-stores note).
     // Style-gated fragment resume (#3600, 2026-09-23): 31.15 -> 31.2 KB,
-    // measured at 31,155 B against `next`'s 31,145 (+10 B; the same solid
+    // measured at 31,155 B against `next`'s 31,145 (+10 B; the same nova
     // ledger source as the no-stores entry's +36 B, laid out differently by
     // brotli over this larger bundle). `next`'s 31,145 already carries
     // #3606's +11 B over #3605's 31,134, unbumped (see the no-stores note).
@@ -2547,7 +2547,7 @@ module.exports = [
     // shapes (#3609, 2026-09-23): 31.30 -> 31.35 KB, measured at 31,328 B
     // against `next`'s 31,284 (+44 B, 28 B over the old cap) rebased over
     // #3615; the same source measured 31,220 against the pre-#3615 `next`'s
-    // 31,155 (+65 B — the commit split below is from that run). Solid only,
+    // 31,155 (+65 B — the commit split below is from that run). Nova only,
     // in hydration.ts. Commit 1 (+50 B, 31,205): `noHydrationId()` — the
     // `!owner || owner.id == null` guard mirroring the server's serialize
     // predicate — at the top of every hydration facade body (signal-like,
@@ -2572,21 +2572,21 @@ module.exports = [
     // +72 B minified void-pass arm (see the core floor note); the no-stores
     // companion moved +5 B (20,981 -> 20,986) on the same build, so the rest
     // here is brotli layout over the larger bundle. 0 B in the store engine,
-    // solid, or web.
+    // nova, or web.
     // A held derivation is not a proposal (#3612, 2026-09-23): 31.30 -> 31.40
     // KB, measured at 31,350 B against `next`'s 31,230 (+120 B). The signals
     // core's `setMemo` arm (+150 B minified, see the core floor note) and
     // the store engine's `derivedStoreWrite` wrap on the derived setter (see
-    // the + createStore note). 0 B in solid or web.
+    // the + createStore note). 0 B in nova or web.
     // Stage 8 Phase A live transport (#3653, 2026-09-25): 31.40 -> 31.55
     // KB, measured at 31,532 B against `next`'s 31,382 (+150 B; 132 B over
-    // the cap). The same +710 B minified as the no-stores entry — solid.js
+    // the cap). The same +710 B minified as the no-stores entry — nova.js
     // +590 (14,435 -> 15,025, the per-scope live takeover) and the signals
     // core +120 (`captureWriteSnapshot`) — compressing to 91 B less here
     // over the larger bundle. Store engine, web: byte-identical.
     // Stage 8 Part B live server components (#3660, 2026-09-25): 31.55 ->
     // 31.65 KB, measured at 31,608 B against `next`'s 31,532 (+76 B; 58 B
-    // over the cap). +164 B minified, all of it solid.js (15,025 -> 15,189):
+    // over the cap). +164 B minified, all of it nova.js (15,025 -> 15,189):
     // the hydration compute wrapper's adoption of a live call's document
     // answer (`LIVE_LOCAL` on the iterable `live()` returns — adopted as the
     // node's value, taken over at scope release). Signals core, store
@@ -2696,7 +2696,7 @@ module.exports = [
     // Size-Exception (frames A0 correctness pass, 2026-10-06): 28.87 -> 28.93 KB,
     // measured at 28,924 B against `next` @ 49a8dca84's 28,888 (+36 B; 54 B
     // over the cap; +59 B minified, 91,625 -> 91,684) — the C3 hold
-    // (frames-rulings 3.1): `sharedConfig.holdBoundary` in solid-js (the
+    // (frames-rulings 3.1): `sharedConfig.holdBoundary` in nova-js (the
     // hydrating floor's note). Cap set at the 0.01 KB step at or below
     // measured + 10 B; recorded minified 91,684 B. Accepted by the maintainer
     // (2026-10-06, "pay the cost for correctness"). The cap is frozen again
@@ -2722,7 +2722,7 @@ module.exports = [
     // against `next` @ 3c7631a0e's 29,020 (+59 B; 59 B over the cap; +174 B
     // minified, 91,940 -> 92,114; recorded 91,882 -> 92,114) —
     // `sharedConfig.hydrateWindow` (A2b, frames-rulings 3.2) and `_$HY.fa`
-    // (A5′, rulings 3.3) in solid-js (the hydrating floor's note). Cap set at
+    // (A5′, rulings 3.3) in nova-js (the hydrating floor's note). Cap set at
     // measured + 10 B rounded up to 0.01 KB. Accepted by the maintainer
     // (2026-10-06).
     // Size-Exception (a new async memo created over a hold lands its first
@@ -3006,9 +3006,9 @@ module.exports = [
     // write of `onError` onto the root owner is the only prod-floor cost).
     // `_parent` reserved from property mangling (2026-09-16): 15.15 -> 15.20 KB,
     // measured at 15,181 B. It is the second cross-package owner field beside
-    // `_name`: solid-js walks it on signals' owners (hydration's snapshot
+    // `_name`: nova-js walks it on signals' owners (hydration's snapshot
     // root — which the prod build was mis-marking while it was mangled) and
-    // the core walks it on solid-js's server owners (`ownerPath`,
+    // the core walks it on nova-js's server owners (`ownerPath`,
     // `OBSERVE.exclude`). ~+40 B across the prod scenarios; the observe ones
     // moved by gzip noise or shrank.
     // Reporter liveness reads this pass's deps; a dropped dep retires the reporter
@@ -3053,7 +3053,7 @@ module.exports = [
     // staged into the frame, or committed and notified on the lane the
     // on-node ran under (`_rearmLane`, from `currentOptimisticLane`); the
     // source-settled predicate is `_settled` (shared with the DEV sweep,
-    // whose stub and flag are the only DEV bytes left in prod). Solid:
+    // whose stub and flag are the only DEV bytes left in prod). Nova:
     // `<Errored on>` is gone.
     // Sync supersede wakes parked transactions (#3577, 2026-09-22): 15.70 ->
     // 15.75 KB, measured at 15,725 B against `next`'s 15,686 (+39 B). One
@@ -3077,12 +3077,12 @@ module.exports = [
     // A held derivation is not a proposal (#3612, 2026-09-23): 15.85 -> 15.90
     // KB, measured at 15,854 B against `next`'s 15,780 (+74 B; 4 B over the
     // cap). The signals core's `heldDerivation` / `rederiveHeld` behind
-    // `setMemo` (+150 B minified, see the core floor note). 0 B in solid and
+    // `setMemo` (+150 B minified, see the core floor note). 0 B in nova and
     // web.
     // Stage 8 Phase A live transport (#3653, 2026-09-25): 15.90 -> 15.92
     // KB, measured at 15,907 B against `next`'s 15,885 (+22 B; 7 B over the
     // cap). The signals core's `captureWriteSnapshot` arm (+120 B minified,
-    // see the core floor note) and nothing else: the 1,302 B of solid.js
+    // see the core floor note) and nothing else: the 1,302 B of nova.js
     // `render` retains and all of web.js are byte-identical.
     // A lane frame is the run's (#3662, 2026-09-26): 15.92 -> 15.99 KB,
     // measured at 15,967 B against `next`'s 15,866 (+101 B). Core-retained ripple of the
@@ -3236,10 +3236,10 @@ module.exports = [
     // sites, `_name` labels on owners and computations, live edge counters
     // with the two always-on graph-size warnings (HUGE_FAN_OUT/IN text
     // included), the diagnostics channel (subscribe/capture/emit/ownerPath),
-    // the interaction frame, and solid-js's per-component labelled root.
+    // the interaction frame, and nova-js's per-component labelled root.
     // An earlier draft of the tier measured 23.79 KB because the engine was
     // referenced statically from `OBSERVE.attribution`; it now lives behind
-    // `@solidjs/signals/attribution` and is charged by the scenario below.
+    // `@novajs/signals/attribution` and is charged by the scenario below.
     path: "csr-app.js",
     // Effect ownership on finalize re-entry (#3319, 2026-09-09): 14.30 KB -> 14.34 KB,
     // measured at 14.302. Core scheduler cost; see the core-floor note.
@@ -3353,7 +3353,7 @@ module.exports = [
     // `spectate`. Observe: the boundaryFallback attribution call moved with
     // the reset.
     // rc.10: on follows the frame (#3540): 17,247 B against `next`'s 17,127
-    // (+120 B) — the CSR note's core + boundaries + solid deltas; observe:
+    // (+120 B) — the CSR note's core + boundaries + nova deltas; observe:
     // the boundaryFallback attribution call moved into `_swap`.
     // A pending fallback's boundary is judged before the verdict (#3540,
     // 2026-09-22): 17.30 -> 17.35 KB, measured at 17,311 B against `next`'s
@@ -3412,7 +3412,7 @@ module.exports = [
     // CONFIG_PLUMBING (2026-09-24): 17.65 -> 17.70 KB, measured at 17,670 B
     // against 17,618 on next (+52 B). The observe `computed()` literal reads
     // one more option (`_plumbing`) into a config bit and withholds `_name`
-    // for it — the solid-js/refresh HMR memo, so it is no owner-path segment
+    // for it — the nova-js/refresh HMR memo, so it is no owner-path segment
     // and the engine records nothing about it (`excludedNode` reads the bit).
     // Prod literal untouched; prod scenarios byte-identical.
     // Zombies of a committing owner do not rerun before the commit (#3546,
@@ -3435,7 +3435,7 @@ module.exports = [
     // Stage 8 Phase A live transport (#3653, 2026-09-25): cap unchanged at
     // 17.75 KB, measured at 17,737 B against `next`'s 17,684 (+53 B, 13 B
     // under the cap). The observe core's `captureWriteSnapshot` arm (+120 B
-    // minified, the same bytes as prod); solid.observe.js and
+    // minified, the same bytes as prod); nova.observe.js and
     // web.observe.js byte-identical. Not ratcheted: the cap still holds.
     // Stage 8 Part B live server components (#3660, 2026-09-25): 17.75 ->
     // 17.80 KB, measured at 17,763 B against `next`'s 17,737 (+26 B; 13 B
@@ -3462,7 +3462,7 @@ module.exports = [
     // cap 16.34 KB, measured rounded up to the next 0.01 kB.
     // Initial route declaration (#3683, 2026-09-28): 16.34 -> 16.35 KB, measured
     // at 16,342 B against `next` @ 61a33af5a's 16,336 (+6 B; 0 B minified — the
-    // observe core, solid.observe.js and web.observe.js are unchanged; the change
+    // observe core, nova.observe.js and web.observe.js are unchanged; the change
     // is the attribution engine's, whose property set shifts the shared mangler
     // layout under this scenario). Every prod scenario byte-identical.
     // lazy() via createComponent (#3675, 2026-09-28): 16.35 -> 16.36 KB, measured
@@ -3596,7 +3596,7 @@ module.exports = [
   },
   {
     name: "app: CSR, observe tier + attribution engine enabled",
-    // The observe CSR scenario plus `solid-js/attribution` imported and
+    // The observe CSR scenario plus `nova-js/attribution` imported and
     // enabled. The delta against the scenario above is the engine — the
     // cost an observe consumer pays only when it turns attribution on.
     //
@@ -3871,7 +3871,7 @@ module.exports = [
     // it). Tier unchanged at 17,618.
     // CONFIG_PLUMBING (2026-09-24): 31.65 -> 31.70 KB, measured at 31,664 B
     // against 31,625 on next (+39 B): `excludedNode` reads the bit before the
-    // observer-exclusion walk, so the solid-js/refresh HMR memo is recorded
+    // observer-exclusion walk, so the nova-js/refresh HMR memo is recorded
     // nowhere (creation, re-run, checks) while what it owns stays observed.
     // The tier's own +52 B is charged in the scenario above.
     // One records channel (2026-09-24): no cap change, measured at 31,689 B
@@ -3911,7 +3911,7 @@ module.exports = [
     // KB, measured at 31,821 B against `next`'s 31,785 (+36 B; 11 B over
     // the cap). The observe core's `captureWriteSnapshot` arm (+120 B
     // minified, see the core floor note); the attribution engine,
-    // solid.observe.js and web.observe.js are byte-identical.
+    // nova.observe.js and web.observe.js are byte-identical.
     // A lane frame is the run's (#3662, 2026-09-26): 31.84 -> 31.98 KB,
     // measured at 31,928 B against `next`'s 31,822 (+106 B). Core-retained ripple of the
     // lane-frame sites — see the core floor note.
@@ -4118,9 +4118,9 @@ module.exports = [
   // (`spread`, `className`, `style`, `setAttribute`, `addEvent`,
   // `delegateEvents`) and the hydratable walk helpers (`getNextElement`,
   // `getNextMarker`, `runHydrationEvents`, `scope`) were never on the gate
-  // (documentation/archive/plans/solid-web-size-audit.md §1.3, §2.4). These three are
+  // (documentation/archive/plans/nova-web-size-audit.md §1.3, §2.4). These three are
   // JSX under fixtures/compiled/, compiled by the measured checkout's native
-  // @solidjs/compiler at measure time (bundle.mjs, `compile`) and bundled
+  // @novajs/compiler at measure time (bundle.mjs, `compile`) and bundled
   // like every other scenario. The compiled app's own modules report as the
   // `app` package, so the runtime's bytes are separable. Not frozen floors
   // yet: their caps are inline, measured + 10 B rounded up to 0.01 KB.
@@ -4133,7 +4133,7 @@ module.exports = [
     //
     // Added 2026-10-05: first compiled-template scenarios; CI-measured on
     // next @ a8c98bd2e (Linux): 10,033 B (28,188 B minified; signals=21,602
-    // web=6,099 solid=260 app=229) — +187 B brotli / +531 B minified over
+    // web=6,099 nova=260 app=229) — +187 B brotli / +531 B minified over
     // the hand-written floor's 9,846: `template`, `delegateEvents` and the
     // delegated-handler branch of the dispatcher, and the compiled
     // component itself. (Measured locally at 10,019 / 28,184 on next @
@@ -4225,7 +4225,7 @@ module.exports = [
     //
     // Added 2026-10-05: first compiled-template scenarios; CI-measured on
     // next @ a8c98bd2e (Linux): 25,070 B (78,807 B minified; signals=62,632
-    // web=12,167 app=2,575 solid=1,431; lazy stats.js 182 B brotli). (Locally
+    // web=12,167 app=2,575 nova=1,431; lazy stats.js 182 B brotli). (Locally
     // 25,128 / 78,803 on next @ b07fed550, before #3806's +4 B minified in
     // the signals scheduler; the brotli layout moved -58 B over it.) The
     // store engine is ~24 KB minified of the signals figure (the app uses
@@ -4243,7 +4243,7 @@ module.exports = [
     // its store proxy) moved signals bytes between the PR's measurement and
     // its merge (signals 62,632 -> 62,699 minified; +61 B minified and
     // +44 B brotli on the bundle); CI-measured on next @ a52615c53: 25,114 B
-    // (78,868 B minified; signals=62,699 web=12,164 app=2,574 solid=1,431).
+    // (78,868 B minified; signals=62,699 web=12,164 app=2,574 nova=1,431).
     // Cap at CI-measured + 10 B rounded up to 0.01 KB.
     path: "fixtures/compiled/csr.jsx",
     compile: { hydratable: false },
@@ -4383,9 +4383,9 @@ module.exports = [
     //
     // Added 2026-10-05: first compiled-template scenarios; CI-measured on
     // next @ a8c98bd2e (Linux): 30,899 B (99,068 B minified; signals=62,815
-    // solid=16,600 web=16,594 app=3,058; lazy stats.js 195 B brotli):
+    // nova=16,600 web=16,594 app=3,058; lazy stats.js 195 B brotli):
     // +5,829 B brotli / +20,261 B minified over the compiled CSR scenario —
-    // solid +15,169 (client/hydration.ts, including the store adapters the
+    // nova +15,169 (client/hydration.ts, including the store adapters the
     // store import reaches), web +4,427 (`hydrate`, the claim walk,
     // `getNextElement`/`getNextMarker`/`runHydrationEvents`/`setProperty`),
     // app +483 (the compiled output's own growth). (Locally 30,898 / 99,064
@@ -4394,7 +4394,7 @@ module.exports = [
     // Bumped 2026-10-05: #3807 moved signals bytes between the PR's
     // measurement and its merge (signals 62,815 -> 62,880 minified; +61 B
     // minified and +19 B brotli on the bundle); CI-measured on next @
-    // a52615c53: 30,918 B (99,129 B minified; signals=62,880 solid=16,597
+    // a52615c53: 30,918 B (99,129 B minified; signals=62,880 nova=16,597
     // web=16,591 app=3,058). Cap at CI-measured + 10 B rounded up to 0.01 KB.
     path: "fixtures/compiled/hydrating.jsx",
     compile: { hydratable: true },
@@ -4405,7 +4405,7 @@ module.exports = [
     // Size-Exception (frames A0 correctness pass, 2026-10-06): 30.93 -> 31.03 KB,
     // measured at 31,023 B against `next` @ 49a8dca84's 30,957 (+66 B; 93 B
     // over the cap; +59 B minified, 99,198 -> 99,257) — the C3 hold
-    // (frames-rulings 3.1): `sharedConfig.holdBoundary` in solid-js (the
+    // (frames-rulings 3.1): `sharedConfig.holdBoundary` in nova-js (the
     // hydrating floor's note). Cap set at the 0.01 KB step at or below
     // measured + 10 B; recorded minified 99,257 B. Accepted by the maintainer
     // (2026-10-06, "pay the cost for correctness"). The cap is frozen again
@@ -4424,7 +4424,7 @@ module.exports = [
     // against `next` @ 3c7631a0e's 31,027 (+52 B; 19 B over the cap; +174 B
     // minified, 99,303 -> 99,477; recorded 99,305 -> 99,477) —
     // `sharedConfig.hydrateWindow` (A2b, frames-rulings 3.2) and `_$HY.fa`
-    // (A5′, rulings 3.3) in solid-js (the hydrating floor's note). Cap set at
+    // (A5′, rulings 3.3) in nova-js (the hydrating floor's note). Cap set at
     // measured + 10 B rounded up to 0.01 KB. Accepted by the maintainer
     // (2026-10-06).
     // Size-Exception (a new async memo created over a hold lands its first
@@ -4599,14 +4599,14 @@ module.exports = [
     // measured on the pre-removal base, so their absolutes no longer line
     // up with this file's floor, but their deltas do.
     //
-    // Seams behind `solid-js/internal` (#3470, 2026-09-15): 11.40 -> 11.45 KB,
+    // Seams behind `nova-js/internal` (#3470, 2026-09-15): 11.40 -> 11.45 KB,
     // measured at 11442 B against `next`'s 11370 (+72 brotli on +31 minified).
     // Nothing in this bundle changed but one import's SPECIFIER:
     // `materializeContainerTrace` used to fold into the single
-    // `from "solid-js"` statement and is now its own `from "solid-js/internal"`
+    // `from "nova-js"` statement and is now its own `from "nova-js/internal"`
     // statement, which brotli cannot share with the first; the module is
     // external either way. The price of taking the view protocol and the
-    // server-scope seams off the public `solid-js` surface.
+    // server-scope seams off the public `nova-js` surface.
     //
     // One shared single-flight delivery path (#3638, 2026-09-24): 11.45 ->
     // 11.50 KB, measured at 11484 B against `next`'s 11384 (+100 B). The
@@ -4704,11 +4704,11 @@ module.exports = [
     // detaching the listeners it attached (a kept un-keyed element carried
     // one per occurrence that ever bound it and fired twice; a dropped
     // occurrence's handler ran through its disposed fill). Cap unchanged.
-    // Boundary primitives and `sharedConfig` behind `solid-js/internal`
+    // Boundary primitives and `sharedConfig` behind `nova-js/internal`
     // (#3709, fb4e637ad, 2026-09-29): 12.70 -> 12.71 KB, measured at 12,704 B
     // against `next` @ ad1ecc577's 12,695 (+9 B; 4 B over the cap; 0 B
     // minified, 40,215 both). #3709 moved `createLoadingBoundary` from the
-    // `from "solid-js"` statement to the `from "solid-js/internal"` one
+    // `from "nova-js"` statement to the `from "nova-js/internal"` one
     // (12,695 -> 12,708), fb4e637ad moved `sharedConfig` after it (12,708 ->
     // 12,704); both modules are external, so the bytes are brotli layout
     // across the two import statements, as in the #3470 note above.
@@ -4809,7 +4809,7 @@ module.exports = [
     // 13,866 B against the Phase B head e05ba0283's 13,949 (-83 B; -484 B
     // minified, 43,452 -> 42,968) and `next` @ 9d89df731's 13,787 (+79 B;
     // -446 B minified). The container tier's client half left for the lazy
-    // `@solidjs/web/frames/trace` chunk (solid's materializer + the plugin's
+    // `@novajs/web/frames/trace` chunk (nova's materializer + the plugin's
     // revive walk, memo and marker test: -951 B minified / -239 B brotli,
     // measured on an edited dist copy); the trigger left behind — the loader
     // entry and the container probe, the held-set predicate (`needsTrace`:
@@ -4824,7 +4824,7 @@ module.exports = [
     // measured at 13,629 B against the C3 head 89954fa1b's 13,866 (-237 B;
     // -1,078 B minified, 42,968 -> 41,890) and `next` @ 9d89df731's 13,787
     // (-158 B; -1,524 B minified). Nested server-content regions left for the
-    // lazy `@solidjs/web/frames/regions` chunk (the per-frame region cache,
+    // lazy `@novajs/web/frames/regions` chunk (the per-frame region cache,
     // discovery in an adopted interior, the `{$frame}` arm of arg
     // resolution with the wire-name rename, the bind of a frame over each
     // region element, disposal: -1,596 B minified / -423 B brotli, measured
@@ -4840,7 +4840,7 @@ module.exports = [
     // (-534 B; -1,913 B minified, 42,968 -> 41,055) and `next` @ 9d89df731's
     // 13,787 (-455 B; -2,359 B minified). The head mirror a segment's assets
     // record drives (the stylesheet gate, module / typed preloads, inline
-    // styles) left for the lazy `@solidjs/web/frames/assets` chunk (2,040 B
+    // styles) left for the lazy `@novajs/web/frames/assets` chunk (2,040 B
     // minified / 783 B brotli); the whole group measured -2,419 / -666 on an
     // edited dist copy, and what stays eager — the record cases (+208 min),
     // the reveal-readiness term with the load trigger and the assets walk's
@@ -4888,7 +4888,7 @@ module.exports = [
     // 35,250 B.
     // Frames residue pass, step 3 (2026-10-06): 11.67 -> 11.38 KB, measured
     // at 11,367 B (34,272 B minified): every fill through `insert` — the
-    // Solid binding's static path (`normalizeSlotContent`,
+    // Nova binding's static path (`normalizeSlotContent`,
     // `isReactiveContent`, `settle`) and the runtime's own range writer
     // (`#replaceRange`, the returned-nodes path) gone, the fill owns its
     // range through `ctx.range`; the runtime's never-used comment-marker
@@ -5083,7 +5083,7 @@ module.exports = [
     // Records on the wire (2026-10-19, over next @ 2aa9e86a): 11.96 KB -> 11.76 KB, measured locally (linux) at 11,745 B brotli / 34,852 B minified. The frames stream carries versioned record batches (`{ id, version, r }`) the host writes as they arrive; the client's chunk-to-record translation (`chunkToRecords`) moves to the server's encoder. Cap at measured + 10 B rounded up to 0.01 KB; recorded minified = measured.
     // Re-recorded on next @ 7ad2342c (2026-10-19, accepted by the maintainer): recorded minified 34,852 -> 34,886 B, measured locally (linux) at 11,754 B brotli. #4154 recorded its sizes one commit before its final head, so next sat 34 B or more over the recorded minified and brotli noise failed unrelated PRs. Cap unchanged.
     // Batch re-record (2026-10-29, over next @ 3b7ea81c): 11.76 -> 11.77 KB, recorded minified 34,886 -> 34,886 B (+0 B), measured in CI at 11,754 B brotli. Growth is the 2026-10-29 bug-fix batch (#4401, #4397, #4383, #4393, #4406); the maintainer asked for one re-record on next after it (2026-10-29). Cap at measured + 10 B rounded up to 0.01 KB, never lowered; recorded minified = measured.
-    // 2026-11-13 (the frames client parses server HTML through the app's Trusted Types policy, over next @ f00ce6f52, measured locally): 11.77 KB -> 11.80 KB, recorded minified 34,886 -> 34,948 B (+62 B), measured at 11,784 B brotli. `parseFragment` assigns what an installed wrap returns (frame-client.ts `setTrustedHTML`), and the client entry installs `trustedHTML` from `@solidjs/web`, which is the policy `setTrustedTypesPolicy` set. Every page scenario carries the same wiring (+62 to +76 B minified); the frozen floors stay under their caps and the compiled live page is re-recorded with this; a compiled page with no server components is unchanged (0 B). Cap at measured + 10 B rounded up to 0.01 KB.
+    // 2026-11-13 (the frames client parses server HTML through the app's Trusted Types policy, over next @ f00ce6f52, measured locally): 11.77 KB -> 11.80 KB, recorded minified 34,886 -> 34,948 B (+62 B), measured at 11,784 B brotli. `parseFragment` assigns what an installed wrap returns (frame-client.ts `setTrustedHTML`), and the client entry installs `trustedHTML` from `@novajs/web`, which is the policy `setTrustedTypesPolicy` set. Every page scenario carries the same wiring (+62 to +76 B minified); the frozen floors stay under their caps and the compiled live page is re-recorded with this; a compiled page with no server components is unchanged (0 B). Cap at measured + 10 B rounded up to 0.01 KB.
     // 2026-12-04 (#5319 for #5284: the frame-address argument digest quotes strings and keys, names a class instance by its own string form, and folds with FNV-1a, so different arguments no longer share an address; +110 B minified on every page with the frames client; CI size head job 144913328286 on 4a37e13, over main @ 6e6963b): 11.80 KB -> 11.82 KB, recorded minified 34,948 -> 35,078 B, measured at 11,809 B brotli. Accepted by the maintainer (2026-12-04, decision card "Accept and raise the cap"). Cap at measured + 10 B rounded up to 0.01 KB, never lowered; recorded minified = measured.
     limit: "11.82 KB",
     capMinified: 35078,
@@ -5095,7 +5095,7 @@ module.exports = [
     // Size-reduction audit baseline (2026-09-26, next @ 3af4696fb): the
     // whole eager graph of a server-component page with no client stores.
     // Per-package (minified, attribute.mjs): signals 64.8K, frames client
-    // 31.8K, web 20.2K, solid-js 15.8K, sf client 12.7K. Two of those are known
+    // 31.8K, web 20.2K, nova-js 15.8K, sf client 12.7K. Two of those are known
     // eager costs the audit's packaging tier removes — the frames client
     // installing the container-trace materializer at load (the store engine,
     // ~7.1 KB brotli of this number) and dynamic()'s string-tag branch
@@ -5103,7 +5103,7 @@ module.exports = [
     // baseline to cut from, not headroom to grow into.
     // Rebased onto `next` @ 3af4696fb (2026-09-26): 46,757 -> 46,852 B
     // (+95 B) — #3671's async dynamic() landing serialization/adoption in
-    // web and solid-js, and #3670's draft-visibility twin in the store.
+    // web and nova-js, and #3670's draft-visibility twin in the store.
     // Size-Exception (#3678, 2026-09-26): 46.86 -> 46.88 KB, measured at
     // 46,872 B against `next`'s 46,852 (+20 B) — the F3/F5 correctness fix
     // (untracked store reads honour #3331 supersession); accepted by the
@@ -5235,7 +5235,7 @@ module.exports = [
     // cap; +2,265 B minified, frames client +2,055). The frames client's
     // staging and two-phase landing (the frames note); the frames client
     // imports nothing new, so the remaining ~210 B minified across signals,
-    // solid, web and the sf client is attribution drift. Accepted by the
+    // nova, web and the sf client is attribution drift. Accepted by the
     // maintainer (2026-10-04). The cap is frozen again at 44.78 KB (head +
     // 10 B).
     // Size-Exception (fuzzer F7/F12 fixes, 2026-10-05): 44.78 -> 44.84 KB
@@ -5254,7 +5254,7 @@ module.exports = [
     // 44,864 (+18 B; 42 B over the cap; +158 B minified, 145,599 -> 145,757)
     // — the frames client's net +104 (the frames note: S-flush −187, the C3
     // hold and C5 +291) and the C3 hold's `sharedConfig.holdBoundary` in
-    // solid-js (+59, the hydrating floor's note). Cap set at the 0.01 KB step
+    // nova-js (+59, the hydrating floor's note). Cap set at the 0.01 KB step
     // at or below measured + 10 B; recorded minified 145,757 B. Accepted by
     // the maintainer (2026-10-06, "pay the cost for correctness"). The cap is
     // frozen again at 44.89 KB.
@@ -5279,8 +5279,8 @@ module.exports = [
     // (floor-caps.json), measured at 38,598 B against the Phase B head
     // e05ba0283's 45,210 (-6,612 B; -24,069 B minified, 146,097 -> 122,028)
     // and `next` @ 9d89df731's 44,882 (-6,284 B). The store engine (signals
-    // `store/*`), solid's container-trace materializer (its own entry,
-    // `solid-js/internal/container-trace`) and the plugin's client half leave
+    // `store/*`), nova's container-trace materializer (its own entry,
+    // `nova-js/internal/container-trace`) and the plugin's client half leave
     // this page's eager chunk for `trace.js` — reported above as lazy, not
     // counted, 25,409 B minified / 8,170 B brotli — which the frames client
     // fetches when the document announces the tier (`_$HY.r["sc:tiers"]`) or
@@ -5376,7 +5376,7 @@ module.exports = [
     // minified, 105,747 -> 106,107; recorded 105,747 -> 106,107; the two PRs
     // together: +299 B brotli / +694 B minified over `next` @ 8d23a5a13's
     // 33,910 / 105,413) — the adoption-time claim index from the frames
-    // eager note (the frames client carries the index; `@solidjs/web`'s
+    // eager note (the frames client carries the index; `@novajs/web`'s
     // page-level gather and resume path are unchanged, comments only — the
     // non-SC hydrating scenarios measure 0). Cap set at
     // measured + 10 B rounded up to 0.01 KB. Accepted by the maintainer
@@ -5871,7 +5871,7 @@ module.exports = [
     // A frame node re-run outside its hold re-derives the readers of the staging it replaces (#4378, 2026-10-28, over next @ b68942ca): cap unchanged, recorded minified 115,217 B unchanged, measured locally (linux) at 37,931 B brotli / 115,134 B minified (+16 B minified over next). A held boundary output, and the boundary trees and outputs above it, re-run outside the hold published the committed fallback back unchanged, so their readers kept the hold's stale run of the content and the landing applied it: an empty hole. The re-derive sits in recompute's mainline-publish arm, the one place every frame node drops a staging. Correctness.
     // latest() read inline and through a memo show the same screen (#4284 through a memo; a plain write beside an async memo), 2026-10-29, over next @ 7ebd4a32: recorded minified 115,217 -> 115,701 B (+397 B minified over next), measured locally (linux) at 38,255 B brotli (+206 B over next). A render effect a verdict memo's change re-runs reads as its verdict reader for that pass (`laneDirty`), a pass that read a staging before the frame had a transaction re-derives once as a verdict reader only if the frame parks, `latest()` of a first load in flight in a verdict lane is loading (also through an identity memo, a derived store and `isPending`), a lane's dissolution leaves such a load and the nodes pending on it uninitialized instead of committing `undefined`, a verdict lane born at a seam is judged at it, a pass born in a staged reader stays the frame's on a verdict-memo read (C4, #4010), a plain write beside `latest()` computes once (the seam re-derives a pre-transaction staged reader only if the frame parks), a verdict reader's plain read of a staging in a transaction only a `latest()` opened is the frame's read, so a memo of `latest()` computes once too (D-22; not a pass with no value yet, D-6), and an error stays the display while the memo it came through re-asks, a Loading fallback behind it included (D-39, async-gen 91501 #1831). recompute's CONFIG_VERDICT clear now sits behind the lane engine: -21 B minified on every floor. Correctness; the maintainer: "only flag me if brotli goes more than 20kb" (2026-10-29). Frozen floor: cap 37.75 KB unchanged (brotli already over it on next), recorded minified in floor-caps.json 115,217 -> 115,701 B. Size-Exception: the maintainer, "only flag me if brotli goes more than 20kb" (2026-10-29); hello world is 9,979 B brotli. Recorded minified = measured.
     // Batch re-record (2026-10-29, over next @ 3b7ea81c): 37.75 -> 38.67 KB, recorded minified 115,701 -> 116,986 B (+1285 B), measured in CI at 38,655 B brotli. Growth is the 2026-10-29 bug-fix batch (#4401, #4397, #4383, #4393, #4406); the maintainer asked for one re-record on next after it (2026-10-29). Cap at measured + 10 B rounded up to 0.01 KB, never lowered; recorded minified = measured.
-    // Re-record after the 2026-10-29 afternoon batch (#4418, #4414; 2026-10-29, over next @ 5d57e12a): frozen floor 38.67 KB -> 38.75 KB, recorded minified 116,986 -> 117,124 B (+138 B), measured in CI at 38,739 B brotli. Growth is #4414 (a truncated fragment's fresh render computes what the server never sent: the truncation sweep deletes unsettled records at DOMContentLoaded, +~100 B minified in solid's hydration client); the maintainer said merge (2026-10-29). Size-Exception: the maintainer said merge #4414 (2026-10-29). Cap at measured + 10 B rounded up to 0.01 KB; recorded minified = measured.
+    // Re-record after the 2026-10-29 afternoon batch (#4418, #4414; 2026-10-29, over next @ 5d57e12a): frozen floor 38.67 KB -> 38.75 KB, recorded minified 116,986 -> 117,124 B (+138 B), measured in CI at 38,739 B brotli. Growth is #4414 (a truncated fragment's fresh render computes what the server never sent: the truncation sweep deletes unsettled records at DOMContentLoaded, +~100 B minified in nova's hydration client); the maintainer said merge (2026-10-29). Size-Exception: the maintainer said merge #4414 (2026-10-29). Cap at measured + 10 B rounded up to 0.01 KB; recorded minified = measured.
     // Ratchet (2026-10-30, next @ 32163a9, size job 123956613767): 38.75 KB ->
     // 38.74 KB, recorded minified 117,124 -> 117,143 B; CI-measured at 38,726 B
     // (117,143 B minified). Lower only: cap at measured + 10 B rounded up to
@@ -5951,7 +5951,7 @@ module.exports = [
   // that "removes" it from those pages removes nothing from a page an
   // application ships. These two are the same pages as JSX under
   // fixtures/compiled/ (sc-base.jsx, sc-live.jsx, the shared sc-shell.jsx),
-  // compiled hydratable by the measured checkout's @solidjs/compiler like
+  // compiled hydratable by the measured checkout's @novajs/compiler like
   // the `app: compiled hydrating` scenario, with the templates a real page
   // has — and NO element spread: the maintainer's ruling (2026-10-07) is
   // that most server-component apps do not have client element spreads, so
@@ -5971,13 +5971,13 @@ module.exports = [
     // in), a handler passed through as a prop (`addEvent`, `delegateEvents`),
     // a search input with a `value` binding (`setProperty`), `<For>`, `<Show>`
     // with a function child. The delta against the hand-written base page is
-    // what the compiled templates retain of @solidjs/web plus the compiled
+    // what the compiled templates retain of @novajs/web plus the compiled
     // app's own bytes.
     //
     // Added 2026-10-07 on feat/web-dynamic-component @ 99915141a (#3870's
     // head; the stack beneath is #3860 -> #3849 -> next). Measured locally
     // (macOS, Node 26): 34,869 B (108,634 B minified; signals=33,849
-    // web/frames=26,261 solid=17,675 web=16,521 web/server-functions=12,364
+    // web/frames=26,261 nova=17,675 web=16,521 web/server-functions=12,364
     // app=1,966) — +1,299 B brotli / +4,048 B minified over the hand-written
     // base page's 33,570 / 104,586 on the same build: web +1,083
     // (`template`/`getNextElement`/`getNextMarker` 632, `readShallow` 238,
@@ -6102,7 +6102,7 @@ module.exports = [
     // A derived store's first landing is loading, not pending (async-gen campaign 1, E3 store twin, 2026-10-28, over next @ 6b792a95, after the landing wake): cap 35.43 KB unchanged (brotli already over it on next at 35,552 B; judged on recorded minified), recorded minified 107,918 B unchanged, measured locally (linux) at 35,564 B brotli / 107,762 B minified (+17 B over the wake, +17 B over next). A leaf born staged at a never-committed derive's landing answered `isPending` true for one pass; `nodeValue` now links such a leaf and serves its staging with no verdict, as for a memo born staged (F-9, D-30), and the get trap's absent-key path no longer reads the node before `nodeValue` does. Correctness.
     // A frame node re-run outside its hold re-derives the readers of the staging it replaces (#4378, 2026-10-28, over next @ b68942ca): cap unchanged, recorded minified 107,918 B unchanged, measured locally (linux) at 35,580 B brotli / 107,744 B minified (+16 B minified over next). A held boundary output, and the boundary trees and outputs above it, re-run outside the hold published the committed fallback back unchanged, so their readers kept the hold's stale run of the content and the landing applied it: an empty hole. The re-derive sits in recompute's mainline-publish arm, the one place every frame node drops a staging. Correctness.
     // Batch re-record (2026-10-29, over next @ 3b7ea81c): 35.43 -> 35.69 KB, recorded minified 107,918 -> 108,110 B (+192 B), measured in CI at 35,679 B brotli. Growth is the 2026-10-29 bug-fix batch (#4401, #4397, #4383, #4393, #4406); the maintainer asked for one re-record on next after it (2026-10-29). Cap at measured + 10 B rounded up to 0.01 KB, never lowered; recorded minified = measured.
-    // Re-record after the 2026-10-29 afternoon batch (#4418, #4414; 2026-10-29, over next @ 5d57e12a): 35.69 KB -> 35.72 KB, recorded minified 108,110 -> 107,955 B (-155 B), measured in CI at 35,710 B brotli. Growth is #4414 (a truncated fragment's fresh render computes what the server never sent: the truncation sweep deletes unsettled records at DOMContentLoaded, +~100 B minified in solid's hydration client); the maintainer said merge (2026-10-29). Cap at measured + 10 B rounded up to 0.01 KB; recorded minified = measured.
+    // Re-record after the 2026-10-29 afternoon batch (#4418, #4414; 2026-10-29, over next @ 5d57e12a): 35.69 KB -> 35.72 KB, recorded minified 108,110 -> 107,955 B (-155 B), measured in CI at 35,710 B brotli. Growth is #4414 (a truncated fragment's fresh render computes what the server never sent: the truncation sweep deletes unsettled records at DOMContentLoaded, +~100 B minified in nova's hydration client); the maintainer said merge (2026-10-29). Cap at measured + 10 B rounded up to 0.01 KB; recorded minified = measured.
     // Ratchet (2026-10-30, next @ 32163a9, size job 123956613767): 35.72 KB ->
     // 35.66 KB, recorded minified 107,955 -> 107,974 B; CI-measured at 35,645 B
     // (107,974 B minified). Lower only: cap at measured + 10 B rounded up to
@@ -6145,11 +6145,11 @@ module.exports = [
     //
     // Added 2026-10-07 on feat/web-dynamic-component @ 99915141a. Measured
     // locally (macOS, Node 26): 40,266 B (121,963 B minified; signals=41,889
-    // web/frames=27,502 solid=17,173 web/server-functions=16,912 web=16,047
+    // web/frames=27,502 nova=17,173 web/server-functions=16,912 web=16,047
     // app=2,439). This page's eager graph is TWO chunks (bundle.mjs): with
     // `isPending` on the page, the frames tiers (trace.js, bind.js) and the
     // lazy comments route all reaching the core, Rolldown hoists the shared
-    // runtime — signals core, solid-js, @solidjs/web, 66,354 B minified —
+    // runtime — signals core, nova-js, @novajs/web, 66,354 B minified —
     // into a `web.js` the entry imports statically (entry 55,609 / 18,354 +
     // web.js 66,354 / 21,912). It ships eagerly, so it is counted; the two
     // compressions cost ≈ 1,223 B brotli over one chunk (39,043 concatenated)
@@ -6272,7 +6272,7 @@ module.exports = [
     // An Errored heals when the last reader that caught its error is disposed (#4373, 2026-10-28, re-recorded over next @ b68942ca): cap 41.56 KB unchanged, recorded minified 123,182 -> 123,228 B (+46 B minified over next's record), measured locally (linux) at 41,856 B brotli. A boundary's readers become a reader -> source map, so an error boundary waits on what threw only while a reader that caught it is alive. Correctness (Ryan's ruling on #4373). Recorded minified = measured; CI re-bases.
     // Batch re-record (2026-10-29, over next @ 3b7ea81c): 41.56 -> 42.61 KB, recorded minified 123,733 -> 125,129 B (+1396 B), measured in CI at 42,595 B brotli. Growth is the 2026-10-29 bug-fix batch (#4401, #4397, #4383, #4393, #4406); the maintainer asked for one re-record on next after it (2026-10-29). Cap at measured + 10 B rounded up to 0.01 KB, never lowered; recorded minified = measured.
     // Verdict and lane upkeep folds out of builds without those engines (2026-10-29, over next @ 9545058d): 42.61 -> 42.62 KB, recorded minified 125,129 -> 125,165 B (+36 B), measured in CI at 42,610 B brotli. The engines' hook guards: the floors drop 285 B minified (hello world 10,059 -> 9,967 B brotli, back under the 10 KB stop), a build with the verdict engine carries the guards. Cap at measured + 10 B rounded up to 0.01 KB; recorded minified = measured.
-    // Re-record after the 2026-10-29 afternoon batch (#4418, #4414; 2026-10-29, over next @ 5d57e12a): 42.62 KB -> 42.65 KB, recorded minified 125,165 -> 125,266 B (+101 B), measured in CI at 42,640 B brotli. Growth is #4414 (a truncated fragment's fresh render computes what the server never sent: the truncation sweep deletes unsettled records at DOMContentLoaded, +~100 B minified in solid's hydration client); the maintainer said merge (2026-10-29). Cap at measured + 10 B rounded up to 0.01 KB; recorded minified = measured.
+    // Re-record after the 2026-10-29 afternoon batch (#4418, #4414; 2026-10-29, over next @ 5d57e12a): 42.62 KB -> 42.65 KB, recorded minified 125,165 -> 125,266 B (+101 B), measured in CI at 42,640 B brotli. Growth is #4414 (a truncated fragment's fresh render computes what the server never sent: the truncation sweep deletes unsettled records at DOMContentLoaded, +~100 B minified in nova's hydration client); the maintainer said merge (2026-10-29). Cap at measured + 10 B rounded up to 0.01 KB; recorded minified = measured.
     // Batch re-record (2026-10-30, next @ 32163a9, size job 123956613767): cap unchanged, recorded minified 125,266 -> 125,285 B, measured in CI at 42,636 B brotli. Growth is the 2026-10-30 merges (#4424, #4436, #4416, #4442); #4416's truncation sweep is the +19 B minified on the hydrating scenarios. Cap at measured + 10 B rounded up to 0.01 KB where over; recorded minified = measured.
     // A held memo's parked reader re-derives at the seam (#4439, 2026-10-30, over next @ b249ad96): 42.65 KB -> 42.67 KB, recorded minified 125,285 -> 125,374 B (+89 B), measured locally (linux) at 42,655 B brotli. `laneSeams` also re-derives a reader whose pass read a held node, so `isPending` of a memo parked behind a held one turns true. Correctness. Cap at measured + 10 B rounded up to 0.01 KB; recorded minified = measured.
     // A probe beside `latest()` outside any Loading no longer loops on a refetch (F-6, D-23; 2026-10-30, over next @ 7135a77a): 42.67 KB -> 42.71 KB, recorded minified 125,374 -> 125,450 B (+76 B), measured locally (linux) at 42,693 B brotli. `pendingVerdict` remembers the transaction a `latest` read of an unheld flight opened, and a probe in it joins the verdict lane without asking to re-run at its landing (the re-run re-opened it every flush). Correctness. Cap at measured + 10 B rounded up to 0.01 KB; recorded minified = measured.
@@ -6320,7 +6320,7 @@ module.exports = [
     // 2026-11-12 (#4826, over next @ 4de85c2b8, size job 131576088944): 44.67 KB -> 44.85 KB, recorded minified 130,192 -> 130,859 B (+667 B), measured at 44,831 B brotli. A pass that asks reads ahead on the screen as a sync pass does (S-51 re-ruled 2026-11-12, #4778): the asker guard is out; the hold waits on the frame flight the seam parked, a second write supersedes it, and memos over a re-derived verdict memo adopt it (verdict.ts `r5`, `park`, `reask`, `adoptParked`) — behind the verdict engine's hooks, so only bundles with isPending/latest carry it (core floor -20 B minified, every-store -561 B). Growth accepted by the maintainer 2026-11-12. Cap at measured + 10 B rounded up to 0.01 KB; recorded minified = measured.
     // 2026-11-13 (#4827, #4824 and #4825: two guesses on one optimistic store around another action's refresh; over next @ 5755ddd, size job 131653758345 on 9e71e43): 44.85 KB -> 44.95 KB, recorded minified 130,859 -> 131,051 B (+192 B), measured at 44,935 B brotli. A dropped hold staging re-notifies its readers in a guess lane (#4825), a render effect pending on another hold's re-asks is seated (#4824), and a memo a guess lane's re-run creates reads its parent's flight as the screen (the compiled `{c ? a : b}` row). Lane engine only; growth accepted by the maintainer (2026-11-13).
     // 2026-11-13 (#4831: a render effect born in a held lane's frame (a `<For>` row's binding) gets its first run on the committed world when a correction ends the lane and drops its parked runs; over next @ ccb438d, size job 131986272150 on 9e8fceb): cap unchanged at 44.95 KB, recorded minified 131,051 -> 131,074 B (+23 B), measured at 44,922 B brotli. Lane engine only; growth accepted by the maintainer (2026-11-13).
-    // 2026-11-13 (the frames client parses server HTML through the app's Trusted Types policy, over next @ f00ce6f52, measured locally): 44.95 KB -> 44.98 KB, recorded minified 131,074 -> 131,150 B (+76 B), measured at 44,963 B brotli. The wiring the frames scenario records: `parseFragment` assigns what an installed wrap returns, and the client entry installs `trustedHTML` from `@solidjs/web`. The compiled templates themselves are unchanged (0 B on a page with no server components). Cap at measured + 10 B rounded up to 0.01 KB.
+    // 2026-11-13 (the frames client parses server HTML through the app's Trusted Types policy, over next @ f00ce6f52, measured locally): 44.95 KB -> 44.98 KB, recorded minified 131,074 -> 131,150 B (+76 B), measured at 44,963 B brotli. The wiring the frames scenario records: `parseFragment` assigns what an installed wrap returns, and the client entry installs `trustedHTML` from `@novajs/web`. The compiled templates themselves are unchanged (0 B on a page with no server components). Cap at measured + 10 B rounded up to 0.01 KB.
     // 2026-11-14 (#4842, #4840: a reader of a shown, unheld lane's own flight is not re-queued at every reveal; over next @ 8a6de0f, size job 132241640190 on 795d0bc): 44.98 KB -> 45.01 KB, recorded minified 131,150 -> 131,126 B (+18 B over its base), measured at 44,998 B brotli. Lane engine only; growth accepted by the maintainer (2026-11-14).
     // 2026-11-14 (#4860, #4859: lane work served a flight's committed value waits on it at a staged read before any transaction; over next @ 1212095, size job 132444975737 on 59de1aac): 45.01 KB -> 45.04 KB, recorded minified 131,126 -> 131,260 B (+134 B: #4850's owner-height lift +102 B, accepted by the maintainer 2026-11-14 and not re-recorded on this page, #4858's re-arm read of a pending tree +19 B, this fix +13 B), measured at 45,025 B brotli. Cap at measured + 10 B rounded up to 0.01 KB; recorded minified = measured.
     // 2026-11-14 (#4867, #4864: a lane render effect reading a member pending only on refresh() re-asks shows that member's latest value (D-34 ¶3); over next @ 2801faf (after #4865, #4866), size check job 132581668765 on cf7f056): 45.04 KB -> 45.09 KB, recorded minified 131,260 -> 131,377 B (+117 B: +19 B this fix, +98 B from #4865 and #4866, not re-recorded on this page), measured at 45,071 B brotli. Lane engine only; growth accepted by the maintainer (2026-11-14). Cap at measured + 10 B rounded up to 0.01 KB, never lowered here; recorded minified = measured.
@@ -6367,13 +6367,13 @@ module.exports = [
     alias: pageAlias
   },
   {
-    name: "page: base + router (base page + @solidjs/router: createRouter, two routes, preload, useNavigate)",
+    name: "page: base + router (base page + @novajs/router: createRouter, two routes, preload, useNavigate)",
     // The base page as an application ships it: with a router. The two page
     // floors above carry no router, so the "base case" they gate is a page
     // nobody deploys; this scenario is the same composition plus
-    // `@solidjs/router` 2.0 (`2.0.0-next.35` at landing, `2.0.0-next.37`
+    // `@novajs/router` 2.0 (`2.0.0-next.35` at landing, `2.0.0-next.37`
     // since 2026-10-08, pinned exactly in this directory's package.json —
-    // the Solid 2 line; a router upgrade is a re-base recorded like a
+    // the Nova 2 line; a router upgrade is a re-base recorded like a
     // Rolldown upgrade, below) with `createRouter`, two
     // routes (one `preload`, one lazy), the instance as the hydrated root
     // and `useNavigate` in a route component. Not a floor: an inline cap,
@@ -6389,9 +6389,9 @@ module.exports = [
     // `dissolveLane`, `laneRead`, `isPending`/`latest`, `createEffect`,
     // `onSettled`), sf +1,188 (`subscribeFlightData`, `decodeResponsePayload`,
     // the redirect header, `parseServerFunctionAddress`), web +1,137
-    // (`takeHydrationValue`, `registerElementClaim`), solid +364
-    // (`createContext`, `children`). The router standalone, with solid-js /
-    // @solidjs/web external, is 32,430 / 11,216 B.
+    // (`takeHydrationValue`, `registerElementClaim`), nova +364
+    // (`createContext`, `children`). The router standalone, with nova-js /
+    // @novajs/web external, is 32,430 / 11,216 B.
     // Re-based onto `next` @ 7233451ee (#3838, 2026-10-07), after the frames
     // tiers (#3860): measured at 45,940 B (144,082 B minified) against the
     // base page's 33,908 (105,252) — the router's contribution +12,032 B br
@@ -6413,7 +6413,7 @@ module.exports = [
     // into it while it is live (`liveTx`, `holdNode`). Cap set at measured + 10
     // B rounded up to 0.01 KB. Accepted by the maintainer 2026-10-07 on the
     // condition hello world stays under 10 KB.
-    // Router 2.0.0-next.35 -> 2.0.0-next.37 and the `solid` condition
+    // Router 2.0.0-next.35 -> 2.0.0-next.37 and the `nova` condition
     // (2026-10-08, next @ 8d23a5a13): 46.02 KB -> 41.26 KB. Two changes,
     // measured apart (local bytes; minified exact, brotli ±tens vs CI):
     // 1. next.37 (solid-router#660, pay-for-use `isRouting`): on the flat
@@ -6427,7 +6427,7 @@ module.exports = [
     //    own bytes grew +487 (27,395 -> 27,882): scroll restoration now
     //    hands a server-rendered document load back to the browser's
     //    native restore and settles traversals through `onSettled`
-    //    (`routers/scrollRestoration.js` 868 -> 1,238 under `solid`), and
+    //    (`routers/scrollRestoration.js` 868 -> 1,238 under `nova`), and
     //    the settle-based coordination replaces the verdict reads
     //    (`routing.js` itself shrank, 6,915 -> 6,531); `pending.js` — the
     //    opt-in readers — is exported and shaken. `data-pending` on plain
@@ -6435,15 +6435,15 @@ module.exports = [
     //    (`createRouter({ routes, links: pendingLinks })`); this fixture
     //    never opted in — next.35 applied it by default — so it measures
     //    the default. With the opt-in (measured, not a scenario): +8,635 /
-    //    +4,301 under `solid` — `pending.js` 532 and lanes + verdict back
+    //    +4,301 under `nova` — `pending.js` 532 and lanes + verdict back
     //    (≈7.5 K minified), plus Rolldown hoisting the shared runtime into a
     //    statically-imported chunk again (two brotli streams). That is the
     //    shape the live + router scenario already carries, so no third
     //    router scenario.
-    // 2. The `solid` export condition (solidConditions above; this is what
+    // 2. The `nova` export condition (novaConditions above; this is what
     //    a Vite app ships): 43,931 / 137,617 -> 41,244 / 129,175 (−2,687 /
     //    −8,442). The flat `default` build inlines the server-form fallback;
-    //    under `solid` it is the lazy `serverForms.js` chunk (8,972 B
+    //    under `nova` it is the lazy `serverForms.js` chunk (8,972 B
     //    minified / 3,583 B br: `data/serverForms`, `data/action`,
     //    `data/query`, signals' `core/action.js`, the flight consumer).
     //    The router is 20,237 B minified eager here (`routing.js` 6,531,
@@ -6469,7 +6469,7 @@ module.exports = [
     // `TreeWalker` walk). Cap set at measured + 10 B rounded up to 0.01 KB.
     // Accepted by the maintainer (2026-10-08, "perf is important enough —
     // it's the point here").
-    // Re-derived on #3909's base (router next.37 + the `solid` condition,
+    // Re-derived on #3909's base (router next.37 + the `nova` condition,
     // `next` @ 893834ca5, 2026-10-08): 41.26 -> 41.40 KB, measured at 41,386 B
     // by CI (Size run 37805628234) against #3909's 41,244 (+142 B; +334 B
     // minified, 129,175 -> 129,509; recorded 129,175 -> 129,509) — the same
@@ -6575,7 +6575,7 @@ module.exports = [
     // A propagated error reaches a derived store's readers once (#4463, 2026-10-30, over next @ 131ceb8c): 41.23 KB -> 41.25 KB, recorded minified 125,468 -> 125,470 B (+2 B), measured locally (linux) at 41,231 B brotli. familyStatus hands the error to errorFamily so a reader its derive's pass already handed it is skipped; the brotli move is layout from +2 B minified. Cap at measured + 10 B rounded up to 0.01 KB; recorded minified = measured.
     // Batch re-record (2026-10-30, over next @ 643a7a7: #4473, #4475, #4478, #4459): cap unchanged at 41.25 KB, recorded minified 125,470 -> 125,503 B (+33 B), measured at 41,132 B brotli. Re-recorded once after the batch, per the batch process.
     // Batch re-record (2026-10-30, over next @ b5077ea: #4499, #4500, #4493, #4488, #4498): cap unchanged at 41.25 KB, recorded minified 125,503 -> 125,539 B (+36 B), measured at 41,106 B brotli. Re-recorded once after the batch, per the batch process.
-    // #4508 (#4444, bound dispose on the public createOwner, which @solidjs/router calls; accepted by the maintainer 2026-10-30, router follow-up to win it back), recorded ahead of its merge from its CI head a4ab913: cap unchanged at 41.25 KB, recorded minified 125,539 -> 125,596 B (+57 B), measured at 41,149 B brotli.
+    // #4508 (#4444, bound dispose on the public createOwner, which @novajs/router calls; accepted by the maintainer 2026-10-30, router follow-up to win it back), recorded ahead of its merge from its CI head a4ab913: cap unchanged at 41.25 KB, recorded minified 125,539 -> 125,596 B (+57 B), measured at 41,149 B brotli.
     // Batch re-record (2026-11-01, over next @ 689347f, size job 124769765997 on #4563's head, whose non-test code is next's; batch #4546, #4563, test-only #4571): 41.25 KB -> 41.33 KB, recorded minified 125,596 -> 125,386 B (-210 B), measured at 41,315 B brotli. Minified shrank; the brotli over the old cap is mangle layout. Re-recorded once after the batch, per the batch process.
     // Batch re-record (2026-11-01, over next @ 39f951b: #4549, #4551, #4550, #4578; #4549's observe/attribution growth approved by the maintainer by merge, #4578 accepted at review): cap unchanged at 41.33 KB, recorded minified 125,386 -> 125,404 B (+18 B), measured at 41,273 B brotli. Re-recorded once after the batch, per the batch process.
     // Batch re-record (2026-11-01, over next @ 25fb7be, size job 125017213350: #4594): cap unchanged at 41.33 KB, recorded minified 125,404 -> 125,412 B (+8 B), measured at 41,233 B brotli. #4594 (accepted by the maintainer). Re-recorded once after the batch, per the batch process.
@@ -6603,11 +6603,11 @@ module.exports = [
     limit: "42.22 KB",
     capMinified: 127483,
     alias: pageAlias,
-    conditions: solidConditions,
+    conditions: novaConditions,
     compile: { hydratable: true }
   },
   {
-    name: "page: live + router (live page + @solidjs/router: createRouter, two routes, preload, useNavigate)",
+    name: "page: live + router (live page + @novajs/router: createRouter, two routes, preload, useNavigate)",
     // The live page with the same router (see the base + router note).
     // Landing (2026-10-06, next @ 49a8dca84): measured locally at 58,243 B
     // (188,800 B minified) against the live page's 48,527 (157,562) — the
@@ -6631,7 +6631,7 @@ module.exports = [
     // into it while it is live (`liveTx`, `holdNode`). Cap set at measured + 10
     // B rounded up to 0.01 KB. Accepted by the maintainer 2026-10-07 on the
     // condition hello world stays under 10 KB.
-    // Router 2.0.0-next.35 -> 2.0.0-next.37 and the `solid` condition
+    // Router 2.0.0-next.35 -> 2.0.0-next.37 and the `nova` condition
     // (2026-10-08, next @ 8d23a5a13; see the base + router note): 47.29 KB
     // -> 46.93 KB. Measured apart (local bytes):
     // 1. next.37 on the flat build: 47,326 / 148,683 -> 47,347 / 148,933
@@ -6641,7 +6641,7 @@ module.exports = [
     //    router's — what left the base page is exactly what this page keeps
     //    for itself. The +250 is the router's own (27,512 -> 27,801), the
     //    price of the pay-for-use seam on a page that pays for use.
-    // 2. The `solid` condition: 47,347 / 148,933 -> 46,919 / 142,472 (−428
+    // 2. The `nova` condition: 47,347 / 148,933 -> 46,919 / 142,472 (−428
     //    / −6,461). The server-form fallback is the lazy `serverForms.js`
     //    chunk (8,283 / 3,310; smaller than on the base page because
     //    signals' `action` is already eager here). The eager graph is TWO
@@ -6670,7 +6670,7 @@ module.exports = [
     // `TreeWalker` walk). Cap set at measured + 10 B rounded up to 0.01 KB.
     // Accepted by the maintainer (2026-10-08, "perf is important enough —
     // it's the point here").
-    // Re-derived on #3909's base (router next.37 + the `solid` condition,
+    // Re-derived on #3909's base (router next.37 + the `nova` condition,
     // `next` @ 893834ca5, 2026-10-08): 46.93 -> 47.10 KB, measured at 47,084 B
     // by CI (Size run 37805628234) against #3909's 46,919 (+165 B; +332 B
     // minified, 142,472 -> 142,804; recorded 142,472 -> 142,804) — the same
@@ -6786,7 +6786,7 @@ module.exports = [
     // An Errored heals when the last reader that caught its error is disposed (#4373, 2026-10-28, re-recorded over next @ b68942ca): cap 47.16 KB unchanged, recorded minified 140,442 -> 140,485 B (+43 B minified over next's record), measured locally (linux) at 47,463 B brotli. A boundary's readers become a reader -> source map, so an error boundary waits on what threw only while a reader that caught it is alive. Correctness (Ryan's ruling on #4373). Recorded minified = measured; CI re-bases.
     // Batch re-record (2026-10-29, over next @ 3b7ea81c): 47.16 -> 48.29 KB, recorded minified 140,983 -> 142,390 B (+1407 B), measured in CI at 48,273 B brotli. Growth is the 2026-10-29 bug-fix batch (#4401, #4397, #4383, #4393, #4406); the maintainer asked for one re-record on next after it (2026-10-29). Cap at measured + 10 B rounded up to 0.01 KB, never lowered; recorded minified = measured.
     // Verdict and lane upkeep folds out of builds without those engines (2026-10-29, over next @ 9545058d): 48.29 -> 48.31 KB, recorded minified 142,390 -> 142,427 B (+37 B), measured in CI at 48,298 B brotli. The engines' hook guards: the floors drop 285 B minified (hello world 10,059 -> 9,967 B brotli, back under the 10 KB stop), a build with the verdict engine carries the guards. Cap at measured + 10 B rounded up to 0.01 KB; recorded minified = measured.
-    // Re-record after the 2026-10-29 afternoon batch (#4418, #4414; 2026-10-29, over next @ 5d57e12a): 48.31 KB -> 48.31 KB (unchanged), recorded minified 142,427 -> 142,528 B (+101 B), measured in CI at 48,293 B brotli. Growth is #4414 (a truncated fragment's fresh render computes what the server never sent: the truncation sweep deletes unsettled records at DOMContentLoaded, +~100 B minified in solid's hydration client); the maintainer said merge (2026-10-29). Cap at measured + 10 B rounded up to 0.01 KB; recorded minified = measured.
+    // Re-record after the 2026-10-29 afternoon batch (#4418, #4414; 2026-10-29, over next @ 5d57e12a): 48.31 KB -> 48.31 KB (unchanged), recorded minified 142,427 -> 142,528 B (+101 B), measured in CI at 48,293 B brotli. Growth is #4414 (a truncated fragment's fresh render computes what the server never sent: the truncation sweep deletes unsettled records at DOMContentLoaded, +~100 B minified in nova's hydration client); the maintainer said merge (2026-10-29). Cap at measured + 10 B rounded up to 0.01 KB; recorded minified = measured.
     // Batch re-record (2026-10-30, next @ 32163a9, size job 123956613767): 48.31 KB -> 48.38 KB, recorded minified 142,528 -> 142,547 B, measured in CI at 48,368 B brotli. Growth is the 2026-10-30 merges (#4424, #4436, #4416, #4442); #4416's truncation sweep is the +19 B minified on the hydrating scenarios. Cap at measured + 10 B rounded up to 0.01 KB where over; recorded minified = measured.
     // A held memo's parked reader re-derives at the seam (#4439, 2026-10-30, over next @ b249ad96): 48.38 KB -> 48.42 KB, recorded minified 142,547 -> 142,631 B (+84 B), measured locally (linux) at 48,402 B brotli. `laneSeams` also re-derives a reader whose pass read a held node, so `isPending` of a memo parked behind a held one turns true. Correctness. Cap at measured + 10 B rounded up to 0.01 KB; recorded minified = measured.
     // A probe beside `latest()` outside any Loading no longer loops on a refetch (F-6, D-23; 2026-10-30, over next @ 7135a77a): 48.42 KB -> 48.44 KB, recorded minified 142,631 -> 142,706 B (+75 B), measured locally (linux) at 48,421 B brotli. `pendingVerdict` remembers the transaction a `latest` read of an unheld flight opened, and a probe in it joins the verdict lane without asking to re-run at its landing (the re-run re-opened it every flush). Correctness. Cap at measured + 10 B rounded up to 0.01 KB; recorded minified = measured.
@@ -6799,7 +6799,7 @@ module.exports = [
     // Batch re-record (2026-10-30, over next @ 643a7a7: #4473, #4475, #4478, #4459): 48.51 KB -> 48.58 KB, recorded minified 142,987 -> 143,269 B (+282 B), measured at 48,569 B brotli. Re-recorded once after the batch, per the batch process.
     // Batch re-record (2026-10-30, over next @ b5077ea: #4499, #4500, #4493, #4488, #4498): 48.58 KB -> 48.65 KB, recorded minified 143,269 -> 143,439 B (+170 B), measured at 48,640 B brotli. Re-recorded once after the batch, per the batch process.
     // Batch re-record (2026-10-30, over next @ 71a6a75: #4512, #4506, #4509): cap unchanged at 48.65 KB, recorded minified 143,439 -> 143,454 B (+15 B), measured at 48,620 B brotli. Re-recorded once after the batch, per the batch process.
-    // #4508 (#4444, bound dispose on the public createOwner, which @solidjs/router calls; accepted by the maintainer 2026-10-30, router follow-up to win it back), recorded ahead of its merge from its CI head a4ab913: 48.65 KB -> 48.67 KB, recorded minified 143,454 -> 143,527 B (+73 B), measured at 48,652 B brotli.
+    // #4508 (#4444, bound dispose on the public createOwner, which @novajs/router calls; accepted by the maintainer 2026-10-30, router follow-up to win it back), recorded ahead of its merge from its CI head a4ab913: 48.65 KB -> 48.67 KB, recorded minified 143,454 -> 143,527 B (+73 B), measured at 48,652 B brotli.
     // #4510 (a committed memo keeps its posture over a pending verdict read; #4408, D-25), measured over next @ 6bde511 with #4510 merged in: 48.67 KB -> 48.69 KB, recorded minified 143,527 -> 143,570 B (+43 B), measured at 48,678 B brotli. Growth accepted by the maintainer (2026-10-31).
     // Batch re-record (2026-11-01, over next @ 62745f6 with #4535 merged in, size job 124750323866; batch #4547, #4554, #4558, #4555, #4560, #4535): 48.69 KB -> 48.74 KB, recorded minified 143,570 -> 143,463 B (-107 B), measured at 48,722 B brotli. Minified shrank (#4560's savings); the brotli over the old cap is #4558's accepted growth plus mangle layout. Re-recorded once after the batch, per the batch process.
     // Batch re-record (2026-11-01, over next @ 8a8e950: #4564, whose growth on the optimistic-engine rows the maintainer accepted 2026-11-01 07:10, "Accept with cut"): 48.74 KB -> 48.81 KB, recorded minified 143,463 -> 143,495 B (+32 B), measured at 48,791 B brotli. Re-recorded once after the batch, per the batch process.
@@ -6874,7 +6874,7 @@ module.exports = [
     // 2026-11-19 (#5055: markRaw accepts a class; CI size head job 135428351139 on 8d9bf2b, over main @ 7f86b2d): recorded minified 150,907 -> 150,927 B, measured 51,339 B brotli; cap unchanged. Recorded minified = measured.
     capMinified: 153327,
     alias: pageAlias,
-    conditions: solidConditions,
+    conditions: novaConditions,
     compile: { hydratable: true }
   },
   {
@@ -6892,7 +6892,7 @@ module.exports = [
     // (3,324 B minified) with them fixed; cap 1.34 KB, measured rounded up
     // to the next 0.01 kB. What remains is seroval's own `__SEROVAL_REFS__`
     // global and the server entry's module-level registrations (container
-    // trace resolver and stream mint, async-iterable sharer — the solid-js
+    // trace resolver and stream mint, async-iterable sharer — the nova-js
     // bytes are the two functions they register), which are behavior, not
     // shaking.
     path: "../../packages/web/dist/server.js",
@@ -6917,7 +6917,7 @@ module.exports = [
     name: "server: renderToString (the server-render floor)",
     // The synchronous server render with nothing else imported: the SSR
     // runtime, the hydration serializer (seroval and the default plugin set
-    // are genuinely used here), solid-js's server build and signals.
+    // are genuinely used here), nova-js's server build and signals.
     // Landing (2026-09-30): 20,471 B (71,985 B minified) on `next` @
     // 5efaf260b, 20,356 B (71,723 B minified) with the floor scenario's
     // shaking fixes (the stub gap-fill set, the heartbeat, `Feature` reads);
@@ -7004,7 +7004,7 @@ module.exports = [
     // Batch re-record (2026-10-30, over next @ 71a6a75: #4512, #4506, #4509): 22.80 KB -> 22.87 KB, recorded minified 77,473 -> 77,739 B (+266 B), measured at 22,854 B brotli. Re-recorded once after the batch, per the batch process.
     // Batch re-record (2026-11-02, over next @ f8080f3, size job 125582643125: #4620, #4621, #4604, #4630): cap unchanged at 22.87 KB, recorded minified 77,739 -> 77,768 B (+29 B), measured at 22,857 B brotli. #4620 and #4621 were accepted by the maintainer; #4604 and #4630 are size-neutral on the gated rows. Re-recorded once after the batch, per the batch process.
     // Batch re-record (2026-11-03, over next @ ccfc7ea, size job 125848841075: #4653, #4655, #4657, #4659): cap unchanged at 22.87 KB, recorded minified 77,768 -> 77,792 B (+24 B), measured at 22,856 B brotli. The growth of #4653, #4655 and #4659 was accepted by the maintainer; #4657 and #4654 are size-neutral on the gated rows. Re-recorded once after the batch, per the batch process.
-    // SSR nodes stamped as runtime-made (#4700, 2026-11-06, over next @ 45648f7, size job 128035426016): 22.87 KB -> 22.92 KB, recorded minified 77,792 -> 77,875 B (+83 B), measured in CI at 22,908 B brotli. Every SSR node carries `$: Symbol.for("solid.ssrNode")` and each insert position checks it, so a plain object with a `t` key is data, never markup. Server only: client eager chunks are unchanged. Size-Exception accepted by the maintainer (2026-11-06: "the server size is less important than the performance"). Cap at measured + 10 B rounded up to 0.01 KB, never lowered; recorded minified = measured.
+    // SSR nodes stamped as runtime-made (#4700, 2026-11-06, over next @ 45648f7, size job 128035426016): 22.87 KB -> 22.92 KB, recorded minified 77,792 -> 77,875 B (+83 B), measured in CI at 22,908 B brotli. Every SSR node carries `$: Symbol.for("nova.ssrNode")` and each insert position checks it, so a plain object with a `t` key is data, never markup. Server only: client eager chunks are unchanged. Size-Exception accepted by the maintainer (2026-11-06: "the server size is less important than the performance"). Cap at measured + 10 B rounded up to 0.01 KB, never lowered; recorded minified = measured.
     // Batch re-record (2026-11-08, over next @ 2789ca9, measured locally: #4714, #4711, #4717, #4719, #4720): cap unchanged at 22.92 KB, recorded minified 77,875 -> 77,888 B (+13 B), measured at 22,903 B brotli. A frozen floor, Size-Exception in this PR's body. Re-recorded once after the batch, per the batch process.
     // seroval 1.8 (#4909, 2026-11-16, over next @ ba3ec25, size job of #4909): 22.92 KB -> 23.47 KB, recorded minified 77,888 -> 79,975 B (+2,087 B), measured in CI at 23,451 B brotli (+531 B). The growth is inside seroval 1.8 and seroval-plugins 1.8. Server only: client eager chunks are unchanged (the lazy decode.js grows 7.09 -> 7.41 KB). Size-Exception accepted by the maintainer (2026-11-16: "Server size growth is fine"). Cap at measured + 10 B rounded up to 0.01 KB, never lowered; recorded minified = measured.
     // Batch re-record (2026-11-16, over next @ f57cc89, Size run 43933689471: #4930, #4933, #4934, #4942, #4943, #4944, #4945, #4946, #4947, #4948): 23.47 KB -> 23.62 KB, recorded minified 79,975 -> 80,405 B (+430 B), measured in CI at 23,604 B brotli. A frozen floor, Size-Exception in this PR: #4947 (#4938) puts the Cache-Control directive parser on the render path so a shared-cacheable document carries no trace ("Server growth is ok", maintainer, 2026-11-16). Each fix was accepted by the maintainer (2026-11-16). Cap at measured + 10 B rounded up to 0.01 KB, never lowered here; recorded minified = measured.

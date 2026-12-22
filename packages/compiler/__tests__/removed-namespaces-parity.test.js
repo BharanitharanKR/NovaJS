@@ -78,7 +78,7 @@ describe("removed 1.x attribute forms: Babel vs Oxc", () => {
         expect(oxcError).not.toBeNull();
         const babel = babelDiagnostic(babelError);
         const oxc = oxcDiagnostic(oxcError);
-        expect(babel.message).toMatch(/removed in Solid 2\.0/);
+        expect(babel.message).toMatch(/removed in Nova 2\.0/);
         expect(oxc).toEqual(babel);
       });
       test.each(Object.keys(acceptedCases))("accepts: %s", name => {

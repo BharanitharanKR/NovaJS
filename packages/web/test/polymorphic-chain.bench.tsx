@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 
@@ -23,7 +23,7 @@
 // bench exists to drive down.
 
 import { afterAll, bench } from "vitest";
-import { createRoot, createSignal, flush, getOwner } from "solid-js";
+import { createRoot, createSignal, flush, getOwner } from "nova-js";
 import { insert } from "../src/index.js";
 import { forms, makeRows, TriggerList, type Row } from "./harness/polymorphic.jsx";
 

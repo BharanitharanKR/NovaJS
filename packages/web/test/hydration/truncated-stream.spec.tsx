@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  *
  * Truncation detection (#2958): a stream that ends before settling its
@@ -19,13 +19,13 @@ import { describe, expect, test, vi } from "vitest";
 import { existsSync, readFileSync } from "node:fs";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { flush } from "solid-js";
-import { hydrate } from "@solidjs/web";
+import { flush } from "nova-js";
+import { hydrate } from "@novajs/web";
 // The ledger's published answer (`_$HY.fr`) is what a server-component
 // integration reads; it installs with the integration's half of hydration,
 // not with `hydrate()` (a page without server components carries none of
 // it), so this probe installs that half itself.
-import { enableServerComponentHydration } from "solid-js/internal";
+import { enableServerComponentHydration } from "nova-js/internal";
 import { scenarios } from "../harness/scenarios.jsx";
 
 const artifactsDir = resolve(dirname(fileURLToPath(import.meta.url)), "../harness/__artifacts__");

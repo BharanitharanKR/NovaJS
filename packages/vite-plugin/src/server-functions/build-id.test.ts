@@ -7,7 +7,7 @@ import { build, createBuilder, type Rollup } from 'vite';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { serverFunctions } from './index.js';
 
-const HANDLER_ID = 'virtual:solid-server-function-handler';
+const HANDLER_ID = 'virtual:nova-server-function-handler';
 
 function chunkCode(output: Rollup.RollupOutput | Rollup.RollupOutput[] | Rollup.RollupWatcher) {
   const outputs = Array.isArray(output) ? output : [output as Rollup.RollupOutput];
@@ -27,7 +27,7 @@ describe('server function build id', () => {
   let buildId: string | undefined;
 
   beforeAll(async () => {
-    root = await realpath(await mkdtemp(path.join(tmpdir(), 'solid-vite-plugin-build-id-')));
+    root = await realpath(await mkdtemp(path.join(tmpdir(), 'nova-vite-plugin-build-id-')));
     await symlink(
       fileURLToPath(new URL('../../node_modules', import.meta.url)),
       path.join(root, 'node_modules'),
@@ -41,7 +41,7 @@ describe('server function build id', () => {
     await writeFile(
       path.join(root, 'src/client.ts'),
       [
-        "import { configureServerFunctionsClient } from '@solidjs/web/server-functions';",
+        "import { configureServerFunctionsClient } from '@novajs/web/server-functions';",
         "import { greet } from './greet';",
         'configureServerFunctionsClient({',
         '  prepareRequest(init) {',
@@ -75,7 +75,7 @@ describe('server function build id', () => {
       }),
     );
     const persisted = JSON.parse(
-      await readFile(path.join(root, 'dist/client/.vite/solid-server-functions.json'), 'utf-8'),
+      await readFile(path.join(root, 'dist/client/.vite/nova-server-functions.json'), 'utf-8'),
     );
     buildId = persisted.buildId;
     server = chunkCode(
@@ -109,7 +109,7 @@ describe('server function build id outside the defaults', () => {
   let root: string;
 
   beforeAll(async () => {
-    root = await realpath(await mkdtemp(path.join(tmpdir(), 'solid-vite-plugin-build-id-out-')));
+    root = await realpath(await mkdtemp(path.join(tmpdir(), 'nova-vite-plugin-build-id-out-')));
     await symlink(
       fileURLToPath(new URL('../../node_modules', import.meta.url)),
       path.join(root, 'node_modules'),
@@ -160,7 +160,7 @@ describe('server function build id outside the defaults', () => {
       }),
     );
     const persisted = JSON.parse(
-      await readFile(path.join(root, clientOutDir, '.vite/solid-server-functions.json'), 'utf-8'),
+      await readFile(path.join(root, clientOutDir, '.vite/nova-server-functions.json'), 'utf-8'),
     );
     const server = chunkCode(
       await build({
@@ -188,8 +188,8 @@ describe('server function build id outside the defaults', () => {
 
   it('still stamps when runtime spells out the default', async () => {
     const runtime = {
-      server: '@solidjs/web/server-functions',
-      client: '@solidjs/web/server-functions',
+      server: '@novajs/web/server-functions',
+      client: '@novajs/web/server-functions',
     };
     const instance = serverFunctions({ runtime });
     const { buildId, client, server } = await buildPair('out/public', () => instance);
@@ -204,7 +204,7 @@ describe('server function build id in a shared-config app build', () => {
   let root: string;
 
   beforeAll(async () => {
-    root = await realpath(await mkdtemp(path.join(tmpdir(), 'solid-vite-plugin-build-id-app-')));
+    root = await realpath(await mkdtemp(path.join(tmpdir(), 'nova-vite-plugin-build-id-app-')));
     await symlink(
       fileURLToPath(new URL('../../node_modules', import.meta.url)),
       path.join(root, 'node_modules'),
@@ -226,7 +226,7 @@ describe('server function build id in a shared-config app build', () => {
     // A stale manifest from an earlier build, where the server used to look.
     await mkdir(path.join(root, 'dist/client/.vite'), { recursive: true });
     await writeFile(
-      path.join(root, 'dist/client/.vite/solid-server-functions.json'),
+      path.join(root, 'dist/client/.vite/nova-server-functions.json'),
       JSON.stringify({ modules: [], functions: [], buildId: '5ta1e5ta1e5ta1e0' }),
     );
   });
@@ -263,7 +263,7 @@ describe('server function build id in a shared-config app build', () => {
     const client = chunkCode(await builder.build(builder.environments.client));
     // A host may move or clean the client output before the server builds:
     // the id comes from this build's memory, not from a file.
-    await rm(path.join(root, 'out/public/.vite/solid-server-functions.json'));
+    await rm(path.join(root, 'out/public/.vite/nova-server-functions.json'));
     const server = chunkCode(await builder.build(builder.environments.ssr));
     const stamped = client.match(/"X-Server-Function-Build"\]\s*=\s*"([0-9a-f]{16})"/)?.[1];
     expect(stamped).toMatch(/^[0-9a-f]{16}$/);
@@ -271,7 +271,7 @@ describe('server function build id in a shared-config app build', () => {
     // The file moves beside the server bundle, out of the client output.
     expect(existsSync(path.join(root, 'out/public/.vite'))).toBe(false);
     const moved = JSON.parse(
-      await readFile(path.join(root, 'out/server/.vite/solid-server-functions.json'), 'utf-8'),
+      await readFile(path.join(root, 'out/server/.vite/nova-server-functions.json'), 'utf-8'),
     );
     expect(moved.buildId).toBe(stamped);
   }, 60_000);
@@ -281,7 +281,7 @@ describe('server function build id in a shared-config app build', () => {
     await writeFile(
       path.join(root, 'src/subpath-client.ts'),
       [
-        "import { configureServerFunctionsClient } from '@solidjs/web/server-functions/client';",
+        "import { configureServerFunctionsClient } from '@novajs/web/server-functions/client';",
         "import { greet } from './greet';",
         'configureServerFunctionsClient({',
         '  fetch: async (_url: string, init: any) => {',

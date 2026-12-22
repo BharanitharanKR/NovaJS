@@ -22,7 +22,7 @@ import {
 import { COMPOSED_BODY_FRAMING, isHttpNavigationTarget } from "../../src/constants.js";
 import { RequestContext, commitEventResponse, getRequestEvent } from "../../src/server.js";
 import { sharedCacheMayStore, traceForEvent } from "../../src/trace.js";
-import { reportServerError } from "solid-js/internal";
+import { reportServerError } from "nova-js/internal";
 import { requestErrorHook } from "../../src/request-error-hook.js";
 import { observeInvocation } from "../../src/server-observe.js";
 import { emitFinding, errorText } from "../../src/diagnostics.js";
@@ -327,7 +327,7 @@ export interface ServerFunctionsServerConfig {
   /**
    * Establishes the request-event scope for a call — the function passed
    * runs with `event` visible to `getRequestEvent()`. Wire it to
-   * `provideRequestEvent` from `@solidjs/web/storage` (or the framework's
+   * `provideRequestEvent` from `@novajs/web/storage` (or the framework's
    * equivalent). When omitted, falls back to the AsyncLocalStorage instance
    * an established request scope parks on the global.
    */
@@ -463,7 +463,7 @@ export interface ServerFunctionsServerConfig {
    * serve the render after a form post must share the secret (behind a load
    * balancer, a per-instance secret would silently lose outcomes), so there
    * is no generated fallback here: when this is not set, the secret falls
-   * back to the one the Solid bundler plugin injects into the server build
+   * back to the one the Nova bundler plugin injects into the server build
    * (a fresh value per build), and with neither present the outcome is
    * simply not flashed — the form post still redirects cleanly, and dev
    * builds warn once.
@@ -606,7 +606,7 @@ export interface HandleServerFunctionOptions {
   wrapInvocation?: WrapInvocationHook;
   /**
    * This request's server error hook, ahead of `configureServerErrors`' (see
-   * `ServerErrorHook` in `@solidjs/web`): the function's throw
+   * `ServerErrorHook` in `@novajs/web`): the function's throw
    * (`handling: "thrown"`) and a failure escaping through its result graph
    * (`"channel"`), once per error per request, before the wire policy applies. Entry-only
    * like `wrapInvocation`: a direct call the body makes during a render
@@ -713,7 +713,7 @@ export function configureServerFunctionsServer(config?: ServerFunctionsServerCon
 
 /**
  * Configures the server runtime: `provideEvent(event, fn)` establishes the
- * request-event scope for a call (e.g. @solidjs/web/storage's
+ * request-event scope for a call (e.g. @novajs/web/storage's
  * provideRequestEvent), `wrapInvocation(run, context)` wraps every server
  * function execution — HTTP dispatch and direct SSR calls alike — with the
  * invocation identity established (see `handleServerFunctionRequest`),
@@ -1222,7 +1222,7 @@ function processState<T>(key: string, create: () => T): T {
   const slot = Symbol.for(key);
   return globalThis[slot] || (globalThis[slot] = create());
 }
-const REGISTRATIONS = processState("solid.ServerFunctionRegistrations", () => new Map());
+const REGISTRATIONS = processState("nova.ServerFunctionRegistrations", () => new Map());
 // Declared-method bookkeeping keyed by function id (internal, not public
 // API): the server half of `GET` records entries here so the HTTP handler
 // can gate GET dispatch — a GET request to a function that never declared
@@ -1231,12 +1231,12 @@ const REGISTRATIONS = processState("solid.ServerFunctionRegistrations", () => ne
 // "GET" (#3237): what a declaration asserts is safe is a function, and
 // dispatch is reached by an id, so the grant carries the one thing that
 // can tell them apart later (see `declaresRead` and `GET`).
-const METHODS = processState("solid.ServerFunctionMethods", () => new Map());
+const METHODS = processState("nova.ServerFunctionMethods", () => new Map());
 // Which registered function a reference NAMES, so a declaration made about
 // the reference can be recorded against the binding it was made about
 // rather than against its id alone (see `GET`).
 const REFERENCE_BINDINGS = processState(
-  "solid.ServerFunctionReferenceBindings",
+  "nova.ServerFunctionReferenceBindings",
   () => new WeakMap()
 );
 // Ids whose grant is PROVISIONAL (dev only, #3564): a rebind found the
@@ -1250,7 +1250,7 @@ const REFERENCE_BINDINGS = processState(
 // the live binding's own `GET()` re-declares the grant; it chains across
 // further rebinds and never upgrades on its own. Always empty in prod,
 // where every rebind revokes (#3129).
-const CARRIED = processState("solid.ServerFunctionCarriedGrants", () => new Set());
+const CARRIED = processState("nova.ServerFunctionCarriedGrants", () => new Set());
 
 // Whether the id's CURRENT binding is the function a `GET()` grant was made
 // to — the one question both dispatch gates ask (#3237): the method gate
@@ -1722,7 +1722,7 @@ function guardDeclaredMethod(metadata, id) {
  * iterable whose yields are successive VALUES of one logical query, with
  * the contract that the source re-yields current state on every invocation.
  * Writes `live: true` on the metadata channel and brands the resolved
- * iterable (registered symbol `solid.LiveSource`) so SSR faces meeting the
+ * iterable (registered symbol `nova.LiveSource`) so SSR faces meeting the
  * value in-process can apply live policy (document face: first value, then
  * client takeover). Dispatch is untouched — over-the-wire calls stream the
  * raw registered function's result. Implies `GET` (a live source is a
@@ -2055,7 +2055,7 @@ const EMPTY_BODY_FORMATS = new Set([
 // Brands the unknown-tag refusal so dispatch's malformed-arguments 400 can
 // surface ITS message in development: version skew has a recovery (redeploy
 // or reload) that "malformed arguments" does not point anyone at.
-const FORMAT_SKEW = Symbol("solid.serverFunction.formatSkew");
+const FORMAT_SKEW = Symbol("nova.serverFunction.formatSkew");
 
 function unknownFormatError(tag) {
   const error = new TypeError(
@@ -3905,8 +3905,8 @@ function boundedErrorHeaderValue(message) {
 /** Message a sanitized (production) server error carries on the wire. */
 export const GENERIC_SERVER_ERROR_MESSAGE = "Internal Server Error";
 
-// Build-variant dev flag. The `"_SOLID_DEV_"` string is replaced with a
-// boolean by the bundler packaging this runtime — @solidjs/web builds a dev
+// Build-variant dev flag. The `"_NOVA_DEV_"` string is replaced with a
+// boolean by the bundler packaging this runtime — @novajs/web builds a dev
 // and a prod copy of its server-functions server entry and selects between
 // them through the `development` export condition, so Vite dev serves full
 // fidelity and every default resolution (plain node, production builds)
@@ -3919,10 +3919,10 @@ export const GENERIC_SERVER_ERROR_MESSAGE = "Internal Server Error";
 // variants and keeps its NODE_ENV-based stack default; the server-function
 // boundary below supplies this compiled flag when its codec option leaves
 // `serializeErrorStacks` unspecified (#3221).
-let DEV = "_SOLID_DEV_" === true; /**
+let DEV = "_NOVA_DEV_" === true; /**
  * Overrides the build-variant dev flag for this module instance — the seam
  * for test harnesses and hand-rolled bundles whose packaging cannot replace
- * `_SOLID_DEV_`. Applications never call this; select the dev build through
+ * `_NOVA_DEV_`. Applications never call this; select the dev build through
  * the `development` export condition instead.
  * @internal
  */
@@ -3931,7 +3931,7 @@ export function setServerFunctionsDev(dev: boolean): void;
 /**
  * Overrides the build-variant dev flag for this module instance — the seam
  * for test harnesses and hand-rolled bundles whose packaging cannot replace
- * `_SOLID_DEV_`. Applications never call this; select the dev build through
+ * `_NOVA_DEV_`. Applications never call this; select the dev build through
  * the `development` export condition instead.
  * @internal
  */
@@ -3958,13 +3958,13 @@ export function sanitizeServerError(value: unknown): unknown;
  *
  * The dev build keeps full fidelity (message, stack, own-props) for DX and
  * the dev toolbar inspector. The dev/prod line is the build variant (the
- * bundler-replaced `_SOLID_DEV_` flag behind the `development` export
+ * bundler-replaced `_NOVA_DEV_` flag behind the `development` export
  * condition), so fidelity is opt-in to dev builds and every other
  * resolution — production bundles, plain node, raw deep imports — fails
  * safe.
  *
  * Escape hatch: a value branded with `markSafeError` (`Symbol.for(
- * "solid.SafeError")`) is intentional client-facing content and passes
+ * "nova.SafeError")`) is intentional client-facing content and passes
  * through untouched. Framework `wrapInvocation`/`transformResult` overrides
  * that map errors express intent the same way — throw a Response/envelope,
  * or brand the mapped error safe — so core never second-guesses them.
@@ -4076,7 +4076,7 @@ export function sanitizeServerError(value) {
   // replaced the error. Same code as the SSR roads' replacement, told apart
   // by `data.source`; `error` severity where SSR's is advisory because no
   // other finding carries this failure.
-  if ("_SOLID_OBSERVE_")
+  if ("_NOVA_OBSERVE_")
     emitFinding(
       {
         code: "SERVER_ERROR_SANITIZED",
@@ -4119,7 +4119,7 @@ export function serverFunctionUrl(fn, ...args) {
  * codec. Resolved against the configured endpoint. Without bound arguments
  * this is `fn.url`; where the reference's own call goes is
  * `serverFunctionUrl`. Present on both entries so isomorphic
- * `@solidjs/web/server-functions` imports resolve.
+ * `@novajs/web/server-functions` imports resolve.
  */
 export function serverFunctionActionUrl(
   fn: ServerFunction | string,
@@ -4135,7 +4135,7 @@ export function serverFunctionActionUrl(fn, ...boundArgs) {
  * meets an action url before the module that declared it has loaded (a
  * router synthesizing an invocation for a server component's form). Answers
  * `null` when the url is not an address. Present on both entries so
- * isomorphic `@solidjs/web/server-functions` imports resolve.
+ * isomorphic `@novajs/web/server-functions` imports resolve.
  */
 export function parseServerFunctionActionUrl(url: string): string | null;
 
@@ -4430,13 +4430,13 @@ function nativePromise(value) {
  * `submission.error` etc. expect), just with no leaked content. The dev
  * build keeps full fidelity (message, stack, own-props) for DX and the dev
  * toolbar inspector. Dev/prod is the BUILD VARIANT, not `NODE_ENV`:
- * `@solidjs/web` publishes a dev copy of this entry behind the
+ * `@novajs/web` publishes a dev copy of this entry behind the
  * `development` export condition (what Vite dev resolves) and the default
  * resolution sanitizes — as does importing the runtime source directly with
  * no bundler signal (fail-safe).
  *
  * Escape hatch: brand the value with `markSafeError` (`Symbol.for(
- * "solid.SafeError")`) to send its content intact in every environment.
+ * "nova.SafeError")`) to send its content intact in every environment.
  * A `wrapInvocation`/`transformResult` override that maps errors expresses
  * intent the same way — throw a `Response`/envelope, or brand the mapped
  * error safe; an unbranded plain error it lets propagate is sanitized like
@@ -4445,8 +4445,8 @@ function nativePromise(value) {
  *
  * @example
  * ```ts
- * import { handleServerFunctionRequest } from "@solidjs/web/server-functions/server";
- * import "virtual:solid-server-function-manifest";
+ * import { handleServerFunctionRequest } from "@novajs/web/server-functions/server";
+ * import "virtual:nova-server-function-manifest";
  *
  * // in the server's request handling:
  * if (url.pathname.startsWith("/_server")) {

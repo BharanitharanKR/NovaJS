@@ -16,7 +16,7 @@ use tsrx_syntax::ControlContext;
 use super::{
     leaf::LeafProgram,
     semantic::{
-        AuthoredSpan, CodeBlock, ControlFlow, ForLoop, IfChain, SolidTsrxModule, TemplateBlock,
+        AuthoredSpan, CodeBlock, ControlFlow, ForLoop, IfChain, NovaTsrxModule, TemplateBlock,
         TemplateSite, Try as SemanticTry,
     },
     style_projection::{
@@ -37,7 +37,7 @@ pub(crate) struct DirectLowered<'a> {
 pub(super) fn lower<'a>(
     allocator: &'a Allocator,
     source: &str,
-    semantic: &SolidTsrxModule<'_>,
+    semantic: &NovaTsrxModule<'_>,
     styles: &StyleProjection<'_>,
 ) -> Result<DirectLowered<'a>, CompileError> {
     if !is_supported(semantic, styles) {
@@ -220,7 +220,7 @@ fn direct_invariant(message: &str) -> CompileError {
     CompileError::transform(format!("TSRX direct lowering invariant failed: {message}"))
 }
 
-fn is_supported(semantic: &SolidTsrxModule<'_>, _styles: &StyleProjection<'_>) -> bool {
+fn is_supported(semantic: &NovaTsrxModule<'_>, _styles: &StyleProjection<'_>) -> bool {
     semantic.control_flow.iter().all(|control| match control {
         ControlFlow::If(chain) => supported_if(chain),
         ControlFlow::Switch(switch) => switch.arms.iter().all(|arm| supported_block(arm.block())),
@@ -254,7 +254,7 @@ fn supported_block(block: &TemplateBlock<'_>) -> bool {
 struct Lowerer<'a, 's, 't> {
     allocator: &'a Allocator,
     ast: AstBuilder<'a>,
-    semantic: &'s SolidTsrxModule<'t>,
+    semantic: &'s NovaTsrxModule<'t>,
     leaves: &'s LeafProgram<'a>,
 }
 
@@ -1368,7 +1368,7 @@ impl<'a, 'm, 's> TemplateScaffoldReplacer<'a, 'm, 's> {
         ast: AstBuilder<'a>,
         map: &'m super::leaf::LeafMap,
         marker_prefix: &'m str,
-        semantic: &'s SolidTsrxModule<'s>,
+        semantic: &'s NovaTsrxModule<'s>,
         source: &'s str,
     ) -> Self {
         let mut shorthand_names = Vec::new();

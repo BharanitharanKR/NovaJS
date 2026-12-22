@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 // Lifecycle matrix — mount kind: PLACEHOLDER MOUNT. A `self._$SC.r(id)`
@@ -10,7 +10,7 @@
 // for the swap" flavor of a missing boundary is pinned in
 // test/frames-late-boundary-client.spec.tsx.)
 import { afterEach, describe, expect, test, vi } from "vitest";
-import { createRoot, createSignal, flush, Loading } from "solid-js";
+import { createRoot, createSignal, flush, Loading } from "nova-js";
 import { installServerComponents } from "../../frames/src/client.js";
 import { makeHost, pump } from "./harness.js";
 import { encodeFrameChunk } from "../wire-fixture.js";
@@ -60,7 +60,7 @@ describe("placeholder/fill-by-later-stream", () => {
     await pump();
 
     // Mounted and bound under the function id, waiting empty.
-    const frameEl = div.querySelector(`solid-frame[data-fid="${FID}"]`)!;
+    const frameEl = div.querySelector(`nova-frame[data-fid="${FID}"]`)!;
     expect(frameEl).toBeTruthy();
     expect(frameEl.textContent).toBe("");
     expect(mounts).toBe(0);

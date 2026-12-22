@@ -1,12 +1,12 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 import { afterEach, describe, expect, test, vi } from "vitest";
-import { render } from "@solidjs/web";
-import { OBSERVE, createEffect, createSignal, flush } from "solid-js";
-import type { RecordListener, RecordType } from "solid-js";
-import { attribution } from "solid-js/attribution";
+import { render } from "@novajs/web";
+import { OBSERVE, createEffect, createSignal, flush } from "nova-js";
+import type { RecordListener, RecordType } from "nova-js";
+import { attribution } from "nova-js/attribution";
 
 /**
  * Every JSX event reaches user code through the web runtime's two dispatch
@@ -190,7 +190,7 @@ describe("interaction provenance", () => {
       if (e.nodeName === "reader") origin = e.causes[0].origin;
     });
     const input = container.querySelector("input")!;
-    input.value = "solid";
+    input.value = "nova";
     input.dispatchEvent(new Event("input", { bubbles: true }));
     flush();
     expect(origin).toMatchObject({

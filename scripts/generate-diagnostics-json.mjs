@@ -1,16 +1,16 @@
 #!/usr/bin/env node
 /**
- * Generates `packages/solid/diagnostics.json` — the machine-readable catalog
- * of Solid's dev diagnostic codes — from the three hand-maintained sources:
+ * Generates `packages/nova/diagnostics.json` — the machine-readable catalog
+ * of Nova's dev diagnostic codes — from the three hand-maintained sources:
  *
  * - the `DiagnosticCode` union in `packages/signals/src/core/dev.ts` (the set
  *   of codes; also the `DiagnosticKind` and `DiagnosticSeverity` unions that
  *   every `kind`/`severity` value is validated against),
  * - the "Diagnostic codes (quick reference)" table in
- *   `documentation/solid-2.0/08-dev-diagnostics.md` (severity, category,
+ *   `documentation/nova-2.0/08-dev-diagnostics.md` (severity, category,
  *   trigger per code),
  * - the per-code sections of
- *   `packages/solid/skills/reactivity-diagnostics/SKILL.md` (the repair: the
+ *   `packages/nova/skills/reactivity-diagnostics/SKILL.md` (the repair: the
  *   first sentence of the code's section, or null when the skill has none).
  *
  * Each entry is `{ code, kind, severity, category, trigger, repair, guideUrl }`:
@@ -26,7 +26,7 @@
  *   node scripts/generate-diagnostics-json.mjs            # writes the file
  *   node scripts/generate-diagnostics-json.mjs --check    # exit 1 when stale
  *
- * `packages/solid/test/diagnostics-catalog.spec.ts` imports the parsers below
+ * `packages/nova/test/diagnostics-catalog.spec.ts` imports the parsers below
  * and fails when the sources (or the committed file) disagree.
  */
 import { readFileSync, writeFileSync } from "node:fs";
@@ -34,9 +34,9 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 export const DEV_TS = "packages/signals/src/core/dev.ts";
-export const RFC_MD = "documentation/solid-2.0/08-dev-diagnostics.md";
-export const SKILL_MD = "packages/solid/skills/reactivity-diagnostics/SKILL.md";
-export const OUTPUT_JSON = "packages/solid/diagnostics.json";
+export const RFC_MD = "documentation/nova-2.0/08-dev-diagnostics.md";
+export const SKILL_MD = "packages/nova/skills/reactivity-diagnostics/SKILL.md";
+export const OUTPUT_JSON = "packages/nova/diagnostics.json";
 /** The docs site's page per code — the same URL `DEV.guideUrl` builds. */
 export const GUIDE_BASE_URL = "https://docs.solidjs.com/reference/solid-js/diagnostics/";
 

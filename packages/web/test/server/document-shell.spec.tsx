@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  *
  * Server half of the document-shell pattern tests (#3000) — see
  * test/harness/document-shell.tsx. Renders the NoHydration document with the

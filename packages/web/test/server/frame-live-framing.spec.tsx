@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  *
  * Stage 8 B2 — a frame stream answered at the live address (RFC 10 `live(fn)`
  * → Framing; RFC 11 §9.5 Wire). `frameTransformResult` frames the server
@@ -11,7 +11,7 @@
  */
 import { AsyncLocalStorage } from "node:async_hooks";
 import { afterAll, afterEach, beforeAll, describe, expect, it } from "vitest";
-import { createMemo } from "solid-js";
+import { createMemo } from "nova-js";
 import { frameTransformResult, serverComponentResponse } from "../../frames/src/frame-sink.js";
 import {
   configureServerFunctionsServer,
@@ -81,7 +81,7 @@ async function chunksOf(response: Response) {
 const handle = (request: Request) =>
   handleServerFunctionRequest(request, { transformResult: frameTransformResult });
 
-const RequestContext = Symbol.for("solid.RequestContext");
+const RequestContext = Symbol.for("nova.RequestContext");
 beforeAll(() => {
   (globalThis as any)[RequestContext] = new AsyncLocalStorage();
 });

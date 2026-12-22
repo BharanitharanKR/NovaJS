@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  *
  * solidjs/solid#4193 — two `renderToStream` failures bypassed the ambient
  * server error hook (`configureServerErrors`) when the render had no
@@ -22,8 +22,8 @@ import {
   configureServerErrors,
   renderToStream,
   type ServerErrorContext
-} from "@solidjs/web";
-import { createMemo, onCleanup } from "solid-js";
+} from "@novajs/web";
+import { createMemo, onCleanup } from "nova-js";
 import { pipeSettle, settle, watchEscapes } from "./stream-settle-harness.js";
 
 type Heard = { error: unknown; context: ServerErrorContext };

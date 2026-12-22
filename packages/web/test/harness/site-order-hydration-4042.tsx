@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  *
  * #4042: two sites of one server function whose site ids are minted in a
  * different order on the server than the client mounts them. The preview
@@ -13,8 +13,8 @@
  * in-process answer per call) and test/hydration/site-order-hydration-4042.spec.tsx
  * (dom compile, the same tree over the server reference).
  */
-import { createMemo, createSignal, Loading, Show } from "solid-js";
-import { dynamic } from "@solidjs/web";
+import { createMemo, createSignal, Loading, Show } from "nova-js";
+import { dynamic } from "@novajs/web";
 
 export const FID = "site-order-4042";
 export const ARTIFACT = "site-order-hydration-4042";

@@ -1,5 +1,5 @@
 // Server component routes (experimental — rides the experimental server
-// components surface in @solidjs/web; the arg shape may change).
+// components surface in @novajs/web; the arg shape may change).
 //
 // `serverRouteComponent(source)` turns a function of route arguments that
 // resolves to a component into a route `component`. It replaces the client
@@ -36,11 +36,11 @@
 // A server component that takes other client positions — handlers, refs,
 // named slots — has a client half, and that half is a client component; the
 // helper does not pretend otherwise. Write the wrapper for that route.
-import { dynamicComponent, getServerFunctionMetadata, isServer } from "@solidjs/web";
-import type { JSX } from "@solidjs/web";
-import { createComponent, DEV, untrack } from "solid-js";
+import { dynamicComponent, getServerFunctionMetadata, isServer } from "@novajs/web";
+import type { JSX } from "@novajs/web";
+import { createComponent, DEV, untrack } from "nova-js";
 import { getIntent } from "./routing.js";
-import type { Component } from "solid-js";
+import type { Component } from "nova-js";
 import { SERVER_ROUTE, type BrandedRouteComponent } from "./serverRouteShared.js";
 import type {
   Params,

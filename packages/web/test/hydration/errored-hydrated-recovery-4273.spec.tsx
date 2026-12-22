@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  *
  * #4273: an `<Errored>` the server rendered in its error state. The client
@@ -20,8 +20,8 @@ import {
   flush,
   enableHydration,
   onSettled
-} from "solid-js";
-import { Errored, hydrate } from "@solidjs/web";
+} from "nova-js";
+import { Errored, hydrate } from "@novajs/web";
 
 enableHydration();
 

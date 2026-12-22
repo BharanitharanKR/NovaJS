@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  *
  * Client spread over omit() of a merge proxy (#3014). With a spread mixed
@@ -10,8 +10,8 @@
  * fired with the raw Event instead of the component's value.
  */
 import { describe, expect, test, vi } from "vitest";
-import { render } from "@solidjs/web";
-import { createSignal, flush, omit } from "solid-js";
+import { render } from "@novajs/web";
+import { createSignal, flush, omit } from "nova-js";
 
 function Field(
   props: {

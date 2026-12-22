@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  */
 // Occlusion — client half. Hydrates the document
 // test/server/frame-occlusion-document.spec.tsx rendered: item `a`'s excerpt
@@ -8,8 +8,8 @@
 // and collapsing then expanding `b` remounts its excerpt — nothing leaves
 // the browser, and each excerpt is on screen exactly once.
 import { describe, expect, test, vi } from "vitest";
-import { flush } from "solid-js";
-import { hydrate } from "@solidjs/web";
+import { flush } from "nova-js";
+import { hydrate } from "@novajs/web";
 import { installServerComponents } from "../../frames/src/client.js";
 import { prepareTier } from "../../frames/src/frame-client.js";
 import { createServerReference } from "../../server-functions/src/client.js";
@@ -80,7 +80,7 @@ describe("document face — occluded slot content — hydrate", () => {
     await toggle("a");
     const excerptA = excerptOf("a");
     expect(excerptA?.textContent, "a's excerpt mounted").toBe(a.excerpt);
-    expect(excerptA!.closest("solid-frame")!.getAttribute("data-fid")).toBe(
+    expect(excerptA!.closest("nova-frame")!.getAttribute("data-fid")).toBe(
       `${FID}.item#a.expandedChildren`
     );
 

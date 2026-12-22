@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  *
  * spread()'s compute half copies its source ONE layer, tracked, through a
@@ -10,7 +10,7 @@
  * excluded, and store-record sources stay reactive to key add/remove.
  */
 import { describe, expect, test } from "vitest";
-import { createRoot, createSignal, createStore, flush, merge } from "solid-js";
+import { createRoot, createSignal, createStore, flush, merge } from "nova-js";
 import { spread } from "../src/index.js";
 
 const SYM = Symbol("s");

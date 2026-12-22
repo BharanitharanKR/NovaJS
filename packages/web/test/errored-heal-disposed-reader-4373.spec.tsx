@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 // #4373: an <Errored> heals when the only reader that threw is disposed. The
@@ -9,7 +9,7 @@
 // nothing keeps the boundary errored: the screen is what a fresh render with
 // `s = 1` shows, which is empty.
 import { expect, test } from "vitest";
-import { Errored, Show, action, createMemo, createSignal, flush, isPending } from "solid-js";
+import { Errored, Show, action, createMemo, createSignal, flush, isPending } from "nova-js";
 import { render } from "../src/index.js";
 
 const tick = async () => {

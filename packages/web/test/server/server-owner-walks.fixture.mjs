@@ -2,11 +2,11 @@
 // in a child Node against the BUILT artifacts under `--conditions`. Signals'
 // observe and prod artifacts mangle `_` fields; `_parent` and `_name` are the
 // reserved cross-package pair, so the core's `ownerPath` and
-// `isExcluded` walks work on solid-js's SSR owners in every tier. Before the
+// `isExcluded` walks work on nova-js's SSR owners in every tier. Before the
 // reservation, `ownerPath` needed a server-side shim and `OBSERVE.exclude` was
 // a silent no-op for a server owner outside dev. Prints one JSON result.
-import { Errored, createComponent, escape, renderToString, ssr } from "@solidjs/web";
-import { OBSERVE, getOwner } from "solid-js";
+import { Errored, createComponent, escape, renderToString, ssr } from "@novajs/web";
+import { OBSERVE, getOwner } from "nova-js";
 
 const fallback = err => ssr(["<p>", "</p>"], escape(String(err().message)));
 

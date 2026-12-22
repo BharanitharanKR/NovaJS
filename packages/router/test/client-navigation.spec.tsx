@@ -1,5 +1,5 @@
-import { render } from "@solidjs/web";
-import { createEffect, createMemo, Loading } from "solid-js";
+import { render } from "@novajs/web";
+import { createEffect, createMemo, Loading } from "nova-js";
 import { vi } from "vitest";
 import {
   createRouter,

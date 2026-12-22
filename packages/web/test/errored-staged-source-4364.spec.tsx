@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  *
  * #4364: an uninitialized async memo whose re-run throws from a dependency
@@ -9,7 +9,7 @@
  */
 import { expect, test } from "vitest";
 import { render } from "../src/index.js";
-import { createMemo, createSignal, Errored, Loading, flush, latest } from "solid-js";
+import { createMemo, createSignal, Errored, Loading, flush, latest } from "nova-js";
 
 const settle = async () => {
   for (let i = 0; i < 6; i++) {

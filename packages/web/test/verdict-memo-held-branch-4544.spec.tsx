@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 // #4544 through `Show` + `Loading`. `chrome` owns the probe of an unrelated
@@ -11,8 +11,8 @@
 // it reads the screen, signed out; the signed-out fetch the branch then asks
 // for holds nothing, the hold lands and `params` re-derives (A15).
 import { expect, test } from "vitest";
-import { render } from "@solidjs/web";
-import { createMemo, createSignal, flush, isPending, latest, Loading, Show } from "solid-js";
+import { render } from "@novajs/web";
+import { createMemo, createSignal, flush, isPending, latest, Loading, Show } from "nova-js";
 
 const tick = async () => {
   for (let i = 0; i < 8; i++) await Promise.resolve();

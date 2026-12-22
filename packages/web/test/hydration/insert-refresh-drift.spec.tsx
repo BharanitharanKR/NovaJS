@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  *
  * Regression (#2801 bug 1): an async value sitting directly beside siblings at
@@ -24,8 +24,8 @@
  * positionally (elements recover via _hk regardless).
  */
 import { describe, expect, test, vi, beforeEach, afterEach } from "vitest";
-import { createMemo, createSignal, flush, Loading } from "solid-js";
-import { hydrate } from "@solidjs/web";
+import { createMemo, createSignal, flush, Loading } from "nova-js";
+import { hydrate } from "@novajs/web";
 
 function setupHydration() {
   (globalThis as any)._$HY = { events: [], completed: new WeakSet(), r: {}, fe() {} };

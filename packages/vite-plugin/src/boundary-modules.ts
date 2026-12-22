@@ -2,7 +2,7 @@ import { type Plugin, withFilter } from 'vite';
 import { exactIds } from './hook-filters.js';
 import { getEnvironmentConsumer } from './environment';
 
-const VIRTUAL_ID = '\0@solidjs/vite-plugin:boundary-modules';
+const VIRTUAL_ID = '\0@novajs/vite-plugin:boundary-modules';
 
 /**
  * `server-only` and `client-only` marker modules: importing `server-only`
@@ -22,7 +22,7 @@ const VIRTUAL_ID = '\0@solidjs/vite-plugin:boundary-modules';
  */
 export function boundaryModules(): Plugin {
   const plugin: Plugin = {
-    name: 'solid:boundary-modules',
+    name: 'nova:boundary-modules',
     enforce: 'pre',
     resolveId(id, importer, options) {
       // The dep scanner (`vite:dep-scan`) crawls the client entries' RAW
@@ -40,7 +40,7 @@ export function boundaryModules(): Plugin {
       if (id === 'server-only') {
         if (!server && !scan)
           this.error(
-            `[@solidjs/vite-plugin] Attempt to import 'server-only' in a client module: ${importer}. ` +
+            `[@novajs/vite-plugin] Attempt to import 'server-only' in a client module: ${importer}. ` +
               `Code that uses this module must run only on the server — make sure it is only ` +
               `imported by server code (e.g. a server entry, a "use server" module, or code ` +
               `reached exclusively from them).`,
@@ -48,7 +48,7 @@ export function boundaryModules(): Plugin {
       } else if (id === 'client-only') {
         if (server && !scan)
           this.error(
-            `[@solidjs/vite-plugin] Attempt to import 'client-only' in a server module: ${importer}. ` +
+            `[@novajs/vite-plugin] Attempt to import 'client-only' in a server module: ${importer}. ` +
               `Code that uses this module must run only in the browser — make sure it is only ` +
               `imported by client code (e.g. behind a client-only lazy boundary).`,
           );

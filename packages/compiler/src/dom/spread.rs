@@ -173,7 +173,7 @@ impl<'a> AstDomTransform<'a, '_> {
                     format!("prop:{local_name}")
                 }
             }
-            // Solid 2 reserves only `prop:`. Other JSX namespace spellings
+            // Nova 2 reserves only `prop:`. Other JSX namespace spellings
             // have no compiler-specific meaning and pass through as ordinary
             // colon-containing keys, including when grouped with a spread.
             oxc_ast::ast::JSXAttributeName::NamespacedName(name) => {

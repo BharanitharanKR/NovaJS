@@ -5,7 +5,7 @@ compiled construct that consumes hydration ids, when it consumes them, per
 generator, on current `main` — and what changes under the hole-owner design.
 
 Id sources: every id comes from `getNextChildId(owner)` walking up transparent
-owners to the nearest id-carrying owner (`solid-signals/src/core/owner.ts#childId`).
+owners to the nearest id-carrying owner (`nova-signals/src/core/owner.ts#childId`).
 Element `_hk` keys use the same counters via `sharedConfig.getNextContextId()`
 (client `hydration.ts`, server `shared.ts`) — element keys and owner ids share
 one namespace.
@@ -67,10 +67,10 @@ content nests under it):
   removed from the ssr generate.
 - **Client** (`runtime/src/client.js`): `scope(fn)` tags the accessor
   (`fn.$s`, à la `ssrGroup`'s `.$g`); `insert()` passes `{ scope: true }` to
-  its **outer** effect, which `solid-web/src/core.ts#effect` maps to
+  its **outer** effect, which `nova-web/src/core.ts#effect` maps to
   `transparent: false`. Owner + id materialize at effect creation
   (registration). CSR (no id context) → no behavioral cost.
-- **Server** (`solid/src/server/signals.ts#ssrScope`, re-exported through
+- **Server** (`nova/src/server/signals.ts#ssrScope`, re-exported through
   rxcore as `scope`): a **virtual scope**, following mapArray's row-owner
   elision — no owner object. `nextChildIdFor(parent)` reserves the slot at
   wrapper creation (ssr-arg evaluation = registration); every evaluation
@@ -95,7 +95,7 @@ sibling ids because a hole's counter is its own.
 ## Risks / follow-ups
 
 - Runtime-internal `insert` callers outside the compiler (Portal, Dynamic,
-  `@solidjs/h`, `solid-html`) receive no marker → stay transparent, matching
+  `@novajs/h`, `nova-html`) receive no marker → stay transparent, matching
   their unwrapped server counterparts.
 - Property reads of any name are scoped (#3567): the earlier `props.children`-only
   rule missed every slot prop, object of slots and context getter.
@@ -128,7 +128,7 @@ sibling ids because a hole's counter is its own.
     transparent outer effect while hydrating) always builds in place, so it
     reports when the content it built inside the bracket moved the counter
     and missed a server-rendered key. Either raises
-    [`UNSCOPED_HOLE_ALLOCATED_IDS`](solid-2.0/08-dev-diagnostics.md#unscoped_hole_allocated_ids)
+    [`UNSCOPED_HOLE_ALLOCATED_IDS`](nova-2.0/08-dev-diagnostics.md#unscoped_hole_allocated_ids)
     (`warn`, kind `render`, once per site), naming the function and the fix:
     call it at the hole (`{renderHead()}`) or pass the built value. The
     finding is the shift, not the allocation: a function hole with nothing

@@ -1,16 +1,16 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  */
 import { describe, expect, test } from "vitest";
-import { renderToString, dynamic, mergeProps, ssrElement } from "@solidjs/web";
-import { createSignal, createStore, omit } from "solid-js";
+import { renderToString, dynamic, mergeProps, ssrElement } from "@novajs/web";
+import { createSignal, createStore, omit } from "nova-js";
 
 // Regression (#2815): SSR dropped props whose spread source is a function.
 // The compiler passes spread sources lazily (`mergeProps({...static}, fn)`).
 // dom-expressions' server entry used to ship its own merger that resolved a
 // function source for key enumeration only — the per-key getter read
 // `fn[key]` (undefined) and the attribute vanished from the HTML. The server
-// entry now sources `mergeProps` from solid-js, exactly
+// entry now sources `mergeProps` from nova-js, exactly
 // like the client and universal entries.
 describe("SSR spread with function source (#2815)", () => {
   test("mergeProps resolves function sources for values, not just keys", () => {

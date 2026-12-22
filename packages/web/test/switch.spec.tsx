@@ -1,10 +1,10 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 import { describe, expect, test } from "vitest";
 import { render } from "../src/index.js";
-import { createRoot, createSignal, Switch, Match, For, Show, createStore, flush } from "solid-js";
+import { createRoot, createSignal, Switch, Match, For, Show, createStore, flush } from "nova-js";
 
 describe("Testing a single match switch control flow", () => {
   let div!: HTMLDivElement, disposer: () => void;

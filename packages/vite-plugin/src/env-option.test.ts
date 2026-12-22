@@ -3,26 +3,26 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { build, createServer, type Rolldown } from 'vite';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import solidPlugin from './index.js';
+import novaPlugin from './index.js';
 
-const names = (options: Parameters<typeof solidPlugin>[0]) =>
-  solidPlugin(options).map((plugin) => plugin.name);
+const names = (options: Parameters<typeof novaPlugin>[0]) =>
+  novaPlugin(options).map((plugin) => plugin.name);
 
 describe('env option gating', () => {
   it('is probed under start mode and opt-in without it', () => {
-    expect(names({ start: true })).toContain('solid:env');
-    expect(names({})).not.toContain('solid:env');
-    expect(names({ ssr: true })).not.toContain('solid:env');
-    expect(names({ env: true })).toContain('solid:env');
-    expect(names({ ssr: true, env: './env.ts' })).toContain('solid:env');
+    expect(names({ start: true })).toContain('nova:env');
+    expect(names({})).not.toContain('nova:env');
+    expect(names({ ssr: true })).not.toContain('nova:env');
+    expect(names({ env: true })).toContain('nova:env');
+    expect(names({ ssr: true, env: './env.ts' })).toContain('nova:env');
   });
 
   it('is removed entirely by env: false', () => {
-    expect(names({ start: true, env: false })).not.toContain('solid:env');
+    expect(names({ start: true, env: false })).not.toContain('nova:env');
   });
 
   it('start.env names the top-level replacement', () => {
-    expect(() => solidPlugin({ start: { env: true } as never })).toThrow(
+    expect(() => novaPlugin({ start: { env: true } as never })).toThrow(
       '`start.env` has moved to the top-level `env` option',
     );
   });
@@ -36,7 +36,7 @@ describe('env without start', () => {
   const touched = ['SESSION_SECRET', 'VITE_APP_NAME'];
 
   beforeAll(async () => {
-    root = await mkdtemp(path.join(tmpdir(), 'solid-env-'));
+    root = await mkdtemp(path.join(tmpdir(), 'nova-env-'));
     // A hand-rolled Standard Schema validator keeps the fixture free of
     // schema-library dependencies.
     await writeFile(
@@ -52,11 +52,11 @@ export default { server: { SESSION_SECRET: required }, client: { VITE_APP_NAME: 
     );
     await writeFile(
       path.join(root, 'server.ts'),
-      `import { env } from 'virtual:solid-env/server';\nexport const secretLength = env.SESSION_SECRET.length;\n`,
+      `import { env } from 'virtual:nova-env/server';\nexport const secretLength = env.SESSION_SECRET.length;\n`,
     );
     await writeFile(
       path.join(root, 'client.ts'),
-      `import { env } from 'virtual:solid-env/client';\nexport const appName = env.VITE_APP_NAME;\n`,
+      `import { env } from 'virtual:nova-env/client';\nexport const appName = env.VITE_APP_NAME;\n`,
     );
     await writeFile(
       path.join(root, 'old-id.ts'),
@@ -64,7 +64,7 @@ export default { server: { SESSION_SECRET: required }, client: { VITE_APP_NAME: 
     );
     await writeFile(
       path.join(root, 'leak.ts'),
-      `import { env } from 'virtual:solid-env/server';\nexport const leaked = env.SESSION_SECRET;\n`,
+      `import { env } from 'virtual:nova-env/server';\nexport const leaked = env.SESSION_SECRET;\n`,
     );
   });
 
@@ -75,11 +75,11 @@ export default { server: { SESSION_SECRET: required }, client: { VITE_APP_NAME: 
     await rm(root, { recursive: true, force: true });
   });
 
-  const config = (options: Parameters<typeof solidPlugin>[0]) => ({
+  const config = (options: Parameters<typeof novaPlugin>[0]) => ({
     root,
     configFile: false as const,
     logLevel: 'silent' as const,
-    plugins: [solidPlugin(options)],
+    plugins: [novaPlugin(options)],
   });
 
   it('serves validated values to the server graph in dev', async () => {
@@ -92,7 +92,7 @@ export default { server: { SESSION_SECRET: required }, client: { VITE_APP_NAME: 
       const mod = await server.ssrLoadModule('/server.ts');
       expect(mod.secretLength).toBe(SECRET.length);
       await expect(server.environments.client.transformRequest('/leak.ts')).rejects.toThrow(
-        'virtual:solid-env/server is server-only',
+        'virtual:nova-env/server is server-only',
       );
     } finally {
       await server.close();
@@ -107,7 +107,7 @@ export default { server: { SESSION_SECRET: required }, client: { VITE_APP_NAME: 
     });
     try {
       await expect(server.ssrLoadModule('/old-id.ts')).rejects.toThrow(
-        '`virtual:env/server` has been renamed to `virtual:solid-env/server`.',
+        '`virtual:env/server` has been renamed to `virtual:nova-env/server`.',
       );
     } finally {
       await server.close();

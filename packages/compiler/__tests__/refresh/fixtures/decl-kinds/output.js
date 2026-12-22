@@ -1,6 +1,6 @@
-import { $$component as _$$component } from "solid-refresh";
-import { $$refresh as _$$refresh } from "solid-refresh";
-import { $$registry as _$$registry } from "solid-refresh";
+import { $$component as _$$component } from "nova-refresh";
+import { $$refresh as _$$refresh } from "nova-refresh";
+import { $$registry as _$$registry } from "nova-refresh";
 const _REGISTRY = _$$registry();
 export let LetComp = _$$component(_REGISTRY, "LetComp", () => <div>let</div>, {
 	location: "src/decl-kinds.jsx:1:21",

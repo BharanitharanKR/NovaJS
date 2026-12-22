@@ -1,13 +1,13 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  *
  * A `clientOnly` widget beside a streamed boundary the client removes before
  * its fragment arrives. Compiled with both generates: the server spec
  * (test/server/client-only-dismiss.gen.spec.tsx) writes the chunks the client
  * spec (test/hydration/client-only-dismiss.spec.tsx) replays.
  */
-import { createMemo, createSignal, Loading, Show } from "solid-js";
-import { clientOnly } from "@solidjs/web";
+import { createMemo, createSignal, Loading, Show } from "nova-js";
+import { clientOnly } from "@novajs/web";
 
 const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));
 

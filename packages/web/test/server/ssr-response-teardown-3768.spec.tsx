@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  */
 // solidjs/solid#3768 — `createSSRResponse` over a stream result tears the
 // render down when nobody will read it: the resolved body is cancelled (the
@@ -16,8 +16,8 @@ import {
   httpHeader,
   renderToStream,
   type RequestEvent
-} from "@solidjs/web";
-import { OBSERVE, createMemo, onCleanup, type DiagnosticEvent } from "solid-js";
+} from "@novajs/web";
+import { OBSERVE, createMemo, onCleanup, type DiagnosticEvent } from "nova-js";
 
 const TICK = 10;
 const LATE = TICK * 15;
@@ -34,7 +34,7 @@ async function until(cond: () => boolean, limit = 2000) {
   }
 }
 
-const RequestContext = Symbol.for("solid.RequestContext");
+const RequestContext = Symbol.for("nova.RequestContext");
 let storage: AsyncLocalStorage<RequestEvent>;
 beforeAll(() => {
   storage = new AsyncLocalStorage();

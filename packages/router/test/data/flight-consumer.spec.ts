@@ -1,5 +1,5 @@
 import { vi } from "vitest";
-import type { FlightDataConsumer } from "@solidjs/web/server-functions";
+import type { FlightDataConsumer } from "@novajs/web/server-functions";
 import type { RouterContext } from "../../src/types.js";
 import { createMockRouter } from "../helpers.js";
 
@@ -13,7 +13,7 @@ const carrier = (target: string, status = 302) => ({
   "X-Server-Function-Redirect": `${status} ${new URL(target, window.location.href).href}`
 });
 
-vi.mock("@solidjs/web/server-functions", () => ({
+vi.mock("@novajs/web/server-functions", () => ({
   decodeResponse: vi.fn(),
   decodeResponsePayload: vi.fn(),
   // the redirect carrier, mirrored from the runtime (wire format:
@@ -65,11 +65,11 @@ describe("setupFlightDataConsumer", () => {
   test("seeds query cache entries from the flight payload", async () => {
     setupFlightDataConsumer(router);
     await consumer!(
-      { "notes[]": ["fresh-note"], 'user["1"]': { name: "solid" } },
+      { "notes[]": ["fresh-note"], 'user["1"]': { name: "nova" } },
       { response: new Response(null) }
     );
     expect(query.get("notes[]")).toEqual(["fresh-note"]);
-    expect(query.get('user["1"]')).toEqual({ name: "solid" });
+    expect(query.get('user["1"]')).toEqual({ name: "nova" });
     expect(navigate).not.toHaveBeenCalled();
   });
 

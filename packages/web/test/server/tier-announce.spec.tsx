@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  */
 // The server-announced tier mechanism, server half (frames savings pass
 // §2, Phase B): both faces announce the frames-client tiers the render
@@ -16,8 +16,8 @@
 // chunk (`assets`), a traced container in a slot arg (`trace`), a `live`
 // response or a live hole (`wire`).
 import { describe, expect, it } from "vitest";
-import { Loading, renderToStream, renderToString, useHead } from "@solidjs/web";
-import { createMemo, createProjection } from "solid-js";
+import { Loading, renderToStream, renderToString, useHead } from "@novajs/web";
+import { createMemo, createProjection } from "nova-js";
 import {
   frameTransformDirectResult,
   renderServerComponent,
@@ -253,7 +253,7 @@ describe("tier announcement — document face", () => {
   it("`wire`: an inline `live` answer announces the wire tier", async () => {
     const Inline = frameTransformDirectResult(Plain, { id: "td-wire" }) as any;
     // The in-process `live` declaration's brand (server-functions' `brandLive`).
-    Inline[Symbol.for("solid.LiveSource")] = true;
+    Inline[Symbol.for("nova.LiveSource")] = true;
     const html = await document(() => Inline({ children: () => <i>c</i> }));
     expect(tiersRecord(html)).toEqual(["wire"]);
   });

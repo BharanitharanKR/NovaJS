@@ -1,9 +1,9 @@
-import { createMemo, createRenderEffect, getOwner } from "solid-js";
+import { createMemo, createRenderEffect, getOwner } from "nova-js";
 
 // Replaced with a boolean literal by the build (see rollup.config.js); the cast
 // keeps the typed module honest about it being a build-time flag.
-const IS_DEV = "_SOLID_DEV_" as unknown as boolean;
-const IS_OBSERVE = "_SOLID_OBSERVE_" as unknown as boolean;
+const IS_DEV = "_NOVA_DEV_" as unknown as boolean;
+const IS_OBSERVE = "_NOVA_OBSERVE_" as unknown as boolean;
 
 const transparentOptions = { transparent: true, sync: true };
 

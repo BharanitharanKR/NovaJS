@@ -1,8 +1,8 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  */
 import { describe, expect, test } from "vitest";
-import { renderToString, dynamic } from "@solidjs/web";
+import { renderToString, dynamic } from "@novajs/web";
 
 const SVG = "http://www.w3.org/2000/svg";
 

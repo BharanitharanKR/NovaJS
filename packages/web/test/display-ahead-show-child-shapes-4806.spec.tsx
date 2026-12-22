@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 // #4806: S-46 case 1 / S-58 case 1: a mount a display-ahead gate opens is born
@@ -9,7 +9,7 @@
 // returns (#4720 collected only render effects); a function child mounts
 // under the slot's render effect, which reads the gate's verdict memo.
 import { test, expect } from "vitest";
-import { Show, createMemo, createSignal, latest, flush } from "solid-js";
+import { Show, createMemo, createSignal, latest, flush } from "nova-js";
 import { render } from "../src/index.js";
 const tick = async () => {
   for (let i = 0; i < 4; i++) {

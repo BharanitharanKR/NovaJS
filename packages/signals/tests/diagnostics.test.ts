@@ -292,11 +292,11 @@ describe("diagnostics console footer", () => {
     );
     expect(codes.length).toBeGreaterThan(0);
     const guide = readFileSync(
-      new URL("../../solid/skills/reactivity-diagnostics/SKILL.md", import.meta.url),
+      new URL("../../nova/skills/reactivity-diagnostics/SKILL.md", import.meta.url),
       "utf8"
     );
     // GitHub heading anchors: the heading lowercased, underscores kept —
-    // what solid-js's footer appends to the skill URL (`#silent_hold`).
+    // what nova-js's footer appends to the skill URL (`#silent_hold`).
     const anchors = Array.from(guide.matchAll(/^#{3,4} ([A-Z][A-Z0-9_]*)$/gm), match =>
       match[1].toLowerCase()
     );
@@ -441,7 +441,7 @@ describe("diagnostics console footer", () => {
 });
 
 describe("diagnostics source locations", () => {
-  // Stand-in for solid-js's observedComponent, which labels each component
+  // Stand-in for nova-js's observedComponent, which labels each component
   // root with its tag and JSX site (`createComponent(Home, props, "Home",
   // "src/App.tsx:12:5")`).
   const labelComponent = (name: string, loc?: string) => {
@@ -601,7 +601,7 @@ describe("diagnostics source locations", () => {
 });
 
 describe("diagnostics owner path", () => {
-  // Stand-in for solid-js's observedComponent, which labels each component root.
+  // Stand-in for nova-js's observedComponent, which labels each component root.
   const nameOwner = (name: string) => ((getOwner() as any)._name = name);
 
   it("walks from a computation up through named owners, root first, skipping unnamed roots", () => {

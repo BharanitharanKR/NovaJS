@@ -1,5 +1,5 @@
-import { render } from "@solidjs/web";
-import { createMemo } from "solid-js";
+import { render } from "@novajs/web";
+import { createMemo } from "nova-js";
 import { vi } from "vitest";
 import { createRouter, memoryHistory, useSearchParams, useNavigate, useLocation } from "../src/index.js";
 import type { Location, Navigator } from "../src/index.js";

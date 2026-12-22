@@ -6,9 +6,9 @@ import { createServer, type ViteDevServer } from 'vite';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { serverFunctions } from './index.js';
 
-const MANIFEST_ID = 'virtual:solid-server-function-manifest';
+const MANIFEST_ID = 'virtual:nova-server-function-manifest';
 
-// solidjs/vite-plugin-solid#427: a host that owns the SSR environment
+// novajs/vite-plugin-solid#427: a host that owns the SSR environment
 // imports the manifest in dev. Its load must not wait the build debounce.
 describe('server function manifest under vite dev', () => {
   let root: string;
@@ -21,7 +21,7 @@ describe('server function manifest under vite dev', () => {
   }
 
   beforeAll(async () => {
-    root = await realpath(await mkdtemp(path.join(tmpdir(), 'solid-vite-plugin-manifest-')));
+    root = await realpath(await mkdtemp(path.join(tmpdir(), 'nova-vite-plugin-manifest-')));
     await symlink(
       fileURLToPath(new URL('../../node_modules', import.meta.url)),
       path.join(root, 'node_modules'),

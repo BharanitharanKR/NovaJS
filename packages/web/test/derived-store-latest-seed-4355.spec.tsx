@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 // #4355 — a derived store whose derive reads an async memo through
@@ -9,7 +9,7 @@
 // not change the result). The signals-side pins are
 // `packages/signals/tests/derived-store-latest-seed-4355.test.ts`.
 import { describe, expect, test } from "vitest";
-import { createMemo, createStore, latest, Loading } from "solid-js";
+import { createMemo, createStore, latest, Loading } from "nova-js";
 import { render } from "../src/index.js";
 
 const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));

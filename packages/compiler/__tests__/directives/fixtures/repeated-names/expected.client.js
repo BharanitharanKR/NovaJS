@@ -1,4 +1,4 @@
-import { createServerReference as createServerReference_1 } from "@solidjs/web/server-functions";
+import { createServerReference as createServerReference_1 } from "@novajs/web/server-functions";
 const makePublishSaver = function makePublishSaver() {
   const submit = createServerReference_1("makePublishSaver.submit-f3b916ee");
   return submit;

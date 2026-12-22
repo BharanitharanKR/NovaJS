@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 import { expect, test } from "vitest";
@@ -12,7 +12,7 @@ import {
   createRenderEffect,
   createSignal,
   flush
-} from "solid-js";
+} from "nova-js";
 import { render } from "../src/index.js";
 
 async function settle() {

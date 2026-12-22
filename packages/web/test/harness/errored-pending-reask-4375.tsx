@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  *
  * #4375: an async memo `m0` the server answers with a rejection, read only
  * through a dependent async memo `m1` whose pending state the page shows
@@ -11,8 +11,8 @@
  * Compiled with both generates: test/server/errored-pending-reask-4375.gen.spec.tsx
  * writes the chunks test/hydration/errored-pending-reask-4375.spec.tsx replays.
  */
-import { createMemo, createSignal, Errored, isPending, latest, Loading, Show } from "solid-js";
-import { isServer } from "@solidjs/web";
+import { createMemo, createSignal, Errored, isPending, latest, Loading, Show } from "nova-js";
+import { isServer } from "@novajs/web";
 
 const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));
 const RealPromise = Promise;

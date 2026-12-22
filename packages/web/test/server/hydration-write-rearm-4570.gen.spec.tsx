@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  *
  * Server half of test/hydration/hydration-write-rearm-4570.spec.tsx: renders
  * the app and writes its shell plus each later chunk.

@@ -13,8 +13,8 @@ import {
   markSafeError,
   renderToStream,
   ssr
-} from "@solidjs/web";
-import { createMemo } from "solid-js";
+} from "@novajs/web";
+import { createMemo } from "nova-js";
 
 const unserializable = message => Object.assign(new Error(message), { fn() {} });
 

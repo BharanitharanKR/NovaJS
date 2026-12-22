@@ -1,6 +1,6 @@
 # Performance Experiments
 
-Working notes for Solid 2 performance investigations. Numbers are benchmark medians unless noted.
+Working notes for Nova 2 performance investigations. Numbers are benchmark medians unless noted.
 
 For the workflow, two-tier model, doctrine, and guardrails this journal
 operates under, see [`benchmarking-strategy.md`](./benchmarking-strategy.md).
@@ -24,7 +24,7 @@ operates under, see [`benchmarking-strategy.md`](./benchmarking-strategy.md).
 
 Setup:
 
-- `solid-next` benchmark package is wired to local Solid packages via `file:` dependencies.
+- `nova-next` benchmark package is wired to local Nova packages via `file:` dependencies.
 - CPU comparisons use medians.
 - Focused runs generally use:
   - `01_run1k`
@@ -35,11 +35,11 @@ Setup:
 
 ### Baseline Shape
 
-Main regression under investigation: `07_create10k` script time for Solid 2 compared with Solid 1.
+Main regression under investigation: `07_create10k` script time for Nova 2 compared with Solid 1.
 
 Baseline observations gathered so far:
 
-- Normal Solid 2 store selection: `07_create10k` script around `55.1ms`.
+- Normal Nova 2 store selection: `07_create10k` script around `55.1ms`.
 - No selection/dependency in rows: `07_create10k` script around `44.9ms`.
 
 Finding:
@@ -114,7 +114,7 @@ Finding:
 
 Probe:
 
-- Patched the generated `solid-next` bundle with a benchmark-local listener map:
+- Patched the generated `nova-next` bundle with a benchmark-local listener map:
   - key -> set of subscribed row computations
   - selection change dirties only old/new key subscribers
   - no per-key signals
@@ -191,7 +191,7 @@ Full CPU scripting rerun with memo-style DOM effect:
 - `08_create1k-after1k_x2`: script `4.7ms`
 - `09_clear1k_x8`: script `14.2ms`
 
-Compared with the latest normal Solid 2 baseline (`01`-`09` script:
+Compared with the latest normal Nova 2 baseline (`01`-`09` script:
 `5.0`, `8.7`, `2.3`, `0.8`, `2.0`, `0.7`, `51.7`, `5.2`, `14.4`):
 
 - Improves `01`, `03`, `06`, `07`, `08`, and `09`.
@@ -269,7 +269,7 @@ Patch:
 
 Validation:
 
-- Solid Signals test suite passed.
+- Nova Signals test suite passed.
 
 Result:
 
@@ -306,7 +306,7 @@ Patch:
 Validation:
 
 - Initial version failed because the old `equals` closure also marked effects modified during initial creation.
-- After restoring that initialization behavior, Solid Signals test suite passed.
+- After restoring that initialization behavior, Nova Signals test suite passed.
 
 Result:
 
@@ -340,7 +340,7 @@ Patch:
 
 Validation:
 
-- Solid Signals test suite passed.
+- Nova Signals test suite passed.
 
 Result:
 
@@ -376,7 +376,7 @@ Patch:
 
 Validation:
 
-- Solid Signals test suite passed.
+- Nova Signals test suite passed.
 
 Result:
 
@@ -412,7 +412,7 @@ Patch:
 
 Validation:
 
-- Solid Signals test suite passed.
+- Nova Signals test suite passed.
 
 Result:
 
@@ -444,7 +444,7 @@ Patch:
 
 Validation:
 
-- Solid Signals test suite passed.
+- Nova Signals test suite passed.
 
 Result:
 
@@ -476,7 +476,7 @@ Finding:
 
 Run:
 
-- `solid-next`
+- `nova-next`
 - CPU rows `01` through `09`
 - Playwright, headless Chrome, `--count 5`
 
@@ -494,7 +494,7 @@ Median result:
 
 Finding:
 
-- `07_create10k` script remains improved versus the original Solid 2 baseline (`55.1ms` -> `51.7ms` in this run), but not as good as the best focused retained run (`50.0ms`).
+- `07_create10k` script remains improved versus the original Nova 2 baseline (`55.1ms` -> `51.7ms` in this run), but not as good as the best focused retained run (`50.0ms`).
 - `07_create10k` total is worse than the earlier focused retained run (`358.6ms`) and original quick baseline (`385.3ms`), almost entirely from paint variance (`327.8ms` here).
 - Treat total-time conclusions as requiring a same-session A/B; script is the more stable signal from this run.
 
@@ -502,65 +502,65 @@ Finding:
 
 Run:
 
-- `vanillajs`, `solid` v1.9.12, `solid-next`
+- `vanillajs`, `nova` v1.9.12, `nova-next`
 - CPU rows `01` through `09`
 - Playwright, headless Chrome, `--count 5`
-- Initial all-in-one run hung at `solid-next` `03_update10th1k_x16`; completed by rerunning that row and then running remaining rows in smaller chunks.
+- Initial all-in-one run hung at `nova-next` `03_update10th1k_x16`; completed by rerunning that row and then running remaining rows in smaller chunks.
 
 Median totals:
 
-- `01_run1k`: Vanilla `35.2ms`, Solid 1 `37.1ms`, Solid 2 `37.8ms`
-- `02_replace1k`: Vanilla `41.4ms`, Solid 1 `42.3ms`, Solid 2 `41.6ms`
-- `03_update10th1k_x16`: Vanilla `21.3ms`, Solid 1 `25.2ms`, Solid 2 `26.6ms`
-- `04_select1k`: Vanilla `7.6ms`, Solid 1 `8.4ms`, Solid 2 `8.0ms`
-- `05_swap1k`: Vanilla `26.8ms`, Solid 1 `30.6ms`, Solid 2 `30.5ms`
-- `06_remove-one-1k`: Vanilla `19.1ms`, Solid 1 `19.8ms`, Solid 2 `19.6ms`
-- `07_create10k`: Vanilla `341.8ms`, Solid 1 `365.3ms`, Solid 2 `382.4ms`
-- `08_create1k-after1k_x2`: Vanilla `41.7ms`, Solid 1 `43.7ms`, Solid 2 `45.3ms`
-- `09_clear1k_x8`: Vanilla `15.4ms`, Solid 1 `18.4ms`, Solid 2 `18.0ms`
+- `01_run1k`: Vanilla `35.2ms`, Solid 1 `37.1ms`, Nova 2 `37.8ms`
+- `02_replace1k`: Vanilla `41.4ms`, Solid 1 `42.3ms`, Nova 2 `41.6ms`
+- `03_update10th1k_x16`: Vanilla `21.3ms`, Solid 1 `25.2ms`, Nova 2 `26.6ms`
+- `04_select1k`: Vanilla `7.6ms`, Solid 1 `8.4ms`, Nova 2 `8.0ms`
+- `05_swap1k`: Vanilla `26.8ms`, Solid 1 `30.6ms`, Nova 2 `30.5ms`
+- `06_remove-one-1k`: Vanilla `19.1ms`, Solid 1 `19.8ms`, Nova 2 `19.6ms`
+- `07_create10k`: Vanilla `341.8ms`, Solid 1 `365.3ms`, Nova 2 `382.4ms`
+- `08_create1k-after1k_x2`: Vanilla `41.7ms`, Solid 1 `43.7ms`, Nova 2 `45.3ms`
+- `09_clear1k_x8`: Vanilla `15.4ms`, Solid 1 `18.4ms`, Nova 2 `18.0ms`
 
 Median scripts:
 
-- `01_run1k`: Vanilla `2.5ms`, Solid 1 `3.9ms`, Solid 2 `5.0ms`
-- `02_replace1k`: Vanilla `6.2ms`, Solid 1 `8.4ms`, Solid 2 `8.7ms`
-- `03_update10th1k_x16`: Vanilla `0.9ms`, Solid 1 `1.9ms`, Solid 2 `2.5ms`
-- `04_select1k`: Vanilla `0.5ms`, Solid 1 `0.8ms`, Solid 2 `1.0ms`
-- `05_swap1k`: Vanilla `0.1ms`, Solid 1 `1.7ms`, Solid 2 `2.0ms`
-- `06_remove-one-1k`: Vanilla `0.4ms`, Solid 1 `0.5ms`, Solid 2 `0.8ms`
-- `07_create10k`: Vanilla `29.8ms`, Solid 1 `44.2ms`, Solid 2 `52.9ms`
-- `08_create1k-after1k_x2`: Vanilla `2.4ms`, Solid 1 `4.0ms`, Solid 2 `5.0ms`
-- `09_clear1k_x8`: Vanilla `12.0ms`, Solid 1 `16.2ms`, Solid 2 `14.6ms`
+- `01_run1k`: Vanilla `2.5ms`, Solid 1 `3.9ms`, Nova 2 `5.0ms`
+- `02_replace1k`: Vanilla `6.2ms`, Solid 1 `8.4ms`, Nova 2 `8.7ms`
+- `03_update10th1k_x16`: Vanilla `0.9ms`, Solid 1 `1.9ms`, Nova 2 `2.5ms`
+- `04_select1k`: Vanilla `0.5ms`, Solid 1 `0.8ms`, Nova 2 `1.0ms`
+- `05_swap1k`: Vanilla `0.1ms`, Solid 1 `1.7ms`, Nova 2 `2.0ms`
+- `06_remove-one-1k`: Vanilla `0.4ms`, Solid 1 `0.5ms`, Nova 2 `0.8ms`
+- `07_create10k`: Vanilla `29.8ms`, Solid 1 `44.2ms`, Nova 2 `52.9ms`
+- `08_create1k-after1k_x2`: Vanilla `2.4ms`, Solid 1 `4.0ms`, Nova 2 `5.0ms`
+- `09_clear1k_x8`: Vanilla `12.0ms`, Solid 1 `16.2ms`, Nova 2 `14.6ms`
 
 Finding:
 
-- Same-session `07_create10k` gap is now Solid 2 vs Solid 1: `+17.1ms` total, `+8.7ms` script.
-- Solid 2 total is close to Solid 1 on most rows, and slightly better on `02`, `04`, `06`, and `09`.
-- Solid 2 script remains consistently above Solid 1 on rows `01` through `08`; `09_clear1k_x8` is the exception where Solid 2 script is faster.
+- Same-session `07_create10k` gap is now Nova 2 vs Solid 1: `+17.1ms` total, `+8.7ms` script.
+- Nova 2 total is close to Solid 1 on most rows, and slightly better on `02`, `04`, `06`, and `09`.
+- Nova 2 script remains consistently above Solid 1 on rows `01` through `08`; `09_clear1k_x8` is the exception where Nova 2 script is faster.
 
 Official-style weighted geometric mean:
 
-- Total-time factors: Vanilla `1.000`, Solid 1 `1.084`, Solid 2 `1.098`
-- Script-time factors: Vanilla `1.000`, Solid 1 `1.653`, Solid 2 `2.017`
+- Total-time factors: Vanilla `1.000`, Solid 1 `1.084`, Nova 2 `1.098`
+- Script-time factors: Vanilla `1.000`, Solid 1 `1.653`, Nova 2 `2.017`
 
 Finding:
 
-- Using the benchmark's CPU weighting and per-row fastest normalization, Solid 2 is about `1.3%` worse than Solid 1 on total time (`1.098 / 1.084`).
-- On script time, Solid 2 is about `22.0%` worse than Solid 1 (`2.017 / 1.653`).
+- Using the benchmark's CPU weighting and per-row fastest normalization, Nova 2 is about `1.3%` worse than Solid 1 on total time (`1.098 / 1.084`).
+- On script time, Nova 2 is about `22.0%` worse than Solid 1 (`2.017 / 1.653`).
 
 ### Row Accessor Cache Probe
 
 Question:
 
-- How much overhead comes from Solid 2's `<For>` item accessor shape in the generated row effect?
+- How much overhead comes from Nova 2's `<For>` item accessor shape in the generated row effect?
 
 Observation:
 
 - Solid 1 generated row code reads the row object directly: `row.label()`.
-- Solid 2 generated row code reads through the accessor in the effect: `row().label()`.
+- Nova 2 generated row code reads through the accessor in the effect: `row().label()`.
 
 Probe:
 
-- In the `solid-next` benchmark harness, cached `const rowItem = row()` once while creating the row.
+- In the `nova-next` benchmark harness, cached `const rowItem = row()` once while creating the row.
 - Changed label reads from `row().label()` to `rowItem.label()`.
 
 Result:
@@ -572,7 +572,7 @@ Result:
 
 Comparison:
 
-- Latest same-session Solid 2 baseline:
+- Latest same-session Nova 2 baseline:
   - `01_run1k`: `5.0ms`
   - `03_update10th1k_x16`: `2.5ms`
   - `07_create10k`: `52.9ms`
@@ -581,14 +581,14 @@ Comparison:
 Finding:
 
 - Caching the row accessor recovers about `1.7ms` on `07_create10k` and helps `03_update`.
-- This is a meaningful integration-shape cost, but not the main source of the Solid 2 vs Solid 1 DOM gap.
+- This is a meaningful integration-shape cost, but not the main source of the Nova 2 vs Solid 1 DOM gap.
 - It points toward a possible keyed/static row API or compiler optimization, not a core reactivity primitive issue.
 
 ### Class Binding Property Probe
 
 Question:
 
-- How much of the remaining row creation cost comes from Solid 2's generalized class helper path?
+- How much of the remaining row creation cost comes from Nova 2's generalized class helper path?
 
 Probe:
 
@@ -621,10 +621,10 @@ Question:
 
 Probe:
 
-- Kept normal `solid-next` benchmark harness.
+- Kept normal `nova-next` benchmark harness.
 - In `effect()`, replaced the initial `runEffect.call(node)` path for immediate render effects with a guarded `runInitialRenderEffect(node)`.
 - The first version failed async/optimistic tests because it ran unresolved pending render effects with `undefined`.
-- Added the same `!_modified || disposed` guard as `runEffect`; the full Solid Signals test suite then passed.
+- Added the same `!_modified || disposed` guard as `runEffect`; the full Nova Signals test suite then passed.
 
 Result:
 
@@ -636,7 +636,7 @@ Result:
 
 Comparison:
 
-- Latest same-session Solid 2 baseline:
+- Latest same-session Nova 2 baseline:
   - `01_run1k`: `5.0ms`
   - `03_update10th1k_x16`: `2.5ms`
   - `07_create10k`: `52.9ms`
@@ -653,11 +653,11 @@ Finding:
 
 Question:
 
-- Is the `@solidjs/web` DOM binding wrapper paying meaningful overhead by always passing `{ transparent: true }` to `createRenderEffect`?
+- Is the `@novajs/web` DOM binding wrapper paying meaningful overhead by always passing `{ transparent: true }` to `createRenderEffect`?
 
 Probe:
 
-- Temporarily changed `packages/solid-web/src/core.ts` so `effect(fn, effectFn, options)` directly called `createRenderEffect(fn, effectFn, options)`.
+- Temporarily changed `packages/nova-web/src/core.ts` so `effect(fn, effectFn, options)` directly called `createRenderEffect(fn, effectFn, options)`.
 - This removed the shared `transparentOptions` path for normal generated DOM bindings.
 
 Result:
@@ -686,7 +686,7 @@ Probe:
 - Added a queued-effect branch in `recompute()` that marks `_modified` and enqueues a stored
   `_runEffect` callback after the compute half changes.
 - The first version accidentally treated `createTrackedEffect` as queue-backed and failed tests by
-  enqueueing type `3`; narrowing to render/user effects passed the full Solid Signals suite.
+  enqueueing type `3`; narrowing to render/user effects passed the full Nova Signals suite.
 
 Result:
 
@@ -713,7 +713,7 @@ Question:
 
 Compiler output observation:
 
-- Normal Solid 2 row output groups the dynamic row class and text into one split effect:
+- Normal Nova 2 row output groups the dynamic row class and text into one split effect:
   - compute: `() => ({ e: selected[rowId] ? "danger" : "", t: row().label() })`
   - effect: destructure `{ e, t }`, update class and text.
 - The relevant compiler path is `wrapDynamics$2` in `babel-plugin-jsx-dom-expressions`.
@@ -775,19 +775,19 @@ Finding:
 - It slightly improves `07_create10k` and append script versus the latest retained baseline, but
   update worsens and total time is noisy/worse due to paint variance.
 - This is a possible low-priority cleanup/optimization direction if implemented cleanly upstream,
-  but it is not enough to explain or recover the Solid 2 DOM gap.
+  but it is not enough to explain or recover the Nova 2 DOM gap.
 
 ### Binding Cost Decomposition: Label vs Selection
 
 Question:
 
-- Apart from Solid 1's `createSelector`, should Solid 1 and Solid 2 have the same row binding
+- Apart from Solid 1's `createSelector`, should Solid 1 and Nova 2 have the same row binding
   count and therefore mostly the same creation cost?
 
 Same-session anchors:
 
 - Solid 1 normal: total `369.3ms`, script `44.7ms`, paint `310.9ms`.
-- Solid 2 normal: total `377.8ms`, script `52.4ms`, paint `312.5ms`.
+- Nova 2 normal: total `377.8ms`, script `52.4ms`, paint `312.5ms`.
 - Vanilla: total `344.8ms`, script `29.0ms`, paint `303.5ms`.
 
 Probes:
@@ -814,9 +814,9 @@ Finding:
 - Selection-only adds about `15.2ms` over static (`47.7 - 32.5`).
 - Normal adds about `19.9ms` over static (`52.4 - 32.5`), less than the sum because the compiler
   groups class and label into one effect.
-- Label-only Solid 2 (`43.3ms`) is slightly faster than normal Solid 1 (`44.7ms`) in this same
+- Label-only Nova 2 (`43.3ms`) is slightly faster than normal Solid 1 (`44.7ms`) in this same
   session, so the base label render binding is not worse than Solid 1 here.
-- The remaining normal Solid 2 vs Solid 1 create gap is concentrated in selection/class work and
+- The remaining normal Nova 2 vs Solid 1 create gap is concentrated in selection/class work and
   the split async-aware render-effect implementation around the grouped binding, not a higher
   number of row bindings.
 
@@ -859,7 +859,7 @@ Finding:
 
 Question:
 
-- Since Solid 2 still lags Solid 1 on `07_create10k`, how much of the gap is specifically Solid 1's
+- Since Nova 2 still lags Solid 1 on `07_create10k`, how much of the gap is specifically Solid 1's
   `createSelector` shape?
 
 Probes:
@@ -982,48 +982,48 @@ Finding:
 
 Setup:
 
-- Rebuilt local `@solidjs/signals`, `solid-js`, and `@solidjs/web`.
-- Rebuilt `js-framework-benchmark` keyed entries for `vanillajs`, `solid`, and `solid-next`.
+- Rebuilt local `@novajs/signals`, `nova-js`, and `@novajs/web`.
+- Rebuilt `js-framework-benchmark` keyed entries for `vanillajs`, `nova`, and `nova-next`.
 - Ran CPU benchmarks `01`-`09` with `--count 5`; values below are medians.
 
 Median scripting:
 
-- `01_run1k`: Vanilla `2.5ms`, Solid 1 `3.8ms`, Solid 2 `4.7ms`
-- `02_replace1k`: Vanilla `6.0ms`, Solid 1 `8.1ms`, Solid 2 `8.2ms`
-- `03_update10th1k_x16`: Vanilla `0.9ms`, Solid 1 `1.7ms`, Solid 2 `2.6ms`
-- `04_select1k`: Vanilla `0.5ms`, Solid 1 `0.7ms`, Solid 2 `1.0ms`
-- `05_swap1k`: Vanilla `0.1ms`, Solid 1 `1.3ms`, Solid 2 `2.3ms`
-- `06_remove-one-1k`: Vanilla `0.2ms`, Solid 1 `0.5ms`, Solid 2 `0.6ms`
-- `07_create10k`: Vanilla `28.9ms`, Solid 1 `45.3ms`, Solid 2 `52.4ms`
-- `08_create1k-after1k_x2`: Vanilla `2.6ms`, Solid 1 `4.1ms`, Solid 2 `4.8ms`
-- `09_clear1k_x8`: Vanilla `12.0ms`, Solid 1 `16.1ms`, Solid 2 `14.2ms`
+- `01_run1k`: Vanilla `2.5ms`, Solid 1 `3.8ms`, Nova 2 `4.7ms`
+- `02_replace1k`: Vanilla `6.0ms`, Solid 1 `8.1ms`, Nova 2 `8.2ms`
+- `03_update10th1k_x16`: Vanilla `0.9ms`, Solid 1 `1.7ms`, Nova 2 `2.6ms`
+- `04_select1k`: Vanilla `0.5ms`, Solid 1 `0.7ms`, Nova 2 `1.0ms`
+- `05_swap1k`: Vanilla `0.1ms`, Solid 1 `1.3ms`, Nova 2 `2.3ms`
+- `06_remove-one-1k`: Vanilla `0.2ms`, Solid 1 `0.5ms`, Nova 2 `0.6ms`
+- `07_create10k`: Vanilla `28.9ms`, Solid 1 `45.3ms`, Nova 2 `52.4ms`
+- `08_create1k-after1k_x2`: Vanilla `2.6ms`, Solid 1 `4.1ms`, Nova 2 `4.8ms`
+- `09_clear1k_x8`: Vanilla `12.0ms`, Solid 1 `16.1ms`, Nova 2 `14.2ms`
 
 Median total:
 
-- `01_run1k`: Vanilla `35.2ms`, Solid 1 `37.3ms`, Solid 2 `36.4ms`
-- `02_replace1k`: Vanilla `42.5ms`, Solid 1 `42.0ms`, Solid 2 `42.3ms`
-- `03_update10th1k_x16`: Vanilla `20.5ms`, Solid 1 `25.6ms`, Solid 2 `26.6ms`
-- `04_select1k`: Vanilla `7.2ms`, Solid 1 `8.2ms`, Solid 2 `8.3ms`
-- `05_swap1k`: Vanilla `27.4ms`, Solid 1 `30.4ms`, Solid 2 `31.0ms`
-- `06_remove-one-1k`: Vanilla `19.4ms`, Solid 1 `19.7ms`, Solid 2 `20.8ms`
-- `07_create10k`: Vanilla `347.3ms`, Solid 1 `382.9ms`, Solid 2 `387.0ms`
-- `08_create1k-after1k_x2`: Vanilla `42.7ms`, Solid 1 `46.9ms`, Solid 2 `45.5ms`
-- `09_clear1k_x8`: Vanilla `15.8ms`, Solid 1 `19.0ms`, Solid 2 `16.8ms`
+- `01_run1k`: Vanilla `35.2ms`, Solid 1 `37.3ms`, Nova 2 `36.4ms`
+- `02_replace1k`: Vanilla `42.5ms`, Solid 1 `42.0ms`, Nova 2 `42.3ms`
+- `03_update10th1k_x16`: Vanilla `20.5ms`, Solid 1 `25.6ms`, Nova 2 `26.6ms`
+- `04_select1k`: Vanilla `7.2ms`, Solid 1 `8.2ms`, Nova 2 `8.3ms`
+- `05_swap1k`: Vanilla `27.4ms`, Solid 1 `30.4ms`, Nova 2 `31.0ms`
+- `06_remove-one-1k`: Vanilla `19.4ms`, Solid 1 `19.7ms`, Nova 2 `20.8ms`
+- `07_create10k`: Vanilla `347.3ms`, Solid 1 `382.9ms`, Nova 2 `387.0ms`
+- `08_create1k-after1k_x2`: Vanilla `42.7ms`, Solid 1 `46.9ms`, Nova 2 `45.5ms`
+- `09_clear1k_x8`: Vanilla `15.8ms`, Solid 1 `19.0ms`, Nova 2 `16.8ms`
 
 Geometric means of factors vs Vanilla:
 
-- Scripting: Solid 1 `2.030x`, Solid 2 `2.517x`, Solid 2 / Solid 1 `1.240x`.
-- Total: Solid 1 `1.104x`, Solid 2 `1.100x`, Solid 2 / Solid 1 `0.996x`.
-- Paint: Solid 1 `1.034x`, Solid 2 `1.003x`, Solid 2 / Solid 1 `0.970x`.
+- Scripting: Solid 1 `2.030x`, Nova 2 `2.517x`, Nova 2 / Solid 1 `1.240x`.
+- Total: Solid 1 `1.104x`, Nova 2 `1.100x`, Nova 2 / Solid 1 `0.996x`.
+- Paint: Solid 1 `1.034x`, Nova 2 `1.003x`, Nova 2 / Solid 1 `0.970x`.
 
 Finding:
 
-- Solid 2 still loses to Solid 1 on scripting in every CPU test except `09_clear1k_x8`.
-- The largest Solid 2 / Solid 1 scripting regressions are `05_swap1k` (`1.769x`),
+- Nova 2 still loses to Solid 1 on scripting in every CPU test except `09_clear1k_x8`.
+- The largest Nova 2 / Solid 1 scripting regressions are `05_swap1k` (`1.769x`),
   `03_update10th1k_x16` (`1.529x`), `04_select1k` (`1.429x`), and `01_run1k`
   (`1.237x`).
 - `07_create10k` is still slower on scripting (`52.4ms` vs `45.3ms`), but total time is close
-  (`387.0ms` vs `382.9ms`) because paint dominates and Solid 2 paint is slightly better.
+  (`387.0ms` vs `382.9ms`) because paint dominates and Nova 2 paint is slightly better.
 - Overall total-time geometric mean is effectively tied with Solid 1, but the scripting profile is
   still too far behind. The next useful direction is not more create-only probes; it should focus
   on update/swap/select scripting and compiler-generated binding update shape.
@@ -1032,38 +1032,38 @@ Finding:
 
 Question:
 
-- Why is Solid 2 slower than Solid 1 on `03_update10th1k_x16` when the underlying signal update
+- Why is Nova 2 slower than Solid 1 on `03_update10th1k_x16` when the underlying signal update
   path should be faster?
 
 Source/codegen differences:
 
-- Solid 1 benchmark wraps the label update loop in `batch(...)`; Solid 2 benchmark did not wrap the
+- Solid 1 benchmark wraps the label update loop in `batch(...)`; Nova 2 benchmark did not wrap the
   loop in the equivalent `flush(fn)`.
 - Solid 1 generated DOM binding is single-phase:
   - one `createRenderEffect(_p$ => { ... })`
   - reads `isSelected(rowId)` and `row.label()`
   - mutates class/text inline
   - stores previous values by mutating `_p$`.
-- Solid 2 generated DOM binding is split:
+- Nova 2 generated DOM binding is split:
   - compute: `() => ({ e: selected[rowId] ? "danger" : "", t: row().label() })`
   - effect: receives current and previous objects, then calls `className(...)` and updates text.
 
 Probes:
 
-- Wrapped Solid 2 update loop in `flush(fn)` for parity with Solid 1 `batch(...)`.
+- Wrapped Nova 2 update loop in `flush(fn)` for parity with Solid 1 `batch(...)`.
 - Removed only the selected-class binding, keeping the label text binding and `flush(fn)`.
 - Switched selection to a single `createSignal` while keeping the grouped class+label binding.
 
 Results:
 
-- Baseline full-suite Solid 2: `03_update10th1k_x16` script `2.6ms`.
+- Baseline full-suite Nova 2: `03_update10th1k_x16` script `2.6ms`.
 - `flush(fn)` parity probe: `03` script `2.3ms`; `05_swap1k` script `2.2ms`.
 - Label-only with `flush(fn)`: `03` script `1.9ms`; `05` script `2.0ms`.
 - Single selected signal with `flush(fn)`: `03` script `2.7ms`; `04_select1k` script `2.2ms`.
 
 Finding:
 
-- Part of the update regression is a benchmark parity issue: Solid 1 uses `batch`, Solid 2 should use
+- Part of the update regression is a benchmark parity issue: Solid 1 uses `batch`, Nova 2 should use
   `flush(fn)` for the same loop shape.
 - The remaining `03` gap is mostly grouped binding invalidation, not the store itself. Updating
   `row().label()` also re-runs the selected-class expression because the compiler groups class and
@@ -1168,15 +1168,15 @@ Finding:
 Setup:
 
 - Reapplied the previous-value init-branch compiler variant.
-- Rebuilt `vanillajs`, `solid`, `solid-next`, `react-hooks`, and `svelte`.
+- Rebuilt `vanillajs`, `nova`, `nova-next`, `react-hooks`, and `svelte`.
 - Ran keyed CPU benchmarks `01`-`09` with `--count 5`.
 - Ran keyed memory benchmarks `21`, `22`, `23`, `25`, and `26` with `--count 5` for Vanilla,
-  Solid 2, Solid 1, and React Hooks. Startup was skipped because this checkout's selected startup
+  Nova 2, Solid 1, and React Hooks. Startup was skipped because this checkout's selected startup
   runner path writes empty files unless the full suite runner path is used.
 
 CPU median script:
 
-| Benchmark                |  Vanilla |  Solid 2 |  Solid 1 | Svelte 5 | React Hooks |
+| Benchmark                |  Vanilla |  Nova 2 |  Solid 1 | Svelte 5 | React Hooks |
 | ------------------------ | -------: | -------: | -------: | -------: | ----------: |
 | `01_run1k`               |  `2.7ms` |  `5.2ms` |  `4.1ms` |  `3.8ms` |    `12.0ms` |
 | `02_replace1k`           |  `6.2ms` |  `8.8ms` |  `8.5ms` |  `7.1ms` |    `17.7ms` |
@@ -1190,19 +1190,19 @@ CPU median script:
 
 CPU geometric means of factors vs Vanilla:
 
-- Script: Solid 2 `1.960x`, Solid 1 `1.646x`, Svelte 5 `1.627x`, React Hooks `5.849x`.
-- Total: Solid 2 `1.067x`, Solid 1 `1.035x`, Svelte 5 `1.053x`, React Hooks `1.597x`.
-- Paint: Solid 2 `0.975x`, Solid 1 `1.003x`, Svelte 5 `1.024x`, React Hooks `1.237x`.
+- Script: Nova 2 `1.960x`, Solid 1 `1.646x`, Svelte 5 `1.627x`, React Hooks `5.849x`.
+- Total: Nova 2 `1.067x`, Solid 1 `1.035x`, Svelte 5 `1.053x`, React Hooks `1.597x`.
+- Paint: Nova 2 `0.975x`, Solid 1 `1.003x`, Svelte 5 `1.024x`, React Hooks `1.237x`.
 
 Relative to Solid 1:
 
-- Script: Solid 2 `1.191x`.
-- Total: Solid 2 `1.030x`.
-- Paint: Solid 2 `0.972x`.
+- Script: Nova 2 `1.191x`.
+- Total: Nova 2 `1.030x`.
+- Paint: Nova 2 `0.972x`.
 
 Memory median:
 
-| Benchmark             |    Vanilla |    Solid 2 |    Solid 1 | React Hooks |
+| Benchmark             |    Vanilla |    Nova 2 |    Solid 1 | React Hooks |
 | --------------------- | ---------: | ---------: | ---------: | ----------: |
 | `21_ready-memory`     |  `0.885MB` |  `1.008MB` |  `0.923MB` |   `1.499MB` |
 | `22_run-memory`       |  `2.065MB` |  `3.329MB` |  `2.988MB` |   `4.779MB` |
@@ -1212,20 +1212,20 @@ Memory median:
 
 Memory geometric means of factors vs Vanilla:
 
-- Solid 2 `1.487x`, Solid 1 `1.285x`, React Hooks `2.234x`.
-- Solid 2 / Solid 1: `1.157x`.
+- Nova 2 `1.487x`, Solid 1 `1.285x`, React Hooks `2.234x`.
+- Nova 2 / Solid 1: `1.157x`.
 
 Finding:
 
-- The init-branch variant improves the earlier Solid 2 scripting profile but does not close the gap to
-  Solid 1. Solid 2 remains `19.1%` slower than Solid 1 on CPU scripting geometric mean.
-- Total time is much closer than script (`3.0%` behind Solid 1), and Solid 2 paint is slightly better
+- The init-branch variant improves the earlier Nova 2 scripting profile but does not close the gap to
+  Solid 1. Nova 2 remains `19.1%` slower than Solid 1 on CPU scripting geometric mean.
+- Total time is much closer than script (`3.0%` behind Solid 1), and Nova 2 paint is slightly better
   than Solid 1 in this run.
 - Remaining CPU scripting gaps are still concentrated in `05_swap1k`, `03_update10th1k_x16`,
   `07_create10k`, `08_create1k-after1k_x2`, and `01_run1k`.
 - Svelte 5 is currently slightly ahead of Solid 1 on script geometric mean in this run and close on
   total, so it is a useful external comparison point.
-- Memory is the next clear area to investigate: Solid 2 is `15.7%` higher than Solid 1 on memory
+- Memory is the next clear area to investigate: Nova 2 is `15.7%` higher than Solid 1 on memory
   geometric mean, with especially large relative pressure in `25_run-clear-memory` and meaningful
   absolute pressure in `26_run-10k-memory`.
 
@@ -1233,22 +1233,22 @@ Finding:
 
 Question:
 
-- Why does Solid 2 retain much more memory after repeated create/clear cycles than Solid 1?
+- Why does Nova 2 retain much more memory after repeated create/clear cycles than Solid 1?
 
 Baseline:
 
-- `21_ready-memory`: Solid 2 `1.008MB`, Solid 1 `0.923MB`, Vanilla `0.885MB`.
-- `25_run-clear-memory`: Solid 2 `1.480MB`, Solid 1 `1.012MB`, Vanilla `1.009MB`.
+- `21_ready-memory`: Nova 2 `1.008MB`, Solid 1 `0.923MB`, Vanilla `0.885MB`.
+- `25_run-clear-memory`: Nova 2 `1.480MB`, Solid 1 `1.012MB`, Vanilla `1.009MB`.
 - Delta from ready to post-clear:
-  - Solid 2: `+0.472MB`
+  - Nova 2: `+0.472MB`
   - Solid 1: `+0.089MB`
   - Vanilla: `+0.124MB`
 
 Probe:
 
-- Temporarily removed the row selected-class binding from the Solid 2 benchmark:
+- Temporarily removed the row selected-class binding from the Nova 2 benchmark:
   - `<tr class={selected[rowId] ? "danger" : ""}>` -> `<tr>`
-- Rebuilt `solid-next`.
+- Rebuilt `nova-next`.
 - Re-ran `21_ready-memory` and `25_run-clear-memory` with `--count 5`.
 
 Results:
@@ -1260,7 +1260,7 @@ Results:
 Finding:
 
 - Removing the selected-class binding reduces the retained `25 - 21` delta by about `0.123MB`,
-  roughly one quarter of the original Solid 2 residual.
+  roughly one quarter of the original Nova 2 residual.
 - The selected store/class path contributes to memory retention, but it is not the majority.
 - The remaining `+0.349MB` points at broader row owner/render-effect/list disposal overhead or retained
   scheduler/store bookkeeping after row disposal.
@@ -1268,8 +1268,8 @@ Finding:
 
 Follow-up lifecycle instrumentation:
 
-- Temporarily instrumented Solid 2 in the browser bundle to count owner/effect/store/map lifecycle
-  events and printed `window.__solidMemDiag` from the memory runner after forced GC.
+- Temporarily instrumented Nova 2 in the browser bundle to count owner/effect/store/map lifecycle
+  events and printed `window.__novaMemDiag` from the memory runner after forced GC.
 - Ran `21_ready-memory` and `25_run-clear-memory` with `--count 1`.
 
 Diagnostic output:
@@ -1309,9 +1309,9 @@ Direct same-page create/clear series:
   - click `#clear`
   - wait for rows to disappear
   - force GC and measure memory
-- Ran 3 fresh-page samples, 6 create/clear cycles each, for Solid 2 and Solid 1.
+- Ran 3 fresh-page samples, 6 create/clear cycles each, for Nova 2 and Solid 1.
 
-Solid 2 samples:
+Nova 2 samples:
 
 - Clean `0.993MB`; deltas `+0.016`, `+0.397`, `+0.084`, `+0.136`, `+0.105`, `+0.516`.
 - Clean `1.027MB`; deltas `-0.027`, `-0.033`, `+0.434`, `+0.385`, `+0.084`, `+0.091`.
@@ -1325,7 +1325,7 @@ Solid 1 samples:
 
 Median by cycle:
 
-- Solid 2 clean median `1.023MB`; cycle deltas `-0.020`, `-0.013`, `+0.084`, `+0.385`,
+- Nova 2 clean median `1.023MB`; cycle deltas `-0.020`, `-0.013`, `+0.084`, `+0.385`,
   `+0.105`, `+0.091`.
 - Solid 1 clean median `0.892MB`; cycle deltas `-0.094`, `+0.275`, `-0.018`, `-0.032`,
   `+0.318`, `+0.011`.
@@ -1333,10 +1333,10 @@ Median by cycle:
 Finding:
 
 - Same-page memory measurements are noisy by cycle even after forced major GC.
-- Both Solid 1 and Solid 2 have occasional post-clear jumps; this reduces confidence that benchmark
-  `25`'s higher Solid 2 value is purely a stable leak.
-- Solid 2 still has a consistently higher clean baseline than Solid 1 (`~0.13MB` in this run).
-- Final-cycle median retained delta is small for both (`Solid 2 +0.091MB`, Solid 1 `+0.011MB`).
+- Both Solid 1 and Nova 2 have occasional post-clear jumps; this reduces confidence that benchmark
+  `25`'s higher Nova 2 value is purely a stable leak.
+- Nova 2 still has a consistently higher clean baseline than Solid 1 (`~0.13MB` in this run).
+- Final-cycle median retained delta is small for both (`Nova 2 +0.091MB`, Solid 1 `+0.011MB`).
 - Heap snapshots should compare selected high/low same-page points instead of assuming every post-clear
   memory jump is retained framework state.
 
@@ -1348,11 +1348,11 @@ Benchmark-compatible five-cycle check:
   - measure clean memory after forced GC
   - run 5 create/clear cycles without measuring between cycles
   - force GC and measure once at the end
-  - 5 samples each for Solid 2 and Solid 1
+  - 5 samples each for Nova 2 and Solid 1
 
 Results:
 
-- Solid 2:
+- Nova 2:
   - clean samples: `1.030`, `1.004`, `1.029`, `1.110`, `1.118MB`
   - after-five-clear samples: `1.497`, `1.332`, `1.499`, `1.509`, `1.490MB`
   - median clean: `1.030MB`
@@ -1367,13 +1367,13 @@ Results:
 
 Finding:
 
-- This closer-to-benchmark shape reproduces the official direction: Solid 2 remains higher after five
+- This closer-to-benchmark shape reproduces the official direction: Nova 2 remains higher after five
   clears on a fresh page.
 - The large `25 - 21` gap is partly methodological. Measuring only once after five cycles captures a
   high post-clear point and does not show the per-cycle variance seen in the direct loop.
 - Solid 1 had two fresh-page samples where the final post-clear measurement compacted below the initial
-  clean baseline (`0.848MB`), while Solid 2 did not show a comparable low compaction sample in this run.
-- The difference therefore appears to be a combination of Solid 2's higher clean baseline, higher
+  clean baseline (`0.848MB`), while Nova 2 did not show a comparable low compaction sample in this run.
+- The difference therefore appears to be a combination of Nova 2's higher clean baseline, higher
   post-clear allocation residue, and Chrome memory-measurement/compaction variance rather than an
   obvious unbalanced lifecycle leak.
 
@@ -1389,29 +1389,29 @@ Warmed one-cycle heap snapshot comparison:
   - run one recorded `#run` -> `#clear`
   - force GC
   - record after-clear memory and heap snapshot
-- Snapshot files were written under `/tmp/solid-warm-one-cycle-heaps`.
+- Snapshot files were written under `/tmp/nova-warm-one-cycle-heaps`.
 
 Aggregate memory API results:
 
-- Solid 2 warmed baseline: `0.964MB`
-- Solid 2 after second clear: `0.973MB`
-- Solid 2 delta: `+0.009MB`
+- Nova 2 warmed baseline: `0.964MB`
+- Nova 2 after second clear: `0.973MB`
+- Nova 2 delta: `+0.009MB`
 - Solid 1 warmed baseline: `0.776MB`
 - Solid 1 after second clear: `1.142MB`
 - Solid 1 delta: `+0.366MB`
 
 Heap snapshot self-size deltas:
 
-- Solid 2 total JS heap self-size delta: `+12.5KiB`
-- Solid 2 node delta: `+94`
-- Solid 2 edge delta: `+786`
+- Nova 2 total JS heap self-size delta: `+12.5KiB`
+- Nova 2 node delta: `+94`
+- Nova 2 edge delta: `+786`
 - Solid 1 total JS heap self-size delta: `+32.5KiB`
 - Solid 1 node delta: `+174`
 - Solid 1 edge delta: `+1093`
 
 App-shaped retained buckets:
 
-- Solid 2 app-ish deltas were tiny:
+- Nova 2 app-ish deltas were tiny:
   - `HTMLTableCellElement`: `+4` objects, `+0.1KiB`
   - `Array`: `+3` objects, `+0.0KiB`
   - `Object`: `+2` objects, `+0.0KiB`
@@ -1424,8 +1424,8 @@ App-shaped retained buckets:
 
 Finding:
 
-- With a trial add/clear before recording, the one-cycle JS heap diff does not support a Solid 2 retained
-  JS object leak. Solid 2's JS heap self-size delta is smaller than Solid 1's in this sample.
+- With a trial add/clear before recording, the one-cycle JS heap diff does not support a Nova 2 retained
+  JS object leak. Nova 2's JS heap self-size delta is smaller than Solid 1's in this sample.
 - The much larger movement in `performance.measureUserAgentSpecificMemory()` is not mirrored by retained
   JS heap objects. This points toward renderer/browser allocator behavior, DOM/native memory, code/hidden
   metadata, or memory accounting variance rather than obvious retained framework objects.
@@ -1443,14 +1443,14 @@ Warmed five-cycle heap snapshot comparison:
   - run five recorded `#run` -> `#clear` cycles
   - force GC after each cycle and measure aggregate memory
   - record heap snapshot after the fifth recorded clear
-- Snapshot files were written under `/tmp/solid-warm-five-cycle-heaps`.
+- Snapshot files were written under `/tmp/nova-warm-five-cycle-heaps`.
 
 Aggregate memory API results:
 
-- Solid 2 warmed baseline: `1.363MB`
-- Solid 2 recorded clear cycle memory: `1.375`, `1.470`, `1.079`, `1.465`, `1.419MB`
-- Solid 2 after five clears: `1.419MB`
-- Solid 2 final delta: `+0.056MB`
+- Nova 2 warmed baseline: `1.363MB`
+- Nova 2 recorded clear cycle memory: `1.375`, `1.470`, `1.079`, `1.465`, `1.419MB`
+- Nova 2 after five clears: `1.419MB`
+- Nova 2 final delta: `+0.056MB`
 - Solid 1 warmed baseline: `1.102MB`
 - Solid 1 recorded clear cycle memory: `1.169`, `0.855`, `0.889`, `1.264`, `0.865MB`
 - Solid 1 after five clears: `0.865MB`
@@ -1458,16 +1458,16 @@ Aggregate memory API results:
 
 Heap snapshot self-size deltas:
 
-- Solid 2 total JS heap self-size delta: `+130.1KiB`
-- Solid 2 node delta: `+836`
-- Solid 2 edge delta: `+4372`
+- Nova 2 total JS heap self-size delta: `+130.1KiB`
+- Nova 2 node delta: `+836`
+- Nova 2 edge delta: `+4372`
 - Solid 1 total JS heap self-size delta: `+99.4KiB`
 - Solid 1 node delta: `+812`
 - Solid 1 edge delta: `+3868`
 
 Dominant retained buckets:
 
-- Solid 2 was dominated by V8/browser execution metadata:
+- Nova 2 was dominated by V8/browser execution metadata:
   - anonymous `code`: `+35.7KiB`
   - `TrustedByteArray`: `+17.6KiB`
   - `FeedbackVector`: `+6.4KiB`
@@ -1482,13 +1482,13 @@ Dominant retained buckets:
 
 Finding:
 
-- The warmed five-cycle shape does not reveal a large Solid 2 retained JS object bucket either.
-- Solid 2 has somewhat more JS heap self-size growth than Solid 1 in this sample (`+130.1KiB` vs
+- The warmed five-cycle shape does not reveal a large Nova 2 retained JS object bucket either.
+- Nova 2 has somewhat more JS heap self-size growth than Solid 1 in this sample (`+130.1KiB` vs
   `+99.4KiB`), but the difference is small relative to the official `25 - 21` aggregate-memory gap and is
   mostly V8 code/feedback metadata rather than row owners/effects/store nodes.
-- The aggregate memory API remains highly phase-sensitive even with forced GC: Solid 2's recorded cycle
+- The aggregate memory API remains highly phase-sensitive even with forced GC: Nova 2's recorded cycle
   values bounced between `1.079MB` and `1.470MB`, while Solid 1 bounced between `0.855MB` and `1.264MB`.
-- Current memory conclusion: no obvious Solid 2 JS-heap leak has been found in one-cycle or five-cycle
+- Current memory conclusion: no obvious Nova 2 JS-heap leak has been found in one-cycle or five-cycle
   warmed snapshots. The `25_run-clear-memory` difference is more likely dominated by native/DOM memory
   accounting, renderer allocator state, V8 execution metadata, or benchmark sampling phase than by retained
   framework JS objects.
@@ -1497,19 +1497,19 @@ Finding:
 
 Question:
 
-- Since Solid 2 is slower across most CPU benchmarks, is some of the broad tax from repeatedly calling the
+- Since Nova 2 is slower across most CPU benchmarks, is some of the broad tax from repeatedly calling the
   `<For>` row accessor in the benchmark row template?
 
 Probe:
 
-- Temporarily changed the Solid 2 benchmark row factory from:
+- Temporarily changed the Nova 2 benchmark row factory from:
   - `let rowId = row().id`
   - `<a ... textContent={row().label()} />`
 - To:
   - `const rowData = row()`
   - `let rowId = rowData.id`
   - `<a ... textContent={rowData.label()} />`
-- Rebuilt `solid-next`.
+- Rebuilt `nova-next`.
 - Ran focused CPU benchmarks `01`, `03`, `05`, `07`, `08`, and `09` with `--count 5`.
 - Restored the original benchmark source and reran the same focused set in the same session for a baseline.
 
@@ -1532,7 +1532,7 @@ Focused geometric mean of variant / baseline:
 Finding:
 
 - Small positive scripting signal on creation/clear-like benchmarks, especially `07` and `08`, but not a
-  broad enough win to explain the Solid 2 vs Solid 1 gap.
+  broad enough win to explain the Nova 2 vs Solid 1 gap.
 - `03` and `05` total/paint moved badly in this run; both are noisy, but the variant is not compelling
   as an application-shape change.
 - The broad CPU tax is unlikely to be primarily from extra `row()` accessor calls in the benchmark source.
@@ -1542,17 +1542,17 @@ Finding:
 
 Question:
 
-- How much of the broad Solid 2 CPU tax is from the v2 `<For>` API shape itself: a per-row accessor
+- How much of the broad Nova 2 CPU tax is from the v2 `<For>` API shape itself: a per-row accessor
   closure plus `row()` calls, compared with Solid 1's direct row value?
 
 Diagnostic probe:
 
 - Temporarily changed `mapArray`'s no-index keyed path to pass the raw item to the mapper instead of
   passing `() => item`.
-- Temporarily changed the Solid 2 benchmark row callback to use Solid 1-like raw row reads:
+- Temporarily changed the Nova 2 benchmark row callback to use Solid 1-like raw row reads:
   - `row.id`
   - `row.label()`
-- Rebuilt `@solidjs/signals` and `solid-next`.
+- Rebuilt `@novajs/signals` and `nova-next`.
 - Ran focused CPU benchmarks `01`, `03`, `05`, `07`, `08`, and `09` with `--count 5`.
 - Restored `mapArray`, restored the benchmark source, and rebuilt both packages afterward.
 
@@ -1600,7 +1600,7 @@ Probe:
 - To:
   - only call and clear `_cleanup` when one exists
   - only assign `_cleanup` when the effect callback returns a cleanup
-- Rebuilt `@solidjs/signals` and `solid-next`.
+- Rebuilt `@novajs/signals` and `nova-next`.
 - Ran focused CPU benchmarks `01`, `03`, `05`, `07`, `08`, and `09` with `--count 5`.
 - Because `03` and `05` are noisy, also ran a high-count `--count 15` A/B on only `03` and `05`.
 
@@ -1648,7 +1648,7 @@ Diagnostic probe:
 - Render effects therefore no longer participated in the async/status notification callback path.
 - This is not semantically retainable as-is because render effects are the intended path for async boundary
   notification and root-defer behavior.
-- Rebuilt `@solidjs/signals` and `solid-next`.
+- Rebuilt `@novajs/signals` and `nova-next`.
 - Ran focused CPU benchmarks `01`, `03`, `05`, `07`, `08`, and `09` with `--count 5`.
 - Because `03` and `05` are noisy, also ran a high-count `--count 15` rerun for only `03` and `05`.
 - Reverted the probe and rebuilt afterward.
@@ -1796,14 +1796,14 @@ Finding:
 
 Question:
 
-- Is Solid 2 slower on grouped row updates because the split render-effect compute phase allocates a fresh
+- Is Nova 2 slower on grouped row updates because the split render-effect compute phase allocates a fresh
   `{ e, t }` object on every invalidation, while Solid 1 mutates and returns the previous object?
 
 Observation:
 
 - Solid 1 row output still has one grouped effect for class and text, but it mutates the previous state object:
   - `_$effect(_p$ => { var _v$ = isSelected(rowId) ? "danger" : "", _v$2 = row.label(); ...; return _p$; }, { e: undefined, t: undefined })`
-- Current Solid 2 split output can use the compute callback's previous value to keep the same allocation behavior
+- Current Nova 2 split output can use the compute callback's previous value to keep the same allocation behavior
   while preserving render-effect compute/effect separation.
 
 Probe:
@@ -1870,7 +1870,7 @@ Same-session original vs reusable-object A/B:
 
 Finding:
 
-- The reusable-object shape is not a size win in the production `solid-next` bundle for this benchmark.
+- The reusable-object shape is not a size win in the production `nova-next` bundle for this benchmark.
 - Runtime is also not better in this A/B: `03` script is effectively tied, `07_create10k` script is worse, and
   create-like `01` is slightly worse.
 - Between the original grouped output and reusable-object output, the original is currently the better runtime
@@ -1917,14 +1917,14 @@ Goal:
 
 Artifacts:
 
-- `documentation/solid-next-compact-safe-03.cpuprofile.json`
-- `documentation/solid-v1-03.cpuprofile.json`
-- `documentation/solid-next-compact-safe-03-tight.cpuprofile.json`
-- `documentation/solid-v1-03-tight.cpuprofile.json`
-- `documentation/solid-next-compact-safe-03-x16.cpuprofile.json`
-- `documentation/solid-v1-03-x16.cpuprofile.json`
-- `documentation/solid-next-compact-safe-03-update-loop.cpuprofile.json`
-- `documentation/solid-v1-03-update-loop.cpuprofile.json`
+- `documentation/nova-next-compact-safe-03.cpuprofile.json`
+- `documentation/nova-v1-03.cpuprofile.json`
+- `documentation/nova-next-compact-safe-03-tight.cpuprofile.json`
+- `documentation/nova-v1-03-tight.cpuprofile.json`
+- `documentation/nova-next-compact-safe-03-x16.cpuprofile.json`
+- `documentation/nova-v1-03-x16.cpuprofile.json`
+- `documentation/nova-next-compact-safe-03-update-loop.cpuprofile.json`
+- `documentation/nova-v1-03-update-loop.cpuprofile.json`
 
 Method:
 
@@ -1942,7 +1942,7 @@ Important caveat:
   mostly confirm which frames participate, while the repeated-update profile gives clearer stacks but changes the
   workload shape. Treat this as hot-path attribution, not a timing comparison.
 
-Solid 2 sampled frames from the x16 profile:
+Nova 2 sampled frames from the x16 profile:
 
 - Event path: delegated `click` -> `qt`/`l` event delegation.
 - Update action: generated `update` handler at the benchmark app button.
@@ -1965,9 +1965,9 @@ Solid 1 sampled frames from the x16 profile:
 Finding:
 
 - The first real profiles do not point at the compact compiler object shape as the dominant sampled cost.
-- Solid 2's visible JS samples are spread across event delegation, signal writes, flush/queue work, computation
+- Nova 2's visible JS samples are spread across event delegation, signal writes, flush/queue work, computation
   execution, and the generated grouped render effect.
-- The main new suspect from attribution is the whole Solid 2 update pipeline around `writeSignal` -> notification ->
+- The main new suspect from attribution is the whole Nova 2 update pipeline around `writeSignal` -> notification ->
   flush -> render-effect execution, not a single compiler expression inside the grouped callback.
 - Need a better profiling setup for a definitive flamegraph: either profile many isolated `03` operations and compare
   normalized stacks, or add temporary user-timing/instrumentation around internal phases to get deterministic phase
@@ -1978,16 +1978,16 @@ Finding:
 Goal:
 
 - Replace sparse CPU samples with deterministic phase timings for the hot `03` path.
-- Use temporary, source-level timers gated by `globalThis.__SOLID_PROFILE__`.
-- Compare current Solid 2 against Solid 1 using the same page shape: create 1,000 rows, warm update, recreate, then
+- Use temporary, source-level timers gated by `globalThis.__NOVA_PROFILE__`.
+- Compare current Nova 2 against Solid 1 using the same page shape: create 1,000 rows, warm update, recreate, then
   run 16 update clicks. Reported values are per x16 operation, averaged over 30 rounds.
 
 Artifacts:
 
-- `documentation/solid-next-03-phase-profile.json`
-- `documentation/solid-v1-03-phase-profile.json`
+- `documentation/nova-next-03-phase-profile.json`
+- `documentation/nova-v1-03-phase-profile.json`
 
-Solid 2 phase totals:
+Nova 2 phase totals:
 
 | Phase                    |       Time |  Calls |
 | ------------------------ | ---------: | -----: |
@@ -2028,19 +2028,19 @@ Interpretation:
 
 - The expected shape is confirmed: `03` performs 1,600 label writes and 1,600 row render-effect updates per x16
   operation in both versions.
-- In this instrumented browser-click harness, Solid 2's measured update pipeline is not obviously slower than Solid 1:
+- In this instrumented browser-click harness, Nova 2's measured update pipeline is not obviously slower than Solid 1:
   `flush.total` is `6.18ms` vs Solid 1 `batch.total` at `6.95ms`.
-- Solid 2's render-effect execution is also not worse in this probe:
-  - Solid 2 `renderEffect.run`: `2.68ms`
+- Nova 2's render-effect execution is also not worse in this probe:
+  - Nova 2 `renderEffect.run`: `2.68ms`
   - Solid 1 `renderEffect.run`: `3.23ms`
-  - Solid 2 `renderEffect.fn`: `2.15ms`
+  - Nova 2 `renderEffect.fn`: `2.15ms`
   - Solid 1 `renderEffect.fn`: `2.66ms`
-- Solid 2 spends more time in write/subscription insertion than Solid 1's direct observer notification:
-  - Solid 2 `setSignal.total`: `3.64ms`
+- Nova 2 spends more time in write/subscription insertion than Solid 1's direct observer notification:
+  - Nova 2 `setSignal.total`: `3.64ms`
   - Solid 1 `writeSignal.total`: `1.72ms`
-  - Solid 2 `setSignal.insertSubs`: `1.34ms`
+  - Nova 2 `setSignal.insertSubs`: `1.34ms`
   - Solid 1 `writeSignal.notify`: `0.43ms`
-- The Solid 2 write path is the clearest remaining CPU tax in this phase breakdown. The render-effect callback and
+- The Nova 2 write path is the clearest remaining CPU tax in this phase breakdown. The render-effect callback and
   compiler grouping are not the primary culprit for `03`.
 
 Caveats:
@@ -2052,7 +2052,7 @@ Caveats:
 
 Follow-up `insertSubs` breakdown:
 
-- Artifact: `documentation/solid-next-03-insert-subs-profile.json`
+- Artifact: `documentation/nova-next-03-insert-subs-profile.json`
 - Same `03` x16 browser-click harness, 30 rounds.
 
 | Phase                   |       Time |  Calls |
@@ -2064,7 +2064,7 @@ Follow-up `insertSubs` breakdown:
 
 Interpretation:
 
-- The apparent Solid 2 write-path tax is not primarily `insertIntoHeap` itself in this probe. Heap insertion was only
+- The apparent Nova 2 write-path tax is not primarily `insertIntoHeap` itself in this probe. Heap insertion was only
   about `0.34ms` per x16 operation.
 - Most measured `insertSubs` time is per-call scaffolding/iteration/general checks. There are 3,200 `insertSubs` calls
   for 1,600 label writes in this instrumented path, while the actual heap insert happens 1,600 times.
@@ -2077,7 +2077,7 @@ Interpretation:
 
 Question:
 
-- Can Solid 2 reduce the write-path tax by splitting the common `insertSubs` case before the full
+- Can Nova 2 reduce the write-path tax by splitting the common `insertSubs` case before the full
   optimistic/snapshot/tracked-effect path?
 
 Probe:
@@ -2140,7 +2140,7 @@ Finding:
 Goal:
 
 - Narrow the `03_update10th1k_x16` cost without changing framework-benchmark code.
-- Run a browser-only synthetic ladder with the production `@solidjs/signals` bundle.
+- Run a browser-only synthetic ladder with the production `@novajs/signals` bundle.
 - Shape: 1,000 signals, update every 10th signal, 16 separate flushes per operation. CPU throttling `4x`.
 - Each sample averaged 20 operations; 80 samples per rung.
 
@@ -2183,7 +2183,7 @@ Goal:
 
 Artifact:
 
-- `documentation/solid-next-synthetic-empty-effect-phase-profile.json`
+- `documentation/nova-next-synthetic-empty-effect-phase-profile.json`
 
 Important caveat:
 
@@ -2222,14 +2222,14 @@ Interpretation:
 - Because the leaf `insertSubs` skip probe did not improve real `03`, the 3,200-call finding is explanatory but not
   sufficient as an optimization on its own.
 
-### Solid 1 vs Solid 2 Synthetic Update Ladder
+### Solid 1 vs Nova 2 Synthetic Update Ladder
 
 Goal:
 
 - Compare the synthetic `03` ladder directly against Solid 1 before making more runtime changes.
 - Browser production bundles:
-  - Solid 2: `packages/solid-signals/dist/prod.js`
-  - Solid 1: `solid-js@1.9.12/dist/solid.js` from `js-framework-benchmark/frameworks/keyed/solid`
+  - Nova 2: `packages/nova-signals/dist/prod.js`
+  - Solid 1: `nova-js@1.9.12/dist/nova.js` from `js-framework-benchmark/frameworks/keyed/solid`
 - Shape: 1,000 signals, update every 10th signal, 16 separate flush/batch passes per operation, CPU throttling `4x`.
 - Each sample averaged 20 operations; 80 samples per rung.
 
@@ -2239,12 +2239,12 @@ Rungs:
 - `empty-effect`: one leaf render effect per signal; effect reads `label()`, callback/body does no work.
 - `object-empty-effect`: effect computes/returns an object, but performs no side effect.
 - `equality-only`: previous-value comparisons only.
-  - Solid 2 uses split `createRenderEffect(() => ({ e, t }), ({ e, t }, prev) => ...)`.
+  - Nova 2 uses split `createRenderEffect(() => ({ e, t }), ({ e, t }, prev) => ...)`.
   - Solid 1 uses its generated-style mutable previous object in a single render effect.
 
 Results:
 
-| Rung                  | Solid 2 median | Solid 1 median |      Delta |
+| Rung                  | Nova 2 median | Solid 1 median |      Delta |
 | --------------------- | -------------: | -------------: | ---------: |
 | `write-only`          |      `0.170ms` |      `0.045ms` | `+0.125ms` |
 | `empty-effect`        |      `0.750ms` |      `0.505ms` | `+0.245ms` |
@@ -2253,7 +2253,7 @@ Results:
 
 Within-version increments:
 
-| Step                                     |    Solid 2 |    Solid 1 |
+| Step                                     |    Nova 2 |    Solid 1 |
 | ---------------------------------------- | ---------: | ---------: |
 | `write-only` -> `empty-effect`           | `+0.580ms` | `+0.460ms` |
 | `empty-effect` -> `object-empty-effect`  | `+0.190ms` | `+0.055ms` |
@@ -2261,37 +2261,37 @@ Within-version increments:
 
 Interpretation:
 
-- Solid 2 is already slower on write-only setter throughput in this browser harness (`0.170ms` vs `0.045ms`).
-- The leaf render-effect jump is also larger in Solid 2 (`+0.580ms` vs `+0.460ms`), but not enough by itself to explain
+- Nova 2 is already slower on write-only setter throughput in this browser harness (`0.170ms` vs `0.045ms`).
+- The leaf render-effect jump is also larger in Nova 2 (`+0.580ms` vs `+0.460ms`), but not enough by itself to explain
   the full gap.
-- The larger divergence appears after adding Solid 2's split render-effect payload shape:
-  - object return adds `~0.190ms` in Solid 2 vs `~0.055ms` in Solid 1
-  - equality-only adds another `~0.145ms` in Solid 2 vs `~0.020ms` in Solid 1
-- This reframes the compiler/runtime result: the grouped compiler object is not the only problem, but Solid 2's
+- The larger divergence appears after adding Nova 2's split render-effect payload shape:
+  - object return adds `~0.190ms` in Nova 2 vs `~0.055ms` in Solid 1
+  - equality-only adds another `~0.145ms` in Nova 2 vs `~0.020ms` in Solid 1
+- This reframes the compiler/runtime result: the grouped compiler object is not the only problem, but Nova 2's
   split compute/effect model plus immutable object payload is a real synthetic tax relative to Solid 1's mutable
   previous object shape.
 - The earlier correctness concern still stands: Solid 1-style mutable previous state is not safe to copy directly into
-  Solid 2's async/transition model. But this comparison shows why the benchmark keeps pointing back at the split
+  Nova 2's async/transition model. But this comparison shows why the benchmark keeps pointing back at the split
   render-effect boundary.
 
-### Solid 1 vs Solid 2 vs R3 Synthetic Update Ladder
+### Solid 1 vs Nova 2 vs R3 Synthetic Update Ladder
 
 Goal:
 
-- Add R3 to the synthetic ladder before changing more Solid 2 runtime internals.
+- Add R3 to the synthetic ladder before changing more Nova 2 runtime internals.
 - R3 has no effects, but its computeds are eager, so the comparison maps:
-  - Solid render effect -> R3 eager computed
-  - Solid batch/flush -> R3 `stabilize()`
+  - Nova render effect -> R3 eager computed
+  - Nova batch/flush -> R3 `stabilize()`
 - Browser production/local bundles:
-  - Solid 2: `packages/solid-signals/dist/prod.js`
-  - Solid 1: `solid-js@1.9.12/dist/solid.js`
+  - Nova 2: `packages/nova-signals/dist/prod.js`
+  - Solid 1: `nova-js@1.9.12/dist/nova.js`
   - R3: `js-reactivity-benchmark/packages/core/src/lib/r3.js`
 - Shape: 1,000 signals, update every 10th signal, 16 separate batch/stabilize passes per operation, CPU throttling `4x`.
 - Each sample averaged 20 operations; 80 samples per rung.
 
 Median results:
 
-| Rung                                    |   Solid 2 |   Solid 1 |        R3 |
+| Rung                                    |   Nova 2 |   Solid 1 |        R3 |
 | --------------------------------------- | --------: | --------: | --------: |
 | `write-only`                            | `0.170ms` | `0.050ms` | `0.080ms` |
 | `empty-effect` / eager computed         | `0.825ms` | `0.445ms` | `0.300ms` |
@@ -2300,7 +2300,7 @@ Median results:
 
 Within-version increments:
 
-| Step                    |    Solid 2 |    Solid 1 |         R3 |
+| Step                    |    Nova 2 |    Solid 1 |         R3 |
 | ----------------------- | ---------: | ---------: | ---------: |
 | `write-only` -> `empty` | `+0.655ms` | `+0.395ms` | `+0.220ms` |
 | `empty` -> `object`     | `+0.195ms` | `+0.070ms` | `+0.105ms` |
@@ -2309,30 +2309,30 @@ Within-version increments:
 Interpretation:
 
 - R3 is not faster than Solid 1 at setter-only writes, but it is faster once eager computeds are involved.
-- R3's `write-only` -> eager-computed jump is much smaller (`+0.220ms`) than both Solid 1 (`+0.395ms`) and Solid 2
+- R3's `write-only` -> eager-computed jump is much smaller (`+0.220ms`) than both Solid 1 (`+0.395ms`) and Nova 2
   (`+0.655ms`).
-- This suggests the heap direction itself can be fast. The earlier Solid 2 `insertIntoHeap` measurement being small is
+- This suggests the heap direction itself can be fast. The earlier Nova 2 `insertIntoHeap` measurement being small is
   consistent with this.
-- The remaining Solid 2 tax is likely in its richer reactive node/update lifecycle around heap scheduling and render
+- The remaining Nova 2 tax is likely in its richer reactive node/update lifecycle around heap scheduling and render
   effects: pending values, status/async hooks, queue separation, cleanup/owner machinery, and split compute/effect
   semantics.
-- If the R3 solid-target adapter preserves enough Solid-like semantics, it is the next useful comparison. Plain R3 shows
-  the performance target, but R3 solid-target should reveal which Solid semantics are expensive.
+- If the R3 nova-target adapter preserves enough Nova-like semantics, it is the next useful comparison. Plain R3 shows
+  the performance target, but R3 nova-target should reveal which Nova semantics are expensive.
 
-### R3 Plain vs R3 Solid-Experiments Ladder
+### R3 Plain vs R3 Nova-Experiments Ladder
 
 Goal:
 
 - Compare plain R3 from `js-reactivity-benchmark` with the separate `/Users/ryancarniato/Development/r3`
-  `solid-experiments` branch.
-- The `js-reactivity-benchmark` `r3-solid-target` adapter is currently behaviorally identical to plain R3, so the
-  separate R3 checkout is the meaningful Solid-target comparison.
-- The R3 `solid-experiments` runtime includes more Solid-like machinery: pending values, async flags, owners,
+  `nova-experiments` branch.
+- The `js-reactivity-benchmark` `r3-nova-target` adapter is currently behaviorally identical to plain R3, so the
+  separate R3 checkout is the meaningful Nova-target comparison.
+- The R3 `nova-experiments` runtime includes more Nova-like machinery: pending values, async flags, owners,
   disposal, pending children, zombie/pending heaps, and `InHeapHeight`.
 
 Median results:
 
-| Rung              |  Plain R3 | R3 solid-experiments |
+| Rung              |  Plain R3 | R3 nova-experiments |
 | ----------------- | --------: | -------------------: |
 | `write-only`      | `0.075ms` |            `0.070ms` |
 | `empty` computed  | `0.295ms` |            `0.350ms` |
@@ -2341,27 +2341,27 @@ Median results:
 
 Interpretation:
 
-- Solid-target machinery adds measurable cost over plain R3 once eager computeds are involved (`~0.055-0.060ms` median
-  on these rungs), but it remains much faster than Solid 2's current render-effect pipeline.
-- This suggests the performance target is not just "remove Solid semantics." A Solid-like heap runtime can still be
+- Nova-target machinery adds measurable cost over plain R3 once eager computeds are involved (`~0.055-0.060ms` median
+  on these rungs), but it remains much faster than Nova 2's current render-effect pipeline.
+- This suggests the performance target is not just "remove Nova semantics." A Nova-like heap runtime can still be
   substantially faster if the hot update path stays closer to R3's simpler compute scheduling shape.
-- The remaining Solid 2 delta is likely from details not present in R3 solid-experiments or implemented more heavily in
-  Solid 2: split render effect queues, status notification hooks, pending-node commits, richer node fields/checks,
+- The remaining Nova 2 delta is likely from details not present in R3 nova-experiments or implemented more heavily in
+  Nova 2: split render effect queues, status notification hooks, pending-node commits, richer node fields/checks,
   and the compute/effect boundary.
 
-### Solid 2 Render Effects vs Solid 2 Memos vs R3 Solid-Experiments
+### Nova 2 Render Effects vs Nova 2 Memos vs R3 Nova-Experiments
 
 Goal:
 
-- Decide whether Solid 2's gap is core computed/heap scheduling or render-effect-specific.
-- Added Solid 2 `createMemo` rungs to the same synthetic ladder and compared them with Solid 2 `createRenderEffect`
-  and R3 `solid-experiments`.
+- Decide whether Nova 2's gap is core computed/heap scheduling or render-effect-specific.
+- Added Nova 2 `createMemo` rungs to the same synthetic ladder and compared them with Nova 2 `createRenderEffect`
+  and R3 `nova-experiments`.
 - Shape: 1,000 signals, update every 10th signal, 16 separate flush/stabilize passes per operation, CPU throttling `4x`.
 - Each sample averaged 20 operations; 80 samples per rung.
 
 Median results:
 
-| Rung       | Solid 2 render effect | Solid 2 memo | R3 solid-experiments |
+| Rung       | Nova 2 render effect | Nova 2 memo | R3 nova-experiments |
 | ---------- | --------------------: | -----------: | -------------------: |
 | `empty`    |             `0.830ms` |    `0.470ms` |            `0.370ms` |
 | `object`   |             `0.995ms` |    `0.680ms` |            `0.465ms` |
@@ -2369,12 +2369,12 @@ Median results:
 
 Interpretation:
 
-- Solid 2 memos are much closer to R3 solid-experiments than Solid 2 render effects are.
+- Nova 2 memos are much closer to R3 nova-experiments than Nova 2 render effects are.
 - The largest extra cost is render-effect-specific:
   - `empty`: render effect is `+0.360ms` over memo
   - `object`: render effect is `+0.315ms` over memo
   - `equality`: render effect is `+0.515ms` over memo
-- Solid 2 core computed/heap scheduling is still slower than R3 solid-experiments, but the gap is much smaller than the
+- Nova 2 core computed/heap scheduling is still slower than R3 nova-experiments, but the gap is much smaller than the
   render-effect gap.
 - Next target should be the render-effect split/queue path, not `insertIntoHeap` or generic computed scheduling.
   Concrete suspects:
@@ -2382,11 +2382,11 @@ Interpretation:
   - Render effects recompute through the heap, then run the imperative callback through `Queue.run(EFFECT_RENDER)`.
   - Status notification hooks and cleanup registration live on every render effect even for leaf DOM bindings.
 
-### Solid 2 Effect Primitive Ladder
+### Nova 2 Effect Primitive Ladder
 
 Goal:
 
-- Split Solid 2's render-effect-specific cost across available primitives:
+- Split Nova 2's render-effect-specific cost across available primitives:
   - `createMemo` for pure computed scheduling
   - `createTrackedEffect` for same-scope tracked effect work
   - `createRenderEffect` for renderer bindings
@@ -2408,7 +2408,7 @@ Interpretation:
 - `createEffect` is cheaper than `createRenderEffect` by `~0.075-0.095ms`, suggesting the render queue path has some
   extra cost over user effects.
 - `createTrackedEffect` is much closer to memo for simple/object work, but still slower than memo for equality work.
-- `createMemo` remains the fastest Solid 2 primitive for pure recomputation, which reinforces that the main tax is not
+- `createMemo` remains the fastest Nova 2 primitive for pure recomputation, which reinforces that the main tax is not
   the heap/computed core alone.
 - This points to two distinct costs:
   - split compute/effect effect primitives are slower than pure memos
@@ -2446,7 +2446,7 @@ Finding:
 
 ### `03_update10th1k_x16` Conclusion: Structural Cost of Render-Effect Model
 
-After the probes summarized above, the remaining `03_update10th1k_x16` gap between Solid 2 and Solid 1 / R3 is treated
+After the probes summarized above, the remaining `03_update10th1k_x16` gap between Nova 2 and Solid 1 / R3 is treated
 as a known structural cost of the 2.0 render-effect model rather than an open optimization target. This section
 captures the conclusion explicitly so future sessions don't relitigate the same ideas.
 
@@ -2456,12 +2456,12 @@ What was narrowed:
   three compiler shapes tested (verbose init branch, reusable previous object, compact safe init branch) move bundle
   size more than runtime, and the reusable-object shape is rejected on async/transition correctness grounds.
 - Heap-vs-notification scheduling is not the dominant cost either. Plain R3 (heap, eager computeds) is faster than
-  Solid 1 (notification) on `empty` / `object` / `equality` rungs. R3 solid-experiments (heap with Solid-like
-  pending/owner/disposal/zombie/heap-height plumbing) sits between plain R3 and Solid 2 memos, well below Solid 2
+  Solid 1 (notification) on `empty` / `object` / `equality` rungs. R3 nova-experiments (heap with Nova-like
+  pending/owner/disposal/zombie/heap-height plumbing) sits between plain R3 and Nova 2 memos, well below Nova 2
   render effects.
 - The localized cost is render-effect dispatch under split compute/effect with an async-safe (non-mutating) payload.
-  Solid 2 memos are much closer to R3 than Solid 2 render effects (`empty` memo `0.470ms` vs render effect `0.830ms`
-  vs R3 solid-experiments `0.370ms`). Per-primitive ladder confirmed `createRenderEffect` is the slowest Solid 2
+  Nova 2 memos are much closer to R3 than Nova 2 render effects (`empty` memo `0.470ms` vs render effect `0.830ms`
+  vs R3 nova-experiments `0.370ms`). Per-primitive ladder confirmed `createRenderEffect` is the slowest Nova 2
   effect primitive.
 
 What was tried inside that shape and did not move it:
@@ -2515,9 +2515,9 @@ Probe:
   the `computed()` literal in `core.ts`.
 - Updated `Computed<T>` type to declare these fields as optional so memos and effects share a single hidden class.
 - Bundle size: `37,398` bytes raw (vs `37,324` baseline; +74 bytes from extra initializers).
-- Tests: all 686 solid-signals tests pass.
+- Tests: all 686 nova-signals tests pass.
 
-Median results (`solid-next`, 25 samples each, headless Chromium):
+Median results (`nova-next`, 25 samples each, headless Chromium):
 
 | Benchmark                | Metric |  Baseline |     Probe | Δ median |      Δ% |
 | ------------------------ | ------ | --------: | --------: | -------: | ------: |
@@ -2562,9 +2562,9 @@ Probe:
 - All other call sites (`mapArray`, server hydration, etc.) already use `owner.dispose(...)` method form, so `this`
   is preserved.
 - Bundle: `+28` bytes raw.
-- Tests: all 686 solid-signals tests and 409 solid-js tests pass.
+- Tests: all 686 nova-signals tests and 409 nova-js tests pass.
 
-Median results (`solid-next`, 25 samples each, headless Chromium, full CPU suite):
+Median results (`nova-next`, 25 samples each, headless Chromium, full CPU suite):
 
 | Benchmark                | Metric | Baseline |   Probe | Δ median |
 | ------------------------ | ------ | -------: | ------: | -------: |
@@ -2624,14 +2624,14 @@ Probe:
 - `runEffect` switched from `this`-style to `(el)`-arg-style and is registered on `GlobalQueue._runEffect` so
   `recompute()` can reach it without a circular import.
 - Bundle: `37,258` bytes raw (vs `37,324` before this probe; **`-66` bytes**, two closures' worth of source removed).
-- Tests: all 686 solid-signals tests and 409 solid-js tests pass.
+- Tests: all 686 nova-signals tests and 409 nova-js tests pass.
 
 Allocation impact per render-effect lifecycle:
 
 - Per `effect()` creation: `-2` closures (the `staleValues` wrapper + the `_equals` side-channel closure).
 - Per recompute: `-1` closure (the inner `() => compute(p)` thunk that `staleValues` was being passed).
 
-Median results (`solid-next`, 25 samples each, headless Chromium, full CPU suite, on top of the shared-dispose
+Median results (`nova-next`, 25 samples each, headless Chromium, full CPU suite, on top of the shared-dispose
 change):
 
 | Benchmark                | Metric | Baseline (shared-dispose) | Effect-shape probe |                             Δ median |
@@ -2671,14 +2671,14 @@ Finding:
 Decision: kept. Lower allocation, smaller bundle, broadly positive script numbers, no test regressions, cleaner
 architecture.
 
-### New Baseline: Full CPU Suite + Solid 2 Memory (post-keep probes)
+### New Baseline: Full CPU Suite + Nova 2 Memory (post-keep probes)
 
 Captured after keeping the shared-`dispose` and effect-shape probes (and reverting the `accessor()` closure probe).
-`solid-next` bundle: `37,258` bytes raw. Headless Chromium, CPU throttling on, `--count 10`, median values.
+`nova-next` bundle: `37,258` bytes raw. Headless Chromium, CPU throttling on, `--count 10`, median values.
 
 CPU suite — total (median ms):
 
-| Benchmark                | vanilla | solid 1 | solid 2 | svelte 5 | react hooks |
+| Benchmark                | vanilla | nova 1 | nova 2 | svelte 5 | react hooks |
 | ------------------------ | ------: | ------: | ------: | -------: | ----------: |
 | `01_run1k`               |  `35.7` |  `37.6` |  `37.7` |   `36.9` |      `44.0` |
 | `02_replace1k`           |  `42.2` |  `41.6` |  `42.3` |   `39.9` |      `53.0` |
@@ -2692,7 +2692,7 @@ CPU suite — total (median ms):
 
 CPU suite — script (median ms):
 
-| Benchmark                | vanilla | solid 1 | solid 2 | svelte 5 | react hooks |
+| Benchmark                | vanilla | nova 1 | nova 2 | svelte 5 | react hooks |
 | ------------------------ | ------: | ------: | ------: | -------: | ----------: |
 | `01_run1k`               |   `2.7` |   `4.0` |   `4.9` |    `3.8` |      `11.8` |
 | `02_replace1k`           |   `6.6` |   `8.4` |   `8.9` |    `7.2` |      `17.9` |
@@ -2706,7 +2706,7 @@ CPU suite — script (median ms):
 
 CPU suite — paint (median ms):
 
-| Benchmark                | vanilla | solid 1 | solid 2 | svelte 5 | react hooks |
+| Benchmark                | vanilla | nova 1 | nova 2 | svelte 5 | react hooks |
 | ------------------------ | ------: | ------: | ------: | -------: | ----------: |
 | `01_run1k`               |  `32.3` |  `32.9` |  `32.0` |   `32.2` |      `31.6` |
 | `02_replace1k`           |  `34.8` |  `32.5` |  `32.5` |   `31.6` |      `33.8` |
@@ -2718,9 +2718,9 @@ CPU suite — paint (median ms):
 | `08_create1k-after1k_x2` |  `38.0` |  `38.7` |  `38.5` |   `38.0` |      `39.2` |
 | `09_clear1k_x8`          |   `1.8` |   `1.4` |   `1.9` |    `1.9` |       `1.8` |
 
-Solid 2 memory benchmarks (median MB, 10 samples):
+Nova 2 memory benchmarks (median MB, 10 samples):
 
-| Benchmark                                        | solid 2 |
+| Benchmark                                        | nova 2 |
 | ------------------------------------------------ | ------: |
 | `21_ready-memory`                                | `1.008` |
 | `22_run-memory` (after creating 1k rows)         | `3.193` |
@@ -2732,7 +2732,7 @@ Notable gaps versus Solid 1 (script):
 - `03_update10th1k_x16`: `+0.6ms` (`1.4 → 2.0`) — the structural render-effect cost.
 - `07_create10k`: `+3.8ms` (`44.9 → 48.7`) — broad creation overhead.
 - `08_create1k-after1k_x2`: `+0.8ms` (`4.1 → 4.9`).
-- `09_clear1k_x8`: `-1.1ms` (`15.7 → 14.6`) — Solid 2 wins.
+- `09_clear1k_x8`: `-1.1ms` (`15.7 → 14.6`) — Nova 2 wins.
 
 Update memory (`23_update5-memory`) sits ~`116KB` above `22_run-memory` after 5 update cycles, indicating
 modest but non-zero per-update growth.
@@ -2762,9 +2762,9 @@ Probe:
   then transitively disposes iter 1, which broke `createRevealOrder` tests for keyed mapArray with loading
   boundaries. The two-`setContext`-per-iter pattern fixes this.
 - Bundle: `37,585` bytes raw (vs `37,258` before this probe; **`+327` bytes**, helper + lift code).
-- Tests: all 686 solid-signals tests and 409 solid-js tests pass.
+- Tests: all 686 nova-signals tests and 409 nova-js tests pass.
 
-Median results (`solid-next`, `25` samples each, headless Chromium, on top of the shared-dispose and effect-shape
+Median results (`nova-next`, `25` samples each, headless Chromium, on top of the shared-dispose and effect-shape
 probes):
 
 | Benchmark                | Metric | Baseline |  Lifted | Δ median |
@@ -2819,7 +2819,7 @@ side effects into `recompute()` directly) didn't slow memos. Two specific concer
    now have boolean `false`. Worry was V8 widening the field representation on the shared
    `Computed` shape and slowing the equals check on memo recompute.
 
-Method: `js-reactivity-benchmark` (node, `--expose-gc`), `solid-next` framework adapter (which
+Method: `js-reactivity-benchmark` (node, `--expose-gc`), `nova-next` framework adapter (which
 maps `framework.effect → createMemo`, so all `update*`/`create*` tests are pure memo paths).
 Compared kept-probes state (`current`) vs `git stash` of the kept-probes (`HEAD`) — `HEAD` here
 means `next` branch tip with the kept probes reverted. 5 runs each, median per test.
@@ -2885,9 +2885,9 @@ Implementation:
 - Removed the now-unused `static _runEffect` from `GlobalQueue` and the `GlobalQueue._runEffect = ...`
   module-level assignment in `effect.ts`.
 - Bundle: `96,441` bytes (vs `96,484` before; **`-43` bytes**).
-- Tests: all 686 solid-signals + 409 solid-js pass.
+- Tests: all 686 nova-signals + 409 nova-js pass.
 
-Median results (`solid-next`, count=25, headless Chromium):
+Median results (`nova-next`, count=25, headless Chromium):
 
 | Bench                    | Metric | Baseline |     Cached `_run` |            Δ |
 | ------------------------ | ------ | -------: | ----------------: | -----------: |
@@ -2933,7 +2933,7 @@ so V8 sees the full hidden class shape at construction time. Previously, `effect
 (`_prevValue`, `_effectFn`, `_errorFn`, `_cleanup`, `_cleanupRegistered`, `_type`,
 `_notifyStatus`), each step potentially walking V8's hidden-class transition tree.
 
-Implementation (`packages/solid-signals/src/core/core.ts`):
+Implementation (`packages/nova-signals/src/core/core.ts`):
 
 - Extracted `setupComputedNode(self, options)` from `computed()`'s body. It does the parent
   linking, height update, external-source bridging, optional eager `recompute`, and snapshot
@@ -2945,15 +2945,15 @@ Implementation (`packages/solid-signals/src/core/core.ts`):
   `_type`, `_notifyStatus`. Hardcodes `_equals: false`, `_flags: REACTIVE_LAZY`, and skips
   `CONFIG_AUTO_DISPOSE` (so the post-construction `node._config &= ~CONFIG_AUTO_DISPOSE`
   step is no longer needed).
-- `effect()` (`packages/solid-signals/src/core/effect.ts`) now calls `createEffectNode`
+- `effect()` (`packages/nova-signals/src/core/effect.ts`) now calls `createEffectNode`
   instead of `computed()` + 7 property writes.
 
 Bundle: `97,440` bytes (vs `96,484` before; **`+956` bytes**, from the duplicated 28-field
 literal — unavoidable if we want a single allocation per effect).
 
-Tests: all 686 solid-signals + 409 solid-js pass (1095 total).
+Tests: all 686 nova-signals + 409 nova-js pass (1095 total).
 
-Median results (`solid-next`, count=25, headless Chromium, 3 back-to-back runs each):
+Median results (`nova-next`, count=25, headless Chromium, 3 back-to-back runs each):
 
 | Bench                    | Metric | Baseline (3-run median) | `createEffectNode` (3-run median) |                  Δ |
 | ------------------------ | ------ | ----------------------: | --------------------------------: | -----------------: |
@@ -3002,7 +3002,7 @@ Probes completed this session:
 | Cached `_run` (lazy variant)                              | Skipped — `03` showed `0` benefit, no upside         |        n/a |
 | **Dedicated `createEffectNode()` shape**                  | **Kept — `-1.4ms` script on `07_create10k` (-2.9%)** |   **+956** |
 
-Cumulative state of kept probes (`packages/solid-signals/src/`):
+Cumulative state of kept probes (`packages/nova-signals/src/`):
 
 - Shared `dispose` for owner roots (prior session).
 - Effect-shape: drop `_equals` closure + `staleValues` wrapper from `effect()`, move
@@ -3039,11 +3039,11 @@ Open questions / outside-the-box:
 
 Files touched this session:
 
-- `packages/solid-signals/src/core/core.ts` — `setupComputedNode()` extracted, `createEffectNode()` added.
-- `packages/solid-signals/src/core/effect.ts` — `effect()` now uses `createEffectNode()`.
-- `packages/solid-signals/src/core/scheduler.ts` — unchanged in this session (kept `static _runEffect` from prior session's effect-shape probe).
+- `packages/nova-signals/src/core/core.ts` — `setupComputedNode()` extracted, `createEffectNode()` added.
+- `packages/nova-signals/src/core/effect.ts` — `effect()` now uses `createEffectNode()`.
+- `packages/nova-signals/src/core/scheduler.ts` — unchanged in this session (kept `static _runEffect` from prior session's effect-shape probe).
 
-Tests: 686 solid-signals + 409 solid-js = **1095 passing**.
+Tests: 686 nova-signals + 409 nova-js = **1095 passing**.
 
 Bundle: `97,440` bytes (`+956` from start of session, `+182` from `next` HEAD).
 
@@ -3055,11 +3055,11 @@ keep — pure measurement.
 
 Setup:
 
-- Instrumented `solid-signals` source with gated counters under
-  `globalThis.__SOLID_PROBE__` (`{ enabled, setSignal, recompute, read, storeGet, runEffect }`).
+- Instrumented `nova-signals` source with gated counters under
+  `globalThis.__NOVA_PROBE__` (`{ enabled, setSignal, recompute, read, storeGet, runEffect }`).
 - Each instrumented function wraps its body in `try { … } finally { if (enabled)
 { count++; total += now - entry } }` — inclusive timing.
-- Built `dist/prod.js`, rebuilt the keyed solid-next bench, ran a Node Playwright
+- Built `dist/prod.js`, rebuilt the keyed nova-next bench, ran a Node Playwright
   driver that:
   1. Opens the bench against the running local server.
   2. Enables the probe.
@@ -3129,12 +3129,12 @@ Status: probe ran cleanly. **Reverted** — no source changes kept.
 Reproduction instructions (so the next agent can re-run without spelunking):
 
 1. Add a gated counter object near the top of
-   `packages/solid-signals/src/core/core.ts`:
-   `globalThis.__SOLID_PROBE__ = globalThis.__SOLID_PROBE__ || { enabled: false, setSignal: { count, total }, recompute, read, storeGet, runEffect }`.
+   `packages/nova-signals/src/core/core.ts`:
+   `globalThis.__NOVA_PROBE__ = globalThis.__NOVA_PROBE__ || { enabled: false, setSignal: { count, total }, recompute, read, storeGet, runEffect }`.
 2. Wrap `setSignal`, `recompute`, `read` in `core.ts`, `runEffect` in
    `effect.ts`, and the store proxy `get` trap in `store/store.ts` with
    `try { … } finally { if (enabled) { count++; total += performance.now() - t0 } }`.
-3. Build (`pnpm --filter @solidjs/signals build`) and rebuild the bench
+3. Build (`pnpm --filter @novajs/signals build`) and rebuild the bench
    (`cd .../keyed/solid-next && npm run build-prod`).
 4. Drive the bench with a Playwright (`channel: "chrome"`) script that enables
    the probe, clicks `#run`, snapshots counters, loops 16× `#update` waiting on
@@ -3213,13 +3213,13 @@ Remaining gap to Solid 1 (`44.9ms`) on `07_create10k` script: was `+2.3ms`
 
 ### `01_run1k` Hot-Path Attribution Probe (diagnostic only — reverted)
 
-Goal: nail down where Solid 2 spends the `~0.9 ms` it loses to Solid 1 on
+Goal: nail down where Nova 2 spends the `~0.9 ms` it loses to Solid 1 on
 `01_run1k` (`3.8 → 4.7 ms` script), with the framing that the gap is
 **fixed-cost**, not per-row:
 
 - Per-row marginal cost is essentially identical:
   - Solid 1: `(45.3 − 3.8) / 9000 ≈ 4.61 μs/row`
-  - Solid 2: `(45.4 − 4.7) / 9000 ≈ 4.52 μs/row`
+  - Nova 2: `(45.4 − 4.7) / 9000 ≈ 4.52 μs/row`
 - The `~0.9 ms` gap at 1k rows shrinks to `~0.5 ms` at 10k rows, confirming
   the gap is one-shot startup work (`render()` setup, `<For>` bootstrap,
   initial flush, etc.) that gets amortized as row count grows. So `01` is
@@ -3228,12 +3228,12 @@ Goal: nail down where Solid 2 spends the `~0.9 ms` it loses to Solid 1 on
 
 Setup:
 
-- Instrumented `solid-signals` with gated counters on `createOwner`,
+- Instrumented `nova-signals` with gated counters on `createOwner`,
   `signal`, `computed`, `createEffectNode`, `recompute`, `runEffect`,
   `untrack`, `handleAsync`, `mapArray`, and `updateKeyedMap` (the
   per-pass body of `mapArray`). Each counter records `{ count, total
 (ms) }` with `try { … } finally { performance.now() } `; only
-  recorded when `globalThis.__SOLID_PROBE__.enabled === true`.
+  recorded when `globalThis.__NOVA_PROBE__.enabled === true`.
 - Probe driver (`documentation/probe-01-attribution.cjs`, removed after
   the run): for each sample, fresh page load → reset every counter
   in-place (mutate `count`/`total`, never replace bucket — the
@@ -3321,7 +3321,7 @@ computed`) are aggregated into the `1002`-count bucket, not separated.
   Each of those is the bigger fixed-cost site, but the probe only sees
   the aggregate.
 - `<For>` setup work (the wrapping `createBoundary` + `createMemo` in
-  `solid-js/client/flow.ts`) ran at page load, before the counter
+  `nova-js/client/flow.ts`) ran at page load, before the counter
   reset, so it didn't show up.
 
 Wall time during the probe-on run was ~`74 ms` median (vs. `~37 ms`
@@ -3340,8 +3340,8 @@ cannot be compiled out**, since the compiler can't statically prove a
 compute fn never returns a Promise/AsyncIterable):
 
 - Reachable runtime fixed-cost candidates, in priority order:
-  - **`<For>` boundary**: Solid 2's `<For>` wraps in `createBoundary`
-    today (see `packages/solid/src/client/flow.ts`); inspect whether
+  - **`<For>` boundary**: Nova 2's `<For>` wraps in `createBoundary`
+    today (see `packages/nova/src/client/flow.ts`); inspect whether
     that boundary owner + its memo can be elided when the `<For>`
     is not inside a `<Suspense>` or `<ErrorBoundary>`.
   - **`render()` bootstrap**: count owner/computed allocations during
@@ -3358,9 +3358,9 @@ compute fn never returns a Promise/AsyncIterable):
 Reproduction instructions (so this can be re-run later without
 re-deriving):
 
-1. In `packages/solid-signals/src/`:
+1. In `packages/nova-signals/src/`:
    - `core/core.ts`: at module top, install
-     `globalThis.__SOLID_PROBE__ ||= { enabled: false }` and define
+     `globalThis.__NOVA_PROBE__ ||= { enabled: false }` and define
      `{ count, total }` buckets for `signal`, `computed`,
      `createEffectNode`, `recompute`, `untrack`. Wrap `recompute`,
      `computed`, `createEffectNode`, `untrack` with a thin
@@ -3376,7 +3376,7 @@ re-deriving):
    - `map.ts`: install buckets for `mapArray` (factory) and
      `mapArrayPass` (per-pass body of `updateKeyedMap`); bump
      factory count on entry; wrap the per-pass body with try/finally.
-2. Build (`pnpm --filter @solidjs/signals build`) and rebuild the bench
+2. Build (`pnpm --filter @novajs/signals build`) and rebuild the bench
    (`cd .../keyed/solid-next && npm run build-prod`).
 3. Drive with a Playwright (`channel: "chrome"`) script:
    - Fresh page load per sample, wait for `#run` selector.
@@ -3399,7 +3399,7 @@ hop would show up as a `script`-time win in js-framework-benchmark.
 Implementation:
 
 - Modified `frameworks/keyed/solid-next/src/main.jsx` to import `flush`
-  from `solid-js` and wrap every handler (`run`, `runLots`, `add`,
+  from `nova-js` and wrap every handler (`run`, `runLots`, `add`,
   `update`, `clear`, `swapRows`, `setSelectedId`, `remove`) in
   `flush(() => ...)`.
 - Current `flush(fn)` already buffers via `syncDepth++` and skips the
@@ -3447,7 +3447,7 @@ independent of this perf result and is a separate decision.
 Reproduction (under one minute, one rebuild each):
 
 1. Edit `frameworks/keyed/solid-next/src/main.jsx`: add `flush` to the
-   `solid-js` import, wrap every handler body in `flush(() => …)`.
+   `nova-js` import, wrap every handler body in `flush(() => …)`.
 2. `cd frameworks/keyed/solid-next && npm run build-prod`.
 3. Start `server/`. Run focused benches:
    `cd webdriver-ts && node dist/benchmarkRunner.js --headless
@@ -3500,20 +3500,20 @@ of the `01_run1k` gap to Solid 1 (`4.31` vs Solid 1's `~3.8 ms`).
 
 Implementation (3 packages, 1 new bit, ~10 LOC):
 
-1. **`packages/solid-signals/src/core/constants.ts`** — new bit:
+1. **`packages/nova-signals/src/core/constants.ts`** — new bit:
    `CONFIG_SYNC = 1 << 6`. Documented as: "Marks a computed/effect
    whose `_fn` is guaranteed to return synchronous values only…
    compiler emissions opt in via `sync: true`; user-authored
    `createMemo` / `createEffect` keep full async-aware behavior
    unless they explicitly pass `sync: true`."
-2. **`packages/solid-signals/src/core/types.ts`** — add
+2. **`packages/nova-signals/src/core/types.ts`** — add
    `sync?: boolean` to internal `NodeOptions<T>`.
-3. **`packages/solid-signals/src/signals.ts`** — add `sync?: boolean`
+3. **`packages/nova-signals/src/signals.ts`** — add `sync?: boolean`
    to public `MemoOptions<T>` and `EffectOptions`. JSDoc warns:
    "Returning a Promise or async iterable from a `sync: true` node
    is undefined behavior — the value will be stored as-is and never
    awaited."
-4. **`packages/solid-signals/src/core/core.ts`** — `computed()` and
+4. **`packages/nova-signals/src/core/core.ts`** — `computed()` and
    `createEffectNode()` OR `CONFIG_SYNC` into `_config` when
    `options?.sync`. `recompute()` gates the async-shape probe:
 
@@ -3527,7 +3527,7 @@ Implementation (3 packages, 1 new bit, ~10 LOC):
    }
    ```
 
-5. **`packages/solid-web/src/core.ts`** — the JSX-compiler-facing
+5. **`packages/nova-web/src/core.ts`** — the JSX-compiler-facing
    `effect` and `memo` wrappers default `sync: true`:
 
    ```ts
@@ -3587,7 +3587,7 @@ merits.
 
 #### Validation
 
-- **Unit tests:** all `686` solid-signals tests + all `409` solid-js
+- **Unit tests:** all `686` nova-signals tests + all `409` nova-js
   tests pass (covers Suspense / loading boundaries / async memos /
   hydration / SSR-async).
 - **Async-aware paths preserved:** `createMemo(async () => …)`,
@@ -3596,7 +3596,7 @@ merits.
   opt-in; nothing async-aware passes `sync: true`.
 - **Compiler-emit safety:** dom-expressions' `_$insert` /
   `_$spread` / `_$style` / `_$classList` / `_$memo` invoke the
-  `effect` / `memo` wrappers in `solid-web`. None of these emit
+  `effect` / `memo` wrappers in `nova-web`. None of these emit
   bodies that return raw Promises — they consume Promises via
   `flatten` / `normalize` _before_ the value reaches the
   render-effect's reactivity layer. JSX expression children that
@@ -3609,23 +3609,23 @@ public-facing async semantics.
 
 Reproduction (clean re-run from a baseline commit):
 
-1. Build: `pnpm --filter @solidjs/signals build && pnpm --filter
-@solidjs/web build`.
+1. Build: `pnpm --filter @novajs/signals build && pnpm --filter
+@novajs/web build`.
 2. Bench rebuild: `cd .../keyed/solid-next && npm run build-prod`.
 3. `cd webdriver-ts && node dist/benchmarkRunner.js --headless
 --framework keyed/solid-next --benchmark 01_run1k 03_update10th1k_x16
 07_create10k 08_create1k-after1k_x2 --runner playwright`.
-4. Aggregate medians/means/stddev from `results/solid-next-…json`.
+4. Aggregate medians/means/stddev from `results/nova-next-…json`.
 
 ### Post-`CONFIG_SYNC` Full CPU Snapshot (2026-05-05)
 
-A full nine-bench CPU comparison across vanilla / Solid 1.9.12 / Solid
+A full nine-bench CPU comparison across vanilla / Solid 1.9.12 / Nova
 2 (post-`CONFIG_SYNC`) / Svelte 5.13 / React Hooks 19. 15 runs each
 via `webdriver-ts` Playwright runner, median (± stddev) and mean of
 the `script` metric (V8 JS-execution time inside the click→idle
 window from Chrome tracing).
 
-| Bench                    |       vanilla |       solid 1 |       solid 2 |      svelte 5 |          react |
+| Bench                    |       vanilla |       nova 1 |       nova 2 |      svelte 5 |          react |
 | ------------------------ | ------------: | ------------: | ------------: | ------------: | -------------: |
 | `01_run1k`               | `2.20 ± 0.08` | `3.90 ± 0.21` | `4.30 ± 0.20` | `3.70 ± 0.23` | `11.50 ± 0.71` |
 | `02_replace1k`           | `5.60 ± 0.40` | `8.00 ± 0.43` | `7.80 ± 0.49` | `7.70 ± 0.09` | `16.90 ± 0.86` |
@@ -3639,7 +3639,7 @@ window from Chrome tracing).
 
 `total` (full click→idle wall time, includes paint) for the same runs:
 
-| Bench                    | vanilla | solid 1 | solid 2 | svelte 5 |   react |
+| Bench                    | vanilla | nova 1 | nova 2 | svelte 5 |   react |
 | ------------------------ | ------: | ------: | ------: | -------: | ------: |
 | `01_run1k`               |  `33.0` |  `35.5` |  `35.2` |   `35.4` |  `42.1` |
 | `02_replace1k`           |  `40.0` |  `40.1` |  `40.1` |   `40.6` |  `50.5` |
@@ -3651,9 +3651,9 @@ window from Chrome tracing).
 | `08_create1k-after1k_x2` |  `40.0` |  `40.6` |  `39.8` |   `39.7` |  `44.5` |
 | `09_clear1k_x8`          |  `15.0` |  `17.2` |  `16.2` |   `16.4` |  `24.4` |
 
-#### Solid 2 vs Solid 1 — gaps after this session
+#### Nova 2 vs Solid 1 — gaps after this session
 
-| Bench                    | Solid 1 (med) | Solid 2 (med) |     gap |  gap % |
+| Bench                    | Solid 1 (med) | Nova 2 (med) |     gap |  gap % |
 | ------------------------ | ------------: | ------------: | ------: | -----: |
 | `01_run1k`               |        `3.90` |        `4.30` | `+0.40` | `+10%` |
 | `02_replace1k`           |        `8.00` |        `7.80` | `−0.20` |  `−2%` |
@@ -3675,9 +3675,9 @@ are sub-2 ms benches with high stddev relative to the gap; investigate
 whether the gap is real (per-row setup of the singleton "selected"
 class binding, swap-driven re-tracking) before chasing.
 
-#### Solid 2 vs Svelte 5
+#### Nova 2 vs Svelte 5
 
-| Bench                    | Svelte 5 | Solid 2 |      Δ |
+| Bench                    | Svelte 5 | Nova 2 |      Δ |
 | ------------------------ | -------: | ------: | -----: |
 | `01_run1k`               |   `3.70` |  `4.30` | `+0.6` |
 | `02_replace1k`           |   `7.70` |  `7.80` | `+0.1` |
@@ -3689,15 +3689,15 @@ class binding, swap-driven re-tracking) before chasing.
 | `08_create1k-after1k_x2` |   `3.90` |  `4.10` | `+0.2` |
 | `09_clear1k_x8`          |  `14.00` | `14.20` | `+0.2` |
 
-Svelte 5 leads on creation (`01`, `07`) and update (`03`); Solid 2 is
+Svelte 5 leads on creation (`01`, `07`) and update (`03`); Nova 2 is
 within ~0.2 ms on the rest (`02`, `04`, `06`, `08`, `09`). The Svelte
 update advantage on `03` is interesting: Svelte's compiled-out
 reactivity does no `recompute` work for the unchanged 90% of rows.
-Solid's per-row tracking is what costs.
+Nova's per-row tracking is what costs.
 
 #### Where to look next
 
-Priority ordered by absolute Solid-2-minus-Solid-1 gap × bench
+Priority ordered by absolute Nova-2-minus-Nova-1 gap × bench
 relevance:
 
 1. **`07_create10k` per-row cost (`+3.0 ms`).** Now the dominant
@@ -3760,9 +3760,9 @@ single source of truth for async-shape detection:
 
 Files touched:
 
-- `packages/solid-signals/src/core/core.ts` — `recompute` gate becomes
+- `packages/nova-signals/src/core/core.ts` — `recompute` gate becomes
   `!__DEV__ && el._config & CONFIG_SYNC`.
-- `packages/solid-signals/src/core/async.ts` — imports `CONFIG_SYNC`
+- `packages/nova-signals/src/core/async.ts` — imports `CONFIG_SYNC`
   and `emitDiagnostic`; checks the flag right after the
   `!isThenable && !iterator` early return; emits + throws.
 
@@ -3828,11 +3828,11 @@ outermost callback` renamed to `nested flush(fn) drains at each
 level`; the inner-boundary expectation flipped from "still 1 call" to
 "already 2 calls".
 
-The full suite (`689` solid-signals tests + `409` solid-js tests
+The full suite (`689` nova-signals tests + `409` nova-js tests
 including SSR-async, hydration, loading boundaries, suspense) passes
 with both correctness fixes.
 
-#### Update to `js-reactivity-benchmark`'s `solid-next` harness
+#### Update to `js-reactivity-benchmark`'s `nova-next` harness
 
 The previous harness relied on the old "outermost-only" `flush(fn)`
 behavior to make `withBatch` coalesce a sequence of `signal.write`
@@ -3931,7 +3931,7 @@ update is a wash for JSRB performance**; the harness fix is purely
 about preserving batch semantics under the new flush behavior.
 
 Other JSRB harnesses with depth-gated `batch` primitives (`r3`,
-`r3-solid-target`) follow the same pattern; ours now matches them.
+`r3-nova-target`) follow the same pattern; ours now matches them.
 
 #### `CONFIG_SYNC` is also neutral for JSRB
 
@@ -3967,8 +3967,8 @@ on `02_replace1k` after rebasing onto the memory-leak fix
 
 Phase-instrumented `disposeChildren` (`self`-scoped wall time),
 `createOwner`, `computed`, and `createEffectNode` with global
-`__SOLID_PROBE__` counters (`probe-02-phase.cjs`). Built the JFB
-`solid-next` bundle in production shape (terser-mangled,
+`__NOVA_PROBE__` counters (`probe-02-phase.cjs`). Built the JFB
+`nova-next` bundle in production shape (terser-mangled,
 `process.env.production`) for both:
 
 - **before-leak-fix** — the splice block, the `_prevSibling` field on
@@ -4005,7 +4005,7 @@ allocate-and-store sequence with zero observed delta).
 #### Cross-check
 
 Re-ran `02_replace1k` through `js-framework-benchmark` (15 runs,
-Playwright, `solid-next-v2.0.0-beta.10-keyed`):
+Playwright, `nova-next-v2.0.0-beta.10-keyed`):
 
 - script: median `9.0 ms`, mean `8.91 ± 0.21 ms`.
 - Prior `Post-CONFIG_SYNC` snapshot: mean `7.80 ± 0.49 ms`.
@@ -4042,7 +4042,7 @@ Candidate sites to attribute next:
 
 ### Memory Suite After Leak Fix (2026-05-05)
 
-Re-ran the JFB memory suite for `solid-next` after the
+Re-ran the JFB memory suite for `nova-next` after the
 `47c0e6fa fix(signals): splice individually-disposed owners out of
 parent chain` commit landed. Headless Chromium, `--count 10`,
 Playwright runner, median values.
@@ -4086,8 +4086,8 @@ Notes:
 
 ### `02_replace1k` Cost Attribution (2026-05-05)
 
-Goal: stop guessing why Solid 2's `02_replace1k` script time is what
-it is. Capture deterministic CPU profiles of `solid-next` and
+Goal: stop guessing why Nova 2's `02_replace1k` script time is what
+it is. Capture deterministic CPU profiles of `nova-next` and
 `keyed/solid` (1.9.12) under identical conditions and compare per-frame
 self-time.
 
@@ -4095,7 +4095,7 @@ self-time.
 
 - Built both JFB framework bundles **without** terser
   (`production` env unset) so symbol names survive into the V8
-  profile. The underlying `dist/prod.js` of `@solidjs/signals` is
+  profile. The underlying `dist/prod.js` of `@novajs/signals` is
   already built with `keep_fnames: true`, so the only mangling
   layer was the JFB framework's own terser pass.
 - Custom Playwright + CDP probe (`probe-02-attribution.cjs`):
@@ -4103,9 +4103,9 @@ self-time.
   `Profiler.stop`. 10 µs sampling interval. Parent-walk
   reconstruction of self/inclusive time, dumped both
   `*.cpuprofile.json` and a flat-by-self-time summary.
-- Total profile time: 4032 ms (Solid 2) vs 4093 ms (Solid 1) over
-  60 iters, i.e. Solid 2 was actually a hair _faster_ in wall
-  clock for this probe. The JFB script-time gap (Solid 2 9.10 ms vs
+- Total profile time: 4032 ms (Nova 2) vs 4093 ms (Solid 1) over
+  60 iters, i.e. Nova 2 was actually a hair _faster_ in wall
+  clock for this probe. The JFB script-time gap (Nova 2 9.10 ms vs
   Solid 1 7.80 ms) is therefore mostly inside V8 ScriptExecute
   events the sampling profile doesn't isolate, plus run-to-run
   variance.
@@ -4113,7 +4113,7 @@ self-time.
 #### What dominates the 9.10 ms
 
 DOM API self-time (browser-internal, identical between Solid 1 and
-Solid 2 — they share `dom-expressions`):
+Nova 2 — they share `dom-expressions`):
 
 | frame                | self ms/iter | calls/iter | what it is                                    |
 | -------------------- | -----------: | ---------: | --------------------------------------------- |
@@ -4125,7 +4125,7 @@ Solid 2 — they share `dom-expressions`):
 That is `~5.5 ms` of inherent DOM cost — not optimizable in any
 framework using a per-row reconciler.
 
-Framework JS, top frames per iter (Solid 2):
+Framework JS, top frames per iter (Nova 2):
 
 | frame                                | self μs/iter |
 | ------------------------------------ | -----------: |
@@ -4145,9 +4145,9 @@ Sum of named framework frames: `~1.05 ms/iter`. The remaining
 accessor wrappers, GC bursts) and the V8 engine overhead inside
 script-execution events.
 
-#### Per-frame Solid 1 vs Solid 2 (μs/iter)
+#### Per-frame Solid 1 vs Nova 2 (μs/iter)
 
-| sub-area                          |                Solid 1 (μs/iter) |                                          Solid 2 (μs/iter) |        Δ |
+| sub-area                          |                Solid 1 (μs/iter) |                                          Nova 2 (μs/iter) |        Δ |
 | --------------------------------- | -------------------------------: | ---------------------------------------------------------: | -------: |
 | Per-row scope wrap                | `49.7` (createRoot + runUpdates) |                                     `111.2` (runWithOwner) |  `+61.5` |
 | Owner alloc                       |     `0` (folded into createRoot) |                                       `20.6` (createOwner) |  `+20.6` |
@@ -4158,15 +4158,15 @@ script-execution events.
 | **Store traps `selected[rowId]`** |                          **`0`** |             **`160.6`** (getNode `85` + unobserved `75.6`) | `+160.6` |
 | `reconcileArrays`                 |                          `136.6` |                                                    `134.7` |     same |
 
-Net: Solid 2 is `+~190 μs/iter` heavier in attributed framework JS.
+Net: Nova 2 is `+~190 μs/iter` heavier in attributed framework JS.
 Solid 1 wins on dispose and untrack (the new core inherited those
-improvements going the other way); Solid 2 and Solid 1 are within
+improvements going the other way); Nova 2 and Solid 1 are within
 noise on most of the rest.
 
 #### The decisive structural cost
 
 The single biggest signed difference is `+160 μs/iter` in store-proxy
-machinery. The JFB Solid 2 entry source (`frameworks/keyed/solid-next/src/main.jsx`)
+machinery. The JFB Nova 2 entry source (`frameworks/keyed/solid-next/src/main.jsx`)
 declares:
 
 ```js
@@ -4199,9 +4199,9 @@ effect setup shape) that net out within noise across multiple runs.
 
 - The 9.10 ms is `~5.5 ms` inherent DOM (shared with every framework
   using `reconcileArrays`) + `~3.5 ms` framework JS spread thin.
-- The largest single Solid-2-vs-Solid-1 delta is the store-proxy
+- The largest single Nova-2-vs-Nova-1 delta is the store-proxy
   per-key tracking pattern in the benchmark source, not anything in
-  Solid 2's reactive core.
+  Nova 2's reactive core.
 - This is not a bug. The store's lazy missing-key tracking is what
   makes `setSelected(s => (s[id] = true))` correctly re-run any
   effect that previously read `s[id]`. Eliminating the cost would
@@ -4209,7 +4209,7 @@ effect setup shape) that net out within noise across multiple runs.
   adding a "no-tracking" read variant on stores (out of scope here).
 - Useful to record because it explains why we cannot close the gap
   inside the runtime: the cost is dictated by the application
-  pattern, not Solid 2's overhead.
+  pattern, not Nova 2's overhead.
 
 #### Files
 
@@ -4240,7 +4240,7 @@ does not yank the node back out of its new home. Specifically:
   not remove it).
 
 Fixes the symptom in
-[solid#2357](https://github.com/solidjs/solid/issues/2357) where
+[nova#2357](https://github.com/solidjs/solid/issues/2357) where
 moving a JSX child between two `<Show>` branches discarded it.
 
 The locally installed `dom-expressions@0.50.0-next.6` had already
@@ -4254,12 +4254,12 @@ retarget line that PR #382 also removes — so only the `moved` Set
 
 - Patch applied directly to
   `node_modules/.pnpm/dom-expressions@0.50.0-next.6.../node_modules/dom-expressions/src/client.js`.
-- Rebuilt `@solidjs/web` (which `export * from "dom-expressions/src/client.js"`),
+- Rebuilt `@novajs/web` (which `export * from "dom-expressions/src/client.js"`),
   then JFB `keyed/solid-next` with terser (production build).
 - Bundle size: `38011 → 38137` bytes (`+126`) — one Set, one let,
   one microtask, the `moved.has`/`moved.add` guards.
 - 10 reps per bench, full 9-bench CPU suite, Playwright headless,
-  same machine and same session as today's `solid-next` baseline
+  same machine and same session as today's `nova-next` baseline
   (capture 2026-05-05).
 
 #### Result
@@ -4312,20 +4312,20 @@ emerge in repeat runs, that would be the next probe target.
 
 #### State after this experiment
 
-- `client.js` restored from `.bak`, `@solidjs/web` rebuilt,
+- `client.js` restored from `.bak`, `@novajs/web` rebuilt,
   JFB `keyed/solid-next` rebuilt to mangled production
   (`38011` bytes, original baseline).
-- No source changes left in the Solid or dom-expressions
+- No source changes left in the Nova or dom-expressions
   working trees from this experiment.
 
 ## Diff/Reconcile Lane: UIBench
 
 Tier-2 anchor for component-rendering and diff/reconcile shapes. Local mirror at
-`~/Development/solid-uibench` runs the upstream UIBench harness with a vendored
+`~/Development/nova-uibench` runs the upstream UIBench harness with a vendored
 modification that calls `structuredClone(group)` on the test data each iteration
 (line 884 of `dist/uibench.js`) so frameworks that previously mutated the input
 don't get an unfair advantage on referential equality. Solid 1's store mutated
-the input, Solid 2 does not — the mod normalises that.
+the input, Nova 2 does not — the mod normalises that.
 
 Two scenarios are tracked because they exercise different cost models:
 
@@ -4338,20 +4338,20 @@ Two scenarios are tracked because they exercise different cost models:
 
 ### Setup
 
-`solid-uibench` `package.json` switched to local workspace deps:
+`nova-uibench` `package.json` switched to local workspace deps:
 
-- `solid-js` → `link:../solid/packages/solid`
-- `@solidjs/web` → `link:../solid/packages/solid-web`
-- `babel-preset-solid` → `link:../solid/packages/babel-preset-solid`
+- `nova-js` → `link:../nova/packages/nova`
+- `@novajs/web` → `link:../nova/packages/nova-web`
+- `babel-preset-solid` → `link:../nova/packages/babel-preset-solid`
 
-`pnpm.overrides` in the Solid root `package.json` forces
+`pnpm.overrides` in the Nova root `package.json` forces
 `babel-plugin-jsx-dom-expressions` to
 `link:../dom-expressions/packages/babel-plugin-jsx-dom-expressions` so the
 linked babel preset compiles with the local dom-expressions plugin
 (picks up the `wrapDynamics` compact init-branch and static-class-array patches).
 
-Build chain after wiring: rebuild `@solidjs/signals` → `solid-js` → `@solidjs/web`,
-then `pnpm build` in `solid-uibench` to refresh `dist/main.js`.
+Build chain after wiring: rebuild `@novajs/signals` → `nova-js` → `@novajs/web`,
+then `pnpm build` in `nova-uibench` to refresh `dist/main.js`.
 
 Probe harness: Playwright + system Chrome, navigates to `run-{name}.html?i=N&...`
 which loads `dist/main.js` (current local build) or one of the snapshotted
@@ -4570,8 +4570,8 @@ After Optimization #1, the gap on
 
 ### Historical trajectory
 
-UIBench has been run on Solid going back to `0.14` (snapshotted in
-`solid-uibench/dist/main-14.js`) and through the entire `1.x` line up
+UIBench has been run on Nova going back to `0.14` (snapshotted in
+`nova-uibench/dist/main-14.js`) and through the entire `1.x` line up
 to `1.9.0`. All snapshots were re-validated as DOM-equivalent against
 current via the same hash trace probe.
 
@@ -4580,10 +4580,10 @@ Sum-of-medians, `i=10`, both modes, against current local
 
 | build       | era                             |    sCU=off |     sCU=on |
 | ----------- | ------------------------------- | ---------: | ---------: |
-| `main-14`   | Solid `0.14` (pre-1.0 baseline) | `34.85 ms` | `42.05 ms` |
-| `main-s007` | Solid 2.0 — early               | `44.60 ms` | `50.10 ms` |
-| `current`   | Solid 2.0 — local + Opt #1      | `51.25 ms` | `62.90 ms` |
-| `main-190`  | Solid `1.9.0`                   | `82.40 ms` | `78.40 ms` |
+| `main-14`   | Nova `0.14` (pre-1.0 baseline) | `34.85 ms` | `42.05 ms` |
+| `main-s007` | Nova 2.0 — early               | `44.60 ms` | `50.10 ms` |
+| `current`   | Nova 2.0 — local + Opt #1      | `51.25 ms` | `62.90 ms` |
+| `main-190`  | Nova `1.9.0`                   | `82.40 ms` | `78.40 ms` |
 
 Reads:
 
@@ -4592,22 +4592,22 @@ Reads:
   optimistic primitives, no ownership warning system, no transitions.
   The cost we've layered on since is partly real correctness/feature
   cost and partly true regression.
-- The Solid `1.x` line carried a ~`2.4×` regression vs `0.14`. Solid 2
+- The Nova `1.x` line carried a ~`2.4×` regression vs `0.14`. Nova 2
   recovered most of it; `main-s007` was within `28%` of `0.14` on
   sCU=off and within `19%` on sCU=on.
 - Current sits between `s007` and `1.9.0` — `+15%` over `s007` (the
   recent regression we're investigating) and `~32% / 25%` _better_
   than `1.9.0`. So we're net ahead of Solid 1, but we've slipped
-  inside the Solid 2 line.
+  inside the Nova 2 line.
 
 The actionable target is the gap to `s007` (the active regression).
 The gap to `0.14` is interesting context but not directly actionable
-without re-evaluating which features Solid 2 has chosen to ship.
+without re-evaluating which features Nova 2 has chosen to ship.
 
-### Solid 2 → 0.14 architectural delta map
+### Nova 2 → 0.14 architectural delta map
 
-Drafted from reading `packages/solid-signals/src/core/core.ts`,
-`scheduler.ts`, and `store/*` against what Solid 0.14's reactivity
+Drafted from reading `packages/nova-signals/src/core/core.ts`,
+`scheduler.ts`, and `store/*` against what Nova 0.14's reactivity
 shape looked like (single-package, pre-async, pre-transition,
 pre-projection). Goal is to enumerate every always-paid cost that 2.0
 has and 0.14 didn't, so we know which features are "feature cost"
@@ -4617,7 +4617,7 @@ paid even when the feature is unused" (gating opportunity).
 **UIBench caveat:** the absolute `+170 ms` per-sweep delta against
 `main-14` measured below significantly _overstates_ the real-world
 delta because UIBench is the worst case for the **listened-paths
-diff** feature added in 2.0. Solid 2 only walks/diffs keys that a
+diff** feature added in 2.0. Nova 2 only walks/diffs keys that a
 computation has actually read (`Object.keys(nodes)` rather than the
 full data shape). In real apps — especially sync engines and any
 "data shape larger than what's read" case — entire subtrees are
@@ -4805,11 +4805,11 @@ In rank-order by measured headroom on this benchmark:
 
    **Critical caveat: a substantial portion of the
    `applyStateFast` body cost is the listened-paths machinery
-   itself, which is a Solid 2 _feature_ not present in `main-14`.**
+   itself, which is a Nova 2 _feature_ not present in `main-14`.**
    The values branch walks `Object.keys(nodes)` (only keys with
    signal subscribers) instead of `Object.keys(next)` (all keys).
    In real-world scenarios — sync engines, server-pushed payloads,
-   any "data is larger than what's read" case — Solid 2 skips
+   any "data is larger than what's read" case — Nova 2 skips
    entire subtrees that nobody listens to, where `main-14` walked
    the whole shape every time. UIBench `tree/[10,10,10,10]` is the
    worst-case-for-listened-paths benchmark: the consumer reads
@@ -4849,7 +4849,7 @@ dispatcher. The `STORE_WRAP` gate is correct because the projection
 wrapper extension propagates `STORE_WRAP` to every descendant — root
 absence guarantees no descendant has overrides.
 
-All `705` `solid-signals` tests + the full 18-package monorepo suite
+All `705` `nova-signals` tests + the full 18-package monorepo suite
 passed.
 
 CDP profile of `tree/[10,10,10,10]/no_change` sCU=on, i=30:
@@ -4928,7 +4928,7 @@ on this benchmark and should be deprioritized when reading the
 profile:
 
 - DOM Expressions runtime (cleanChildren, insert, etc.)
-- Solid's component / owner / hydration infrastructure
+- Nova's component / owner / hydration infrastructure
 
 ### Optimization #2: drop `STORE_CUSTOM_PROTO` for plain objects
 
@@ -4964,7 +4964,7 @@ if (proto !== null && proto !== Object.prototype) {
 ```
 
 Class-instance stores still get `true` (the bug-fix path is preserved);
-plain objects/arrays leave the slot unset. All `705` `solid-signals`
+plain objects/arrays leave the slot unset. All `705` `nova-signals`
 tests pass, including the two "prototype getters track ..." tests added
 in `a93a216e`.
 
@@ -5039,7 +5039,7 @@ on every recursion. That's the next budget if we want to push further.
 ### Tier-2 result: combined Opt #2 + Opt #3 vs `s007`
 
 Sweep at `i=20` for both modes after rebuilding the full stack
-(`@solidjs/signals` → `solid-js` → `@solidjs/web` → `solid-uibench`):
+(`@novajs/signals` → `nova-js` → `@novajs/web` → `nova-uibench`):
 
 | mode                  | pre-Opts current | post-Opts current |     `s007` |   Δ gap |           gap % now |
 | --------------------- | ---------------: | ----------------: | ---------: | ------: | ------------------: |
@@ -5048,7 +5048,7 @@ Sweep at `i=20` for both modes after rebuilding the full stack
 
 Both modes cut the gap by ~7 ms each, taking the regression vs `s007`
 down from `25-28%` to `6-11%`. The 18-package monorepo test suite
-passes (`705` `solid-signals` tests including all reconcile and
+passes (`705` `nova-signals` tests including all reconcile and
 prototype-getter cases).
 
 The two changes are complementary:
@@ -5175,7 +5175,7 @@ function mutates (swap touches `STORE_LOOKUP` / `STORE_VALUE` /
 mutating target; `wrap` creates child proxies; `applyState` recursion
 targets children).
 
-All `705` `solid-signals` tests + the full 18-package monorepo suite
+All `705` `nova-signals` tests + the full 18-package monorepo suite
 passed. So semantically the hoist is fine.
 
 Tier-2 measurement (3 runs each at `i=20`, then 3 more at `sCU=on` to
@@ -5247,7 +5247,7 @@ restructuring has to preserve the `STORE_WRAP` dispatch.
 
 ## Targeted regression analysis: `tree/[2,2,...,2]/render` and `tree/[500]/[reverse]`
 
-User flagged these two UIBench scenarios as the worst per-test gaps to React in `sCU=on` mode (Solid 2 currently around half React's speed on both), with the caveat that they may be affected by benchmark ordering. Isolating each test (`FILTER=...`, `i=30`, `sCU=on`, `disableSCU=1`):
+User flagged these two UIBench scenarios as the worst per-test gaps to React in `sCU=on` mode (Nova 2 currently around half React's speed on both), with the caveat that they may be affected by benchmark ordering. Isolating each test (`FILTER=...`, `i=30`, `sCU=on`, `disableSCU=1`):
 
 ### Per-test medians
 
@@ -5293,7 +5293,7 @@ Architectural cost. Categorizing top self-time CPU samples (sum across 30 iters,
 
 Roughly ~30 ms of the 53 ms gap is concentrated in the _new in 2.0_ primitives — `wrap` (+9.4), signal `get` overhead from larger Signal shape (+9.3), `isWrappable` (+3.3), `runWithOwner` (+3.7), `getNode` (+2.3), `recompute` (+2.2). The remaining ~23 ms is spread across small per-component costs (deeper owner trees, larger TreeNode fn body, child management).
 
-This matches the documented architectural delta in the `Solid 2 → 0.14 architectural delta map` section. There is no single-fix optimization here; this is the cost of the override/snapshot/queue model. We've already clawed back some via Opts #1-#4 (current beats `s007` on this scenario by ~0.2 ms and is much closer to `main-14` than the naive starting point).
+This matches the documented architectural delta in the `Nova 2 → 0.14 architectural delta map` section. There is no single-fix optimization here; this is the cost of the override/snapshot/queue model. We've already clawed back some via Opts #1-#4 (current beats `s007` on this scenario by ~0.2 ms and is much closer to `main-14` than the naive starting point).
 
 ### `tree/[500]/[reverse]` — where is the time?
 
@@ -5342,11 +5342,11 @@ Same final call count (~500), but udomdiff:
 2. Uses `.nextSibling` lookups inside the hot loop (not in main-14's algo).
 3. Distributes inserts across two non-adjacent anchors per iteration, which may defeat Blink's adjacency optimization for repeated mutations against the same anchor.
 
-This regression appeared _before_ `s007` (s007 already has it) and was inherited by every Solid 2 build since. It is not a Solid signals/store regression. To verify, the next experiment is to swap the algorithm back in `dom-expressions/src/reconcile.js` and re-measure — that is a separate repo change, not a Solid change.
+This regression appeared _before_ `s007` (s007 already has it) and was inherited by every Nova 2 build since. It is not a Nova signals/store regression. To verify, the next experiment is to swap the algorithm back in `dom-expressions/src/reconcile.js` and re-measure — that is a separate repo change, not a Nova change.
 
 ### Bottom line
 
-Recovering parity with `main-14` on these two tests is split into two independent workstreams, neither in the Solid signals/store hot path we've been optimizing:
+Recovering parity with `main-14` on these two tests is split into two independent workstreams, neither in the Nova signals/store hot path we've been optimizing:
 
 1. **Render scenario (~+1.6 ms/iter)**: Tier-1 architectural cost of 2.0 (overrides, snapshots, larger Signal shape, owner scopes). No single-fix; would require revisiting feature trade-offs.
 2. **Reverse scenario (~+1.6 ms/iter)**: Almost entirely native `insertBefore` regression caused by the udomdiff algorithm in `dom-expressions`. Per-op cost is 3× the older swap-loop algorithm despite identical total op counts. Fix lives in `dom-expressions/packages/dom-expressions/src/reconcile.js`.
@@ -5363,7 +5363,7 @@ Replaced `node_modules/dom-expressions/src/reconcile.js` (udomdiff) with the old
 - Full-replace fast path (`textContent = ""` + `appendChild` loop) when no nodes can be reused.
 - LIS-based reorder fallback for general permutations (`longestPositiveIncreasingSubsequence`).
 
-Rebuilt `solid-web` → rebuilt `solid-uibench`. All `18` Solid monorepo tasks passed, including `@solidjs/web` test suite.
+Rebuilt `nova-web` → rebuilt `nova-uibench`. All `18` Nova monorepo tasks passed, including `@novajs/web` test suite.
 
 #### Correctness verification
 
@@ -5413,7 +5413,7 @@ The remaining gaps on reorder benchmarks are now in the same `+25-40%` range as 
 
 #### Status
 
-Change applied to `node_modules/dom-expressions/src/reconcile.js` (the resolved npm install path) and propagated through `solid-web` rebuild → `solid-uibench` rebuild. Not yet committed upstream to `dom-expressions`. The swap is correctness-verified by DOM-op equivalence and all Solid tests pass, but is not yet validated against the dom-expressions test suite or other consumer benchmarks.
+Change applied to `node_modules/dom-expressions/src/reconcile.js` (the resolved npm install path) and propagated through `nova-web` rebuild → `nova-uibench` rebuild. Not yet committed upstream to `dom-expressions`. The swap is correctness-verified by DOM-op equivalence and all Nova tests pass, but is not yet validated against the dom-expressions test suite or other consumer benchmarks.
 
 Original udomdiff was deliberately chosen for **size** (388B vs stage0's 941B per [js-diff-benchmark](https://github.com/luwes/js-diff-benchmark)) and a marginal win on simple-pattern micro-benchmarks. Reverting wholesale loses both. Next experiment was to see if udomdiff could be surgically fixed instead.
 
@@ -5463,7 +5463,7 @@ DOM-op signatures for `tree/[500]/[reverse]` over 10 iterations:
 
 Same total mutation count as both reference algorithms (10628 ≈ 10645 ≈ 10648 — the small differences are op-type splits, not extra/missing work). The surgical actually does **20 fewer `insertBefore`** calls than vanilla udomdiff over 10 iterations because the single-anchor walk avoids the no-op self-insert that udomdiff's symmetric swap-backward hits at the boundary (when `bEnd-1` equals the front-of-old that hasn't moved yet).
 
-All 18 Solid monorepo tasks pass with fresh (non-cached) test runs.
+All 18 Nova monorepo tasks pass with fresh (non-cached) test runs.
 
 #### Performance impact (isolated, sCU=on, i=30, same power state, back-to-back A/B)
 
@@ -5492,22 +5492,22 @@ The full algorithm swap recovered a similar magnitude on reverse (`2.50 → 1.10
 
 The surgical fix is a strict improvement over vanilla udomdiff for the targeted regression — same trigger condition, equivalent DOM operations, single-anchor pattern that the browser handles ~3× more efficiently per native call. Recommended path forward is to land this in `dom-expressions` upstream once validated against its own test suite and js-framework-benchmark.
 
-Patch lives at `node_modules/dom-expressions/src/reconcile.js` and propagates through `solid-web` rebuild → `solid-uibench` rebuild. Backups: `/tmp/reconcile-udomdiff.js` (vanilla) and `/tmp/reconcile-surgical.js` (broad-condition variant — broader trigger that also catches rotate-right; not used due to small false-positive cost on some worst_case scenarios). The strict-condition variant is the one currently active and recommended.
+Patch lives at `node_modules/dom-expressions/src/reconcile.js` and propagates through `nova-web` rebuild → `nova-uibench` rebuild. Backups: `/tmp/reconcile-udomdiff.js` (vanilla) and `/tmp/reconcile-surgical.js` (broad-condition variant — broader trigger that also catches rotate-right; not used due to small false-positive cost on some worst_case scenarios). The strict-condition variant is the one currently active and recommended.
 
-### j-f-b CPU Suite — Solid 2.0 (with surgical fix) Competitive Position (2026-05-06)
+### j-f-b CPU Suite — Nova 2.0 (with surgical fix) Competitive Position (2026-05-06)
 
-Goal: validate Solid 2.0's competitive position on `js-framework-benchmark` after the surgical udomdiff fix landed, and decide whether further reconcile-tier optimizations (full-replace fast path, range-dispatch metadata channel) are worth the cross-package surface-area investment.
+Goal: validate Nova 2.0's competitive position on `js-framework-benchmark` after the surgical udomdiff fix landed, and decide whether further reconcile-tier optimizations (full-replace fast path, range-dispatch metadata channel) are worth the cross-package surface-area investment.
 
 #### Method
 
-- Full Solid monorepo `pnpm build`; rebuilt `solid-next` j-f-b entry against local `@solidjs/signals`/`solid-js`/`@solidjs/web` workspace via `file:` deps. Bundle: `36,300 bytes`, surgical fix verified in compiled bundle (`e.insertBefore(t[--o], i)` in the swap-backward branch, no `nextSibling)` from old udomdiff).
+- Full Nova monorepo `pnpm build`; rebuilt `nova-next` j-f-b entry against local `@novajs/signals`/`nova-js`/`@novajs/web` workspace via `file:` deps. Bundle: `36,300 bytes`, surgical fix verified in compiled bundle (`e.insertBefore(t[--o], i)` in the swap-backward branch, no `nextSibling)` from old udomdiff).
 - Comparison frameworks rebuilt fresh: `solid-1.x` (1.9.12), `react-hooks` (19.0.0), `svelte` (5.55.5), `vanillajs`. Inferno omitted; user requested Svelte 5 as the second comparison point.
 - Headless Chromium via Playwright runner (`benchmarkRunner.js --headless --runner playwright`), `count 10`, all 9 standard CPU benchmarks (`01_run1k` through `09_clear1k_x8`). 4× CPU throttling (j-f-b default).
 - Power: AC. No other applications running.
 
 #### Script-time medians (ms, lower better)
 
-| bench                    | solid-next | solid-1.x | react-hooks | svelte-5 | vanillajs |
+| bench                    | nova-next | solid-1.x | react-hooks | svelte-5 | vanillajs |
 | ------------------------ | ---------: | --------: | ----------: | -------: | --------: |
 | `01_run1k`               |        5.3 |       3.9 |        11.7 |      5.3 |       2.6 |
 | `02_replace1k`           |        8.9 |       8.5 |        17.1 |      9.8 |       6.2 |
@@ -5521,11 +5521,11 @@ Goal: validate Solid 2.0's competitive position on `js-framework-benchmark` afte
 
 #### Geometric mean (script time across all 9 benches)
 
-| framework             | geomean | ratio vs solid-next |
+| framework             | geomean | ratio vs nova-next |
 | --------------------- | ------: | ------------------: |
 | vanillajs (floor)     |    2.08 |              `0.50` |
 | **solid-1.x**         |    3.45 |              `0.83` |
-| **solid-next** (this) |    4.14 |              `1.00` |
+| **nova-next** (this) |    4.14 |              `1.00` |
 | svelte-5              |    5.03 |              `1.21` |
 | react-hooks           |   12.13 |              `2.93` |
 
@@ -5533,7 +5533,7 @@ Goal: validate Solid 2.0's competitive position on `js-framework-benchmark` afte
 
 1. **Decisive lead over React**: `2.93×` geomean advantage; `5.05×` better on `01_run1k`, `1.92×` better on `02_replace1k`, `12.7×` better on `05_swap1k`, `4.08×` better on `07_create10k`. React falls noticeably behind on every bench.
 2. **Ahead of Svelte 5 overall** (`-21%` geomean), with notable specific wins:
-   - `04_select1k`: `-73%` (`0.7` vs `2.6`) — Solid's selector pattern is dramatically cheaper than Svelte 5's effect-rerun pattern.
+   - `04_select1k`: `-73%` (`0.7` vs `2.6`) — Nova's selector pattern is dramatically cheaper than Svelte 5's effect-rerun pattern.
    - `06_remove-one-1k`: `-40%` (`0.6` vs `1.0`).
    - `08_create1k-after1k_x2`: `-6%` (`5.1` vs `5.4`).
    - Tied within noise on `01_run1k`, `02_replace1k`, `05_swap1k`, `07_create10k`, `08_create1k-after1k_x2`, `09_clear1k_x8`.
@@ -5543,17 +5543,17 @@ Goal: validate Solid 2.0's competitive position on `js-framework-benchmark` afte
    - `03_update10th1k_x16`: `+0.7 ms` (`+44%`) — signal write/read overhead per cell.
    - `05_swap1k`: `+0.5 ms` (`+33%`) — small absolute, but proportionally visible.
    - `02_replace1k`: `+0.4 ms` (`+5%`) — within range of measurement noise; surgical fix is doing its job here.
-   - One outright Solid-next win: `09_clear1k_x8` (`13.4` vs `15.0`, `-11%`) — disposal-heavy pattern that benefits from the v2 owner-tree refactor.
+   - One outright Nova-next win: `09_clear1k_x8` (`13.4` vs `15.0`, `-11%`) — disposal-heavy pattern that benefits from the v2 owner-tree refactor.
 
 #### Surgical fix validation on `02_replace1k`
 
-Pre-fix expectation (from earlier `/tmp` trace analysis): solid-next was paying both an algorithmic cost (vs 1.x) and a per-call `insertBefore` cost. With the surgical fix landed:
+Pre-fix expectation (from earlier `/tmp` trace analysis): nova-next was paying both an algorithmic cost (vs 1.x) and a per-call `insertBefore` cost. With the surgical fix landed:
 
-- solid-next `8.9 ms` ≈ solid-1.x `8.5 ms` (`+5%`, within run-to-run wobble).
-- solid-next `8.9 ms` < svelte-5 `9.8 ms` (`-9%`).
+- nova-next `8.9 ms` ≈ solid-1.x `8.5 ms` (`+5%`, within run-to-run wobble).
+- nova-next `8.9 ms` < svelte-5 `9.8 ms` (`-9%`).
 - vs vanillajs `6.2 ms`: gap of `+2.7 ms` (`+44%`) — most of which is the unavoidable `<For>`-machinery overhead (signal allocation per row, reactive label binding, owner-scope per row).
 
-The `02_replace1k` bench does NOT show the catastrophic `>2×` gap that we hypothesised earlier when discussing the metadata-channel optimization. **The surgical fix already closed this gap.** Solid 2.0 is competitive on replace1k as-is.
+The `02_replace1k` bench does NOT show the catastrophic `>2×` gap that we hypothesised earlier when discussing the metadata-channel optimization. **The surgical fix already closed this gap.** Nova 2.0 is competitive on replace1k as-is.
 
 #### Implications for the metadata-channel design (full-replace + range-dispatch)
 
@@ -5563,14 +5563,14 @@ Re-evaluating cost/benefit with concrete j-f-b numbers in hand:
 - **Range-dispatch on `repeat`**: not exercised by standard j-f-b at all. Real-world impact in pagination/virtualization scenarios is plausibly meaningful but unmeasured here.
 - **Architectural mount cost** (`07_create10k`, `*/render` in UIBench): the largest absolute gap (`+12.0 ms`). Not addressable via metadata channel — needs work on Signal shape, store-proxy dispatcher, render-effect machinery.
 
-Decision: **defer the metadata-channel work**. The optimization is well-designed but addresses a polish-tier gap on a single bench where Solid is already competitive. Cross-package surface-area cost (signals → solid-js → solid-web/core → rxcore → dom-expressions) doesn't pay back at this magnitude. The bigger lever is the architectural mount cost, which is a different lane entirely.
+Decision: **defer the metadata-channel work**. The optimization is well-designed but addresses a polish-tier gap on a single bench where Nova is already competitive. Cross-package surface-area cost (signals → nova-js → nova-web/core → rxcore → dom-expressions) doesn't pay back at this magnitude. The bigger lever is the architectural mount cost, which is a different lane entirely.
 
 Design preserved for future revisit (see `documentation/performance-experiments.md` discussion of `arrayMeta` WeakMap channel through `rxcore`).
 
 #### Status
 
 - Surgical udomdiff fix: **landed in `/Users/ryancarniato/Development/dom-expressions/packages/dom-expressions/src/reconcile.js`**, validated against `dom-expressions` test suite (`439/439 passed`) and now confirmed on j-f-b. Recommended for upstream submission.
-- Solid 2.0 competitive position: **better than React (`2.93×`), better than Svelte 5 (`-21% geomean`), `+20%` slower than Solid 1.x** (architectural; not reconcile-related).
+- Nova 2.0 competitive position: **better than React (`2.93×`), better than Svelte 5 (`-21% geomean`), `+20%` slower than Solid 1.x** (architectural; not reconcile-related).
 - Metadata-channel optimization: **deferred**, design captured. Trigger condition for revisit: real-world `repeat`-heavy workload measurement, or if `02_replace1k` regresses against svelte/react in future runs. _(2026-10-17: a narrower form — mapArray's small-move set carried to `reconcileArrays` — was built and measured; see "12 (Vapor lane): the move-hint probe". Swap 25 → 15.8 µs where it applies, a 3% tax on every list where it does not, ~300 B brotli per app bundle, and never for a keyed-by-function `<For>`. Parked on `perf/reconcile-move-hints`.)_
 - Next strategic lane: architectural mount cost (`07_create10k`, UIBench `*/render`) — Signal/Store overhead, render-effect machinery. Different problem, different toolset.
 
@@ -5578,38 +5578,38 @@ Bundle sizes (post all optimizations through this session):
 
 | package                                | size (gzipped est.) |
 | -------------------------------------- | ------------------: |
-| `solid-next` j-f-b entry               |      `36,300 B` raw |
+| `nova-next` j-f-b entry               |      `36,300 B` raw |
 | `dom-expressions` reconcile delta      |            `+~50 B` |
-| `solid-signals` `applyStateFast` delta |         `~+140 LOC` |
+| `nova-signals` `applyStateFast` delta |         `~+140 LOC` |
 
 ## SSR Lane: `isomorphic-ui-benchmarks`
 
-Tier-2 anchor for the SSR/hydration lane. Sibling repo at `../isomorphic-ui-benchmarks/` runs Solid 1.x and `solid-next` (2.0) side-by-side via the same Benchmark.js harness used for React, Inferno, and other competitors. Higher ops/sec is better.
+Tier-2 anchor for the SSR/hydration lane. Sibling repo at `../isomorphic-ui-benchmarks/` runs Solid 1.x and `nova-next` (2.0) side-by-side via the same Benchmark.js harness used for React, Inferno, and other competitors. Higher ops/sec is better.
 
 ### Setup
 
-- `solid/` directory holds the published 1.x baseline (`solid-js@1.9.12`, `babel-preset-solid@1.9.12`). This is the northstar — untouched, npm-published version.
-- `solid-next/` directory is a parallel copy of the 1.x bench wired against local Solid 2.0 workspace packages via `file:` deps:
-  - `solid-js-next` → `../solid/packages/solid`
-  - `babel-preset-solid-next` → `../solid/packages/babel-preset-solid`
-  - `@solidjs/web` → `../solid/packages/solid-web`
-  - `@solidjs/signals` → `../solid/packages/solid-signals`
-- The two-name split (`solid-js-next` vs the published `solid-js@1.9.12`) lets npm resolve both 1.x and 2.0 in the same install tree.
-- `@rollup/plugin-alias` rewrites bare `solid-js` imports inside the `solid-next/` source to `solid-js-next` before node-resolve runs. `customResolver` chains through `nodeResolvePlugin` so the alias replacement is treated as a module name, not a literal file path.
-- `preserveSymlinks: true` on both rollup top-level and inside `nodeResolvePlugin` keeps the importer path inside the bench's `node_modules` tree when resolving transitive deps from inside the symlinked `@solidjs/web` package — without it, node-resolve walks up from the workspace's real path, which has no `solid-js-next` or `@solidjs/signals` visible.
-- 2.0 component migration in `solid-next/` entries: `onMount` → `onSettled`, `<Index>` → `<For>` with accessor pass-through (`item={item}`, child component receives an accessor and calls it).
+- `nova/` directory holds the published 1.x baseline (`nova-js@1.9.12`, `babel-preset-solid@1.9.12`). This is the northstar — untouched, npm-published version.
+- `nova-next/` directory is a parallel copy of the 1.x bench wired against local Nova 2.0 workspace packages via `file:` deps:
+  - `nova-js-next` → `../nova/packages/nova`
+  - `babel-preset-solid-next` → `../nova/packages/babel-preset-solid`
+  - `@novajs/web` → `../nova/packages/nova-web`
+  - `@novajs/signals` → `../nova/packages/nova-signals`
+- The two-name split (`nova-js-next` vs the published `nova-js@1.9.12`) lets npm resolve both 1.x and 2.0 in the same install tree.
+- `@rollup/plugin-alias` rewrites bare `nova-js` imports inside the `nova-next/` source to `nova-js-next` before node-resolve runs. `customResolver` chains through `nodeResolvePlugin` so the alias replacement is treated as a module name, not a literal file path.
+- `preserveSymlinks: true` on both rollup top-level and inside `nodeResolvePlugin` keeps the importer path inside the bench's `node_modules` tree when resolving transitive deps from inside the symlinked `@novajs/web` package — without it, node-resolve walks up from the workspace's real path, which has no `nova-js-next` or `@novajs/signals` visible.
+- 2.0 component migration in `nova-next/` entries: `onMount` → `onSettled`, `<Index>` → `<For>` with accessor pass-through (`item={item}`, child component receives an accessor and calls it).
 - Run: `PATH="$PWD/node_modules/.bin:$PATH" node ./scripts/rollup.js <lib>` to bundle, then `node --expose-gc benchmark-server/run.js` to measure.
 
 ### Baseline (2026-05-07, AC, 4 frameworks)
 
-Two benchmarks, four frameworks. `solid` (1.x) is the northstar; `solid-next` is current 2.0; `react` and `inferno` are the lower- and middle-tier reference points.
+Two benchmarks, four frameworks. `nova` (1.x) is the northstar; `nova-next` is current 2.0; `react` and `inferno` are the lower- and middle-tier reference points.
 
-| bench (ops/sec, higher better) |  react | inferno | **solid 1.x** | **solid-next** |
+| bench (ops/sec, higher better) |  react | inferno | **nova 1.x** | **nova-next** |
 | ------------------------------ | -----: | ------: | ------------: | -------------: |
 | `search-results`               |  3,222 |   4,680 |    **25,945** |      **6,797** |
 | `color-picker`                 | 18,611 |  36,455 |    **57,863** |     **14,049** |
 
-Ratios (`solid-next` row baseline = `1.00`):
+Ratios (`nova-next` row baseline = `1.00`):
 
 | bench            | react vs next | inferno vs next | solid-1.x vs next |
 | ---------------- | ------------: | --------------: | ----------------: |
@@ -5619,22 +5619,22 @@ Ratios (`solid-next` row baseline = `1.00`):
 ### Reading the spread
 
 - The 1.x → 2.0 ratio is the regression budget to recover: **`3.82×`** on `search-results`, **`4.12×`** on `color-picker`. Roughly uniform across two structurally different benches (a flat list of varied rows vs. a small nested tree).
-- `solid-next` lands in very different positions vs. react across the two benches:
+- `nova-next` lands in very different positions vs. react across the two benches:
   - `search-results`: `2.1×` faster than react, `1.45×` faster than inferno.
   - `color-picker`: `0.75×` of react (slower), `0.39×` of inferno (slower).
 - The uniformity of the 1.x/2.0 ratio on two unrelated component shapes points at the SSR template runtime itself (`dom-expressions/src/server/`), not any one component pattern.
 
 ### Implications
 
-- The Tier-1 SSR lane needs a `renderToString` micro-bench inside `solid-web/test/` so we can iterate on the SSR template runtime without round-tripping through the sibling repo every change.
+- The Tier-1 SSR lane needs a `renderToString` micro-bench inside `nova-web/test/` so we can iterate on the SSR template runtime without round-tripping through the sibling repo every change.
 - Headline target: close the 1.x → 2.0 gap by `~3×` (the architectural ceiling 1.x sets) before chasing competitor-side gains.
-- Bundle size and SSR template shape are the two starting points to instrument; `dom-expressions/src/server/` and Solid's SSR-specific component runtime are the mechanism candidates.
+- Bundle size and SSR template shape are the two starting points to instrument; `dom-expressions/src/server/` and Nova's SSR-specific component runtime are the mechanism candidates.
 
 ### Investigation 1: GC pressure from non-sync memos (2026-05-07)
 
-V8 `--prof` of `solid-next/color-picker` showed **GC at 72.9% of all ticks**. Top JS frame was an anonymous compute inside `createMemo` — every memo, including statically-synchronous ones emitted by the compiler for trivial `<div>{value}</div>` reads, was allocating a full `ServerComputation` object, registering an `onCleanup`, and walking through `processResult` / `$REFRESH` / observer-tracking machinery designed for async memos.
+V8 `--prof` of `nova-next/color-picker` showed **GC at 72.9% of all ticks**. Top JS frame was an anonymous compute inside `createMemo` — every memo, including statically-synchronous ones emitted by the compiler for trivial `<div>{value}</div>` reads, was allocating a full `ServerComputation` object, registering an `onCleanup`, and walking through `processResult` / `$REFRESH` / observer-tracking machinery designed for async memos.
 
-Fix landed in `packages/solid/src/server/signals.ts`:
+Fix landed in `packages/nova/src/server/signals.ts`:
 
 - Honored the `sync: true` `MemoOptions` flag (already emitted by the compiler for non-async memos and used internally) by routing those calls to a new `createSyncMemo()` lean path.
 - `createSyncMemo()` allocates one owner, one cached value, and one cached error — no `ServerComputation`, no `onCleanup`, no observer tracking. SSR retry of pending memos is delegated to the streaming engine's hole re-pull (`resolveSSRNode` in `dom-expressions`), which already covers the case.
@@ -5651,11 +5651,11 @@ Profile after change: GC dropped to **58.1%**. New top JS frame: `createOwner()`
 
 ### Investigation 2: Lean SSR owner runtime (2026-05-07)
 
-With async-memo overhead gone, `createOwner` was the next allocator hot spot. Upstream `@solidjs/signals/createOwner` returns a 14-field object (queue pointer, pending-disposal slot, pending-firstChild slot, prev-sibling pointer, packed `_config` flags, `_flags` heap/zombie flags, snapshot-scope flag, `dispose` method, etc.) — most of which are scheduler / heap / zombie / dev-mode plumbing the SSR runtime never reads.
+With async-memo overhead gone, `createOwner` was the next allocator hot spot. Upstream `@novajs/signals/createOwner` returns a 14-field object (queue pointer, pending-disposal slot, pending-firstChild slot, prev-sibling pointer, packed `_config` flags, `_flags` heap/zombie flags, snapshot-scope flag, `dispose` method, etc.) — most of which are scheduler / heap / zombie / dev-mode plumbing the SSR runtime never reads.
 
-Audit confirmed: every server-side primitive in `packages/solid/src/server/` calls owners only through the public surface (`createOwner`, `runWithOwner`, `getOwner`, `isDisposed`, `onCleanup`, `getNextChildId`, `createContext`, `setContext`, `getContext`, `createRoot`, `owner.dispose(false)`). Boundary primitives (`createErrorBoundary`, `createLoadingBoundary`, `createRevealOrder`) are already SSR-local; they consume the owner runtime through that public surface, not by reaching into upstream owner internals.
+Audit confirmed: every server-side primitive in `packages/nova/src/server/` calls owners only through the public surface (`createOwner`, `runWithOwner`, `getOwner`, `isDisposed`, `onCleanup`, `getNextChildId`, `createContext`, `setContext`, `getContext`, `createRoot`, `owner.dispose(false)`). Boundary primitives (`createErrorBoundary`, `createLoadingBoundary`, `createRevealOrder`) are already SSR-local; they consume the owner runtime through that public surface, not by reaching into upstream owner internals.
 
-Replaced the upstream owner runtime in `packages/solid/src/server/signals.ts` with a lean implementation:
+Replaced the upstream owner runtime in `packages/nova/src/server/signals.ts` with a lean implementation:
 
 - `SSROwner` shape: 9 fields — `id`, `_transparent`, `_disposal`, `_parent`, `_context`, `_childCount`, `_firstChild`, `_nextSibling`, `_disposed`. No `_queue`, `_pendingDisposal`, `_pendingFirstChild`, `_prevSibling`, `_config`, `_flags`, `_snapshotScope`, no `dispose` method on the owner itself.
 - `disposeOwner(owner, self?)` is a free function (called from `createErrorBoundary` and the streaming `createLoadingBoundary` in `hydration.ts` for retry-on-async). `createRoot` wraps it in the closure passed to `init`.
@@ -5682,7 +5682,7 @@ Two-step total against the SSR Lane baseline:
 
 Updated competitor / northstar position:
 
-| bench (ops/sec)  |  react | inferno | **solid-next** | **solid 1.x** |
+| bench (ops/sec)  |  react | inferno | **nova-next** | **nova 1.x** |
 | ---------------- | -----: | ------: | -------------: | ------------: |
 | `search-results` |  3,487 |   5,324 |     **11,411** |    **29,094** |
 | `color-picker`   | 18,318 |  36,739 |     **22,483** |    **58,881** |
@@ -5694,7 +5694,7 @@ Ratios:
 | `search-results` | `0.31` (was `0.47`) | `0.47` (was `0.69`) | `2.55` (was `3.82`) |
 | `color-picker`   | `0.81` (was `1.32`) | `1.63` (was `2.59`) | `2.62` (was `4.12`) |
 
-`solid-next` now sits **above react on both benches** (was below on `color-picker`). 1.x → 2.0 gap closed by ~35-37%, roughly uniform across the two benches, consistent with the "the runtime itself is the bottleneck, not any specific component pattern" theory.
+`nova-next` now sits **above react on both benches** (was below on `color-picker`). 1.x → 2.0 gap closed by ~35-37%, roughly uniform across the two benches, consistent with the "the runtime itself is the bottleneck, not any specific component pattern" theory.
 
 V8 `--prof` summary post-changes:
 
@@ -5703,11 +5703,11 @@ V8 `--prof` summary post-changes:
 
 ### Focus shift: Inferno-on-color-picker as the target
 
-Going forward `color-picker` is the single anchor benchmark for this lane (`search-results` will continue to show nominal gains as a side effect, no need to instrument it as a primary). Solid 1.x stays as a directional reference point — reaching it is not required. **Inferno is the bar**: `36,739` ops/sec on `color-picker` (currently `1.63×` faster than `solid-next`).
+Going forward `color-picker` is the single anchor benchmark for this lane (`search-results` will continue to show nominal gains as a side effect, no need to instrument it as a primary). Solid 1.x stays as a directional reference point — reaching it is not required. **Inferno is the bar**: `36,739` ops/sec on `color-picker` (currently `1.63×` faster than `nova-next`).
 
 ### Investigation 3: Lazy template escalation in `dom-expressions/resolveSSR`
 
-Profiling `solid-next/color-picker` post-lean-owner showed allocations were still the dominant cost (`56%` GC). The next fattest source: every call to `ssr()` that had any holes was returning a `{ t: [strings], h: [], p: [] }` shape, even when nothing actually escalated to async.
+Profiling `nova-next/color-picker` post-lean-owner showed allocations were still the dominant cost (`56%` GC). The next fattest source: every call to `ssr()` that had any holes was returning a `{ t: [strings], h: [], p: [] }` shape, even when nothing actually escalated to async.
 
 Refactored `resolveSSR` into a two-mode resolver in `dom-expressions/packages/dom-expressions/src/server.js`:
 
@@ -5715,7 +5715,7 @@ Refactored `resolveSSR` into a two-mode resolver in `dom-expressions/packages/do
 - **Escalated mode** is allocated lazily, on the first hole that actually pushes async work — a function throwing `NotReadyError`, or a child template whose own `h` is non-empty. From that point on the rest of the holes go through the heavy `{ t: [strings], h, p }` machinery so the streaming engine can re-pull them on settle.
 - Introduced `tryResolveString(node)` as a "best-effort sync resolver". Returns a string when fully resolvable; returns `{fn, promise}` / `{merge: node}` / `{bail: true}` to signal the kind of escalation needed otherwise.
 
-Streaming engine (`packages/solid/src/server/hydration.ts`) was updated to handle both shapes: the post-loop `ret.t[0]` access becomes `Array.isArray(ret.t) ? ret.t[0] : ret.t`, the `while (ret.p.length)` loop guards on `ret.p` existing, and `SSRTemplateObject` was widened to a union of the lean and heavy shapes.
+Streaming engine (`packages/nova/src/server/hydration.ts`) was updated to handle both shapes: the post-loop `ret.t[0]` access becomes `Array.isArray(ret.t) ? ret.t[0] : ret.t`, the `while (ret.p.length)` loop guards on `ret.p` existing, and `SSRTemplateObject` was widened to a union of the lean and heavy shapes.
 
 | bench (ops/sec) | pre-lazy | post-lazy |  delta |
 | --------------- | -------: | --------: | -----: |
@@ -5786,7 +5786,7 @@ Same shape applied to `repeat`.
 
 After Investigations 3-5, `createOwner` / `disposeOwner` were still showing in the profile (`1.3%` + `1.3%`). With `For` rendering 133+ owners per render — and `renderToString` disposing the entire tree at end-of-render — each render allocates and immediately abandons that many objects. Pooling reclaims them.
 
-Added a render-spanning freelist in `packages/solid/src/server/signals.ts`:
+Added a render-spanning freelist in `packages/nova/src/server/signals.ts`:
 
 - `OWNER_POOL_MAX = 4096` — bounds memory.
 - `createOwner` pops from the pool and overwrites all 9 fields (preserves V8's monomorphic hidden class). Falls back to `{ ... }` literal when empty.
@@ -5874,7 +5874,7 @@ Why shared accessors aren't needed (and why per-row closures are still cheap): t
 | --------------- | -----: | -----: | -------: |
 | `color-picker`  | 31,300 | 36,100 | `+15.3%` |
 
-All `408` solid + `81` solid-web SSR/streaming + `13` hydration tests still pass.
+All `408` nova + `81` nova-web SSR/streaming + `13` hydration tests still pass.
 
 ### Investigation 9: Compiler — drop `ssrRunInScope` from emission
 
@@ -5940,7 +5940,7 @@ Bundle effect: `r-server` no longer needs to import `createComponent`, every `<F
 | `color-picker`      | 39,650 |       37,478 |       37,421 |           noise |
 | `inferno` (control) | 41,656 |       39,558 |       39,067 | also down `~6%` |
 
-Both `solid-next` and `inferno` dropped `~5.6%` in the same session (likely thermal/machine-state noise). The **solid-next/inferno ratio is preserved** (`0.952` → `0.953`), so this is a wash on perf — V8 was already inlining the trivial `createComponent` wrapper in steady state.
+Both `nova-next` and `inferno` dropped `~5.6%` in the same session (likely thermal/machine-state noise). The **nova-next/inferno ratio is preserved** (`0.952` → `0.953`), so this is a wash on perf — V8 was already inlining the trivial `createComponent` wrapper in steady state.
 
 Kept the change anyway: smaller bundles (no `createComponent` import / wrapper call), more direct compiled output, and the runtime `createComponent` is preserved for hand-written / non-compiled callers.
 
@@ -6077,7 +6077,7 @@ All `118` dom-expressions transform tests pass after fixture regen across all 11
 
 | bench (ops/sec)           |  run 1 |  run 2 |  run 3 | notes         |
 | ------------------------- | -----: | -----: | -----: | ------------- |
-| `color-picker` solid-next | 37,914 | 43,769 | 44,020 |               |
+| `color-picker` nova-next | 37,914 | 43,769 | 44,020 |               |
 | `color-picker` inferno    |      — |      — | 43,434 | ±13% variance |
 
 SSR bundle is identical to pre-Inv-12 (DOM+Universal changes don't affect the SSR-output path for this benchmark). The variance is run-to-run thermal/machine state. Net for this session: kept Inferno parity, output is significantly more readable across all three target modes.
@@ -6132,7 +6132,7 @@ function children(color, i) {
 
 Updated competitor / northstar position (3-run average, run-to-run variance ±5%):
 
-| bench (ops/sec) |  react | inferno | **solid-next** | **solid 1.x** |
+| bench (ops/sec) |  react | inferno | **nova-next** | **nova 1.x** |
 | --------------- | -----: | ------: | -------------: | ------------: |
 | `color-picker`  | 20,720 |  41,656 |     **39,651** |    **61,514** |
 
@@ -6142,7 +6142,7 @@ Ratios:
 | -------------- | ------------------: | ------------------: | ------------------: |
 | `color-picker` | `0.52` (was `0.81`) | `1.05` (was `1.63`) | `1.55` (was `2.62`) |
 
-**Inferno parity reached.** `solid-next` is within `5%` of Inferno on `color-picker` SSR — well within run-to-run noise (individual runs put us anywhere from `-6.5%` to `-1.6%`). solid-next is also `1.91×` ahead of React.
+**Inferno parity reached.** `nova-next` is within `5%` of Inferno on `color-picker` SSR — well within run-to-run noise (individual runs put us anywhere from `-6.5%` to `-1.6%`). nova-next is also `1.91×` ahead of React.
 
 Tried and abandoned:
 
@@ -6185,7 +6185,7 @@ What this measurement does tell us going forward:
 
 ### Investigation 15: `escape()` single-pass fast scan (2026-05-08)
 
-Built `cpu-prof-loop.cjs` (mirrors `heap-prof-loop.cjs` — connects `node:inspector` after warmup, `Profiler.start` / `Profiler.stop` so the profile contains _only_ the steady-state loop) plus `analyze-cpu-prof.cjs` (sorts by self/total time per call frame). Ran 50k iters at 100µs sampling on `color-picker` solid-next.
+Built `cpu-prof-loop.cjs` (mirrors `heap-prof-loop.cjs` — connects `node:inspector` after warmup, `Profiler.start` / `Profiler.stop` so the profile contains _only_ the steady-state loop) plus `analyze-cpu-prof.cjs` (sorts by self/total time per call frame). Ran 50k iters at 100µs sampling on `color-picker` nova-next.
 
 **Top SELF-time hotspots (pre-fix, total wall 1410ms):**
 
@@ -6232,7 +6232,7 @@ Splitting into `escape()` + `escapeSlow()` keeps the hot function small enough t
 | `createMemo.sync` self | 75ms       |      278ms | (attribution shift — escape inlined into caller) |
 | **total wall**         | **1410ms** | **1320ms** |                                      **`−6.4%`** |
 
-Inferno parity reached on the bench: `solid-next` is at `~1.00×` Inferno (39,010 vs 39,138), within noise. Pulled across the line by a single localized change.
+Inferno parity reached on the bench: `nova-next` is at `~1.00×` Inferno (39,010 vs 39,138), within noise. Pulled across the line by a single localized change.
 
 **Tools added:**
 
@@ -6250,12 +6250,12 @@ Inferno parity reached on the bench: `solid-next` is at `~1.00×` Inferno (39,01
 
 Restored `search-results` to the bench harness for a second look. Component shape is structurally different from `color-picker`: a flat 50-row list where each `<Item>` is its own component with `createSignal`, multiple dynamic JSX expressions, and a `memo()` wrap on a conditional ternary.
 
-| bench (ops/sec)  |  react | inferno | **solid-next** | **solid 1.x** |
+| bench (ops/sec)  |  react | inferno | **nova-next** | **nova 1.x** |
 | ---------------- | -----: | ------: | -------------: | ------------: |
 | `search-results` |  3,482 |   5,281 |     **12,500** |    **28,000** |
 | `color-picker`   | 18,050 |  36,393 |     **38,868** |    **55,929** |
 
-Solid-next is `2.4×` faster than React and `2.4×` faster than Inferno on `search-results`, but Solid 1.x is `2.2×` ahead — the largest remaining 1.x→2.0 gap.
+Nova-next is `2.4×` faster than React and `2.4×` faster than Inferno on `search-results`, but Solid 1.x is `2.2×` ahead — the largest remaining 1.x→2.0 gap.
 
 CPU profile (30k iters, 100µs sampling):
 
@@ -6316,7 +6316,7 @@ Wall-time flat on both benches but the _structural_ simplification is real:
 
 Work that V8 was attributing to the inner arrow (`(anon)` frame) folds into `pull`'s self-time — same total, fewer call frames, fewer per-pull allocations. V8's escape analysis was already eliminating the `() => compute(value)` arrow allocation in steady state in many cases, which explains the flat wall-time. The inline removes the call-site fragility — pull stays monomorphic and inlinable into callers.
 
-Kept for: smaller hot-path call graph, slightly less GC pressure (closure escape isn't always reliable across IC tier transitions), and clearer intent. Tests: all `408` `solid-js` tests pass.
+Kept for: smaller hot-path call graph, slightly less GC pressure (closure escape isn't always reliable across IC tier transitions), and clearer intent. Tests: all `408` `nova-js` tests pass.
 
 ### Investigation 17: Grouped dynamic-attribute closures (2026-05-09)
 
@@ -6360,7 +6360,7 @@ return _$ssr(_tmpl$, _g$, _g$, _g$, _g$, _g$, _g$, _v$7);
 
 The `try/catch` lives in `ssrFirstGroupHit` (out of the hot loop) so the loop body is keyword-free. On `NotReadyError`, the helper returns an escalation tuple; the runtime emits N retry slots that all reference the same group identity, so a single retry pass produces all values.
 
-**Preflight (hand-edited bundles, 2 rounds, `solid-next/inferno` ratio):**
+**Preflight (hand-edited bundles, 2 rounds, `nova-next/inferno` ratio):**
 
 | variant                              | search-results | color-picker       |
 | ------------------------------------ | -------------- | ------------------ |
@@ -6389,7 +6389,7 @@ The branch placement matters more than the keyword-vs-helper split: putting the 
 
 **Retry cost (addressed).** First sketch had each retry slot call `escFn()[idx]` independently — `N²` attribute evaluations on a successful retry pass for an `N`-slot group, and another `N²` on every failure pass. Replaced with a module-scoped `(_lastGroupFn, _lastGroupArr, _lastGroupErr)` cache consulted by every grouped slot. Slots fire contiguously in queue order, so within a pass slot 0 evaluates `state.fn()` once and caches the array (success) or error (failure) on the module slots; slots `1..N-1` short-circuit on `_lastGroupFn === state.fn`. Cache invalidates two ways: a different `state.fn` (next group's slot 0), or the same `state.fn` re-firing at `idx === 0` (next retry pass for the same group, including the solo-group case where no other fn fires between passes). Net cost: 1 evaluation per group per pass — `N²` → `N` on success, `N²` → `1` on failure — with no per-state bookkeeping.
 
-**Tests.** All `118` `babel-plugin-jsx-dom-expressions` fixtures pass (6 SSR fixtures regenerated for the new emission). All `176` `dom-expressions` SSR runtime tests, `81` `solid-web` server tests, `13` `solid-web` hydration tests, and `405` `solid-js` tests pass.
+**Tests.** All `118` `babel-plugin-jsx-dom-expressions` fixtures pass (6 SSR fixtures regenerated for the new emission). All `176` `dom-expressions` SSR runtime tests, `81` `nova-web` server tests, `13` `nova-web` hydration tests, and `405` `nova-js` tests pass.
 
 ### Investigation 18: Mode-specific control-flow callback shapes (2026-05-12)
 
@@ -6404,7 +6404,7 @@ Reasoning: the default keyed row is not reactive inside the row callback. Requir
 
 Tier-2 DOM (`js-framework-benchmark`, focused CPU suite, `--count 5`, total medians):
 
-| bench                    | vanilla | solid 1.9.12 | solid-next |
+| bench                    | vanilla | nova 1.9.12 | nova-next |
 | ------------------------ | ------: | -----------: | ---------: |
 | `01_run1k`               |    32.6 |         33.1 |       34.3 |
 | `02_replace1k`           |    34.8 |         37.2 |       37.3 |
@@ -6421,7 +6421,7 @@ Reading:
 
 Tier-2 SSR (`isomorphic-ui-benchmarks`, ops/sec):
 
-| bench            |  react | inferno | solid 1.x | solid-next |
+| bench            |  react | inferno | nova 1.x | nova-next |
 | ---------------- | -----: | ------: | --------: | ---------: |
 | `search-results` |  3,480 |   5,417 |    28,874 |     14,159 |
 | `color-picker`   | 18,402 |  37,006 |    57,963 |     38,968 |
@@ -6432,9 +6432,9 @@ Reading:
 - This did **not** provide the hoped-for final SSR push. The Solid 1.x gap already existed before this experiment and remains basically unchanged.
 - The likely explanation is that SSR's hot cost is no longer the per-row accessor shape. The previous investigations already recovered the large allocator/runtime costs; the remaining gap is more likely in generated SSR expression structure and server string-resolution work.
 
-Tier-2 reconcile (`solid-uibench`, median sample time, lower better). Correct gold standard is Solid `0.14.0`, not Solid 1.9:
+Tier-2 reconcile (`nova-uibench`, median sample time, lower better). Correct gold standard is Nova `0.14.0`, not Solid 1.9:
 
-| mode    | group   | solid-next | solid 0.14 |
+| mode    | group   | nova-next | nova 0.14 |
 | ------- | ------- | ---------: | ---------: |
 | sCU on  | overall |        0.3 |        0.2 |
 | sCU on  | table   |        0.3 |        0.2 |
@@ -6447,7 +6447,7 @@ Tier-2 reconcile (`solid-uibench`, median sample time, lower better). Correct go
 
 Reading:
 
-- Against the real UIBench northstar, Solid 2 is still behind in both sCU modes.
+- Against the real UIBench northstar, Nova 2 is still behind in both sCU modes.
 - The mode-specific callback shape is still a semantic win: callback types now describe ownership/reactivity instead of papering over it with accessors everywhere.
 - It should not be messaged as an SSR optimization. The docs/migration story should frame it as "callback shape follows whether the value can change inside the same callback instance," with client hot-path cleanup as supporting evidence.
 
@@ -6458,18 +6458,18 @@ Remaining SSR guesses after this miss:
 - **Hydration-id formatting and owner/context bookkeeping.** Most large wins have already landed (lean owners, owner pooling, mapArray row-owner elision), but residual `formatChildId`, memo pull, and row callback scaffolding remain.
 - **Template escaping / array escaping shape.** `escape()` was improved, but array/template result escaping still does conservative passes that Solid 1.x may avoid through simpler output.
 
-Net: keep the callback-shape change for API truth and client performance, but treat SSR as a separate remaining compiler/runtime problem. The next SSR work should probably start from a fresh profile comparing Solid 1.x vs `solid-next` generated output for `search-results`, because that benchmark still shows the largest structural gap.
+Net: keep the callback-shape change for API truth and client performance, but treat SSR as a separate remaining compiler/runtime problem. The next SSR work should probably start from a fresh profile comparing Solid 1.x vs `nova-next` generated output for `search-results`, because that benchmark still shows the largest structural gap.
 
 ### Investigation 19: Current SSR CPU profiles after callback-shape change (2026-05-12)
 
-Ran direct `node:inspector` CPU profiles around the current built `solid-next` server render functions, bypassing Benchmark.js and profiling only steady-state render loops after warmup:
+Ran direct `node:inspector` CPU profiles around the current built `nova-next` server render functions, bypassing Benchmark.js and profiling only steady-state render loops after warmup:
 
 - `color-picker`: 50k renders
 - `search-results`: 30k renders
 
 Also profiled the Solid 1.x server bundles with the same driver for shape comparison.
 
-During setup found a benchmark typo in `benchmarks/search-results/solid-next/server.jsx`:
+During setup found a benchmark typo in `benchmarks/search-results/nova-next/server.jsx`:
 
 ```js
 return (renderToString(() => <App searchResultsData={res} />), { noScript: true });
@@ -6477,19 +6477,19 @@ return (renderToString(() => <App searchResultsData={res} />), { noScript: true 
 
 This executed `renderToString` but returned the options object via comma operator. Fixed to pass options as the second argument. The competitive rerun stayed basically unchanged:
 
-| bench (ops/sec)  |  react | inferno | solid 1.x | solid-next |
+| bench (ops/sec)  |  react | inferno | nova 1.x | nova-next |
 | ---------------- | -----: | ------: | --------: | ---------: |
 | `search-results` |  3,419 |   5,268 |    29,360 |     14,516 |
 | `color-picker`   | 18,184 |  35,447 |    57,690 |     39,034 |
 
 Direct-profile throughput:
 
-| bench            | solid-next profile loop | solid 1.x profile loop |
+| bench            | nova-next profile loop | nova 1.x profile loop |
 | ---------------- | ----------------------: | ---------------------: |
 | `color-picker`   |          38,778 ops/sec |         56,462 ops/sec |
 | `search-results` |          14,209 ops/sec |         28,211 ops/sec |
 
-Top self-time frames, `solid-next`:
+Top self-time frames, `nova-next`:
 
 | bench            | frame                   | self % |
 | ---------------- | ----------------------- | -----: |
@@ -6529,9 +6529,9 @@ Top self-time frames, Solid 1.x:
 
 Read:
 
-- `color-picker` is now very clearly dominated by Solid 2's sync memo/control-flow machinery, not the raw row accessor shape. The row callback still costs more than 1.x (`16%` vs `7.5%`), but the bigger structural difference is `createMemo.sync`/`pull`/`tryResolveString`/`ssr` sitting on top of the simple row map. Solid 1 spends most of its time in direct `escape` + `simpleMap`/`For`.
-- `search-results` remains an output-shape/string path problem. `escape` + `ssr` alone are ~50% self time in Solid 2. Solid 1 also spends a lot in `escape`, but the surrounding render path is much simpler (`Item` + `createComponent` + `simpleMap`).
-- GC is not dominant (`~7-10%` in Solid 2; lower in Solid 1), so the next wins are CPU/code-shape wins.
+- `color-picker` is now very clearly dominated by Nova 2's sync memo/control-flow machinery, not the raw row accessor shape. The row callback still costs more than 1.x (`16%` vs `7.5%`), but the bigger structural difference is `createMemo.sync`/`pull`/`tryResolveString`/`ssr` sitting on top of the simple row map. Solid 1 spends most of its time in direct `escape` + `simpleMap`/`For`.
+- `search-results` remains an output-shape/string path problem. `escape` + `ssr` alone are ~50% self time in Nova 2. Solid 1 also spends a lot in `escape`, but the surrounding render path is much simpler (`Item` + `createComponent` + `simpleMap`).
+- GC is not dominant (`~7-10%` in Nova 2; lower in Solid 1), so the next wins are CPU/code-shape wins.
 - The previous guesses were directionally right, but the priority order should be updated:
   1. Reduce server `createMemo.sync`/`pull` overhead for purely synchronous control-flow bodies.
   2. Reduce `ssr()` / `tryResolveString` dispatch for common already-string / template-object paths.
@@ -6540,21 +6540,21 @@ Read:
 
 Raw profile artifacts were written under `../isomorphic-ui-benchmarks/profiles/`:
 
-- `color-picker-solid-next-fixed.cpuprofile`
-- `search-results-solid-next-fixed.cpuprofile`
+- `color-picker-nova-next-fixed.cpuprofile`
+- `search-results-nova-next-fixed.cpuprofile`
 - `color-picker-solid1-current.cpuprofile`
 - `search-results-solid1-current.cpuprofile`
 
 ### Investigation 20: SSR `color-picker` gap-closing ladder (2026-05-12)
 
-Goal: keep stacking unsafe/generated-bundle diagnostics until `solid-next/color-picker` reaches Solid 1.x, then read the remaining structural gap. This is **not** an implementation plan; several steps intentionally violate async/hydration invariants.
+Goal: keep stacking unsafe/generated-bundle diagnostics until `nova-next/color-picker` reaches Solid 1.x, then read the remaining structural gap. This is **not** an implementation plan; several steps intentionally violate async/hydration invariants.
 
 Baseline in direct render loops (`100k` renders, same output length `8948` chars/render):
 
 | state           | ops/sec |
 | --------------- | ------: |
 | Solid 1.x       | ~58-70k |
-| Solid 2 current | ~38-39k |
+| Nova 2 current | ~38-39k |
 
 #### Step 1: Direct `mapArray` pull (source probe)
 
@@ -6562,7 +6562,7 @@ Changed SSR `mapArray` to skip the generic `createMemo({ sync: true })` wrapper 
 
 Competitive `isomorphic-ui-benchmarks` after rebuilding from source:
 
-| bench            | solid 1.x | solid-next |
+| bench            | nova 1.x | nova-next |
 | ---------------- | --------: | ---------: |
 | `search-results` |    28,514 |     14,180 |
 | `color-picker`   |    58,868 |     39,703 |
@@ -6590,7 +6590,7 @@ Direct loop:
 
 | state                 | ops/sec |
 | --------------------- | ------: |
-| Solid 2 + eager class | ~46-49k |
+| Nova 2 + eager class | ~46-49k |
 | Solid 1.x             | ~58-59k |
 
 Read:
@@ -6623,7 +6623,7 @@ Direct loop:
 
 | state                            | ops/sec |
 | -------------------------------- | ------: |
-| Solid 2 + eager class + join For | ~52-54k |
+| Nova 2 + eager class + join For | ~52-54k |
 | Solid 1.x                        | ~65-70k |
 
 Read:
@@ -6643,7 +6643,7 @@ Direct loop:
 
 | state                                        | ops/sec |
 | -------------------------------------------- | ------: |
-| Solid 2 + eager class + join For + no row id | ~59-60k |
+| Nova 2 + eager class + join For + no row id | ~59-60k |
 | Solid 1.x                                    | ~58-59k |
 
 Read:
@@ -6678,9 +6678,9 @@ Validation:
 - `pnpm --filter dom-expressions test`: 21 suites / 440 tests passed.
 - `pnpm exec vitest run test/server/flow.spec.ts`: 27 tests passed.
 
-Competitive `isomorphic-ui-benchmarks` after rebuilding `solid-next` with the patched runtime:
+Competitive `isomorphic-ui-benchmarks` after rebuilding `nova-next` with the patched runtime:
 
-| run | bench            |  react | inferno | solid 1.x | solid-next |
+| run | bench            |  react | inferno | nova 1.x | nova-next |
 | --- | ---------------- | -----: | ------: | --------: | ---------: |
 | 1   | `search-results` |  3,534 |   5,419 |    28,532 |     13,774 |
 | 1   | `color-picker`   | 17,397 |  35,344 |    57,015 |     40,535 |
@@ -6690,7 +6690,7 @@ Competitive `isomorphic-ui-benchmarks` after rebuilding `solid-next` with the pa
 Read:
 
 - This is safe and does hit the generated `escape(For(...))` shape in both benchmark bundles.
-- `color-picker` improves modestly versus the prior observed `solid-next` result (`~38,968 ops/sec -> ~40,5xx`, roughly `+4%`).
+- `color-picker` improves modestly versus the prior observed `nova-next` result (`~38,968 ops/sec -> ~40,5xx`, roughly `+4%`).
 - `search-results` is effectively flat/noisy versus the prior observed result (`~14,159 ops/sec`).
 - The large Step 3 diagnostic win did not transfer to the conservative runtime helper. The remaining gap is still mostly in function-hole success cost and row/runtime work around the generated children, not just the recursive array resolver itself.
 
@@ -6717,9 +6717,9 @@ Validation:
 - `vitest run test/server/flow.spec.ts test/server/ssr-async.spec.ts`: 136 tests passed.
 - Note: after updating pnpm, package-script invocations hit pnpm's build-approval/dependency-status guard before Jest. Direct package-root Jest was used for `dom-expressions`; the failing pnpm wrapper was not a runtime/test failure.
 
-Competitive `isomorphic-ui-benchmarks` after rebuilding `solid-next` with both safe runtime fast paths:
+Competitive `isomorphic-ui-benchmarks` after rebuilding `nova-next` with both safe runtime fast paths:
 
-| run | bench            |  react | inferno | solid 1.x | solid-next |
+| run | bench            |  react | inferno | nova 1.x | nova-next |
 | --- | ---------------- | -----: | ------: | --------: | ---------: |
 | 1   | `search-results` |  3,478 |   5,415 |    29,806 |     14,582 |
 | 1   | `color-picker`   | 17,969 |  37,558 |    56,740 |     42,562 |
@@ -6746,9 +6746,9 @@ Validation:
 
 - `vitest run test/server/flow.spec.ts test/server/signals.spec.ts test/server/ssr-async.spec.ts`: 183 tests passed.
 
-Competitive `isomorphic-ui-benchmarks` after rebuilding `solid-next` with the row-id cache plus the two prior safe `dom-expressions` fast paths:
+Competitive `isomorphic-ui-benchmarks` after rebuilding `nova-next` with the row-id cache plus the two prior safe `dom-expressions` fast paths:
 
-| run | bench            |  react | inferno | solid 1.x | solid-next |
+| run | bench            |  react | inferno | nova 1.x | nova-next |
 | --- | ---------------- | -----: | ------: | --------: | ---------: |
 | 1   | `search-results` |  3,526 |   5,346 |    29,357 |     14,802 |
 | 1   | `color-picker`   | 18,067 |  37,362 |    58,531 |     41,564 |
@@ -6764,7 +6764,7 @@ Read:
 ## Store Rewrite Lane (2026-08-18): baselines at full functionality
 
 The store rewrite (`src/store/next/`, branch `store-rewrite`; contract in
-`packages/solid-signals/INTERNALS-STORE-STATE.md`) reached full-suite green
+`packages/nova-signals/INTERNALS-STORE-STATE.md`) reached full-suite green
 plus one optimization pass today. Baselines below; per-scenario variance
 matters more than totals.
 
@@ -6882,7 +6882,7 @@ Browser (octane harness, alternating rounds, current build):
 - FULL tick: 1.02/1.08/1.15x pre-prefix → 1.10/1.04x post — parity band.
 - PARTIAL tick: was ~1.24x IN BOTH SWEEP ORDERS (the one order-robust
   regression) → 1.03x / 0.97x post-prefix — CLOSED.
-- Sweep-order finding: run.mjs's fixed order (solid before solid-next)
+- Sweep-order finding: run.mjs's fixed order (nova before nova-next)
   biases the second column; reversed-order run flipped full tick from
   1.17x to 1.045x. Alternating per-round loops are the trustworthy method;
   medians from single fixed-order sweeps are not.
@@ -6906,7 +6906,7 @@ Machine: Apple M5, Node v26.4.0, Chrome 153. Commit `8cfa2724` (`next`).
 
 ### Method
 
-- **Node lane** — `js-reactivity-benchmark`, `solid-next` adapter, harness
+- **Node lane** — `js-reactivity-benchmark`, `nova-next` adapter, harness
   import pointed at `packages/signals/dist/{prod,observe}/index.js` via a
   `/tmp/jsrb-target` symlink and bundled once per tier with esbuild
   (unminified). 5 full-suite runs per tier, interleaved prod/observe,
@@ -6914,13 +6914,13 @@ Machine: Apple M5, Node v26.4.0, Chrome 153. Commit `8cfa2724` (`next`).
   with build activity on the same machine; including them moves the total
   by 0.2 pt). Numbers are ms per test.
 - **DOM lane** — a `js-framework-benchmark` `keyed/solid`-shaped app on
-  Solid 2 idioms (store rows, `createProjection` selection, keyed `<For>`),
-  built with Vite + `@solidjs/vite-plugin` twice: default conditions (prod)
+  Nova 2 idioms (store rows, `createProjection` selection, keyed `<For>`),
+  built with Vite + `@novajs/vite-plugin` twice: default conditions (prod)
   and `resolve.conditions: ["observe"]`. Bundle: 21.5 KB gz prod vs
   23.2 KB gz observe (+1.7 KB gz; matches the size-limit budget's +1.29 KB br).
   Driven in headless Chrome (Playwright, `channel: "chrome"`) with the
   whole scenario in ONE `page.evaluate`: synchronous `element.click()` per
-  op, a `window` bubble listener calling `flush()` after Solid's delegated
+  op, a `window` bubble listener calling `flush()` after Nova's delegated
   handler so each click is dispatch + `withInteraction` +
   `describeEventTarget` + handler + propagation + DOM writes, timed with
   `performance.now()` under COOP/COEP (5 µs resolution). Fresh page per
@@ -7187,18 +7187,18 @@ Numbers with no source are marked as such.
 ### Instruments
 
 - **The Octane board.** Fork `ryansolid/octane`, branch
-  `solid-rc8-fixtures-rebase` (upstream `octanejs/octane` `main` at
-  0.2.13 + the Solid fixture commits). Local checkout
+  `nova-rc8-fixtures-rebase` (upstream `octanejs/octane` `main` at
+  0.2.13 + the Nova fixture commits). Local checkout
   `~/Development/octane-fork`. `benchmarks/bench.mjs` builds every fixture,
   boots the preview servers, runs each suite's harness with its correctness
   gates, and writes one JSON per suite to `--results-dir`.
   `benchmarks/board-compare.mjs <dirA> <dirB>` prints the two-sided
-  geomean board (per-suite geomean of Solid/Octane and Solid/Vapor **timed**
+  geomean board (per-suite geomean of Nova/Octane and Nova/Vapor **timed**
   ops, then the geomean across suites). Workflow, gotchas and the `next`
   link recipe: [`benchmarking-strategy.md` → Octane board
   workflow](./benchmarking-strategy.md#octane-board-workflow).
 - **Local dbmon A/B harness.** `~/Development/octane-dbmon-local` — dbmon
-  fixture variants (`solid`, `solid-shallow`, `solid-region`, `dbmon-coarse`,
+  fixture variants (`nova`, `nova-shallow`, `nova-region`, `dbmon-coarse`,
   `dbmon-unified`, `dbmon-static`, `vue-vapor`, …), `ab-dbmon.mjs`,
   `interleave.mjs`, `battery.mjs`, per-phase profilers (`profile-mount`,
   `profile-tick`, `profile-reorder`, `profile-unmount`), and
@@ -7212,7 +7212,7 @@ Numbers with no source are marked as such.
   `results-3227*`, `results-classic-ctl*` (the patch/region/small-move era),
   `results-next-sep17` (the 2026-09-17 board, `next` at `dd908fc12`, after
   the second fixture pass). Also untracked.
-- **Solid's own UIbench entry.** `~/Development/solid-uibench` — the Solid 1
+- **Nova's own UIbench entry.** `~/Development/nova-uibench` — the Solid 1
   idiom ported to 2.0 (`createStore({})` + `setState(reconcile(v, 'id'))`).
   See "uibench: reconcile vs signal" below for why that idiom is now the
   wrong default for this workload.
@@ -7241,7 +7241,7 @@ opt-in ("putting it behind opt-in doesn't matter"). Removed wholesale in
 the graph's visibility rules, not re-derive them.
 
 **2. Regions — graph-native coarse delivery** (branch `region-delivery`,
-never a PR; fixtures `solid-region`, `solid-region-c` in the local dbmon
+never a PR; fixtures `nova-region`, `nova-region-c` in the local dbmon
 harness). Hypothesis: replace the patch channel with ordinary graph nodes
 — one coarse effect per record ("region") that reads the record's deep
 witness (`dk`) and applies a diff at apply time; transactions and holds
@@ -7264,7 +7264,7 @@ mode" for the common create/clear shapes. The slot form (opportunistic,
 falling back to classic) accumulated seam bugs — P0s: wiping preceding
 siblings, first-fill demote leaking rows; P1s: nested claims on mid-fill
 demote, hydration hole residue — and was rebuilt as an _engine_ in
-`@solidjs/signals` (`list.ts`) with a renderer-agnostic node layer,
+`@novajs/signals` (`list.ts`) with a renderer-agnostic node layer,
 `mapArray` as the differential oracle, and universal-renderer support.
 The engine audit (#3308) still found nine P1s (marker-blind ownership,
 `g = -1` marks left by a throwing key fn, unstable array identity,
@@ -7325,8 +7325,8 @@ separate effort.
 
 ### Fixture corrections — the rules
 
-Octane's Solid fixtures were written against 2.0-beta by Octane's
-authors. Two passes made them idiomatic Solid 2.0. **The first pass
+Octane's Nova fixtures were written against 2.0-beta by Octane's
+authors. Two passes made them idiomatic Nova 2.0. **The first pass
 (2026-08-21, `e5f16b83d` in the fork) covered only js-framework, todomvc,
 chat-stream and dbmon**; the general "textContent pass" requested on
 2026-08-16 was not propagated to the other twelve fixtures until the
@@ -7361,17 +7361,17 @@ second pass (2026-09-17, `e9828457e`). The rules, as applied everywhere:
 
 Octane added a uibench suite (96 desktop cases). Two findings.
 
-**Harness fairness.** Its Solid fixture `structuredClone`d the `before`
+**Harness fairness.** Its Nova fixture `structuredClone`d the `before`
 and `after` endpoints _separately_ — destroying the object sharing
 UIbench builds in (unchanged subtrees are the same object) that every
-other framework receives intact — so Solid deep-diffed every leaf for a
+other framework receives intact — so Nova deep-diffed every leaf for a
 one-node move. Cloning the pair in one call keeps the sharing:
 **7.73× → 2.48×** of Octane (fork `31772fcc0`).
 
 **Authoring.** The Solid 1 idiom — reconcile each snapshot into a store,
 `<For>` by reference — pays a walk over every row per commit to produce
 per-leaf notifications this workload never uses. The Vapor/Octane shape
-in Solid — `createSignal(snapshot)`, `<For each={rows} keyed={r => r.id}>`,
+in Nova — `createSignal(snapshot)`, `<For each={rows} keyed={r => r.id}>`,
 accessor rows, no store — is faster on **96/96 cases**:
 
 | shape                               | vs Octane |  vs Vapor |
@@ -7381,11 +7381,11 @@ accessor rows, no store — is faster on **96/96 cases**:
 | signal / reconcile                  | **0.46×** |           |
 
 Ruled 2026-09-17: the signal shape is the idiomatic uibench authoring and
-is the fork's `solid` target; the reconcile shape stays as
-`solid-reconcile` for the record. `reconcile` is the tool for state
+is the fork's `nova` target; the reconcile shape stays as
+`nova-reconcile` for the record. `reconcile` is the tool for state
 edited in place through a setter (the writes _are_ the diff), not for
 ingesting immutable snapshots (the snapshot _is_ the diff). The same
-question should be asked of `solid-uibench` (Solid's own entry) and the
+question should be asked of `nova-uibench` (Nova's own entry) and the
 `reconcile-tree` Tier-1 bench. Where the signal shape still trails
 Octane, by op group (ms, geomean): one-item tree ops 0.021 vs 0.011
 (2.0×, at parity with Vapor); `table/removeAll` 0.082 vs 0.029 (2.9×);
@@ -7395,12 +7395,12 @@ Vapor); `activate` (sparse in-row change) wins against both.
 
 ### todomvc `add100`: a 4× that was noise (2026-09-18)
 
-The 2026-09-17 board showed Solid 4.3 ms vs Vapor 1.1 ms. On a quiet
-machine the real harness, 16 iterations, three runs: Solid 2.3–2.4 vs
+The 2026-09-17 board showed Nova 4.3 ms vs Vapor 1.1 ms. On a quiet
+machine the real harness, 16 iterations, three runs: Nova 2.3–2.4 vs
 Vapor 1.5–2.5; interleaved A/B (40 samples) 1.80 vs 1.50; steady state
 with no idle between samples 1.4 vs 1.2. **The honest gap is ~1.2×.** The
 op is bimodal under the harness's `gc()` + 40 ms idle protocol — a 16-
-iteration run reproduced a 4.40 median with a 1.40 min. Cause: Solid
+iteration run reproduced a 4.40 median with a 1.40 min. Cause: Nova
 allocates 246 KB per add100 vs Vapor's 142 KB (per-row `<Show>` 520 B,
 `createSignal` accessor/setter `bind` pairs 240 B, effect nodes, links),
 GC ≈10% of the run, and eight samples on a loaded machine. **Rule for
@@ -7410,8 +7410,8 @@ reproduces.**
 
 ### The board
 
-`board-compare` (timed ops only), Solid/Octane and Solid/Vapor per-suite
-geomeans; lower = Solid faster. Sep 9 = `next` of that date with the
+`board-compare` (timed ops only), Nova/Octane and Nova/Vapor per-suite
+geomeans; lower = Nova faster. Sep 9 = `next` of that date with the
 first-pass fixtures; Sep 17 = `next` at `dd908fc12` (#3519) with the
 second-pass fixtures, Octane upstream at 0.2.13.
 
@@ -7447,15 +7447,15 @@ Caveats that go with those numbers:
   1.75×, todomvc 1.58×, js-framework 1.36×, bundle 1.83× larger) and its
   own harness gates failed on signal-favoring, spa-navigation and
   hydration-interactivity with render-block counts at exactly 2× their
-  ceilings. Until that is explained, 0.739× flatters Solid; the Vapor
+  ceilings. Until that is explained, 0.739× flatters Nova; the Vapor
   column is the safer read.
-- Solid's own absolute drift Sep 9 → Sep 17 was mostly neutral or better
+- Nova's own absolute drift Sep 9 → Sep 17 was mostly neutral or better
   (dbmon 0.42×, jfb-reorder 0.64×, memo-wall 0.78×, spa-nav 0.84×,
   svg 0.87×); chat-stream and js-framework slowed by the same factor as
   Vapor and Octane (harness/machine).
 - signal-favoring is known to swing between runs (a one-text-node update,
   microseconds); ignore single-run ratios there.
-- Bundle: Solid 74 KB raw / 23.9 KB brotli vs Octane 151 / 43 KB on
+- Bundle: Nova 74 KB raw / 23.9 KB brotli vs Octane 151 / 43 KB on
   js-framework. The app/framework split is meaningless under local links.
 
 ### Standing rulings and lessons
@@ -7520,7 +7520,7 @@ DigitecGalaxus/next-yak#644, a rewrite of the `@yak/solid` `styled()`
 runtime that made it 12× faster on SSR and ~2× on hydrate/mount by
 re-implementing, by hand, the primitives it should have been calling:
 `ssrElement`, `merge`/`omit`, `dynamic()`, a theme merge, a server memo.
-The goal, set on day one and never changed: **a library calling the Solid
+The goal, set on day one and never changed: **a library calling the Nova
 primitive lands within noise of the hand-rolled version in yak's own
 harness.** Reached on rc.10; the remaining question — how far the same
 shapes sit from React — is answered below with an attribution, and the
@@ -7532,11 +7532,11 @@ file in the harness, a PR, or a comment on the tracker.
 ### Instruments
 
 - **yak-bench** — `ryansolid/yak-bench`, local `~/Development/yak-bench`.
-  The 14 `css-in-js-bench` workloads plus `polymorphic-chain` (a pure-Solid
+  The 14 `css-in-js-bench` workloads plus `polymorphic-chain` (a pure-Nova
   Kobalte-shaped chain, no CSS-in-JS: three component layers of
   `merge`/`omit`/spread over `dynamic()`), each lane an esbuild of a
   `@yak/solid` revision or overlay (`scripts/config.mjs`: `VARIANTS`,
-  `ALL_LANES`; the `mprim` overlay is "every hand-rolled piece → Solid
+  `ALL_LANES`; the `mprim` overlay is "every hand-rolled piece → Nova
   primitives" behind `__PRIM_{SSR,MEMO,PROPS,THEME}__` defines) with
   `next-yak`/React as the reference lane. `node scripts/build-lanes.mjs`
   (`LANES=…`), `node scripts/verify.mjs` (SSR output byte-identity modulo
@@ -7546,8 +7546,8 @@ scripts/bench-browser.mjs --measure=hydrate,mount --case=…` (Chromium,
   `CPU_THROTTLE` 4 by default, fresh page per sample, `SAMPLES_HYDRATE` /
   `SAMPLES_MOUNT`, lanes round-robin per sample). `TAG=<name>` keeps
   builds and reports apart (`dist/<TAG>`, `result/*-latest-<TAG>.md`);
-  `SOLID_DIR=<checkout>` bundles that checkout's `packages/*/dist` and
-  compiles with its Babel plugin, so a Solid A/B is two `TAG`s built from
+  `NOVA_DIR=<checkout>` bundles that checkout's `packages/*/dist` and
+  compiles with its Babel plugin, so a Nova A/B is two `TAG`s built from
   two trees. `TAG` leaks into later shell commands — unset it. Results:
   `result/ssr-latest-rc10-{1,2}.md`, `result/ssr-latest-rc10-flags.md`,
   `result/browser-latest-rc10-client*.md`, `result/browser-latest-sw*.md`
@@ -7575,7 +7575,7 @@ MINIFY=0`), capture with Playwright CDP `Profiler` at 50 µs sampling,
 ### Experiments, in order
 
 Each entry: what → where → measured → verdict. SSR ratios are
-instances/s, browser ratios ms; `>1` is Solid's favour unless stated.
+instances/s, browser ratios ms; `>1` is Nova's favour unless stated.
 
 **1. `spread()` → one render effect per element** (#3419; compilers emit
 the array form for element spreads, #3423 / #3424). Three reactive nodes
@@ -7591,7 +7591,7 @@ which is the compiler's own static/dynamic classification (`as="a"` is a
 data property, `as={expr}` a getter), seen through merge/omit layers.
 
 **3. Lazy `merge`/`omit` views** (#3454, protocol behind
-`solid-js/internal` #3470, table-on-enumeration-or-16-reads #3475, omit
+`nova-js/internal` #3470, table-on-enumeration-or-16-reads #3475, omit
 holds the merge _record_ #3497; #3487 closed unmerged — no fold form of
 the hidden-key list beat `slice()`+`push` on instruction count). A view is
 a record + one Proxy, O(1) per layer; consumers (`spread`, `ssrElement`, a
@@ -7633,7 +7633,7 @@ geomean 1.06× / 1.01× over two rounds — parity; `tabs` 0.67–0.68× and
 computed-class micro-cases yak's by 1.17–1.38×. One primitive at a time
 (`ssr-latest-rc10-flags.md`): the props view is the only swap that wins
 for yak (0.97× geomean, +49% on their composition cases); `ssrElement`
-(1.07×), the theme merge (1.06×) and the server memo (1.04×) are Solid's
+(1.07×), the theme merge (1.06×) and the server memo (1.04×) are Nova's
 remaining 4–7% each. Filed downstream as DigitecGalaxus/next-yak#658
 (descriptor re-home) and #659 (props views + `spread()` array form on
 tag targets; `tabs` 1.48–1.51× over #658).
@@ -7641,11 +7641,11 @@ tag targets; `tabs` 1.48–1.51× over #658).
 **9. rc.10 client profile — the hydration item closed as not a hydration
 problem** (2026-09-28, tracker comment). Harness at 4×: hydrate `tabs`
 0.50× React, `multifile-composition` 0.48×, `polymorphic-chain` 0.58×;
-mount 0.70× / 0.65× / 0.69×; Solid's hydrate slower than its own mount
+mount 0.70× / 0.65× / 0.69×; Nova's hydrate slower than its own mount
 (57 vs 42 ms on `tabs`), React's equal. Unthrottled ms/page on `tabs`
-(Solid hydrate 18.1 / mount 15.2, React 6.6 / 9.0):
+(Nova hydrate 18.1 / mount 15.2, React 6.6 / 9.0):
 
-|                                               | Solid hydrate | Solid mount | React hydrate |
+|                                               | Nova hydrate | Nova mount | React hydrate |
 | --------------------------------------------- | ------------: | ----------: | ------------: |
 | `merge`/`omit` views + `spread()` source walk |           3.5 |         3.2 |           0.5 |
 | graph construction + effects + scheduler      |           2.6 |         2.5 |   fiber ≈ 4.0 |
@@ -7667,7 +7667,7 @@ walk 0.5, GC 0.25, vs a 4-descriptor copy at 0.35). #659 carried the same
 fixed-key client tag path. Back to 1.00×.
 
 **11. `spread()` array-form walk, classify once** (2026-09-28, branch
-`perf/spread-walk`, worktree `~/Development/solid-spread-walk`, staged,
+`perf/spread-walk`, worktree `~/Development/nova-spread-walk`, staged,
 not merged). Non-function sources classified at spread creation; a list
 with no function source skips the per-run resolve pass; universal
 parity; +40 lines. Tier-1: array-form rerun −7%, create unchanged;
@@ -7684,7 +7684,7 @@ the first run enumerable-only and reruns all-own-keys (see open target
 every source a plain object → a flat object on the client: data
 properties by value (static by the `isStatic` contract), accessors
 re-homed with `bind`, merged key order, server untouched. Sound — the
-whole web client, hydrate, universal and solid suites pass with it on;
+whole web client, hydrate, universal and nova suites pass with it on;
 a props object is a read-only derivation, so a view and a copy answer
 every legitimate question identically. Browser lanes vs the item-11
 build, alternated ×2:
@@ -7811,7 +7811,7 @@ pays no nodes; its per-row cost is fibers and object spreads.
 
 ### Addendum (2026-09-29 → 30): the public board, and the HTML
 
-jantimon/css-in-js-bench re-ran 2026-09-28 22:00Z on `solid-js` rc.11
+jantimon/css-in-js-bench re-ran 2026-09-28 22:00Z on `nova-js` rc.11
 and `@yak/solid` 0.3.0 (#658 + #659 in), AMD EPYC 9845, 4× CPU
 throttle on the browser passes — the first public board with the
 primitives in. Raw results pulled to `result/measurement-*.json`;
@@ -7828,9 +7828,9 @@ modules so nothing folds; the case yak-bench had but this arc never ran):
 | cold mount       |              157 |        237 | 1.5× theirs |
 | HTML gz          |           6.2 kB |    22.5 kB | 3.6×        |
 
-The board carries `vanilla` / `vanilla-solid` lanes: the same DOM with no
+The board carries `vanilla` / `vanilla-nova` lanes: the same DOM with no
 library — the framework floor, which yak-bench never had. Floor hydrate
-React → Solid: multifile-shop 87 → 136, product-grid 88 → 132, tabs
+React → Nova: multifile-shop 87 → 136, product-grid 88 → 132, tabs
 65 → 97, realistic-button 79 → 126, button-variants-nested 64 → 101 —
 **1.5–1.6× on every element-dense case, with mount at parity or ours**
 (115/115, 118/104, 81/75, 100/97, 67/64). Our hydrate is 1.2–1.3× our
@@ -7840,7 +7840,7 @@ claim design, and it is the only floor gap we have on the client.
 Corrections to the closing verdict, both now in the targets above: "not a
 hydration problem" was true of the composition cases and false at the
 floor; and the per-instance client cost of a runtime component is now
-sized against React on a public board — Solid +170 ms hydrate / +122
+sized against React on a public board — Nova +170 ms hydrate / +122
 mount over its floor on multifile-shop against React's +36 / +42, ~4–5×
 per styled element.
 
@@ -7862,7 +7862,7 @@ cannot match a string that never repeats), so 50 kB of raw keys cost 17
 kB compressed while React's 50 kB of _repeating_ markup costs ~0. Every
 element pays because the styled wrapper puts each one through the
 runtime element path, which keys unconditionally; the compiled template
-path keys its root and walks its static children — `vanilla-solid` at
+path keys its root and walks its static children — `vanilla-nova` at
 8.2 kB HTML gz vs React's 6.3 is that 2 kB of root keys.
 
 Key schemes, same page:
@@ -7939,7 +7939,7 @@ Cost sheet, measured (this machine; jantimon's cores are ~2.8× slower):
 
 ## Octane Board Refresh (2026-10-15): upstream 0.13.8, rebased fixtures, new baseline
 
-The first board since 2026-09-17. Solid `next` at `3e94215b4` (466 commits
+The first board since 2026-09-17. Nova `next` at `3e94215b4` (466 commits
 and ~13k lines moved under `packages/signals/src` since the Sep 17 board's
 `dd908fc12` — the core rewrite), Octane upstream at 0.13.8. Everything
 below is from `~/Development/octane-fork/benchmarks/results-next-oct15`
@@ -7952,15 +7952,15 @@ invalidated (below) are marked as such.
 - **The fork was rebased** onto `octanejs/octane` `main` at 0.13.8
   (`91dae8d73`, 781 commits past the 0.2.13 the Sep boards used): branch
   `bench/next-linked-oct15`, our seven fixture commits on top. Upstream's
-  edits to the Solid fixtures' `package.json` / `vite.config.js` were
+  edits to the Nova fixtures' `package.json` / `vite.config.js` were
   byte-identical to our rc.8 pin commit, so that commit dropped out and the
   only conflicts were `pnpm-workspace.yaml` / `pnpm-lock.yaml` (upstream's
-  side taken). Pins upstream moved: `solid-js` / `@solidjs/web` rc.14,
-  `@solidjs/vite-plugin` 3.0.0-next.49, `vue` 3.6.0-rc.1 → **rc.10**,
+  side taken). Pins upstream moved: `nova-js` / `@novajs/web` rc.14,
+  `@novajs/vite-plugin` 3.0.0-next.49, `vue` 3.6.0-rc.1 → **rc.10**,
   `svelte` 5.56.7 → 5.57.2. Unchanged: React 19.2.7, Playwright 1.61.1.
   Recipe in [`benchmarking-strategy.md` → Octane board
   workflow](./benchmarking-strategy.md#octane-board-workflow).
-- **The `next` link had to be rebuilt.** `~/Development/solid-next-bench`
+- **The `next` link had to be rebuilt.** `~/Development/nova-next-bench`
   no longer existed; recreated at `3e94215b4` on branch `bench/next-oct15`,
   compiler rc.15 built from source. Vite plugin next.49 drives it.
 - **Upstream's js-framework harness now batches sub-millisecond ops**
@@ -7971,14 +7971,14 @@ invalidated (below) are marked as such.
   repeated its small cases.
 - **Board exit 1, Octane's own gates again**: recursive-context's `work`
   sub-run "produced no targets"; hydration-interactivity's `octane-tsrx`
-  "hydration replaced a server-rendered article". Every Solid gate in all
+  "hydration replaced a server-rendered article". Every Nova gate in all
   26 suites passed.
 - **Two suites are invalid.** The board's last two timed suites,
   streaming-ssr and uibench, ran while a game and a Chrome renderer each
   held more than half a core. The tell is the reference frameworks' drift
   against Sep 17 (pins unchanged): React / Inferno / Svelte / Preact sit at
   0.97–1.05 on every suite through lifecycle-memory, then 1.3–1.5 on
-  streaming-ssr and **4.3–4.9 on uibench** (Solid 2.6 / 5.3 vs the quick
+  streaming-ssr and **4.3–4.9 on uibench** (Nova 2.6 / 5.3 vs the quick
   pass). Load does not cancel in the ratio: uibench read 1.90× Octane on the
   board against 1.63× in the clean quick pass an hour earlier. Both suites
   are rerun as part of the A/B below; uibench numbers in this section are
@@ -7989,7 +7989,7 @@ invalidated (below) are marked as such.
 
 ### The board
 
-`board-compare` (timed ops only), lower = Solid faster. Sep 17 = `next` at
+`board-compare` (timed ops only), lower = Nova faster. Sep 17 = `next` at
 `dd908fc12` vs Octane 0.2.13 / Vapor rc.1; Oct 15 = `3e94215b4` vs 0.13.8 /
 rc.10.
 
@@ -8029,7 +8029,7 @@ not from the board run.)
 ### Why the ratios moved: they got faster, we did not move
 
 Absolute drift Oct 15 / Sep 17 on ops ≥ 0.5 ms (timer-floor safe), geomean
-over every valid suite: **Solid 0.99 (96 ops)**, React 0.98, Inferno 1.01,
+over every valid suite: **Nova 0.99 (96 ops)**, React 0.98, Inferno 1.01,
 Svelte 0.99, Preact 1.00 — the machine and harness are comparable at the
 millisecond scale — **Octane 0.83 (74 ops)**, Vapor 1.00 overall but 0.43 on
 js-framework-reorder, 0.72 on effectful-list, 0.63 on chat-stream.
@@ -8042,15 +8042,15 @@ js-framework-reorder, 0.72 on effectful-list, 0.63 on chat-stream.
   shuffle 1.1 → 0.6 ms, the displace ops 0.21 → 0.065 ms,
   `remove_100_scattered` 1.06 → 0.32 ms. Our small-move fast path's 4×
   lead over Vapor on displace/rotate (Sep) is now ~1.2×.
-- Solid's own moves: todomvc 0.81 (the per-row ternary fixture plus a month
+- Nova's own moves: todomvc 0.81 (the per-row ternary fixture plus a month
   of `next`; the Sep 4× `add100` outlier is gone — 1.25× Vapor now),
   chat-stream 0.78 (every framework 0.8–0.9 there), dbmon 1.33 (Inferno
   1.36, Svelte 1.14 — suite-wide, not ours).
-- **Cross-board, there is no sign of a Solid regression from the rewrite at
+- **Cross-board, there is no sign of a Nova regression from the rewrite at
   the ±5% level on millisecond ops, and the clean uibench quick pass says
-  the same for sub-ms ops (Solid 0.976 over 96 cases).** That is not an
+  the same for sub-ms ops (Nova 0.976 over 96 cases).** That is not an
   A/B. The same-harness A/B — `dd908fc12` built in
-  `~/Development/solid-sep17-bench` and linked into the same fork, same
+  `~/Development/nova-sep17-bench` and linked into the same fork, same
   day, same Octane and Vapor — is set up and approved, pending an idle
   machine. It is the only read that does not depend on the harness having
   stood still, and it did not.
@@ -8064,7 +8064,7 @@ js-framework-reorder, 0.72 on effectful-list, 0.63 on chat-stream.
   2–3×); memo-wall `one_change` 1.85× Vapor; effectful-list
   `remove_100_scattered` 2.3× Vapor (1.35× Octane). September's uibench
   reading (2× Octane, parity with Vapor) is now 5× / 2.5×: the gap did not
-  grow — Solid's absolutes are flat — the others closed theirs.
+  grow — Nova's absolutes are flat — the others closed theirs.
 - **Bulk ops hold or lead.** js-framework `run` / `runlots` / `add` /
   `replace` / `clear` 0.96× Vapor as a group and 1.0–1.14× Octane;
   reorder `displace*` / `rotate*` 0.76–0.91× both; effectful-list mount
@@ -8088,9 +8088,9 @@ js-framework-reorder, 0.72 on effectful-list, 0.63 on chat-stream.
 
 ### Bundle size
 
-js-framework fixture, brotli: **Solid 21.9 KB** (Sep 17: 23.9 — down 8%
+js-framework fixture, brotli: **Nova 21.9 KB** (Sep 17: 23.9 — down 8%
 across the rewrite), Octane 26.1 (Sep: 43), Svelte 14.0, Ripple 13.1,
-Inferno 9.4, Preact 8.9, React 53.8. todomvc: Solid 13.9 vs Vapor 20.0,
+Inferno 9.4, Preact 8.9, React 53.8. todomvc: Nova 13.9 vs Vapor 20.0,
 Octane 30.1, Svelte 14.2. The app/framework split is meaningless under
 local links (framework shows 328 B); totals are fine.
 
@@ -8109,8 +8109,8 @@ local links (framework shows 328 B); totals are fine.
 ### Same-harness A/B: Sep 17 `next` vs today (2026-10-15, 15:50–16:11)
 
 The question the drift table could not answer: did the core rewrite move
-Solid's own numbers? Side A is the Sep 17 board's `next` (`dd908fc12`, built
-in `~/Development/solid-sep17-bench`) with `@solidjs/vite-plugin`
+Nova's own numbers? Side A is the Sep 17 board's `next` (`dd908fc12`, built
+in `~/Development/nova-sep17-bench`) with `@novajs/vite-plugin`
 3.0.0-next.43 — the Sep 17 compiler rejects the `sourceNames` option next.49
 passes, so A is that era's toolchain end to end; side B is `3e94215b4` with
 next.49. Same fork (0.13.8), same Octane / Vapor / React builds, same
@@ -8118,9 +8118,9 @@ Chromium, one idle machine, 21 minutes apart; the fork was relinked between
 sides and the runner rebuilt the fixtures. Results in
 `results-ab-sep17` / `results-ab-oct15`; reader `ab-compare.mjs` applies the
 runner's own noise rule (regression iff median > 1.15× **and** min > 1.10×).
-Octane's own B/A drift is the machine check — nothing but Solid changed.
+Octane's own B/A drift is the machine check — nothing but Nova changed.
 
-| suite                | Solid B/A (ops) | Octane B/A | flagged                                                                                                                                                  |
+| suite                | Nova B/A (ops) | Octane B/A | flagged                                                                                                                                                  |
 | -------------------- | --------------: | ---------: | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | uibench              |      0.960 (96) |      1.008 | none; one-item tree ops 0.76–0.89, worst cases 0.83–0.91                                                                                                 |
 | js-framework         |      0.999 (10) |      0.985 | none                                                                                                                                                     |
@@ -8139,7 +8139,7 @@ move on uibench is entirely Octane's and Vapor's: on today's harness the
 Sep 17 build reads 1.72× Octane / 1.66× Vapor, today's 1.65× / 1.60×.
 
 **Server lane: a probable time-to-shell regression, unconfirmed.** Read the
-mins, not the medians: Solid's `shell_allfast` min went 0.111 → 0.244 ms
+mins, not the medians: Nova's `shell_allfast` min went 0.111 → 0.244 ms
 while every other target's held (React 0.090 → 0.091, Preact 0.120 → 0.117,
 Octane 0.142 → 0.146, Ripple 0.032 → 0.052, Inferno 0.070 → 0.086); the
 totals did not move (`total_allfast` 0.83, `total_staggered` 1.01), so it is
@@ -8150,18 +8150,18 @@ core in one load snapshot — so that op is run noise and says nothing yet.
 The suite is Node-only and ~1 min per side; confirm with an interleaved
 B A B A before bisecting. If it holds, the field is the 196 commits since
 `dd908fc12` under `packages/web/src/server.ts`, `response.ts` and
-`packages/solid/src/server/` — the shell-end marker splice (#4030), the
+`packages/nova/src/server/` — the shell-end marker splice (#4030), the
 suspended-shell wait (#3771), the `createSSRResponse` settle changes, the
 frames tiers (#3860), Stage 8's live transport (#3653, #3660) — none
 implicated yet. The fixture is `renderToStream(...).pipe({ write, end })`
-from `@solidjs/web`, a `.tsrx` page with ten `@try/@pending` cards over
+from `@novajs/web`, a `.tsrx` page with ten `@try/@pending` cards over
 `createMemo(() => promise)`; shell = time to the first `write`.
 
 ### Interleaved confirmation (21:01–21:12): the shell "regression" was run drift
 
 B A B A over streaming-ssr and js-framework-reorder, relinking between each
 run (`results-il-{oct15-1,sep17-1,oct15-2,sep17-2}`; reader `il-compare.mjs`).
-Solid, median | min per run, B = today, A = Sep 17:
+Nova, median | min per run, B = today, A = Sep 17:
 
 | op                     |            B1 |            A1 |            B2 |            A2 | B/A med | B/A min |
 | ---------------------- | ------------: | ------------: | ------------: | ------------: | ------: | ------: |
@@ -8184,7 +8184,7 @@ pairing, as the A/B's unflagged reading said.
 lane measured** — browser DOM suites 0.985 B/A over 151 ops, SSR shell at
 parity alternated — across 466 commits and the core rewrite.
 
-What the suite does say, for both builds today: Solid's `shell_staggered`
+What the suite does say, for both builds today: Nova's `shell_staggered`
 is 0.64–0.82 ms min against Octane's 0.15–0.22 and React's 0.25–0.29 —
 3–5× on first-flush latency under staggered boundaries with equal totals.
 That is Sep open target 4 (`shell_staggered` 2.6× then), unchanged by the
@@ -8228,7 +8228,7 @@ key-fn / index-signal list, and every sparse removal fell through to the
 staging path. Not the diff algorithm (O(window), trims a one-item edit to a
 window of one) — the commit.
 
-**The change** (worktree `~/Development/solid-next-bench`, branch
+**The change** (worktree `~/Development/nova-next-bench`, branch
 `perf/map-array-subsequence`, `packages/signals/src/map.ts`): two fast
 paths in the general branch, after the small-move probe so its pinned
 shapes stay with it, and only when the length changed.
@@ -8277,13 +8277,13 @@ owners balance). Full suites green: signals 5,327 / web 1,732 + 511.
 |                                                                                                    | `table/[100,4]/filter/4`                                                              | 0.095 / 0.095               | 0.085 / 0.090       | −8%                                                                                                                          |
 |                                                                                                    | `tree/[10,50]/removeAll` (control)                                                    | 0.260 / 0.270               | 0.275 / 0.270       | flat                                                                                                                         |
 |                                                                                                    | `tree/[500]/[react_worst_case]` (control)                                             | 0.150 / 0.140               | 0.155 / 0.150       | flat                                                                                                                         |
-| Octane harness, same day (`results-ab-oct15` / `results-il-oct15-2` → `results-cand1-oct15`)       | uibench, 96 ops                                                                       | 1.654× Octane, 1.602× Vapor | **1.521× / 1.455×** | Solid 0.919 of itself, Octane's own drift 1.000                                                                              |
-|                                                                                                    | uibench one-item insert/remove (16)                                                   | 3.13× / 1.82×               | 2.64× / 1.51×       | Solid 0.84; `tree/[500]` removeFirst 0.57, insertFirst 0.60, insertLast 0.66, removeLast 0.72                                |
-|                                                                                                    | uibench table filters (16)                                                            | 1.84× / 2.82×               | 1.23× / 1.87×       | Solid 0.68                                                                                                                   |
+| Octane harness, same day (`results-ab-oct15` / `results-il-oct15-2` → `results-cand1-oct15`)       | uibench, 96 ops                                                                       | 1.654× Octane, 1.602× Vapor | **1.521× / 1.455×** | Nova 0.919 of itself, Octane's own drift 1.000                                                                              |
+|                                                                                                    | uibench one-item insert/remove (16)                                                   | 3.13× / 1.82×               | 2.64× / 1.51×       | Nova 0.84; `tree/[500]` removeFirst 0.57, insertFirst 0.60, insertLast 0.66, removeLast 0.72                                |
+|                                                                                                    | uibench table filters (16)                                                            | 1.84× / 2.82×               | 1.23× / 1.87×       | Nova 0.68                                                                                                                   |
 |                                                                                                    | uibench removeAll / renders / one-item moves / activate / anim / no_change (controls) |                             |                     | Solid 1.01 / 1.00 / 1.00 / 1.04 / 0.98 / 1.00                                                                                |
 |                                                                                                    | uibench worst-case reorders (4)                                                       | 2.37×                       | 2.66×               | Solid 1.09 — see below                                                                                                       |
 |                                                                                                    | js-framework-reorder, 14 ops                                                          | 1.012× / 1.122×             | **0.983× / 1.040×** | `removefirst` 0.071–0.090, `removeevery10` 0.80–0.82, the 100-row inserts 0.82–0.91                                          |
-|                                                                                                    | effectful-list, 6 ops                                                                 | 1.274×                      | 1.322×              | Octane's own drift 0.897 that run; Solid 0.93 of itself, `remove_100_scattered` 0.97 — its cost is 100 disposals, not arrays |
+|                                                                                                    | effectful-list, 6 ops                                                                 | 1.274×                      | 1.322×              | Octane's own drift 0.897 that run; Nova 0.93 of itself, `remove_100_scattered` 0.97 — its cost is 100 disposals, not arrays |
 
 Nothing flagged by the runner's rule in either direction. The Tier-1
 deltas are small because jsdom's DOM dominates a pair there; the fixture
@@ -8365,8 +8365,8 @@ others', into `results-cand3-oct15`.
 #### Candidates 3 and 4, measured (23:20–23:55) — the four-way table
 
 Same batch each (idle machine; Octane's own drift per run within 0.97–1.03
-on every group, so the Solid columns are read raw). Solid candidate / base
-per uibench op group; suite rows are `solid/octane` and `solid/vapor`.
+on every group, so the Nova columns are read raw). Nova candidate / base
+per uibench op group; suite rows are `nova/octane` and `nova/vapor`.
 
 |                                                       | size, minified / brotli over cap (per list scenario) | one-item insert/remove (16) | `tree/[500]` one-item (4) | table filters (16) | worst-case reorders (4) | removeAll / renders / moves / activate / anim / no_change | uibench suite       | jfb-reorder suite | jfb `removefirst` |
 | ----------------------------------------------------- | ---------------------------------------------------- | --------------------------- | ------------------------- | ------------------ | ----------------------- | --------------------------------------------------------- | ------------------- | ----------------- | ----------------- |
@@ -8440,7 +8440,7 @@ isolation, not a verdict. jfb-reorder `insertmid100` / `prepend100` are the
 same class (their min flipped 0.30 ↔ 0.40 between identical builds in the
 afternoon's interleave).
 
-**The board**, Solid / competitor geomean over timed ops, each suite from
+**The board**, Nova / competitor geomean over timed ops, each suite from
 its clean same-day run (22 suites vs Octane, 21 vs Vapor, uibench and the
 clean streaming-ssr rerun included):
 
@@ -8457,13 +8457,13 @@ are the target; the board dilutes it again over 16 suites that never make a
 structural list edit.
 
 Decision: candidate 4 goes to the PR (#4114, `perf/map-array-inplace-commit`
-in `~/Development/solid-next-bench`): +635–654 B minified per list-bearing
+in `~/Development/nova-next-bench`): +635–654 B minified per list-bearing
 scenario; brotli +165–544 B against the caps `next` carries after #4104's
 ratchet (brotli's layout noise is most of that spread). Ten inline caps
 raised and three frozen floors re-based with dated ledger lines
 (`Size-Exception` in the PR body): eleven from local bytes on the merged
 tree, the two router pages from CI's bytes — a local bundle of those two
-resolves `@solidjs/router` differently and reads ~7 KB under CI, so CI's
+resolves `@novajs/router` differently and reads ~7 KB under CI, so CI's
 first size run caught them (+295 / +294 B brotli over base). Candidate
 1's patch stays on file for the record; candidate 3 is candidate 4 minus
 `stageRemoval` and the length-first lines.
@@ -8489,8 +8489,8 @@ September open target 4 (`shell_staggered` 2.6×), re-measured today at
 process CPU profile windowed between a sentinel before `renderStream()` and
 one inside the first `onChunk`; `--prespin`, `--probe`, `--nostack`,
 `--dist`, `--target`, `--mode=time`), `tools/spin-worker-run.mjs` (the same
-with a Worker spinning for the process lifetime), and an unminified Solid
-bundle at `dist-prof/solid` (`vite build --ssr src/entry-server.ts --minify
+with a Worker spinning for the process lifetime), and an unminified Nova
+bundle at `dist-prof/nova` (`vite build --ssr src/entry-server.ts --minify
 false` from the fixture; the harness's own build inlines the linked runtime
 and minifies it). Node v26.4.0, Apple M5 (4 P + 6 E cores).
 
@@ -8505,7 +8505,7 @@ fires only on a no-progress retry. First-chunk time is synchronous CPU.
 
 ### 2. The staggered penalty is the machine, not the render
 
-| condition, Solid staggered (ms, median / min)     | shell                                               |
+| condition, Nova staggered (ms, median / min)     | shell                                               |
 | ------------------------------------------------- | --------------------------------------------------- |
 | unprofiled                                        | 1.03–1.09 / 0.42–0.59                               |
 | pre-spin 0.05 / 0.2 / 1 ms before each render     | 1.02 / 0.95 / 1.02 — unchanged                      |
@@ -8518,7 +8518,7 @@ fires only on a no-progress retry. First-chunk time is synchronous CPU.
 Octane shows the same shape: staggered 0.31–0.34 unprofiled, 0.058
 attributed with the profiler, all-fast 0.058–0.102. The **probe** — a fixed
 2·10⁵-iteration integer loop timed immediately before each render — runs
-**2.8 ms in the staggered loop and 1.05 ms in all-fast** for Solid (Octane
+**2.8 ms in the staggered loop and 1.05 ms in all-fast** for Nova (Octane
 2.84 / 1.2), and 0.84 ms with the spinning worker: in the staggered loop the
 main thread itself executes ~2.7× slower. A Node process whose main thread
 is idle for most of every 50 ms is scheduled onto an efficiency core; a
@@ -8530,7 +8530,7 @@ time a fixed-work probe beside the op; if it moves with the scenario, the
 numbers are core placement. Keeping the process busy (a spinning Worker) is
 the measurement fix; it belongs in the harness, upstream, not in a fixture.
 
-### 3. What survives: Solid's first chunk is ~115 µs of CPU, Octane's ~58
+### 3. What survives: Nova's first chunk is ~115 µs of CPU, Octane's ~58
 
 Unminified profile, staggered, 300 renders, 20 µs sampling, 153 µs/render
 attributed, `renderToStream` 113 inclusive:
@@ -8584,7 +8584,7 @@ lane's territory (owner pool, row-owner elision) and not a shell problem.
 
 Ruling for the suite: `shell_staggered` as measured today is an
 Apple-Silicon core-placement artifact multiplied onto a ~1.3× CPU gap, and
-it is not a Solid regression (the Sep 17 build reads the same, § earlier).
+it is not a Nova regression (the Sep 17 build reads the same, § earlier).
 The harness fix — keep the process busy during timing — belongs upstream;
 until it lands, read this suite's shell ops with the spinning-worker driver
 beside the harness number.
@@ -8647,17 +8647,17 @@ before and 0.72 after pinned, 0.68 before and **1.59 after** unpinned):
 | octane staggered | 0.066     | 0.350    | 5.3×      | 1.00            | 1.00              |
 | react            | 0.092     | 0.398    | 4.3×      | 1.38            | 1.14              |
 | preact           | 0.099     | 0.620    | 6.3×      | 1.50            | 1.77              |
-| **solid**        | **0.219** | 0.995    | 4.5×      | **3.30**        | 2.85              |
+| **nova**        | **0.219** | 0.995    | 4.5×      | **3.30**        | 2.85              |
 | ripple           | 0.067     | 0.172    | 2.6×      | 1.00            | 0.49              |
 | inferno          | 0.059     | 0.233    | 3.9×      | 0.89            | 0.67              |
 | octane all-fast  | 0.044     | 0.151    | 3.4×      | 1.00            | 1.00              |
 | react            | 0.049     | 0.109    | 2.2×      | 1.10            | 0.72              |
 | preact           | 0.052     | 0.128    | 2.4×      | 1.19            | 0.85              |
-| **solid**        | **0.090** | 0.136    | 1.5×      | **2.05**        | 0.90              |
+| **nova**        | **0.090** | 0.136    | 1.5×      | **2.05**        | 0.90              |
 | ripple           | 0.022     | 0.034    | 1.5×      | 0.50            | 0.22              |
 | inferno          | 0.027     | 0.106    | 3.9×      | 0.61            | 0.70              |
 
-Pinned spreads are tight (rme 6–13%, minima in the same order: Solid
+Pinned spreads are tight (rme 6–13%, minima in the same order: Nova
 staggered min 0.175 vs Octane 0.051, all-fast 0.078 vs 0.039), so thirty
 samples carry it. Total-time ops do not move (they are the fixture's data
 delays, ~50.7 ms staggered for everyone).
@@ -8665,11 +8665,11 @@ delays, ~50.7 ms staggered for everyone).
 Three corrections to §3–5 follow from the real numbers:
 
 1. **The gap is wider than the profile said, not narrower.** The warm CPU
-   window (§4) put Solid's first chunk at ~1.3× Octane's; the harness's
+   window (§4) put Nova's first chunk at ~1.3× Octane's; the harness's
    wall-clock first-chunk latency on a performance core is **2.05× all-fast
    and 3.3× staggered**. The all-fast 0.90× on the unpinned board was
    Octane being parked harder than us in that scenario (unpin/pin 3.4× vs
-   our 1.5×), not Solid being faster. Pinned, Solid has the slowest shell
+   our 1.5×), not Nova being faster. Pinned, Nova has the slowest shell
    on the board in both public scenarios; Ripple (0.022) and Inferno
    (0.027) are 2× faster than Octane.
 2. **Staggered costs us 2.4× all-fast; Octane 1.5×.** Staggered should be
@@ -8691,7 +8691,7 @@ strategy doc updated for the `--no-pin` flag and the probe fields.
 
 ### 7. Hops between the pending boundaries and the first write (03:25, pinned)
 
-Instrumented without touching the branch: `dist-marks/solid` is the
+Instrumented without touching the branch: `dist-marks/nova` is the
 unminified fixture bundle with eleven `__mark()` timestamps spliced in
 (renderToStream entry, `pipe`, the flush's `allSettled` continuation, each
 drain `attempt` before and after its `flushStubBatch`, `doShell`, its
@@ -8735,7 +8735,7 @@ ships pending). Yet the fixed-work probe reads 0.839 ms in both scenarios
 right before the render changes nothing (staggered 0.133 → 0.130 → 0.131;
 all-fast 0.101 → 0.102 → 0.102), so neither the core nor its clock is
 different. Octane in the same condition: 0.044 staggered vs 0.041
-all-fast, a 7% penalty where Solid pays 30–85%. What differs after a
+all-fast, a 7% penalty where Nova pays 30–85%. What differs after a
 50 ms render with ten timer-driven resolutions is the heap and the
 caches, not the thread — and the integer probe and spin allocate nothing.
 §8 discriminates between the new space after idle-time GC work and cold
@@ -8743,7 +8743,7 @@ code/data caches.
 
 ### 8. Not the heap: memory reducer, semi-space, GC counts (03:37, pinned)
 
-Solid staggered / all-fast shell medians, 100 renders each (the batch
+Nova staggered / all-fast shell medians, 100 renders each (the batch
 started with the chat renderer at 155% CPU, so read cells against the
 baseline in their own row, not against §7):
 
@@ -8770,7 +8770,7 @@ seroval's, the string tables). The integer probe and spin touch none of
 it, which is why they read flat. §9 tests it directly: run the fixture's
 own synchronous render pass, untimed, right before the timed render.
 
-### 9. Confirmed: the staggered excess is Solid's working set going cold (08:47, pinned)
+### 9. Confirmed: the staggered excess is Nova's working set going cold (08:47, pinned)
 
 `tools/shell-prof.mjs --prewarm=sync` runs the fixture's own synchronous
 render pass (`createBenchmarkStream("all-fast")`, never piped) right
@@ -8780,8 +8780,8 @@ ending in a ~1 ms gap). Shell medians, 100 renders:
 
 |                  | none              | sync pre-warm         | all-fast pre-warm     |
 | ---------------- | ----------------- | --------------------- | --------------------- |
-| solid staggered  | 0.146 (min 0.092) | **0.101** (min 0.080) | **0.099** (min 0.081) |
-| solid all-fast   | 0.099 (min 0.072) | 0.081 (min 0.070)     | 0.088                 |
+| nova staggered  | 0.146 (min 0.092) | **0.101** (min 0.080) | **0.099** (min 0.081) |
+| nova all-fast   | 0.099 (min 0.072) | 0.081 (min 0.070)     | 0.088                 |
 | octane staggered | 0.042 (min 0.034) | 0.038                 | 0.036                 |
 | octane all-fast  | 0.038             | 0.035                 | 0.037                 |
 
@@ -8795,7 +8795,7 @@ same mechanism, over the smaller 1.3 ms gap, is worth ~15% in all-fast.
 
 What this settles for the lane:
 
-- **Two numbers, both real.** Warm, Solid's first chunk is 2.0–2.3×
+- **Two numbers, both real.** Warm, Nova's first chunk is 2.0–2.3×
   Octane's (0.081–0.099 vs 0.035–0.044). Cold — the production condition,
   where a server's requests arrive milliseconds apart with other code in
   between — it is 3.3× (0.219 vs 0.066 on the harness), because our
@@ -8908,7 +8908,7 @@ cells under a 118%-CPU chat renderer, then repeated quiet):
 | staggered: shell                           | 0.096–0.101 ms | 0.099 (minified) / 0.112 (marks, noisier)                          |
 | all-fast: first-attempt stub batch         | 12.0 µs        | 9.2 µs                                                             |
 | all-fast: shell                            | 0.081 ms       | 0.080–0.081 ms                                                     |
-| harness pinned, solid staggered / all-fast | 0.219 / 0.090  | 0.186 / 0.090 (react and ripple moved −15% in the same run: drift) |
+| harness pinned, nova staggered / all-fast | 0.219 / 0.090  | 0.186 / 0.090 (react and ripple moved −15% in the same run: drift) |
 
 Halving the batch's promise count did not halve its cost: the 15–17 µs
 is the serializer _session_ (one `crossSerializeStream` per write:
@@ -8979,7 +8979,7 @@ unwind) and the boundary wrapper (lever 3, ~14 µs). Those are
 ### 13. Lever 2 read: what one suspending read costs the server (09:45)
 
 The path for `createMemo(() => props.promise)` read under a `<Loading>`
-during the shell pass (`packages/solid/src/server/signals.ts`
+during the shell pass (`packages/nova/src/server/signals.ts`
 `createMemo` / `processResult` / `settleServerAsync` /
 `createDeferredPromise`; `packages/web/src/server.ts` `serialize` /
 `guardChannel` / `trackSerialized`), per boundary:
@@ -9101,7 +9101,7 @@ Two findings the §13 reading missed:
 
 The channel promises (§13 fold a) are 3.1 µs for ten — real but third.
 
-**Picked, in order**, all runtime-only (`packages/solid/src/server/signals.ts`),
+**Picked, in order**, all runtime-only (`packages/nova/src/server/signals.ts`),
 no wire or protocol change:
 
 - **R0 — one pull per suspended hole.** When the eager pull throws
@@ -9136,7 +9136,7 @@ fold (a) and `NotReadyError` via `Object.create` (no `super()`), each
 
 Branch `perf/ssr-suspend-unwind` (worktree, from `next` @ dbc5d0005),
 commit 149adbdcc, changeset `ssr-suspend-unwind.md`: R0–R4 from §14,
-107 lines in `packages/solid/src/server/signals.ts`. Typecheck, solid,
+107 lines in `packages/nova/src/server/signals.ts`. Typecheck, nova,
 web (default, server, hydrate) and signals suites pass; no wire change.
 Log `results-pin-oct16/unwind-after.log` (the batch started under a 97%
 Spotlight `mds_stores`, so its first cells are high; the subtree profiles
@@ -9162,7 +9162,7 @@ re-raise it still does (2.3 → 4.4). Net −4.5 µs on the boundary
 subtree, ~5% of the warm shell. Wall-clock cells are inside noise:
 warm staggered 0.098–0.107 ms (before 0.096–0.101), warm all-fast 0.081
 (0.081); the harness moved every framework by the same −19% (the before
-run had the chat renderer at 92% CPU at its start), Solid staying at
+run had the chat renderer at 92% CPU at its start), Nova staying at
 3.29× / 2.15× Octane.
 
 Why less than the §14 estimate: a `finally` re-raise is cheaper than the
@@ -9215,7 +9215,7 @@ renders its children there (the client's memo would).
 
 Suites: signals 5322 pass; web default 1405 pass; **web hydrate 511 pass
 (16 expected fail, 2 skipped) — the streamed documents hydrate with
-aligned ids**; web server 1734 pass and 3 fail; solid 864 pass and 5
+aligned ids**; web server 1734 pass and 3 fail; nova 864 pass and 5
 fail. The eight failures are one pattern: `flow.spec.ts` "Hydration key
 alignment" / "Transparent insert effect alignment" and
 `dynamic-hydration.spec.tsx` create a `Show` / `dynamic` and never read
@@ -9246,7 +9246,7 @@ pinned (`results-pin-oct16/lazylist-after.log`, `results-lazylist-oct16`):
 | warm all-fast shell             | 0.081          | 0.081             | 0.083                                      |
 | `CardBody` subtree (profile)    | 34.2 µs        | 32.3              | **28.0**                                   |
 | `createLoadingBoundary` subtree | 56.0           | 51.5              | 55.1 (run at a slower shell median; noisy) |
-| harness, Solid ÷ Octane         | 3.30× / 2.05×  | 3.29× / 2.15×     | 3.37× / 2.17×                              |
+| harness, Nova ÷ Octane         | 3.30× / 2.05×  | 3.29× / 2.15×     | 3.37× / 2.17×                              |
 
 A counting build (`dist-count`: counters in `NotReadyError`, the memo
 `read`'s throw and the sync memo's `pull`, one untimed render) says why
@@ -9275,20 +9275,20 @@ solidjs/solid):
 
 | change                                                         | where                          | measured                                                 | status                                     |
 | -------------------------------------------------------------- | ------------------------------ | -------------------------------------------------------- | ------------------------------------------ |
-| trace ids from `Math.random`                                   | `@solidjs/web` `trace.ts`      | −3% warm shell CPU (97.5 vs 100.9 µs attributed)         | PR #4115, open                             |
-| fragment stubs by script                                       | `@solidjs/web` `server.ts`     | −2 µs (seroval's cost is per write, not per promise)     | branch `perf/ssr-fragment-stubs`, parked   |
-| one handler frame per owner scope; one pull per suspended hole | `solid-js` server `signals.ts` | −4.5 µs on the boundary subtree by profile               | branch `perf/ssr-suspend-unwind` 149adbdcc |
+| trace ids from `Math.random`                                   | `@novajs/web` `trace.ts`      | −3% warm shell CPU (97.5 vs 100.9 µs attributed)         | PR #4115, open                             |
+| fragment stubs by script                                       | `@novajs/web` `server.ts`     | −2 µs (seroval's cost is per write, not per promise)     | branch `perf/ssr-fragment-stubs`, parked   |
+| one handler frame per owner scope; one pull per suspended hole | `nova-js` server `signals.ts` | −4.5 µs on the boundary subtree by profile               | branch `perf/ssr-suspend-unwind` 149adbdcc |
 | list memos pull at the read                                    | same                           | CardBody subtree 32 → 28 µs; warm shell 0.098 → 0.093 ms | same branch, 960bcc498                     |
 
 Harness and fixture changes, which change what is measured and not the
 framework: the fork's streaming-ssr pins the main thread (b30fef17a;
-every framework's shell 2.5–6× lower, Solid's ratio to Octane _worse_:
+every framework's shell 2.5–6× lower, Nova's ratio to Octane _worse_:
 3.3× staggered, 2.1× all-fast); the profiling drivers
 (`shell-prof.mjs` with `--pin --prewarm --marks --under`,
 `build-prof.mjs`, the counting build). No fixture shape changed in this
 lane.
 
-What the lane established about Solid's streaming shell: warm, 2.1× Octane
+What the lane established about Nova's streaming shell: warm, 2.1× Octane
 (81 vs 38 µs on ten pending boundaries), of which ~55% is per-boundary
 machinery (owners, contexts, closures, the slot record, the channel
 promises, five throws) and ~17% the serializer; cold — the production
@@ -9299,12 +9299,12 @@ that pushes a record and throws once. A smaller per-request working set
 (the size work) and a per-boundary allocation diet are the two levers
 left, both larger than a lane.
 
-## Vapor Lane (2026-10-16, 12:30–13:30): where Solid trails Vue Vapor, by function
+## Vapor Lane (2026-10-16, 12:30–13:30): where Nova trails Vue Vapor, by function
 
-Direction (Ryan): the suites where Solid trails Vapor are the ones that say
-something about Solid's own design — same fine-grained model, so less
+Direction (Ryan): the suites where Nova trails Vapor are the ones that say
+something about Nova's own design — same fine-grained model, so less
 excuse than against Octane's different architecture. Board (§"Octane
-Board Refresh", Solid ÷ Vapor): signal-favoring 1.54, uibench 1.48,
+Board Refresh", Nova ÷ Vapor): signal-favoring 1.54, uibench 1.48,
 js-framework 1.43, event-delegation 1.33, effectful-list 1.29, chat-stream
 1.21, memo-wall 1.16, dbmon 1.10. Per op (`scratchpad/vapor-ops.mjs`
 over the board JSONs), the pattern is two families:
@@ -9329,13 +9329,13 @@ timing batches sized by time (a `vite preview` page has a 100 µs clock).
 Unminified `dist-prof` builds of both fixtures served on 5390–5393. Log
 `.logs/vapor-prof-2026-10-16.log`. Wall-clock per call (batched medians):
 
-| op                                                        | Solid   | Vapor    | ratio |
+| op                                                        | Nova   | Vapor    | ratio |
 | --------------------------------------------------------- | ------- | -------- | ----- |
 | signal-favoring bump (write + sync flush → one text node) | 0.56 µs | 0.175 µs | 3.2×  |
 | js-framework select (row click → class on two rows)       | 5.75 µs | 1.74 µs  | 3.3×  |
 | js-framework swap (rows 2 and 999)                        | 30.3 µs | 9.1 µs   | 3.3×  |
 
-What the attribution says (µs per call, Solid unless noted; the sentinel
+What the attribution says (µs per call, Nova unless noted; the sentinel
 and `evaluate` frames are excluded by reading inclusive time under the
 hook):
 
@@ -9361,7 +9361,7 @@ inclusive + `settle` 1.6 inclusive + `storeSetter` 1.55 inclusive; the
 DOM part is 1 µs (`className` 0.52, `setAttribute` 0.47). Vapor compiles
 `:class="{danger: row.id === selected}"` to a keyed selector:
 `setClassName` 0.65 + flush 0.4. Our like-for-like idiom is
-`createSelector` (exported from `solid-js`): fixture lever. The store's
+`createSelector` (exported from `nova-js`): fixture lever. The store's
 single-key write cost on a map-shaped object (clone on delete) is a core
 item for the store-using suites (dbmon, todomvc), separately.
 
@@ -9465,9 +9465,9 @@ boundary subtree by profile, nothing by stopwatch); its body says so.
 ### 3 (Vapor lane): js-framework, per op (16:45)
 
 Asked for the breakdown of the "huge" js-framework gap
-(`results-window-oct16`, Solid vs Vapor vs Octane):
+(`results-window-oct16`, Nova vs Vapor vs Octane):
 
-| op          |   Solid |   Vapor |  Octane | Solid ÷ Vapor |
+| op          |   Nova |   Vapor |  Octane | Nova ÷ Vapor |
 | ----------- | ------: | ------: | ------: | ------------: |
 | swap        |   55 µs |   13 µs |   21 µs |          4.36 |
 | select      |    7 µs |    3 µs |    5 µs |          2.77 |
@@ -9480,7 +9480,7 @@ Asked for the breakdown of the "huge" js-framework gap
 | update      |  340 µs |  400 µs |  320 µs |          0.85 |
 | run         |  2.5 ms |  3.1 ms |  2.4 ms |          0.80 |
 
-Geomean Solid ÷ Vapor over all ten: 1.44; over the seven ops that take
+Geomean Nova ÷ Vapor over all ten: 1.44; over the seven ops that take
 real time: 1.03; over the three sub-millisecond ops alone: 3.11. Were
 swap, select and select_lots at Vapor's numbers the suite would read
 1.02. Against Octane: 1.19 overall, 1.05 without the three. The suite
@@ -9498,7 +9498,7 @@ scattered removes.
 (refilling with `#run` when the table runs out), 300 profiled calls at
 20 µs on the unminified builds; log `.logs/vapor-prof-remove-2026-10-16.log`.
 
-|                                                  |                                                                                                                                                                            Solid |                             Vapor |
+|                                                  |                                                                                                                                                                            Nova |                             Vapor |
 | ------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: | --------------------------------: |
 | wall per call (click + commit + `querySelector`) |                                                                                                                                                                          10.0 µs |                            8.6 µs |
 | framework CPU, by frame                          |                                                                                                                                                                           ~17 µs |                             ~7 µs |
@@ -9518,11 +9518,11 @@ bugs, and the way to pay less is not to add a channel around them.
 
 The harness's 260 vs 120 µs is something else: `remove` runs on the
 single-click protocol with `document.querySelector('tbody tr:nth-child(5)
-td:nth-child(3) a')` inside the timed loop per click, and Solid's and
+td:nth-child(3) a')` inside the timed loop per click, and Nova's and
 Octane's fixtures commit synchronously inside `click()` (`flush()` /
 `flushSync`) where Vapor's `__benchFlush` awaits `nextTick`, so what the
 browser does between a synchronous mutation and the end of the dispatch
-lands in our window and not theirs. Solid and Octane read the same 260;
+lands in our window and not theirs. Nova and Octane read the same 260;
 the framework-level difference above is 10 µs. A harness note for the
 fork, alongside the pinning fix, when the Vapor lane's fixture items go
 in.
@@ -9554,13 +9554,13 @@ longer books a microtask flush that the synchronous `flush()` makes a
 no-op, and the bump drops 34% to 0.355 µs — 2.05× Vapor where the board
 read 3.1×. `flush(fn)` is the documented synchronous-commit form, the
 same shape as the other adapters' `flushSync` wrappers; committed in the
-fork (`signal-favoring/solid: bumps and sweeps commit through flush(fn)`),
+fork (`signal-favoring/nova: bumps and sweeps commit through flush(fn)`),
 a fixture change, reported as such: the board's signal-favoring column
-moves when the suite is rerun, Solid's code did not.
+moves when the suite is rerun, Nova's code did not.
 
 What remains of the 0.355 vs 0.173: `insertExpression`'s body (~0.35 of
 the 1.0 µs under the hook), `settle` 0.23, the flush and effect machinery
-(`flush` 1.0 inclusive → `runEffect` 0.56). A single write-to-DOM in Solid
+(`flush` 1.0 inclusive → `runEffect` 0.56). A single write-to-DOM in Nova
 2.0 runs the full scheduler cycle — companion resync, dormant sweep, the
 heap, effect queues, settle — for one effect; Vapor's `queueJob` →
 `flushJobs` → `setText` runs three functions. That fixed cycle is the
@@ -9571,10 +9571,10 @@ renderer one.
 ### 6 (Vapor lane): the signal-favoring column, and the lane closed (01:36–01:50)
 
 Rerun on `next` @ 7010268db with the `flush(fn)` adapter: bumps 0.42 →
-0.32 µs (Vapor 0.18, Octane 0.40), Solid ÷ Vapor on the suite 1.54 →
+0.32 µs (Vapor 0.18, Octane 0.40), Nova ÷ Vapor on the suite 1.54 →
 1.36; the sweep cells are quantized to 4 µs steps and unreadable either
 way (board log has the table and the harness note). A fixture change;
-Solid's code did not move.
+Nova's code did not move.
 
 **Lane ledger.** Runtime changes to solidjs/solid from the Vapor lane
 (as of this section; §8–§12 add to it): none shipped. Later the same day:
@@ -9593,9 +9593,9 @@ time a per-click `querySelector` and a synchronous commit inside
 `click()` that Vapor's `nextTick` form does not (`remove` framework-side
 is 10 vs 8.6 µs; the harness reads 260 vs 120).
 
-**What the lane established about Solid vs Vapor**, by op class:
+**What the lane established about Nova vs Vapor**, by op class:
 
-- _Full renders and mounts_: Solid ahead (uibench renders 0.4–0.5×,
+- _Full renders and mounts_: Nova ahead (uibench renders 0.4–0.5×,
   memo-wall mount 0.62×, js-framework run/runlots/add 0.8–0.9×).
 - _Single update_: 0.32 vs 0.18 µs after the fixture fix. The remaining
   ~0.15 µs is the scheduler's per-flush cycle run for one effect
@@ -9612,7 +9612,7 @@ is 10 vs 8.6 µs; the harness reads 260 vs 120).
   done).
 
 Closed here. Next, if the single-update constant is pursued: profile
-`flush()` on an empty-ish queue in `@solidjs/signals` (Node, no DOM) and
+`flush()` on an empty-ish queue in `@novajs/signals` (Node, no DOM) and
 count what runs for one dirty effect — `resyncUnflushedCompanions`,
 `sweepDormant`, the heap pass, `settle`, the effect queues — against what
 one effect needs.
@@ -9625,13 +9625,13 @@ one registration per row under its id, and on a change the effects of
 the old and the new key run after the flush — Solid 1's `createSelector`,
 emitted automatically for that one syntactic shape; anything else (a
 helper, a Set, a prop, a negation) falls back to a per-row effect on the
-source. Solid 2.0 dropped `createSelector` for the keyed store /
+source. Nova 2.0 dropped `createSelector` for the keyed store /
 projection idiom (04-stores.md), which the fixture uses: a plain
 `createStore({selected})` with a key per row id. The store releases a
 key's node when its last reader unlinks (`releaseSlot`), so the idiom
 holds for memory; what it pays is the staged write.
 
-Profiled with the call profiler on the unminified build, Solid on `next`
+Profiled with the call profiler on the unminified build, Nova on `next`
 @ 7010268db (`.logs/select-fixture-2026-10-17.log`):
 
 | select, µs per click | current fixture (`delete s[prev]`) | `s[prev] = false` + reset on run/clear | Vapor |
@@ -9643,7 +9643,7 @@ Profiled with the call profiler on the unminified build, Solid on `next`
 The delete forced the overlay rebuild at commit (`overlayRebuilds`: any
 delete, #3689's shape-stability rule); writing `false` keeps the fold on
 the in-place flatten. −28%, 2.4× Vapor instead of 3.4×. Fork commit
-`js-framework/solid: selection writes false instead of deleting; reset on
+`js-framework/nova: selection writes false instead of deleting; reset on
 run/clear` — a fixture change; the board's js-framework column moves
 when the suite is rerun. What remains is the transaction itself
 (`storeSetter` + `foldTarget` + `settle` ≈ 2.4 µs for two keys) against
@@ -9675,7 +9675,7 @@ overlay's own add) and leaves an overlay's committed key to `del`,
 counted at the rebuild as before. Four tests (`delete-key-count.test.ts`:
 200 selections stay at two keys and never draft as an overlay; delete and
 re-add; delete of a never-committed key; the overlay's two cases); the
-#3689 rebuild tests pass unchanged; signals 5343, solid 869, web default
+#3689 rebuild tests pass unchanged; signals 5343, nova 869, web default
 1379 pass. The fork fixture is back to `delete s[prev]`, no resets.
 
 | js-framework select, call profiler, µs per click | wall | store write path |
@@ -9694,24 +9694,24 @@ remaining 1.7 µs is the transaction itself against a map lookup (§7).
 
 ### 9 (Vapor lane): js-framework rerun with the store fix (03:05)
 
-`results-kcfix-oct17` vs `results-window-oct16` (Solid at
+`results-kcfix-oct17` vs `results-window-oct16` (Nova at
 `fix/store-delete-key-count`, the fork's fixture in its original
 `delete` form; all targets rerun):
 
-| op | Solid before | Solid after | Octane | Vapor | Solid ÷ Octane | Solid ÷ Vapor |
+| op | Nova before | Nova after | Octane | Vapor | Nova ÷ Octane | Nova ÷ Vapor |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | select | 7.2 µs | **6.2 µs** | 5.6 | 2.8 | 1.09 | 2.22 |
 | select_lots | 4.4 µs | **3.7 µs** | 3.7 | 1.8 | 1.00 | 2.06 |
 | swap | 55 µs | 55 µs | 22 | 16 | 2.51 | 3.39 |
 | the seven real-time ops | — | within noise | | | 0.71–1.15 | 0.83–1.12 |
 
-Suite geomean Solid ÷ Octane 1.19 → 1.09, Solid ÷ Vapor 1.44 → 1.41.
+Suite geomean Nova ÷ Octane 1.19 → 1.09, Nova ÷ Vapor 1.44 → 1.41.
 The harness shows −14/−16% on the two selection ops where the call
 profiler showed −38% on the framework's own work: its protocol (a
 synchronous click dispatch per select, alternating two rows) carries a
 fixed share that does not move. select_lots is now level with Octane and
 select within 10%; both remain ~2.1× Vapor, which is the transaction
-against the compiled selector (§7–8). Ryan: selection is the shape Solid
+against the compiled selector (§7–8). Ryan: selection is the shape Nova
 always won against React's, and he tested it thoroughly before dropping
 `createSelector` — the drift was a 2.0 bug under the design, not the
 design.
@@ -9721,14 +9721,14 @@ design.
 Ryan placed the rewrite "around rc.1"; the log agrees: one commit,
 079721584 (2026-08-19, "Store rewrite: single-home storage model replaces
 the legacy store (#3019)"), shipped the same day as 2.0.0-rc.1. The tree
-before it has the old package layout (`solid-signals`, `solid-web`,
+before it has the old package layout (`nova-signals`, `nova-web`,
 pre-rxcore-collapse), so the comparison used the published packages:
-standalone copies of the js-framework Solid fixture (same `delete`-form
+standalone copies of the js-framework Nova fixture (same `delete`-form
 source, outside the fork's workspace so its `link:` overrides do not
-apply) on `solid-js` / `@solidjs/web` / `@solidjs/signals` 2.0.0-rc.0
+apply) on `nova-js` / `@novajs/web` / `@novajs/signals` 2.0.0-rc.0
 (2026-08-12, the last legacy-store release) and 2.0.0-rc.1 (the rewrite as
-first shipped; `@solidjs/signals` pinned by override, since rc.1's range
-resolves to rc.15 today), each with the `@solidjs/vite-plugin` published
+first shipped; `@novajs/signals` pinned by override, since rc.1's range
+resolves to rc.15 today), each with the `@novajs/vite-plugin` published
 that day (3.0.0-next.28 / next.31); the call profiler, unminified builds,
 select of a different row per click. Log `.logs/select-rc-ab-2026-10-17.log`.
 
@@ -9769,7 +9769,7 @@ So yes: it was worse, and the work since rc.1 (the small-move path, the
 reconciler fixes) took 45% off it. On the Octane board swap has read 49–60
 µs since September against Vapor's 13–16 and Octane's 21–22 — the harness
 protocol over the same 29 µs. The journal's older js-framework-benchmark
-rows say the same thing in its units: Solid 2 trailed Solid 1 on
+rows say the same thing in its units: Nova 2 trailed Solid 1 on
 `05_swap1k` by 46–77% from the first baselines, with the udomdiff
 reconciler named as the cause and the two-anchor swap-backward branch as
 the lever — a lever the single-anchor rewrite of 2026-05-07 (dom-expressions
@@ -9822,7 +9822,7 @@ testing uibench tree structures" — was the gate: uibench through the board
 runner, oracle identical to the previous run (96 cases, 23,331 elements,
 32,543 shared keyed identities), `tree/[500]/[virtual_dom_worst_case]`
 −17%, `[snabbdom_worst_case]` −14%, `[moveFromEndToStart(1)]` −11%, tree
-removeAll −7 to −11%, reverse flat on all four shapes, geomean Solid ÷
+removeAll −7 to −11%, reverse flat on all four shapes, geomean Nova ÷
 Vapor 1.496 → 1.452 (tree insert/remove/move cases 1.384 → 1.338). Suites:
 insert spec with the #574 and five migration cases, web default / server /
 hydrate at the same counts as `next`; a throwaway 4000-seed permutation
@@ -9876,7 +9876,7 @@ identity guard on the previous array is what keeps a stale hint out: a
 skipped render, a held pass or a cleared list each produce a different
 previous array. Two WeakMaps in flatten.ts, ~70 lines in all.
 
-**Correctness.** Signals 5339, solid 869, insert spec 68, web default /
+**Correctness.** Signals 5339, nova 869, insert spec 68, web default /
 server / hydrate 1381 / 1719 / 509 — the same counts as `next`. A
 throwaway pipeline fuzz (signal list → `mapArray` → `r.insert`): a
 1000-row swap; 300 seeds of 120-row lists with swaps, rotations, single
@@ -9899,11 +9899,11 @@ results `results-movehint-oct17`, control `results-walkgate2-oct17`.
 (5.7), the insert effect's normalize pass (2.7), recompute overhead and two
 native inserts — the two-pass item diff plus flatten, not the DOM diff.
 js-framework through the board runner: swap 55.3 → 19.5 µs (Vapor 16.7,
-Octane 22.9; Solid ÷ Vapor 3.39 → 1.17), every other op within ±3% except
+Octane 22.9; Nova ÷ Vapor 3.39 → 1.17), every other op within ±3% except
 select / select_lots at +22 / +24% and update at −17% in the same run —
 an interleaved select A/B on the two servers (cached rows, three pairs)
 read 5.53 / 5.66 / 5.56 against 5.66 / 5.63 / 5.78 µs, so the select rows
-were noise; geomean Solid ÷ Vapor 1.44 → 1.21, ÷ Octane 1.19 → 1.00.
+were noise; geomean Nova ÷ Vapor 1.44 → 1.21, ÷ Octane 1.19 → 1.00.
 
 Then the two findings that park it:
 
@@ -9943,23 +9943,23 @@ the fuzz specs are not in the tree.
 
 ### 13 (Vapor lane): uibench's keyed lists — the general path, and disposal's missing slot (2026-10-17, 05:50–08:00)
 
-Next lane by the board: uibench, Solid ÷ Vapor 1.45 after #4133, with
+Next lane by the board: uibench, Nova ÷ Vapor 1.45 after #4133, with
 `tree/[500]/[react_worst_case]` at 7–9× the single largest ratio anywhere.
 §12 had shown why the move hint could not help here: the fixture's
 `<For each keyed={byId}>` allocates `_rows`, and `mapArray` skips the
 small-move path whenever row or index signals exist. So every uibench edit
-runs the general keyed path. Four cases profiled on Solid and Vapor with
+runs the general keyed path. Four cases profiled on Nova and Vapor with
 the fork's uibench profiler (`tools/prof.mjs`, CPU and allocation,
 unminified builds; log `.logs/uibench-prof-2026-10-17.log`):
 
 | µs per op (CPU attributed; wall) | react_worst_case | insertFirst(1) | removeFirst(1) | table/[100,4]/removeAll |
 | --- | ---: | ---: | ---: | ---: |
-| Solid / Vapor wall | 135 / 30 | 45 / 35 | 55 / 25 | 165 / 55 |
+| Nova / Vapor wall | 135 / 30 | 45 / 35 | 55 / 25 | 165 / 55 |
 | `updateKeyedMap` incl | 70 | 20 | 19 | 120 (disposal 118) |
 | `reconcileArrays` incl | 18 | 3.5 | 5 | 0 |
 | `disposeChildren` | 4 | 0 | 4.5 | **118** |
 | `cleanChildren` (native `textContent = ""`) | 0 | 0 | 0 | 60 |
-| allocation, Solid / Vapor | 58 / 6.7 KB | 14 KB | 13 KB | 18 / 7.3 KB |
+| allocation, Nova / Vapor | 58 / 6.7 KB | 14 KB | 13 KB | 18 / 7.3 KB |
 
 Three findings. (1) react_worst_case — two rows out, one far move — is
 mapArray's general path: the key map over 498 rows, the step-one walk with
@@ -10009,9 +10009,9 @@ add (`_modified` is gated on effect `_type` and declared there;
 `disposeChildren` 118 → 18 µs; its allocation 12 → 0.2 KB. Board, against
 the back-to-back walk-gate control, oracle identical (96 / 23,331 /
 32,543): removeAll family 0.36×, filters 0.56×, single insert/remove/move
-0.78×, activate 0.96, renders 0.99, reverse 1.03, worst cases 0.97; Solid ÷
+0.78×, activate 0.96, renders 0.99, reverse 1.03, worst cases 0.97; Nova ÷
 Vapor over the 96 cases **1.48 → 1.14** (removeAll 1.76 → 0.63, filters
-1.90 → 1.07, single-row ops 1.72 → 1.35), Solid ÷ Octane 1.17. js-framework
+1.90 → 1.07, single-row ops 1.72 → 1.35), Nova ÷ Octane 1.17. js-framework
 through the same runner: clear −3%, creates within ±3%, the select cells
 +20% (the harness drift the morning's interleaved A/B showed to be noise).
 Results `results-ownerflags-oct17`; logs `.logs/owner-flags-ab-2026-10-17.log`,
@@ -10039,10 +10039,10 @@ merged #4104/#4114/#4115/#4122 as well as the three open PRs.
 
 | geomean over suites | Oct 15 | now |
 | --- | ---: | ---: |
-| Solid ÷ Octane (22 suites) | 0.929 | **0.853** |
-| Solid ÷ Vapor (21 suites) | 1.045 | **0.970** |
+| Nova ÷ Octane (22 suites) | 0.929 | **0.853** |
+| Nova ÷ Vapor (21 suites) | 1.045 | **0.970** |
 
-Where it moved (Solid ÷ Octane, Solid ÷ Vapor): uibench 1.90 → 1.19,
+Where it moved (Nova ÷ Octane, Nova ÷ Vapor): uibench 1.90 → 1.19,
 1.70 → 1.15 (the Oct 15 uibench run was invalid; against the valid Oct 16
 run it is 1.58 → 1.19 and 1.50 → 1.15 — §13's slot, with §11's walks);
 event-delegation 0.84 → 0.71, 1.33 → 1.01 (`delegated_input_burst` 3.6 →
@@ -10061,7 +10061,7 @@ harness gate exit in both runs and are not to be read: recursive-context
 today alike; its 84% swing is on quantized 25 µs cells) and
 hydration-interactivity.
 
-Read: Solid is now ahead of Vapor on the board's geomean and 15% ahead of
+Read: Nova is now ahead of Vapor on the board's geomean and 15% ahead of
 Octane, with the remaining Vapor deficits concentrated where the lane left
 them — js-framework 1.35 (swap and select, design), signal-favoring 1.27
 (the per-write constant), uibench 1.15 (the general keyed path), chat-stream
@@ -10079,11 +10079,11 @@ size caps). Eleven client suites ran on a fresh baseline and on each
 client revert; streaming-ssr ran three interleaved rounds with and without
 #4122 (pinned harness). Results `results-abl-*-oct17`; log
 `.logs/ablation-2026-10-17.log`; reader script in the session scratchpad.
-"Buys" below is Solid ÷ Vapor with the change reverted over the same with
+"Buys" below is Nova ÷ Vapor with the change reverted over the same with
 it in — within-run pairing, so machine drift cancels; the noise column is
 the fresh baseline against §14's run of the same build.
 
-| suite (Solid ÷ Vapor) | noise | #4114 buys | #4133 buys | #4136 buys |
+| suite (Nova ÷ Vapor) | noise | #4114 buys | #4133 buys | #4136 buys |
 | --- | ---: | ---: | ---: | ---: |
 | uibench | +2.0% | **+11.7%** | +3.1% | **+29.9%** |
 | js-framework-reorder | +4.6% | +3.8% | **+11.4%** | +1.6% |
@@ -10110,7 +10110,7 @@ Per family or op where the effect clears its own noise:
 - **#4133** (reconciler walks): reorder rotations +13%, displacements
   +10–24%, `insertmid100` +44%; memo-wall `one_change` **+37–54%**; uibench
   single-row +8%; effectful-list scattered remove +13%.
-- **#4122** (suspend unwind): `shell_staggered`, Solid's own ms, every round
+- **#4122** (suspend unwind): `shell_staggered`, Nova's own ms, every round
   faster with it — 0.158 vs 0.195, 0.163 vs 0.177, 0.150 vs 0.173 (mean
   0.157 vs 0.182 ms, **−14%**, ~25 µs of time-to-first-byte under suspended
   boundaries); `shell_allfast` 0.095 vs 0.100 (inside noise); totals are the
@@ -10169,7 +10169,7 @@ arrays the review's differential fuzz found 0 divergences from `next` in
 **Option 3, measured and dropped.** A variant keeping the reclaim with the
 cheapest possible check (`parentNode` only when there is no slot marker,
 the full check with one) kept none of the swap gain (29.5 vs `next` 29.9
-vs PR 25.8 µs) and 15–30% of the rest (Solid ÷ Vapor, option 3 over the
+vs PR 25.8 µs) and 15–30% of the rest (Nova ÷ Vapor, option 3 over the
 PR: reorder +9.7%, displacements +15.2%, memo-wall +7.8%, `one_change`
 +35.3%, uibench +2.1%). The cost is the per-row DOM read itself, not the
 symbol read or the closure.
@@ -10198,7 +10198,7 @@ order around a moved-away node, and the anchor cases. Six fail on the old
 
 **Final numbers, same base** (`next` @ e1ced780e with #4129/#4132/#4136/
 #4138; log `.logs/final-check-2026-10-18.log`; results `results-fc-*`):
-swap 29.4–29.8 → 24.8–25.9 µs (Vapor 9.0). Solid ÷ Vapor, two rounds,
+swap 29.4–29.8 → 24.8–25.9 µs (Vapor 9.0). Nova ÷ Vapor, two rounds,
 #4133 against `next`: memo-wall −7.9% (`one_change` −25.2%),
 js-framework-reorder −5.8% (rotations −9.7%, displacements −5.9%), uibench
 −1.9% (single-row −4.8%, filters −7.0%), reverse and removeAll flat. The
@@ -10252,7 +10252,7 @@ branched from):
 Logs: `.logs/perwrite-bump-2026-10-18.log`,
 `.logs/perwrite-measure-2026-10-19.log`.
 
-| | Solid | Vue / Vapor | ratio |
+| | Nova | Vue / Vapor | ratio |
 | --- | ---: | ---: | ---: |
 | core, ns per write | 130 | 36 | 3.6× |
 | bump, µs per call | 0.37 | 0.175 | 2.1× |
@@ -10371,12 +10371,12 @@ into a `<template>`'s inert document, and switches to
 attributes, or a lazy-loading `<img>`/`<iframe>`
 (`template_subtree_is_import_node`, `packages/compiler/src/dom/element.rs`).
 `importNode` creates the clone in the document, so a custom element upgrades
-at clone time, before Solid's walk sets its properties. A `cloneNode` copy
+at clone time, before Nova's walk sets its properties. A `cloneNode` copy
 from the inert document upgrades only when it is inserted. The question was
 whether one path could replace the special case, and what that costs on the
 Octane board.
 
-**No board fixture emits flag 1.** A scan of every built Solid fixture bundle
+**No board fixture emits flag 1.** A scan of every built Nova fixture bundle
 found no flagged template, no `loading=` attribute and no custom-element
 tag. Dropping the flag in favour of plain `cloneNode` changes nothing on the
 board, but it reopens the upgrade-timing problem the flag exists for. The
@@ -10397,9 +10397,9 @@ there on `next` too.
 **Setup.** `next` @ 4ea2f4986 and both probes, two rounds interleaved per
 round (next, import, adopt), 11 client suites chosen for template mounts.
 Results are in `results-tpl-{next,import,adopt}-r{1,2}-oct25`, the log in
-`.logs/template-clone-2026-10-25.log`. Each figure is Solid's own per-op
+`.logs/template-clone-2026-10-25.log`. Each figure is Nova's own per-op
 score against `next` from the same round, as a geomean over ops and then
-over rounds. list-clear has no Solid target, which leaves 10 suites.
+over rounds. list-clear has no Nova target, which leaves 10 suites.
 
 | suite | import | adopt | `next` r2 / r1 |
 | --- | ---: | ---: | ---: |
@@ -10442,15 +10442,15 @@ call. The probe branches stay local.
 ### 19 (Vapor lane, follow-up): `next` re-checked, small moves priced, and a new baseline on Octane 0.16.7 (2026-11-10/11)
 
 Three questions: has `next` regressed since the Oct 17 board (§14), is
-mapArray's small-move fast path (#3227) worth its size, and where does Solid
+mapArray's small-move fast path (#3227) worth its size, and where does Nova
 stand against current Octane and Vapor.
 
 **Regression check.** The §14 board's 26 suites, on `next` @ aaf528d3a, with
 the fork left on Octane 0.13.8 so the ratios compare with §14
-(`results-board-next-nov10`). Solid ÷ Octane went 0.853 → 0.835 and Solid ÷
-Vapor 0.970 → 0.949. Solid's own times rose on several suites, but Octane's
+(`results-board-next-nov10`). Nova ÷ Octane went 0.853 → 0.835 and Nova ÷
+Vapor 0.970 → 0.949. Nova's own times rose on several suites, but Octane's
 and Vapor's rose with them (todomvc and scheduler-responsiveness +24–30% for
-all three), so that is the machine. The one suite where only Solid moved was
+all three), so that is the machine. The one suite where only Nova moved was
 scaling-curves, at update_96 through update_512.
 
 - **scaling-curves, interleaved against the §14 code** (5a968c407, three
@@ -10493,21 +10493,21 @@ note that the path "made other ops slower" does not reproduce: removing it
 speeds nothing up. The probe branch stays local.
 
 **The fork was not fully linked.** The old branch's `pnpm-workspace.yaml`
-had lost its five link overrides, and its lockfile resolved every Solid
+had lost its five link overrides, and its lockfile resolved every Nova
 package to the published 2.0.0-rc.14. The board ran on leftover symlinks
 from an earlier install. js-framework reached the worktree (the small-move
 probe moved it), but not every fixture or the compiler is certain to have.
-Once relinked, ssr-throughput's Solid render went 0.311 → 0.223 ms on the
+Once relinked, ssr-throughput's Nova render went 0.311 → 0.223 ms on the
 same commit, with Octane and Vapor unchanged. SSR numbers from fork boards
 before Nov 11 may describe rc.14, not `next`. Check the links with
-`readlink -f benchmarks/*/solid/node_modules/@solidjs/web` before any board.
+`readlink -f benchmarks/*/nova/node_modules/@novajs/web` before any board.
 
-**ssr-throughput was never on the board.** Its Solid targets are named
-`news-50/solid` and `news-500/solid`, and `board-compare.mjs` matched only
-`solid`, so §14 and every board before it left the suite out of the geomean.
+**ssr-throughput was never on the board.** Its Nova targets are named
+`news-50/nova` and `news-500/nova`, and `board-compare.mjs` matched only
+`nova`, so §14 and every board before it left the suite out of the geomean.
 The script now pairs targets within each prefix group (fork d6f9d4ccc).
 
-**New baseline.** Upstream rewrote its history, so the fork's ten Solid
+**New baseline.** Upstream rewrote its history, so the fork's ten Nova
 commits were cherry-picked onto `origin/main` at Octane 0.16.7 as
 `bench/next-linked-nov10` (see benchmarking-strategy.md). Vue is unchanged
 at 3.6.0-rc.10. One run, `next` @ aaf528d3a, fully linked
@@ -10515,11 +10515,11 @@ at 3.6.0-rc.10. One run, `next` @ aaf528d3a, fully linked
 
 | | Octane 0.13.8 (Nov 10) | Octane 0.16.7 (Nov 11) |
 | --- | ---: | ---: |
-| Solid ÷ Octane, 23 suites | 0.848 | **0.891** |
-| Solid ÷ Vapor, 22 suites | 0.973 | **0.966** |
+| Nova ÷ Octane, 23 suites | 0.848 | **0.891** |
+| Nova ÷ Vapor, 22 suites | 0.973 | **0.966** |
 
 Octane got faster: dbmon −24%, memo-wall −21%, uibench −14%,
-js-framework-reorder −13% in its own times. Solid still trails Octane on
+js-framework-reorder −13% in its own times. Nova still trails Octane on
 streaming-ssr 1.63×, dbmon 1.28×, svg-dashboard 1.17×, effectful-list 1.13×,
 js-framework 1.10× and uibench 1.07×. Against Vapor it trails on js-framework
 1.33×, ssr-throughput 1.22×, scaling-curves 1.21×, effectful-list 1.18× (one
@@ -10540,9 +10540,9 @@ wrapped `Element.prototype.moveBefore` and `Node.prototype` methods via
 | --- | --- | ---: |
 | Octane 0.16.7 | 919 `moveBefore` | 0.69 ms |
 | Vue Vapor | 919 `insertBefore` | 1.98 ms |
-| Solid `next` | 631 `replaceChild` + 369 `insertBefore` | ~2.0 ms |
+| Nova `next` | 631 `replaceChild` + 369 `insertBefore` | ~2.0 ms |
 
-Octane moves every connected node with `moveBefore()`. Solid took it only for
+Octane moves every connected node with `moveBefore()`. Nova took it only for
 the focused node (#3997), on the earlier finding that using it for every node
 "cost whole-list reorders 4–8% once layout ran" (#4261). Its `replaceChild`
 path also detaches the old node, which the pass then places again.
@@ -10562,7 +10562,7 @@ rounds (`results-mb3-*`):
   reverse ~−3%. Swap within noise.
 - todomvc noise (`next` moved −20% between its own rounds); the rest flat.
 - +18–21 B minified on the app scenarios, brotli −42 to +30 B.
-- Six-suite geomean, Solid ÷ Octane: 1.018 → 0.972 and 1.000 → 0.963; Solid
+- Six-suite geomean, Nova ÷ Octane: 1.018 → 0.972 and 1.000 → 0.963; Nova
   ÷ Vapor: 1.003 → 0.961 and 0.991 → 0.965.
 
 The #4261 cost did not reproduce with layout running in these suites.

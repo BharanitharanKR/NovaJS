@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  *
  * `getTraceContext()` × concurrent renders outside any request scope (a bare
  * `renderToString`/`renderToStream`, no framework, no
@@ -9,11 +9,11 @@
  * caller's own render, found through its owner, or not at all.
  */
 import { afterEach, beforeEach, describe, expect, test } from "vitest";
-import { renderToStream, renderToString, getTraceContext } from "@solidjs/web";
-import type { RenderLive, TraceContext } from "@solidjs/web";
-import { OBSERVE, createMemo, getOwner, runWithOwner, type Owner } from "solid-js";
+import { renderToStream, renderToString, getTraceContext } from "@novajs/web";
+import type { RenderLive, TraceContext } from "@novajs/web";
+import { OBSERVE, createMemo, getOwner, runWithOwner, type Owner } from "nova-js";
 
-const RequestContext = Symbol.for("solid.RequestContext");
+const RequestContext = Symbol.for("nova.RequestContext");
 
 function delay(ms: number) {
   return new Promise(r => setTimeout(r, ms));

@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  *
  * solidjs/solid#4064 — a live hole whose value is a `<For>`'s rows marks
  * each row, and on a live response a sweep that changed some rows sends
@@ -7,8 +7,8 @@
  * Anywhere else the hole goes whole.
  */
 import { expect, test } from "vitest";
-import { createMemo, For, Repeat } from "solid-js";
-import { Loading } from "@solidjs/web";
+import { createMemo, For, Repeat } from "nova-js";
+import { Loading } from "@novajs/web";
 import { renderServerComponent } from "../../frames/src/frame-sink.js";
 import { content, records } from "./wire.js";
 

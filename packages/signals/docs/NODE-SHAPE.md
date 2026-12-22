@@ -14,7 +14,7 @@ from code.
 Provenance:
 
 - §11, §11b, §11c, §12, §12b, §12c — recovered verbatim (lightly trimmed of
-  benchmark chatter) from `packages/solid-signals/DESIGN-PATCH-CHANNEL.md` at
+  benchmark chatter) from `packages/nova-signals/DESIGN-PATCH-CHANNEL.md` at
   `3a505c7a` (2026-08-21).
 - §12d, §12e — **reconstructed 2026-09-14 from the code comments that cite
   them**; no committed version of the journal contained these entries. The
@@ -30,9 +30,9 @@ Related: `INTERNALS-ASYNC-STATE.md` §1 (node state fields),
 
 Stage 2 closed the store/list story. The remaining bottleneck was the
 REACTIVE CORE's fixed costs, isolated against the r3 heap engine
-(js-reactivity-benchmark, `solid-2.0-benchmarks` branch): overall
-solid-next / r3 = 2.20x; / r3-solid-target = 1.67x (so ~1.3x is the cost of
-Solid's target semantics; ~1.67x our implementation of them). Engine choice
+(js-reactivity-benchmark, `nova-2.0-benchmarks` branch): overall
+nova-next / r3 = 2.20x; / r3-nova-target = 1.67x (so ~1.3x is the cost of
+Nova's target semantics; ~1.67x our implementation of them). Engine choice
 CONFIRMED: r3's heap still wins the diamond/avoidable-propagation shapes it
 was chosen for; alien-signals is not the answer.
 

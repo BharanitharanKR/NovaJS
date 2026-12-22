@@ -14,12 +14,12 @@
  *     left with `X-Frame-Stream: ""` and a primary frame with id `""` — the
  *     client's `applyFlightResponse` then resolved the call to the
  *     envelope's `undefined` value and rendered nothing (#3641);
- *   - compiled SSR output renders through `@solidjs/web` (`ssrSelect` /
+ *   - compiled SSR output renders through `@novajs/web` (`ssrSelect` /
  *     `ssrOption` for `<select value>`); a frames copy with its own runtime
  *     once streamed `<select value>` inside a server component unresolved.
  *
  * `externalizeFramesServerRuntime` (rollup.config.js) resolves those
- * imports to `@solidjs/web/server-functions/server` and `@solidjs/web`; the
+ * imports to `@novajs/web/server-functions/server` and `@novajs/web`; the
  * client half does the same through `externalizeSharedTransport`. Neither
  * is visible from source-level specs (one module graph, one instance), so
  * this suite runs against the BUILT artifacts (the turbo `test` task depends
@@ -79,10 +79,10 @@ describe("frames/dist/server*.js share the server-function and SSR runtimes", ()
       const code = readFileSync(join(PKG_ROOT, "frames", "dist", file), "utf8");
       // The invocation ledger (#3641) and the codec entry must be the
       // handler's own instance.
-      const serverFunctions = importedNames(code, "@solidjs/web/server-functions/server");
+      const serverFunctions = importedNames(code, "@novajs/web/server-functions/server");
       expect(
         serverFunctions,
-        `${file}: no import from @solidjs/web/server-functions/server`
+        `${file}: no import from @novajs/web/server-functions/server`
       ).not.toBeNull();
       expect(serverFunctions).toEqual(
         expect.arrayContaining([
@@ -96,16 +96,16 @@ describe("frames/dist/server*.js share the server-function and SSR runtimes", ()
       );
       // The SSR runtime the sink drives must be the one compiled output
       // calls (`ssrSelect`, `ssrOption`) and the app renders documents with.
-      const web = importedNames(code, "@solidjs/web");
-      expect(web, `${file}: no import from @solidjs/web`).not.toBeNull();
+      const web = importedNames(code, "@novajs/web");
+      expect(web, `${file}: no import from @novajs/web`).not.toBeNull();
       expect(web).toEqual(
         expect.arrayContaining(["renderToStream", "createLiveHoles", "isResponseEnvelope"])
       );
       // No private copy of either runtime: the registries' process-state
       // keys, the handler, the invocation reader, the renderer, the gate.
       for (const marker of [
-        "solid.ServerFunctionRegistrations",
-        "solid.ServerFunctionMethods",
+        "nova.ServerFunctionRegistrations",
+        "nova.ServerFunctionMethods",
         "function handleServerFunctionRequest",
         "function getEventServerFunctionInvocation",
         "function guardFailures",
@@ -124,8 +124,8 @@ describe("frames/dist/client*.js share the server-function client (#3640)", () =
   for (const file of CLIENT_ARTIFACTS) {
     test(`${file} imports flight delivery from the shared client and inlines no registry`, () => {
       const code = readFileSync(join(PKG_ROOT, "frames", "dist", file), "utf8");
-      const client = importedNames(code, "@solidjs/web/server-functions/client");
-      expect(client, `${file}: no import from @solidjs/web/server-functions/client`).not.toBeNull();
+      const client = importedNames(code, "@novajs/web/server-functions/client");
+      expect(client, `${file}: no import from @novajs/web/server-functions/client`).not.toBeNull();
       expect(client).toEqual(
         expect.arrayContaining([
           "deliverFlightData",
@@ -148,7 +148,7 @@ describe("frames/dist/client*.js share the server-function client (#3640)", () =
 });
 
 describe("a single-flight server-component call carries its invocation id (#3641)", () => {
-  // A consumer-shaped install (the package under `node_modules/@solidjs/web`
+  // A consumer-shaped install (the package under `node_modules/@novajs/web`
   // of a temp dir), so the child's bare imports resolve the way a published
   // install does — root `exports` map, conditions and all.
   let consumer: string;
@@ -156,24 +156,24 @@ describe("a single-flight server-component call carries its invocation id (#3641
   // The issue's reproduction, verbatim in shape: a flight source registered,
   // a POST server-component call with `X-Single-Flight`, then the frame
   // header and the primary frame's chunk ids. Plus the SSR-runtime seam:
-  // a select's state provided through `@solidjs/web` (what compiled output
+  // a select's state provided through `@novajs/web` (what compiled output
   // does) must reach an option the frame stream's renderer renders.
   const PROBE = `
-    import { ssr, ssrSelect, ssrIn, ssrOption } from "@solidjs/web";
+    import { ssr, ssrSelect, ssrIn, ssrOption } from "@novajs/web";
     import {
       configureServerFunctionsServer,
       createServerReference,
       getEventServerFunctionInvocation,
       handleServerFunctionRequest,
       registerServerReference
-    } from "@solidjs/web/server-functions/server";
+    } from "@novajs/web/server-functions/server";
     import {
       FRAME_STREAM_HEADER,
       frameTransformDirectResult,
       frameTransformFlightResult,
       frameTransformResult
-    } from "@solidjs/web/frames/server";
-    import { provideRequestEvent } from "@solidjs/web/storage";
+    } from "@novajs/web/frames/server";
+    import { provideRequestEvent } from "@novajs/web/storage";
 
     createServerReference(registerServerReference("view-1", async () => () => "view markup"));
     createServerReference(
@@ -250,9 +250,9 @@ describe("a single-flight server-component call carries its invocation id (#3641
   `;
 
   beforeAll(() => {
-    consumer = mkdtempSync(join(tmpdir(), "solid-web-frames-server-instance-"));
-    mkdirSync(join(consumer, "node_modules", "@solidjs"), { recursive: true });
-    symlinkSync(PKG_ROOT, join(consumer, "node_modules", "@solidjs", "web"), "junction");
+    consumer = mkdtempSync(join(tmpdir(), "nova-web-frames-server-instance-"));
+    mkdirSync(join(consumer, "node_modules", "@novajs"), { recursive: true });
+    symlinkSync(PKG_ROOT, join(consumer, "node_modules", "@novajs", "web"), "junction");
     writeFileSync(join(consumer, "package.json"), '{"type":"module"}');
     writeFileSync(join(consumer, "probe.mjs"), PROBE);
   });
@@ -262,7 +262,7 @@ describe("a single-flight server-component call carries its invocation id (#3641
   });
 
   // One child Node per export condition: `--conditions` selects the tier for
-  // every entry at once (frames, server-functions, the runtime, solid-js),
+  // every entry at once (frames, server-functions, the runtime, nova-js),
   // which is exactly how an app's build resolves them.
   for (const [label, flags] of [
     ["default", []],

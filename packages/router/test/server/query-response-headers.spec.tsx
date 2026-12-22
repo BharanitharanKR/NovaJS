@@ -1,4 +1,4 @@
-import { createMemo, Errored } from "solid-js";
+import { createMemo, Errored } from "nova-js";
 import { vi } from "vitest";
 import {
   createRequestEvent,
@@ -7,8 +7,8 @@ import {
   redirect,
   renderToStream,
   respond
-} from "@solidjs/web";
-import { provideRequestEvent } from "@solidjs/web/storage";
+} from "@novajs/web";
+import { provideRequestEvent } from "@novajs/web/storage";
 import { query } from "../../src/data/query.js";
 import { createRouter } from "../../src/index.js";
 

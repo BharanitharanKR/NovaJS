@@ -89,7 +89,7 @@ export const $TRACK = Symbol(__DEV__ ? "STORE_TRACK" : 0),
   $PROXY = Symbol(__DEV__ ? "STORE_PROXY" : 0),
   $RECORD = Symbol(__DEV__ ? "VIEW_RECORD" : 0);
 
-export namespace SolidStore {
+export namespace NovaStore {
   export interface Unwrappable {}
 }
 
@@ -102,7 +102,7 @@ export type NotWrappable =
   | Function
   | null
   | undefined
-  | SolidStore.Unwrappable[keyof SolidStore.Unwrappable];
+  | NovaStore.Unwrappable[keyof NovaStore.Unwrappable];
 
 // ---------------------------------------------------------------------------
 // raw marking (R42 / RUL-12: a value is never both wrapped and raw)

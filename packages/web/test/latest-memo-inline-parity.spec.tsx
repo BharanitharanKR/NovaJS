@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 // `latest()` read inline in a hole and the same read through a memo
@@ -17,7 +17,7 @@ import {
   flush,
   isPending,
   latest
-} from "solid-js";
+} from "nova-js";
 import { render } from "../src/index.js";
 
 async function tick() {

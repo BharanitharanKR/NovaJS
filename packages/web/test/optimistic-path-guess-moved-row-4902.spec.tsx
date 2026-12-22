@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 // #4902 (fuzz seed 41, board app: one keyed optimistic store per fetch). A
@@ -9,7 +9,7 @@
 // still out (F-11). Passing a copy (`{ ...row }`) keeps it too. The signals
 // version is packages/signals/tests/optimistic-path-guess-moved-row-4902.test.ts.
 import { test, expect } from "vitest";
-import { For, action, createSignal, createOptimisticStore, flush, refresh } from "solid-js";
+import { For, action, createSignal, createOptimisticStore, flush, refresh } from "nova-js";
 import { render } from "../src/index.js";
 
 const tick = async () => {

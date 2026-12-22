@@ -1,11 +1,11 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 // #3969: a refetch plus a write that swaps a `<Show>` to a fallback holding
 // `<Spinner on={isPending(project)} />` tripped the flush loop guard under the
-// dev server: solid-refresh runs each component inside a transparent memo
-// (`createProxy` in solid-js/refresh). Mounted by the held swap, that memo is
+// dev server: nova-refresh runs each component inside a transparent memo
+// (`createProxy` in nova-js/refresh). Mounted by the held swap, that memo is
 // born held; the insert effect reading it also reads the verdict lane of
 // `isPending`. Its pass joined the hold only through the born-held memo, yet
 // the lane entry treated it as lane work that read a held write and re-derived
@@ -20,13 +20,13 @@ import {
   flush,
   isPending,
   untrack
-} from "solid-js";
+} from "nova-js";
 import { render, type JSX } from "../src/index.js";
 
 beforeEach(() => vi.useFakeTimers());
 afterEach(() => vi.useRealTimers());
 
-// What solid-refresh's proxy does around a component body.
+// What nova-refresh's proxy does around a component body.
 const hmr =
   <P,>(c: (p: P) => JSX.Element) =>
   (props: P) =>

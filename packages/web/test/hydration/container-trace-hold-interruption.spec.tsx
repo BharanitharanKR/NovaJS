@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  *
  * Interruptions DURING the hold. The frame holds a trace-carrying occurrence
@@ -22,8 +22,8 @@
  *      (`prepareTier` is idempotent), one re-sync, both mount.
  */
 import { afterEach, describe, expect, test, vi } from "vitest";
-import { createSignal, flush } from "solid-js";
-import { hydrate } from "@solidjs/web";
+import { createSignal, flush } from "nova-js";
+import { hydrate } from "@novajs/web";
 import { createStream } from "seroval";
 import {
   After,

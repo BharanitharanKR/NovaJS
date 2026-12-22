@@ -1,8 +1,8 @@
-/** @jsxImportSource @solidjs/web */
+/** @jsxImportSource @novajs/web */
 import { createContext, runInContext } from "node:vm";
 import { expect, test } from "vitest";
-import { createMemo, Errored, NoHydration } from "solid-js";
-import { renderToStream } from "@solidjs/web";
+import { createMemo, Errored, NoHydration } from "nova-js";
+import { renderToStream } from "@novajs/web";
 
 async function render(shared: Promise<string>, hydrate = true) {
   function Page() {

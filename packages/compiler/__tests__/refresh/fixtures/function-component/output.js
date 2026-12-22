@@ -1,6 +1,6 @@
-import { $$component as _$$component } from "solid-refresh";
-import { $$refresh as _$$refresh } from "solid-refresh";
-import { $$registry as _$$registry } from "solid-refresh";
+import { $$component as _$$component } from "nova-refresh";
+import { $$refresh as _$$refresh } from "nova-refresh";
+import { $$registry as _$$registry } from "nova-refresh";
 const _REGISTRY = _$$registry();
 const App = _$$component(_REGISTRY, "App", function App() {
 	// increment handler
@@ -17,7 +17,7 @@ const App = _$$component(_REGISTRY, "App", function App() {
 		console
 	})
 });
-import { createSignal } from "solid-js";
+import { createSignal } from "nova-js";
 const LIMIT = 10;
 export default App;
 if (import.meta.hot) {

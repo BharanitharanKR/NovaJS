@@ -4,20 +4,20 @@
  * `@solidjs/start-devtools/protocol` defines them (solidjs/solid-start-devtools#48).
  * They are copied here until a devtools release ships that entry. Then the
  * constants take the types of the package's, as `src/diagnostics` does with
- * `@solidjs/diagnostics/protocol`, so drift fails this plugin's compile.
+ * `@novajs/diagnostics/protocol`, so drift fails this plugin's compile.
  */
 
-/** Opens a file in the editor: `GET /__solid/devtools/open-in-editor?file=src/App.tsx:12:5`. */
-export const OPEN_IN_EDITOR_PATH = '/__solid/devtools/open-in-editor';
+/** Opens a file in the editor: `GET /__nova/devtools/open-in-editor?file=src/App.tsx:12:5`. */
+export const OPEN_IN_EDITOR_PATH = '/__nova/devtools/open-in-editor';
 
 /** Toolbar to server, once it connects. The payload is a `DevServerHello`. */
-export const DEVTOOLS_HELLO_EVENT = 'solid:devtools:hello';
+export const DEVTOOLS_HELLO_EVENT = 'nova:devtools:hello';
 
 /** Server to toolbar, the answer to the hello. The payload is a `DevServerInfo`. */
-export const DEVTOOLS_INFO_EVENT = 'solid:devtools:info';
+export const DEVTOOLS_INFO_EVENT = 'nova:devtools:info';
 
 /** Server to toolbar, each server error after the hello. The payload is a `ServerErrorMessage`. */
-export const DEVTOOLS_SERVER_ERROR_EVENT = 'solid:devtools:server-error';
+export const DEVTOOLS_SERVER_ERROR_EVENT = 'nova:devtools:server-error';
 
 export interface DevServerHello {
   /** When the page started loading, in milliseconds since the epoch. */
@@ -26,9 +26,9 @@ export interface DevServerHello {
 
 /** Package versions resolved from the app root. A package that was not found is left out. */
 export interface DevServerVersions {
-  'solid-js'?: string;
-  '@solidjs/web'?: string;
-  '@solidjs/vite-plugin'?: string;
+  'nova-js'?: string;
+  '@novajs/web'?: string;
+  '@novajs/vite-plugin'?: string;
   vite?: string;
 }
 

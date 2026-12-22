@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  *
  * solidjs/solid#4029 — aborting `renderToStream`'s `signal` mid-render
  * disposes the tree inside the `abort` listener. A cleanup that threw there
@@ -9,8 +9,8 @@
  * cleanup's throw goes to the render's error hook as a failed render.
  */
 import { describe, expect, test } from "vitest";
-import { renderToStream, Loading, type ServerErrorContext } from "@solidjs/web";
-import { createMemo, onCleanup } from "solid-js";
+import { renderToStream, Loading, type ServerErrorContext } from "@novajs/web";
+import { createMemo, onCleanup } from "nova-js";
 
 function delay(ms: number) {
   return new Promise(r => setTimeout(r, ms));

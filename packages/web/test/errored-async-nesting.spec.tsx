@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  *
  * #2821: an error thrown by an async re-fetch must reach a wrapping <Errored>
@@ -13,7 +13,7 @@
  */
 import { describe, expect, test } from "vitest";
 import { render } from "../src/index.js";
-import { createMemo, createSignal, Errored, Loading, flush } from "solid-js";
+import { createMemo, createSignal, Errored, Loading, flush } from "nova-js";
 
 function deferred<T = void>() {
   let resolve!: (value: T) => void;

@@ -96,7 +96,7 @@ function decodeSafe(text: string): string {
 // Build-variant dev flag: the string literal is replaced at build time, so
 // prod minification drops the guarded branch and the assert behind it — the
 // validation costs no production bytes.
-const DEV = "_SOLID_DEV_" as unknown as boolean;
+const DEV = "_NOVA_DEV_" as unknown as boolean;
 
 export function serializeCookie(name: string, value: string, options: CookieOptions = {}): string {
   if (DEV) assertServableCookie(name, options);

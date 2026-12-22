@@ -53,7 +53,7 @@
  * not active scripts (the reason the frame consumer must not reuse the $df*
  * helpers).
  */
-import { createOwner, createMemo, getOwner, runWithOwner, NoHydration, Hydration } from "solid-js";
+import { createOwner, createMemo, getOwner, runWithOwner, NoHydration, Hydration } from "nova-js";
 import {
   sharedConfig,
   runInServerComponentScope,
@@ -62,7 +62,7 @@ import {
   creationStamp,
   shareAsyncIterable,
   trackFillReads
-} from "solid-js/internal";
+} from "nova-js/internal";
 
 // EXPERIMENTAL — the frames/server-components surface ships as an
 // experimental preview, excluded from the 2.0 stability guarantee: API
@@ -163,7 +163,7 @@ const ssrAsyncValue = value => createMemo(() => value, { serialize: false });
 const scopeStamp = typeof creationStamp === "function" ? creationStamp : () => 0;
 
 /**
- * Render server-owned output under NoHydration semantics (mimicking solid's
+ * Render server-owned output under NoHydration semantics (mimicking nova's
  * `<NoHydration>`): elements emit no hydration keys and async values skip
  * hydration serialization — adopted server content's HTML IS its data, so
  * per-element keys are pure tax ("hydration:false regions"). Ids are still
@@ -206,7 +206,7 @@ function serverComponentScope(render, live = false) {
 // live server function answers with in process (server-functions/server
 // `brandLive`). The document face reads it at scope entry — see
 // `frameTransformDirectResult`.
-const LIVE_SOURCE = Symbol.for("solid.LiveSource");
+const LIVE_SOURCE = Symbol.for("nova.LiveSource");
 import { renderToStream, createLiveHoles, RequestContext } from "../../src/server.js";
 import { devCheck } from "../../src/diagnostics.js";
 import { createJSONSerializer } from "../../serialization/src/serializer.js";
@@ -275,7 +275,7 @@ function wirePreload(entry) {
  * hydration data, e.g. an async `dynamic()` instance's record) resolves to
  * the call's BINDING (`b`, one per address): the placeholder wrapped with
  * its constant address accessor and branded `COMPONENT_BINDING`
- * (`Symbol.for("solid.component-binding")`, the frame transport's contract),
+ * (`Symbol.for("nova.component-binding")`, the frame transport's contract),
  * the same shape the transport's own `bindingFor` mints for a network or
  * intercept answer — so an equals-gated reader (`dynamic`) that adopted the
  * reference keeps its instance when a post-load answer for the same call
@@ -285,7 +285,7 @@ function wirePreload(entry) {
 const SERVER_COMPONENT_BOOTSTRAP_EXPR =
   "(self._$SC||(self._$SC={c:{},a:{},b:{},r(i,a){var c=this.c[i]||(this.c[i]=(p,b)=>self._$SC.impl(i,p,b));" +
   "if(!a)return c;this.a[a]=i;this.reg&&this.reg(a,i);" +
-  'return this.b[a]||(this.b[a]=Object.assign(p=>c(p,()=>a),{[Symbol.for("solid.component-binding")]:{component:c,address:a}}))}}))';
+  'return this.b[a]||(this.b[a]=Object.assign(p=>c(p,()=>a),{[Symbol.for("nova.component-binding")]:{component:c,address:a}}))}}))';
 
 // Serializer contexts (one per emitted script — see seroval's
 // crossSerializeStream) whose script already carries the bootstrap; later
@@ -358,7 +358,7 @@ export function frameSkeleton(html) {
  * Digests of every live-hole range in `html` (nested included) and of every
  * attr hole addressed in it whose baseline text the sink holds.
  */
-const ROW_HTML = Symbol.for("solid.rowHtml");
+const ROW_HTML = Symbol.for("nova.rowHtml");
 function holeDigests(html, attrText, into = {}) {
   for (const m of html.matchAll(HOLE_RANGE)) {
     into["lh:" + m[1]] = textDigest(stripHoleMarkers(m[2]));
@@ -1066,17 +1066,17 @@ const DEFAULT_MAX_YIELDS = 64;
 const DEFAULT_MAX_DURATION_MS = 30_000;
 // The abort reason a response's own `cancel` tears its render down with:
 // the reader left, so the stream must not dress the end as a bound.
-const DISCONNECTED = Symbol("solid.frames.disconnected");
+const DISCONNECTED = Symbol("nova.frames.disconnected");
 // A pipe writable's hook for the tiers the sync render pass minted (see
 // `createFrameSink`'s `announce`): `serverComponentResponse` writes them
 // into the response head, which it builds right after the pass. Module-
 // private — the `pipe` writable's public shape is `write`/`end`.
-const ANNOUNCE = Symbol("solid.frames.announce");
+const ANNOUNCE = Symbol("nova.frames.announce");
 // A pipe writable's hook for the shell: the root's html has gone into the
 // stream (or, on a resume the client already shows, its differing holes).
 // `serverComponentResponse` sends its head here, as `createSSRResponse` does
 // for a document (#5283). Module-private, like `ANNOUNCE`.
-const SHELL = Symbol("solid.frames.shell");
+const SHELL = Symbol("nova.frames.shell");
 
 function frameStream(makeCode, options) {
   const { id = "", version = 1 } = options.frame || {};
@@ -1526,7 +1526,7 @@ function suppressedFill(render) {
 // range at placement, or at the record of a region left occluded.
 // Markup nodes carry the server runtime's brand (see `SSR_NODE` in
 // src/server.ts): only branded objects are trusted as finished markup.
-const SSR_NODE = Symbol.for("solid.ssrNode");
+const SSR_NODE = Symbol.for("nova.ssrNode");
 const markup = (t: any, h?: any, p?: any): any =>
   h ? { t, h, p, $: SSR_NODE } : { t, $: SSR_NODE };
 let parked: Map<number, any> | null = null;
@@ -1647,7 +1647,7 @@ export function createDocumentSlotProps(clientProps, frameId) {
   };
   // Client content renders under a per-occurrence hydration-key OWNER
   // scope, so the adopting client re-renders each slot under the SAME
-  // scope and solid's registry claims the server-rendered nodes by key —
+  // scope and nova's registry claims the server-rendered nodes by key —
   // templates never ship as data (the claim IS the transfer). Key chains
   // derive from the owner id on both sides (getNextChildId), which is why
   // this is an owner, not a render-context poke. Inside the serverOwned
@@ -2063,7 +2063,7 @@ export function createDocumentSlotProps(clientProps, frameId) {
 // places natively (see docs/frame-seams-decision.md). Kept in sync with the
 // consumer by convention — the two don't share a module (server-only vs
 // client-only). `display:contents` keeps it layout-transparent.
-const FRAME_TAG = "solid-frame";
+const FRAME_TAG = "nova-frame";
 const FRAME_ID_ATTR = "data-fid";
 // The argument hash of the call a document boundary shows (#4042), so a
 // client mount can pick its own site when sites were minted in a different
@@ -3234,9 +3234,9 @@ export function frameTransformResult(event, result, context) {
 // per key, a hole's whole content where the wire sent row ops), then the
 // shared batches from the next one on. The render ends when its last tap
 // does, as a disconnect ends a per-viewer one.
-const HOLE_SOURCE = Symbol("solid.frames.holeSource");
+const HOLE_SOURCE = Symbol("nova.frames.holeSource");
 const BROADCASTS = new Map();
-const IS_DEV = "_SOLID_DEV_" as unknown as boolean;
+const IS_DEV = "_NOVA_DEV_" as unknown as boolean;
 
 function broadcastResponse(key, component, options, signal, have, init) {
   let shared = BROADCASTS.get(key);

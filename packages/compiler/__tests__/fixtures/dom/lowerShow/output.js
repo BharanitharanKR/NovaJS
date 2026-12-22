@@ -13,8 +13,8 @@ var _tmpl$5 = /* @__PURE__ */ _$template(`<span>`);
 var _tmpl$6 = /* @__PURE__ */ _$template(`<label>none`);
 var _tmpl$7 = /* @__PURE__ */ _$template(`<label>`);
 var _tmpl$8 = /* @__PURE__ */ _$template(`<div>`);
-import { Show, createSignal, createMemo, createStore } from "solid-js";
-import { Show as Visible } from "@solidjs/web";
+import { Show, createSignal, createMemo, createStore } from "nova-js";
+import { Show as Visible } from "@novajs/web";
 const [user, setUser] = createSignal();
 const total = createMemo(() => 1);
 let mutable = createSignal(0)[0];
@@ -241,7 +241,7 @@ const InExpression = (props) => (() => {
 	})());
 	return _el$17;
 })();
-// Kept: not Solid's `<Show>`.
+// Kept: not Nova's `<Show>`.
 const Local = () => {
 	const Show = (props) => props.children;
 	return _$createComponent(Show, {

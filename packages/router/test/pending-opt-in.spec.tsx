@@ -4,7 +4,7 @@
  * use, and an app that wants the in-flight destination reads it with
  * `latest()` on the location.
  */
-import { render } from "@solidjs/web";
+import { render } from "@novajs/web";
 import {
   createMemo,
   createRenderEffect,
@@ -16,7 +16,7 @@ import {
   runWithOwner,
   type Owner,
   type ParentProps
-} from "solid-js";
+} from "nova-js";
 import { vi } from "vitest";
 import {
   createRouter,
@@ -275,7 +275,7 @@ describe("pay-for-use pending state (#655)", () => {
       await settle();
       expect(target()).toBeUndefined();
       // a synchronous navigation never reads as pending: verdict readers see
-      // the screen, and its flush commits it (solid 2.0.0-rc.14's hold model)
+      // the screen, and its flush commits it (nova 2.0.0-rc.14's hold model)
       expect(effect).toEqual([undefined, "/slow", undefined, undefined, "/slow", undefined]);
     } finally {
       app.cleanup();

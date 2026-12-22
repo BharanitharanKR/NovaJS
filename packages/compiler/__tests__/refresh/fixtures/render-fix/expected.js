@@ -1,6 +1,6 @@
-import { render, hydrate } from "@solidjs/web";
-import * as web from "@solidjs/web";
-import { render as domRender } from "solid-js/web";
+import { render, hydrate } from "@novajs/web";
+import * as web from "@novajs/web";
+import { render as domRender } from "nova-js/web";
 const _cleanup = render(() => 1, document.body);
 if (import.meta.hot) import.meta.hot.dispose(_cleanup);
 const _cleanup2 = hydrate(() => 2, document.body);

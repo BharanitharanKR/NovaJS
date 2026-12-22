@@ -1,9 +1,9 @@
-/** @jsxImportSource @solidjs/web */
+/** @jsxImportSource @novajs/web */
 // #3972: an async memo's retry (its source settled) runs under its own
 // render's context, not whichever concurrent render set it last — or the
 // slot content it creates takes the other render's ids. Repro by ibniss.
 import { expect, test } from "vitest";
-import { renderToStream, type JSX } from "@solidjs/web";
+import { renderToStream, type JSX } from "@novajs/web";
 import {
   children,
   createMemo,
@@ -13,8 +13,8 @@ import {
   createSignal,
   createStore,
   Show
-} from "solid-js";
-import { sharedConfig } from "solid-js/internal";
+} from "nova-js";
+import { sharedConfig } from "nova-js/internal";
 
 const render = (code: () => any) => renderToStream(code).pipeTo(new WritableStream({ write() {} }));
 

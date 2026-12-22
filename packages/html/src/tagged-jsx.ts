@@ -28,7 +28,7 @@ import {
   RawTextElements,
   trustedHTML,
   type JSX
-} from "@solidjs/web";
+} from "@novajs/web";
 import { ComponentRegistry, TaggedJSXInstance } from "./types.js";
 
 const flat = (arr: any[]) => {

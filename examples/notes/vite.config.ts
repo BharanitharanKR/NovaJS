@@ -1,6 +1,6 @@
 import { fileURLToPath } from "node:url";
 import { defineConfig } from "vite";
-import solid from "@solidjs/vite-plugin";
+import nova from "@novajs/vite-plugin";
 
 // The same turnkey setup as ../hackernews, plus the one piece a read-only app
 // never needs: `serverFunctions.configure` names a module evaluated in the
@@ -14,7 +14,7 @@ export default defineConfig({
   },
   server: { port: 3006 },
   plugins: [
-    solid({
+    nova({
       start: {},
       ssr: true,
       serverFunctions: { components: true, configure: "src/server-config.ts" }

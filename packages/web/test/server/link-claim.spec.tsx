@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  *
  * Link claims in server HTML (solidjs/solid#3878): the compiled
  * `ssrLinkClaim` hole after a candidate anchor's attributes, the per-render
@@ -16,8 +16,8 @@ import {
   Loading,
   dynamic,
   type LinkClaimHandler
-} from "@solidjs/web";
-import { createMemo } from "solid-js";
+} from "@novajs/web";
+import { createMemo } from "nova-js";
 import {
   frameTransformDirectResult,
   renderServerComponent,
@@ -42,7 +42,7 @@ function collect(code: () => any, options?: any): Promise<string> {
 /**
  * A router-shaped handler: the request's pathname is "current", a path
  * prefix is "active"; `target` / `download` / `rel~=external` opt out, like
- * `@solidjs/router`'s `managedUrl`. Records every call so the tests can see
+ * `@novajs/router`'s `managedUrl`. Records every call so the tests can see
  * what the hole handed over.
  */
 function routerHandler(pathname: string, calls: Record<string, unknown>[] = []) {

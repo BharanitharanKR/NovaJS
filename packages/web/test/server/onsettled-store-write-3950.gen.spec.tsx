@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  *
  * Server half of test/hydration/onsettled-store-write-3950.spec.tsx: renders
  * each variant and writes its shell plus the boundary's chunk.

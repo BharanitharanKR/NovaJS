@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 // #4748: the signal-form sibling of #4737. A guess on `createOptimistic` over
@@ -16,7 +16,7 @@ import {
   createSignal,
   flush,
   refresh
-} from "solid-js";
+} from "nova-js";
 import { render } from "../src/index.js";
 
 const tick = async () => {

@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  *
  * #4425: an <Errored> showing an async memo's error is refreshed and the
@@ -23,7 +23,7 @@ import {
   flush,
   refresh,
   type Refreshable
-} from "solid-js";
+} from "nova-js";
 import { render } from "../src/index.js";
 
 const tick = async () => {

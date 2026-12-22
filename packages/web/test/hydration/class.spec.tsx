@@ -1,10 +1,10 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 import { afterEach, beforeEach, describe, expect, test } from "vitest";
-import { hydrate } from "@solidjs/web";
-import { createSignal, flush } from "solid-js";
+import { hydrate } from "@novajs/web";
+import { createSignal, flush } from "nova-js";
 
 describe("class hydration", () => {
   const container = document.createElement("div");

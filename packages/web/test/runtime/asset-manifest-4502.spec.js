@@ -6,7 +6,7 @@
 // `undefined`, so the renderer narrows every keyed read to an object before
 // treating it as an entry.
 import * as r from "../../src/server.js";
-import { sharedConfig } from "solid-js/internal";
+import { sharedConfig } from "nova-js/internal";
 import { describe, expect, it } from "vitest";
 
 const manifest = {

@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  *
  * C9 — no phantom.
@@ -15,7 +15,7 @@
  * `slotArgsProxy` (the TRANSPARENT async memo — no hydration id consumed —
  * and the `s`/`v` stamp fast-adopt so a settled record promise reads
  * synchronously in the claim walk), frames/src/frame-container-plugin.ts
- * `materialize` + solid/src/client/hydration.ts `materializeContainerTrace`
+ * `materialize` + nova/src/client/hydration.ts `materializeContainerTrace`
  * (the synchronous `.on()` replay so a delivered snapshot reads ready in the
  * claim walk), and `hydratedCreateLoadingBoundary` (a boundary with nothing
  * pending hydrates straight through).
@@ -32,8 +32,8 @@
  * and node identity of the claimed `_hk` element.
  */
 import { afterEach, beforeAll, describe, expect, test, vi } from "vitest";
-import { Loading } from "solid-js";
-import { hydrate } from "@solidjs/web";
+import { Loading } from "nova-js";
+import { hydrate } from "@novajs/web";
 import { prepareTier } from "../../frames/src/frame-client.js";
 import {
   bootPage,

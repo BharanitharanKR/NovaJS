@@ -1,6 +1,6 @@
 /*@refresh skip*/
 
-import type { Owner } from "solid-js";
+import type { Owner } from "nova-js";
 import {
   createSignal,
   getOwner,
@@ -9,14 +9,14 @@ import {
   onSettled,
   runWithOwner,
   untrack
-} from "solid-js";
-// standalone imports: `DEV` is undefined in solid's production build and
+} from "nova-js";
+// standalone imports: `DEV` is undefined in nova's production build and
 // `OBSERVE` outside its observe/dev builds, so app bundlers fold the
 // `DEV &&` diagnostics and the `OBSERVE &&` attribution out of shipped bundles
-import { DEV, OBSERVE } from "solid-js";
-import type { NavigationRef } from "solid-js";
-import { getRequestEvent, isServer } from "@solidjs/web";
-import type { JSX } from "@solidjs/web";
+import { DEV, OBSERVE } from "nova-js";
+import type { NavigationRef } from "nova-js";
+import { getRequestEvent, isServer } from "@novajs/web";
+import type { JSX } from "@novajs/web";
 import { setupLinkClaims, setupServerLinkClaims } from "../claims.js";
 import { setupNativeEvents } from "../data/events.js";
 import { setupFlightDataConsumer } from "../data/query.js";
@@ -185,7 +185,7 @@ export interface RouterConfig<R extends readonly RouteDefinition[] = RouteDefini
    *
    * @example
    * ```ts
-   * import { createRouter, pendingLinks } from "@solidjs/router";
+   * import { createRouter, pendingLinks } from "@novajs/router";
    *
    * const Router = createRouter({ routes, links: pendingLinks });
    * ```
@@ -197,7 +197,7 @@ export interface RouterConfig<R extends readonly RouteDefinition[] = RouteDefini
    *
    * @example
    * ```ts
-   * import { createRouter, intentPreload } from "@solidjs/router";
+   * import { createRouter, intentPreload } from "@novajs/router";
    *
    * const Router = createRouter({ routes, preloadLinks: intentPreload() });
    * ```
@@ -250,7 +250,7 @@ export interface RouterInstance<R extends readonly RouteDefinition[] = RouteDefi
 }
 
 /**
- * What one location write is, for solid's observe tier: the parametrized
+ * What one location write is, for nova's observe tier: the parametrized
  * route it heads to, the params, where it came from, and — when the write is
  * the router chasing a redirect while the previous target is still pending —
  * which hop of that navigation it is. The engine times the navigation from
@@ -318,7 +318,7 @@ function routeParams(
 }
 
 /**
- * The route the document arrived on, for solid's observe tier: the same
+ * The route the document arrived on, for nova's observe tier: the same
  * declaration as a navigation's, around the work that establishes the
  * router's initial match — building its context — since a fresh document has
  * no location write to wrap. On the client the engine opens it at the time

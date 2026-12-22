@@ -1,13 +1,13 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  *
  * #3764: a live source created in the shell and read only inside a streamed
  * <Loading> boundary.
  */
-import { createMemo, createOptimisticStore, Errored, For, Loading, Show } from "solid-js";
-import { isServer } from "@solidjs/web";
+import { createMemo, createOptimisticStore, Errored, For, Loading, Show } from "nova-js";
+import { isServer } from "@novajs/web";
 
-const LIVE = Symbol.for("solid.LiveSource");
+const LIVE = Symbol.for("nova.LiveSource");
 const ROWS = [{ id: 1 }, { id: 2 }];
 
 function source(liveMs: number, liveRows: { id: number }[] = ROWS, serverMs = 50): any {

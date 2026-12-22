@@ -3,9 +3,9 @@
 // template. The collector reruns these routes' server calls and preloads for
 // a mutation's target URL, so the sidebar list's query lives here too: the
 // root preload names it, on every route, filtered by the search param.
-import { createRouter, defineRoute, intentPreload, query } from "@solidjs/router";
-import { lazy, type ComponentProps } from "solid-js";
-import type { Slot } from "@solidjs/web/frames";
+import { createRouter, defineRoute, intentPreload, query } from "@novajs/router";
+import { lazy, type ComponentProps } from "nova-js";
+import type { Slot } from "@novajs/web/frames";
 import { format, isToday } from "date-fns";
 import { marked } from "marked";
 import * as db from "~/server/db";

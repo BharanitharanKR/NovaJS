@@ -1,9 +1,9 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  */
 import { describe, expect, test } from "vitest";
-import { dynamic, Dynamic } from "@solidjs/web";
-import { createRoot, getOwner, Show } from "solid-js";
+import { dynamic, Dynamic } from "@novajs/web";
+import { createRoot, getOwner, Show } from "nova-js";
 
 describe("Dynamic hydration key alignment", () => {
   test("dynamic factory consumes 3 parent slots (factory memo + instance value memo + render memo)", () => {

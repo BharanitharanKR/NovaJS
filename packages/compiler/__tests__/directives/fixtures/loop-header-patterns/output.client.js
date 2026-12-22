@@ -1,4 +1,4 @@
-import { createServerReference as createServerReference_1 } from "@solidjs/web/server-functions";
+import { createServerReference as createServerReference_1 } from "@novajs/web/server-functions";
 import { rows } from "./db";
 // Destructured loop-header bindings orphaned by the rewrite (SolidStart's
 // server-function-unused-destructure e2e family): the `meta` element and the

@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 // Regression for #2978: a deferred fragment INSIDE an adopted server-component
@@ -30,8 +30,8 @@
 // scans the document), so both tests' boundaries are seeded into ONE document
 // up front and each test adopts its own fid.
 import { afterAll, beforeAll, describe, expect, test, vi } from "vitest";
-import { createRoot, enableHydration, flush, Loading } from "solid-js";
-import { hydrate } from "@solidjs/web";
+import { createRoot, enableHydration, flush, Loading } from "nova-js";
+import { hydrate } from "@novajs/web";
 import { installServerComponents, createFrameHost } from "../frames/src/client.js";
 import { createJSONDataTable } from "../serialization/src/serializer.js";
 import { encodeFrameChunk } from "./wire-fixture.js";
@@ -109,10 +109,10 @@ function completeHydrationPass() {
  *  placeholder, fallback, end comment — the shell as the document carries it. */
 function boundaryHtml(fid: string, plId: string, fallbackText: string) {
   return (
-    `<solid-frame data-fid="${fid}" style="display:contents">` +
+    `<nova-frame data-fid="${fid}" style="display:contents">` +
     "<h1>Page</h1>" +
     `<template id="pl-${plId}"></template><span>${fallbackText}</span><!--pl-${plId}-->` +
-    "</solid-frame>"
+    "</nova-frame>"
   );
 }
 

@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  *
  * Two guesses on one optimistic store around another action's `refresh()`:
@@ -24,7 +24,7 @@ import {
   createSignal,
   refresh,
   flush
-} from "solid-js";
+} from "nova-js";
 import { render } from "../src/index.js";
 
 const tick = async () => {

@@ -3,8 +3,8 @@
  * either platform — the in-process capture and the browser bridge open the
  * same subscriptions.
  */
-import { OBSERVE } from "@solidjs/signals";
-import type { RecordEvent } from "solid-js";
+import { OBSERVE } from "@novajs/signals";
+import type { RecordEvent } from "nova-js";
 import type { ArtifactRecordType, ArtifactRecords } from "./types.js";
 
 /** The record types this format knows; `artifact.records` has one table per entry. */

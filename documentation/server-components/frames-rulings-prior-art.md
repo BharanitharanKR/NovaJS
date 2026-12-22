@@ -17,7 +17,7 @@ promise-of-snapshot, and whether crossing containers are live by default —
 plus one wire fact the principle cannot supply (may `slot` trail `html`).
 Between the first draft (`5257a0cbb`) and `f4b15a0a8` the maintainer's
 principle ("SCs are no different than other rendered data"; "hydration
-ending follows non-SC Solid 2"; "a frame is one async value outward, its
+ending follows non-SC Nova 2"; "a frame is one async value outward, its
 inner boundaries are the server's") decided 1.3 (yes), 1.4 (full), 1.6 (i),
 2.3 (yes), 3.1 (ruled) and 3.3 (yes, re-shaped). For those the question this
 note answers is *does prior art agree with the decision, and what does it
@@ -36,7 +36,7 @@ Reference systems, grouped as asked:
 4. **Qwik** (resumability, `<Resource>`, containers) and **Astro server
    islands**.
 5. **Marko** (`<await>` / `<try>`), **Vue** (hydration mismatch handling,
-   lazy hydration), **SolidStart 1.x / Solid Router** (`createAsync` /
+   lazy hydration), **SolidStart 1.x / Nova Router** (`createAsync` /
    `query`).
 
 **Marking.** `[V]` = verified in a primary source (source file with line
@@ -76,13 +76,13 @@ below is used in every per-reading table's "can speak?" column.
 | Astro server islands | `<script>`/fallback per island, `fetch` per island | — | — | partial (hydration clobbers late island) | — | **strong** (silent fallback on failure) | — | — | silent — duplicate islands are separate fetches | — |
 | Marko | `<await>`/`<try>` boundary in the HTML stream | — | — | — | partial (client-reorder move script) | **strong** (`@catch` in place) | — | — | — | — |
 | Vue | component vnode; hydration per node | — | — | — | partial (lazy hydration, no page-wide done) | — | — | **strong** (claim pass patches text) | — | — |
-| Solid Router `query` | cache keyed by `key + args` | **strong** (cache entry, last resolver wins) | — | — | — | — | — | — | partial — one cache entry, many `createAsync` readers | contrast |
+| Nova Router `query` | cache keyed by `key + args` | **strong** (cache entry, last resolver wins) | — | — | — | — | — | — | partial — one cache entry, many `createAsync` readers | contrast |
 
 Read the row weights as asked: Flight/Fizz for supersession, boundary
 completion and errors after the shell; Turbo/htmx as the contrast for
 addressing and "identical response still applies"; LiveView for
 applied-state-per-version and live containers; Qwik/Astro for alternatives
-to hydration-done; Marko/Vue/Solid Router where a specific mechanism is the
+to hydration-done; Marko/Vue/Nova Router where a specific mechanism is the
 closest analogue.
 
 ---
@@ -248,13 +248,13 @@ prior art agrees.)
 | Next.js App Router | yes | `[V]` A navigation preempting a pending server action marks it `discarded`; its Flight payload is not applied to the tree, but its *revalidation intent* is kept and becomes a deferred `ACTION_REFRESH`. | [`app-router-instance.ts`](https://github.com/vercel/next.js/blob/canary/packages/next/src/client/components/app-router-instance.ts) ≈ L112–128, L197–218 | [#84299](https://github.com/vercel/next.js/issues/84299) transition deadlock — a discarded action never settled its promise. | **for**, with a warning: a dropped response must still *settle* whatever awaited it. |
 | React Router | yes | `[V]` Every load is stamped with an incrementing id; `abortStaleFetchLoads(landedId)` aborts in-flight loads with `id < landedId`; `interruptActiveLoads` cancels and marks for revalidation. | [`router.ts`](https://github.com/remix-run/react-router/blob/main/packages/react-router/lib/router/router.ts) ≈ L3539, L3633, L3666 | [#15365](https://github.com/remix-run/react-router/pull/15365) stale reload id left behind after abort → invariant throw; [#10473](https://github.com/remix-run/react-router/issues/10473) fetcher revalidation race. | **for** — identity is stamped at issue, and the stamp is what staleness is judged against. |
 | LiveView / Phoenix | yes | `[V]` `Channel.isMember` drops a message whose `joinRef` is not the current join ("dropping outdated message"). | [`channel.js`](https://github.com/phoenixframework/phoenix/blob/main/assets/js/phoenix/channel.js) ≈ L241–250 | [#3710](https://github.com/phoenixframework/phoenix_live_view/pull/3710), [#3957](https://github.com/phoenixframework/phoenix_live_view/pull/3957) — pending diffs dropped or misapplied around a pending link/join. | **for** — plus the warning that "current" must be read at the right moment. |
-| Solid Router `query` | yes | `[V]` A cache entry is `[ts, promise, value, intent, versionSignal]`; `handleResponse` writes `cached[2] = v` for whichever promise settles *last* — no stamp. | [`query.ts`](https://github.com/solidjs/solid-router/blob/main/src/data/query.ts) | [#464](https://github.com/solidjs/solid-router/issues/464) stale entry reused after hydration; [#497](https://github.com/solidjs/solid-router/issues/497) first `revalidate()` + `refetch()` did not refresh. | **for** by counter-example — an unstamped shared table is the bug. |
+| Nova Router `query` | yes | `[V]` A cache entry is `[ts, promise, value, intent, versionSignal]`; `handleResponse` writes `cached[2] = v` for whichever promise settles *last* — no stamp. | [`query.ts`](https://github.com/solidjs/solid-router/blob/main/src/data/query.ts) | [#464](https://github.com/solidjs/solid-router/issues/464) stale entry reused after hydration; [#497](https://github.com/solidjs/solid-router/issues/497) first `revalidate()` + `refetch()` did not refresh. | **for** by counter-example — an unstamped shared table is the bug. |
 | Turbo | partial | `[V]` One fetch per frame; a new visit cancels the previous. | [`frame_controller.js`](https://github.com/hotwired/turbo/blob/main/src/core/frames/frame_controller.js) ≈ L345–358 | — | orthogonal — no refs to resolve; identity is the target. |
 | Qwik / Astro / Marko / Vue | no | Single response per page/island; no second response to confuse. | — | — | orthogonal. |
 
 **Verdict.** Prior art is unanimous where it can speak: a reference has
 meaning only in the response that produced it, and the systems that lacked a
-stamp (Solid Router's `cached[2]`) or lost it (RR #15365) shipped the exact
+stamp (Nova Router's `cached[2]`) or lost it (RR #15365) shipped the exact
 bug 1.3 forbids. The principle's "yes" is strengthened. Repercussion to
 carry: Next #84299 — when a response is dropped as stale, everything that
 awaited one of its refs must still settle (reject), or the waiting
@@ -279,7 +279,7 @@ root/applied cache (narrow)? (Decided *full*; the precondition — may
 | Remix concurrency doc | yes | `[V]` "latest wins", stale responses discarded; the cancelled request still reaches the server (potential for stale data). | [Remix: Concurrency](https://remix.run/docs/en/main/discussion/concurrency) | — | **for**; the server-side effect of a dropped response is not undone. |
 | LiveView | yes | `[V]` On reconnect the LiveView `mount/3`s again and a full render replaces the tree — nothing from the old connection's pending diffs is merged. | [`Phoenix.LiveView` docs](https://hexdocs.pm/phoenix_live_view/Phoenix.LiveView.html) | [#3957](https://github.com/phoenixframework/phoenix_live_view/pull/3957) pending diff race while join pending. | **for (full)** at the connection level; within a connection there is no version — ordering is the channel's. |
 | Turbo | partial | `[V]` Cancelling the previous fetch means its response never renders; there is no partial state to drop. | `frame_controller.js` ≈ L345–358 | — | **for**, trivially — the DOM-addressed shape has no un-applied state. |
-| Solid Router `query` | yes | `[V]` No drop: the later-settling promise wins (`cached[2]`), regardless of which was issued later. | `query.ts` | #464, #497 | **for** by counter-example. |
+| Nova Router `query` | yes | `[V]` No drop: the later-settling promise wins (`cached[2]`), regardless of which was issued later. | `query.ts` | #464, #497 | **for** by counter-example. |
 | Qwik / Astro / Marko / Vue | no | — | — | — | orthogonal. |
 
 **Verdict.** Everything that can speak says *full*: a superseded unit of
@@ -364,7 +364,7 @@ running; a reveal-as-apply on a dead target must be a no-op, not a throw.
 
 ## Seam 3 — Hydration-done accounting
 
-### 3.1 Hydration-done follows non-SC Solid 2 (ruled)
+### 3.1 Hydration-done follows non-SC Nova 2 (ruled)
 
 **Our question (now ruled):** does the frames client's pending work count
 toward the page's hydration-done exactly as a non-SC `<Loading>` does —
@@ -380,7 +380,7 @@ page-wide "hydration done", and what did the ones without it pay?
 | Astro server islands | partial | `[V]` Islands are fetched after load; the page is "done" without them; nothing tracks their completion. | [Astro › Server islands](https://docs.astro.build/en/guides/server-islands/) | #12394 (clobbered by a later hydration) | **for** counting — the uncounted island is the one that gets clobbered. |
 | Marko | partial | `[V]` `<await>` with `client-reorder` moves content when it arrives; component init runs per boundary. | `await/renderer.js` | — | neutral. |
 | LiveView | partial | `[V]` No hydration; the client joins and the server renders. Pending = "not joined yet"; `phx-update="ignore"` for DOM the client owns. | [`Phoenix.LiveView` docs](https://hexdocs.pm/phoenix_live_view/Phoenix.LiveView.html) | — | orthogonal. |
-| Turbo / htmx / RR / Solid Router | no | — | — | — | orthogonal. |
+| Turbo / htmx / RR / Nova Router | no | — | — | — | orthogonal. |
 
 **Verdict.** Agrees. No reference has a second notion of done, and the one
 system that does have a per-boundary accounting (React) bounds every hold
@@ -411,7 +411,7 @@ rendering, and what happens to systems whose client stays silent?
 | Astro server islands | yes | `[V]` `replaceServerIsland` returns silently on a non-200 or non-`text/html` response; the fallback stays; nothing is surfaced. | `server-islands.ts` ≈ L249–264 | [#15945](https://github.com/withastro/astro/issues/15945) (island not rendered); [#17680](https://github.com/withastro/astro/pull/17680) (endpoint missing in static builds — fallback permanently visible). | **against silence** — this is the failure the dev-only report must catch: a fallback that is indistinguishable from "still loading". |
 | LiveView | partial | `[V]` A crash in the LiveView process → the client sees the channel close and re-joins → `mount/3` re-runs and re-renders; a crash in a LiveComponent crashes the parent. Nothing is rendered *as* an error; the page re-renders. | `Phoenix.LiveView` docs ("Life-cycle" / reconnect) | — | orthogonal to C12 (c)'s shape (no partial error outcome exists). |
 | React Router | partial | `[V]` A loader error renders the route's `errorElement` at the route's position; a *deferred* value's rejection renders `<Await errorElement>` at the value's position. | [React Router › `<Await>`](https://reactrouter.com/api/components/Await) | — | **for** "the outcome renders at the position" and, like React, it is a *client* arm — the server has no error template. |
-| Vue / Qwik / Solid Router | no | — | — | — | orthogonal. |
+| Vue / Qwik / Nova Router | no | — | — | — | orthogonal. |
 
 **Verdict.** Prior art splits on *who* renders the outcome, and the split
 tracks whether the system *has* a server-side error boundary. React, Turbo
@@ -441,7 +441,7 @@ has in flight? (The principle says no reading to decide; confirm wording.)
 | Flight client | partial | `[V]` `close()` after the stream ends errors only chunks still *pending*; chunks delivered but not yet initialized (lazy) are resolved from their delivered bytes, not errored. | `ReactFlightClient.js` ≈ L1289, L5702 | — | **for** — "delivered" and "settled" are distinct states and close respects the first. |
 | LiveView | partial | `[V]` Diffs apply in channel order; `mergeDiff` replaces a node wholesale when statics arrive, else merges; no per-patch stamp. #3957: a diff delivered while the join was pending was handled at the wrong moment. | `rendered.js` ≈ L116, L183; #3957 | #3957 | **for**, as a warning — classification before the delivered backlog drains is the bug class. |
 | Turbo | partial | `[V]` `complete` is set only after `view.render(renderer)` resolves (≈ L335–336), not when the response arrives. | `frame_controller.js` ≈ L325–343 | — | **for** — "complete" is after apply, not after delivery. |
-| Vue / Qwik / Astro / Marko / RR / htmx / Solid Router | no | — | — | — | orthogonal. |
+| Vue / Qwik / Astro / Marko / RR / htmx / Nova Router | no | — | — | — | orthogonal. |
 
 **Verdict.** Prior art agrees with the sentence as written and supplies the
 wording the maintainer asked to confirm: *delivered is not drained, and the
@@ -470,7 +470,7 @@ the contract named (i).)
 | LiveView | partial | `[V]` No claim: the server's first render is the DOM; the first diff after join applies as an update. `phx-update="ignore"` marks DOM the server must not touch. | `Phoenix.LiveView` docs; bindings | — | **for (iii)** by analogy: the server render is the snapshot, the join's diff is the backlog, applied after as an update. |
 | Marko | partial | `[V]` The `<await>` result is rendered into the stream when resolved; there is no later patch before init. | `await/renderer.js` | — | orthogonal. |
 | Astro | partial | `[V]` The island's response is swapped in as delivered; no reactive value behind it. | `server-islands.ts` | — | orthogonal. |
-| Solid Router 1.x | partial | `[V]` `createAsync` seeds from the serialized server value; `query`'s cache then serves it; a later revalidation applies as an update. #464: the stale entry was *reused* after hydration when it should have been refetched. | `query.ts`; [#464](https://github.com/solidjs/solid-router/issues/464) | #464 | **for (iii)** — this is the `"hybrid"` rule the rulings cite; the bug was in the release (nothing bumped), not in the seed. |
+| Nova Router 1.x | partial | `[V]` `createAsync` seeds from the serialized server value; `query`'s cache then serves it; a later revalidation applies as an update. #464: the stale entry was *reused* after hydration when it should have been refetched. | `query.ts`; [#464](https://github.com/solidjs/solid-router/issues/464) | #464 | **for (iii)** — this is the `"hybrid"` rule the rulings cite; the bug was in the release (nothing bumped), not in the seed. |
 | Turbo / htmx / RR | no | No hydration pass. | — | — | orthogonal. |
 
 **Verdict.** The weight is on (iii). React — the system whose claim pass is
@@ -534,7 +534,7 @@ promise-of-snapshot.)
 | React `useSyncExternalStore` | partial | `[V]` A store with a server snapshot *is* a live subscription; a value you only read once is a plain prop. | react.dev | — | **for** — "live" is the producer's property. |
 | LiveView | yes | `[V]` Everything is a live assign; `temporary_assigns` and streams exist to opt *out* of keeping state the server will not change again. | `Phoenix.LiveView` docs (`temporary_assigns`, streams) | — | **for** — the live-by-default system had to add an escape hatch for settled data; the principle's "a value if it has settled" is that hatch applied at the source. |
 | Qwik | partial | `[V]` `useResource$` / `server$` are request-response; resolved values serialize as values. | Qwik docs | — | **for**. |
-| Solid Router 1.x | partial | `[V]` `createAsync` returns an accessor over a promise; it does not stream. | `query.ts` | — | **for** (a value). |
+| Nova Router 1.x | partial | `[V]` `createAsync` returns an accessor over a promise; it does not stream. | `query.ts` | — | **for** (a value). |
 | Turbo / htmx / Astro / Marko / Vue | no | — | — | — | orthogonal. |
 
 **Verdict.** Prior art agrees with the principle: the wire type follows the
@@ -600,11 +600,11 @@ and that "records ahead of markup, usually" is neither.
 
 | reading | draft / principle recommendation | prior-art consensus (systems that can speak) | agree? |
 | --- | --- | --- | --- |
-| 1.3 refs resolve in their own response | yes (decided) | unanimous: Flight, Next, RR, Phoenix, Solid Router (by counter-example) | **agree**; add: a dropped response still settles its waiters (Next #84299) |
+| 1.3 refs resolve in their own response | yes (decided) | unanimous: Flight, Next, RR, Phoenix, Nova Router (by counter-example) | **agree**; add: a dropped response still settles its waiters (Next #84299) |
 | 1.4 version bump drops the previous version | full (decided) | unanimous: Next discard-wholesale, Flight close, RR abort, LV remount | **agree**; add: carry the dropped version's revalidation intent (Next), don't flip "applied" early (RR #14506) |
 | 1.6 switch keeps on screen what was on screen | (i) per-address gate (decided) | for (i): React transitions, Turbo/htmx by construction, Next, LV | **agree**; React's `key` reset is the one opt-in we lack |
 | 2.3 a reveal is an apply | yes (decided) | strongly for: Fizz `$RC`→`_reactRetry`; Next #94170/#98097/#97036 are the counter-case | **agree (strongest)**; add: re-validate the target before a deferred apply (Vue #15091) |
-| 3.1 hydration-done follows non-SC Solid 2 | ruled | no reference has a second done; React bounds every hold incl. at parser end | **agree**; add: parser end must settle registered holds (§5.5 applied to 3.2) |
+| 3.1 hydration-done follows non-SC Nova 2 | ruled | no reference has a second done; React bounds every hold incl. at parser end | **agree**; add: parser end must settle registered holds (§5.5 applied to 3.2) |
 | 3.3 claimant owns the outcome | yes, re-shaped: server renders the outcome, no client `<Errored>` arm, dev report | split by capability: Marko (server `@catch`) = ours; React/Turbo/RR render on the client because no server arm exists; Astro silent = the anti-pattern | **agree with the re-shape**; the dev report is load-bearing, not polish |
 | 3.5 classify after the drain | confirm wording | React reads marker + `readyState`, protects delivered-unapplied with `$~`; Turbo `complete` after render; LV #3957 | **agree**; wording: "delivered is not drained; parser end classifies only the undelivered" |
 | 3.6 claim reads the snapshot | (iii) consumer parks | React (iii) via `getServerSnapshot`/`initialValue`, no text patch-up since 18; Vue alone does (i); nobody does (ii) on a stream | **agree, strengthened** |
@@ -624,7 +624,7 @@ and that "records ahead of markup, usually" is neither.
    value after" an API; Vue, the only (i), had to add a mismatch surface.
 3. **1.3/1.4, response-scoped identity, drop the superseded version whole.**
    Every system with two responses in flight stamps them and discards the
-   loser as a unit; the two that didn't (Solid Router's `cached[2]`, RR's
+   loser as a unit; the two that didn't (Nova Router's `cached[2]`, RR's
    lost reload id) are the bugs.
 
 ### The places prior art most disagrees, or cannot help
@@ -716,5 +716,5 @@ Primary sources read for this note (fetched 2026-10-05; line numbers as of
 - Astro: [`server-islands.ts`](https://github.com/withastro/astro/blob/main/packages/astro/src/runtime/server/render/server-islands.ts); [Server islands guide](https://docs.astro.build/en/guides/server-islands/); [#12394](https://github.com/withastro/astro/issues/12394), [#15945](https://github.com/withastro/astro/issues/15945), [#17680](https://github.com/withastro/astro/pull/17680).
 - Marko: [`await/renderer.js`](https://github.com/marko-js/marko/blob/main/packages/runtime-class/src/core-tags/core/await/renderer.js) (Marko 5); [Marko 6 core tags](https://markojs.com/docs/reference/core-tag).
 - Vue: [`hydration.ts`](https://github.com/vuejs/core/blob/main/packages/runtime-core/src/hydration.ts); [Async components › Lazy hydration](https://vuejs.org/guide/components/async#lazy-hydration), [SSR › Hydration mismatch](https://vuejs.org/guide/scaling-up/ssr#hydration-mismatch); [#15091](https://github.com/vuejs/core/issues/15091), [#15092](https://github.com/vuejs/core/pull/15092), [#15252](https://github.com/vuejs/core/pull/15252).
-- Solid Router: [`query.ts`](https://github.com/solidjs/solid-router/blob/main/src/data/query.ts); [#464](https://github.com/solidjs/solid-router/issues/464), [#497](https://github.com/solidjs/solid-router/issues/497).
+- Nova Router: [`query.ts`](https://github.com/solidjs/solid-router/blob/main/src/data/query.ts); [#464](https://github.com/solidjs/solid-router/issues/464), [#497](https://github.com/solidjs/solid-router/issues/497).
 - Ours: `documentation/server-components/frames-rulings.md` (`f4b15a0a8`), `frames-consistency-contract.md`, `server-components-principles.md`, `frame-streams-rfc.md` (RFC 11), `packages/signals/docs/SPEC-ASYNC-SEMANTICS.md`.

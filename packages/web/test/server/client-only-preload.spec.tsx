@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  */
 // The bundler's module-URL pass annotates `clientOnly(() => import("x"))`
 // the same way it annotates `lazy()` (padding the options slot, so the URL
@@ -12,8 +12,8 @@
 // hydration" check lie. `lazy()` renders alongside as the contrast: its
 // module legitimately appears in both places.
 import { describe, expect, test } from "vitest";
-import { renderToStream, clientOnly } from "@solidjs/web";
-import { lazy } from "solid-js";
+import { renderToStream, clientOnly } from "@novajs/web";
+import { lazy } from "nova-js";
 
 function collect(code: () => any, options?: any): Promise<string> {
   return new Promise(resolve => {

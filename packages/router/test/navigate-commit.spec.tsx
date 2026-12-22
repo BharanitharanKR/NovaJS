@@ -4,8 +4,8 @@
  * navigation, native traversal, and async-held transitions. History follows
  * only the canonical source write that actually lands.
  */
-import { render } from "@solidjs/web";
-import { createEffect, createMemo, flush, Loading, untrack } from "solid-js";
+import { render } from "@novajs/web";
+import { createEffect, createMemo, flush, Loading, untrack } from "nova-js";
 import { vi } from "vitest";
 import {
   createRouter,
@@ -240,7 +240,7 @@ describe("navigateFromRoute never drops the last navigation", () => {
     // held here on a parked lazy route section. It inherits that navigation's
     // replace/scroll and history commits once, for the destination that
     // actually landed. (A write is not pending until the flush carries it —
-    // solid's A28 — so two navigate() calls in one tick are two navigations,
+    // nova's A28 — so two navigate() calls in one tick are two navigations,
     // the second with its own policy; the redirect shape needs the first held.)
     const history = memoryHistory();
     const set = vi.spyOn(history, "set");

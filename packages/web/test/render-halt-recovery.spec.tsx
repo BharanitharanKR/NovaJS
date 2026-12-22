@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 
@@ -9,7 +9,7 @@
 // scheduling — otherwise the new tree never mounts (its initial effects sit
 // in a queue that no flush will ever drain).
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { createEffect, createSignal, flush } from "solid-js";
+import { createEffect, createSignal, flush } from "nova-js";
 import { render } from "../src/index.js";
 
 describe("render() halt recovery (dev)", () => {

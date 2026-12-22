@@ -13,7 +13,7 @@ function readFixture(name) {
   return fs.readFileSync(path.join(babelDomFixtures, name, "code.js"), "utf8");
 }
 
-describe("@solidjs/compiler transform", () => {
+describe("@novajs/compiler transform", () => {
   it("lowers a simple native JSX element to a DOM template call", () => {
     const result = transform('const view = <div id="main">Hello</div>;', {
       filename: "input.jsx",
@@ -26,12 +26,12 @@ describe("@solidjs/compiler transform", () => {
     expect(result.code).toContain("_$template(`<div id=main>Hello`)");
   });
 
-  it("defaults moduleName to @solidjs/web and builtIns to the Solid control-flow set", () => {
+  it("defaults moduleName to @novajs/web and builtIns to the Nova control-flow set", () => {
     const result = transform("const view = <For each={list}>{item => item}</For>;", {
       filename: "input.jsx"
     });
 
-    expect(result.code).toContain('from "@solidjs/web"');
+    expect(result.code).toContain('from "@novajs/web"');
     expect(result.code).toContain("For as _$For");
   });
 
@@ -316,7 +316,7 @@ describe("@solidjs/compiler transform", () => {
     expect(JSON.parse(result.map).sources).toContain("source-map.jsx");
   });
 
-  it("accepts Solid-compatible Babel option defaults that do not change output", () => {
+  it("accepts Nova-compatible Babel option defaults that do not change output", () => {
     const result = transform("const view = <div>Hello</div>;", {
       filename: "input.jsx",
       moduleName: "r-dom",
@@ -564,7 +564,7 @@ describe("@solidjs/compiler transform", () => {
     expect(other.code).toBe(source);
   });
 
-  it("captures owner context for custom elements by default (Solid/Babel parity)", () => {
+  it("captures owner context for custom elements by default (Nova/Babel parity)", () => {
     const result = transform("const view = <my-element />;", {
       filename: "input.jsx",
       moduleName: "r-dom"
@@ -998,7 +998,7 @@ describe("@solidjs/compiler transform", () => {
         moduleName: "r-dom"
       })
     ).toThrow(
-      "`on:click` on <button> uses the `on:` namespace, which was removed in Solid 2.0. Use a camelCase handler such as `onClick={handler}`"
+      "`on:click` on <button> uses the `on:` namespace, which was removed in Nova 2.0. Use a camelCase handler such as `onClick={handler}`"
     );
   });
 

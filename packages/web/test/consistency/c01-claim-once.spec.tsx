@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  *
  * C1 — claim once, or replace, never both, never twice.
@@ -20,7 +20,7 @@
  * `documentBoundary` (a second mount of a claimed id goes fresh).
  */
 import { afterEach, describe, expect, test } from "vitest";
-import { hydrate, render } from "@solidjs/web";
+import { hydrate, render } from "@novajs/web";
 import {
   bootPage,
   count,
@@ -57,7 +57,7 @@ describe("C1 — claim once, or replace, never both, never twice", () => {
     page.slotRecord(fid, "item#1", { text: "two" });
     const Comp = (globalThis as any)._$SC.r(fid);
     const before = [...page.container.querySelectorAll("li")];
-    const frameEl = page.container.querySelector("solid-frame")!;
+    const frameEl = page.container.querySelector("nova-frame")!;
     const invocations: number[] = [];
     const dispose = hydrate(
       () => (
@@ -77,7 +77,7 @@ describe("C1 — claim once, or replace, never both, never twice", () => {
     expect(after.length).toBe(2);
     expect(after[0]).toBe(before[0]);
     expect(after[1]).toBe(before[1]);
-    expect(page.container.querySelector("solid-frame")).toBe(frameEl);
+    expect(page.container.querySelector("nova-frame")).toBe(frameEl);
     expect(page.container.textContent).toBe("onetwo");
     expect(page.warnings).toEqual([]);
     expect(page.errors).toEqual([]);
@@ -155,7 +155,7 @@ describe("C1 — claim once, or replace, never both, never twice", () => {
     );
     page.slotRecord(fid, "item#0", { text: "one" });
     const Comp = (globalThis as any)._$SC.r(fid);
-    const adoptedEl = page.container.querySelector("solid-frame")!;
+    const adoptedEl = page.container.querySelector("nova-frame")!;
     const serverLi = page.container.querySelector("li")!;
     const first: number[] = [];
     const second: number[] = [];
@@ -189,7 +189,7 @@ describe("C1 — claim once, or replace, never both, never twice", () => {
       other
     );
     await quiesce();
-    const freshEl = other.querySelector("solid-frame");
+    const freshEl = other.querySelector("nova-frame");
     expect(freshEl).not.toBeNull();
     expect(freshEl).not.toBe(adoptedEl);
     expect(freshEl!.getAttribute("data-fid")).toBe(fid);
@@ -197,7 +197,7 @@ describe("C1 — claim once, or replace, never both, never twice", () => {
     expect(count(other, "li")).toBe(0);
     expect(second.length).toBe(0);
     // The adopted element stands exactly as it was.
-    expect(page.container.querySelector("solid-frame")).toBe(adoptedEl);
+    expect(page.container.querySelector("nova-frame")).toBe(adoptedEl);
     expect(page.container.querySelector("li")).toBe(serverLi);
     expect(adoptedEl.textContent).toBe("one");
     expect(first.length).toBe(1);

@@ -1,13 +1,13 @@
 {
-  "name": "@solidjs/element",
-  "description": "Webcomponents wrapper for Solid",
-  "author": "Ryan Carniato",
+  "name": "@novajs/element",
+  "description": "Webcomponents wrapper for Nova",
+  "author": "NovaJS contributors",
   "license": "MIT",
   "version": "2.0.2",
-  "homepage": "https://github.com/solidjs/solid/blob/main/packages/element#readme",
+  "homepage": "https://github.com/BharanitharanKR/NovaJS/tree/main/packages/element#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/solidjs/solid.git",
+    "url": "git+https://github.com/BharanitharanKR/NovaJS.git",
     "directory": "packages/element"
   },
   "type": "module",
@@ -30,11 +30,15 @@
     "component-register": "^0.8.7"
   },
   "peerDependencies": {
-    "solid-js": "^2.0.6",
-    "@solidjs/web": "^2.0.6"
+    "nova-js": "^2.0.6",
+    "@novajs/web": "^2.0.6"
   },
   "devDependencies": {
-    "solid-js": "workspace:*",
-    "@solidjs/web": "workspace:*"
-  }
+    "nova-js": "workspace:*",
+    "@novajs/web": "workspace:*"
+  },
+  "contributors": [
+    "Ryan Carniato",
+    "SolidJS contributors"
+  ]
 }

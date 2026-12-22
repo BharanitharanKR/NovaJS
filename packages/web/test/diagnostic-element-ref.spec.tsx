@@ -1,11 +1,11 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 import { afterEach, describe, expect, test, vi } from "vitest";
-import { render } from "@solidjs/web";
-import { createSignal, flush, OBSERVE } from "solid-js";
-import { attribution } from "solid-js/attribution";
+import { render } from "@novajs/web";
+import { createSignal, flush, OBSERVE } from "nova-js";
+import { attribution } from "nova-js/attribution";
 
 /**
  * Binding effects the compiler emits are tagged (dev only) with the element

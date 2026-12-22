@@ -361,7 +361,7 @@ export default function transformComponent(
       if (coverageComments.length) {
         getter.leadingComments = coverageComments;
         // Consumed — parent must not also fall back these onto its getter.
-        path.setData("solid.coverageIgnoreComments", undefined);
+        path.setData("nova.coverageIgnoreComments", undefined);
       }
       runningObject.push(getter);
     } else runningObject.push(t.objectProperty(t.identifier("children"), childResult[0]));
@@ -374,7 +374,7 @@ export default function transformComponent(
   const componentArgs = [tagId, props[0]];
   // `sourceNames.components` carries the source tag name into the call so the
   // dev/observe runtimes can label the owner after minification renames the
-  // function — on the client (`createComponent` in solid-js's client entry)
+  // function — on the client (`createComponent` in nova-js's client entry)
   // and on the server (its server entry's, which runs the body under a
   // transparent `<Name>` owner in observe/dev so a server finding's
   // `ownerPath` reads like the client's). Not for the universal renderer,

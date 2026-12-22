@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 // #3997: a node the runtime moves keeps its connection to the document where
@@ -8,7 +8,7 @@
 // the mock below throws where browsers do (a node or parent outside the
 // document), keeps focus as browsers do, and records each node it moves.
 import { afterEach, beforeEach, expect, test } from "vitest";
-import { createSignal, flush, For } from "solid-js";
+import { createSignal, flush, For } from "nova-js";
 import { render } from "../src/index.js";
 import reconcileArrays from "../src/reconcile.js";
 

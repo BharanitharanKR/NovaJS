@@ -5,20 +5,20 @@
 // fns/client.ts with neutral header names and a configurable endpoint.
 import { REVALIDATE_HEADER } from "../../src/response.js";
 import { observeCall } from "../../src/observe.js";
-import { actionDepth } from "solid-js/internal";
+import { actionDepth } from "nova-js/internal";
 
 // Replaced per build (see src/observe.ts): the observe emitter and its
 // wrapper fold out of the prod artifact behind it.
-const IS_OBSERVE = "_SOLID_OBSERVE_" as unknown as boolean;
+const IS_OBSERVE = "_NOVA_OBSERVE_" as unknown as boolean;
 // Replaced per build too; dev-only diagnostics fold out behind it.
-const IS_DEV = "_SOLID_DEV_" as unknown as boolean;
+const IS_DEV = "_NOVA_DEV_" as unknown as boolean;
 // Observe tier: the call's observation rides the per-call options down to
 // `createRequest`, where the dispatched request takes its final shape —
 // the way a live loop's wire slot rides (LIVE_WIRE) — and is lifted off
 // before the init is built. A trailing parameter through `initializeResponse`
 // and its five `createRequest` sites would cost the prod artifact bytes for a
 // value it never carries; every read of this key sits behind `IS_OBSERVE`.
-const CALL_OBSERVATION = Symbol("solid.CallObservation");
+const CALL_OBSERVATION = Symbol("nova.CallObservation");
 // Local bindings for the annotations below — the `export type` block only
 // re-exports these names without bringing them into scope, and declaration
 // emit would leave them dangling (implicit any for every consumer).
@@ -67,7 +67,7 @@ import {
 export {
   // Wire-protocol utilities re-exported for the frame transport: an
   // integration whose bundling would otherwise give the transport a private
-  // copy of this module (solid-web's frames client) resolves its shared.js
+  // copy of this module (nova-web's frames client) resolves its shared.js
   // import HERE instead — one copy of the framing/addressing code in the
   // app, and the codec/flight-consumer config the transport reads is the
   // shared built instance by construction.
@@ -105,7 +105,7 @@ export {
   isEventStream,
   isServerFunction,
   positionDigest,
-  // the rich-args entry's codec write half: its bundled form (solid-web's
+  // the rich-args entry's codec write half: its bundled form (nova-web's
   // server-functions/dist/rich-args.js) resolves shared.js imports here so
   // the codec config it reads is the shared built instance
   serializeString,
@@ -403,7 +403,7 @@ export function serverFunctionUrl(fn, ...args) {
  *
  * Not where the reference's own call goes — for that (preloading, a fetch by
  * hand) see `serverFunctionUrl`. The server entry exports the same function
- * so isomorphic `@solidjs/web/server-functions` imports resolve.
+ * so isomorphic `@novajs/web/server-functions` imports resolve.
  */
 export function serverFunctionActionUrl(
   fn: ServerFunction | string,
@@ -436,7 +436,7 @@ function serializeArguments(args) {
     throw new Error(
       "Server function arguments are sent as JSON by default and these " +
         "arguments are not JSON-serializable. Call enableRichArguments() " +
-        '(from "@solidjs/web/server-functions/rich-args") once at startup ' +
+        '(from "@novajs/web/server-functions/rich-args") once at startup ' +
         "to send Dates, Maps, Sets, typed arrays, files, etc. through the codec — " +
         "or pass a single Blob/FormData/File argument, which has a native " +
         "HTTP encoding."
@@ -1435,7 +1435,7 @@ export function live(fn) {
     // showing this call at t=0 — a frames boundary the page carries, adopted
     // at hydration — answers without a wire. The answer rides on the
     // iterable as LIVE_LOCAL: a hydrating node adopts it as its value now
-    // and takes over at its scope's release (solid-js's compute wrapper);
+    // and takes over at its scope's release (nova-js's compute wrapper);
     // any other consumer's iteration yields it first, then connects. Either
     // way the connect that follows is not answered locally again (`adopted`).
     const handler = config.responseHandler;

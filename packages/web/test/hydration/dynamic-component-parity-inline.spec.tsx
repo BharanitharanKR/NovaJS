@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  *
  * `dynamicComponent` hydrates the `dynamicComponent` document — a client
  * component and a non-live server component, inline (settled before the

@@ -13,7 +13,7 @@
  * integration hook caches (see ownResponse)"), but its copy is taken AFTER
  * the fold's writes have landed on the shared object.
  *
- * Stock Solid's frames policy constructs a fresh Response per call, so
+ * Stock Nova's frames policy constructs a fresh Response per call, so
  * these specs pin the contract for the seam as documented, which any
  * integration may implement.
  *
@@ -27,13 +27,13 @@ import {
   handleServerFunctionRequest,
   registerFlightDataSource,
   registerServerFunction
-} from "@solidjs/web/server-functions/server";
+} from "@novajs/web/server-functions/server";
 
 // not re-exported from the server entry; the wire name is the contract here
 const BODY_FORMAT_HEADER = "X-Server-Function-Format";
 const JSON_BODY_FORMAT = "8";
 
-const RequestContext = Symbol.for("solid.RequestContext");
+const RequestContext = Symbol.for("nova.RequestContext");
 
 beforeAll(() => {
   (globalThis as any)[RequestContext] = new AsyncLocalStorage();

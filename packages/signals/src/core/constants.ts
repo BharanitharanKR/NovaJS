@@ -203,7 +203,7 @@ export const CONFIG_FRESH_READ = 1 << 16;
  * a write is promoted at that recompute's end: readers in the same block see
  * it. Cleared when the next flush begins; set only on that rare path. */
 export const CONFIG_PROMOTED = 1 << 22;
-/** Observe tiers only: the node is framework plumbing (the `solid-js/refresh`
+/** Observe tiers only: the node is framework plumbing (the `nova-js/refresh`
  * HMR memo between a component's root and its body) — it has no name, is no
  * segment of any owner path, and the attribution engine records nothing about
  * it (creation, re-runs, checks) and does not count it toward another scope's
@@ -211,14 +211,14 @@ export const CONFIG_PROMOTED = 1 << 22;
  * owns stay fully observed.
  * Set from the internal `_plumbing` option at creation; never set in prod. */
 export const CONFIG_PLUMBING = 1 << 25;
-/** Observe tiers only: a framework scope wide by construction (`@solidjs/web`'s
+/** Observe tiers only: a framework scope wide by construction (`@novajs/web`'s
  * insert child-resolution pass, which must track each row's resolved child) —
  * the attribution engine's WIDE_SCOPE_DEPS skips it; the always-on HUGE_FAN_IN
  * does not. Set from the internal `_wide` option at creation by dev builds only
  * (the observe artifact mangles the option name, as it does `_plumbing`). */
 export const CONFIG_WIDE = 1 << 26;
 /** Observe tiers only: a framework async node that supersedes its own flights
- * by design (`@solidjs/web/frames`' per-key slot-arg memo, re-run by every
+ * by design (`@novajs/web/frames`' per-key slot-arg memo, re-run by every
  * re-shipped record while the arg is still pending) — the attribution
  * engine's ABANDONED_FLIGHTS skips it; its flight records and the feedback
  * fold's counts are unchanged. Set from the internal `_supersedes` option at

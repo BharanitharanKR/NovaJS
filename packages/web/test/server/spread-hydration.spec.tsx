@@ -1,9 +1,9 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  */
 import { describe, expect, test } from "vitest";
-import { renderToString } from "@solidjs/web";
-import { createSignal } from "solid-js";
+import { renderToString } from "@novajs/web";
+import { createSignal } from "nova-js";
 
 function extractHydrationKeys(html: string): string[] {
   const matches = [...html.matchAll(/_hk=([^\s>]+)/g)];

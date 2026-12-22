@@ -24,7 +24,7 @@ describe("Packed package type resolution", () => {
   const typescriptVersion = rootPackageJson.devDependencies.typescript;
   const packageRoots = [
     resolve(join(__dirname, "../../signals")),
-    resolve(join(__dirname, "../../solid")),
+    resolve(join(__dirname, "../../nova")),
     resolve(join(__dirname, "../../web")),
     resolve(join(__dirname, "../../h")),
     resolve(join(__dirname, "../../html")),

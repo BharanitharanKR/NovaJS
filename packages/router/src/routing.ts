@@ -1,8 +1,8 @@
-import { Accessor, runWithOwner, type Signal } from "solid-js";
-// standalone import: `DEV` is undefined in solid's production build, so app
+import { Accessor, runWithOwner, type Signal } from "nova-js";
+// standalone import: `DEV` is undefined in nova's production build, so app
 // bundlers fold `DEV &&` diagnostics out of shipped bundles
-import { DEV } from "solid-js";
-import type { JSX } from "@solidjs/web";
+import { DEV } from "nova-js";
+import type { JSX } from "@novajs/web";
 import {
   createComponent,
   createContext,
@@ -13,8 +13,8 @@ import {
   onCleanup,
   untrack,
   useContext
-} from "solid-js";
-import { clearFlashCookie, getRequestEvent, hasFlashCookie, isServer } from "@solidjs/web";
+} from "nova-js";
+import { clearFlashCookie, getRequestEvent, hasFlashCookie, isServer } from "@novajs/web";
 import type {
   Branch,
   Intent,
@@ -65,7 +65,7 @@ import {
 // half is the fetch transport + the seroval codec. The type below is
 // erased at build; only the server-only action path imports that module's
 // values (behind isServer, tree-shaken from client bundles).
-import type { FlashSubmission } from "@solidjs/web/server-functions/server";
+import type { FlashSubmission } from "@novajs/web/server-functions/server";
 import { HREF } from "./paths.js";
 import { linkPending, routingState } from "./pending.js";
 import {
@@ -191,7 +191,7 @@ export const useLocation = <S = unknown>() => useRouter().location as Location<S
  * Retrieves a signal that indicates whether the router is currently processing a navigation.
  * Useful for showing pending navigation state while the next route and its data settle.
  * This is the way to read routing state: `RouterContext` doesn't carry `isRouting`.
- * For the in-flight destination, read the location with Solid's `isPending`/`latest`.
+ * For the in-flight destination, read the location with Nova's `isPending`/`latest`.
  * 
  * @example
  * ```js
@@ -453,7 +453,7 @@ const lazyBoundaries = new WeakMap<LazyRouteChildren, LazyBoundary>();
 // thunk -> same routes), shared by every factory instance and the server's
 // flight collector. The counter is the source of truth; the client mirrors
 // it into a signal for subscription. Server render is pure (signal writes
-// are inert as of solid 2.0.0-rc.3): there the plain counter serves reads,
+// are inert as of nova 2.0.0-rc.3): there the plain counter serves reads,
 // and re-runs come from the parked computation's promise retry, not from
 // reactivity.
 let lazyTreeCounter = 0;
@@ -479,7 +479,7 @@ function getLazyBoundary(thunk: LazyRouteChildren): LazyBoundary {
  * Kicks (or joins) a boundary's resolution. Returns the resolved routes
  * synchronously once available, the in-flight promise otherwise.
  *
- * Failure contract (same as solid's lazy(), 2.0.0-rc.1: the platform
+ * Failure contract (same as nova's lazy(), 2.0.0-rc.1: the platform
  * re-fetches a failed dynamic import): each client router's async boundary
  * reader retains the rejection as reactive error status, so the destination
  * error boundary receives it without refiring the import. The shared record

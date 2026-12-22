@@ -1,4 +1,4 @@
-import { DEV } from "solid-js";
+import { DEV } from "nova-js";
 import {
   createSignal,
   getObserver,
@@ -9,7 +9,7 @@ import {
   onCleanup,
   untrack,
   type Signal
-} from "solid-js";
+} from "nova-js";
 // Everything server-function-shaped comes off the CORE entry: detection
 // (isServerFunction/getServerFunctionMetadata, registered-symbol reads) and
 // the late-bound RPC seam (getServerFunctionRPC). The transport itself —
@@ -30,7 +30,7 @@ import {
   isServerFunction,
   REVALIDATE_HEADER,
   takeHydrationValue
-} from "@solidjs/web";
+} from "@novajs/web";
 // The redirect carrier's name and decoder are the exception: two pure,
 // dependency-free bindings off a `sideEffects: false` entry, so they
 // tree-shake to a few hundred bytes without dragging the codec in (the same
@@ -39,7 +39,7 @@ import {
   decodeRedirectHeaderValue,
   REDIRECT_HEADER,
   subscribeFlightData
-} from "@solidjs/web/server-functions";
+} from "@novajs/web/server-functions";
 import { useRouter, getIntent, getInPreloadFn } from "../routing.js";
 import type { CacheEntry, Navigator, NarrowResponse, RouterContext } from "../types.js";
 import { isUnderBase } from "../utils.js";
@@ -49,11 +49,11 @@ import { isUnderBase } from "../utils.js";
  * (`from`'s start, or now). Each read gets a fresh wrapper, so without the
  * stamp a reader that meets it after a preload (a lazy route a render pass
  * later) looks like work that only started then, and the waterfall checks
- * read parallel work as a chain (solid #4105). Callers gate on `OBSERVE`,
+ * read parallel work as a chain (nova #4105). Callers gate on `OBSERVE`,
  * which folds out of shipped bundles.
  */
 function stampFlight(flight: object, from?: object) {
-  // Optional: solid-js versions before the core slot carried stamps lack these.
+  // Optional: nova-js versions before the core slot carried stamps lack these.
   const slot = OBSERVE!.attribution as {
     markFlight?: (flight: object, startedAt?: number) => void;
     flightOrigin?: (flight: object) => number | undefined;
@@ -204,7 +204,7 @@ export function query<T extends (...args: any) => any>(fn: T, name: string): Cac
     // consumer memo would re-run as each navigation starts and lands. Under a
     // redirect that leaves a route section, the leaving section's memo is a
     // zombie the transaction is removing; dirtied through the probe's lane
-    // channel it runs anyway (solid #3444), sees the entry the redirect just
+    // channel it runs anyway (nova #3444), sees the entry the redirect just
     // invalidated, and fires the phantom refetch the sweep exists to avoid.
     const intent = untrack(getIntent);
     const inPreloadFn = getInPreloadFn();
@@ -238,7 +238,7 @@ export function query<T extends (...args: any) => any>(fn: T, name: string): Cac
     // DOM, so it takes the cached entry at any age — the rule adoption below
     // applies to flight entries. It can come from a boundary resuming long
     // after boot, once the entry was adopted and its first reader disposed;
-    // refetching there would run inside Solid's hydration trace, where fetch
+    // refetching there would run inside Nova's hydration trace, where fetch
     // and Promise never settle, and cache that.
     if (
       cached &&
@@ -470,7 +470,7 @@ query.clear = () => getCache().clear();
 
 /**
  * The reserved `X-Revalidate` key meaning every entry — `revalidate: "*"`
- * on `@solidjs/web`'s response helpers (`REVALIDATE_ALL` there). The
+ * on `@novajs/web`'s response helpers (`REVALIDATE_ALL` there). The
  * host-independent spelling of "all", for hosts whose default is narrower
  * than this router's.
  */

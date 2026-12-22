@@ -9,9 +9,9 @@
 // Note there is no server-component API in this file. A `"use server"` call
 // mounts as a route (`serverRouteComponent`) or through `dynamicComponent()`;
 // the transport install lives in the generated entry.
-import { createRouter, defineRoute, intentPreload } from "@solidjs/router";
-import { Loading } from "solid-js";
-import { dynamicComponent } from "@solidjs/web";
+import { createRouter, defineRoute, intentPreload } from "@novajs/router";
+import { Loading } from "nova-js";
+import { dynamicComponent } from "@novajs/web";
 import Stories, { searchSchema } from "~/routes/stories";
 import Story from "~/routes/story";
 import User from "~/routes/user";
@@ -43,7 +43,7 @@ async function getNav() {
           <strong>Jobs</strong>
         </a>
         <a class="github" href="http://github.com/solidjs/solid" target="_blank" rel="noreferrer">
-          Built with Solid
+          Built with Nova
         </a>
       </nav>
     </header>

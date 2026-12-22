@@ -3,7 +3,7 @@
 Status: IDEA, deferred. Nothing here is scheduled. Written 2026-09-18 to
 record a design shape before the request arrives, so the first person who
 asks gets a link and a shape instead of "not supported". Prompted by a
-Discord question about a client-only Solid build bundled into a Capacitor
+Discord question about a client-only Nova build bundled into a Capacitor
 app calling a server bundle hosted on Netlify.
 
 Filed today, and the only part with an issue: solidjs/solid#3538, the CSRF
@@ -28,7 +28,7 @@ meant.
 2. **SSR renders on one host and server functions run on another.** The
    render box calls functions over the wire instead of in-process. Plugin
    flag, a third build output, and one new runtime hook. Medium.
-3. **Server functions not written in Solid.** The wire format becomes a
+3. **Server functions not written in Nova.** The wire format becomes a
    public, versioned protocol. Large, and a commitment. Not a goal.
 
 Same-origin and same-deployment are different properties, and today's
@@ -39,7 +39,7 @@ configuration and is documented on the Deployment page.
 
 ## Governing principle: the render box is a client
 
-Solid's SSR is isomorphic. The render already reads the way the browser
+Nova's SSR is isomorphic. The render already reads the way the browser
 does: reads created together, blocking low, the waterfall discipline the
 client needs anyway. So a remote function host does not introduce a new
 performance model, and it does not need a new call path. The render box
@@ -168,7 +168,7 @@ separate deployable for a named platform, from configuration alone.
 Server functions implemented in another language on another server would
 make the wire format a public contract. Today it is explicitly not one: the
 server half's header comment says core owns "the wire shapes both peers must
-agree on", both peers being Solid, and the docs site's reference extractor
+agree on", both peers being Nova, and the docs site's reference extractor
 excludes the serialization entry as an integration-tier codec surface that
 can change.
 

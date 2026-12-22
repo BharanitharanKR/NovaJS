@@ -32,9 +32,9 @@ import {
   decodeRedirectHeaderValue,
   handleServerFunctionRequest,
   registerServerFunction
-} from "@solidjs/web/server-functions/server";
+} from "@novajs/web/server-functions/server";
 
-const RequestContext = Symbol.for("solid.RequestContext");
+const RequestContext = Symbol.for("nova.RequestContext");
 
 beforeAll(() => {
   (globalThis as any)[RequestContext] = new AsyncLocalStorage();

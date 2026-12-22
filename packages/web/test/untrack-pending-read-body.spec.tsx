@@ -1,9 +1,9 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 import { describe, expect, it } from "vitest";
-import { Loading, createMemo, createRoot, flush, untrack } from "solid-js";
+import { Loading, createMemo, createRoot, flush, untrack } from "nova-js";
 import { render } from "../src/index.js";
 
 // A component that creates an async memo and reads it through a plain

@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  *
  * #4595: concurrent awaited renderToStream()s that share a lazy()
  * component's first load resume their root holes without restoring the
@@ -9,8 +9,8 @@
  * id and serves that render's value.
  */
 import { expect, test } from "vitest";
-import { renderToStream } from "@solidjs/web";
-import { createMemo, lazy } from "solid-js";
+import { renderToStream } from "@novajs/web";
+import { createMemo, lazy } from "nova-js";
 
 const later = <T,>(value: T, ms: number) => new Promise<T>(r => setTimeout(() => r(value), ms));
 

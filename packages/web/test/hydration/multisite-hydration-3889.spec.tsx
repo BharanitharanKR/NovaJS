@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  *
  * #3889: hydrating two mounts of one shared server-component factory must
@@ -9,8 +9,8 @@
  * One page per file: the frames client's boundary index is module state.
  */
 import { expect, test, vi } from "vitest";
-import { flush } from "solid-js";
-import { hydrate } from "@solidjs/web";
+import { flush } from "nova-js";
+import { hydrate } from "@novajs/web";
 import { installServerComponents } from "../../frames/src/client.js";
 import { createServerReference } from "../../server-functions/src/client.js";
 import { makeHost } from "../lifecycle-matrix/harness.js";

@@ -20,7 +20,7 @@ const root = path.dirname(fileURLToPath(import.meta.url));
 const PORT = process.env.PORT || 3020;
 
 // Open live responses, for the dashboard's stats line (src/server/stats.ts).
-const VIEWERS = Symbol.for("solid.dbmon.viewers");
+const VIEWERS = Symbol.for("nova.dbmon.viewers");
 globalThis[VIEWERS] = 0;
 
 // The same numbers on the console, every second: open live responses and

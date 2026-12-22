@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  *
  * A live markup hole that calls a slot stays live. A call's position in the
  * hole keeps the id the render gave it, so a re-run finds the occurrences
@@ -10,7 +10,7 @@
  * the render emits is byte for byte what it was.
  */
 import { describe, expect, it } from "vitest";
-import { createMemo } from "solid-js";
+import { createMemo } from "nova-js";
 import { renderServerComponent } from "../../frames/src/frame-sink.js";
 
 function channel<T>() {

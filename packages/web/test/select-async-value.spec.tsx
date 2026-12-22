@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 /**
@@ -9,8 +9,8 @@
  * the first option.
  */
 import { describe, expect, test } from "vitest";
-import { createMemo, createSignal, flush } from "solid-js";
-import { For, Loading, render } from "@solidjs/web";
+import { createMemo, createSignal, flush } from "nova-js";
+import { For, Loading, render } from "@novajs/web";
 
 const delay = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
 

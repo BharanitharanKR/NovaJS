@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  *
  * #3182: direct `value`/`checked` bindings must adopt the live DOM state
@@ -9,8 +9,8 @@
  * reactive update afterwards applies the client value.
  */
 import { describe, expect, test, beforeEach, afterEach } from "vitest";
-import { createSignal, flush, enableHydration } from "solid-js";
-import { For, hydrate } from "@solidjs/web";
+import { createSignal, flush, enableHydration } from "nova-js";
+import { For, hydrate } from "@novajs/web";
 
 enableHydration();
 

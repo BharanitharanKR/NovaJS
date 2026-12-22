@@ -22,7 +22,7 @@ import type { InvokeOptions } from "./shared.js";
 // under a registered symbol — surviving duplicated module instances, the
 // same trick as the ResponseEnvelope brand — and routers/integrations read
 // it back through the typed accessors instead of property sniffing.
-export const SERVER_FUNCTION_METADATA = Symbol.for("solid.ServerFunctionMetadata");
+export const SERVER_FUNCTION_METADATA = Symbol.for("nova.ServerFunctionMetadata");
 
 /**
  * Reads a server function reference's declaration metadata (e.g.
@@ -94,7 +94,7 @@ export function withMeta(fn, meta) {
 // decline, in which case `invoke` answers with a directed error. Consumers
 // that own per-call policy (data layers) sit BELOW such wrappers anyway:
 // they hold the reference and invoke it directly with their own signal.
-export const SERVER_FUNCTION_INVOKE = Symbol.for("solid.ServerFunctionInvoke");
+export const SERVER_FUNCTION_INVOKE = Symbol.for("nova.ServerFunctionInvoke");
 
 // Refused options answer with a redirect, not a bare no: every concern that
 // is not invocation-scoped (does not vary between calls of the same
@@ -119,7 +119,7 @@ const INVOKE_OPTION_REDIRECTS = {
  * call and leaves no residue on the reference).
  *
  * ```ts
- * import { invoke } from "@solidjs/web/server-functions";
+ * import { invoke } from "@novajs/web/server-functions";
  *
  * const user = await invoke(getUser, { signal: controller.signal }, id);
  * ```
@@ -206,15 +206,15 @@ export function invoke(fn, options, ...args) {
 // agree by construction — and, like the metadata symbol, it is inert data:
 // the branding and detection LOGIC lives with its users (the server
 // dispatch path, face policies), never in this eager layer.
-export const LIVE_SOURCE = Symbol.for("solid.LiveSource");
+export const LIVE_SOURCE = Symbol.for("nova.LiveSource");
 
 // Where a live iteration resumes from. Hydration's takeover run stamps the
 // live answer it returns with the value the page was served with (the
 // adopted SSR value); the client's `live()` iteration digests it into the
 // position its first connection names, so a takeover that finds the same
 // value on the server costs nothing on the wire. Registered for the same
-// reason as the brand above: stamped by solid-js, read by this package.
-export const LIVE_RESUME_FROM = Symbol.for("solid.LiveResumeFrom");
+// reason as the brand above: stamped by nova-js, read by this package.
+export const LIVE_RESUME_FROM = Symbol.for("nova.LiveResumeFrom");
 
 // The document's answer for a live call. When an integration already shows
 // the call at the moment `live()` is called (a frames boundary the page
@@ -223,8 +223,8 @@ export const LIVE_RESUME_FROM = Symbol.for("solid.LiveResumeFrom");
 // is no serialized value to hydrate, the markup is the value — and takes
 // over at its scope's release; any other consumer's iteration yields it
 // first and then connects. Registered for the same reason as the brand
-// above: filed by this package, read by solid-js's hydration wrapper.
-export const LIVE_LOCAL = Symbol.for("solid.LiveLocal");
+// above: filed by this package, read by nova-js's hydration wrapper.
+export const LIVE_LOCAL = Symbol.for("nova.LiveLocal");
 
 // ---- late-bound RPC seam ----
 //
@@ -239,14 +239,14 @@ export const LIVE_LOCAL = Symbol.for("solid.LiveLocal");
 // integration code can hold a reference (compiled output creates references
 // at module scope, ahead of the user module that hands one to a router
 // primitive), so integrations may assume a reference implies a registered
-// RPC. Same null-slot economics as solid's enableHydration().
+// RPC. Same null-slot economics as nova's enableHydration().
 //
 // The slot rides a registered symbol on globalThis — not module state —
 // because this module lands in separately bundled copies (the core entry a
 // router reads from, the server-functions entry the transport registers
 // from), and all copies must agree by construction: the same reasoning as
 // the element-claims registry and the RequestContext global.
-const SERVER_FUNCTION_RPC = Symbol.for("solid.ServerFunctionRPC");
+const SERVER_FUNCTION_RPC = Symbol.for("nova.ServerFunctionRPC");
 
 /**
  * Fills the RPC seam. Called by the transport halves (client fetch RPC,

@@ -1,12 +1,12 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 import { afterEach, describe, expect, test, vi } from "vitest";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { createSignal, flush } from "solid-js";
-import { render } from "@solidjs/web";
+import { createSignal, flush } from "nova-js";
+import { render } from "@novajs/web";
 
 // #4186: a stateful property binding (`value`, `checked`, ...) lives in its
 // template's grouped effect, so any re-run re-writes the bound value — with
@@ -72,7 +72,7 @@ describe("UNCOMMITTED_INPUT_OVERWRITTEN (dev)", () => {
     expect(warnings(warn)).toEqual([
       expect.stringContaining(
         `${CODE} <input type="text" name="first">.value was changed by the user, but the change ` +
-          "was never committed to the signal bound to `value`, and Solid is writing the bound " +
+          "was never committed to the signal bound to `value`, and Nova is writing the bound " +
           "value back over it: the user's input is lost."
       )
     ]);

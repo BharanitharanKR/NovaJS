@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  *
  * errored.spec's "no infinite loop when the source fails again after reset"
@@ -8,7 +8,7 @@
  * verdict reader, read by its own binding).
  */
 import { expect, test } from "vitest";
-import { createMemo, Errored, flush, isPending, Loading, Show } from "solid-js";
+import { createMemo, Errored, flush, isPending, Loading, Show } from "nova-js";
 import { render } from "../src/index.js";
 
 function deferred<T>() {

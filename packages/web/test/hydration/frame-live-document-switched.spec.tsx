@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  *
  * The document face of a live server component (Stage 8 B3) when the call's
@@ -11,8 +11,8 @@
  * modes).
  */
 import { afterEach, describe, expect, test, vi } from "vitest";
-import { createSignal, flush } from "solid-js";
-import { hydrate } from "@solidjs/web";
+import { createSignal, flush } from "nova-js";
+import { hydrate } from "@novajs/web";
 import { installServerComponents } from "../../frames/src/client.js";
 import { createServerReference, live } from "../../server-functions/src/client.js";
 import { frameAddress } from "../../server-functions/src/shared.js";
@@ -65,7 +65,7 @@ describe("document face — live server component, arguments switched after adop
     flush();
     await drain();
 
-    const frameEl = container.querySelector(`solid-frame[data-fid="${FID}"]`)!;
+    const frameEl = container.querySelector(`nova-frame[data-fid="${FID}"]`)!;
     const input = container.querySelector<HTMLInputElement>("input.draft")!;
     expect(frameEl).not.toBeNull();
     expect(container.querySelector("h1")!.textContent).toBe("room v1");
@@ -86,7 +86,7 @@ describe("document face — live server component, arguments switched after adop
     held[1].send({ type: "start", id: standingAddress, version: 1 });
     held[1].send({ type: "html", id: standingAddress, version: 1, html: roomHtml("room v2") });
     await until(() => container.querySelector("h1")!.textContent === "room v2");
-    expect(container.querySelector("solid-frame")).toBe(frameEl);
+    expect(container.querySelector("nova-frame")).toBe(frameEl);
     expect(frameEl.getAttribute("data-fid")).toBe(standingAddress);
     expect(container.querySelector("input.draft")).toBe(input);
 
@@ -103,7 +103,7 @@ describe("document face — live server component, arguments switched after adop
     held[2].send({ type: "html", id: standingAddress, version: 1, html: roomHtml("room v3") });
     await until(() => container.querySelector("h1")!.textContent === "room v3");
     expect(frameEl.getAttribute("data-fid")).toBe(standingAddress);
-    expect(container.querySelector("solid-frame")).toBe(frameEl);
+    expect(container.querySelector("nova-frame")).toBe(frameEl);
     expect(container.querySelector("input.draft")).toBe(input);
     expect(input.value).toBe("draft in progress");
     // The switch and the reconnect are wire events only: nothing between

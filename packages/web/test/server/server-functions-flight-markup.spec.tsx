@@ -18,17 +18,17 @@ import {
   handleServerFunctionRequest,
   registerFlightDataSource,
   registerServerFunction
-} from "@solidjs/web/server-functions/server";
-import { ChunkReader, createChunk, deserializeStream } from "@solidjs/web/server-functions/client";
+} from "@novajs/web/server-functions/server";
+import { ChunkReader, createChunk, deserializeStream } from "@novajs/web/server-functions/client";
 import {
   ServerComponentPlugin,
   frameTransformDirectResult,
   frameTransformFlightResult,
   frameTransformResult
-} from "@solidjs/web/frames/server";
+} from "@novajs/web/frames/server";
 import { has, record, writes } from "./wire.js";
 
-const RequestContext = Symbol.for("solid.RequestContext");
+const RequestContext = Symbol.for("nova.RequestContext");
 
 beforeAll(() => {
   (globalThis as any)[RequestContext] = new AsyncLocalStorage();
@@ -107,7 +107,7 @@ describe("frameTransformFlightResult reads consumer-keyed flight data", () => {
     const html = chunks.filter(chunk => has(chunk, ""));
     expect(html).toHaveLength(1);
     expect(html[0].r[""].value).toBe("fresh markup");
-    expect(html[0].id).toBe((brandedView() as any)[Symbol.for("solid.server-component-address")]);
+    expect(html[0].id).toBe((brandedView() as any)[Symbol.for("nova.server-component-address")]);
     // the envelope keeps the fold's shape — every source key intact, the
     // component entry a reference beside the plain data
     expect(await decodeOutcome(chunks)).toEqual({

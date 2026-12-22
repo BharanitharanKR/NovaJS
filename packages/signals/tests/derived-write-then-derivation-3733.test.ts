@@ -658,7 +658,7 @@ describe("holds and actions don't change the rule", () => {
   });
 });
 
-// The guide's examples (documentation/solid-2.0/02-signals-derived-ownership.md),
+// The guide's examples (documentation/nova-2.0/02-signals-derived-ownership.md),
 // verbatim: an override that must survive a source change is carried in the
 // data, as a flag the derivation honors.
 describe("guide: keep a local value across source changes with a flag", () => {

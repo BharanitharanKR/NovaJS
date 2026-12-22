@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 
@@ -13,7 +13,7 @@ import {
   Errored,
   Loading,
   flush
-} from "solid-js";
+} from "nova-js";
 import { render } from "../src/index.js";
 
 describe("Dev-mode async warning", () => {

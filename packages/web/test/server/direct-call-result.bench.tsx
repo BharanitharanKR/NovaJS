@@ -9,10 +9,10 @@
 
 import { AsyncLocalStorage } from "node:async_hooks";
 import { bench } from "vitest";
-import { createRequestEvent } from "@solidjs/web";
-import { createServerReference } from "@solidjs/web/server-functions/server";
+import { createRequestEvent } from "@novajs/web";
+import { createServerReference } from "@novajs/web/server-functions/server";
 
-const RequestContext = Symbol.for("solid.RequestContext");
+const RequestContext = Symbol.for("nova.RequestContext");
 const requestContext = new AsyncLocalStorage<any>();
 (globalThis as any)[RequestContext] = requestContext;
 

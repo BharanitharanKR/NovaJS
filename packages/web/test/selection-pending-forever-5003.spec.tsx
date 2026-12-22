@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 // #5003: `where` reads each list through an error boundary it makes in
@@ -21,11 +21,11 @@ import {
   flush,
   untrack,
   isPending
-} from "solid-js";
-import * as Solid from "solid-js";
+} from "nova-js";
+import * as Nova from "nova-js";
 import { render } from "../src/index.js";
 // Not a public export: what the compiler emits for `x catch alt`.
-const createErrorBoundary = (Solid as any).createErrorBoundary;
+const createErrorBoundary = (Nova as any).createErrorBoundary;
 const tick = async () => {
   for (let i = 0; i < 4; i++) {
     await new Promise(r => setTimeout(r, 0));

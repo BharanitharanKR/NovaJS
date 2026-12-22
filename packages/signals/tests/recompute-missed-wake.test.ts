@@ -10,7 +10,7 @@ import { createMemo, createRoot, createSignal, flush } from "../src/index.js";
  *
  * In the wild the mid-pass write comes from a nested pull: a projection
  * derive's read forces another projection's recompute, whose commit writes a
- * store key the outer derive already read this pass (solid-flow's first-edge
+ * store key the outer derive already read this pass (nova-flow's first-edge
  * repro, browser-scheduling dependent). The direct write here pins the same
  * engine window deterministically.
  */

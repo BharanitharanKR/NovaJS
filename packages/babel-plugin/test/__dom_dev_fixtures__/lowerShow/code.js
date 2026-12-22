@@ -1,5 +1,5 @@
-import { Show, createSignal, createMemo, createStore } from "solid-js";
-import { Show as Visible } from "@solidjs/web";
+import { Show, createSignal, createMemo, createStore } from "nova-js";
+import { Show as Visible } from "@novajs/web";
 
 const [user, setUser] = createSignal();
 const total = createMemo(() => 1);
@@ -86,7 +86,7 @@ const Siblings = () => (
 );
 const Attribute = () => <Panel fallback={<Show when={user()}>x</Show>} />;
 const InExpression = props => <div>{props.ok && <Show when={user()}>x</Show>}</div>;
-// Kept: not Solid's `<Show>`.
+// Kept: not Nova's `<Show>`.
 const Local = () => {
   const Show = props => props.children;
   return <Show when={user()}>x</Show>;

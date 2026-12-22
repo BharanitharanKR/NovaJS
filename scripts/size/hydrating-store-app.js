@@ -4,7 +4,7 @@
 // hydration adapters — the pair keeps "no-store hydrating apps shake the
 // engine" honest without letting the with-store path quietly lose its
 // hydration behavior (the adapters ride the wrappers, not enableHydration).
-import { hydrate, Show, For, Loading, Errored } from "@solidjs/web";
+import { hydrate, Show, For, Loading, Errored } from "@novajs/web";
 import {
   createSignal,
   createMemo,
@@ -13,7 +13,7 @@ import {
   createProjection,
   createOptimistic,
   lazy
-} from "solid-js";
+} from "nova-js";
 
 const [n, setN] = createSignal(0);
 const [items] = createStore(async () => [{ id: n() }], []);

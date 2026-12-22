@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  *
  * #3889: one server-component factory mounted at two sites. Each site passes
  * the same client `Counter`; after hydration both buttons must still be in
@@ -9,8 +9,8 @@
  * in-process factory) and test/hydration/multisite-hydration-3889.spec.tsx
  * (dom compile, the same tree over the server reference).
  */
-import { createMemo, createSignal, Loading } from "solid-js";
-import { dynamic } from "@solidjs/web";
+import { createMemo, createSignal, Loading } from "nova-js";
+import { dynamic } from "@novajs/web";
 
 export const FID = "multisite-3889";
 export const ARTIFACT = "multisite-hydration-3889";

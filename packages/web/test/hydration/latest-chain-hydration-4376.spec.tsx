@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  *
  * #4376: a chain of async memos, each over `latest()` of the one before
@@ -18,8 +18,8 @@ import { describe, expect, test, vi } from "vitest";
 import { existsSync, readFileSync } from "node:fs";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { flush } from "solid-js";
-import { hydrate } from "@solidjs/web";
+import { flush } from "nova-js";
+import { hydrate } from "@novajs/web";
 import { latestChainAsks, scenarios, setLatestChain } from "../harness/scenarios.jsx";
 import { bootstrapHydrationGlobal } from "../harness/hydration-bootstrap.js";
 

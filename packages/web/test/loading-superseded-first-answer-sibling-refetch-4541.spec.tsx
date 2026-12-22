@@ -1,11 +1,11 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 
 import { expect, it } from "vitest";
-import { createMemo, createSignal, Loading, Show } from "solid-js";
-import { render } from "@solidjs/web";
+import { createMemo, createSignal, Loading, Show } from "nova-js";
+import { render } from "@novajs/web";
 
 const wait = (ms: number) => new Promise(r => setTimeout(r, ms));
 

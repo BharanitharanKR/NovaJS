@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  *
  * The server error hook (sentry-integration-plan C6, #3468 part 3): the
  * prod-tier seam through which a server `init()` hears every failure the
@@ -34,7 +34,7 @@
  *
  * Runs the runtimes from source (the dev tier: the default is fidelity, so a
  * hook's mapping is visible against the original). The server-function
- * runtime is its built production artifact, whose `solid-js/internal`
+ * runtime is its built production artifact, whose `nova-js/internal`
  * resolves to the same engine this render uses — one verdict cache, which
  * is what the direct-call case pins.
  */
@@ -52,19 +52,19 @@ import {
   reportRequestFailure,
   respond,
   type ServerErrorContext
-} from "@solidjs/web";
-import { NotReadyError, createMemo } from "solid-js";
+} from "@novajs/web";
+import { NotReadyError, createMemo } from "nova-js";
 import {
   createServerReference,
   handleServerFunctionRequest,
   registerServerFunction,
   registerServerReference
-} from "@solidjs/web/server-functions/server";
-import { createServerReference as clientReference } from "@solidjs/web/server-functions/client";
+} from "@novajs/web/server-functions/server";
+import { createServerReference as clientReference } from "@novajs/web/server-functions/client";
 import { renderToFrameStream } from "../../frames/src/frame-sink.js";
-import type { JSX } from "@solidjs/web";
+import type { JSX } from "@novajs/web";
 
-const RequestContext = Symbol.for("solid.RequestContext");
+const RequestContext = Symbol.for("nova.RequestContext");
 const delay = (ms: number) => new Promise(r => setTimeout(r, ms));
 
 beforeAll(() => {

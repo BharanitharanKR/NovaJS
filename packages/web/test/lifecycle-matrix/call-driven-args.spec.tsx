@@ -1,19 +1,19 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 // Lifecycle matrix — mount kind: FRESH CALL-DRIVEN MOUNT, crossed with the
 // ARG TIER dimension: scalars ride the chunk, `{$ref}` args resolve against
 // the response's streamed data table (async values settle through patch
 // records), `{$frame}` args are nested server regions — the frames client's
-// REGIONS TIER (`@solidjs/web/frames/regions`, frames savings pass §3 row
+// REGIONS TIER (`@novajs/web/frames/regions`, frames savings pass §3 row
 // C4), fetched through `prepareTier("regions")` behind the server's
 // announcement or the first record naming a region. The region cell runs
 // with it RESIDENT (warmed below, as the production host has it after that
 // first load); the load itself — the hold, the buffered record — is pinned
 // in `test/consistency/tier-regions-hold.spec.tsx`. See MATRIX.md.
 import { afterEach, beforeAll, describe, expect, test, vi } from "vitest";
-import { createMemo, createRoot, createSignal, flush, Loading } from "solid-js";
+import { createMemo, createRoot, createSignal, flush, Loading } from "nova-js";
 import { dynamic } from "../../src/index.js";
 import { installServerComponents } from "../../frames/src/client.js";
 import { prepareTier } from "../../frames/src/frame-client.js";
@@ -315,7 +315,7 @@ describe("call-driven/args/regions", () => {
     });
     await pump();
 
-    const region = m.div.querySelector(".wrap solid-frame")! as HTMLElement;
+    const region = m.div.querySelector(".wrap nova-frame")! as HTMLElement;
     const em = m.div.querySelector("em")!;
     expect(em.textContent).toBe("body-1");
     (em as HTMLElement).dataset.keep = "yes";
@@ -332,7 +332,7 @@ describe("call-driven/args/regions", () => {
     );
     await pump(1);
     expect(m.div.querySelector("h1")!.textContent).toBe("T2");
-    expect(m.div.querySelector(".wrap solid-frame")).toBe(region);
+    expect(m.div.querySelector(".wrap nova-frame")).toBe(region);
     expect(m.div.querySelector("em")).toBe(em);
     expect((em as HTMLElement).dataset.keep).toBe("yes");
 
@@ -360,7 +360,7 @@ describe("call-driven/args/regions", () => {
     await pump(1);
 
     expect(mounts).toBe(1); // rename is a rebind, never a re-call
-    expect(m.div.querySelector(".wrap solid-frame")).toBe(region); // same element
+    expect(m.div.querySelector(".wrap nova-frame")).toBe(region); // same element
     expect(m.div.querySelector("em")!.textContent).toBe("body-2"); // morphed in place
 
     m.cleanup();

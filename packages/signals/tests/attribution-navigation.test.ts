@@ -629,7 +629,7 @@ describe("redirects — one navigation, several destinations", () => {
 
 describe("hold census — a router's own reads are not acknowledgement", () => {
   /**
-   * Solid Router-shaped: the router reads `latest(source)` imperatively when
+   * Nova Router-shaped: the router reads `latest(source)` imperatively when
    * navigating (to learn the pending target's depth) and exposes memos over
    * `isPending(source)` / `latest(source)` that only matter if the app
    * renders them. None of that is the screen saying "loading".

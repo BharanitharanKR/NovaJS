@@ -1,6 +1,6 @@
 import { fileURLToPath } from "node:url";
 import { defineConfig } from "vite";
-import solid from "@solidjs/vite-plugin";
+import nova from "@novajs/vite-plugin";
 
 // Turnkey SSR: `start: {}` (with `ssr: true`) generates the entries and the
 // serving layer around src/app.tsx; `serverFunctions` serves the `/_server`
@@ -14,5 +14,5 @@ export default defineConfig({
     alias: { "~": fileURLToPath(new URL("./src", import.meta.url)) }
   },
   server: { port: 3012 },
-  plugins: [solid({ start: {}, ssr: true, serverFunctions: true })]
+  plugins: [nova({ start: {}, ssr: true, serverFunctions: true })]
 });

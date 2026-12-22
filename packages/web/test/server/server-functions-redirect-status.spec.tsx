@@ -21,27 +21,27 @@
  */
 import { AsyncLocalStorage } from "node:async_hooks";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
-import { redirect, respond } from "@solidjs/web";
+import { redirect, respond } from "@novajs/web";
 import {
   ERROR_HEADER,
   REDIRECT_HEADER,
   handleServerFunctionRequest,
   registerServerFunction,
   setServerFunctionsDev
-} from "@solidjs/web/server-functions/server";
-import { createServerReference } from "@solidjs/web/server-functions/client";
+} from "@novajs/web/server-functions/server";
+import { createServerReference } from "@novajs/web/server-functions/client";
 
-const RequestContext = Symbol.for("solid.RequestContext");
+const RequestContext = Symbol.for("nova.RequestContext");
 
 beforeAll(() => {
   (globalThis as any)[RequestContext] = new AsyncLocalStorage();
   // the flash codec is encrypted (#3239); the no-JS assertions need a key
-  (globalThis as any).__SOLID_SECRET__ = "redirect-status-spec-key";
+  (globalThis as any).__NOVA_SECRET__ = "redirect-status-spec-key";
 });
 
 afterAll(() => {
   delete (globalThis as any)[RequestContext];
-  delete (globalThis as any).__SOLID_SECRET__;
+  delete (globalThis as any).__NOVA_SECRET__;
 });
 
 function scripted(id: string) {

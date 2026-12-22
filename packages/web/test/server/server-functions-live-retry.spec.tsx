@@ -19,10 +19,10 @@ import {
   live as liveServer,
   registerServerReference,
   createServerReference as createServerSideReference
-} from "@solidjs/web/server-functions/server";
-import { createServerReference, live } from "@solidjs/web/server-functions/client";
+} from "@novajs/web/server-functions/server";
+import { createServerReference, live } from "@novajs/web/server-functions/client";
 
-const RequestContext = Symbol.for("solid.RequestContext");
+const RequestContext = Symbol.for("nova.RequestContext");
 
 // A live source as an app declares it: `live(fn)` runs in both builds, and
 // the server half's implied GET grants the dispatch the client's call needs.

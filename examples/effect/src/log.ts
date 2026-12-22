@@ -1,9 +1,9 @@
 // In-page fiber event log — the demo's "network tab". Writes happen from
 // inside Effect programs (Effect.sync / finalizers), which run on Effect's
-// scheduler outside any Solid transaction, so entries commit immediately
+// scheduler outside any Nova transaction, so entries commit immediately
 // even while an action's transition is in flight.
 
-import { createStore } from "solid-js";
+import { createStore } from "nova-js";
 
 export type LogKind = "start" | "success" | "retry" | "interrupt" | "compensate" | "error";
 

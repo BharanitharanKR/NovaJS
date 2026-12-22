@@ -1,5 +1,5 @@
 /**
- * Single-flight protocol through the @solidjs/web/server-functions bridge.
+ * Single-flight protocol through the @novajs/web/server-functions bridge.
  *
  * These specs run against the built bundles (server-functions/dist/*, wired
  * up in vite.config.server.mjs) — the same artifacts the package publishes —
@@ -20,11 +20,11 @@ import {
   registerServerFunction,
   registerServerReference,
   subscribeFlightData
-} from "@solidjs/web/server-functions/server";
+} from "@novajs/web/server-functions/server";
 import type {
   CollectFlightDataHook,
   SingleFlightPayload
-} from "@solidjs/web/server-functions/server";
+} from "@novajs/web/server-functions/server";
 import {
   GET,
   REDIRECT_HEADER,
@@ -33,22 +33,22 @@ import {
   createServerReference,
   decodeRedirectHeaderValue,
   subscribeFlightData as subscribeFlightDataClient
-} from "@solidjs/web/server-functions/client";
-import type { FlightDataConsumer } from "@solidjs/web/server-functions/client";
-import { redirect, reload, respond } from "@solidjs/web";
+} from "@novajs/web/server-functions/client";
+import type { FlightDataConsumer } from "@novajs/web/server-functions/client";
+import { redirect, reload, respond } from "@novajs/web";
 
 // The event-scope fallback the handler uses is the AsyncLocalStorage that
-// @solidjs/web/storage's provideRequestEvent parks on the global under the
+// @novajs/web/storage's provideRequestEvent parks on the global under the
 // registered RequestContext symbol — park a real one there.
-const RequestContext = Symbol.for("solid.RequestContext");
+const RequestContext = Symbol.for("nova.RequestContext");
 
 // A mutation is a call an action makes (#4913): the transport reads
 // `actionDepth` when the call starts. The client bundle runs here against
-// solid's server build, which runs no actions, so this stands in for the
+// nova's server build, which runs no actions, so this stands in for the
 // client's action stack.
 const actionStack = vi.hoisted(() => ({ depth: 0 }));
-vi.mock("solid-js/internal", async importOriginal => ({
-  ...(await importOriginal<typeof import("solid-js/internal")>()),
+vi.mock("nova-js/internal", async importOriginal => ({
+  ...(await importOriginal<typeof import("nova-js/internal")>()),
   get actionDepth() {
     return actionStack.depth;
   }

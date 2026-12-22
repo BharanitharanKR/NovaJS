@@ -7,7 +7,7 @@
  *
  * App code rarely catches this directly; `<Loading>` is the canonical
  * handler. The error type is exposed for advanced cases — e.g. interop layers
- * that bridge Solid's pending-throw protocol to a different async strategy,
+ * that bridge Nova's pending-throw protocol to a different async strategy,
  * or tests that want to assert on the suspension shape.
  *
  * @example

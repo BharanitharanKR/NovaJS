@@ -3,10 +3,10 @@
 //! Routes `.tsrx` sources through `tsrx_parser_engine` (the community
 //! `oxc-tsrx` project, pinned by revision — the only TSRX grammar authority
 //! on the Rust side), lowers parser interchange into compiler-owned typed
-//! Solid TSRX semantic IR, and lowers that IR directly to the crate's Oxc
+//! Nova TSRX semantic IR, and lowers that IR directly to the crate's Oxc
 //! AST. Bindings pass through as authored — nothing is rewritten after the
 //! lowering. The desugaring contract is frozen by
-//! `@solidjs/babel-plugin/src/tsrx/desugar.ts` and its fixture corpus; both
+//! `@novajs/babel-plugin/src/tsrx/desugar.ts` and its fixture corpus; both
 //! frontends must lower identically.
 
 mod leaf;
@@ -109,7 +109,7 @@ fn take_parse_tape(
 fn lower_semantic<'t>(
     source: &str,
     tape: &'t tsrx_tape_schema::FlatTape,
-) -> Result<semantic::SolidTsrxModule<'t>, CompileError> {
+) -> Result<semantic::NovaTsrxModule<'t>, CompileError> {
     let root = tape::Node::root(tape)
         .ok_or_else(|| CompileError::parse("TSRX parse produced no program"))?;
     semantic::lower(root).map_err(|error| {
@@ -121,7 +121,7 @@ fn lower_semantic<'t>(
 fn lower_recovered_semantic<'t>(
     source: &str,
     tape: &'t tsrx_tape_schema::FlatTape,
-) -> Result<semantic::SolidTsrxModule<'t>, CompileError> {
+) -> Result<semantic::NovaTsrxModule<'t>, CompileError> {
     let root = tape::Node::root(tape)
         .ok_or_else(|| CompileError::parse("TSRX parse produced no program"))?;
     semantic::lower_recovered(root).map_err(|error| {
@@ -133,7 +133,7 @@ fn lower_recovered_semantic<'t>(
 fn project_semantic(
     source: &str,
     filename: &str,
-    semantic: &semantic::SolidTsrxModule<'_>,
+    semantic: &semantic::NovaTsrxModule<'_>,
     source_maps: bool,
 ) -> Result<Projection, CompileError> {
     project::project(source, filename, semantic, source_maps)

@@ -4,8 +4,8 @@
 // so captures have something to record.
 //
 // Usage: node --conditions=development scripts/fake-page.mjs [ws://localhost:3002]
-import { installDiagnosticsBridge } from "@solidjs/diagnostics/browser";
-import { createEffect, createMemo, createRoot, createSignal, flush } from "@solidjs/signals";
+import { installDiagnosticsBridge } from "@novajs/diagnostics/browser";
+import { createEffect, createMemo, createRoot, createSignal, flush } from "@novajs/signals";
 
 const target = process.argv[2] ?? "ws://localhost:3002";
 const bridge = installDiagnosticsBridge();
@@ -48,7 +48,7 @@ const ws = new WebSocket(target, "vite-hmr");
 ws.addEventListener("open", () => console.log("fake page connected to " + target));
 ws.addEventListener("message", async event => {
   const message = JSON.parse(event.data);
-  if (message.type !== "custom" || message.event !== "solid:diagnostics:request") return;
+  if (message.type !== "custom" || message.event !== "nova:diagnostics:request") return;
   const request = message.data;
   let response;
   try {
@@ -57,7 +57,7 @@ ws.addEventListener("message", async event => {
     response = { id: request.id, error: error instanceof Error ? error.message : String(error) };
   }
   ws.send(
-    JSON.stringify({ type: "custom", event: "solid:diagnostics:response", data: response })
+    JSON.stringify({ type: "custom", event: "nova:diagnostics:response", data: response })
   );
 });
 ws.addEventListener("close", () => process.exit(0));

@@ -22,15 +22,15 @@ const tscBin = path.join(
   path.dirname(createRequire(import.meta.url).resolve('typescript/package.json')),
   'bin/tsc',
 );
-const BABEL = ['@babel/core', '@solidjs/babel-plugin'];
+const BABEL = ['@babel/core', '@novajs/babel-plugin'];
 const JSX_ERROR =
-  '`compiler: "babel"` needs `@babel/core` and `@solidjs/babel-plugin`: install them in the project, then restart the Vite process.';
+  '`compiler: "babel"` needs `@babel/core` and `@novajs/babel-plugin`: install them in the project, then restart the Vite process.';
 const OPTION_ERROR =
   'the `babel` option needs `@babel/core`: install it in the project, then restart the Vite process.';
 
 // Outside the repo, so the plugin's imports cannot reach the repo's node_modules.
-const root = mkdtempSync(path.join(tmpdir(), 'solid-optional-babel-'));
-const pluginDir = path.join(root, 'node_modules/@solidjs/vite-plugin');
+const root = mkdtempSync(path.join(tmpdir(), 'nova-optional-babel-'));
+const pluginDir = path.join(root, 'node_modules/@novajs/vite-plugin');
 afterAll(() => rmSync(root, { recursive: true, force: true }));
 
 function link(pkg: string) {
@@ -48,7 +48,7 @@ function compile(options: string) {
   writeFileSync(
     path.join(root, 'scenario.mjs'),
     `import { createServer } from 'vite';
-import solid from '@solidjs/vite-plugin';
+import nova from '@novajs/vite-plugin';
 const server = await createServer({
   root: ${JSON.stringify(root)},
   configFile: false,
@@ -56,7 +56,7 @@ const server = await createServer({
   logLevel: 'silent',
   server: { middlewareMode: true, hmr: false, watch: null },
   optimizeDeps: { noDiscovery: true, include: [] },
-  plugins: [solid(${options})],
+  plugins: [nova(${options})],
 });
 await server.environments.client.transformRequest('/src/App.tsx').then(
   ({ code }) => console.log(code.includes('_$') ? 'compiled' : code),
@@ -93,8 +93,8 @@ beforeAll(async () => {
 
   for (const pkg of Object.keys(manifest.dependencies)) link(pkg);
   link('vite');
-  link('solid-js');
-  link('@solidjs/web');
+  link('nova-js');
+  link('@novajs/web');
 
   writeFileSync(path.join(root, 'package.json'), '{"type":"module"}');
   mkdirSync(path.join(root, 'src'));

@@ -4,16 +4,16 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createServer } from 'vite';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import solidPlugin from './index.js';
+import novaPlugin from './index.js';
 
 it('hot names its replacement', () => {
-  expect(() => solidPlugin({ hot: false } as never)).toThrow(
+  expect(() => novaPlugin({ hot: false } as never)).toThrow(
     '`hot` has been removed. HMR is on by default; disable it with `refresh: false`.',
   );
 });
 
 it('refresh.disabled names its replacement', () => {
-  expect(() => solidPlugin({ refresh: { disabled: true } as never })).toThrow(
+  expect(() => novaPlugin({ refresh: { disabled: true } as never })).toThrow(
     '`refresh.disabled` has been replaced by `refresh: false`.',
   );
 });
@@ -21,7 +21,7 @@ it('refresh.disabled names its replacement', () => {
 describe('refresh transform in dev', () => {
   let root: string;
 
-  async function clientCode(options: Parameters<typeof solidPlugin>[0]): Promise<string> {
+  async function clientCode(options: Parameters<typeof novaPlugin>[0]): Promise<string> {
     const server = await createServer({
       root,
       configFile: false,
@@ -31,7 +31,7 @@ describe('refresh transform in dev', () => {
       logLevel: 'silent',
       server: { middlewareMode: true, hmr: false, watch: null },
       optimizeDeps: { noDiscovery: true, include: [] },
-      plugins: [solidPlugin(options)],
+      plugins: [novaPlugin(options)],
     });
     try {
       return (await server.environments.client.transformRequest('/src/Page.tsx'))!.code;
@@ -41,7 +41,7 @@ describe('refresh transform in dev', () => {
   }
 
   beforeAll(async () => {
-    root = await mkdtemp(path.join(tmpdir(), 'solid-vite-plugin-refresh-'));
+    root = await mkdtemp(path.join(tmpdir(), 'nova-vite-plugin-refresh-'));
     await symlink(
       fileURLToPath(new URL('../node_modules', import.meta.url)),
       path.join(root, 'node_modules'),

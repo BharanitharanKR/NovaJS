@@ -230,8 +230,8 @@ function _P$15(_p16) {
   this.children = _p16;
 }
 _P$15.prototype = Object.prototype;
-import { Show, createSignal, createMemo, createStore } from "solid-js";
-import { Show as Visible } from "@solidjs/web";
+import { Show, createSignal, createMemo, createStore } from "nova-js";
+import { Show as Visible } from "@novajs/web";
 const [user, setUser] = createSignal();
 const total = createMemo(() => 1);
 let mutable = createSignal(0)[0];
@@ -367,7 +367,7 @@ const InExpression = props => {
     _$ssr(_tmpl$0, _v$10)
   );
 };
-// Kept: not Solid's `<Show>`.
+// Kept: not Nova's `<Show>`.
 const Local = () => {
   const Show = props => props.children;
   return Show(new _P$15("x"));

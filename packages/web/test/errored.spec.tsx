@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 import { describe, expect, test, vi } from "vitest";
@@ -13,7 +13,7 @@ import {
   Show,
   isPending,
   flush
-} from "solid-js";
+} from "nova-js";
 import { render } from "../src/index.js";
 
 describe("Testing Errored control flow", () => {

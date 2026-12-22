@@ -19,7 +19,7 @@
  * - `| <checkpoint> …` — a step boundary, with the state an event handler
  *   reads at that moment (outside the graph, untracked)
  */
-import { render } from "@solidjs/web";
+import { render } from "@novajs/web";
 import {
   createEffect,
   createMemo,
@@ -31,7 +31,7 @@ import {
   NotReadyError,
   untrack,
   type ParentProps
-} from "solid-js";
+} from "nova-js";
 import { vi } from "vitest";
 import {
   createRouter,
@@ -840,7 +840,7 @@ describe("navigation pending state (characterization, #655)", () => {
   test("scroll restoration on a reload into an async route", async () => {
     const positions: Record<number, number> = {};
     for (let d = 0; d < 100; d++) positions[d] = 400;
-    sessionStorage.setItem("solid-router:scroll", JSON.stringify(positions));
+    sessionStorage.setItem("nova-router:scroll", JSON.stringify(positions));
     const entries = performance.getEntriesByType;
     performance.getEntriesByType = ((type: string) =>
       type === "navigation" ? [{ type: "reload" }] : []) as any;
@@ -878,7 +878,7 @@ describe("navigation pending state (characterization, #655)", () => {
   async function reloadInto(initial: string, id: string) {
     const positions: Record<number, number> = {};
     for (let d = 0; d < 100; d++) positions[d] = 400;
-    sessionStorage.setItem("solid-router:scroll", JSON.stringify(positions));
+    sessionStorage.setItem("nova-router:scroll", JSON.stringify(positions));
     const entries = performance.getEntriesByType;
     performance.getEntriesByType = ((type: string) =>
       type === "navigation" ? [{ type: "reload" }] : []) as any;

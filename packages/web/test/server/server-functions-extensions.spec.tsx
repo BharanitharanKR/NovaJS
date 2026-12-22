@@ -1,5 +1,5 @@
 /**
- * The server-function extension surface through the @solidjs/web bridge:
+ * The server-function extension surface through the @novajs/web bridge:
  * `GET`, the metadata channel (`withMeta`, `getServerFunctionMetadata`,
  * `isServerFunction`), the `prepareRequest` client hook, and method
  * enforcement.
@@ -22,8 +22,8 @@ import {
   registerServerFunction,
   registerServerReference,
   withMeta as withMetaServer
-} from "@solidjs/web/server-functions/server";
-import type { ServerFunctionInvocation } from "@solidjs/web/server-functions/server";
+} from "@novajs/web/server-functions/server";
+import type { ServerFunctionInvocation } from "@novajs/web/server-functions/server";
 import {
   GET,
   configureServerFunctionsClient,
@@ -31,10 +31,10 @@ import {
   getServerFunctionMetadata,
   isServerFunction,
   withMeta
-} from "@solidjs/web/server-functions/client";
-import type { PrepareRequestHook } from "@solidjs/web/server-functions/client";
+} from "@novajs/web/server-functions/client";
+import type { PrepareRequestHook } from "@novajs/web/server-functions/client";
 
-const RequestContext = Symbol.for("solid.RequestContext");
+const RequestContext = Symbol.for("nova.RequestContext");
 
 beforeAll(() => {
   (globalThis as any)[RequestContext] = new AsyncLocalStorage();
@@ -215,8 +215,8 @@ describe("server-function extension surface (built bundles)", () => {
       }
     });
     try {
-      expect(await GET(createServerReference("ext-fetch-0"))("solid")).toBe("SOLID");
-      expect(seen).toEqual(["/api/upper?args=%5B%22solid%22%5D"]);
+      expect(await GET(createServerReference("ext-fetch-0"))("nova")).toBe("NOVA");
+      expect(seen).toEqual(["/api/upper?args=%5B%22nova%22%5D"]);
     } finally {
       configureServerFunctionsClient({ fetch: null });
     }

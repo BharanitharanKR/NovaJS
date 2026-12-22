@@ -947,7 +947,7 @@ export function mergeSources(o: any): any[] | undefined {
  * copy it: `{ ...merged }` snapshots the current values.
  *
  * Use this in component bodies to merge defaults / overrides without losing
- * Solid's per-property tracking.
+ * Nova's per-property tracking.
  *
  * Reading props, here and anywhere: a prop's getter is defined only for a
  * read through its own object (`props.x`, `{ ...props }`, `Reflect.get`,

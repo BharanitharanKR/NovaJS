@@ -1,11 +1,11 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  */
 // Dependency edges — client half: a write to a store with no name (created
 // outside any owner) is one the records cannot vouch for: it mounts every
 // occurrence left before it applies, as deferred hydration did before edges.
 import { describe, expect, test } from "vitest";
-import { flush } from "solid-js";
+import { flush } from "nova-js";
 import { setLoose } from "../harness/frame-dependency-edges.jsx";
 import { ALL, bootEdges, deferredHydration } from "./frame-dependency-edges-helpers.jsx";
 

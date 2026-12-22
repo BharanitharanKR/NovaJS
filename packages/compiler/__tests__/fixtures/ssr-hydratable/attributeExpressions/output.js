@@ -531,7 +531,7 @@ var _v$115 = _$ssrHydrationKey(), _v$117 = () => {
 const template86 = _$ssr(_tmpl$16, _v$115, _v$117);
 const style = {
 	background: "red",
-	border: "solid black " + count() + "px"
+	border: "nova black " + count() + "px"
 };
 var _v$118 = _$ssrHydrationKey(), _v$119 = () => {
 	return _$ssrAttribute("aria-label", _$escape(count(), true));

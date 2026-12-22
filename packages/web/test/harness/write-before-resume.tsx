@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  *
  * One source (`path`) read in the shell (a sync and an async memo) and
  * inside two slow streamed boundaries: `<Side>` reads it through a sync
@@ -8,7 +8,7 @@
  * (test/server/write-before-resume.gen.spec.tsx) writes the chunks the
  * client spec (test/hydration/write-before-resume.spec.tsx) replays.
  */
-import { createMemo, createSignal, Loading } from "solid-js";
+import { createMemo, createSignal, Loading } from "nova-js";
 
 const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));
 

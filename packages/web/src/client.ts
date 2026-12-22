@@ -22,8 +22,8 @@ import {
   strictReadTracked,
   setSwapHook,
   isHidden
-} from "solid-js";
-import type { ClientErrorHook, Owner } from "solid-js";
+} from "nova-js";
+import type { ClientErrorHook, Owner } from "nova-js";
 import {
   sharedConfig,
   heldRead,
@@ -39,7 +39,7 @@ import {
   SOURCE_OMIT,
   SOURCE_PROXY,
   SOURCE_MEMO
-} from "solid-js/internal";
+} from "nova-js/internal";
 import { effect, memo, setSpreadName, spreadLoc, spreadName, tagElement } from "./render.js";
 
 import { JSX } from "../jsx/jsx.js";
@@ -220,8 +220,8 @@ export {
 // === Delegated-event wire contract ===
 //
 // Everything below is read off the DOM and the event object by whichever
-// Solid runtime happens to be listening, so it is shared state between every
-// Solid copy on a page: two bundles of the same major nested in each other,
+// Nova runtime happens to be listening, so it is shared state between every
+// Nova copy on a page: two bundles of the same major nested in each other,
 // or a future major nested in this one. It is frozen. Changing any of it
 // means choosing a new EVENT_KEY prefix so the runtimes stop seeing each
 // other's handlers, not a new shape under the old one.
@@ -237,13 +237,13 @@ export {
 // - The walk climbs `_$host || parentNode || host`, stops on `cancelBubble`,
 //   and stops at the listener's own boundary or its direct child.
 //
-// v1 (`solid-js@1`) used `$$` + type for the key and delegated from
+// v1 (`nova-js@1`) used `$$` + type for the key and delegated from
 // `document`, so its listener saw every element on the page and fired any
 // matching key it found. The prefix here is deliberately not `$$` so a v1
 // copy on the same page (an older widget, a devtools panel) cannot find
 // these handlers, and this runtime cannot find v1's.
 const EVENT_KEY = "_$$";
-const $$EVENT_OWNER = "_$SOLID_EVENT_OWNER";
+const $$EVENT_OWNER = "_$NOVA_EVENT_OWNER";
 const $$EVENT_TUPLE = Symbol();
 const hasOwn = Object.prototype.hasOwnProperty;
 const INNER_OWNED = {};
@@ -280,7 +280,7 @@ export { heldRead };
 /**
  * Compiler-emitted prop-spread helper. The JSX transform emits
  * `mergeProps(...)` when compiling prop spreads on components — not a
- * user-facing API. Application code should import `merge` from `solid-js`.
+ * user-facing API. Application code should import `merge` from `nova-js`.
  * @internal
  */
 export { mergeProps };
@@ -307,7 +307,7 @@ export function takeHydrationValue(key) {
   const v = registry[key];
   delete registry[key];
   if (v !== null && typeof v === "object" && typeof v.then === "function") {
-    // Settled serialized promises are stamped `s`/`v` (see solid-js's
+    // Settled serialized promises are stamped `s`/`v` (see nova-js's
     // readHydratedValue).
     if (v.s === 1) return { status: "resolved", value: v.v };
     if (v.s === 2) {
@@ -406,7 +406,7 @@ export function render(
 ): () => void;
 
 export function render(code, element, init, options = {}) {
-  if ("_SOLID_DEV_" && !element) {
+  if ("_NOVA_DEV_" && !element) {
     throw new Error(
       "The `element` passed to `render(..., element)` doesn't exist. Make sure `element` exists in the document."
     );
@@ -415,8 +415,8 @@ export function render(code, element, init, options = {}) {
   // uncaught error halted the reactive system (REACTIVITY_HALTED). Dev-only —
   // playgrounds and HMR re-render into the same runtime without a page
   // reload; in production a halt stays a hard crash.
-  if ("_SOLID_DEV_") resetErrorHalt();
-  if ("_SOLID_DEV_") enforceLoadingBoundary(true);
+  if ("_NOVA_DEV_") resetErrorHalt();
+  if ("_NOVA_DEV_") enforceLoadingBoundary(true);
   let disposer;
   registerDelegatedRoot(element);
   try {
@@ -447,7 +447,7 @@ export function render(code, element, init, options = {}) {
     unregisterDelegatedRoot(element);
     throw err;
   } finally {
-    if ("_SOLID_DEV_") enforceLoadingBoundary(false);
+    if ("_NOVA_DEV_") enforceLoadingBoundary(false);
   }
   return () => {
     disposer();
@@ -496,7 +496,7 @@ export function trustedHTML(html) {
 }
 
 function create(html, bypassGuard, flag) {
-  if ("_SOLID_DEV_" && isHydrating() && !bypassGuard)
+  if ("_NOVA_DEV_" && isHydrating() && !bypassGuard)
     throw new Error(
       "Failed attempt to create new DOM elements during hydration. Check that the libraries you are using support hydration."
     );
@@ -506,7 +506,7 @@ function create(html, bypassGuard, flag) {
   // validator deliberately accepts well-formed shells (#3259) because they
   // are legitimate under hydration — the failure belongs here, at the actual
   // broken act, not on every module that imports the component.
-  if ("_SOLID_DEV_" && /^<(html|head|body)[\s>]/i.test(html))
+  if ("_NOVA_DEV_" && /^<(html|head|body)[\s>]/i.test(html))
     throw new Error(
       "Document shell templates (<html>, <head>, <body>) cannot be client-created: " +
         "a <template> parse strips those tags. Render this component through hydrate(), " +
@@ -535,7 +535,7 @@ export function template(html, flag) {
     flag === 1 ? document.importNode(node, true) : node.cloneNode(true)
   );
 
-  if ("_SOLID_DEV_") fn._html = flag === 2 ? html.replace(/^<[^>]+>/, "") : html;
+  if ("_NOVA_DEV_") fn._html = flag === 2 ? html.replace(/^<[^>]+>/, "") : html;
   return fn;
 } /** Compiler-emitted primitive; not for hand-written code. @internal */
 export function delegateEvents(eventNames: string[]): void;
@@ -609,7 +609,7 @@ function resetDelegatedEvent(e) {
 
 function attachDelegatedEvent(name, container, state) {
   if (state.handlers.has(name)) return;
-  const handler = "_SOLID_OBSERVE_"
+  const handler = "_NOVA_OBSERVE_"
     ? e => dispatchAsInteraction(e, () => eventHandler(e, container, state))
     : e => eventHandler(e, container, state);
   state.handlers.set(name, handler);
@@ -685,7 +685,7 @@ function interactionStart(e) {
 export function dispatchAsInteraction<T>(e: Event, fn: () => T): T;
 
 export function dispatchAsInteraction(e, fn) {
-  return "_SOLID_OBSERVE_"
+  return "_NOVA_OBSERVE_"
     ? OBSERVE.attribution.withInteraction(
         { type: e.type, target: describeEventTarget(e.target), at: interactionStart(e), event: e },
         fn
@@ -720,7 +720,7 @@ function findOwner(node, state) {
 export function setProperty(node: Element, name: string, value: any): void;
 
 export function setProperty(node, name, value) {
-  if ("_SOLID_DEV_") tagElement(node);
+  if ("_NOVA_DEV_") tagElement(node);
   if (
     isHydrating(node) &&
     !(name === "value" && value != null && node.nodeName === "SELECT" && !node.length)
@@ -735,7 +735,7 @@ export function setProperty(node, name, value) {
   // attribute removed to restore their default submission value of "on".
   // Non-hydratable inline bindings still coalesce nullish values to "".
   const nodeName = node.nodeName;
-  if ("_SOLID_DEV_") checkStatefulWrite(node, name, value);
+  if ("_NOVA_DEV_") checkStatefulWrite(node, name, value);
   if (name === "value" && nodeName === "SELECT") writeSelectValue(node, value);
   else if (
     (name === "value" || name === "defaultValue") &&
@@ -744,7 +744,7 @@ export function setProperty(node, name, value) {
     if (value == null && /^(checkbox|radio)$/.test(node.type)) node.removeAttribute("value");
     else node[name] = value ?? "";
   } else node[name] = value;
-  if ("_SOLID_DEV_") recordStatefulWrite(node, name, value);
+  if ("_NOVA_DEV_") recordStatefulWrite(node, name, value);
   reclaimAttribute(node, name);
 }
 
@@ -761,9 +761,9 @@ export function setProperty(node, name, value) {
  */
 export function setStatefulProperty(node: Element, name: string, value: any): void;
 export function setStatefulProperty(node, name, value) {
-  if ("_SOLID_DEV_") checkStatefulWrite(node, name, value);
+  if ("_NOVA_DEV_") checkStatefulWrite(node, name, value);
   node[name] = value;
-  if ("_SOLID_DEV_") recordStatefulWrite(node, name, value);
+  if ("_NOVA_DEV_") recordStatefulWrite(node, name, value);
 }
 
 /**
@@ -780,7 +780,7 @@ export function setStatefulProperty(node, name, value) {
  */
 export function strictHandler<T>(fn: () => T): T;
 export function strictHandler(fn) {
-  return "_SOLID_DEV_" ? strictReadTracked(fn) : fn();
+  return "_NOVA_DEV_" ? strictReadTracked(fn) : fn();
 }
 
 // === Element claims ===
@@ -818,7 +818,7 @@ const claimAttributeSets = [];
 // runtime — deliberately importless in both directions, like the FRAME
 // brand — sweeps serialized server content against the SAME registry, even
 // when the two land in separately bundled copies of this module.
-const CLAIM_SEAM = Symbol.for("solid.element-claims");
+const CLAIM_SEAM = Symbol.for("nova.element-claims");
 
 /**
  * Options for `registerElementClaim`.
@@ -969,7 +969,7 @@ export function claimElement(node, owner) {
 export function setAttribute(node: Element, name: string, value: string): void;
 
 export function setAttribute(node, name, value) {
-  if ("_SOLID_DEV_") {
+  if ("_NOVA_DEV_") {
     tagElement(node);
     if (typeof value === "function" && name.startsWith("on")) lowercaseEventAttribute(name, node);
   }
@@ -1001,7 +1001,7 @@ export function setAttribute(node, name, value) {
 export function setAttributeNS(node: Element, namespace: string, name: string, value: string): void;
 
 export function setAttributeNS(node, namespace, name, value) {
-  if ("_SOLID_DEV_") tagElement(node);
+  if ("_NOVA_DEV_") tagElement(node);
   if (isHydrating(node)) return;
   // removeAttributeNS takes the local name; setAttributeNS accepts the qualified form.
   if (value == null || value === false)
@@ -1015,7 +1015,7 @@ export function setAttributeNS(node, namespace, name, value) {
 export function className(node: Element, value: JSX.ClassValue, prev?: JSX.ClassValue): void;
 
 export function className(node, value, prev) {
-  if ("_SOLID_DEV_") tagElement(node);
+  if ("_NOVA_DEV_") tagElement(node);
   // Numbers stringify like the compiler's static output (`class={1}`
   // inlines as `class="1"` in the template) so static and dynamic forms of
   // the same ClassValue behave identically (#3189).
@@ -1083,7 +1083,7 @@ export function addEvent(node, name, handler, delegate) {
   }
   if (Array.isArray(handler)) {
     const handlerFn = handler[0];
-    const listener = "_SOLID_OBSERVE_"
+    const listener = "_NOVA_OBSERVE_"
       ? e => dispatchAsInteraction(e, () => handlerFn.call(node, handler[1], e))
       : e => handlerFn.call(node, handler[1], e);
     // Keep authored identity on this attachment's wrapper, never on the
@@ -1092,7 +1092,7 @@ export function addEvent(node, name, handler, delegate) {
     node.addEventListener(name, listener);
     return listener;
   }
-  if ("_SOLID_OBSERVE_" && typeof handler === "function") {
+  if ("_NOVA_OBSERVE_" && typeof handler === "function") {
     // Observe/dev wrap plain function listeners for provenance; the wrapper is
     // what the caller gets back, so removal by the returned identity still works.
     // Listener objects keep their identity (their options object rides along
@@ -1111,7 +1111,7 @@ export function style(
 ): void;
 
 export function style(node, value, prev) {
-  if ("_SOLID_DEV_") tagElement(node);
+  if ("_NOVA_DEV_") tagElement(node);
   // Hydration is a claim pass: the server-rendered inline style stays
   // authoritative, consistent with class/attribute bindings (#3180). The
   // first post-hydration update diffs against the hydration-time value
@@ -1164,7 +1164,7 @@ export function style(node, value, prev) {
 /** Compiler-emitted primitive; not for hand-written code. @internal
  *
  * Read an object-valued `style` / `class` binding ONE layer deep, TRACKED, in
- * the compute half of its effect. (Not solid-js's `snapshot()`, which is a
+ * the compute half of its effect. (Not nova-js's `snapshot()`, which is a
  * deep, untracked structural copy.) `style()` and `className()` enumerate their object in the
  * effect's untracked commit phase, so a proxy-backed object (a store
  * sub-object, merged props) was identity-reactive only: in-place key
@@ -1205,7 +1205,7 @@ export function readShallow(value) {
 export function setStyleProperty(node: Element, name: string, value: any): void;
 
 export function setStyleProperty(node, name, value) {
-  if ("_SOLID_DEV_") tagElement(node);
+  if ("_NOVA_DEV_") tagElement(node);
   // Same hydration adoption contract as style() (#3180): the compiled
   // per-property effect dedupes against the previous compute value, so the
   // first actual change after hydration writes through.
@@ -1275,7 +1275,7 @@ export function spread<T>(
 // below changes shape and production is byte-identical without them. `loc`
 // (the `locations` kind, one more trailing argument) rides the same way.
 export function spread(node, props, skipChildren, skip, name, loc) {
-  if ("_SOLID_OBSERVE_" && name !== undefined) {
+  if ("_NOVA_OBSERVE_" && name !== undefined) {
     const outer = spreadName;
     const outerLoc = spreadLoc;
     setSpreadName(name, loc);
@@ -1319,7 +1319,7 @@ export function spread(node, props, skipChildren, skip, name, loc) {
       read(() => collectSources({}, props, undefined, skip)),
       apply
     );
-    if ("_SOLID_DEV_") unscopedByDesign = node;
+    if ("_NOVA_DEV_") unscopedByDesign = node;
     if (!skipChildren && !(skip !== undefined && skip("children")))
       insert(node, () => {
         for (let i = props.length - 1; i >= 0; i--) {
@@ -1327,7 +1327,7 @@ export function spread(node, props, skipChildren, skip, name, loc) {
           if (s && entryHas(s, "children")) return entryGet(s, "children");
         }
       });
-    if ("_SOLID_DEV_") unscopedByDesign = null;
+    if ("_NOVA_DEV_") unscopedByDesign = null;
     return prevProps;
   }
   const collect = () => {
@@ -1359,7 +1359,7 @@ export function spread(node, props, skipChildren, skip, name, loc) {
     return newProps;
   };
   effect(read(collect), apply);
-  if ("_SOLID_DEV_") unscopedByDesign = node;
+  if ("_NOVA_DEV_") unscopedByDesign = node;
   if (!skipChildren && !(skip !== undefined && skip("children")) && props) {
     if (typeof props !== "function" && hasStaticKeys(props)) {
       // A plain object's key set can't change reactively — nor can a
@@ -1379,7 +1379,7 @@ export function spread(node, props, skipChildren, skip, name, loc) {
         return source && entryHas(source, "children") ? entryGet(source, "children") : undefined;
       });
   }
-  if ("_SOLID_DEV_") unscopedByDesign = null;
+  if ("_NOVA_DEV_") unscopedByDesign = null;
   return prevProps;
 }
 
@@ -1618,7 +1618,7 @@ function checkParserMoved(parent: Element, node: Element): void {
         ? `wrapped it in a <${at.localName}> it added`
         : `moved it: it now sits in <${at.localName}>`) +
       `. Hydration keeps the parser's tree, so the page differs from a client render and ` +
-      `Solid cannot update ${n} through ${p} (a removed node stays, a new one lands ` +
+      `Nova cannot update ${n} through ${p} (a removed node stays, a new one lands ` +
       `elsewhere). The nesting usually spans a component boundary, which the compiler ` +
       `cannot check. ` +
       (wrapped
@@ -1768,7 +1768,7 @@ export function insert(parent, accessor, marker, current, options) {
   // Inside a labelled `spread` (see there): the children insert is
   // `<tag>.children`, taken before `effect` would label it `<tag>.spread`.
   if (
-    "_SOLID_OBSERVE_" &&
+    "_NOVA_OBSERVE_" &&
     spreadName !== undefined &&
     (options === undefined || options.name === undefined)
   )
@@ -1803,9 +1803,9 @@ export function insert(parent, accessor, marker, current, options) {
       // miss inside the bracket is the permutation. Checked again after the
       // inner effect below, whose synchronous first compute unwraps an
       // accessor that returned a function (one report per site).
-      const devNext = "_SOLID_DEV_" ? unscopedHoleSnapshot(accessor, parent) : undefined;
+      const devNext = "_NOVA_DEV_" ? unscopedHoleSnapshot(accessor, parent) : undefined;
       const value = normalize(accessor(), current, multi, true);
-      if ("_SOLID_DEV_") checkUnscopedHole(devNext, accessor, parent);
+      if ("_NOVA_DEV_") checkUnscopedHole(devNext, accessor, parent);
       const again = ran;
       ran = true;
       if (typeof value !== "function") return value;
@@ -1826,9 +1826,9 @@ export function insert(parent, accessor, marker, current, options) {
           current = insertExpression(parent, inner, current, marker);
           hostRt !== null && options && options.host && hostRt(current, options.host);
         },
-        "_SOLID_DEV_" ? { ...innerOptions, _wide: true } : innerOptions
+        "_NOVA_DEV_" ? { ...innerOptions, _wide: true } : innerOptions
       );
-      if ("_SOLID_DEV_") checkUnscopedHole(devNext, accessor, parent);
+      if ("_NOVA_DEV_") checkUnscopedHole(devNext, accessor, parent);
       return INNER_OWNED;
     },
     value => {
@@ -1850,7 +1850,7 @@ export function assign(
 ): void;
 
 export function assign(node, props, skipChildren, prevProps = {}, skipRef = false) {
-  if ("_SOLID_DEV_") tagElement(node);
+  if ("_NOVA_DEV_") tagElement(node);
   const nodeName = node.nodeName;
   props || (props = {});
   for (const prop in prevProps) {
@@ -2264,7 +2264,7 @@ function flushHeadRegistry() {
     if (identity === "base" || identity === "charset") {
       // Shell-only identities: not client-manageable (a charset or base that
       // changes after load is incoherent). Server-rendered ones stand.
-      if ("_SOLID_DEV_")
+      if ("_NOVA_DEV_")
         console.warn(
           `useHead: <${winner.tags[0].tag}> (${identity}) is shell-only and ignored on the client`
         );
@@ -2299,7 +2299,7 @@ function createHeadElement(tag, props) {
   for (const name in props) {
     if (name === "children" || name === "ref" || /^on[A-Z]/.test(name)) continue;
     if (!HEAD_ATTR_NAME.test(name)) {
-      if ("_SOLID_DEV_") console.warn(`useHead: ignoring invalid attribute name "${name}"`);
+      if ("_NOVA_DEV_") console.warn(`useHead: ignoring invalid attribute name "${name}"`);
       continue;
     }
     const v = props[name];
@@ -2456,7 +2456,7 @@ export function useHead(tags) {
       for (let i = 0; i < list.length; i++) {
         const desc = list[i];
         if (!desc || !HEAD_ELIGIBLE_TAGS.has(desc.tag)) {
-          if ("_SOLID_DEV_") console.warn(`useHead: ignoring non-head tag`, desc);
+          if ("_NOVA_DEV_") console.warn(`useHead: ignoring non-head tag`, desc);
           continue;
         }
         const cls = classifyHeadTag(desc);
@@ -2658,7 +2658,7 @@ export function hydrate(code, element, options = {}) {
       });
   };
   sharedConfig.hydrating = true;
-  if ("_SOLID_DEV_") {
+  if ("_NOVA_DEV_") {
     hydrationWalked = false;
     sharedConfig.verifyHydration = () => {
       // Hydration ended, the walk never asked for a key, and the root holds
@@ -2676,7 +2676,7 @@ export function hydrate(code, element, options = {}) {
         console.warn(
           `hydrate() found server-rendered elements but no hydration keys, so nothing was ` +
             `claimed and the page did not hydrate. Compile the server build with hydratable ` +
-            `output (\`solid({ ssr: true })\` with @solidjs/vite-plugin).`
+            `output (\`nova({ ssr: true })\` with @novajs/vite-plugin).`
         );
       if (sharedConfig.registry && sharedConfig.registry.size) {
         const orphaned = [...sharedConfig.registry.values()].filter(node => node.isConnected);
@@ -2753,7 +2753,7 @@ export function hydrate(code, element, options = {}) {
           if (element.nodeType === 9) {
             // The preload failure itself is what monitoring needs (which chunk,
             // why); the framing is dev-only so prod ships no wrapper Error.
-            if ("_SOLID_DEV_")
+            if ("_NOVA_DEV_")
               console.error(
                 "Hydration module preload failed for a document root; a document shell cannot " +
                   "be client-rendered, so hydration was abandoned and the page is not interactive."
@@ -2775,7 +2775,7 @@ export function hydrate(code, element, options = {}) {
         if (disposer) return disposer();
         if (settled) return;
         // Only dev's unclaimed-node check reads the registry after this.
-        if ("_SOLID_DEV_") registry.clear();
+        if ("_NOVA_DEV_") registry.clear();
         // Leave another root's running pass hydrating.
         if (sharedConfig.registry === registry) sharedConfig.hydrating = false;
         release?.();
@@ -2795,7 +2795,7 @@ export function getNextElement(template) {
   // The key is consumed whenever hydration is on, claiming or not: a
   // rejected fragment's fresh render adopts its server answers by id, and
   // the server spent one on this element, so ids after it line up.
-  if ("_SOLID_DEV_" && sharedConfig.hydrating) hydrationWalked = true;
+  if ("_NOVA_DEV_" && sharedConfig.hydrating) hydrationWalked = true;
   let key = sharedConfig.hydrating && getHydrationKey(),
     node = isHydrating() && sharedConfig.registry.get(key);
   if (!node) {
@@ -2808,7 +2808,7 @@ export function getNextElement(template) {
     // detached element returned below keeps the render alive but never lands
     // in the document — without a report that reads as a silently frozen
     // page (solidjs/solid#3000).
-    if ("_SOLID_DEV_" && isHydrating()) {
+    if ("_NOVA_DEV_" && isHydrating()) {
       hydrationKeyMisses++;
       console.warn(
         `Hydration key miss for "${key}": no server-rendered element carries this key` +
@@ -2829,7 +2829,7 @@ export function getNextElement(template) {
     }
     return template(true);
   }
-  if ("_SOLID_DEV_" && template && template._html) {
+  if ("_NOVA_DEV_" && template && template._html) {
     const expected = template._html.match(/^<([^\s/>]+)/)?.[1];
     if (expected && node.localName !== expected) {
       console.warn(
@@ -2873,7 +2873,7 @@ export function getNextMarker(start) {
 
 export function getFirstChild(node, expectedTag) {
   const child = node.firstChild;
-  if ("_SOLID_DEV_" && isHydrating() && expectedTag && child?.localName !== expectedTag) {
+  if ("_NOVA_DEV_" && isHydrating() && expectedTag && child?.localName !== expectedTag) {
     const isMissing = !child || child.nodeType !== 1;
     console.warn(
       "Hydration structure mismatch: expected <" + expectedTag + "> as first child of",
@@ -2886,7 +2886,7 @@ export function getFirstChild(node, expectedTag) {
 
 export function getNextSibling(node, expectedTag) {
   const sibling = node.nextSibling;
-  if ("_SOLID_DEV_" && isHydrating() && expectedTag && sibling?.localName !== expectedTag) {
+  if ("_NOVA_DEV_" && isHydrating() && expectedTag && sibling?.localName !== expectedTag) {
     const parent = node.parentNode;
     const isMissing = !sibling || sibling.nodeType !== 1;
     console.warn(
@@ -3017,15 +3017,15 @@ function isHydrating(node) {
 }
 
 // The server-component half of hydration, installed by the integration that
-// owns server markup wholesale (`@solidjs/web/frames`'
+// owns server markup wholesale (`@novajs/web/frames`'
 // `installServerComponents`) and reached by nothing else: a hydrating page
 // without server components carries neither the claim-roots walk nor the
-// frame-region exclusion of the root sweep below, nor solid's half
+// frame-region exclusion of the root sweep below, nor nova's half
 // (hydration-split-measured.md, candidate (g-sc)). Same slot shape as
 // `installHydrationRuntime` above.
 let serverComponentClaims = null;
 /**
- * Installs the server-component half of hydration — solid's
+ * Installs the server-component half of hydration — nova's
  * (`enableServerComponentHydration`: the hold, the claim window, fragment
  * ownership, the ledger's published answer) and this runtime's two terms of
  * the claim walk:
@@ -3047,7 +3047,7 @@ let serverComponentClaims = null;
  *   per keyed node: found once per sweep, containment-tested against the
  *   list rather than `closest("[data-fid]")` from every node.
  *
- * The same shape as `hydrate()` — solid's half, then this runtime's — one
+ * The same shape as `hydrate()` — nova's half, then this runtime's — one
  * call for the integration. Before `hydrate()` runs its root sweep (the
  * frames client calls it from `installServerComponents()`, which precedes
  * `hydrate()` in every entry) and again wherever it re-attempts its reveal
@@ -3162,7 +3162,7 @@ function assignProp(node, prop, value, prev, skipRef, nodeName) {
       !(prop === "value" && value != null && nodeName === "SELECT" && !node.length)
     )
       return value; // TODO IS this correct?
-    if ("_SOLID_DEV_") checkStatefulWrite(node, prop, value);
+    if ("_NOVA_DEV_") checkStatefulWrite(node, prop, value);
     if (prop === "value" && nodeName === "SELECT") writeSelectValue(node, value);
     else if (
       (prop === "value" || prop === "defaultValue") &&
@@ -3173,7 +3173,7 @@ function assignProp(node, prop, value, prev, skipRef, nodeName) {
       if (value == null && /^(checkbox|radio)$/.test(node.type)) node.removeAttribute("value");
       else node[prop] = value ?? "";
     } else node[prop] = value;
-    if ("_SOLID_DEV_") recordStatefulWrite(node, prop, value);
+    if ("_NOVA_DEV_") recordStatefulWrite(node, prop, value);
     // The claim contract is in plain names: `prop:href` re-claims as `href`.
     reclaimAttribute(node, prop);
   } else {
@@ -3296,7 +3296,7 @@ function keepPending(value, current) {
 }
 
 function insertExpression(parent, value, current, marker) {
-  if ("_SOLID_DEV_") tagElement(parent);
+  if ("_NOVA_DEV_") tagElement(parent);
   if (hydrationRt !== null && isHydrating(parent)) {
     // A hydrating render is a claim pass, not a mutation pass — but the
     // caller's `current` bookkeeping must stay HONEST about what the DOM
@@ -3314,7 +3314,7 @@ function insertExpression(parent, value, current, marker) {
         if (n && n.nodeType) {
           if (!isHydrating(n)) return current;
           // Dev: a claimed element the parser moved out of `parent`.
-          if ("_SOLID_DEV_" && n.nodeType === 1 && parent.nodeType === 1)
+          if ("_NOVA_DEV_" && n.nodeType === 1 && parent.nodeType === 1)
             checkParserMoved(parent, n);
         } else if (arr && (typeof n === "string" || typeof n === "number")) {
           // A raw primitive in an ARRAY during a claim pass is a text hole
@@ -3426,7 +3426,7 @@ function insertExpression(parent, value, current, marker) {
       if (current != null) cleanChildren(parent, current);
       reconcileArrays(parent, [], value);
     }
-  } else if ("_SOLID_DEV_")
+  } else if ("_NOVA_DEV_")
     // The server renderer's code for the same rule (`UNRECOGNIZED_INSERT_VALUE`
     // in server.ts); the finding locates to the owner whose binding inserted.
     devCheck({

@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  *
  * Regression: a chained async memo must not run real client work (and must not
@@ -18,8 +18,8 @@
  * warns: "unclaimed server-rendered node").
  */
 import { describe, expect, test, vi, beforeEach, afterEach } from "vitest";
-import { createMemo, flush, Loading } from "solid-js";
-import { For, hydrate } from "@solidjs/web";
+import { createMemo, flush, Loading } from "nova-js";
+import { For, hydrate } from "@novajs/web";
 
 function setupHydration() {
   (globalThis as any)._$HY = { events: [], completed: new WeakSet(), r: {}, fe() {} };

@@ -34,4 +34,4 @@ DBMON_MUTATIONS=0.2 pnpm start # share of rows that change per tick (default 0.5
 DBMON_FPS=10 pnpm start        # ticks per second (default 5)
 ```
 
-Styles come from Solid's [dbmon example](https://github.com/ryansolid/solid-dbmon).
+Styles come from Nova's [dbmon example](https://github.com/ryansolid/solid-dbmon).

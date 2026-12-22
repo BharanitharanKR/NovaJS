@@ -7,7 +7,7 @@
  * budgets pin the existing scope names (todos/filter/theme/visibleCount/
  * renderHeader/themeWatcher), so keep them.
  */
-import { flush } from "@solidjs/signals";
+import { flush } from "@novajs/signals";
 import { assertBudget, captureArtifact, expectNoDiagnostics } from "../src/index.js";
 import { mountTodoApp } from "./fixtures/todo-app.js";
 import { deterministicAttribution } from "./helpers.js";

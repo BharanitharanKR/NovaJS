@@ -1,14 +1,14 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  */
 import { describe, expect, it } from "vitest";
-import { children, createMemo, merge } from "solid-js";
-import { Loading } from "@solidjs/web";
+import { children, createMemo, merge } from "nova-js";
+import { Loading } from "@novajs/web";
 
 const asyncValue = <T,>(value: T, ms = 10): Promise<T> =>
   new Promise(r => setTimeout(() => r(value), ms));
 // Direct source imports of the frame sink: this exercises the slot proxy
-// under Solid's real SSR compile + reactive core.
+// under Nova's real SSR compile + reactive core.
 import { renderServerComponent } from "../../frames/src/frame-sink.js";
 import { createJSONDataTable } from "../../serialization/src/serializer.js";
 import { has, record, records } from "./wire.js";
@@ -22,7 +22,7 @@ const slots = (chunks: any[], occurrence?: string) =>
     .filter(([key]) => !occurrence || key === `slot:${occurrence}`)
     .map(([key, r]) => ({ key: key.slice(5), args: r.args }));
 
-describe("server components authored with Solid JSX", () => {
+describe("server components authored with Nova JSX", () => {
   it("emits a direct-insert marker for {props.children} through the SSR compile", async () => {
     const ServerComp = (props: any) => (
       <section>
@@ -38,7 +38,7 @@ describe("server components authored with Solid JSX", () => {
   });
 
   it("treats a prop used in component position as a render-prop slot", async () => {
-    // The natural Solid authoring for a client slot with args: SSR
+    // The natural Nova authoring for a client slot with args: SSR
     // compiles component-position props to direct calls, which is exactly
     // the proxy's render-prop shape.
     const ServerComp = (props: any) => (
@@ -110,7 +110,7 @@ describe("server components authored with Solid JSX", () => {
     const chunks = await collect(renderServerComponent(ServerComp, { frame: { id: "s" } }));
     const html = root(chunks);
     // Shell flushes with the boundary's placeholder range, fallback in the
-    // template — Solid's Loading drives registerFragment through the sink.
+    // template — Nova's Loading drives registerFragment through the sink.
     expect(html).toContain("<h1>Story</h1>");
     expect(html).toMatch(/<template id="pl-[^"]+">.*loading&#8230;/);
     expect(html).not.toContain("Comments loaded");
@@ -139,12 +139,12 @@ describe("server components authored with Solid JSX", () => {
   });
 });
 
-describe("watched slot args through Solid's reactive core (DR-2 case 1)", () => {
+describe("watched slot args through Nova's reactive core (DR-2 case 1)", () => {
   // The authored form of the Q1 gap: `<props.slot thing={thing()} />`
   // compiles the arg to a GETTER, and the producer opens a watched binding
   // for it — re-evaluated at every commit the response observes, re-emitting
   // the occurrence's record when the value changed. These tests wire the
-  // full stack: Solid's server memos advance their values (the ctx.commit
+  // full stack: Nova's server memos advance their values (the ctx.commit
   // hooks and the iterator pump), the sink's ledger sweeps, and the record
   // re-emits — within the response window only.
 

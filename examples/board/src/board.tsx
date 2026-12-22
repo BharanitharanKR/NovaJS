@@ -27,10 +27,10 @@ import {
   Show,
   until,
   useContext
-} from "solid-js";
-import type { JSX } from "@solidjs/web";
-import { getRequestEvent, isServer } from "@solidjs/web";
-import { live } from "@solidjs/web/server-functions";
+} from "nova-js";
+import type { JSX } from "@novajs/web";
+import { getRequestEvent, isServer } from "@novajs/web";
+import { live } from "@novajs/web/server-functions";
 import { createDrag, type Over } from "~/drag";
 import { createFlip } from "~/flip";
 import { IdentityContext, mintId } from "~/identity";

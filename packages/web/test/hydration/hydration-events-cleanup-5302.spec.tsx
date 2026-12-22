@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  *
  * #5302: when a hydrated tree has no delegated events, runHydrationEvents()
@@ -8,9 +8,9 @@
  * removed.
  */
 import { afterEach, describe, expect, test } from "vitest";
-import { enableHydration, flush } from "solid-js";
-import { sharedConfig } from "solid-js/internal";
-import { hydrate, render, runHydrationEvents } from "@solidjs/web";
+import { enableHydration, flush } from "nova-js";
+import { sharedConfig } from "nova-js/internal";
+import { hydrate, render, runHydrationEvents } from "@novajs/web";
 
 enableHydration();
 

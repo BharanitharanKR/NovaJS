@@ -6,7 +6,7 @@
     "moduleResolution": "NodeNext",
     "strict": true,
     "jsx": "preserve",
-    "jsxImportSource": "@solidjs/web",
+    "jsxImportSource": "@novajs/web",
     "rootDir": "./src",
     "outDir": "./dist",
     "module": "NodeNext",

@@ -10,8 +10,8 @@
 // notes-list server component refetches, morphing the list boundary in place.
 // The input restores the param on deep links and back/forward; the spinner
 // tracks the pending list.
-import { useSearchParams } from "@solidjs/router";
-import { isPending } from "solid-js";
+import { useSearchParams } from "@novajs/router";
+import { isPending } from "nova-js";
 
 export default function SearchField() {
   const [search, setParams] = useSearchParams();

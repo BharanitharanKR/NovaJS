@@ -1,10 +1,10 @@
 /**
- * `@solidjs/web/frames/trace` — the frames client's TRACES tier (frames
+ * `@novajs/web/frames/trace` — the frames client's TRACES tier (frames
  * savings pass §3 row C3): the container tier's client half, loaded on
  * demand through the tier mechanism (`prepareTier("trace")`, frame-client.ts).
  *
- * What rides in this chunk, and so leaves the eager frames client: solid's
- * container-trace materializer (`solid-js/internal/container-trace` — the
+ * What rides in this chunk, and so leaves the eager frames client: nova's
+ * container-trace materializer (`nova-js/internal/container-trace` — the
  * store engine's one edge into a server-component page, ~8 KB brotli with
  * the projection/reconcile machinery it builds on) and the plugin's client
  * half that reaches it (`frame-container-plugin.js`: the shared hook state,
@@ -37,10 +37,10 @@
  * check and holds (the same DOM, later).
  * @experimental
  */
-import { materializeContainerTrace } from "solid-js/internal/container-trace";
+import { materializeContainerTrace } from "nova-js/internal/container-trace";
 // The eager frames client — the SHARED instance the app runs (external in the
 // dist build: rollup.config.js's externalizeFramesClient resolves this to
-// `@solidjs/web/frames`; a bundled copy would wire a host nobody mounts in).
+// `@novajs/web/frames`; a bundled copy would wire a host nobody mounts in).
 import { getFrameHost } from "./client.js";
 import { reviveContainerTraces, setContainerTraceMaterializer } from "./frame-container-plugin.js";
 

@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 // #4367: `<Show when={isPending(s)}>` while an action holds a write to `s`,
@@ -11,7 +11,7 @@
 // tick's writes net to the committed value, so it never shows `pending`,
 // D-8.)
 import { expect, test } from "vitest";
-import { Show, action, createSignal, flush, isPending } from "solid-js";
+import { Show, action, createSignal, flush, isPending } from "nova-js";
 import { render } from "../src/index.js";
 
 const tick = async () => {

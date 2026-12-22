@@ -7,14 +7,14 @@
 // encrypted (solidjs/solid#3239) — so the seeding read parks on the
 // not-ready protocol until the decode settles. Fresh module instances per
 // test — the decoder slot is module-global and first-provide-wins.
-import { createRoot, createSignal, NotReadyError } from "solid-js";
+import { createRoot, createSignal, NotReadyError } from "nova-js";
 import { vi } from "vitest";
-import { provideRequestEvent } from "@solidjs/web/storage";
-import { decodeFlashCookie, encodeFlashCookie } from "@solidjs/web/server-functions/server";
+import { provideRequestEvent } from "@novajs/web/storage";
+import { decodeFlashCookie, encodeFlashCookie } from "@novajs/web/server-functions/server";
 
 // The encrypted codec resolves its key from the deployment secret; the
 // bundler-injected global is the zero-config vehicle.
-(globalThis as any).__SOLID_SECRET__ = "flash-seeding-spec-secret";
+(globalThis as any).__NOVA_SECRET__ = "flash-seeding-spec-secret";
 
 // encodeFlashCookie produces a Set-Cookie value; requests carry just the
 // name=value pair in their Cookie header
@@ -86,7 +86,7 @@ describe("SSR flash seeding", () => {
       // loads inside the first decode, so the client graph never carries a
       // static edge to the runtime's server entry
       routing.provideFlashDecoder(cookieHeader =>
-        import("@solidjs/web/server-functions/server").then(m => m.decodeFlashCookie(cookieHeader))
+        import("@novajs/web/server-functions/server").then(m => m.decodeFlashCookie(cookieHeader))
       );
       const seeded = await readSeeded(router);
       expect(seeded).toHaveLength(1);
@@ -96,8 +96,8 @@ describe("SSR flash seeding", () => {
 
   test("the client module graph carries no static import of the runtime's server entry (#616)", async () => {
     // Vite dev doesn't tree-shake: a static `import ... from
-    // "@solidjs/web/server-functions/server"` anywhere in the client graph
-    // ships the server codec (and solid-js/internal behind it) to every dev
+    // "@novajs/web/server-functions/server"` anywhere in the client graph
+    // ships the server codec (and nova-js/internal behind it) to every dev
     // page. Only erased `import type` statements may name the entry; runtime
     // access goes through a dynamic import inside the isServer branch.
     const fs = await import("node:fs");
@@ -106,7 +106,7 @@ describe("SSR flash seeding", () => {
     for (const file of clientSources) {
       const text = fs.readFileSync(path.resolve(process.cwd(), file), "utf8");
       expect(text).not.toMatch(
-        /^import (?!type[\s{])[^;]*["']@solidjs\/web\/server-functions\/server["']/m
+        /^import (?!type[\s{])[^;]*["']@novajs\/web\/server-functions\/server["']/m
       );
     }
   });

@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 
@@ -10,7 +10,7 @@
 // boundary like any content expression, and the apply half (DOM
 // registration) only runs with settled values.
 import { describe, expect, test } from "vitest";
-import { createMemo, createSignal, Loading, flush } from "solid-js";
+import { createMemo, createSignal, Loading, flush } from "nova-js";
 import { render, useHead } from "../src/index.js";
 
 function PageTitle(props: { text: () => string }) {

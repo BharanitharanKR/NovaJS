@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  *
  * solidjs/solid#3567: JSX passed through a prop other than `children` (a
@@ -38,8 +38,8 @@ import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { existsSync, readFileSync } from "node:fs";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { flush, OBSERVE } from "solid-js";
-import { hydrate } from "@solidjs/web";
+import { flush, OBSERVE } from "nova-js";
+import { hydrate } from "@novajs/web";
 import { scenarios, type Scenario } from "../harness/slot-hydration-3567.jsx";
 
 const artifactsDir = resolve(dirname(fileURLToPath(import.meta.url)), "../harness/__artifacts__");

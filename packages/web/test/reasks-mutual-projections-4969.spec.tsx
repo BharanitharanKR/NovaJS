@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 // #4969 (eval board app): two keyed projections, one per column, each over a
@@ -19,7 +19,7 @@ import {
   createOptimistic,
   createProjection,
   flush
-} from "solid-js";
+} from "nova-js";
 import { render } from "../src/index.js";
 const tick = async () => {
   for (let i = 0; i < 4; i++) {

@@ -5,7 +5,7 @@ contact_links:
     about: Ask long-form questions and discuss ideas.
   - name: 💬 Community Chat
     url: https://discord.com/invite/solidjs
-    about: Ask quick questions or simply chat on the SolidJS Discord server.
+    about: Ask quick questions or simply chat on the NovaJS Discord server.
   - name: 💬 New Updates (Twitter)
     url: https://twitter.com/solid_js
     about: Link to our twitter account if you want to follow us and stay up to date with news
@@ -14,4 +14,4 @@ contact_links:
     about: Link to our twitter account if you want to follow us and stay up to date with news
   - name: 🍿 YouTube Channel
     url: https://www.youtube.com/c/RyanCarniato9
-    about: Are you a techlead or wanting to learn more about SolidJS? Watch Ryan Carniato (creator of solidJS) share detailed technical deep dives into topics like how SolidJS, Server Side Rendering (SSR), ReactJS, Svelte, MarkoJS & Partial Hydration works under the hood and so much more
+    about: Are you a techlead or wanting to learn more about NovaJS? Watch Ryan Carniato (creator of novaJS) share detailed technical deep dives into topics like how NovaJS, Server Side Rendering (SSR), ReactJS, Svelte, MarkoJS & Partial Hydration works under the hood and so much more

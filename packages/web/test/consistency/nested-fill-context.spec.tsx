@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  *
  * Context through nested slot fills, stream face. A fill in a region — server
@@ -10,8 +10,8 @@
  * and deferred: test/hydration/frame-nested-fill-context*.spec.tsx.)
  */
 import { afterEach, beforeAll, describe, expect, test, vi } from "vitest";
-import { createContext, createRoot, flush, Loading, useContext } from "solid-js";
-import { dynamic } from "@solidjs/web";
+import { createContext, createRoot, flush, Loading, useContext } from "nova-js";
+import { dynamic } from "@novajs/web";
 import { installServerComponents } from "../../frames/src/client.js";
 import { prepareTier } from "../../frames/src/frame-client.js";
 import { createServerReference } from "../../server-functions/src/client.js";

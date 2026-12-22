@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  *
  * Fixture for solidjs/solid#3666: an async `dynamic()` source inside a
  * `<Loading>` boundary. Two variants:
@@ -17,8 +17,8 @@
  * writes the artifacts) and test/hydration/dynamic-async-loading-3666
  * .spec.tsx (dom generate, replays them).
  */
-import { createSignal, Loading } from "solid-js";
-import { dynamic } from "@solidjs/web";
+import { createSignal, Loading } from "nova-js";
+import { dynamic } from "@novajs/web";
 
 const sleep = (ms: number) => new Promise<void>(r => setTimeout(r, ms));
 

@@ -1,9 +1,9 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 import { describe, expect, test } from "vitest";
-import { Loading, Show, action, createMemo, createSignal, flush } from "solid-js";
+import { Loading, Show, action, createMemo, createSignal, flush } from "nova-js";
 import { render } from "../src/index.js";
 
 const tick = async () => {

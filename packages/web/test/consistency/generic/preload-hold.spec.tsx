@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  *
  * Generic hydration pins — the root module preload as a HOLD
@@ -11,12 +11,12 @@
  * `hydrate()` takes `sharedConfig.holdHydration()` for it, one pending
  * registration `checkHydrationComplete` counts until the deferred render
  * (or the preload failure, or a dispose) releases it (GH5, GH6).
- * Plain Solid 2, hand-built `_$HY` fixtures
+ * Plain Nova 2, hand-built `_$HY` fixtures
  * (as hydration/loading-lazy-resume-3749.spec.tsx builds its preload).
  */
 import { afterEach, describe, expect, test, vi } from "vitest";
-import { createSignal, flush, Loading } from "solid-js";
-import { getNextElement, hydrate } from "@solidjs/web";
+import { createSignal, flush, Loading } from "nova-js";
+import { getNextElement, hydrate } from "@novajs/web";
 import {
   bootHy,
   hydrationInProgress,

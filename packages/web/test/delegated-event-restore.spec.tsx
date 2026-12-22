@@ -1,9 +1,9 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 import { describe, expect, test } from "vitest";
-import { render } from "@solidjs/web";
+import { render } from "@novajs/web";
 
 describe("delegated dispatch restores the native Event", () => {
   test("a native listener above the render root sees its own currentTarget", () => {

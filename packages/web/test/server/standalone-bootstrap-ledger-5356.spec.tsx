@@ -1,7 +1,7 @@
 import { deepStrictEqual, equal } from "node:assert/strict";
 import { createContext, runInContext } from "node:vm";
 import { test } from "vitest";
-import { generateHydrationScript, HydrationScript, renderToString } from "@solidjs/web";
+import { generateHydrationScript, HydrationScript, renderToString } from "@novajs/web";
 
 test("embedded shells share a ledger after a standalone hydration bootstrap", () => {
   const listeners: string[] = [];

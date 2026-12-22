@@ -2,7 +2,7 @@
 // (the single-flight collector) share one instance. The collector reruns the
 // matched route's preload for the page a mutation was posted from, which is
 // how a toggle's response carries the list's fresh markup.
-import { createRouter, defineRoute, intentPreload } from "@solidjs/router";
+import { createRouter, defineRoute, intentPreload } from "@novajs/router";
 import Todos from "~/routes/todos";
 import { getTodoList, parseFilter } from "~/todo-list";
 

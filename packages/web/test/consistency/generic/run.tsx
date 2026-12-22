@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  *
  * The runner and oracle of the generic (frames-free) hydration harness.
  * One scenario = one page (test/harness/generic-hydration.tsx, as the
@@ -20,8 +20,8 @@
  * held by the ledger and replayed at the boundary's registration), the
  * first case pre-done (the reveal swaps at once). Both are legal pages.
  */
-import { flush, untrack } from "solid-js";
-import { hydrate } from "@solidjs/web";
+import { flush, untrack } from "nova-js";
+import { hydrate } from "@novajs/web";
 import { createGenericApp, type GenericApp } from "../../harness/generic-hydration.jsx";
 import { describeScenario, type Event, type Scenario, type Side } from "./scenario.js";
 import {

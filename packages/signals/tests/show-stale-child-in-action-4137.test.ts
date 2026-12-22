@@ -40,7 +40,7 @@ import {
 
 const tick = () => new Promise(r => setTimeout(r, 0));
 
-/** solid-js's non-keyed `<Show>` (packages/solid/src/client/flow.ts): the
+/** nova-js's non-keyed `<Show>` (packages/nova/src/client/flow.ts): the
  * narrowed accessor is stale once the selecting read went falsy — counted
  * here instead of thrown. */
 function show<T>(when: () => T, child: (row: () => T) => () => string, stale: string[]) {

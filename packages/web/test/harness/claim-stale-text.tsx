@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  *
  * A shell source written on the client while a streamed `<Loading>` that
  * reads it is still pending. The source is one of: a shell signal read
@@ -10,7 +10,7 @@
  * chunks the client spec (test/hydration/claim-stale-text.spec.tsx)
  * replays.
  */
-import { createMemo, createSignal, Loading } from "solid-js";
+import { createMemo, createSignal, Loading } from "nova-js";
 
 const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));
 

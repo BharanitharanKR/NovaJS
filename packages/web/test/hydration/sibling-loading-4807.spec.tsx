@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  *
  * #4807: when the client hydrates mid-stream, a's fragment swap takes a
@@ -12,8 +12,8 @@ import { afterEach, expect, test } from "vitest";
 import { readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { flush } from "solid-js";
-import { hydrate } from "@solidjs/web";
+import { flush } from "nova-js";
+import { hydrate } from "@novajs/web";
 import { createSiblingLoadingApp, parents } from "../harness/sibling-loading-4807.jsx";
 import { bootstrapHydrationGlobal } from "../harness/hydration-bootstrap.js";
 

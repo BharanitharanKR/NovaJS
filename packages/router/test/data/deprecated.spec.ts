@@ -1,4 +1,4 @@
-import { DEV } from "solid-js";
+import { DEV } from "nova-js";
 import { vi } from "vitest";
 import { action } from "../../src/data/deprecated.js";
 import { formAction } from "../../src/data/action.js";

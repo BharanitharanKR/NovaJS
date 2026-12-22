@@ -1,5 +1,5 @@
-import { delegateEvents, dispatchAsInteraction } from "@solidjs/web";
-import { onCleanup } from "solid-js";
+import { delegateEvents, dispatchAsInteraction } from "@novajs/web";
+import { onCleanup } from "nova-js";
 import type { LinkPreload, RouterContext } from "../types.js";
 import { isUnderBase } from "../utils.js";
 
@@ -8,7 +8,7 @@ import { isUnderBase } from "../utils.js";
  * `'external'`, otherwise `"false"`). Not assigned here: the published build
  * keeps the `typeof` check so they can fold the fallback away.
  */
-declare const __SOLID_SERVER_COMPONENTS__: boolean | undefined;
+declare const __NOVA_SERVER_COMPONENTS__: boolean | undefined;
 
 /**
  * The submit delegation consults this slot instead of importing the action
@@ -146,7 +146,7 @@ export function setupNativeEvents({
       // The import sits inside the check so bundlers drop the server-forms
       // chunk. An early return above a still-present import() does not.
       // Missing stays off: an undefined constant does not fold.
-      if (typeof __SOLID_SERVER_COMPONENTS__ !== "undefined" && __SOLID_SERVER_COMPONENTS__) {
+      if (typeof __NOVA_SERVER_COMPONENTS__ !== "undefined" && __NOVA_SERVER_COMPONENTS__) {
         evt.preventDefault();
         const data = new FormData(form, evt.submitter);
         import("./serverForms.js").then(m => m.submitServerForm(router, path, form, data));

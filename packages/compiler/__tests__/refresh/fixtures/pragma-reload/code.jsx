@@ -1,5 +1,5 @@
 /* @refresh reload */
-import { render } from '@solidjs/web';
+import { render } from '@novajs/web';
 
 export const App = () => <div />;
 render(() => <App />, root);

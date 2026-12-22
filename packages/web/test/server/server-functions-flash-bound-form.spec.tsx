@@ -32,18 +32,18 @@ import {
   decodeFlashCookie,
   handleServerFunctionRequest,
   registerServerFunction
-} from "@solidjs/web/server-functions/server";
+} from "@novajs/web/server-functions/server";
 
-const RequestContext = Symbol.for("solid.RequestContext");
+const RequestContext = Symbol.for("nova.RequestContext");
 
 beforeAll(() => {
   (globalThis as any)[RequestContext] = new AsyncLocalStorage();
-  (globalThis as any).__SOLID_SECRET__ = "flash-bound-form-spec-key";
+  (globalThis as any).__NOVA_SECRET__ = "flash-bound-form-spec-key";
 });
 
 afterAll(() => {
   delete (globalThis as any)[RequestContext];
-  delete (globalThis as any).__SOLID_SECRET__;
+  delete (globalThis as any).__NOVA_SECRET__;
 });
 
 /** The flash payload the next render would decode from the answer. */

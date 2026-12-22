@@ -1,7 +1,7 @@
-/** @jsxImportSource @solidjs/web */
+/** @jsxImportSource @novajs/web */
 import { describe, expect, test } from "vitest";
-import { render } from "@solidjs/web";
-import { createMemo, createSignal, flush, isPending, Loading } from "solid-js";
+import { render } from "@novajs/web";
+import { createMemo, createSignal, flush, isPending, Loading } from "nova-js";
 
 describe.each(["checkbox", "radio"] as const)("removed %s checked binding", type => {
   test.each(["click", "reset"] as const)("preserves selection after a %s", action => {

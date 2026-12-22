@@ -1,10 +1,10 @@
-/** @jsxImportSource @solidjs/web */
+/** @jsxImportSource @novajs/web */
 import { afterEach, expect, test, vi } from "vitest";
 import { readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { flush } from "solid-js";
-import { hydrate } from "@solidjs/web";
+import { flush } from "nova-js";
+import { hydrate } from "@novajs/web";
 import { App } from "../harness/onsettled-client-loading-5108.jsx";
 import { bootstrapHydrationGlobal } from "../harness/hydration-bootstrap.js";
 

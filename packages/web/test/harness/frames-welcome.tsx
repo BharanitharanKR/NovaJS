@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  *
  * Shared source for the document-face slot-fill hydration parity pair
  * (the chat example's `welcome`/`Status` shape).
@@ -22,13 +22,13 @@
  * The fill reads all three under nested <Loading> boundaries, exactly like
  * the chat example's Status ticker.
  */
-import { createMemo, createProjection, Loading } from "solid-js";
+import { createMemo, createProjection, Loading } from "nova-js";
 
 const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));
 
 /**
  * One FID per replay mode: the hydration spec runs the artifact twice (page
- * loaded vs mid-stream), and solid's document fragment ledger is module
+ * loaded vs mid-stream), and nova's document fragment ledger is module
  * state keyed by hydration id — replaying identical ids in one jsdom
  * process would leak claim/reveal state between the tests.
  */

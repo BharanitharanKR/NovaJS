@@ -24,22 +24,22 @@ import {
   FLASH_COOKIE,
   decodeFlashCookie,
   encodeFlashCookie
-} from "@solidjs/web/server-functions/server";
+} from "@novajs/web/server-functions/server";
 
 // Must match the runtime's own constants. They are deliberately duplicated
 // here: a test that imported them could not catch a change to them.
-const FLASH_KEY_DOMAIN = "solid.flash.v1\0";
+const FLASH_KEY_DOMAIN = "nova.flash.v1\0";
 const FLASH_KEY_ITERATIONS = 100_000;
 const IV_BYTES = 12;
 
 const SECRET = "spec-deployment-key";
 
 function withKey(key = SECRET) {
-  (globalThis as any).__SOLID_SECRET__ = key;
+  (globalThis as any).__NOVA_SECRET__ = key;
 }
 
 afterEach(() => {
-  delete (globalThis as any).__SOLID_SECRET__;
+  delete (globalThis as any).__NOVA_SECRET__;
 });
 
 // The wire value out of a Set-Cookie, minus the `1.` format version.
@@ -128,7 +128,7 @@ describe("the flash key is stretched from the deployment secret", () => {
     const otherPurpose = await crypto.subtle.deriveKey(
       {
         name: "PBKDF2",
-        salt: encoder.encode("solid.other.v1\0"),
+        salt: encoder.encode("nova.other.v1\0"),
         iterations: FLASH_KEY_ITERATIONS,
         hash: "SHA-256"
       },

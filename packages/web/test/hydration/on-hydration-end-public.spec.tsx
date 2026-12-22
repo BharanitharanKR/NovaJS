@@ -1,8 +1,8 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  *
- * `onHydrationEnd` as public API (`solid-js`, `@experimental`, #4000): the
+ * `onHydrationEnd` as public API (`nova-js`, `@experimental`, #4000): the
  * documented contract, through the public import rather than
  * `sharedConfig.onHydrationEnd`. It fires when the hydration phase ends —
  * which says nothing about whether hydration succeeded — and it must be
@@ -12,8 +12,8 @@
  * pinned in consistency/generic/preload-hold.spec.tsx.
  */
 import { afterEach, describe, expect, test, vi } from "vitest";
-import { flush, onHydrationEnd } from "solid-js";
-import { hydrate } from "@solidjs/web";
+import { flush, onHydrationEnd } from "nova-js";
+import { hydrate } from "@novajs/web";
 
 const macrotask = () => new Promise(r => setTimeout(r, 0));
 const microtask = () => Promise.resolve();

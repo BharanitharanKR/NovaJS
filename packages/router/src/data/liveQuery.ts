@@ -1,12 +1,12 @@
-import { createSignal, type Signal } from "solid-js";
-import { DEV } from "solid-js";
+import { createSignal, type Signal } from "nova-js";
+import { DEV } from "nova-js";
 import {
   getRequestEvent,
   getServerFunctionMetadata,
   isServer,
   isServerFunction
-} from "@solidjs/web";
-import { live } from "@solidjs/web/server-functions";
+} from "@novajs/web";
+import { live } from "@novajs/web/server-functions";
 import { getIntent } from "../routing.js";
 import { hashKey, matchKey, registerFlightDataHook, registerRevalidateHook } from "./query.js";
 
@@ -21,13 +21,13 @@ const PRELOAD_TIMEOUT = 5000;
 // resolved iterable and the client-side multicast iterable. A server function
 // producer is declared live() by liveQuery (below); a plain producer needs no
 // declaration at all.
-const LIVE_SOURCE = Symbol.for("solid.LiveSource");
+const LIVE_SOURCE = Symbol.for("nova.LiveSource");
 // Stamped by hydration's takeover on the iterable the compute returned (the
 // subscriber iterable below): the value the page was served with. Forwarded
 // onto the channel's first live() iterable, which yields it first and names
 // it as its position, so a takeover whose value is unchanged costs nothing
 // on the wire.
-const LIVE_RESUME_FROM = Symbol.for("solid.LiveResumeFrom");
+const LIVE_RESUME_FROM = Symbol.for("nova.LiveResumeFrom");
 
 export type LiveQueryStatus = "idle" | "connecting" | "connected" | "reconnecting" | "closed";
 

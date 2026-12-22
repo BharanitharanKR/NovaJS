@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 import { expect, it } from "vitest";
@@ -11,8 +11,8 @@ import {
   flush,
   Loading,
   Show
-} from "solid-js";
-import { render } from "@solidjs/web";
+} from "nova-js";
+import { render } from "@novajs/web";
 
 // #4543: `defer: true` skips the effect's first run. An effect created in a
 // subtree that a held update mounts is still in its first run when the hold

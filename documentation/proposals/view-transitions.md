@@ -3,9 +3,9 @@
 Status: PROPOSAL ONLY. Nothing in this document is implemented. Not a 2.0.0
 gate — a 2.x fast-follow, internally gated (see "Gates" below), no longer
 platform-blocked. Converged September 2026 from a design exploration of what
-automatic View Transition support looks like in Solid 2.0. The design runs on
+automatic View Transition support looks like in Nova 2.0. The design runs on
 the stable Level 1 platform API (Chrome 111+, Safari 18+, Firefox in flight).
-If the spike validates, Solid ships the only automatic view-transition
+If the spike validates, Nova ships the only automatic view-transition
 integration on *stable* browser APIs (React's requires their canary channel) —
 a differentiator, not polish.
 
@@ -18,9 +18,9 @@ Related code this builds on (all shipped today):
   `createLoadingBoundary` in `packages/signals/src/boundaries.ts` — the
   per-boundary queue gating this design's detection and held commits rely on.
 - Flow controls the component sits alongside: `Loading` / `Errored` / `Reveal`
-  in `packages/solid/src/client/flow.ts`.
-- Async model context: `documentation/solid-2.0/05-async-data.md`,
-  `documentation/solid-2.0/01-reactivity-batching-effects.md`.
+  in `packages/nova/src/client/flow.ts`.
+- Async model context: `documentation/nova-2.0/05-async-data.md`,
+  `documentation/nova-2.0/01-reactivity-batching-effects.md`.
 
 ---
 
@@ -55,21 +55,21 @@ Corollary: since **every write is a transition** in 2.0, every commit is a trans
 
 Most prior-art frameworks ship a manual call (SvelteKit's `onNavigate` pattern, React Router's `viewTransition` prop, Nuxt's route option, Angular's `withViewTransitions()`), so declining to ship one is a deliberate position, not an omission. Five reasons:
 
-1. **It adds a name, not a capability — uniquely for Solid.** `document.startViewTransition(() => flush(fn))` is complete in userland because `flush` is public and guarantees a full synchronous commit. The prior-art frameworks ship helpers because their users *cannot* do this themselves: React Router needs internal `flushSync` wiring; SvelteKit needed a new lifecycle hook (`onNavigate`) because the navigation commit moment wasn't otherwise reachable; none of them have a general-purpose "commit everything now" primitive to hand users. Solid is the one framework where the platform API is already directly usable. A blessed wrapper would be pure surface area.
+1. **It adds a name, not a capability — uniquely for Nova.** `document.startViewTransition(() => flush(fn))` is complete in userland because `flush` is public and guarantees a full synchronous commit. The prior-art frameworks ship helpers because their users *cannot* do this themselves: React Router needs internal `flushSync` wiring; SvelteKit needed a new lifecycle hook (`onNavigate`) because the navigation commit moment wasn't otherwise reachable; none of them have a general-purpose "commit everything now" primitive to hand users. Nova is the one framework where the platform API is already directly usable. A blessed wrapper would be pure surface area.
 2. **Manual can only reach half the problem, and it's the wrong half to bless.** A manual call covers only call-site-initiated sync commits. Async settlements — async computations resolving, action settlement, optimistic reconcile/revert — are scheduler-owned and unreachable manually *in principle* (by the time completion is observable, the old DOM is gone). A blessed manual API makes sync animation first-class while the async-first framework's signature features can't animate — and worse, it teaches users to restructure away from the async primitives (fetch-then-set) to get animations. Note also that manually wrapping a write whose downstream is async animates the wrong commit: the sync/optimistic part, not the settlement users actually want animated.
 3. **The two-ways split is a documented hazard, not a hypothetical.** The one ecosystem with both models (React Router's manual prop + React's automatic component) treats their coexistence as a footgun — React's docs explicitly warn not to mix them, because both sides want to own the platform call (duplicate/skipped transitions). Shipping manual now and automatic later manufactures that situation deliberately, with the manual API becoming the deprecated way the ecosystem has already built on.
 4. **Call-site wrapping is the pattern 2.0 explicitly removed.** `startTransition`/`useTransition` were cut in favor of transitions being implicit in the model. A manual VT call is the same viral shape: every code path that can trigger the update (button, keyboard handler, deep link) must remember to wrap, and a missed path animates inconsistently. The boundary declares intent once, where the content renders.
 5. **The prior art, read carefully, supports this.** The frameworks that ship manual calls are navigation-scoped because the router commit is the *only* commit they can sequence — manual is their ceiling, not their choice. The only framework with an automatic tier (React) ships no manual API at all. And SvelteKit — the closest philosophical comparison — deliberately ships *no abstraction*, just a well-placed lifecycle point and documentation of the raw platform pattern: recipe over API, which is exactly our position.
 
-What this costs, honestly: edge cases outside any boundary (one-off document-level effects, library authors) use the raw platform recipe instead of a framework export. That's one line of documented platform code, and it's the appropriate layer for them — the same reasoning as animation timing living on `activeViewTransition` rather than a framework hook. solid-router wrapping its own navigation commits internally is unaffected (implementation detail, no public surface).
+What this costs, honestly: edge cases outside any boundary (one-off document-level effects, library authors) use the raw platform recipe instead of a framework export. That's one line of documented platform code, and it's the appropriate layer for them — the same reasoning as animation timing living on `activeViewTransition` rather than a framework hook. nova-router wrapping its own navigation commits internally is unaffected (implementation detail, no public surface).
 
 ## Worked examples
 
 ### Clause 1 — async settlement, zero config (the flagship case)
 
 ```tsx
-import { createSignal, createMemo, Show, For, Loading } from "solid-js";
-import { ViewTransition } from "@solidjs/web";
+import { createSignal, createMemo, Show, For, Loading } from "nova-js";
+import { ViewTransition } from "@novajs/web";
 
 function Inbox() {
   const [selectedId, setSelectedId] = createSignal<string>();
@@ -187,7 +187,7 @@ Semantics that follow:
 - **Settlement is after-snapshot, not after-animation.** Rationale: (1) animation duration is CSS-controlled — settlement gated on it would let styling edits change program timing; (2) the contract is "graph idle, DOM committed, inspectable" — focus/measure/attach should run while the animation plays (the new-side image is a live capture, so post-settle mutations render through); (3) mechanically, `updateCallbackDone` *is* after-snapshot.
 - **User-effect writes start a fresh cycle** (new flush, possibly a new transition with platform skip semantics) rather than being absorbed into the in-flight one — absorption would let app code extend the render-paused window unboundedly. Docs note: animation-sequenced work belongs on `activeViewTransition.finished`, not `onSettled`.
 - **Overlapping completions coalesce** into one platform call per commit window; a new transition during an active animation follows platform skip semantics.
-- **No readiness policy of its own.** The boundary never waits for nested pending work before animating — it animates the commit Solid was already going to make, one frame later. Navigating into a view with still-pending `Loading` boundaries animates to the fallback state, then each reveal animates separately (trigger 1b) as data arrives. "Wait for everything" is expressed the same way as without animations: omit inner `Loading` boundaries so the transaction holds to a single settlement. An animated boundary must never render differently than an unanimated one.
+- **No readiness policy of its own.** The boundary never waits for nested pending work before animating — it animates the commit Nova was already going to make, one frame later. Navigating into a view with still-pending `Loading` boundaries animates to the fallback state, then each reveal animates separately (trigger 1b) as data arrives. "Wait for everything" is expressed the same way as without animations: omit inner `Loading` boundaries so the transaction holds to a single settlement. An animated boundary must never render differently than an unanimated one.
 
 Remaining costs: pre-commit affected-detection (the spike), document-global coordination until scoped VT is broadly usable, and one frame of settlement latency on animated transitions (inherent to capture).
 
@@ -195,14 +195,14 @@ Remaining costs: pre-commit affected-detection (the spike), document-global coor
 
 - **No tax without the component.** Core's only touchpoint is an interception check at *transition completion* (not per write/effect/flush phase), implemented as a null function-pointer slot: `if (vtInterceptor) ...`. The interceptor installs when the feature module is used — the existing `enableHydration()` pattern. Unused feature = one never-taken branch per transition completion.
 - **With boundaries mounted:** the completion check consults the boundary registry (the spike's stash-touches-queue test); cost scales with boundary count per transition completion, not app size. Transitions touching no boundary commit exactly as today. The +1 frame applies only to commits that activate a boundary. `on` tracking is a computation owned by the boundary itself (mounts/unmounts with it).
-- **Tree-shakeable:** component, coordinator, name management, and interceptor installation live in the `@solidjs/web` feature module — unimported means dropped means never installed. Core's residual footprint is the null slot and branch (the concrete form of the "keep transition completion interceptable" obligation). `action(genFn, options?)` types are inert unless passed.
+- **Tree-shakeable:** component, coordinator, name management, and interceptor installation live in the `@novajs/web` feature module — unimported means dropped means never installed. Core's residual footprint is the null slot and branch (the concrete form of the "keep transition completion interceptable" obligation). `action(genFn, options?)` types are inert unless passed.
 
 ## Platform target
 
 - **Build on Level 1** (`document.startViewTransition`): Chrome 111+ (2023), Safari 18+ (Sep 2024), Firefox behind Nightly flag (144+ line). The only layer safe for public API.
 - **Element-scoped VT as progressive enhancement**: Chrome/Edge 147 only (April 2026); Level 2 editor's draft; WebKit/Mozilla positions open; entry-point signature may still change (`element.startViewTransition()` vs `document.startViewTransition({ scope })`). Where available it upgrades to concurrent per-boundary animations; same code shape, no architectural dependence.
 - **The async update callback is permanent**: synchronous capture was requested and declined ([csswg-drafts #9400](https://github.com/w3c/csswg-drafts/issues/9400)) — capture must run inside the rendering loop. The one-frame extension is the irreducible minimum, in every browser, forever.
-- [csswg-drafts #12125](https://github.com/w3c/csswg-drafts/issues/12125) (`controlled` capture / `beginCapture()`/`endCapture()`): with delayed whole-commit, no longer load-bearing for Solid. Remaining value is ergonomic (callback inversion, promise plumbing, sync platform entry points like popover close / `popstate`). Non-blocking; watch or comment at leisure.
+- [csswg-drafts #12125](https://github.com/w3c/csswg-drafts/issues/12125) (`controlled` capture / `beginCapture()`/`endCapture()`): with delayed whole-commit, no longer load-bearing for Nova. Remaining value is ergonomic (callback inversion, promise plumbing, sync platform entry points like popover close / `popstate`). Non-blocking; watch or comment at leisure.
 
 ## Gates (internal, in order)
 
@@ -217,14 +217,14 @@ Non-blocking watches: scoped VT second engine (upgrades the concurrency enhancem
 No 3.0 required — everything the boundary consumes is internal or additive:
 
 - New component export alongside `Loading`/`Errored`/`Reveal`; `action(genFn, options?)` optional parameter.
-- Internal precedents for held commits already exist twice: `CollectionQueue` gating effects for pending `Loading` subtrees, and `render()` withholding root DOM attach until uncaught async settles ([documentation/solid-2.0/08-dev-diagnostics.md](../solid-2.0/08-dev-diagnostics.md)).
+- Internal precedents for held commits already exist twice: `CollectionQueue` gating effects for pending `Loading` subtrees, and `render()` withholding root DOM attach until uncaught async settles ([documentation/nova-2.0/08-dev-diagnostics.md](../nova-2.0/08-dev-diagnostics.md)).
 - Event-handler `flush()` wrapping (performance experiments) is compatible — queue gating works regardless of flush trigger.
 
 Obligations while the feature waits:
 
 - Preserve per-boundary/queue gating and keep **transition completion interceptable** (the one-frame extension point) through any scheduler rework.
 - Don't promise "settled means painted" in docs; `flush()` docs stay strong as-is ("transition not yet complete" already covers the extension).
-- solid-router may integrate navigation transitions internally around commits it owns (no public API). The flush recipe — `document.startViewTransition(() => flush(fn))` — is a platform escape hatch, documented as such at most.
+- nova-router may integrate navigation transitions internally around commits it owns (no public API). The flush recipe — `document.startViewTransition(() => flush(fn))` — is a platform escape hatch, documented as such at most.
 
 ## Follow-ups
 
@@ -239,11 +239,11 @@ Obligations while the feature waits:
 - **Held-queue split commit** (apply state eagerly, hold only DOM effects): created a frame where reads and DOM disagree, requiring release-on-write carve-outs for `flush()` and controlled inputs. Entirely an artifact of splitting state from DOM; superseded by delayed whole-commit.
 - **Pre-capture** (capture at action start to absorb the wait into the pending window): the capture-to-commit gap freezes the captured scope (snapshot pixels, dead interactions); the pending window is exactly the long gap platform guidance forbids.
 
-### Why React needed automatic — and Solid does too, for async
+### Why React needed automatic — and Nova does too, for async
 
-React required reconciler integration because userland has no reliable synchronous commit, no access to enter/exit element lifetimes, and no capture atomicity under interleaving. Solid's `flush(fn)`, real DOM nodes, and atomic flushes solve all three — but only for commits the call site initiates. The shared fundamental: *a commit owned by the scheduler cannot be wrapped from outside.* React made everything scheduler-owned; Solid makes async scheduler-owned (async computations resolving, action settlement, optimistic reconcile/revert, `Loading` reveals). The manual workaround is opting out of the async primitives per interaction — untenable for an async-first framework.
+React required reconciler integration because userland has no reliable synchronous commit, no access to enter/exit element lifetimes, and no capture atomicity under interleaving. Nova's `flush(fn)`, real DOM nodes, and atomic flushes solve all three — but only for commits the call site initiates. The shared fundamental: *a commit owned by the scheduler cannot be wrapped from outside.* React made everything scheduler-owned; Nova makes async scheduler-owned (async computations resolving, action settlement, optimistic reconcile/revert, `Loading` reveals). The manual workaround is opting out of the async primitives per interaction — untenable for an async-first framework.
 
-Complexity Solid escapes regardless: fiber-diff change discovery (enter/exit is structural — boundary memo swap + dirty queue), concurrent-renderer lanes, gesture-driven transitions.
+Complexity Nova escapes regardless: fiber-diff change discovery (enter/exit is structural — boundary memo swap + dirty queue), concurrent-renderer lanes, gesture-driven transitions.
 
 ### Prior art
 
@@ -253,7 +253,7 @@ Complexity Solid escapes regardless: fiber-diff change discovery (enter/exit is 
 - **Vue/Nuxt** — no core integration; Nuxt experimental `viewTransition` on routes; community libs otherwise.
 - **Angular** (`withViewTransitions()`) and **React Router v7** (`viewTransition` prop) — navigation-scoped wrappers.
 
-Everyone except React scopes VT to the router; Solid's design covers the general case with the router case falling out of it.
+Everyone except React scopes VT to the router; Nova's design covers the general case with the router case falling out of it.
 
 ### Key references
 

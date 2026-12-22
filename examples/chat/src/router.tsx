@@ -3,9 +3,9 @@
 //
 // The sidebar's list lives here too, as the root preload: every route shows
 // it.
-import { createMemo, onCleanup } from "solid-js";
-import { getRequestEvent } from "@solidjs/web";
-import { createRouter, defineRoute, liveQuery } from "@solidjs/router";
+import { createMemo, onCleanup } from "nova-js";
+import { getRequestEvent } from "@novajs/web";
+import { createRouter, defineRoute, liveQuery } from "@novajs/router";
 import Home from "~/routes/home";
 import Thread from "~/routes/thread";
 import * as db from "~/server/db";

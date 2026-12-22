@@ -4,7 +4,7 @@ _Drafted 2026-09-22; transport shape argued through the same night and
 settled 2026-09-23 as today's per-source stream, framed as server-sent
 events, with nothing to configure. Status: DESIGN AGREED in conversation,
 awaiting review by the original author of RFC 10's `live`. Spec:
-`documentation/solid-2.0/10-server-functions.md` ("`live(fn)`"; the transport
+`documentation/nova-2.0/10-server-functions.md` ("`live(fn)`"; the transport
 detour is under Alternatives considered). Design record:
 `documentation/server-components/server-components-principles.md` §9.5 (and
 §9.2.1 for why settlement is not here). This page is the checklist; it links
@@ -129,15 +129,15 @@ cost is latency: such a node goes live only when the slowest boundary on
 the page has hydrated (the room demo's header is the case). Per-scope
 takeover for these nodes is the follow-up, #3819.
 
-The live-source brand, `Symbol.for("solid.LiveSource")`, is the protocol
-between `solid-js` and `live()`, not an authoring surface. A source that
+The live-source brand, `Symbol.for("nova.LiveSource")`, is the protocol
+between `nova-js` and `live()`, not an authoring surface. A source that
 carries the brand must also replay: on a takeover, the hydrating node
-stamps the iterable with `Symbol.for("solid.LiveResumeFrom")` (the value
+stamps the iterable with `Symbol.for("nova.LiveResumeFrom")` (the value
 the page was served with), and the iteration must yield that value
 first, locally, before anything from the wire. A branded source that
 skips the replay leaves the node pending at takeover, and a boundary
 still to claim against it loses its server DOM even when the value was
-settled in the shell. `live()` from `@solidjs/web/server-functions` does
+settled in the shell. `live()` from `@novajs/web/server-functions` does
 both.
 
 ## Phase 0 — write it down (this worktree, `feat/sse-carrier`)
@@ -161,7 +161,7 @@ both.
       flagged change), and (e) re-closed as the live address rather than a
       header (D13).
 
-## Phase A — data tier (`@solidjs/web/server-functions`), no server components
+## Phase A — data tier (`@novajs/web/server-functions`), no server components
 
 Demo: `examples/room`, page `/live`, SSR'd (stream mode). Server state is a
 plain in-memory module with subscribe; sources are keyed by room. A dev-only
@@ -195,12 +195,12 @@ fixed with tests and its own changeset: (1) a write during the hydration pass
 to a signal created BEFORE capture (`setSignal` on a module-level or provider
 signal) propagated into the snapshot scope and skewed later reads — the first
 such write now records the pre-write value as the snapshot, so it is held and
-replayed at release like a creation-time snapshot (`@solidjs/signals`;
+replayed at release like a creation-time snapshot (`@novajs/signals`;
 computeds landing through `setSignal`, firewall leaves and `_noSnapshot`
-signals excluded); (2) the takeover's local first yield above (`@solidjs/web`);
+signals excluded); (2) the takeover's local first yield above (`@novajs/web`);
 (3) the server's `Loading` dropped `on` and its fake-depth ids did not account
 for the client's dependency node, so every element under a boundary with `on`
-missed its hydration key (`solid-js`; two parity-harness scenarios). Also
+missed its hydration key (`nova-js`; two parity-harness scenarios). Also
 found while probing: a plain write in the same tick as an action call is one
 frame with the action and lands when it settles — intended; the demo keeps
 the clear entangled and binds the input through `latest(text)`, which shows
@@ -275,8 +275,8 @@ no-store`, `X-Accel-Buffering: no`, the Serialized format header; the
   end on their own; a standing stream nested in a value is misuse, B3's
   safety cap and diagnostic cover it).
 - Takeover resumes from the adopted value: hydration's takeover run stamps
-  the live answer with the SSR value it replaces (`solid.LiveResumeFrom`,
-  registered symbol, internal to solid-js ↔ `@solidjs/web`); the client
+  the live answer with the SSR value it replaces (`nova.LiveResumeFrom`,
+  registered symbol, internal to nova-js ↔ `@novajs/web`); the client
   loop digests it into its first connection's `Last-Event-ID`, so a takeover
   that finds the same value on the server costs nothing on the wire (D12 as
   promised). The iteration yields the adopted value itself first, locally,
@@ -355,7 +355,7 @@ presence })))` with a projection over `messages`; summary over an
   (`connected → reconnecting → connected`); the knob is inert in the
   production build.
 
-## Phase B — frames (`@solidjs/web/frames`, `solid-js/server`)
+## Phase B — frames (`@novajs/web/frames`, `nova-js/server`)
 
 Demo: `examples/room`, page `/` — `Room` is a live server component at t=0
 (transcript + presence read through a projection over the same in-memory
@@ -451,7 +451,7 @@ roomPanel(room, me))` once the tab has an identity (call-driven face);
   Observed: the other tab's join and leave arrive as morphs; _Kill every
   connection_ → `connected → reconnecting → connected (1 reconnect)`,
   render number climbs, zero fallback appearances (MutationObserver), same
-  `solid-frame` and same `<input>` element, draft intact; the post lands
+  `nova-frame` and same `<input>` element, draft intact; the post lands
   as a transcript row through the standing render with no reconnect;
   production build passes and the server-only room state is absent from
   the client bundle.
@@ -484,7 +484,7 @@ live })` sets a `LiveServerComponentContext` flag on the scope (inherited
   serialized instead of pumping; pinned). Client half, three pieces. (1)
   The frames intercept is consulted by `live()` SYNCHRONOUSLY at the call
   and its answer rides on the iterable as `LIVE_LOCAL` (registered symbol,
-  `solid.LiveLocal`): a hydrating node with no serialized value
+  `nova.LiveLocal`): a hydrating node with no serialized value
   (`dynamic`'s `serialize: false` memo) adopts that answer as its value
   now — the markup is the value; no pending beat, so the `<Loading>` never
   re-renders its fallback — and arms its takeover; the takeover run's
@@ -517,7 +517,7 @@ document.spec.tsx` (brand → first value + close; unbranded pumps; nested
   `test/hydration/frame-live-document.spec.tsx` (loaded and streamed
   replays: adopts at t=0 with zero requests, exactly one connect after the
   scope release at the live address, `computes === 2`, `status ===
-["connected"]`, same `solid-frame`/`h1`/composer `input` with its draft
+["connected"]`, same `nova-frame`/`h1`/composer `input` with its draft
   through the morph and through a death → reconnect, no key miss, no
   fallback after content), `frames-live-showing.spec.tsx` (client-only
   reader of a shown call: adopt, then one connect), and two cases in
@@ -554,7 +554,7 @@ prev)`; corrected to `(prev, value)`. Pinned:
   in the browser against the dev server: transcript in the HTML at t=0,
   zero fallbacks, exactly one live request — made when the identity is
   minted during hydration, at the standing address — the same
-  `solid-frame`/composer `input` retained through the morph, and chaos →
+  `nova-frame`/composer `input` retained through the morph, and chaos →
   "reconnecting" → a fresh render ~500ms later on the same nodes with the
   draft intact and presence unchanged, three rounds in a row.
 
@@ -751,18 +751,18 @@ prev)`; corrected to `(prev, value)`. Pinned:
 | One live connection per address: a second live reader of the same call joins the first connection's lifetime instead of opening its own                                                                                                                                                                                                                                     | behavior, frames + live             | B2    |
 | `dynamic` source type admits `AsyncIterable<T>` (a `live` server component reference's answer); runtime unchanged                                                                                                                                                                                                                                                           | type-only widening                  | B2    |
 | `onstatus` reachable for server-component references                                                                                                                                                                                                                                                                                                                        | existing surface, new reach         | B2    |
-| `LIVE_LOCAL` (`Symbol.for("solid.LiveLocal")`): the document's answer for a live call rides on the iterable `live()` returns; a hydrating node adopts it as its value and takes over at scope release                                                                                                                                                                       | new registered symbol, protocol     | B3    |
+| `LIVE_LOCAL` (`Symbol.for("nova.LiveLocal")`): the document's answer for a live call rides on the iterable `live()` returns; a hydrating node adopts it as its value and takes over at scope release                                                                                                                                                                       | new registered symbol, protocol     | B3    |
 | Frames intercept answers a boundary the page may still deliver with a PROMISE of the binding (a miss when nothing is left to deliver it); a `dynamic(() => call())` over a streaming boundary waits for the document instead of fetching                                                                                                                                    | behavior change, frames             | B3    |
 | `dynamic` `equals`: same server-component instance (same component + same address, or same component with the address delivered) is equal — placeholder vs per-address binding no longer remounts                                                                                                                                                                           | behavior change, `dynamic`          | B3    |
 | `SSR_UNDECLARED_LIVE_SOURCE` — dev-only `warn` after 5s of a document render still pumping an async iterable in server-component scope (open (c): fixed warning, no knob)                                                                                                                                                                                                   | new dev-only diagnostic             | B3    |
-| `runInServerComponentScope(fn, { live })` / `inLiveServerComponentScope()` on `solid-js/internal` (internal, `@internal`)                                                                                                                                                                                                                                                   | internal surface                    | B3    |
+| `runInServerComponentScope(fn, { live })` / `inLiveServerComponentScope()` on `nova-js/internal` (internal, `@internal`)                                                                                                                                                                                                                                                   | internal surface                    | B3    |
 | Server: an unbranded thenable-resolved async stream in server-component scope now pumps (was: serialized) — scope judged from the memo's owner                                                                                                                                                                                                                              | bug fix                             | B3    |
 | `dynamic` `equals` reads `(prev, next)` and delivers `next`'s address — a reconnect after the source switched arguments stays at the standing address (was: swung back to the first)                                                                                                                                                                                        | bug fix, `dynamic`                  | B3    |
 | Signals core: the lane landing in `asyncWrite` calls a user `equals` as `(prev, next)` like every other commit path (was: `(next, prev)`)                                                                                                                                                                                                                                   | bug fix, comparator contract        | B3    |
 | Server `createProjection`/`createStore` over an async iterable in a server-owned frame render pumps (holds the response, commits per yield, reads follow the live state); a live-branded source there stays connected (was: first value, close); under a live component's document render every source takes its first value (was: only hybrid/branded)                     | behavior change, server projections | B5    |
 | Server projection slot-border trace: the snapshot waits only for undrained writes, not for a pull in flight; under the frame pump the trace's batches ship at the pump's pace (earlier than the serializer's)                                                                                                                                                               | behavior, trace timing              | B5    |
 | Frame chunks carry server-minted digests: `html` (`digest` = skeleton, `holes` map), `fragment` (`digest`, `holes`), `hole` (`digest`, `holes` for nested), `attr` (`digest`); the document `sc:live` channel's `hole`/`attr` ops carry `digest` — `FrameChunk` gains the `hole`/`attr` members and these optional fields                                                   | wire + type                         | B4    |
-| `X-Frame-Have` request header (`FRAME_HAVE_HEADER`, `FRAME_HAVE_BUDGET` = 4096 exported from `@solidjs/web/frames` client and server; `encodeHaveList`/`decodeHaveList` internal) — the resume's have-list, `key=digest` pairs; `Last-Event-ID` on a frame reconnect is the address's version ordinal (open (f) decided)                                                    | wire                                | B4    |
+| `X-Frame-Have` request header (`FRAME_HAVE_HEADER`, `FRAME_HAVE_BUDGET` = 4096 exported from `@novajs/web/frames` client and server; `encodeHaveList`/`decodeHaveList` internal) — the resume's have-list, `key=digest` pairs; `Last-Event-ID` on a frame reconnect is the address's version ordinal (open (f) decided)                                                    | wire                                | B4    |
 | `FrameStreamOptions.resume?: { have }` — a conditional render: root skipped on skeleton match, holes/attrs emitted only when settled and different, listed fragments skipped for their holes, no reveal (fallback reveals included) over listed content; `frameTransformResult` reads the header at the live address                                                        | new option + server behavior        | B4    |
 | `Frame.have?()` — the mount's ledger of what it shows (applied state); `createServerComponentHandler(...).resume(info)` and `responseHandler.resume?(info)` → `{ position, headers }` consulted by the `live` loop per connect (the wire slot gains `headers`)                                                                                                              | new API                             | B4    |
 | `textDigest(text)` on `server-functions/shared` (internal; re-exported by the server entry for the frames artifact); `frameSkeleton(html)` exported by the frame-sink module only (test seam, not on the entry)                                                                                                                                                             | internal                            | B4    |

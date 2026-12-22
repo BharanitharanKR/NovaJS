@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  *
  * #4891: a bound `<select value>` marks its option `selected` while it
  * renders, not in a pass over the finished html. The select's value rides
@@ -8,8 +8,8 @@
  * with no select does no select work at all.
  */
 import { describe, expect, test } from "vitest";
-import { renderToString, renderToStream, Loading } from "@solidjs/web";
-import { For, Show, createMemo, createSignal } from "solid-js";
+import { renderToString, renderToStream, Loading } from "@novajs/web";
+import { For, Show, createMemo, createSignal } from "nova-js";
 // @ts-expect-error jsdom ships no types; used only to parse the rendered document
 import { JSDOM } from "jsdom";
 import { frameTransformDirectResult, ServerComponentPlugin } from "../../frames/src/frame-sink.js";

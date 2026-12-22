@@ -16,13 +16,13 @@ function typecheck(code) {
   const options = {
     baseUrl: repository,
     jsx: ts.JsxEmit.Preserve,
-    jsxImportSource: "@solidjs/web",
+    jsxImportSource: "@novajs/web",
     module: ts.ModuleKind.ESNext,
     moduleResolution: ts.ModuleResolutionKind.Bundler,
     paths: {
-      "solid-js": ["packages/solid/src/index.ts"],
-      "@solidjs/web": ["packages/web/src/index.ts"],
-      "@solidjs/web/jsx-runtime": ["packages/web/jsx/jsx.d.ts"]
+      "nova-js": ["packages/nova/src/index.ts"],
+      "@novajs/web": ["packages/web/src/index.ts"],
+      "@novajs/web/jsx-runtime": ["packages/web/jsx/jsx.d.ts"]
     },
     target: ts.ScriptTarget.ESNext,
     strict: true,
@@ -50,13 +50,13 @@ function createLanguageService(code) {
   const options = {
     baseUrl: repository,
     jsx: ts.JsxEmit.Preserve,
-    jsxImportSource: "@solidjs/web",
+    jsxImportSource: "@novajs/web",
     module: ts.ModuleKind.ESNext,
     moduleResolution: ts.ModuleResolutionKind.Bundler,
     paths: {
-      "solid-js": ["packages/solid/src/index.ts"],
-      "@solidjs/web": ["packages/web/src/index.ts"],
-      "@solidjs/web/jsx-runtime": ["packages/web/jsx/jsx.d.ts"]
+      "nova-js": ["packages/nova/src/index.ts"],
+      "@novajs/web": ["packages/web/src/index.ts"],
+      "@novajs/web/jsx-runtime": ["packages/web/jsx/jsx.d.ts"]
     },
     target: ts.ScriptTarget.ESNext,
     strict: true,
@@ -246,17 +246,17 @@ export function Rows({ rows }: { rows: { name: string }[] }) @{
         "export function Card(model) @{ const &{ title } = model; <p>{title}</p> }",
         { filename: "authored-lazy.tsrx" }
       )
-    ).toThrow(/Solid's TSRX frontend does not support authored lazy destructuring/);
+    ).toThrow(/Nova's TSRX frontend does not support authored lazy destructuring/);
   });
 
-  test("rejects destructuring where Solid passes an accessor", () => {
+  test("rejects destructuring where Nova passes an accessor", () => {
     expect(() =>
       projectTsrxForTypecheck(
         `export function Rows({ rows }) @{\n  @for (const { name } of rows; index i) { <p>{name}</p> }\n}`,
         { filename: "reject.tsrx" }
       )
     ).toThrow(
-      "A destructured `@for` item binding is not supported together with `index` or `key`: Solid passes the item as an accessor. Bind a name and read it as a call (`item().name`) (2:14)"
+      "A destructured `@for` item binding is not supported together with `index` or `key`: Nova passes the item as an accessor. Bind a name and read it as a call (`item().name`) (2:14)"
     );
     expect(() =>
       projectTsrxForTypecheck(
@@ -264,7 +264,7 @@ export function Rows({ rows }: { rows: { name: string }[] }) @{
         { filename: "reject.tsrx" }
       )
     ).toThrow(
-      "A destructured `@catch` error binding is not supported: Solid passes the error as an accessor. Bind a name and read it as a call (`err().message`) (2:30)"
+      "A destructured `@catch` error binding is not supported: Nova passes the error as an accessor. Bind a name and read it as a call (`err().message`) (2:30)"
     );
   });
 

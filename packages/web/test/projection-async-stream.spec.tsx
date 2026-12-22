@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  *
  * Regression: a client render (no SSR/hydration) of a createProjection whose
  * derive is an async generator pushing into array state, read through
@@ -13,7 +13,7 @@
  */
 import { describe, expect, test } from "vitest";
 import { render } from "../src/index.js";
-import { createMemo, createProjection, For, Loading, Repeat, flush } from "solid-js";
+import { createMemo, createProjection, For, Loading, Repeat, flush } from "nova-js";
 
 function tick(ms: number) {
   return new Promise(r => setTimeout(r, ms));

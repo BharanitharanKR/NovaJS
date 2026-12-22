@@ -1,9 +1,9 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 import { describe, expect, test } from "vitest";
-import { For, action, createSignal, createOptimisticStore, flush } from "solid-js";
+import { For, action, createSignal, createOptimisticStore, flush } from "nova-js";
 import { render } from "../src/index.js";
 
 // #4897: one keyed optimistic store over one answer source. An add guesses a

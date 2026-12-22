@@ -4,8 +4,8 @@
 // (../hackernews) renders the same routes with the same markup — only the
 // static parts come back as server components there, so they arrive as HTML
 // once and never as data.
-import { createRouter, defineRoute, intentPreload } from "@solidjs/router";
-import { Loading } from "solid-js";
+import { createRouter, defineRoute, intentPreload } from "@novajs/router";
+import { Loading } from "nova-js";
 import Nav from "~/components/nav";
 import Stories, { preload as preloadStories } from "~/routes/stories";
 import Story, { preload as preloadStory } from "~/routes/story";

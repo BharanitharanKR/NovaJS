@@ -117,10 +117,10 @@ implementation/tests, prior accepted fixes, and platform semantics.
 1. #3239 flash cookie: the payload (including form `input`, which the router's
    `filter(s.input)` attribution requires on the flash-seeded render) is
    AES-GCM encrypted, always, under a key derived (domain-separated,
-   `solid.flash.v1`) from THE DEPLOYMENT SECRET — one secret per deployment,
+   `nova.flash.v1`) from THE DEPLOYMENT SECRET — one secret per deployment,
    future features derive their own keys from it under their own domain
    strings. Resolution: explicit `secret` option → bundler-injected
-   `globalThis.__SOLID_SECRET__` → no secret means no flash cookie plus a
+   `globalThis.__NOVA_SECRET__` → no secret means no flash cookie plus a
    dev diagnostic. Envelope gains `SameSite=Lax` and `Max-Age=60`; the
    recorded `url` is the unbound base so `.with()`-bound forms match
    `fn.base`. No `__Host-` rename, no redaction heuristics. Runtime landed
@@ -310,7 +310,7 @@ grant, dev build only:
    carried id stays carried; only (3) upgrades it.
 6. **Production is byte-for-byte unchanged.** Every rebind revokes; the
    carried set is always empty. The carve-out is under the runtime `DEV`
-   flag, so a build whose packaging cannot replace `_SOLID_DEV_` selects it
+   flag, so a build whose packaging cannot replace `_NOVA_DEV_` selects it
    through `setServerFunctionsDev`.
 
 Pinned in `server-functions-dev-rebind-grant` (carry, origin gate on a
@@ -395,7 +395,7 @@ viewer's browser spans. Resolved:
 2. **Decided before the commit, not stripped after it.** The request's
    trace record stops emitting for that response, so no trace byte is
    written and an app's own `Server-Timing` entries are untouched. The
-   timing metrics (`solid-invocation`, observe/dev with a listener) still
+   timing metrics (`nova-invocation`, observe/dev with a listener) still
    ride. `getTraceContext()` is unchanged — the body can still forward the
    trace downstream.
 3. **`POST` and documents are unchanged**, whatever `Cache-Control` they
@@ -408,7 +408,7 @@ Pinned in `server-trace` ("Server-Timing on a shared-cacheable read").
 - A red test demonstrates current behavior; it becomes an ordinary guard only
   after its contract is accepted.
 - Each accepted cell lands with the smallest shared-boundary fix, focused
-  tests, a `solid-js`/`@solidjs/web` patch changeset when package source
+  tests, a `nova-js`/`@novajs/web` patch changeset when package source
   changes, and before/after retained-size measurements.
 - Independent cells remain independent commits. Categories merge sequentially;
   remaining branches rebase after each batch.

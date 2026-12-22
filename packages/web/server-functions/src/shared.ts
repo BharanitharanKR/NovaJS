@@ -26,8 +26,8 @@
 // each use site is what lets the consumer's bundler tree-shake the lazy
 // chunk down to the codec halves actually reached, instead of retaining
 // the whole serializer surface behind an opaque namespace). Bundlers split
-// the import into its own chunk; solid-web's packaging resolves it to the
-// public `@solidjs/web/serialization` entry, the same instance custom
+// the import into its own chunk; nova-web's packaging resolves it to the
+// public `@novajs/web/serialization` entry, the same instance custom
 // codec plugins are authored against.
 
 // The codec-free universal pieces moved out to their own layers so a
@@ -888,7 +888,7 @@ export const LAST_EVENT_ID_HEADER = "Last-Event-ID";
  * with, and the sweep the loop may run over the open ones.
  * @internal
  */
-export const LIVE_WIRE = Symbol("solid.LiveWire");
+export const LIVE_WIRE = Symbol("nova.LiveWire");
 
 /**
  * Header labelling the unknown-id 404: the address was well-formed but its

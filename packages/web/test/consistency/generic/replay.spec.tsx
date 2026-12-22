@@ -7,7 +7,7 @@
  * a `test.fails` over the harness's own laws (so the pin is red for the
  * right reason), with the observed / expected frame in a comment, the
  * other fragment order where the invariant claims independence, and a
- * passing control. The page is plain Solid 2 — `hydrate()` over a
+ * passing control. The page is plain Nova 2 — `hydrate()` over a
  * `renderToStream` document with two streamed `<Loading>` boundaries; no
  * frames, slots or records anywhere (test/harness/generic-hydration.tsx).
  *

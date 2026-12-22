@@ -1,9 +1,9 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 // Lifecycle matrix — mount kind: T=0 DOCUMENT ADOPTION. The page arrives with
-// SSR'd `<solid-frame data-fid>` boundaries and `sc:slot:` hydration records;
+// SSR'd `<nova-frame data-fid>` boundaries and `sc:slot:` hydration records;
 // mounting the server component's placeholder adopts the element in place
 // with ZERO network, and later streams morph the adopted content.
 //
@@ -18,7 +18,7 @@
 // adopt-mode frame whose callback answers `undefined`); the compiled-JSX
 // claim half lives in the local hydration and frame-client suites.
 import { afterAll, afterEach, beforeAll, describe, expect, test, vi } from "vitest";
-import { createMemo, createRoot, createSignal, flush, isPending, Loading } from "solid-js";
+import { createMemo, createRoot, createSignal, flush, isPending, Loading } from "nova-js";
 import { dynamic } from "../../src/index.js";
 import { installServerComponents, createFrame } from "../../frames/src/client.js";
 import { createServerReference } from "../../server-functions/src/client.js";
@@ -40,12 +40,12 @@ const asyncArgPromise = new Promise(r => (resolveAsyncArg = r));
 
 function boundaryHtml(fid: string, title: string) {
   return (
-    `<solid-frame data-fid="${fid}" style="display:contents">` +
+    `<nova-frame data-fid="${fid}" style="display:contents">` +
     `<article><h1>${title}</h1>` +
     "<ul><!--slot:comment#c1:start-->" +
     '<li class="ssr-fill">server-rendered-fill</li>' +
     "<!--slot:comment#c1:end--></ul></article>" +
-    "</solid-frame>"
+    "</nova-frame>"
   );
 }
 
@@ -304,7 +304,7 @@ describe("t=0/raw-frame-claim", () => {
       })
     );
 
-    const el = document.createElement("solid-frame");
+    const el = document.createElement("nova-frame");
     el.setAttribute("data-fid", "raw/adopt-claim");
     el.innerHTML =
       "<article><h1>Raw</h1><!--slot:comment#c1:start-->" +

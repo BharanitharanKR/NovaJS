@@ -9,7 +9,7 @@
 
 ## The feature
 
-Solid 2.0 already treats the tick as the unit of truth for **values**: plain
+Nova 2.0 already treats the tick as the unit of truth for **values**: plain
 writes stage in `_pendingValue` and commit to `_value` at flush — values
 don't show until the next tick. But **notification** doesn't follow that
 model yet: subscribers are marked dirty at write time, eagerly, per write.
@@ -62,7 +62,7 @@ At flush start (before the heap drain), for each staged write node:
 
 ## Scope (round one)
 
-Everything in Solid is a transition, so transition writes **cannot be
+Everything in Nova is a transition, so transition writes **cannot be
 exempt** (ruled 2026-07-08) — the write-time dependency is not the
 transition itself but the lane context `insertSubs` reads at call time.
 Deferral therefore **captures the lane at staging time** (stashed alongside
@@ -80,7 +80,7 @@ context the write ran in.
 
 ## Validation
 
-- Full signals suite + solid + solid-web (transition/optimistic tests are the
+- Full signals suite + nova + nova-web (transition/optimistic tests are the
   canary for lost write-time context).
 - New microbenches: set/revert per tick (elision win), set/set/set per tick
   (coalescing win), single set per tick (regression check on the common

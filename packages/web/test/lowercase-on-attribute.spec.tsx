@@ -1,12 +1,12 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 import { afterEach, describe, expect, test, vi } from "vitest";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { createSignal, flush } from "solid-js";
-import { assign, render, spread } from "@solidjs/web";
+import { createSignal, flush } from "nova-js";
+import { assign, render, spread } from "@novajs/web";
 
 // Only `on` + an uppercase letter (`onClick`) is an event handler in 2.0.
 // Lowercase `on*` names are plain attributes: compiled, spread and assigned.
@@ -133,7 +133,7 @@ describe("LOWERCASE_EVENT_ATTRIBUTE (dev)", () => {
     expect(warnings(warn)).toEqual([
       expect.stringContaining(
         "[LOWERCASE_EVENT_ATTRIBUTE] `onclick` received a function, but `onclick` is an attribute " +
-          "in Solid 2.0, not an event handler: the function was set as the attribute's text. " +
+          "in Nova 2.0, not an event handler: the function was set as the attribute's text. " +
           "Use `onClick` for event handlers."
       )
     ]);

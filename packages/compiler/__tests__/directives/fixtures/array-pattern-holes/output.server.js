@@ -1,5 +1,5 @@
-import { createServerReference as createServerReference_1 } from "@solidjs/web/server-functions";
-import { registerServerReference as registerServerReference_1 } from "@solidjs/web/server-functions";
+import { createServerReference as createServerReference_1 } from "@novajs/web/server-functions";
+import { registerServerReference as registerServerReference_1 } from "@novajs/web/server-functions";
 import { getTriple, getList } from "./data";
 const [first, second, third] = getTriple();
 const [head, ...tail] = getList();

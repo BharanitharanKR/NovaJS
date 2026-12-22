@@ -1,5 +1,5 @@
-import type { RouteProps } from "@solidjs/router";
-import { createMemo, Show } from "solid-js";
+import type { RouteProps } from "@novajs/router";
+import { createMemo, Show } from "nova-js";
 import NoteEditor from "~/components/NoteEditor";
 import { getNoteEdit } from "~/routes/note";
 

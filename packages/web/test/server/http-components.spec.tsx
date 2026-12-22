@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  *
  * The response primitives hoisted from SolidStart: `httpStatus` and
  * `httpHeader` declare against the request event's `response` head during
@@ -20,18 +20,18 @@ import {
   createSSRResponse,
   Loading,
   Errored
-} from "@solidjs/web";
-import type { RequestEvent, ResponseStub } from "@solidjs/web";
-import { createMemo, createRoot, type Component } from "solid-js";
+} from "@novajs/web";
+import type { RequestEvent, ResponseStub } from "@novajs/web";
+import { createMemo, createRoot, type Component } from "nova-js";
 
 // `response` is integration-augmented (see core's ResponseStub); model an
 // integration event here.
 type HttpEvent = RequestEvent & { response?: ResponseStub };
 
 // The event scope the components read through getRequestEvent(): the
-// AsyncLocalStorage @solidjs/web/storage's provideRequestEvent parks on the
+// AsyncLocalStorage @novajs/web/storage's provideRequestEvent parks on the
 // global under the registered RequestContext symbol.
-const RequestContext = Symbol.for("solid.RequestContext");
+const RequestContext = Symbol.for("nova.RequestContext");
 let storage: AsyncLocalStorage<HttpEvent>;
 
 beforeAll(() => {

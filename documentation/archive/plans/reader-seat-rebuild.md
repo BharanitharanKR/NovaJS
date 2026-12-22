@@ -154,7 +154,7 @@ compares. Inside the body two `__TEST__` statements record state:
 registry keyed `kind|row|expected|actual|state` and throws only when
 `globalThis.__SEAT_SHADOW_STRICT__` is set (one assertion per read would
 stop a suite at its first mismatch and hide the shape of the rest); the
-signals/solid/web vitest configs append one JSON line per test file when
+signals/nova/web vitest configs append one JSON line per test file when
 `SEAT_SHADOW_REPORT=<file>` is set, and
 `packages/signals/scripts/seat-shadow-summary.mjs` aggregates them into
 the triage table. `SEAT_SHADOW_TRACE=<key fragment>` prints a stack for
@@ -217,24 +217,24 @@ flushTransaction`. Failure names row B2.
 
 ### 3.4 Running the shadow outside the signals suite
 
-`solid` and `web` tests, and the generator, consume `@solidjs/signals`
+`nova` and `web` tests, and the generator, consume `@novajs/signals`
 through the package `exports` `"test"` condition → `dist/dev.js`, where
 `__TEST__` is `false`. `rollup.config.js` gains an environment switch:
-`SIGNALS_TEST_DEFINE=true pnpm --filter @solidjs/signals build` emits a dev
+`SIGNALS_TEST_DEFINE=true pnpm --filter @novajs/signals build` emits a dev
 dist with `__TEST__: "true"`; the default build is unchanged (verified §5.1).
-The differential across solid/web/generator runs against that build and the
+The differential across nova/web/generator runs against that build and the
 dist is rebuilt plain afterwards (`pnpm build`) before measuring.
 
 ## 4. Differential protocol
 
 Order, each on the `SIGNALS_TEST_DEFINE` build where needed:
 
-1. `pnpm --filter @solidjs/signals test` (vitest, `__TEST__` true natively).
+1. `pnpm --filter @novajs/signals test` (vitest, `__TEST__` true natively).
 2. Visibility oracle: `VISIBILITY_POSTURE_REPORT=/tmp/posture.md
 VISIBILITY_ORACLE_REPORT=/tmp/oracle.md pnpm exec vitest run
 tests/visibility-oracle-posture.test.ts tests/visibility-oracle.test.ts
 tests/visibility-oracle-store.test.ts` in `packages/signals`.
-3. `pnpm --filter solid-js test`, `pnpm --filter @solidjs/web test`.
+3. `pnpm --filter nova-js test`, `pnpm --filter @novajs/web test`.
 4. Generator (`packages/web/test/async-gen`): `ASYNC_GEN=1
 ASYNC_GEN_SEED={3289,91501,7} ASYNC_GEN_CASES=2000 ASYNC_GEN_PAIRS=all
 ASYNC_GEN_MODE=survey`, owned and unowned; then `ASYNC_GEN_CASES=50000`.
@@ -279,13 +279,13 @@ a rule, so no issue was filed.
 | --------------------------------------------------------------------------- | ---------: | ---------: | ------: | --------: |
 | signals suite (376 files, green; table as committed)                        |    965,386 |    238,343 |      40 |       151 |
 | visibility oracle (posture / oracle / store)                                |     11,379 |      8,322 |       0 |         0 |
-| solid suite                                                                 |      2,389 |      1,546 |       0 |         0 |
+| nova suite                                                                 |      2,389 |      1,546 |       0 |         0 |
 | web suite (the 27 `.spec.ts` files that load here¹)                         |    254,902 |    155,740 |      25 |        74 |
 | generator 2,000 × {3289, 91501, 7}, every pair                              |  6,969,627 |  5,153,328 |     143 |     4,127 |
 | generator 50,000 × {3289, 91501, 7}, every pair² — before the two 50k fixes | 67,328,944 | 43,755,988 |     220 |     8,821 |
 | generator 50,000 × {3289, 91501, 7}, every pair² — table as committed       | 67,328,944 | 43,755,988 |     209 |     8,706 |
 
-¹ The worktree has no `@solidjs/compiler` binary, so the 153 `.spec.tsx`
+¹ The worktree has no `@novajs/compiler` binary, so the 153 `.spec.tsx`
 files fail to load on `next` too; CI runs them.
 ² All three seeds abort on `next` before 50,000 cases with `Potential
 Infinite Loop Detected. Kept alive by scheduled work`, and at the same
@@ -332,7 +332,7 @@ cases on a plain `next` build (`ASYNC_GEN_DIFF`, zero differences).
 | ------------------------------------------------------- | --------: | --------: | ------: | ------------------------------ |
 | signals suite (393 files, green)                        |   965,383 |   242,322 |       0 | —                              |
 | visibility oracle (posture / oracle / store)            |    11,379 |     8,322 |       0 | —                              |
-| solid suite (54 files, green)                           |     2,388 |     1,546 |       0 | —                              |
+| nova suite (54 files, green)                           |     2,388 |     1,546 |       0 | —                              |
 | web suite (194 files incl. compiled `.spec.tsx`, green) |    99,152 |    80,488 |       0 | #4426 ×1, #4427 ×1             |
 | generator 2,000 × seed 7, every pair                    |   856,775 |   856,072 |       0 | #4428 ×11, #4429 ×1            |
 | generator 2,000 × seed 3289, every pair                 | 1,066,134 |   965,603 |       0 | #4428 ×11, #4426 ×10, #4427 ×7 |
@@ -359,7 +359,7 @@ Three to five PRs, serial, each in its own worktree (brief §4 item 4):
 | PR                   | Content                                                                                                                                                                                                                                                                                                         | Gate                                                                                                                                                                                                                                                                          |
 | -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **S0 (this branch)** | Seat + slot under `__TEST__`, shadow wired, `INV-seat`, differential report, issues filed                                                                                                                                                                                                                       | Differential zero on the suites and 2,000/seed; 50k/seed reported; dist byte-identical (§5.1); CodSpeed flat                                                                                                                                                                  |
-| **S1 — live**        | `slot()` becomes `read`'s decision; `openSeat`/`closeSeat` replace the `recompute` head/finally seating; the §1.1 deciders deleted; `stageError`, `flip`, `arm`, `propagateStatus` read `seatLane`; store shims (`joinPassTx`, `stagedScreen`, `stagedRead`, `joinPassAt`) kept as thin functions over the seat | Signals/solid/web suites green; generator 50k/seed × 3 clean (no shadow now — compare recorded `ASYNC_GEN_RECORD` outputs from S0 via `ASYNC_GEN_DIFF`); floor scenario and compiled hello world ≤ `next` post-P0 (`scripts/size gate.mjs`, `check-floor-caps.mjs`); CodSpeed |
+| **S1 — live**        | `slot()` becomes `read`'s decision; `openSeat`/`closeSeat` replace the `recompute` head/finally seating; the §1.1 deciders deleted; `stageError`, `flip`, `arm`, `propagateStatus` read `seatLane`; store shims (`joinPassTx`, `stagedScreen`, `stagedRead`, `joinPassAt`) kept as thin functions over the seat | Signals/nova/web suites green; generator 50k/seed × 3 clean (no shadow now — compare recorded `ASYNC_GEN_RECORD` outputs from S0 via `ASYNC_GEN_DIFF`); floor scenario and compiled hello world ≤ `next` post-P0 (`scripts/size gate.mjs`, `check-floor-caps.mjs`); CodSpeed |
 | **S2 — lanes split** | `lanes-core.ts` / `lanes.ts` split; `isPending`-only scenario added to `scripts/size`; saving measured                                                                                                                                                                                                          | Same suites; the isPending-only scenario must not retain `lanes.ts` (attribute.mjs); floor/hello world ≤ S1                                                                                                                                                                   |
 | **S3 — cleanup**     | Free `REACTIVE_JOINED`, `STAGED_READ`, `LANE_READ`, `PROBED`; `FRAME_READ`+`SCREEN_READ` → STALE; drop `setVerdict` dispatch, `laneRoot`, `passLane`; update `NODE-SHAPE.md`, `INTERNALS-ASYNC-STATE.md`                                                                                                        | Same suites; size ≤ S2                                                                                                                                                                                                                                                        |
 | **S4 (optional)**    | Store shims replaced once the store twins (brief §6) are addressed                                                                                                                                                                                                                                              | Deferred; not part of this plan's exit                                                                                                                                                                                                                                        |

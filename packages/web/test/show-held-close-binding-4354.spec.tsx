@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  *
  * #4354 as it ships: `setOpen(false)` is held by a `<Loading>` sibling's
@@ -9,7 +9,7 @@
  * read the screen's value, not halt. The branch closes when the hold lands.
  */
 import { afterEach, describe, expect, test, vi } from "vitest";
-import { createMemo, createSignal, flush, Loading, resetErrorHalt, Show } from "solid-js";
+import { createMemo, createSignal, flush, Loading, resetErrorHalt, Show } from "nova-js";
 import { render } from "../src/index.js";
 
 afterEach(() => {

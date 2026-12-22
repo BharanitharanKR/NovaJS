@@ -1,9 +1,9 @@
 // The CSR app plus the attribution engine, enabled: what an observe-tier
 // consumer that actually turns attribution on ships. The delta against the
 // observe CSR scenario is the engine's whole cost.
-import { render, Show, For, Loading, Errored } from "@solidjs/web";
-import { createSignal, createMemo, lazy, OBSERVE } from "solid-js";
-import { attribution, formatRerun } from "solid-js/attribution";
+import { render, Show, For, Loading, Errored } from "@novajs/web";
+import { createSignal, createMemo, lazy, OBSERVE } from "nova-js";
+import { attribution, formatRerun } from "nova-js/attribution";
 
 // A records consumer: enable, subscribe on the channel, format — no folds
 // (`costs`, `feedback`), which are named exports a production adapter never

@@ -1,10 +1,10 @@
 /**
- * `@solidjs/web/frames/regions` — the frames client's REGIONS tier (frames
+ * `@novajs/web/frames/regions` — the frames client's REGIONS tier (frames
  * savings pass §3 row C4): nested server-content regions, loaded on demand
  * through the tier mechanism (`prepareTier("regions")`, frame-client.ts).
  *
  * A region is server content passed as a PROP to a client fill (`{$frame}`
- * in the occurrence's record, the arg's wire id): a `<solid-frame>` region
+ * in the occurrence's record, the arg's wire id): a `<nova-frame>` region
  * ELEMENT the wrapper places like any node — the platform moves the subtree
  * as one — with a frame bound over it that the host routes the region's
  * chunks to, so the region fills and morphs wherever (and whether) the
@@ -57,11 +57,11 @@
  */
 // The eager frames client — the SHARED instance the app runs (external in the
 // dist build: rollup.config.js's externalizeFramesClient resolves this to
-// `@solidjs/web/frames`; a bundled copy would mint frames nobody routes to).
+// `@novajs/web/frames`; a bundled copy would mint frames nobody routes to).
 // `createFrame` is how the tier binds a frame over a region element: the
 // runtime's own class, registered with the parent's host.
 import { createFrame } from "./client.js";
-import { getOwner, onCleanup, runWithOwner } from "solid-js";
+import { getOwner, onCleanup, runWithOwner } from "nova-js";
 // Pure DOM helpers, bundled into this chunk as their own copy (no module
 // state, no instance to keep in agreement — frame-client is importless by
 // design).
@@ -227,7 +227,7 @@ export function bind(frame: any, occurrence: string): void {
 
 // Placement — what makes a fill nested in a region the child of the fill
 // that places it, as client children are of the component that places them
-// (the Solid binding's half; the frames above never see an owner). Per
+// (the Nova binding's half; the frames above never see an owner). Per
 // region element: the owner that placed it (null until placed, and again
 // once that placement is disposed), and its nested fills by occurrence,
 // each with the owner it mounted under (null while it waits).

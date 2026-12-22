@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 import { expect, test } from "vitest";
@@ -13,7 +13,7 @@ import {
   For,
   Loading,
   Show
-} from "solid-js";
+} from "nova-js";
 
 type Row = { id: number; name: string };
 

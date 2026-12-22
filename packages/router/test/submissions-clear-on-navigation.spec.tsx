@@ -2,8 +2,8 @@
 // Settled submissions belong to the page that made them: a client navigation
 // clears them (as 1.x did), committing with the navigation, while an action
 // that navigates still shows its own outcome on the page it lands on.
-import { createMemo, Loading } from "solid-js";
-import { render } from "@solidjs/web";
+import { createMemo, Loading } from "nova-js";
+import { render } from "@novajs/web";
 import {
   createRouter,
   formAction,

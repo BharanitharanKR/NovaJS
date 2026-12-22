@@ -1,9 +1,9 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 // The zero-API client surface: `dynamic` + a server function IS the server
-// component. Importing @solidjs/web/frames installs the transport policy —
+// component. Importing @novajs/web/frames installs the transport policy —
 // a frame-stream response resolves the call with a stable per-call-site
 // component (owner-derived boundary identity), so dynamic's equals-gate
 // never remounts across refetches; the response streams into the boundary
@@ -20,7 +20,7 @@ import {
   Loading,
   OBSERVE,
   onCleanup
-} from "solid-js";
+} from "nova-js";
 import { dynamic, registerElementClaim } from "../src/index.js";
 import { installServerComponents, createFrameHost } from "../frames/src/client.js";
 import { createJSONDataTable } from "../serialization/src/serializer.js";

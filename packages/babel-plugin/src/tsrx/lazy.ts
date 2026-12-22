@@ -1,8 +1,8 @@
 /**
- * Authored lazy destructuring (`&{ … }` / `&[ … ]`) is not part of the Solid
- * TSRX target. TSRX removed the sigil from the language, and Solid never
+ * Authored lazy destructuring (`&{ … }` / `&[ … ]`) is not part of the Nova
+ * TSRX target. TSRX removed the sigil from the language, and Nova never
  * lowered it: a binding that reads like a value but compiles to a property
- * read is the hazard Solid keeps explicit with accessor calls. Parsers that
+ * read is the hazard Nova keeps explicit with accessor calls. Parsers that
  * still produce the pattern are rejected here, before any desugaring, so the
  * failure is one clear message rather than a downstream type error.
  */
@@ -35,7 +35,7 @@ function fail(message: string, node?: EsNode | null): never {
 }
 
 const AUTHORED_LAZY_UNSUPPORTED =
-  "Solid's TSRX frontend does not support authored lazy destructuring; keep property and accessor reads explicit";
+  "Nova's TSRX frontend does not support authored lazy destructuring; keep property and accessor reads explicit";
 
 /** Reject parser-authored `&{}` / `&[]` anywhere in the module. */
 export function rejectAuthoredLazyDestructuring(root: EsNode): void {

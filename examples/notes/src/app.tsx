@@ -2,8 +2,8 @@
 // The list and the note are server components — their markup arrives as HTML
 // — and they refresh fine-grained while the shell stands still: unlike the
 // original demo, navigation re-renders only the boundary that changed.
-import { Loading } from "solid-js";
-import { dynamicComponent } from "@solidjs/web";
+import { Loading } from "nova-js";
+import { dynamicComponent } from "@novajs/web";
 import EditButton from "~/components/EditButton";
 import SearchField from "~/components/SearchField";
 import SidebarNoteContent from "~/components/SidebarNoteContent";
@@ -33,7 +33,7 @@ export default function App() {
                     role="presentation"
                   />
                 </a>
-                <strong>Solid Notes</strong>
+                <strong>Nova Notes</strong>
               </section>
               <section class="sidebar-menu" role="menubar">
                 <SearchField />

@@ -1,17 +1,17 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  */
 // One generator, every reader — the border half. A generator yields to one
 // reader; under a render the serializer pumping a memo's answer and a memo
 // reading a source nested in it would split its yields. The runtime shares
-// every source it reads (`shareAsyncIterable`, solid-js/server), and the
+// every source it reads (`shareAsyncIterable`, nova-js/server), and the
 // serializer takes its seat through the border walk (`toBorderForm`) at
 // `context.serialize` — for a memo's resolved value on the document face,
 // and for slot args on the frame sink. These tests render for real and
 // count what the source saw.
 import { describe, expect, test } from "vitest";
-import { renderToStream, Loading } from "@solidjs/web";
-import { createMemo } from "solid-js";
+import { renderToStream, Loading } from "@novajs/web";
+import { createMemo } from "nova-js";
 import { frameTransformDirectResult } from "../../frames/src/frame-sink.js";
 
 function collect(code: () => any): Promise<string> {

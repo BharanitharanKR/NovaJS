@@ -1,11 +1,11 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  */
 // Dependency edges — client half: a write to an occurrence's own state (a
 // named signal and a card-local store no record lists) mounts nothing
 // beyond what the event woke.
 import { describe, expect, test } from "vitest";
-import { flush } from "solid-js";
+import { flush } from "nova-js";
 import { bootEdges, deferredHydration } from "./frame-dependency-edges-helpers.jsx";
 
 deferredHydration();

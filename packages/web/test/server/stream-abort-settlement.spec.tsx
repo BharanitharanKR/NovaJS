@@ -1,6 +1,6 @@
 import { expect, test, vi } from "vitest";
-import { createMemo, onCleanup } from "solid-js";
-import { renderToStream, ssr, escape } from "@solidjs/web";
+import { createMemo, onCleanup } from "nova-js";
+import { renderToStream, ssr, escape } from "@novajs/web";
 import { watchEscapes } from "./stream-settle-harness.js";
 
 for (const timing of ["before render", "before then", "after then"] as const) {

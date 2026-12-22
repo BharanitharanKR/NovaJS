@@ -12,7 +12,7 @@
 // way to override or extend what the runtime derived (Sentry answering from
 // OTel's active span, adding its vendor entries) — is observe/dev only,
 // like the rest of `OBSERVE`, and folds out of prod behind the
-// `"_SOLID_OBSERVE_"` literal.
+// `"_NOVA_OBSERVE_"` literal.
 //
 // One set of `entries`, two carriers: `Server-Timing` on the response head
 // (frames, RPC responses and redirects have no `<head>`; also the carrier
@@ -34,7 +34,7 @@
 // State hangs off the shared `OBSERVE` object under a registered symbol for
 // the same reason as `server-observe.ts`: each server bundle carries its own
 // copy of this module.
-import { OBSERVE, type BoundaryEvent, type ServerTrace } from "solid-js";
+import { OBSERVE, type BoundaryEvent, type ServerTrace } from "nova-js";
 import type { InvocationEvent, RenderEvent } from "./observe.js";
 
 /**
@@ -81,12 +81,12 @@ export type TraceProvider = (request: Request | undefined) => Partial<TraceConte
 // observer installs its answer once at startup (Sentry's `init()`), and a
 // later install replaces it — the single-plugin shape, not a chain.
 //
-// The member and its container are `solid-js`'s (`ServerTrace`, declared
+// The member and its container are `nova-js`'s (`ServerTrace`, declared
 // empty there); what a provider IS is this runtime's, so `provide` is typed
-// here, by augmentation through `solid-js` — the peer every consumer of this
-// package resolves, and the one module name solid-js's interfaces are
+// here, by augmentation through `nova-js` — the peer every consumer of this
+// package resolves, and the one module name nova-js's interfaces are
 // augmented through (see the core's `RecordTypes` note on why one).
-declare module "solid-js" {
+declare module "nova-js" {
   interface ServerTrace {
     /** Installs `provider`, replacing any current one. Returns the uninstall. */
     provide(provider: TraceProvider): () => void;
@@ -97,10 +97,10 @@ declare module "solid-js" {
  * The request's server work as recorded — the `"invocation"` and
  * `"boundary"` records made while it was served, in completion order —
  * from which the `Server-Timing` metrics are projected at head commit
- * (`appendTraceServerTiming`): `solid-invocation;dur=<durationMs>;desc="<id>"`
- * for an execution, `solid-boundary;dur=<durationMs>;desc="<owner path>"` for
+ * (`appendTraceServerTiming`): `nova-invocation;dur=<durationMs>;desc="<id>"`
+ * for an execution, `nova-boundary;dur=<durationMs>;desc="<owner path>"` for
  * a `<Loading>` boundary the shell waited on (the `"render"` record on the
- * same `TraceRecord` gives `solid-shell;dur=<shellMs>`). One gate for record
+ * same `TraceRecord` gives `nova-shell;dur=<shellMs>`). One gate for record
  * and metric alike: a record is built in dev builds always, and in observe
  * builds while a listener is on its type (`OBSERVE.records.observed`), so
  * the header is a projection of what was recorded, never a second clock —
@@ -108,7 +108,7 @@ declare module "solid-js" {
  * rides is what the server knew when the head left — the function that
  * produced a response; for a document, the shell and the boundaries that
  * settled inside it. The Performance-panel adapter paints these under the
- * matching client span (`@solidjs/web/performance-tracks`).
+ * matching client span (`@novajs/web/performance-tracks`).
  */
 export type TimedWork =
   | { type: "invocation"; event: InvocationEvent }
@@ -122,21 +122,21 @@ export interface TraceRecord {
   timing: TimedWork[];
   /**
    * The render this request is serving, while one is being recorded — the
-   * `"render"` record as it fills (`RenderEvent`): `solid-shell` is its
+   * `"render"` record as it fills (`RenderEvent`): `nova-shell` is its
    * `shellMs`, once the shell is complete.
    */
   render?: RenderEvent;
 }
 
 // Replaced per build; a module const so the gates below read as booleans.
-const IS_OBSERVE = "_SOLID_OBSERVE_" as unknown as boolean;
+const IS_OBSERVE = "_NOVA_OBSERVE_" as unknown as boolean;
 
-// The slot object is `solid-js`'s (`serverSlots` in its server entry —
+// The slot object is `nova-js`'s (`serverSlots` in its server entry —
 // created per process under a registered symbol, so a provider installed
 // before this module loaded, or from another copy of it, is the one read
 // here). Its state key is re-created by name; the registered string is the
 // contract.
-const PROVIDER = Symbol.for("solid-js/observe/server/provider");
+const PROVIDER = Symbol.for("nova-js/observe/server/provider");
 
 type SlotState = ServerTrace & { [PROVIDER]?: TraceProvider };
 
@@ -205,9 +205,9 @@ export function formatTraceparent(context: TraceContext): string {
 // The map is parked on the global under a registered symbol, like
 // `RequestContext`: the server-function handler (its own bundle copy of
 // this module) commits the response a function body read the trace in
-// through `@solidjs/web` (another copy), and both must find ONE record —
+// through `@novajs/web` (another copy), and both must find ONE record —
 // a per-copy map would give the same request two span ids.
-const RECORDS_KEY = Symbol.for("@solidjs/web/trace/records");
+const RECORDS_KEY = Symbol.for("@novajs/web/trace/records");
 
 function records(): WeakMap<object, TraceRecord> {
   const g = globalThis as any;
@@ -362,9 +362,9 @@ export function hasServerTiming(record: TraceRecord): boolean {
  * entries as `<name>;desc="<value>"` when the browser is told (see
  * `TraceRecord`), never duplicating a name the app already wrote; and the
  * server work it recorded as `<name>;dur=<ms>;desc="<desc>"`, each metric a
- * projection of one record (see `TimedWork`): `solid-shell` first, from the
+ * projection of one record (see `TimedWork`): `nova-shell` first, from the
  * render record, then the invocations and boundaries in completion order.
- * Metrics repeat their names by design (one `solid-boundary` per boundary),
+ * Metrics repeat their names by design (one `nova-boundary` per boundary),
  * so they are not name-deduplicated. Must run before the response head
  * commits.
  */
@@ -381,21 +381,21 @@ export function appendTraceServerTiming(headers: Headers, record: TraceRecord): 
     }
   }
   const shell = shellMs(record);
-  if (shell !== undefined) headers.append("Server-Timing", formatMetric("solid-shell", shell));
+  if (shell !== undefined) headers.append("Server-Timing", formatMetric("nova-shell", shell));
   for (const work of record.timing) headers.append("Server-Timing", metricOf(work));
 }
 
 /** The `Server-Timing` metric one recorded piece of server work projects to. */
 function metricOf(work: TimedWork): string {
   if (work.type === "invocation")
-    return formatMetric("solid-invocation", work.event.durationMs, work.event.id);
+    return formatMetric("nova-invocation", work.event.durationMs, work.event.id);
   // Labelled by owner path, the label the client's `fallback` record and
   // the findings carry — ASCII ` > ` on the wire (a header value is a byte
   // string; the adapter renders the artifact's ` › `); the hydration id when
   // the runtime knows no names.
   const boundary = work.event;
   return formatMetric(
-    "solid-boundary",
+    "nova-boundary",
     boundary.durationMs,
     boundary.ownerPath !== undefined ? boundary.ownerPath.join(" > ") : boundary.id
   );
@@ -414,7 +414,7 @@ function formatMetric(name: string, dur: number, desc?: string): string {
  * skipping names `target` already carries — the header is a list, so a
  * stub's trace entries and a response's own metrics (`db;dur=53`) coexist
  * instead of one replacing the other. Names repeated within `value` itself
- * (one `solid-boundary` per boundary) all fold: the skip is against what
+ * (one `nova-boundary` per boundary) all fold: the skip is against what
  * the target had, not what this fold added.
  */
 export function mergeServerTiming(target: Headers, value: string): void {

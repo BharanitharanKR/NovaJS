@@ -1,5 +1,5 @@
-import { createServerReference as createServerReference_1 } from "@solidjs/web/server-functions";
-import { registerServerReference as registerServerReference_1 } from "@solidjs/web/server-functions";
+import { createServerReference as createServerReference_1 } from "@novajs/web/server-functions";
+import { registerServerReference as registerServerReference_1 } from "@novajs/web/server-functions";
 const serverFunction_2 = registerServerReference_1("touch-1db3b5f2", function touch(id: string) {
   db.users.touch(id);
 });

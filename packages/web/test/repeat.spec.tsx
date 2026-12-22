@@ -1,12 +1,12 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 import { describe, expect, test } from "vitest";
-import { createRoot, createSignal, Repeat, flush } from "solid-js";
+import { createRoot, createSignal, Repeat, flush } from "nova-js";
 import { insert, Repeat as WebRepeat } from "../src/index.js";
 
-test("solid-js/web re-exports Repeat", () => {
+test("nova-js/web re-exports Repeat", () => {
   expect(WebRepeat).toBe(Repeat);
 });
 

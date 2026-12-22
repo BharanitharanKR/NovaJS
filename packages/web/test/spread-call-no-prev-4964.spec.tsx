@@ -1,12 +1,12 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 // #4964: `<C {...fn()} />` calls `fn` with no arguments, as written. The
 // compiler used to pass `fn` itself to mergeProps, which memoizes a function
 // source, so after the first run `fn` was called with its previous result.
 import { test, expect } from "vitest";
-import { createSignal, flush } from "solid-js";
+import { createSignal, flush } from "nova-js";
 import { render } from "../src/index.js";
 
 function Child(props: { "data-count"?: number }) {

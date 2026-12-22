@@ -1,8 +1,8 @@
-import { isPending, lazy, Match, Switch } from "solid-js";
+import { isPending, lazy, Match, Switch } from "nova-js";
 import { Link, RouteHOC, useRouter } from "../router";
 import Profile from "./Profile";
 
-// @solidjs/vite-plugin's lazy() module-URL pass keys these against the client
+// @novajs/vite-plugin's lazy() module-URL pass keys these against the client
 // manifest automatically — no hand-written module keys needed.
 const Home = lazy(() => import("./Home"));
 const Settings = lazy(() => import("./Settings"));

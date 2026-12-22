@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  *
  * Faithful port of the #3141 playground program: no manual flush() anywhere,
@@ -7,7 +7,7 @@
  * only. The DOM is sampled on a fine timer into a deduped timeline.
  */
 import { describe, expect, test } from "vitest";
-import { action, createOptimisticStore, createRenderEffect, deep, Loading } from "solid-js";
+import { action, createOptimisticStore, createRenderEffect, deep, Loading } from "nova-js";
 import { render } from "../src/index.js";
 
 const S = 30; // 1 playground second

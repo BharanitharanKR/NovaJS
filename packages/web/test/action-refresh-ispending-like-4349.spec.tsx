@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 // #4349: the Like button — `isPending(likes) ? … : likes()` under a
@@ -12,7 +12,7 @@
 // the button keeps `v41` until `v42` lands. `affects(likes)` declares the
 // reload: `pending`, then `v42`.
 import { expect, test } from "vitest";
-import { Loading, action, affects, createMemo, flush, isPending, refresh } from "solid-js";
+import { Loading, action, affects, createMemo, flush, isPending, refresh } from "nova-js";
 import { render } from "../src/index.js";
 
 const tick = async () => {

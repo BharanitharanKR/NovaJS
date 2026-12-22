@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  *
  * Hydration-id determinism across the HOLD. Two trace-carrying fills
@@ -20,8 +20,8 @@
  * Lazy and resident interleave freely here: the gate re-arms the tier.
  */
 import { afterEach, describe, expect, test, vi } from "vitest";
-import { createSignal, flush } from "solid-js";
-import { hydrate } from "@solidjs/web";
+import { createSignal, flush } from "nova-js";
+import { hydrate } from "@novajs/web";
 import {
   After,
   captureWarnings,

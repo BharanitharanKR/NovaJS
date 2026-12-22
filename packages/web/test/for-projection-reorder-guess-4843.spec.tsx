@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 // #4843: a `<For>` over a projection of a keyed optimistic list kept the old
@@ -7,7 +7,7 @@
 // reversed rows, while the store and the projection read the new order. The
 // signals version is packages/signals/tests/projection-reorder-guess-4843.test.ts.
 import { test, expect } from "vitest";
-import { For, action, createOptimisticStore, createProjection, flush, refresh } from "solid-js";
+import { For, action, createOptimisticStore, createProjection, flush, refresh } from "nova-js";
 import { render } from "../src/index.js";
 
 const settle = async () => {

@@ -9,12 +9,12 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createBuilder, type Plugin } from 'vite';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import solidPlugin from './index.js';
+import novaPlugin from './index.js';
 
 let root: string;
 
 beforeAll(async () => {
-  root = await realpath(await mkdtemp(path.join(tmpdir(), 'solid-client-build-first-')));
+  root = await realpath(await mkdtemp(path.join(tmpdir(), 'nova-client-build-first-')));
   await symlink(
     fileURLToPath(new URL('../node_modules', import.meta.url)),
     path.join(root, 'node_modules'),
@@ -27,7 +27,7 @@ beforeAll(async () => {
   );
   await writeFile(
     path.join(root, 'src/client.tsx'),
-    "import { render } from '@solidjs/web';\nimport Island from './Island';\nrender(() => <Island />, document.body);\n",
+    "import { render } from '@novajs/web';\nimport Island from './Island';\nrender(() => <Island />, document.body);\n",
   );
 });
 
@@ -71,7 +71,7 @@ async function build(sharedInput: boolean) {
       },
     },
     plugins: [
-      solidPlugin({ ssr: true }),
+      novaPlugin({ ssr: true }),
       serverEntry(),
       {
         name: 'record-order',

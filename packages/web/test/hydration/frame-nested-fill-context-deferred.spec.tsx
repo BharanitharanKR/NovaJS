@@ -1,12 +1,12 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  */
 // Context through nested slot fills — client half, deferred hydration. An
 // event inside the nested occurrence mounts the occurrences enclosing it,
 // outermost first: the panel, then the badge in its content — which reads
 // the panel's theme and sees the event that woke it.
 import { afterAll, beforeAll, describe, expect, test } from "vitest";
-import { flush } from "solid-js";
+import { flush } from "nova-js";
 import { setDeferredHydration } from "../../frames/src/client.js";
 import { seen } from "../harness/frame-nested-fill-context.jsx";
 import { bootNestedContext } from "./frame-nested-fill-context-helpers.jsx";

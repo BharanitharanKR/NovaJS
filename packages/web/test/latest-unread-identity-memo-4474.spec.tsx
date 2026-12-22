@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  *
  * #4474 through `Loading` + `insert` (the signals pin is
@@ -33,7 +33,7 @@ import {
   flush,
   isPending,
   latest
-} from "solid-js";
+} from "nova-js";
 import { render } from "../src/index.js";
 
 beforeEach(() => vi.useFakeTimers());

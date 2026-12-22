@@ -2,7 +2,7 @@
 
 Date: 2026-11-05. `next` @ `4fe75321d`. Branch `tembo/optimism-seam-spike-brief`.
 Companion record: `reader-seat-rebuild.md` §8 (the S1 result this brief starts
-from) and the analysis report of the same date ("Solid 2 stores and optimism:
+from) and the analysis report of the same date ("Nova 2 stores and optimism:
 three assessments, the shape to move to, and the rules scan"). Rules live in
 `packages/signals/docs/`; this brief cites them and does not restate them.
 
@@ -113,10 +113,10 @@ ruling, not a spike target: a mismatch there is a finding.
 
 | suite / measure                                   | result                                                                                        |
 | ------------------------------------------------- | --------------------------------------------------------------------------------------------- |
-| `@solidjs/signals` full                           | 481 files, 6,744 passed, 14 expected fail, 2 skipped                                          |
+| `@novajs/signals` full                           | 481 files, 6,744 passed, 14 expected fail, 2 skipped                                          |
 | scalar pin set (275 files)                        | 3,834 passed, 12 expected fail, 7 skipped                                                     |
-| `solid-js`                                        | 55 files, 926 passed                                                                          |
-| `@solidjs/web`                                    | 2,006 passed, 3 expected fail; one failure on the first run that did not reproduce (see §4.1) |
+| `nova-js`                                        | 55 files, 926 passed                                                                          |
+| `@novajs/web`                                    | 2,006 passed, 3 expected fail; one failure on the first run that did not reproduce (see §4.1) |
 | seat shadow, scalar pins                          | 80 mismatch classes; top: Vp1 C→P ×66/×38/×36, V2 C→P ×29, V6 ×28, D6 C→P ×26                 |
 | generator 2k × {3289, 91501, 7}                   | 0 findings; recordings `/tmp/gen-<seed>-2k.json`                                              |
 | generator 50k × 3, pairs E1,E2,E2e,E3,E6,E7,E8,E9 | recording (`/tmp/gen-<seed>-50k.json`)                                                        |
@@ -139,7 +139,7 @@ above base", measured, not "under cap".
 ### 4.1 Environment notes
 
 `dist-artifacts.test.ts` needs `pnpm build` first. The compiled size
-scenarios need the compiler's native build (`pnpm --filter @solidjs/compiler
+scenarios need the compiler's native build (`pnpm --filter @novajs/compiler
 run build`, Rust toolchain). The generator's pairs flag is a comma list of
 `PAIR_DEFS` keys, not `all`. The web suite's single first-run failure did not
 reproduce on the second run; it is treated as flaky until it recurs, and the
@@ -172,7 +172,7 @@ spike's deliverable is §1's answer.
   `_reruns`. Gate: as M2.
 - **M4 — the full gate.** 50k × 3 with every pair against the recordings;
   every differing case replayed on M1, M2, M3 to attribute it; `scripts/size`
-  table from the scratch build; the full signals, web and solid suites. The
+  table from the scratch build; the full signals, web and nova suites. The
   answer is written into this file's §6 with the numbers.
 
 What stops the spike: a floor above base after M2; a final-screen move at
@@ -452,7 +452,7 @@ Stayed, for M2/M3: `LEFT_SHOWN` (the seam's wake for a pass that left a shown la
 ### 13.4 Open
 
 - Size: the two +102 B. M2 removes `LEFT_SHOWN`, `dissolveLane`'s remaining outcomes and `laneRead`'s arms; `truthRead`'s installation (signals.ts `watch`) could move to the lane engine so a bundle with `until` and no lane carries none of truth.ts.
-- The 50k base recordings: seed 3289 recorded on `next` (2.7 h, not 10 min); 91501 and 7 run from the `/workspace/solid-base` worktree (built `next`). The M1 build's 50k differential for 3289 runs against it.
+- The 50k base recordings: seed 3289 recorded on `next` (2.7 h, not 10 min); 91501 and 7 run from the `/workspace/nova-base` worktree (built `next`). The M1 build's 50k differential for 3289 runs against it.
 
 ## 15. M3 — H2 cut, and the rule it meets (2026-11-06)
 

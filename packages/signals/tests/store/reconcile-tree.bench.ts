@@ -1,10 +1,10 @@
 // Tier-1 store-lane bench. Diff/reconcile category — the UIBench lane.
 //
-// UIBench drives Solid entirely through `store` + `reconcile()`: every frame
-// the harness hands the framework a fresh *immutable* state tree, and Solid
+// UIBench drives Nova entirely through `store` + `reconcile()`: every frame
+// the harness hands the framework a fresh *immutable* state tree, and Nova
 // reconciles it into a `createStore` so fine-grained updates fall out of the
 // diff. The rendered `<For>` components just read the already-reconciled
-// store. So UIBench's hot path for Solid is `store/reconcile.ts` — the keyed
+// store. So UIBench's hot path for Nova is `store/reconcile.ts` — the keyed
 // array reorder (map/LIS), node reuse, and `applyState` value walk — NOT
 // `mapArray`/`dom-expressions` (that is the JFB/DOM lane, covered by
 // `packages/web/test/reconcile-permute.bench.tsx`).

@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 // The client's records on `OBSERVE.records` (sentry-integration-plan C4,
@@ -34,14 +34,14 @@
 //    own `bodies` opt-in governs `live.request`.
 //
 // The channel is the core's, reached by its registered symbol (this runtime
-// imports no framework): `OBSERVE.records` from `solid-js` IS what the
+// imports no framework): `OBSERVE.records` from `nova-js` IS what the
 // emitter found.
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { afterEach, describe, expect, test, vi } from "vitest";
-import { OBSERVE, createMemo, createRoot, createSignal, flush } from "solid-js";
-import { attribution, type InteractionEvent, type NavigationEvent } from "solid-js/attribution";
-import type { CallEvent, CallLive, CallRequestEvent, FrameEvent, FrameLive } from "@solidjs/web";
+import { OBSERVE, createMemo, createRoot, createSignal, flush } from "nova-js";
+import { attribution, type InteractionEvent, type NavigationEvent } from "nova-js/attribution";
+import type { CallEvent, CallLive, CallRequestEvent, FrameEvent, FrameLive } from "@novajs/web";
 import {
   GET,
   configureServerFunctionsClient,
@@ -1374,8 +1374,8 @@ describe("the frame record, client side", () => {
 describe("tiers, in the built artifacts", () => {
   // Requires a prior `pnpm build`. The strings that survive minification:
   // the registered names the emitters reach the channel and the engine by.
-  const marker = "@solidjs/signals/observe/records";
-  const engine = "@solidjs/signals/observe/attribution";
+  const marker = "@novajs/signals/observe/records";
+  const engine = "@novajs/signals/observe/attribution";
   const read = (file: string) => readFileSync(resolve(import.meta.dirname, "..", file), "utf8");
 
   test("the emitters fold out of the prod client artifacts and ride the observe and dev ones", () => {
@@ -1404,8 +1404,8 @@ describe("tiers, in the built artifacts", () => {
       "frames/dist/client.dev.js"
     ]) {
       const code = read(file);
-      expect(code, file).not.toContain('"_SOLID_OBSERVE_"');
-      expect(code, file).not.toContain('"_SOLID_DEV_"');
+      expect(code, file).not.toContain('"_NOVA_OBSERVE_"');
+      expect(code, file).not.toContain('"_NOVA_DEV_"');
     }
   });
 

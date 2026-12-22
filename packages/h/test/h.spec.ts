@@ -1,7 +1,7 @@
 import { describe, expect, test, beforeEach } from "vitest";
-import { createSignal, flush, For, onCleanup } from "solid-js";
-import { render } from "@solidjs/web";
-import h from "@solidjs/h";
+import { createSignal, flush, For, onCleanup } from "nova-js";
+import { render } from "@novajs/web";
+import h from "@novajs/h";
 
 let root: HTMLElement;
 
@@ -13,7 +13,7 @@ beforeEach(() => {
   };
 });
 
-describe("@solidjs/h", () => {
+describe("@novajs/h", () => {
   test("renders a static element", () => {
     render(() => h("div", { id: "static" }, "hello"), root);
     expect(root.innerHTML).toBe(`<div id="static">hello</div>`);

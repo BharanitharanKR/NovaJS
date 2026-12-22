@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  *
  * The cross arm: the `dynamicComponent` document hydrated through `dynamic`
  * — the two entry points share one owner shape, so a document either

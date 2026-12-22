@@ -23,13 +23,13 @@ export default [
   {
     input: "src/index.ts",
     output: { file: "dist/h.js", format: "es" },
-    external: ["@solidjs/web"],
+    external: ["@novajs/web"],
     plugins
   },
   {
     input: "jsx-runtime/src/index.ts",
     output: { file: "jsx-runtime/dist/jsx.js", format: "es" },
-    external: ["@solidjs/h"],
+    external: ["@novajs/h"],
     plugins
   }
 ];

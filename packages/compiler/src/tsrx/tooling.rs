@@ -1,7 +1,7 @@
 //! Host-independent TSRX projection for typecheck and editor tooling.
 //!
 //! This backend ends at projected TSX. It intentionally does not
-//! contain host mappings or run Solid's DOM, SSR, or universal transforms.
+//! contain host mappings or run Nova's DOM, SSR, or universal transforms.
 
 use std::{collections::HashMap, path::PathBuf};
 
@@ -24,13 +24,13 @@ use super::{
 use crate::{CompileError, shared::ast_builder::AstBuilder};
 
 const TYPECHECK_HELPERS: [(&str, &str, &str); 7] = [
-    ("For", "solid-js", "__tsrx_For"),
-    ("Show", "solid-js", "__tsrx_Show"),
-    ("Switch", "solid-js", "__tsrx_Switch"),
-    ("Match", "solid-js", "__tsrx_Match"),
-    ("Errored", "solid-js", "__tsrx_Errored"),
-    ("Loading", "solid-js", "__tsrx_Loading"),
-    ("Dynamic", "@solidjs/web", "__tsrx_Dynamic"),
+    ("For", "nova-js", "__tsrx_For"),
+    ("Show", "nova-js", "__tsrx_Show"),
+    ("Switch", "nova-js", "__tsrx_Switch"),
+    ("Match", "nova-js", "__tsrx_Match"),
+    ("Errored", "nova-js", "__tsrx_Errored"),
+    ("Loading", "nova-js", "__tsrx_Loading"),
+    ("Dynamic", "@novajs/web", "__tsrx_Dynamic"),
 ];
 
 /// Options for the unstable host-independent typecheck projection.
@@ -152,7 +152,7 @@ fn inject_typecheck_helpers<'a>(
     };
     renamer.visit_program(program);
 
-    for source in ["@solidjs/web", "solid-js"] {
+    for source in ["@novajs/web", "nova-js"] {
         let helpers = TYPECHECK_HELPERS
             .iter()
             .filter_map(|(name, helper_source, _)| {

@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  *
  * Kobalte-shaped polymorphic component chain — shared fixture.
  *
@@ -19,7 +19,7 @@
  * so the DOM bench, the SSR bench, and the hydration invariants all measure
  * the identical tree, compiled by the respective generate.
  *
- * Fidelity notes (vs kobalte `solid2` branch):
+ * Fidelity notes (vs kobalte `nova2` branch):
  *   - `Polymorphic` uses `dynamic()` rather than the deprecated `<Dynamic>`.
  *     `PolymorphicStatic` is the same component on `dynamic()`'s static path,
  *     deciding per instance from the compiled shape of `as` (#3387); the
@@ -42,8 +42,8 @@ import {
   useContext,
   For,
   type Accessor
-} from "solid-js";
-import { dynamic, type JSX } from "@solidjs/web";
+} from "nova-js";
+import { dynamic, type JSX } from "@novajs/web";
 
 // --- Layer 3: Polymorphic ------------------------------------------------
 

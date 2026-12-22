@@ -1,5 +1,5 @@
-import lazy from "solid-js";
-import * as solid from "solid-js";
+import lazy from "nova-js";
+import * as nova from "nova-js";
 const E = lazy(() => import("./E"));
-const N = solid.lazy(() => import("./N"));
+const N = nova.lazy(() => import("./N"));
 export { E, N };

@@ -5,7 +5,7 @@
 //!
 //! - [`line_column`] is Babel's `loc`: 1-based line, 0-based UTF-16 column.
 //!   The refresh pass prints it into its `location` metadata because the
-//!   `solid-refresh` Babel plugin did.
+//!   `nova-refresh` Babel plugin did.
 //! - [`source_location`] is the `sourceNames` `locations` kind: the same
 //!   line, the column **1-based** — the stack-trace / editor convention, so
 //!   a browser links `http://localhost:5173/src/App.tsx:18:3` to the right

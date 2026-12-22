@@ -1,4 +1,4 @@
-import { For, Loading } from "solid-js";
+import { For, Loading } from "nova-js";
 
 export interface User {
   firstName: string;

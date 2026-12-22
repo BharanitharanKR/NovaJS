@@ -4,8 +4,8 @@ import {
   type RoutePreloadFuncArgs,
   type RouteProps,
   type SearchParams
-} from "@solidjs/router";
-import { For, Show, createMemo } from "solid-js";
+} from "@novajs/router";
+import { For, Show, createMemo } from "nova-js";
 import Story from "~/components/story";
 import * as hn from "~/server/hn";
 import type { StoryTypes } from "~/types";

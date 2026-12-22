@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  *
  * A lone reactive spread whose source is absent (#3297). `<input
@@ -9,8 +9,8 @@
  * value are removed, and the app keeps updating.
  */
 import { describe, expect, test } from "vitest";
-import { render } from "@solidjs/web";
-import { createSignal, flush } from "solid-js";
+import { render } from "@novajs/web";
+import { createSignal, flush } from "nova-js";
 
 describe("lone reactive spread with a nullish source (#3297)", () => {
   test.each([undefined, null])("clearing the source to %s removes its attributes", absent => {

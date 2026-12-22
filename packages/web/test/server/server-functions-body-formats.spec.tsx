@@ -26,10 +26,10 @@ import {
   handleServerFunctionRequest,
   registerServerFunction,
   registerServerReference
-} from "@solidjs/web/server-functions/server";
-import { GET, createServerReference } from "@solidjs/web/server-functions/client";
+} from "@novajs/web/server-functions/server";
+import { GET, createServerReference } from "@novajs/web/server-functions/client";
 
-const RequestContext = Symbol.for("solid.RequestContext");
+const RequestContext = Symbol.for("nova.RequestContext");
 const BODY_FORMAT_HEADER = "X-Server-Function-Format";
 const FILE_FORMAT = "5";
 const BLOB_FORMAT = "4";

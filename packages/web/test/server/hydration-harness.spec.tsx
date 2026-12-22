@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  *
  * Server half of the hydration parity harness (#2801).
  *
@@ -16,7 +16,7 @@
  */
 import { AsyncLocalStorage } from "node:async_hooks";
 import { describe, expect, test } from "vitest";
-import type { RequestEvent, ResponseStub } from "@solidjs/web";
+import type { RequestEvent, ResponseStub } from "@novajs/web";
 import {
   scenarios,
   fallbackHoleFailures,
@@ -49,7 +49,7 @@ import { recordStream, writeArtifact } from "./artifact-recorder.js";
 // show up in the artifact keys and fail parity. Write semantics themselves
 // are covered by test/server/http-components.spec.tsx; scenarios that never
 // call getRequestEvent don't observe the event at all.
-const RequestContext = Symbol.for("solid.RequestContext");
+const RequestContext = Symbol.for("nova.RequestContext");
 const storage = new AsyncLocalStorage<RequestEvent & { response?: ResponseStub }>();
 (globalThis as any)[RequestContext] = storage;
 const makeEvent = () => ({

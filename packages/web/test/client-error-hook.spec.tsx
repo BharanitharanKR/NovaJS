@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  *
  * The client error hook through the web runtime (the Sentry plan's client
@@ -9,7 +9,7 @@
  * root that passes no hook reports to the ambient one.
  */
 import { afterEach, describe, expect, test, vi } from "vitest";
-import { render, Errored } from "@solidjs/web";
+import { render, Errored } from "@novajs/web";
 import {
   configureClientErrors,
   createMemo,
@@ -17,7 +17,7 @@ import {
   flush,
   resetErrorHalt,
   type ClientErrorContext
-} from "solid-js";
+} from "nova-js";
 
 type Call = { error: unknown; context: ClientErrorContext };
 const disposers: Array<() => void> = [];

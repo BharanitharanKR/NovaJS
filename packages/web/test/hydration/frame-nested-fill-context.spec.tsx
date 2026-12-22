@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  */
 // Context through nested slot fills — client half (adoption-time mounting).
 // Hydrates the document test/server/frame-nested-fill-context.spec.tsx
@@ -9,7 +9,7 @@
 // places its content: closing disposes it, opening mounts it afresh under
 // the drawer's theme — the closed drawer's (occluded) badge included.
 import { describe, expect, test } from "vitest";
-import { flush } from "solid-js";
+import { flush } from "nova-js";
 import { seen } from "../harness/frame-nested-fill-context.jsx";
 import { bootNestedContext } from "./frame-nested-fill-context-helpers.jsx";
 

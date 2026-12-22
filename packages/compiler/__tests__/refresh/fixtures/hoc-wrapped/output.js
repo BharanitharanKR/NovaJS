@@ -1,6 +1,6 @@
-import { $$component as _$$component } from "solid-refresh";
-import { $$refresh as _$$refresh } from "solid-refresh";
-import { $$registry as _$$registry } from "solid-refresh";
+import { $$component as _$$component } from "nova-refresh";
+import { $$refresh as _$$refresh } from "nova-refresh";
+import { $$registry as _$$registry } from "nova-refresh";
 import { withStyles, connect } from "./hoc";
 // Unregistered by default: nothing proves these HOC calls produce components
 // — no in-module JSX usage (see call-expr-jsx-evidence) and no `@refresh

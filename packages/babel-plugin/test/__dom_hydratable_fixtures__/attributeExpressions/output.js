@@ -696,7 +696,7 @@ _$effect(
 const template86 = _el$105;
 const style = {
   background: "red",
-  border: "solid black " + count() + "px"
+  border: "nova black " + count() + "px"
 };
 var _el$106 = _$getNextElement(_tmpl$45);
 _$insert(

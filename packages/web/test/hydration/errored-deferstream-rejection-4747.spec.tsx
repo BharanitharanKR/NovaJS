@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  *
  * #4747: a source that rejected on the server inside an `<Errored>` hydrates
@@ -16,8 +16,8 @@ import { readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { afterEach, beforeEach, expect, test } from "vitest";
-import { enableHydration, flush } from "solid-js";
-import { hydrate } from "@solidjs/web";
+import { enableHydration, flush } from "nova-js";
+import { hydrate } from "@novajs/web";
 import { AppDeferred, AppStreamed, env } from "../harness/errored-deferstream-rejection-4747.jsx";
 
 enableHydration();

@@ -1,11 +1,11 @@
 // One non-ASCII character in static template text against an ASCII-only twin (#4328).
 
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  */
 import { bench, describe } from "vitest";
-import { renderToString } from "@solidjs/web";
-import { For } from "solid-js";
+import { renderToString } from "@novajs/web";
+import { For } from "nova-js";
 
 interface Row {
   id: string;

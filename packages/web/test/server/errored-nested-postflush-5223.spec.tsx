@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  *
  * #5223: an `<Errored>` whose content is more than the `<Loading>` that
  * fails, the failure landing after the shell is out. The server has no
@@ -11,7 +11,7 @@
  * `errored-section-loading-postflush-rejection-4287`.
  */
 import { describe, expect, test } from "vitest";
-import { createMemo, Errored, Loading } from "solid-js";
+import { createMemo, Errored, Loading } from "nova-js";
 import { recordStream } from "./artifact-recorder.js";
 
 const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));

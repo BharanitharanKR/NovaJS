@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 /**
@@ -11,7 +11,7 @@
  * boundary first retries, then it stays errored.
  */
 import { expect, test } from "vitest";
-import { createMemo, Errored, Loading, Show, latest } from "solid-js";
+import { createMemo, Errored, Loading, Show, latest } from "nova-js";
 import { render } from "../src/index.js";
 
 const wait = (ms: number) => new Promise(r => setTimeout(r, ms));

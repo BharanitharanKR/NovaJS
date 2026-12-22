@@ -18,17 +18,17 @@
  */
 import { AsyncLocalStorage } from "node:async_hooks";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { redirect, respond } from "@solidjs/web";
+import { redirect, respond } from "@novajs/web";
 import {
   handleServerFunctionRequest,
   registerServerFunction
-} from "@solidjs/web/server-functions/server";
+} from "@novajs/web/server-functions/server";
 import {
   configureServerFunctionsClient,
   createServerReference
-} from "@solidjs/web/server-functions/client";
+} from "@novajs/web/server-functions/client";
 
-const RequestContext = Symbol.for("solid.RequestContext");
+const RequestContext = Symbol.for("nova.RequestContext");
 
 beforeAll(() => {
   (globalThis as any)[RequestContext] = new AsyncLocalStorage();
@@ -318,7 +318,7 @@ describe("server-function transport failures (#3087)", () => {
     registerServerFunction("fail-plain", async (word: string) => word.toUpperCase());
     const restore = connectTransport();
     try {
-      expect(await createServerReference("fail-plain")("solid")).toBe("SOLID");
+      expect(await createServerReference("fail-plain")("nova")).toBe("NOVA");
     } finally {
       restore();
     }

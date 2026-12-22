@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  *
  * solidjs/solid#3609: a primitive created with no owner while `hydrate()` is
@@ -13,8 +13,8 @@
  * the general rule at the facades, for the issue's exact repro.
  */
 import { afterEach, expect, test, vi } from "vitest";
-import { createMemo, createSignal, createStore, flush, runWithOwner } from "solid-js";
-import { hydrate } from "@solidjs/web";
+import { createMemo, createSignal, createStore, flush, runWithOwner } from "nova-js";
+import { hydrate } from "@novajs/web";
 
 function setup() {
   (globalThis as any)._$HY = { events: [], completed: new WeakSet(), r: {}, fe() {} };

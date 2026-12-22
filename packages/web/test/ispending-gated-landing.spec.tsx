@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  *
  * #3041 follow-up: content whose async read is short-circuited while pending
@@ -7,10 +7,10 @@
  * source's value promotion, read the previous committed value under the
  * isPending companion's lane, and was never re-notified — stuck one value
  * behind until the next write. Fixed by recording such readers for gated-sub
- * replay at commit (see pending-gated-landing-replay.test.ts in solid-signals).
+ * replay at commit (see pending-gated-landing-replay.test.ts in nova-signals).
  */
 import { expect, test } from "vitest";
-import { createMemo, createSignal, isPending, Loading, flush } from "solid-js";
+import { createMemo, createSignal, isPending, Loading, flush } from "nova-js";
 import { render } from "../src/index.js";
 
 function deferred<T>() {

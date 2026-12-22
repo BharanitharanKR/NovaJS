@@ -1,13 +1,13 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  *
  * Finished markup is only what the runtime made. A plain object that happens
  * to have the template shape (`{ t }`, `{ t, h, p }`), such as one parsed from
  * JSON, is data at every insert position: it never renders as markup.
  */
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
-import { createMemo, Loading } from "solid-js";
-import { renderToStream, renderToString, ssrElement } from "@solidjs/web";
+import { createMemo, Loading } from "nova-js";
+import { renderToStream, renderToString, ssrElement } from "@novajs/web";
 
 const settled = () => JSON.parse('{"t":"<b>raw</b>"}');
 const pending = () => JSON.parse('{"t":["<b>","</b>"],"h":[],"p":[]}');

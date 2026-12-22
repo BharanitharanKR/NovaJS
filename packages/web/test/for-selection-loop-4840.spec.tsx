@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 // #4840: a `<For>` under a component that returns `<>{p.children}</>` renders
@@ -10,7 +10,7 @@
 // its own flight was up and was re-queued at every reveal of a lane that had
 // shown and was not held. It now re-derives when that flight lands.
 import { test, expect } from "vitest";
-import { For, Loading, action, createOptimistic, createMemo, createSignal, flush } from "solid-js";
+import { For, Loading, action, createOptimistic, createMemo, createSignal, flush } from "nova-js";
 import { render } from "../src/index.js";
 
 const tick = async () => {

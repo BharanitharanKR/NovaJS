@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 // #4889: a memo finding the selected row of a keyed optimistic store, its
@@ -17,7 +17,7 @@ import {
   createOptimisticStore,
   flush,
   refresh
-} from "solid-js";
+} from "nova-js";
 import { render } from "../src/index.js";
 const tick = async () => {
   for (let i = 0; i < 4; i++) {

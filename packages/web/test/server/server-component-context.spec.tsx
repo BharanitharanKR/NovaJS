@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  */
 // The context barrier at server-component render roots. A server component
 // renders inline in the document at t=0 but standalone on every refetch and
@@ -14,8 +14,8 @@
 // re-enter the zone owner captured outside the barrier, so the client's own
 // components keep full app context during document SSR.
 import { describe, expect, test } from "vitest";
-import { renderToStream, Errored, Loading } from "@solidjs/web";
-import { createContext, useContext, createMemo } from "solid-js";
+import { renderToStream, Errored, Loading } from "@novajs/web";
+import { createContext, useContext, createMemo } from "nova-js";
 import { frameTransformDirectResult, ServerComponentPlugin } from "../../frames/src/frame-sink.js";
 
 const wait = (ms: number) => new Promise(r => setTimeout(r, ms));

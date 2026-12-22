@@ -64,7 +64,7 @@ export default defineConfig(({ mode }) => {
     const entry = join(root, DIST_ENTRY[tier]);
     if (!existsSync(entry))
       throw new Error(
-        `@solidjs/signals benchmarks measure the built package, but ${DIST_ENTRY[tier]} is missing. ` +
+        `@novajs/signals benchmarks measure the built package, but ${DIST_ENTRY[tier]} is missing. ` +
           "Run `pnpm build:js` first (or set SIGNALS_BENCH=source to measure the source)."
       );
     // A stale build silently produces numbers for code that is not under
@@ -72,7 +72,7 @@ export default defineConfig(({ mode }) => {
     const newest = newestSource(join(root, "src"));
     if (newest.mtimeMs > statSync(entry).mtimeMs)
       throw new Error(
-        `@solidjs/signals benchmarks measure the built package, but ${DIST_ENTRY[tier]} is older than ` +
+        `@novajs/signals benchmarks measure the built package, but ${DIST_ENTRY[tier]} is older than ` +
           `${relative(root, newest.path)}. Run \`pnpm build:js\` first (or set SIGNALS_BENCH=source).`
       );
     alias = [{ find: /^(?:\.\.\/)+src\/index\.js$/, replacement: entry }];

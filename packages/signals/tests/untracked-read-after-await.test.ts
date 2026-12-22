@@ -184,7 +184,7 @@ describe("UNTRACKED_READ_AFTER_AWAIT (dev)", () => {
     dispose();
   });
 
-  describe("Solid-run callbacks on the continuation's stack", () => {
+  describe("Nova-run callbacks on the continuation's stack", () => {
     it("does not blame an effect callback run by a flush() the continuation called", async () => {
       const stop = captureWarnings();
       const [x] = createSignal(7, { name: "x" });

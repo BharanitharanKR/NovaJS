@@ -1,5 +1,5 @@
 import * as r from "./custom.js";
-import { action, createRoot, createSignal, flush, refresh } from "solid-js";
+import { action, createRoot, createSignal, flush, refresh } from "nova-js";
 
 const tick = async () => {
   for (let i = 0; i < 4; i++) {

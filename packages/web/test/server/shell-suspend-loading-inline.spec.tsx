@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  */
 // A shell suspension above <Errored> (a lazy memo throwing NotReadyError on a
 // request-scoped promise — the router's flash-decode shape) holds the
@@ -8,9 +8,9 @@
 // first must still land in the shell, and nothing above the boundary may
 // re-render on the retry.
 import { describe, expect, test } from "vitest";
-import { renderToStream, dynamic, Errored, Loading } from "@solidjs/web";
-import type { JSX } from "@solidjs/web";
-import { createMemo, NotReadyError } from "solid-js";
+import { renderToStream, dynamic, Errored, Loading } from "@novajs/web";
+import type { JSX } from "@novajs/web";
+import { createMemo, NotReadyError } from "nova-js";
 import { frameTransformDirectResult, ServerComponentPlugin } from "../../frames/src/frame-sink.js";
 
 const delay = (ms: number) => new Promise<void>(r => setTimeout(r, ms));

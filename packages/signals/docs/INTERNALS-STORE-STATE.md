@@ -12,7 +12,7 @@ profile): store mechanism cost is 3.6x its actual diff cost (wrap/init 97ms +
 traps 63ms vs applyState 44ms across the uibench suite); deep-store dbmon tick
 is 4x the identical engine in shallow shape (10.3ms vs 2.5ms); teardown cost is
 graph size, not walk speed (1.1ms vs 0.3ms with right-sized graph). Harnesses:
-`~/Development/octane-dbmon-local` (vs octane/vapor), `~/Development/solid-uibench`
+`~/Development/octane-dbmon-local` (vs octane/vapor), `~/Development/nova-uibench`
 (vs ivi). Targets: octane + ivi (VDOM adversaries), vapor (sibling reference).
 
 Note on what these workloads measure: they are reconcile-only and never
@@ -259,7 +259,7 @@ Creation tax decomposed, with the phase-1 budget per unit:
 
 Side-by-side at three levels; the worktree split makes both dists coexist:
 
-- **Perf**: harnesses gain a `solid-next` fixture (identical app code, deps
+- **Perf**: harnesses gain a `nova-next` fixture (identical app code, deps
   pointed at the worktree build) so every sweep reports shipped vs rewrite in
   one table beside the references (shallow floor, vapor, octane; ivi for
   uibench). Requires moving the dbmon workspace's root pnpm overrides to

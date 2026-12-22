@@ -1,5 +1,5 @@
 /**
- * `solid.sourceNames`: which names as written in source the compilers carry
+ * `nova.sourceNames`: which names as written in source the compilers carry
  * into output for the dev and observe runtimes, and the source locations
  * that ride along with them. This module resolves the user's value to one
  * flag per kind and builds the option objects each compiler receives; the
@@ -11,7 +11,7 @@ import { SourceMap } from 'module';
 /**
  * Which source names are carried into output for the dev and observe
  * runtimes to label the reactive graph with (see
- * `Options.solid.sourceNames`). Each kind defaults to the posture: on for
+ * `Options.nova.sourceNames`). Each kind defaults to the posture: on for
  * dev and `observe`, off for production builds — except `locations`, which
  * defaults on for dev only. `components` and `bindings` are the JSX
  * compiler's `sourceNames` option; `primitives` is the native compiler's
@@ -46,7 +46,7 @@ export interface SourceNamesOptions {
    * (`{ locations: true }`), unlike the names, which `observe` turns on.
    * `sourceNames: true` turns it on with every other kind. Requires a
    * compiler release that accepts the option; on an older
-   * `@solidjs/compiler` the names keep coming without locations (a one-time
+   * `@novajs/compiler` the names keep coming without locations (a one-time
    * warning when it was asked for explicitly).
    */
   locations?: boolean;
@@ -56,7 +56,7 @@ export interface SourceNamesOptions {
 export type ResolvedSourceNames = Required<SourceNamesOptions>;
 
 /**
- * Resolve `solid.sourceNames` to one flag per kind — `components` and
+ * Resolve `nova.sourceNames` to one flag per kind — `components` and
  * `bindings` go to the JSX compiler, `primitives` gates the standalone
  * `transformSourceNames` pass in the transform hook, and `locations`
  * qualifies all of them.
@@ -68,7 +68,7 @@ export type ResolvedSourceNames = Required<SourceNamesOptions>;
  * `locations` is the one kind that does not follow `observe`: an observe
  * build is a production bundle, and a source path inside it is an opt-in.
  *
- * | `solid.sourceNames`     | dev                     | observe (no dev)          | production                 |
+ * | `nova.sourceNames`     | dev                     | observe (no dev)          | production                 |
  * | ----------------------- | ----------------------- | ------------------------- | -------------------------- |
  * | (unset)                 | all on                  | names on, locations off   | all off                    |
  * | `true`                  | all on                  | all on                    | all on                     |
@@ -101,14 +101,14 @@ export function requestedLocations(user: boolean | SourceNamesOptions | undefine
   return user === true || (typeof user === 'object' && user.locations === true);
 }
 
-/** The slice of `@solidjs/compiler` the location probe exercises. */
+/** The slice of `@novajs/compiler` the location probe exercises. */
 export interface LocationProbeCompiler {
   transform(code: string, options?: object | null): unknown;
   transformSourceNames?(code: string, options?: object | null): unknown;
 }
 
 /**
- * Whether the installed `@solidjs/compiler` takes the `locations` kind and
+ * Whether the installed `@novajs/compiler` takes the `locations` kind and
  * the `root` option — on `transform` (`sourceNames.locations`) and on
  * `transformSourceNames` (`locations`), which ship together. The compiler
  * validates its options in JavaScript ahead of the native call and throws
@@ -132,7 +132,7 @@ export function detectLocationSupport(compiler: LocationProbeCompiler): boolean 
 export interface LocationTarget {
   /**
    * The compiler accepts `locations` and `root`. The native compiler is
-   * probed (`detectLocationSupport`); `@solidjs/babel-plugin` ignores keys
+   * probed (`detectLocationSupport`); `@novajs/babel-plugin` ignores keys
    * it does not know, so it always takes them.
    */
   supportsLocations: boolean;
@@ -153,7 +153,7 @@ export interface JsxSourceNamesOptions {
  * always passed and the plugin's table, not the compiler default, decides)
  * and, on a compiler that takes it, `locations` resolved the same way, with
  * `root` whenever a location is going to be written. On an older compiler
- * neither key is present: `@solidjs/compiler` throws on an unknown option.
+ * neither key is present: `@novajs/compiler` throws on an unknown option.
  */
 export function getJsxSourceNamesOptions(
   names: ResolvedSourceNames,

@@ -1,5 +1,5 @@
 // CSS module class names in JSX, in builds. `class={styles.button}` reads a
-// member of an imported object, so Solid's compiler has to treat it as
+// member of an imported object, so Nova's compiler has to treat it as
 // reactive: it emits an effect instead of putting the class in the
 // element's template. A build's class names are fixed, so they are inlined
 // as strings first, read from Vite's own output for the CSS module.
@@ -28,7 +28,7 @@ export function createCssModuleClasses() {
   const kept = new Set<string>();
 
   const plugin: Plugin = {
-    name: 'solid:css-module-classes',
+    name: 'nova:css-module-classes',
     apply: 'build',
     enforce: 'post',
     transform(code, id) {

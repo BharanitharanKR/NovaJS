@@ -1,7 +1,7 @@
 import { clientOnly } from '@solidjs/start';
-import { clientOnly as webClientOnly } from '@solidjs/web';
+import { clientOnly as webClientOnly } from '@novajs/web';
 
-// Wrong source: only named imports from `@solidjs/web` match.
+// Wrong source: only named imports from `@novajs/web` match.
 const A = clientOnly(() => import('./A'));
 
 // Aliased local: the callee must be spelled `clientOnly`.

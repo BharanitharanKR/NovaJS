@@ -1,7 +1,7 @@
 /**
  * `OBSERVE.records` — the one channel every runtime record rides, on either
  * platform: the attribution engine's `"rerun"`, `"hold"`, `"interaction"` and
- * the rest of its timeline, solid-js's `"boundary"`, @solidjs/web's
+ * the rest of its timeline, nova-js's `"boundary"`, @novajs/web's
  * `"invocation"`, `"frame"` and `"call"`. The core owns the container and
  * knows no record type beyond declaring the engine's; the runtimes declare
  * theirs onto it (type-level, `RecordTypes` / `HostRecordTypes`) and emit
@@ -28,7 +28,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { OBSERVE } from "../src/index.js";
 
-const RECORDS = Symbol.for("@solidjs/signals/observe/records");
+const RECORDS = Symbol.for("@novajs/signals/observe/records");
 const records = OBSERVE!.records as unknown as {
   subscribe(type: string, listener: Function, options?: { bodies?: boolean }): () => void;
   observed(type: string, facet?: "bodies"): boolean;

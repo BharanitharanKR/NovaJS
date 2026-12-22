@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 // Lifecycle matrix — mount kind: FRESH CALL-DRIVEN MOUNT (`dynamic()` over a
@@ -9,7 +9,7 @@
 // have their own spec files. See MATRIX.md for the full cell table.
 import { afterEach, describe, expect, test } from "vitest";
 import { vi } from "vitest";
-import { createMemo, createRoot, createSignal, Errored, flush, isPending, Loading } from "solid-js";
+import { createMemo, createRoot, createSignal, Errored, flush, isPending, Loading } from "nova-js";
 import { dynamic } from "../../src/index.js";
 import { installServerComponents } from "../../frames/src/client.js";
 import { createServerReference } from "../../server-functions/src/client.js";
@@ -253,7 +253,7 @@ describe("call-driven/error-record", () => {
   // A frame is one async value outward (frames-rulings 3.3, A0 corollary
   // 4): its `:error` is that value REJECTING. The landing rejects, the
   // mount's content node throws, the nearest client <Errored> shows the
-  // record — never an empty `<solid-frame>` released by the covering
+  // record — never an empty `<nova-frame>` released by the covering
   // <Loading> — and the record stays the frame's diagnostic (`frame.error`).
   // Re-pinned 2026-10-06 (A7) from "the boundary mounts empty".
   test("error/before-html: the landing REJECTS — the client <Errored> shows the record, no empty frame is revealed; frame.error keeps it", async () => {
@@ -275,7 +275,7 @@ describe("call-driven/error-record", () => {
     // No content ever streamed, and nothing was invented at the position:
     // the <Errored> shows the error, the boundary element is not on screen.
     expect(m.error()).toBe("boom");
-    expect(m.div.querySelector("solid-frame")).toBeNull();
+    expect(m.div.querySelector("nova-frame")).toBeNull();
     // The covering Loading is not stuck on its fallback.
     expect(m.div.textContent).not.toContain("shell-fallback");
 
@@ -518,7 +518,7 @@ describe("call-driven/fragment-reveal-gating", () => {
       html: '<section>frag-a<template id="pl-b"><span>loading-b</span></template><!--pl-b--></section>'
     });
     const frame: any = host.get("matrix/lc/nested");
-    const el = m.div.querySelector("solid-frame")!;
+    const el = m.div.querySelector("nova-frame")!;
     el.addEventListener("frame:applied", (e: any) => reveals.push(e.detail.reason));
     held.send({ type: "reveal", id: "srv", version: 1, keys: ["a"], waitForStyles: false });
     await pump(1);
@@ -634,7 +634,7 @@ describe("call-driven/shell-gate", () => {
   // Closed gap: a fresh call-driven mount now gates on the frame's first
   // apply — the covering <Loading> holds from response HEAD (when the call
   // resolves and the mount exists) until the first html record applies,
-  // instead of releasing over an empty <solid-frame> (the empty-frame flash).
+  // instead of releasing over an empty <nova-frame> (the empty-frame flash).
   // Only call-driven mounts gate (the transport rotates the address's data
   // table before the binding resolves); placeholder mounts with no call in
   // flight still render their empty frame immediately.
@@ -686,7 +686,7 @@ describe("call-driven/shell-gate", () => {
     // The wait is over, the stream said so — with an error.
     expect(m.div.textContent).not.toContain("shell-fallback");
     expect(m.error()).toBe("boom");
-    expect(m.div.querySelector("solid-frame")).toBeNull();
+    expect(m.div.querySelector("nova-frame")).toBeNull();
     expect((host.get("matrix/lc/shell-err") as any).error).toEqual({ message: "boom" });
 
     m.cleanup();

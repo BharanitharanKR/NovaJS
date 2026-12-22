@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 import { expect, test } from "vitest";
@@ -15,8 +15,8 @@ import {
   createSignal,
   flush,
   refresh
-} from "solid-js";
-import { render } from "@solidjs/web";
+} from "nova-js";
+import { render } from "@novajs/web";
 
 process.on("unhandledRejection", () => {});
 

@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  */
 // Server findings on `OBSERVE.diagnostics` (server-dev-build-plan P1/P2, RFC
 // 08 server section). Two kinds of site, two gates:
@@ -12,7 +12,7 @@
 //   descriptor, a non-head tag, an unrecognized insert value. Emitted AND
 //   reported once on the console.
 //
-// This suite imports source (`"_SOLID_DEV_"`/`"_SOLID_OBSERVE_"` are the
+// This suite imports source (`"_NOVA_DEV_"`/`"_NOVA_OBSERVE_"` are the
 // unreplaced truthy literals, i.e. the dev tier); the artifact tests at the
 // end pin the observe tier's shape on the built `server.observe.js` files.
 //
@@ -35,10 +35,10 @@ import {
   renderToStream,
   renderToString,
   useHead
-} from "@solidjs/web";
-import { OBSERVE, createMemo, lazy, NotReadyError, type DiagnosticEvent } from "solid-js";
-import { sharedConfig } from "solid-js/internal";
-import type { JSX } from "@solidjs/web";
+} from "@novajs/web";
+import { OBSERVE, createMemo, lazy, NotReadyError, type DiagnosticEvent } from "nova-js";
+import { sharedConfig } from "nova-js/internal";
+import type { JSX } from "@novajs/web";
 
 function delay(ms: number) {
   return new Promise(r => setTimeout(r, ms));
@@ -502,8 +502,8 @@ describe("the observe tier, in the built artifacts", () => {
     expect(error).toHaveBeenCalledTimes(1);
     expect(String(error.mock.calls[0][0])).toContain("[LATE_HEADER_WRITE]");
     // …and the observe tier adds the structured record, on the one channel
-    // the test's own `solid-js` import sees (the artifact reaches it through
-    // `solid-js`, one instance).
+    // the test's own `nova-js` import sees (the artifact reaches it through
+    // `nova-js`, one instance).
     const [finding, ...rest] = byCode("LATE_HEADER_WRITE");
     expect(rest).toHaveLength(0);
     expect(finding.data).toEqual({ method: "set", name: "x-late" });

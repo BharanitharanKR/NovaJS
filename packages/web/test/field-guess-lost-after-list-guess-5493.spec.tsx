@@ -1,10 +1,10 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 import { test, expect } from "vitest";
-import { For, action, createOptimisticStore, createSignal, flush } from "solid-js";
-import { render } from "@solidjs/web";
+import { For, action, createOptimisticStore, createSignal, flush } from "nova-js";
+import { render } from "@novajs/web";
 
 type Card = { id: number; title: string };
 const tick = async () => {

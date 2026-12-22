@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  *
  * The wire's unit is the flush: the records the producer writes in one
  * synchronous run leave as ONE `{ id, version, r }` message per frame
@@ -10,8 +10,8 @@
  * one, so every write still lands, in order.
  */
 import { describe, expect, it } from "vitest";
-import { createMemo } from "solid-js";
-import { Loading, useHead } from "@solidjs/web";
+import { createMemo } from "nova-js";
+import { Loading, useHead } from "@novajs/web";
 import { createFrameSink, renderServerComponent } from "../../frames/src/frame-sink.js";
 import { writes } from "./wire.js";
 

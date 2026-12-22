@@ -1,14 +1,14 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  *
  * Trace context (src/trace.ts): the W3C `traceparent` half of the HTTP
  * exchange — derived once per request, exposed through `getTraceContext()`,
  * emitted as `Server-Timing` entries at head commit and as `<meta>` tags in
  * the shell — and the observe-tier provider slot `OBSERVE.server.trace`.
  *
- * `@solidjs/web` here is the SOURCE server entry (observe tier: the
- * `"_SOLID_OBSERVE_"` literal is truthy unreplaced), so the provider path is
- * live. `@solidjs/web/server-functions/server` is the PROD artifact — its
+ * `@novajs/web` here is the SOURCE server entry (observe tier: the
+ * `"_NOVA_OBSERVE_"` literal is truthy unreplaced), so the provider path is
+ * live. `@novajs/web/server-functions/server` is the PROD artifact — its
  * commit seam proves the W3C half ships in every tier — and `dist/server.js`
  * is loaded directly for the prod `getTraceContext()`.
  */
@@ -29,9 +29,9 @@ import {
   renderToStream,
   renderToString,
   useHead
-} from "@solidjs/web";
-import { createMemo } from "solid-js";
-import type { RecordListener } from "solid-js";
+} from "@novajs/web";
+import { createMemo } from "nova-js";
+import type { RecordListener } from "nova-js";
 import type {
   RenderEvent,
   RenderLive,
@@ -39,9 +39,9 @@ import type {
   ResponseStub,
   TraceContext,
   TraceProvider
-} from "@solidjs/web";
+} from "@novajs/web";
 // Server-only integration seam with no client mock; the same module the
-// `@solidjs/web` alias resolves through (index.server.ts re-exports it).
+// `@novajs/web` alias resolves through (index.server.ts re-exports it).
 import { commitResponseStub } from "../../src/server.js";
 import {
   GET as serverGET,
@@ -49,21 +49,21 @@ import {
   handleServerFunctionRequest,
   registerServerFunction,
   registerServerReference
-} from "@solidjs/web/server-functions/server";
-import { OBSERVE } from "solid-js";
+} from "@novajs/web/server-functions/server";
+import { OBSERVE } from "nova-js";
 
 type HttpEvent = RequestEvent & { response: ResponseStub };
 
-const RequestContext = Symbol.for("solid.RequestContext");
+const RequestContext = Symbol.for("nova.RequestContext");
 let storage: AsyncLocalStorage<HttpEvent>;
 
 const webRoot = resolve(import.meta.dirname, "../..");
-let prod: typeof import("@solidjs/web");
-// The OBSERVE-tier artifacts (`_SOLID_DEV_` false), for the timing metrics'
+let prod: typeof import("@novajs/web");
+// The OBSERVE-tier artifacts (`_NOVA_DEV_` false), for the timing metrics'
 // gate: the source this suite runs as is the dev tier, which carries them
 // always.
-let observeWeb: typeof import("@solidjs/web");
-let observeFns: typeof import("@solidjs/web/server-functions/server");
+let observeWeb: typeof import("@novajs/web");
+let observeFns: typeof import("@novajs/web/server-functions/server");
 
 beforeAll(async () => {
   storage = new AsyncLocalStorage();
@@ -131,24 +131,24 @@ function serverTimingEntries(headers: Headers): string[] {
 }
 
 // The TRACE's entries on the stub's `Server-Timing`, as `name -> full
-// entry` — the runtime's timing metrics (`solid-*`, the dev tier this
+// entry` — the runtime's timing metrics (`nova-*`, the dev tier this
 // suite runs as always carries them; see "the request's timed work" below)
 // are set aside so these tests read the trace half alone.
 function serverTiming(headers: Headers): Map<string, string> {
   const out = new Map<string, string>();
   for (const entry of serverTimingEntries(headers)) {
     const name = entry.split(";")[0].trim();
-    if (!name.startsWith("solid-")) out.set(name, entry);
+    if (!name.startsWith("nova-")) out.set(name, entry);
   }
   return out;
 }
 
-/** The runtime's timing metrics (`solid-*`), in list order, as `{ name, dur, desc }`. */
+/** The runtime's timing metrics (`nova-*`), in list order, as `{ name, dur, desc }`. */
 function timingMetrics(headers: Headers): { name: string; dur: number; desc?: string }[] {
   const out: { name: string; dur: number; desc?: string }[] = [];
   for (const entry of serverTimingEntries(headers)) {
     const [name, ...params] = entry.split(";").map(s => s.trim());
-    if (!name.startsWith("solid-")) continue;
+    if (!name.startsWith("nova-")) continue;
     const metric: { name: string; dur: number; desc?: string } = { name, dur: NaN };
     for (const param of params) {
       if (param.startsWith("dur=")) metric.dur = Number(param.slice(4));
@@ -271,10 +271,10 @@ describe("getTraceContext: derivation", () => {
 
 describe("tiers, in the built artifacts", () => {
   // The provider slot lives on `OBSERVE.server` under a registered symbol
-  // solid-js's server entry owns (one slot across every bundle copy); the web
+  // nova-js's server entry owns (one slot across every bundle copy); the web
   // runtime reaches it by the same name, which is the string that marks the
   // module.
-  const PROVIDER_MARK = "solid-js/observe/server/provider";
+  const PROVIDER_MARK = "nova-js/observe/server/provider";
   test.each(["dist", "server-functions/dist"])(
     "%s: the W3C half ships in prod; the provider slot only in observe/dev",
     dir => {
@@ -287,7 +287,7 @@ describe("tiers, in the built artifacts", () => {
     }
   );
   // The frames server artifacts carry no copy of the runtime at all: the SSR
-  // pipeline (trace derivation included) is external, `@solidjs/web`, whose
+  // pipeline (trace derivation included) is external, `@novajs/web`, whose
   // tier the same export condition selects (#3641). A `traceparent` here
   // would mean the runtime got bundled again.
   test.each(["server.js", "server.observe.js", "server.dev.js"])(
@@ -296,7 +296,7 @@ describe("tiers, in the built artifacts", () => {
       const source = readFileSync(resolve(webRoot, "frames/dist", name), "utf8");
       expect(source).not.toContain("traceparent");
       expect(source).not.toContain(PROVIDER_MARK);
-      expect(source).toMatch(/^import .* from ["']@solidjs\/web["'];?$/m);
+      expect(source).toMatch(/^import .* from ["']@novajs\/web["'];?$/m);
     }
   );
 });
@@ -955,10 +955,10 @@ describe("<meta> tags in the shell", () => {
 // The request's timed server work as `Server-Timing` metrics — each a
 // PROJECTION of a record on `OBSERVE.records` (`appendTraceServerTiming` in
 // trace.ts reads the record objects; painted by
-// `@solidjs/web/performance-tracks` under the matching client span):
-// `solid-shell` from the `"render"` record's `shellMs` and a
-// `solid-boundary` from each `"boundary"` record the shell waited on, on
-// the document; `solid-invocation` from the `"invocation"` record on a
+// `@novajs/web/performance-tracks` under the matching client span):
+// `nova-shell` from the `"render"` record's `shellMs` and a
+// `nova-boundary` from each `"boundary"` record the shell waited on, on
+// the document; `nova-invocation` from the `"invocation"` record on a
 // server-function response. One gate per metric, the record's own: the dev
 // tier carries them always; an observe build only while a listener is on
 // the record the metric is projected from, so an app with no observer sees
@@ -1001,7 +1001,7 @@ describe("Server-Timing: the request's timed work", () => {
    * the sink, which is what `createSSRResponse`'s promise waits for.
    */
   async function respond(
-    web: typeof import("@solidjs/web"),
+    web: typeof import("@novajs/web"),
     evt: HttpEvent,
     page: () => any
   ): Promise<Headers> {
@@ -1010,7 +1010,7 @@ describe("Server-Timing: the request's timed work", () => {
     return response.headers;
   }
 
-  test("the document: solid-shell first, then each boundary the shell waited on, by owner path", async () => {
+  test("the document: nova-shell first, then each boundary the shell waited on, by owner path", async () => {
     function Page() {
       return (
         <Doc>
@@ -1028,7 +1028,7 @@ describe("Server-Timing: the request's timed work", () => {
       <Page />
     ));
     const metrics = timingMetrics(headers);
-    expect(metrics.map(m => m.name)).toEqual(["solid-shell", "solid-boundary"]);
+    expect(metrics.map(m => m.name)).toEqual(["nova-shell", "nova-boundary"]);
     const [shell, boundary] = metrics;
     // The shell spans the wait it made; the streamed boundary settled after
     // the head left and is not on it.
@@ -1057,10 +1057,10 @@ describe("Server-Timing: the request's timed work", () => {
     const evt = event();
     const html = inScope(evt, () => renderToString(() => <Page />));
     const response = createSSRResponse(html, evt);
-    expect(timingMetrics(response.headers).map(m => m.name)).toEqual(["solid-shell"]);
+    expect(timingMetrics(response.headers).map(m => m.name)).toEqual(["nova-shell"]);
   });
 
-  test("a server-function response: solid-invocation with the function id, on the observe tier only while observed", async () => {
+  test("a server-function response: nova-invocation with the function id, on the observe tier only while observed", async () => {
     observeFns.registerServerFunction("timing#work", async () => {
       await delay(10);
       return "done";
@@ -1090,7 +1090,7 @@ describe("Server-Timing: the request's timed work", () => {
     expect(observed.status).toBe(200);
     const metrics = timingMetrics(observed.headers);
     expect(metrics).toHaveLength(1);
-    expect(metrics[0]).toMatchObject({ name: "solid-invocation", desc: "timing#work" });
+    expect(metrics[0]).toMatchObject({ name: "nova-invocation", desc: "timing#work" });
     expect(metrics[0].dur).toBeGreaterThanOrEqual(9);
     expect(serverTiming(observed.headers).size).toBe(0);
   });
@@ -1109,27 +1109,27 @@ describe("Server-Timing: the request's timed work", () => {
     const quiet = await respond(observeWeb, event(), () => <Page />);
     expect(quiet.has("server-timing")).toBe(false);
 
-    // A boundary listener gates `solid-boundary` alone: the shell is the
+    // A boundary listener gates `nova-boundary` alone: the shell is the
     // `"render"` record's, which nobody asked for.
     const offBoundary = OBSERVE!.records.subscribe("boundary", () => {});
     const boundaryOnly = await respond(observeWeb, event(), () => <Page />);
-    expect(timingMetrics(boundaryOnly).map(m => m.name)).toEqual(["solid-boundary"]);
+    expect(timingMetrics(boundaryOnly).map(m => m.name)).toEqual(["nova-boundary"]);
     offBoundary();
 
-    // A render listener gates `solid-shell` alone.
+    // A render listener gates `nova-shell` alone.
     listen("render");
     const renderOnly = await respond(observeWeb, event(), () => <Page />);
-    expect(timingMetrics(renderOnly).map(m => m.name)).toEqual(["solid-shell"]);
+    expect(timingMetrics(renderOnly).map(m => m.name)).toEqual(["nova-shell"]);
 
     // Both: the shell first, then the boundary it waited on — the dev
     // tier's list.
     listen("boundary");
     const both = await respond(observeWeb, event(), () => <Page />);
-    expect(timingMetrics(both).map(m => m.name)).toEqual(["solid-shell", "solid-boundary"]);
+    expect(timingMetrics(both).map(m => m.name)).toEqual(["nova-shell", "nova-boundary"]);
   });
 
   // The `"render"` record — the document render on `OBSERVE.records` — and
-  // its `solid-shell` projection: the header reads the record's `shellMs`,
+  // its `nova-shell` projection: the header reads the record's `shellMs`,
   // so the two agree by construction.
   describe('the "render" record', () => {
     const rendered: [RenderEvent, RenderLive][] = [];
@@ -1156,7 +1156,7 @@ describe("Server-Timing: the request's timed work", () => {
       // The head is committed at the shell; the record settles when the
       // stream completes — after the late boundary.
       const [shell] = timingMetrics(response.headers);
-      expect(shell.name).toBe("solid-shell");
+      expect(shell.name).toBe("nova-shell");
       expect(rendered).toHaveLength(0);
       await response.text();
       expect(rendered).toHaveLength(1);
@@ -1172,7 +1172,7 @@ describe("Server-Timing: the request's timed work", () => {
       // The boundary the shell waited on; the streamed one is not the
       // shell's cost (its own record says `streamed: true`).
       expect(record.boundaries).toBe(1);
-      // The header's `solid-shell` IS the record's `shellMs`, to the tenth
+      // The header's `nova-shell` IS the record's `shellMs`, to the tenth
       // the wire carries.
       expect(shell.dur).toBe(Math.round(record.shellMs! * 10) / 10);
       // Live: the request and the trace the render ran under.
@@ -1196,7 +1196,7 @@ describe("Server-Timing: the request's timed work", () => {
       expect(live.event).toBe(evt);
       const [shell] = timingMetrics(response.headers);
       expect(shell).toMatchObject({
-        name: "solid-shell",
+        name: "nova-shell",
         dur: Math.round(record.shellMs! * 10) / 10
       });
     });
@@ -1264,14 +1264,14 @@ describe("Server-Timing: the request's timed work", () => {
     // Two boundaries' worth of metrics on the stub, the app's metric on the
     // response: the fold keeps every one (the by-name skip is against what
     // the response had, not what the fold added).
-    evt.response.headers.append("Server-Timing", 'solid-boundary;dur=5;desc="<A>"');
-    evt.response.headers.append("Server-Timing", 'solid-boundary;dur=7;desc="<B>"');
+    evt.response.headers.append("Server-Timing", 'nova-boundary;dur=5;desc="<A>"');
+    evt.response.headers.append("Server-Timing", 'nova-boundary;dur=7;desc="<B>"');
     const out = inScope(evt, () =>
       commitEventResponse(new Response("ok", { headers: { "Server-Timing": "db;dur=53" } }), evt)
     );
     const entries = serverTimingEntries(out.headers);
     expect(entries).toContain("db;dur=53");
-    expect(entries.filter(e => e.startsWith("solid-boundary"))).toHaveLength(2);
+    expect(entries.filter(e => e.startsWith("nova-boundary"))).toHaveLength(2);
   });
 
   test("dur is rounded to a tenth; desc is quoted", () => {
@@ -1279,6 +1279,6 @@ describe("Server-Timing: the request's timed work", () => {
     const html = inScope(evt, () => renderToString(() => <Doc />));
     const response = createSSRResponse(html, evt);
     const [shell] = serverTimingEntries(response.headers);
-    expect(shell).toMatch(/^solid-shell;dur=\d+(\.\d)?$/);
+    expect(shell).toMatch(/^nova-shell;dur=\d+(\.\d)?$/);
   });
 });

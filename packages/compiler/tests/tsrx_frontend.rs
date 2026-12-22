@@ -14,7 +14,7 @@
 use std::path::{Path, PathBuf};
 
 use oxc_sourcemap::SourceMap;
-use solidjs_compiler::{CompileErrorKind, CompileOptions, Generate, Syntax, compile};
+use novajs_compiler::{CompileErrorKind, CompileOptions, Generate, Syntax, compile};
 
 #[test]
 fn setup_without_semicolon_before_markup() {
@@ -178,7 +178,7 @@ fn line_column(source: &str, byte_offset: usize) -> (u32, u32) {
 }
 
 fn assert_maps_to(
-    output: &solidjs_compiler::CompileOutput,
+    output: &novajs_compiler::CompileOutput,
     generated_needle: &str,
     generated_relative_offset: usize,
     authored_source: &str,
@@ -268,7 +268,7 @@ fn compiles_the_universal_fixture_corpus() {
 }
 
 #[test]
-fn rejects_authored_lazy_destructuring_for_the_solid_target() {
+fn rejects_authored_lazy_destructuring_for_the_nova_target() {
     for source in [
         "export function C(source) @{ const &{ value } = source; <p>{value}</p> }",
         "export function C(source) @{ let &[value] = source; <p>{value}</p> }",
@@ -288,7 +288,7 @@ fn rejects_authored_lazy_destructuring_for_the_solid_target() {
         assert!(
             error
                 .message()
-                .contains("Solid's TSRX frontend does not support authored lazy destructuring"),
+                .contains("Nova's TSRX frontend does not support authored lazy destructuring"),
             "{source}: {error}"
         );
     }

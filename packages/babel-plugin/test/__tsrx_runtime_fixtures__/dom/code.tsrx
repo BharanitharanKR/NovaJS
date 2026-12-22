@@ -1,5 +1,5 @@
-import { createSignal, flush } from "solid-js";
-import { render } from "@solidjs/web";
+import { createSignal, flush } from "nova-js";
+import { render } from "@novajs/web";
 
 const [rows, setRows] = createSignal([
   { id: 1, label: "one" },

@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  *
  * Follow-up to #3041: user reports latest()/content still "one value behind
@@ -8,7 +8,7 @@
  * latest(() => query()).
  */
 import { expect, test } from "vitest";
-import { createMemo, createSignal, isPending, latest, Loading, flush } from "solid-js";
+import { createMemo, createSignal, isPending, latest, Loading, flush } from "nova-js";
 import { render } from "../src/index.js";
 
 function deferred<T>() {

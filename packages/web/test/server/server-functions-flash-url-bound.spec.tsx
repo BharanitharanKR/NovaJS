@@ -37,18 +37,18 @@ import {
   encodeFlashCookie,
   handleServerFunctionRequest,
   registerServerFunction
-} from "@solidjs/web/server-functions/server";
+} from "@novajs/web/server-functions/server";
 
-const RequestContext = Symbol.for("solid.RequestContext");
+const RequestContext = Symbol.for("nova.RequestContext");
 
 beforeAll(() => {
   (globalThis as any)[RequestContext] = new AsyncLocalStorage();
-  (globalThis as any).__SOLID_SECRET__ = "flash-url-bound-spec-key";
+  (globalThis as any).__NOVA_SECRET__ = "flash-url-bound-spec-key";
 });
 
 afterAll(() => {
   delete (globalThis as any)[RequestContext];
-  delete (globalThis as any).__SOLID_SECRET__;
+  delete (globalThis as any).__NOVA_SECRET__;
 });
 
 /** RFC 6265bis §5.6: what the browser measures is the name=value pair. */

@@ -6,7 +6,7 @@ import { createServer, type ViteDevServer } from 'vite';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { serverFunctions } from './index.js';
 
-const MANIFEST_ID = 'virtual:solid-server-function-manifest';
+const MANIFEST_ID = 'virtual:nova-server-function-manifest';
 
 // A host can own the server side under its own environment name (Void's
 // `void_worker`, a Cloudflare worker) and import the manifest there. A server
@@ -22,7 +22,7 @@ describe('server function manifest in a host-named server environment', () => {
   }
 
   beforeAll(async () => {
-    root = await realpath(await mkdtemp(path.join(tmpdir(), 'solid-vite-plugin-env-')));
+    root = await realpath(await mkdtemp(path.join(tmpdir(), 'nova-vite-plugin-env-')));
     await symlink(
       fileURLToPath(new URL('../../node_modules', import.meta.url)),
       path.join(root, 'node_modules'),

@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  *
  * `renderToString` releases its reactive graph before it returns (#3385).
  * The root used to be disposed via `setTimeout`, so every render in a
@@ -19,13 +19,13 @@ import {
   httpHeader,
   httpStatus,
   renderToString
-} from "@solidjs/web";
-import type { RequestEvent, ResponseStub } from "@solidjs/web";
-import { onCleanup } from "solid-js";
+} from "@novajs/web";
+import type { RequestEvent, ResponseStub } from "@novajs/web";
+import { onCleanup } from "nova-js";
 
 type HttpEvent = RequestEvent & { response: ResponseStub };
 
-const RequestContext = Symbol.for("solid.RequestContext");
+const RequestContext = Symbol.for("nova.RequestContext");
 let storage: AsyncLocalStorage<HttpEvent>;
 
 beforeAll(() => {

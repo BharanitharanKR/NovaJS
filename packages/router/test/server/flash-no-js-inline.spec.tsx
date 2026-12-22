@@ -2,17 +2,17 @@
 // browser has no runtime to swap out-of-order <template> chunks in, so the
 // flash outcome must render inline in the shell — the decode (WebCrypto,
 // async) holds the shell instead of suspending the route under a fallback.
-import { For, Loading, createMemo } from "solid-js";
-import { createRequestEvent, renderToStream } from "@solidjs/web";
-import { provideRequestEvent } from "@solidjs/web/storage";
-import { decodeFlashCookie, encodeFlashCookie } from "@solidjs/web/server-functions/server";
+import { For, Loading, createMemo } from "nova-js";
+import { createRequestEvent, renderToStream } from "@novajs/web";
+import { provideRequestEvent } from "@novajs/web/storage";
+import { decodeFlashCookie, encodeFlashCookie } from "@novajs/web/server-functions/server";
 import { formAction, useSubmissions } from "../../src/data/action.js";
 import { provideFlashDecoder } from "../../src/routing.js";
 import { createRouter, query } from "../../src/index.js";
 
 const getTodos = query(async () => ["first"], "todos-inline");
 
-(globalThis as any).__SOLID_SECRET__ = "flash-no-js-inline-spec-secret";
+(globalThis as any).__NOVA_SECRET__ = "flash-no-js-inline-spec-secret";
 
 const save = formAction(
   Object.assign(

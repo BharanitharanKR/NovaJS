@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  *
  * Frame-face marking off the live address: a frame's live-hole markers are
  * read only by ops in the same response, so a hole that resolved from final
@@ -8,7 +8,7 @@
  * have-list.
  */
 import { describe, expect, it } from "vitest";
-import { createMemo } from "solid-js";
+import { createMemo } from "nova-js";
 import { renderServerComponent } from "../../frames/src/frame-sink.js";
 import { content, record, records, values } from "./wire.js";
 

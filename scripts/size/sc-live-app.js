@@ -5,7 +5,7 @@
 // stores: the store engine on this page, if any, is the frames client's
 // container-trace materializer, which is exactly what this scenario keeps
 // honest.
-import { hydrate, Show, For, Loading, Errored } from "@solidjs/web";
+import { hydrate, Show, For, Loading, Errored } from "@novajs/web";
 import {
   createSignal,
   createMemo,
@@ -14,9 +14,9 @@ import {
   latest,
   lazy,
   dynamicComponent
-} from "solid-js";
-import { installServerComponents } from "@solidjs/web/frames";
-import { createServerReference, live, GET } from "@solidjs/web/server-functions/client";
+} from "nova-js";
+import { installServerComponents } from "@novajs/web/frames";
+import { createServerReference, live, GET } from "@novajs/web/server-functions/client";
 
 installServerComponents();
 const getStory = live(GET(createServerReference("story", "getStory")));

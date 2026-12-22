@@ -32,35 +32,35 @@ function checkError(error) {
   // identifier when running in node vs browser).  SO we silence them by not
   // re-throwing them here as we don't want to fail the test in those cases,
   // because we're testing only that ESM exports are set up correctly.
-  // Importing `solid-js/h` will fail in node even if modules are resolved
+  // Importing `nova-js/h` will fail in node even if modules are resolved
   // properly, for example.
 }
 
 const specifiers = [
-  "solid-js",
-  "solid-js/attribution",
+  "nova-js",
+  "nova-js/attribution",
 
-  "@solidjs/signals",
-  "@solidjs/signals/attribution",
-  "@solidjs/web",
-  "@solidjs/web/jsx-runtime",
-  "@solidjs/web/jsx-dev-runtime",
-  "@solidjs/web/storage",
-  "@solidjs/web/serialization",
-  "@solidjs/web/serialization/decode",
-  "@solidjs/web/server-functions",
-  "@solidjs/web/server-functions/server",
-  "@solidjs/web/server-functions/client",
-  "@solidjs/web/server-functions/rich-args",
-  "@solidjs/web/frames",
-  "@solidjs/web/frames/server",
-  "@solidjs/web/frames/client",
+  "@novajs/signals",
+  "@novajs/signals/attribution",
+  "@novajs/web",
+  "@novajs/web/jsx-runtime",
+  "@novajs/web/jsx-dev-runtime",
+  "@novajs/web/storage",
+  "@novajs/web/serialization",
+  "@novajs/web/serialization/decode",
+  "@novajs/web/server-functions",
+  "@novajs/web/server-functions/server",
+  "@novajs/web/server-functions/client",
+  "@novajs/web/server-functions/rich-args",
+  "@novajs/web/frames",
+  "@novajs/web/frames/server",
+  "@novajs/web/frames/client",
 
-  "@solidjs/h",
-  "@solidjs/h/jsx-runtime",
-  "@solidjs/h/jsx-dev-runtime",
-  "@solidjs/html",
-  "@solidjs/universal"
+  "@novajs/h",
+  "@novajs/h/jsx-runtime",
+  "@novajs/h/jsx-dev-runtime",
+  "@novajs/html",
+  "@novajs/universal"
 ];
 
 // The same entries through a CommonJS `require()`: there is no `require`

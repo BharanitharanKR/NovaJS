@@ -1,7 +1,7 @@
 import { describe, expect, test, beforeEach } from "vitest";
-import { createRoot, createSignal, flush, For } from "solid-js";
-import { render, registerElementClaim } from "@solidjs/web";
-import html from "@solidjs/html";
+import { createRoot, createSignal, flush, For } from "nova-js";
+import { render, registerElementClaim } from "@novajs/web";
+import html from "@novajs/html";
 
 let root: HTMLElement;
 
@@ -17,19 +17,19 @@ function firstNode(result: ReturnType<typeof html>): Node {
   return Array.isArray(result) ? result[0] : result;
 }
 
-describe("@solidjs/html", () => {
+describe("@novajs/html", () => {
   test("renders a static template", () => {
     render(() => html`<div id="static">hello</div>`, root);
     expect(root.innerHTML).toBe(`<div id="static">hello</div>`);
   });
 
   test("dynamic attribute and text update on flush", () => {
-    const [name, setName] = createSignal("solid");
+    const [name, setName] = createSignal("nova");
     render(() => html`<span data-name=${() => name()}>${() => name()}</span>`, root);
 
     const span = root.querySelector("span")!;
-    expect(span.getAttribute("data-name")).toBe("solid");
-    expect(span.textContent).toBe("solid");
+    expect(span.getAttribute("data-name")).toBe("nova");
+    expect(span.textContent).toBe("nova");
 
     setName("html");
     flush();

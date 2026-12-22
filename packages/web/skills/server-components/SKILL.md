@@ -1,11 +1,11 @@
 ---
 name: server-components
-description: Rules for writing Solid 2.0 server components ("use server" functions that return a template) and their slots with @solidjs/web. Use when writing or reviewing a server component, deciding what lives on the server versus the client, or wiring a slot.
+description: Rules for writing Nova 2.0 server components ("use server" functions that return a template) and their slots with @novajs/web. Use when writing or reviewing a server component, deciding what lives on the server versus the client, or wiring a slot.
 ---
 
-# Writing Solid server components with slots
+# Writing Nova server components with slots
 
-A Solid server component is a `"use server"` function that returns a
+A Nova server component is a `"use server"` function that returns a
 template; the browser receives its markup and never its code. Anything the
 client contributes goes through a **slot** on the component's props: a
 client component the client places at a position in the server's markup.
@@ -32,7 +32,7 @@ row _becomes_ server markup; `$key` on the element reconciles the two.
 ## Slots
 
 ```tsx
-import type { Slot } from "@solidjs/web/frames";
+import type { Slot } from "@novajs/web/frames";
 
 interface TodosProps {
   pending: Slot; // no props
@@ -112,6 +112,6 @@ that is the ordinary isomorphic rule.
 
 ## Compiling
 
-With `@solidjs/vite-plugin`, `solid({ ssr: true, serverFunctions:
+With `@novajs/vite-plugin`, `nova({ ssr: true, serverFunctions:
 { components: true } })` is the turnkey setup (the examples under
 `examples/todos-server`, `examples/notes`, `examples/chat`).

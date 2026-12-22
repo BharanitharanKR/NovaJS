@@ -3,7 +3,7 @@
 // data table), hand-framed frame-stream Responses behind a stubbed fetch,
 // and the REAL server-function stub → transport → component pipeline under
 // test via installServerComponents().
-import { flush } from "solid-js";
+import { flush } from "nova-js";
 import { createFrameHost } from "../../frames/src/client.js";
 // The API-freeze pass removed the frames re-export; the codec's single
 // public home is the serialization entry.

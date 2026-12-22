@@ -1,13 +1,13 @@
 import { NotReadyError } from "./core/index.js";
 
 // CARVE 4: `flatten` lived in boundaries.ts but is the general children
-// resolver the renderers (`web`, `universal`, `solid`'s `children()`) walk
+// resolver the renderers (`web`, `universal`, `nova`'s `children()`) walk
 // through — not a boundary feature. Moved verbatim so the boundary carve
 // measures boundaries alone.
 
 /**
  * Resolves nested accessors and arrays in a children tree to their rendered
- * values. See the `children()` helper in solid-js for the memoized form.
+ * values. See the `children()` helper in nova-js for the memoized form.
  */
 export function flatten(
   children: any,

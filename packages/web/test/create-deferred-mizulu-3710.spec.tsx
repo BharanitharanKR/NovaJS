@@ -1,10 +1,10 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 import { expect, test } from "vitest";
-import { createDeferred, createMemo, createSignal, flush, Loading } from "solid-js";
-import { render } from "@solidjs/web";
+import { createDeferred, createMemo, createSignal, flush, Loading } from "nova-js";
+import { render } from "@novajs/web";
 
 /**
  * mizulu's report on #3710 — exact port of the playground

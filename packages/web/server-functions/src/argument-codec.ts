@@ -23,10 +23,10 @@
 const RESPONSE_TAG = "seroval-plugins/web/Response";
 const REQUEST_TAG = "seroval-plugins/web/Request";
 const REFUSED_TAGS = [RESPONSE_TAG, REQUEST_TAG];
-const RESOLVED_PLUGINS = Symbol.for("solid.codec.resolvedPlugins");
+const RESOLVED_PLUGINS = Symbol.for("nova.codec.resolvedPlugins");
 
 // Brands the refusal so dispatch's malformed-arguments 400 can name it in development.
-const REFUSED_ARGUMENT = Symbol("solid.serverFunction.refusedArgument");
+const REFUSED_ARGUMENT = Symbol("nova.serverFunction.refusedArgument");
 
 /** The refusal: thrown by the encoder, and answered as a 400 by dispatch. */
 export function refusedArgumentError(name = "Response or Request") {

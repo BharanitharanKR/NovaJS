@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  *
  * A seroval stream written through the render's `serialize` funnel crosses
  * the channel guard as the codec's own value, whichever shape the installed
@@ -8,8 +8,8 @@
  */
 import { describe, expect, test } from "vitest";
 import { createStream } from "seroval";
-import { renderToStream } from "@solidjs/web";
-import { sharedConfig } from "solid-js/internal";
+import { renderToStream } from "@novajs/web";
+import { sharedConfig } from "nova-js/internal";
 
 describe("renderToStream: a seroval stream on a channel", () => {
   test("a stream reaches the wire whole", async () => {

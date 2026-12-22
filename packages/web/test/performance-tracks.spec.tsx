@@ -1,10 +1,10 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
-// `@solidjs/web/performance-tracks`: the attribution engine's records and
+// `@novajs/web/performance-tracks`: the attribution engine's records and
 // the web runtime's `call`/`frame` records, painted as Chrome Performance
-// panel tracks (group `Solid`) through the panel's extensibility API.
+// panel tracks (group `Nova`) through the panel's extensibility API.
 //
 // Claim under test: every span is a retroactive rendering of a record the
 // engine already delivered — same start/end as the record's own
@@ -20,7 +20,7 @@
 // `clock`), so a threshold is crossed because a test advanced past it, never
 // because the runner was slow.
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
-import { render } from "@solidjs/web";
+import { render } from "@novajs/web";
 import {
   OBSERVE,
   Show,
@@ -30,12 +30,12 @@ import {
   createRoot,
   createSignal,
   flush
-} from "solid-js";
-import type { RecordListener, RecordLive, RecordType } from "solid-js";
-import { createLoadingBoundary } from "solid-js/internal";
-import { attribution, formatOrigin, formatRerun } from "solid-js/attribution";
-import type { InteractionEvent, RerunEvent, HoldEvent } from "solid-js/attribution";
-import type { CallEvent } from "@solidjs/web";
+} from "nova-js";
+import type { RecordListener, RecordLive, RecordType } from "nova-js";
+import { createLoadingBoundary } from "nova-js/internal";
+import { attribution, formatOrigin, formatRerun } from "nova-js/attribution";
+import type { InteractionEvent, RerunEvent, HoldEvent } from "nova-js/attribution";
+import type { CallEvent } from "@novajs/web";
 import { enablePerformanceTracks } from "../performance-tracks/src/index.js";
 
 interface Measure {
@@ -300,7 +300,7 @@ describe("enablePerformanceTracks", () => {
     enable();
     expect(seen.map(m => m.track)).toEqual(TRACK_ORDER);
     for (const m of seen) {
-      expect(m).toMatchObject({ label: m.track, start: 0.003, end: 0.003, group: "Solid" });
+      expect(m).toMatchObject({ label: m.track, start: 0.003, end: 0.003, group: "Nova" });
     }
   });
 
@@ -1042,8 +1042,8 @@ describe("enablePerformanceTracks", () => {
   // --- Server spans: the server's own timing under the client span --------
   //
   // The server puts its timed work on the response's `Server-Timing`
-  // (`solid-invocation` on a server-function response; `solid-shell` and
-  // `solid-boundary` on the document). The adapter reads the header off the
+  // (`nova-invocation` on a server-function response; `nova-shell` and
+  // `nova-boundary` on the document). The adapter reads the header off the
   // call's `live.response` and places the spans with the fetch's resource
   // entry: they END at `responseStart` (the head left right after the
   // function returned) and run back their `dur`. The entry can land after
@@ -1140,7 +1140,7 @@ describe("enablePerformanceTracks", () => {
     const at = performance.now() - 100;
     // The entry is already in the timeline: placed at once.
     timing.buffered(timing.entry(url, at + 2, at + 70));
-    serverCall("api/save", at, 90, url, 'solid-invocation;dur=30;desc="api/save"');
+    serverCall("api/save", at, 90, url, 'nova-invocation;dur=30;desc="api/save"');
 
     const spans = on("Server").filter(m => m.label !== "Server");
     expect(spans).toEqual([
@@ -1173,7 +1173,7 @@ describe("enablePerformanceTracks", () => {
       at,
       40,
       url,
-      'solid-invocation;dur=5;desc="api/inner", solid-invocation;dur=20;desc="api/list", traceparent;desc="00-x"'
+      'nova-invocation;dur=5;desc="api/inner", nova-invocation;dur=20;desc="api/list", traceparent;desc="00-x"'
     );
     expect(on("Server").filter(m => m.label.endsWith("· server"))).toHaveLength(0);
 
@@ -1199,7 +1199,7 @@ describe("enablePerformanceTracks", () => {
     const { on } = measures();
     enable();
     const at = performance.now() - 100;
-    serverCall("api/a", at, 100, "https://app.example/a", "solid-invocation;dur=40");
+    serverCall("api/a", at, 100, "https://app.example/a", "nova-invocation;dur=40");
     const [span] = on("Server").filter(m => m.label.endsWith("· server"));
     expect(span).toMatchObject({ label: "api/a · server", start: at + 30, end: at + 70 });
     expect(span.properties).toContainEqual([
@@ -1215,7 +1215,7 @@ describe("enablePerformanceTracks", () => {
     const at2 = performance.now() - 100;
     const url = "https://cdn.example/b";
     timing.buffered(timing.entry(url, at2 + 1, 0));
-    serverCall("api/b", at2, 100, url, "solid-invocation;dur=40");
+    serverCall("api/b", at2, 100, url, "nova-invocation;dur=40");
     const spans = on("Server").filter(m => m.label === "api/b · server");
     expect(spans).toEqual([expect.objectContaining({ start: at2 + 30, end: at2 + 70 })]);
   });
@@ -1242,9 +1242,9 @@ describe("enablePerformanceTracks", () => {
     timing.navigation({
       responseStart: 300,
       serverTiming: [
-        { name: "solid-shell", duration: 120, description: "" },
-        { name: "solid-boundary", duration: 80, description: "<App> > <Loading>" },
-        { name: "solid-invocation", duration: 15, description: "api/prefetch" },
+        { name: "nova-shell", duration: 120, description: "" },
+        { name: "nova-boundary", duration: 80, description: "<App> > <Loading>" },
+        { name: "nova-invocation", duration: 15, description: "api/prefetch" },
         { name: "db", duration: 40, description: "" }
       ] as PerformanceServerTiming[]
     });
@@ -1283,7 +1283,7 @@ describe("enablePerformanceTracks", () => {
     const disable = enable();
     const url = "https://app.example/_server/data/api%2Fslow";
     const at = performance.now() - 10;
-    serverCall("api/slow", at, 10, url, "solid-invocation;dur=4");
+    serverCall("api/slow", at, 10, url, "nova-invocation;dur=4");
     disable();
     expect(timing.observers[0].disconnected).toBe(true);
     timing.deliver(timing.entry(url, at + 1, at + 8));
@@ -1293,7 +1293,7 @@ describe("enablePerformanceTracks", () => {
     // and an entry arriving then places nothing.
     enable();
     const late = performance.now() - 10;
-    serverCall("api/late", late, 10, url, "solid-invocation;dur=4");
+    serverCall("api/late", late, 10, url, "nova-invocation;dur=4");
     clock.advance(30_001);
     timing.deliver(timing.entry(url, late + 1, late + 8));
     expect(on("Server").filter(m => m.label === "api/late · server")).toHaveLength(0);
@@ -1309,7 +1309,7 @@ describe("enablePerformanceTracks", () => {
     setN(1);
     flush();
     const [span] = rerunSpans(on("Effects"), "Effects");
-    expect(span.group).toBe("Solid");
+    expect(span.group).toBe("Nova");
     expect(span.label.endsWith("reader")).toBe(true);
     expect(span.properties).toBeUndefined();
   });
@@ -1371,7 +1371,7 @@ describe("enablePerformanceTracks", () => {
     // Painted once, by the first call's instance — not twice.
     const painted = seen.filter(m => m.label.endsWith("reader"));
     expect(painted).toHaveLength(1);
-    expect(painted[0].group).toBe("Solid");
+    expect(painted[0].group).toBe("Nova");
     first();
     setN(2);
     flush();
@@ -1583,7 +1583,7 @@ describe("enablePerformanceTracks", () => {
     );
     expect(hold.properties!.some(([k]) => k === "interaction")).toBe(false);
     expect(hold.issue).toEqual({
-      name: "Solid: SILENT_HOLD",
+      name: "Nova: SILENT_HOLD",
       severity: "warning",
       description: 'click on button#save "Save" waited 412ms with no feedback',
       learnMoreUrl: "https://docs.solidjs.com/reference/solid-js/diagnostics/silent-hold"

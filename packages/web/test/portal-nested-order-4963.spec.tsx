@@ -1,8 +1,8 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
-import { Loading, createMemo, createSignal, flush } from "solid-js";
+import { Loading, createMemo, createSignal, flush } from "nova-js";
 import { describe, expect, test } from "vitest";
 import { Portal, render } from "../src/index.js";
 

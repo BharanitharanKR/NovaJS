@@ -230,13 +230,13 @@ const encodeParam = (value: unknown) =>
   String(value).split("/").map(encodeURIComponent).join("/");
 
 /**
- * The global Href brand (`@solidjs/web` reads the same registry symbol).
+ * The global Href brand (`@novajs/web` reads the same registry symbol).
  * On a paths node it holds the logical path — the routable pathname before
  * `renderPath` decorates it for display (eg. hash mode's `#` prefix) — so
  * `navigate()` and `redirect()` can route the node while `toString()` keeps
  * yielding the display href for the DOM.
  */
-export const HREF = Symbol.for("solid.Href");
+export const HREF = Symbol.for("nova.Href");
 
 /**
  * Creates the runtime path proxy. It is instance-scoped: `renderPath` comes

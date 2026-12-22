@@ -1,15 +1,15 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 import { test, expect } from "vitest";
-import * as Solid from "solid-js";
-import { refresh, createSignal, createMemo, createOptimisticStore, flush, untrack } from "solid-js";
+import * as Nova from "nova-js";
+import { refresh, createSignal, createMemo, createOptimisticStore, flush, untrack } from "nova-js";
 import { render } from "../src/index.js";
 
 // #5022: a failed re-ask read through an error boundary over a memo is
 // caught by the boundary (F-12, D-41); it never halts the app.
-const createErrorBoundary = (Solid as any).createErrorBoundary;
+const createErrorBoundary = (Nova as any).createErrorBoundary;
 const tick = async () => {
   for (let i = 0; i < 4; i++) {
     await new Promise(r => setTimeout(r, 0));

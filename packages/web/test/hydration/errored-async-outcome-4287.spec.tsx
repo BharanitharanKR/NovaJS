@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  *
  * #4287: `<Errored>` around a `<Loading>` whose content reads an async memo
@@ -28,8 +28,8 @@ import { describe, expect, test, vi } from "vitest";
 import { existsSync, readFileSync } from "node:fs";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { createRenderEffect, createRoot, createSignal, flush } from "solid-js";
-import { hydrate } from "@solidjs/web";
+import { createRenderEffect, createRoot, createSignal, flush } from "nova-js";
+import { hydrate } from "@novajs/web";
 import {
   scenarios,
   postflushClientAskCount,

@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  *
  * #3378: a JSX branch reading `latest(memo)` toggled off while an action is
@@ -11,7 +11,7 @@
  * companion — was created without `ownedWrite`.
  */
 import { afterEach, expect, test, vi } from "vitest";
-import { action, createMemo, createSignal, flush, latest } from "solid-js";
+import { action, createMemo, createSignal, flush, latest } from "nova-js";
 import { render } from "../src/index.js";
 
 function deferred() {

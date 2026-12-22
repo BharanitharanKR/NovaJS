@@ -1,6 +1,6 @@
 /**
  * Interop test: consume components shaped the way
- * `@solidjs/babel-plugin` compiles them from within
+ * `@novajs/babel-plugin` compiles them from within
  * `h(...)`. The components below are **hand-written to match the
  * compiler's output shape** — `template(...)` + `cloneNode` + `insert`
  * + `effect(setAttribute(…))` — rather than wired through the actual
@@ -10,13 +10,13 @@
  * hyper's tagged-thunk consumption produces.
  */
 
-import { createRoot, createSignal, flush } from "solid-js";
+import { createRoot, createSignal, flush } from "nova-js";
 import h from "../src/hyperscript.js";
-import * as r from "@solidjs/web";
+import * as r from "@novajs/web";
 
 // -- precanned compiler-output components ------------------------------
 
-// Shape of what Solid 2.0's JSX compiler produces for:
+// Shape of what Nova 2.0's JSX compiler produces for:
 //   function Link(props) { return <a href={props.to}>{props.children}</a>; }
 // `template(...)` returns a factory function; invoking it yields a
 // cloned DOM node. Dynamic attributes compile to a split-phase

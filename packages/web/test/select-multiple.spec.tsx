@@ -1,9 +1,9 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 import { describe, expect, test } from "vitest";
-import { createRoot, createSignal, flush } from "solid-js";
+import { createRoot, createSignal, flush } from "nova-js";
 
 describe("dynamic select multiple (#3179)", () => {
   test("initially true dynamic multiple preserves statically selected options", () => {

@@ -1,4 +1,4 @@
-import { lazy } from "solid-js";
+import { lazy } from "nova-js";
 const H = lazy(() => import(path));
 const I = lazy(() => import(`./I`));
 const J = lazy(() => import("./J", {

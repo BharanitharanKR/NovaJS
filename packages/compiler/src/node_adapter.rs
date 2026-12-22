@@ -12,7 +12,7 @@ use crate::{
 };
 
 const UNSUPPORTED_GENERATE: &str =
-    "The @solidjs/compiler backend implements DOM, SSR, universal, and dynamic modes only";
+    "The @novajs/compiler backend implements DOM, SSR, universal, and dynamic modes only";
 
 #[cfg(feature = "tsrx")]
 #[napi(object)]
@@ -177,9 +177,9 @@ pub fn node_transform_directives(
 }
 
 /// The `lazy()` / `lazyModule()` module-URL pass — injects
-/// `__SOLID_LAZY_MODULE__:` placeholder arguments into
+/// `__NOVA_LAZY_MODULE__:` placeholder arguments into
 /// `lazy(() => import("..."))` and `lazyModule(() => import("..."))` calls
-/// for the bundler plugin to resolve. Ported from vite-plugin-solid's
+/// for the bundler plugin to resolve. Ported from @novajs/vite-plugin's
 /// `lazy-module-url` Babel plugin.
 #[napi(js_name = "transformLazy")]
 pub fn node_transform_lazy(
@@ -189,9 +189,9 @@ pub fn node_transform_lazy(
     crate::lazy::transform_lazy(code, options).map_err(napi_error)
 }
 
-/// The solid-refresh HMR pass — wraps components in `$$component(...)`
-/// registrations targeting the frozen solid-refresh runtime ABI. Ported from
-/// the `solid-refresh` Babel plugin (jsx: false mode).
+/// The nova-refresh HMR pass — wraps components in `$$component(...)`
+/// registrations targeting the frozen nova-refresh runtime ABI. Ported from
+/// the `nova-refresh` Babel plugin (jsx: false mode).
 #[napi(js_name = "transformRefresh")]
 pub fn node_transform_refresh(
     code: String,
@@ -371,9 +371,9 @@ mod tests {
             "const view = <For each={list}>{item => item}</For>;".into(),
             None,
         )
-        .expect("Solid apps can omit moduleName and builtIns");
+        .expect("Nova apps can omit moduleName and builtIns");
         assert!(
-            result.code.contains("@solidjs/web"),
+            result.code.contains("@novajs/web"),
             "default moduleName: {}",
             result.code
         );
@@ -424,7 +424,7 @@ mod tests {
             }),
         )
         .expect("a matching file compiles with default moduleName");
-        assert!(result.code.contains("@solidjs/web"));
+        assert!(result.code.contains("@novajs/web"));
     }
 
     #[test]

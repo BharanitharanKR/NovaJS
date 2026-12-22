@@ -1,15 +1,15 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  *
  * The keyed server-to-client channel (`getHydrationWriter` /
  * `takeHydrationValue`) and the positional `isHydratable()` — what data
- * libraries (Solid Router's `query()`, TanStack Solid Query / Router) use
+ * libraries (Nova Router's `query()`, TanStack Nova Query / Router) use
  * instead of `sharedConfig`.
  */
 import vm from "node:vm";
 import { AsyncLocalStorage } from "node:async_hooks";
 import { afterEach, describe, expect, test } from "vitest";
-import { renderToStream, renderToString, getHydrationWriter, Loading } from "@solidjs/web";
+import { renderToStream, renderToString, getHydrationWriter, Loading } from "@novajs/web";
 import {
   createMemo,
   getOwner,
@@ -18,10 +18,10 @@ import {
   Hydration,
   NoHydration,
   runWithOwner
-} from "solid-js";
+} from "nova-js";
 import { takeHydrationValue as clientTake } from "../../src/client.js";
 
-const RequestContext = Symbol.for("solid.RequestContext");
+const RequestContext = Symbol.for("nova.RequestContext");
 const delay = (ms: number) => new Promise(r => setTimeout(r, ms));
 const stream = (code: () => any, options?: any) =>
   new Promise<string>(resolve => renderToStream(code, options).then(resolve));

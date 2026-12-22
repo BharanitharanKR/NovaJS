@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 // The frame client's dev-tier range integrity check as a finding: a slot start
@@ -9,7 +9,7 @@
 // on the console — the same channel the server's findings ride, so a consumer
 // sees the client-detected corruption beside them.
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
-import { OBSERVE, createRoot, flush, Loading } from "solid-js";
+import { OBSERVE, createRoot, flush, Loading } from "nova-js";
 import { dynamic } from "../src/index.js";
 import { installServerComponents, createFrameHost } from "../frames/src/client.js";
 import { createJSONDataTable } from "../serialization/src/serializer.js";

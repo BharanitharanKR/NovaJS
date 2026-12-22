@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  *
  * #5283: a server component whose async read rejects before the first flush,
  * with no server `<Errored>` around it, answered `:complete` with no `:error`
@@ -15,8 +15,8 @@
  * its head right after the sync pass: streaming is unchanged.
  */
 import { expect, it } from "vitest";
-import { createMemo } from "solid-js";
-import { Loading } from "@solidjs/web";
+import { createMemo } from "nova-js";
+import { Loading } from "@novajs/web";
 import { renderServerComponent, serverComponentResponse } from "../../frames/src/frame-sink.js";
 import { ChunkReader } from "../../server-functions/src/shared.js";
 import { record } from "./wire.js";

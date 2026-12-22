@@ -1,15 +1,15 @@
 // Acceptance test for the `OBSERVE.records` type layering: the core declares
 // the channel (`Records`) generic over a catalogue split in two — it
-// declares `RecordTypes` (which solid-js augments, once, through
-// `@solidjs/signals`, with its `"boundary"` record) extending
-// `HostRecordTypes` (which this package augments, once, through `solid-js`,
+// declares `RecordTypes` (which nova-js augments, once, through
+// `@novajs/signals`, with its `"boundary"` record) extending
+// `HostRecordTypes` (which this package augments, once, through `nova-js`,
 // with `"invocation"`, `"call"`, `"request"` and `"frame"`). Beside it,
 // `OBSERVE.server`:
-// the core declares it empty, solid-js augments it with `trace:
+// the core declares it empty, nova-js augments it with `trace:
 // ServerTrace`, and this package's trace.ts augments `ServerTrace` with
 // `provide`.
 // Each merge has to follow a re-export alias to its declaration: a consumer
-// reading `OBSERVE.records` off the `solid-js` import must find EVERY record
+// reading `OBSERVE.records` off the `nova-js` import must find EVERY record
 // type, and the event/live types must be the ones each package exports.
 // Compile-only — runs under `test-types` against the BUILT package types via
 // the self-link (`pnpm types` first), so the augmentations are checked
@@ -25,7 +25,7 @@ import {
   type RecoveryEvent,
   type RecoveryLive,
   type ServerTrace
-} from "solid-js";
+} from "nova-js";
 import type {
   CallEvent,
   CallLive,
@@ -43,8 +43,8 @@ import type {
   RequestEvent,
   TraceContext,
   TraceProvider
-} from "@solidjs/web";
-import { getTraceContext } from "@solidjs/web";
+} from "@novajs/web";
+import { getTraceContext } from "@novajs/web";
 
 declare const observe: NonNullable<typeof OBSERVE>;
 
@@ -93,7 +93,7 @@ observe.records.subscribe("invocation", (event, live) => {
   live.args satisfies unknown[];
 });
 
-// The server's document render record — what `solid-shell` is projected from.
+// The server's document render record — what `nova-shell` is projected from.
 observe.records.subscribe("render", (event, live) => {
   event satisfies RenderEvent;
   live satisfies RenderLive;
@@ -111,7 +111,7 @@ observe.records.subscribe("render", (event, live) => {
   live.event satisfies RequestEvent | undefined;
 });
 
-// solid-js's own record merges onto the same channel, from its module.
+// nova-js's own record merges onto the same channel, from its module.
 observe.records.subscribe("boundary", (event, live) => {
   event satisfies BoundaryEvent;
   live satisfies BoundaryLive;
@@ -276,9 +276,9 @@ observe.records.emit("frame", {} as BoundaryEvent, {});
 const off: () => void = observe.records.subscribe("invocation", () => {});
 off();
 
-// The trace-provider slot: the member is solid-js's (`ServerTrace`), the
+// The trace-provider slot: the member is nova-js's (`ServerTrace`), the
 // `provide` on it is this package's augmentation (trace.ts) — a second
-// solid-js interface filled in from a second module; both merges land.
+// nova-js interface filled in from a second module; both merges land.
 observe.server.trace satisfies ServerTrace;
 const slot: ServerTrace = observe.server.trace;
 slot.provide satisfies (provider: TraceProvider) => () => void;

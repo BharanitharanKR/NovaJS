@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  *
  * #4588: an `<Errored>` the server drew as its fallback, its content
  * reading `a`, an async memo keyed by the shell's source `k`. `reject`: `a`
@@ -14,8 +14,8 @@
  * writes the chunks test/hydration/errored-hydrated-write-before-chunks-4588.spec.tsx
  * replays.
  */
-import { createMemo, createSignal, Errored, Loading } from "solid-js";
-import { isServer } from "@solidjs/web";
+import { createMemo, createSignal, Errored, Loading } from "nova-js";
+import { isServer } from "@novajs/web";
 
 const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));
 const RealPromise = Promise;

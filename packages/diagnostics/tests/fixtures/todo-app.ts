@@ -3,9 +3,9 @@
  * effects that append to a render log (standing in for the DOM).
  *
  * Exercised by tests/acceptance.test.ts, which captures a scripted session
- * with @solidjs/diagnostics and enforces behavior + a reactive budget.
+ * with @novajs/diagnostics and enforces behavior + a reactive budget.
  */
-import { createEffect, createMemo, createRoot, createSignal, untrack } from "@solidjs/signals";
+import { createEffect, createMemo, createRoot, createSignal, untrack } from "@novajs/signals";
 
 export interface Todo {
   id: number;
@@ -43,7 +43,7 @@ export function mountTodoApp(): TodoAppHandle {
       { name: "themeWatcher" }
     );
 
-    // Component body — untracked, like every Solid component.
+    // Component body — untracked, like every Nova component.
     untrack(() => {
       const visibleCount = createMemo(
         () => {

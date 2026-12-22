@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  *
  * Optimistic list holes through a keyed <For> — matrix findings F3 and F5
@@ -22,7 +22,7 @@
  * a hole after.
  */
 import { describe, expect, test } from "vitest";
-import { action, createOptimisticStore, createSignal, flush, For } from "solid-js";
+import { action, createOptimisticStore, createSignal, flush, For } from "nova-js";
 import { render } from "../src/index.js";
 
 interface Card {

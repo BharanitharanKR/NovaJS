@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 // #4998: a row For mounts after a held selection reads two lists through
@@ -18,8 +18,8 @@ import {
   refresh,
   flush,
   untrack
-} from "solid-js";
-import * as Solid from "solid-js";
+} from "nova-js";
+import * as Nova from "nova-js";
 import { render } from "../src/index.js";
 
 const tick = async () => {
@@ -44,7 +44,7 @@ for (const latest of [true, false])
     let api: any;
     const caught = (f: () => any, alt: any) => {
       const acc = untrack(() =>
-        (Solid as any).createErrorBoundary(
+        (Nova as any).createErrorBoundary(
           () => f(),
           () => ({ fb: alt })
         )

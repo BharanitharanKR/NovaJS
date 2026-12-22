@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 // #3726 — the report's two playgrounds, verbatim in shape. The signals-side
@@ -13,7 +13,7 @@ import {
   For,
   Loading,
   Show
-} from "solid-js";
+} from "nova-js";
 import { render } from "../src/index.js";
 
 const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));

@@ -10,7 +10,7 @@
  *  - the DOCUMENT face: a page the server rendered — `_$HY` with its data
  *    records, the real inline reveal runtime (`$df`/`$dfr`/`$dfl`, read from
  *    src/server.ts so the swap mechanics are the shipped ones, not a
- *    paraphrase), `<solid-frame>` boundaries with slot ranges, deferred
+ *    paraphrase), `<nova-frame>` boundaries with slot ranges, deferred
  *    fragments (`<template id="pl-K">` … `<!--pl-K-->` + `K_fr`), slot and
  *    region records, the `sc:live` channel, container-trace markers minted
  *    as raw seroval streams (the wire shape since the stream-mint protocol).
@@ -30,8 +30,8 @@ import { readFileSync } from "node:fs";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { vi } from "vitest";
-import { enableHydration, flush } from "solid-js";
-import { sharedConfig } from "solid-js/internal";
+import { enableHydration, flush } from "nova-js";
+import { sharedConfig } from "nova-js/internal";
 import { installServerComponents, createFrameHost, getFrameHost } from "../../frames/src/client.js";
 import { reviveContainerTraces } from "../../frames/src/frame-container-plugin.js";
 import { createJSONDataTable } from "../../serialization/src/serializer.js";
@@ -233,9 +233,9 @@ export function freshFid(label = "page") {
   return `consistency/${label}-${++fidCounter}`;
 }
 
-/** The `<solid-frame>` boundary element the document carries for `fid`. */
+/** The `<nova-frame>` boundary element the document carries for `fid`. */
 export const frameHtml = (fid: string, inner: string) =>
-  `<solid-frame data-fid="${fid}" style="display:contents">${inner}</solid-frame>`;
+  `<nova-frame data-fid="${fid}" style="display:contents">${inner}</nova-frame>`;
 
 /** A slot range (template occurrence) with its server-rendered interior. */
 export const slotRange = (occurrence: string, inner = "") =>

@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 /**
@@ -9,8 +9,8 @@
  * screen (F-3), nor are its head tags; they come back when it reveals.
  */
 import { afterEach, expect, test } from "vitest";
-import { createMemo, createSignal, Errored, flush, Loading } from "solid-js";
-import { render, useHead } from "@solidjs/web";
+import { createMemo, createSignal, Errored, flush, Loading } from "nova-js";
+import { render, useHead } from "@novajs/web";
 
 const tick = () => new Promise(r => setTimeout(r, 0));
 const settle = async () => {

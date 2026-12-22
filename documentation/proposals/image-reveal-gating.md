@@ -1,10 +1,10 @@
-# PROPOSAL: Image reveal gating ("Suspensey Images" for Solid)
+# PROPOSAL: Image reveal gating ("Suspensey Images" for Nova)
 
 Status: PROPOSAL ONLY. Nothing in this document is implemented. Drafted
-2026-09-09 from a comparison of Brenly's `solid-books` demo
+2026-09-09 from a comparison of Brenly's `nova-books` demo
 (https://solid-books.netlify.app) against `next-books.dev`, where the book
 covers visibly appear together rather than popping in one by one. The goal is
-to pin down what React is doing, what Solid already has, and the smallest
+to pin down what React is doing, what Nova already has, and the smallest
 consistent design that closes the gap — for review before any code is written.
 
 Related code this builds on (all shipped today):
@@ -20,7 +20,7 @@ Related code this builds on (all shipped today):
   and `use-head-css-gating-client.spec.tsx`.
 - Boundary reveal machinery: `CollectionQueue` / `createCollectionBoundary` /
   `createRevealOrder` in `packages/signals/src/boundaries.ts`; `<Reveal>` in
-  `packages/solid/src/client/flow.ts`.
+  `packages/nova/src/client/flow.ts`.
 - Head preloads: `useHead` (`packages/web/src/head.ts`, server + client
   entries) already supports `rel="preload" as="image"` with
   `imagesrcset`/`imagesizes`/`fetchpriority`.
@@ -76,7 +76,7 @@ vt-enter="auto"`, the skeleton `vt-exit="auto"`. So "all at once" = the
 above-the-fold covers were in flight from the shell, and the VT reveal held
 ≤500ms for the visible ones.
 
-## 2. What Solid has today
+## 2. What Nova has today
 
 - **SSR gate for stylesheets, per fragment.** `$dfs(key, count, defer)` +
   `<link rel="stylesheet" onload="$dfc(key)">` emitted *outside* the
@@ -88,11 +88,11 @@ above-the-fold covers were in flight from the shell, and the VT reveal held
   from the client entry only.
 - **Cohesion.** `<Reveal order="together">` is explicit cross-boundary
   reveal coordination on both server and client.
-- **Nothing produces image gates** on either side. `solid-books` streams the
+- **Nothing produces image gates** on either side. `nova-books` streams the
   grid as one `$df` fragment with plain `<img>` tags: no lazy, no preload, no
   gate.
 
-The structural difference from React: Solid has no commit phase. Content
+The structural difference from React: Nova has no commit phase. Content
 under a pending `<Loading>` is not materialized (`CollectionQueue.run` holds
 its effects while `_disabled`), and a transition's mutations are independent
 effects. There is no single point to scan a finished tree, so an image can
@@ -128,7 +128,7 @@ Consequences, stated so they are reviewed rather than discovered:
    isomorphic code can import it. Today the client-only export breaks the SSR
    build of any component using it.
 2. Document the interim userland recipe (client transitions only) in
-   `documentation/solid-2.0/05-async-data.md`:
+   `documentation/nova-2.0/05-async-data.md`:
 
    ```tsx
    function Cover(props) {
@@ -147,7 +147,7 @@ Consequences, stated so they are reviewed rather than discovered:
 
 Mirror the stylesheet path exactly.
 
-**Discovery.** Both compilers (`@solidjs/babel-plugin`, `@solidjs/compiler` —
+**Discovery.** Both compilers (`@novajs/babel-plugin`, `@novajs/compiler` —
 parity is mandatory, shared test expectations) emit a registration call for
 each *eligible* `<img>` in SSR output. Static `<img src="literal">` is a pure
 string today, so this cannot be a runtime-only change. Eligible:

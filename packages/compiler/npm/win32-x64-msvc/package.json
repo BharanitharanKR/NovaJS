@@ -1,5 +1,5 @@
 {
-  "name": "@solidjs/compiler-win32-x64-msvc",
+  "name": "@novajs/compiler-win32-x64-msvc",
   "version": "2.0.5",
   "cpu": [
     "x64"
@@ -8,15 +8,19 @@
   "files": [
     "compiler.win32-x64-msvc.node"
   ],
-  "description": "Solid native Oxc JSX compiler (win32-x64-msvc)",
-  "author": "Ryan Carniato",
+  "description": "Nova native Oxc JSX compiler (win32-x64-msvc)",
+  "author": "NovaJS contributors",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/solidjs/solid.git",
-    "directory": "packages/compiler"
+    "url": "git+https://github.com/BharanitharanKR/NovaJS.git",
+    "directory": "packages/compiler/npm/win32-x64-msvc"
   },
   "os": [
     "win32"
+  ],
+  "contributors": [
+    "Ryan Carniato",
+    "SolidJS contributors"
   ]
 }

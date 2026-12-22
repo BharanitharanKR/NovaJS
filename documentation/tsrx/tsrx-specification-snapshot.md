@@ -1,4 +1,4 @@
-<!-- Snapshot of https://tsrx.dev/specification (Draft / June 7, 2026 — first edition), retrieved 2026-08-25 for the Solid TSRX frontend effort. Normative source is the website; this copy pins the revision both compiler frontends implement. -->
+<!-- Snapshot of https://tsrx.dev/specification (Draft / June 7, 2026 — first edition), retrieved 2026-08-25 for the Nova TSRX frontend effort. Normative source is the website; this copy pins the revision both compiler frontends implement. -->
 
 TSRX TSRX | Specification
 

@@ -1,4 +1,4 @@
-# Solid Server Components
+# Nova Server Components
 
 *A usage-first guide to the architecture. For wire-format and runtime
 mechanics, see [frame-streams-rfc.md](./frame-streams-rfc.md).*
@@ -106,7 +106,7 @@ it moves away. For that, name the occurrence by entity:
 <props.comment $key={c.id} cid={c.id}>…</props.comment>
 ```
 
-If you know Solid 2.0's `<For keyed={item => key}>`, this is the same idea
+If you know Nova 2.0's `<For keyed={item => key}>`, this is the same idea
 in the one place references can't carry it: a response re-creates
 everything, so identity across responses must be declared. Without `$key`
 you have positional semantics (`keyed={false}`); with it, state follows the
@@ -135,7 +135,7 @@ component-only form of `dynamic`, the same utility you'd use to swap any
 component — is the whole surface:
 
 ```tsx
-import { dynamicComponent } from "solid-js";
+import { dynamicComponent } from "nova-js";
 
 function StoryPage(props) {
   const [collapsedAll, setCollapsedAll] = createSignal(false);
@@ -245,7 +245,7 @@ Preloading, deduping, invalidation, and mutation single-flight need no
 server-component-specific mechanism or API.
 
 If a boundary ever *does* re-suspend during a refetch, nothing is lost:
-Solid preserves the DOM off screen, the frame client morphs the detached
+Nova preserves the DOM off screen, the frame client morphs the detached
 range as chunks arrive (nothing in it requires document connectivity), and
 resolution restores the identical — already updated — nodes.
 
@@ -255,8 +255,8 @@ Server components ride the ordinary server-function transport — one handler,
 one hook:
 
 ```ts
-import { handleServerFunctionRequest } from "@solidjs/web/server-functions/server";
-import { frameTransformResult } from "@solidjs/web/frames/server";
+import { handleServerFunctionRequest } from "@novajs/web/server-functions/server";
+import { frameTransformResult } from "@novajs/web/frames/server";
 
 export function handler(request) {
   return handleServerFunctionRequest(request, {
@@ -433,7 +433,7 @@ element-claim sweeps routers consume — is **~6.5 KB** for an app already
 using server functions (standalone adds the shared serializer on top).
 The DOM reconciler inside it is 0.86 KB — smaller than micromorph. An app
 that imports none of this pays **zero bytes**; that's enforced by the same
-CI guard. For scale: the frame runtime costs about as much as Solid's core
+CI guard. For scale: the frame runtime costs about as much as Nova's core
 renderer itself.
 
 ## What it is not

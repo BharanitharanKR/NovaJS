@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  *
  * C17 — the shell gate answers only to the bound address.
@@ -22,8 +22,8 @@
  * every distinct text the site showed is recorded (`watchFrames`).
  */
 import { afterEach, describe, expect, test, vi } from "vitest";
-import { createRoot, createSignal, Errored, Loading, type Component } from "solid-js";
-import { dynamic, dynamicComponent } from "@solidjs/web";
+import { createRoot, createSignal, Errored, Loading, type Component } from "nova-js";
+import { dynamic, dynamicComponent } from "@novajs/web";
 import { installServerComponents } from "../../frames/src/client.js";
 import { createServerReference } from "../../server-functions/src/client.js";
 import { freshFid, heldStream, makeHost, pump, stubHeldFetch, watchFrames } from "./support.js";
@@ -93,7 +93,7 @@ describe.each(VIA)("C17 — the shell gate answers only to the bound address (%s
   // until B's first FLUSH — its content or error (frames-rulings 1.5: "the
   // new address's first apply"; A0 corollary 4: the frame participates in
   // `<Loading>` until its first flush). B's `start` is the response
-  // announcing itself, not a landing: an empty `<solid-frame>` revealed at
+  // announcing itself, not a landing: an empty `<nova-frame>` revealed at
   // it would be the very flash the shell gate exists to prevent.
   //
   // Was red on `next`: A's late html RELEASED the gate (frames `waiting` →
@@ -171,7 +171,7 @@ describe.each(VIA)("C17 — the shell gate answers only to the bound address (%s
     expect(site.pending()).toBe(false);
     expect(site.error()).toBe("boom");
     expect(site.h1()).toBeUndefined();
-    expect(site.div.querySelector("solid-frame")).toBeNull();
+    expect(site.div.querySelector("nova-frame")).toBeNull();
     expect(site.frames.some(f => f.includes("A"))).toBe(false);
     b.close();
     a.close();

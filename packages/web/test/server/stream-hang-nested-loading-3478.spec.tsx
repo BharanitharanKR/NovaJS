@@ -1,13 +1,13 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  */
 // Repro for solidjs/solid#3478: renderToStream never ends when a nested
 // <Loading> settles BEFORE a sibling async read in the same parent fragment
 // rejects. The two bounding variations from the issue are included as
 // controls: they complete.
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
-import { Loading, renderToStream } from "@solidjs/web";
-import { OBSERVE, createMemo, type DiagnosticEvent } from "solid-js";
+import { Loading, renderToStream } from "@novajs/web";
+import { OBSERVE, createMemo, type DiagnosticEvent } from "nova-js";
 
 function delay(ms: number) {
   return new Promise(r => setTimeout(r, ms));

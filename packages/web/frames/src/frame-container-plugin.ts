@@ -34,9 +34,9 @@ export interface ContainerTraceMarker {
 // of the protocol and injects them here —
 //
 //   - the SERVER half (`setContainerTraceResolver`) answers "is this value a
-//     traced container, and what is its trace" (solid: getProjectionTrace);
+//     traced container, and what is its trace" (nova: getProjectionTrace);
 //   - the CLIENT half (`setContainerTraceMaterializer`) turns a received
-//     trace into a live local container (solid: a projection consuming the
+//     trace into a live local container (nova: a projection consuming the
 //     iterable).
 //
 // With neither hook installed the plugin matches nothing and markers pass
@@ -47,7 +47,7 @@ export interface ContainerTraceMarker {
 
 // Hook state is shared ACROSS MODULE COPIES, like the TRACE symbol below:
 // integration bundles carry this module once per entry (the frames client's
-// TRACES TIER chunk — `@solidjs/web/frames/trace`, loaded on demand —
+// TRACES TIER chunk — `@novajs/web/frames/trace`, loaded on demand —
 // installs the materializer on its copy; the LAZY CODEC chunk's copy is the
 // one whose plugin deserializes stream data), and module-local state would
 // leave the codec copy hookless — deserialize falls back to the inert
@@ -67,7 +67,7 @@ export interface ContainerTraceMarker {
  *   materializedValues: WeakSet<object>
  * }}
  */
-const STATE = Symbol.for("solid.container-trace-state");
+const STATE = Symbol.for("nova.container-trace-state");
 const state =
   globalThis[STATE] ||
   (globalThis[STATE] = {
@@ -85,7 +85,7 @@ export function setAsyncIterableSharer(
 ): void;
 
 /**
- * Server half: install the reactive core's async-iterable sharer (solid:
+ * Server half: install the reactive core's async-iterable sharer (nova:
  * `shareAsyncIterable`). A generator yields to ONE reader; the serializer
  * pumping a value and a memo reading the same source inside it would split
  * its yields between them. The sharer answers with a seat on a multicast
@@ -101,7 +101,7 @@ export function setContainerTraceMaterializer(
 
 /**
  * Client half: install the reactive core's trace materializer. Installed by
- * the frames client's traces tier (`@solidjs/web/frames/trace`) when it
+ * the frames client's traces tier (`@novajs/web/frames/trace`) when it
  * loads — never at the eager client's module load. `claiming` is the
  * revival site's hint (see reviveContainerTraces).
  */
@@ -153,7 +153,7 @@ export function isContainerTraced(value) {
 // mints the envelope, the document entry's serializer tests it), and a
 // per-instance Symbol() would silently never match across copies (the
 // envelope then serializes as `{}`: an empty object, no error anywhere).
-const TRACE = Symbol.for("solid.container-trace"); /**
+const TRACE = Symbol.for("nova.container-trace"); /**
  * A value's form at the serialization border (copy-on-write): traced
  * containers become envelopes, async iterables become seats on a shared
  * multicast. What a face passes to the serializer — seroval's own
@@ -339,7 +339,7 @@ function parseTrace(value, ctx) {
  * @type {import("seroval").Plugin<object, { a: number, i: any }>}
  */
 export const ContainerTracePlugin = {
-  tag: "solid/container-trace",
+  tag: "nova/container-trace",
   test(value) {
     // Matches the ENVELOPE, never a raw container (see TRACE above). The
     // symbol probe is trap-safe on anything.

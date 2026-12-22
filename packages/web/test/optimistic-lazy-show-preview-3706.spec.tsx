@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  *
  * #3706, third playground: one action writes the authoritative rows before
@@ -19,7 +19,7 @@ import {
   isPending,
   latest,
   Show
-} from "solid-js";
+} from "nova-js";
 import { render } from "../src/index.js";
 
 const tick = () => new Promise<void>(r => setTimeout(r, 0));

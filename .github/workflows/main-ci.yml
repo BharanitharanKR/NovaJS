@@ -1,4 +1,4 @@
-name: 'Solid CI'
+name: 'Nova CI'
 
 on:
   pull_request:
@@ -35,7 +35,7 @@ jobs:
     run: pnpm install
 
   # The compiler resolves to the workspace (pnpm-workspace.yaml overrides),
-  # so suites that load it through @solidjs/vite-plugin (element, web) need
+  # so suites that load it through @novajs/vite-plugin (element, web) need
   # the local binding built — the root build script skips the Rust build.
   - uses: dtolnay/rust-toolchain@stable
   - uses: Swatinem/rust-cache@v2
@@ -43,16 +43,16 @@ jobs:
       workspaces: packages/compiler
 
   - name: Building compiler binding
-    run: pnpm --filter @solidjs/compiler run build
+    run: pnpm --filter @novajs/compiler run build
 
   - name: Building
     run: pnpm run build
 
   - name: Testing & Coverage
-    # Coveralls only reads solid-js's lcov, so signals and web skip a second run.
+    # Coveralls only reads nova-js's lcov, so signals and web skip a second run.
     run: |
       pnpm run test
-      pnpm run coverage --filter=solid-js
+      pnpm run coverage --filter=nova-js
 
   - name: Coveralls
     # Coverage reporting is informational: an outage or a bad release of the
@@ -62,8 +62,8 @@ jobs:
     continue-on-error: true
     uses: coverallsapp/github-action@v2
     with:
-      base-path: packages/solid
-      path-to-lcov: "./packages/solid/coverage/lcov.info"
+      base-path: packages/nova
+      path-to-lcov: "./packages/nova/coverage/lcov.info"
       github-token: ${{ secrets.GITHUB_TOKEN }}
       fail-on-error: false
 
@@ -75,7 +75,7 @@ jobs:
         '*/dist'
         '*/types'
 
- # @solidjs/babel-plugin peers @babel/core ^7 || ^8 and keeps its own 7.x
+ # @novajs/babel-plugin peers @babel/core ^7 || ^8 and keeps its own 7.x
  # helpers, so this runs its suite against the core a Babel 8 user installs.
  babel-8:
   runs-on: ubuntu-latest
@@ -91,7 +91,7 @@ jobs:
     run: pnpm install
 
   - name: Building babel plugin
-    run: pnpm --filter @solidjs/babel-plugin run build
+    run: pnpm --filter @novajs/babel-plugin run build
 
   - name: Swapping in @babel/core 8
     run: |
@@ -131,7 +131,7 @@ jobs:
       workspaces: packages/compiler
 
   - name: Building compiler binding
-    run: pnpm --filter @solidjs/compiler run build
+    run: pnpm --filter @novajs/compiler run build
 
   - name: Building
     run: pnpm run build

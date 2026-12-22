@@ -13,8 +13,8 @@
  * allocated after the call).
  */
 import { describe, expect, test } from "vitest";
-import { createRoot, runWithOwner, getNextChildId, flush } from "solid-js";
-import { createOwner } from "solid-js/internal";
+import { createRoot, runWithOwner, getNextChildId, flush } from "nova-js";
+import { createOwner } from "nova-js/internal";
 import { effect } from "../src/render.js";
 import { waitAsset } from "../src/client.js";
 

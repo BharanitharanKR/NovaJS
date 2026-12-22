@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  *
  * Shared hydration-parity scenarios (#2801).
  *
@@ -45,7 +45,7 @@ import {
   createRoot,
   getOwner,
   runWithOwner
-} from "solid-js";
+} from "nova-js";
 import {
   Portal,
   Dynamic,
@@ -57,7 +57,7 @@ import {
   ssrElement,
   useHead,
   type JSX
-} from "@solidjs/web";
+} from "@novajs/web";
 import { makeRows, TriggerList, forms, type Row } from "./polymorphic.jsx";
 
 const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));

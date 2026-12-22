@@ -15,14 +15,14 @@
  */
 
 // The module's one import, and only for the dev-tier integrity check
-// (`devReportRange`): the diagnostics channel and its console face. `solid-js`
+// (`devReportRange`): the diagnostics channel and its console face. `nova-js`
 // is external to every frames client bundle, so this reaches the same
 // `OBSERVE` the rest of the page runs on — no cross-bundle seam to keep in
 // agreement, unlike the registered-symbol brands this module otherwise
 // duplicates by design. The prod build folds the call out with the gate.
-import { DEV, OBSERVE } from "solid-js";
+import { DEV, OBSERVE } from "nova-js";
 // Replaced per build: the observe tier's flight stamps fold out of prod.
-const IS_OBSERVE = "_SOLID_OBSERVE_" as unknown as boolean;
+const IS_OBSERVE = "_NOVA_OBSERVE_" as unknown as boolean;
 
 /**
  * Row ops for a live hole whose value is a `For`'s rows (#4064): the new
@@ -242,7 +242,7 @@ export interface FrameHost {
   /**
    * See FrameHostOptions.revive. Assignable after creation: the frames
    * client's traces tier installs the container-trace reviver on the
-   * shared host when its chunk loads (`@solidjs/web/frames/trace`).
+   * shared host when its chunk loads (`@novajs/web/frames/trace`).
    */
   revive?(value: unknown, claiming?: boolean): unknown;
 }
@@ -373,7 +373,7 @@ export interface FrameOptions {
 }
 /**
  * Client frame runtime — the consumer side of the frame stream (port of the
- * frame-streams spike, adapted for Solid).
+ * frame-streams spike, adapted for Nova).
  *
  * A frame renders server-owned content into a DOM boundary from a resident
  * keyed record store. Chunks are *writes* into the store, not events to
@@ -421,7 +421,7 @@ const COMMENT_NODE = 8;
 // directions, like the FRAME brand below). Sweeps claim indiscriminately per
 // the attribute contract; filtering belongs to the consumer. Dormant costs
 // one property read per apply — the selectors never run without a consumer.
-const CLAIM_SEAM = Symbol.for("solid.element-claims");
+const CLAIM_SEAM = Symbol.for("nova.element-claims");
 export const CLAIMED_ELEMENTS = "a[href], form[action]";
 
 /** The live consumer list (undefined when dormant — the one check sweeps pay). */
@@ -769,7 +769,7 @@ export function createFrameHost(options = {}) {
       // The producer cut a plain response at its streaming bound: what the
       // address shows is a cut-off, not a settled value. `live()` is the
       // declared way past the bound; say so once per response, in dev.
-      if ("_SOLID_DEV_" && records[":bound"]) {
+      if ("_NOVA_DEV_" && records[":bound"]) {
         const bound = records[":bound"];
         console.warn(
           `Server component "${msg.id}" kept streaming past the server's ${bound} ` +
@@ -1135,7 +1135,7 @@ class FrameImpl {
   #slotUpdaters = new Map();
   // No region state here: a frame's nested server-content regions — the
   // `{$frame}` args' elements and the frames bound over them — are the
-  // REGIONS TIER's (`@solidjs/web/frames/regions`, plan C4), kept by that
+  // REGIONS TIER's (`@novajs/web/frames/regions`, plan C4), kept by that
   // module per frame and reached through its resident stamp
   // (`tierLoads.regions.r`).
   // Nor the mounts' output: the fill owns its range (it places or binds
@@ -1422,7 +1422,7 @@ class FrameImpl {
 
     // Asset records (`seg:<k>:assets`, the root's `seg::assets`): module
     // and typed preloads, inline styles — through the ASSETS TIER
-    // (`@solidjs/web/frames/assets`, plan step C5), once per record identity
+    // (`@novajs/web/frames/assets`, plan step C5), once per record identity
     // per mount (the applied map — root asset records reuse one key, so the
     // record is the unit; a fresh mount seeding from a warm store replays
     // them). Before the segments, so a segment's inline styles precede its
@@ -1472,7 +1472,7 @@ class FrameImpl {
       if (key.startsWith("hole:")) {
         if (key.endsWith(":error")) {
           this.#appliedHoles.set(key, record);
-          if ("_SOLID_DEV_")
+          if ("_NOVA_DEV_")
             console.error(`Live hole ${key.slice(5, -6)} failed on the server; latched:`, record);
           continue;
         }
@@ -2167,7 +2167,7 @@ class FrameImpl {
         tierLoads.wire.r.cancel(this.#options.host, this.#options.id)
       ),
       w:
-        "_SOLID_DEV_" &&
+        "_NOVA_DEV_" &&
         ((marker, open) =>
           console.error(
             `Live hole "${marker}" is missing its closing comment; update dropped. ` +
@@ -2347,7 +2347,7 @@ class FrameImpl {
     // A placeholder without its closing comment is not a range: nothing
     // reveals into it (as #showFallback materializes nothing there).
     if (!closing) {
-      if ("_SOLID_DEV_")
+      if ("_NOVA_DEV_")
         console.error(
           `Frame fragment placeholder "${name}" is missing its closing comment ` +
             `(<!--${placeholderId(name)}-->); the segment is not revealed. Likely an ` +
@@ -2441,7 +2441,7 @@ export function createFrame(boundary, options) {
 // (see docs/frame-seams-decision.md). Kept in sync with the producer by
 // convention, like the `slot:`/`frame:` marker strings already are — the two
 // don't share a module (one is server-only, one client-only).
-export const FRAME_TAG = "solid-frame";
+export const FRAME_TAG = "nova-frame";
 export const FRAME_ID_ATTR = "data-fid"; /**
  * Create a boundary/region ELEMENT and bind a host-registered frame to it.
  * The frame mounts INTO the element (server content is its children, morphed
@@ -2460,7 +2460,7 @@ export function createFrameElement(options: FrameOptions): {
 /**
  * Create a boundary/region element and bind a frame to it (element mode).
  * Boundary identity belongs to the client, so the client creates the
- * element: a `<solid-frame>` rendered `display:contents` — layout- and
+ * element: a `<nova-frame>` rendered `display:contents` — layout- and
  * box-transparent, exactly like the comment range it replaces. Registered
  * with `options.host` under `options.id`, so streamed chunks route to it,
  * including any buffered before mount.
@@ -2468,10 +2468,10 @@ export function createFrameElement(options: FrameOptions): {
  * Returns the element (a real node `insert()` places with no brand, in any
  * position — array, fragment, single) plus lifecycle. One frame per element;
  * server updates flow through the stream (policy A morphs in place), and
- * teardown is `dispose()` — the Solid binding ties it to its owner via
+ * teardown is `dispose()` — the Nova binding ties it to its owner via
  * `onCleanup`.
  *
- * The tag is always `<solid-frame>`: a boundary can't sit inside table
+ * The tag is always `<nova-frame>`: a boundary can't sit inside table
  * internals at t=0 (the parser foster-parents a non-table element out of a
  * `<table>`), which is a documented, nameable limitation — own the whole
  * table in the server component, or supply rows via a client slot — not an
@@ -2491,7 +2491,7 @@ export function createFrameElement(options) {
 }
 
 /**
- * Create a bare boundary/region element (no frame bound yet). `<solid-frame>` is
+ * Create a bare boundary/region element (no frame bound yet). `<nova-frame>` is
  * inlined as `display:contents` — not a stylesheet or custom-element
  * registration — so it holds before any bundle loads and needs nothing
  * defined: an undefined custom element is inert HTMLUnknownElement, and
@@ -2636,7 +2636,7 @@ function collectSlots(root, out) {
       w.currentNode = end;
       continue;
     }
-    if ("_SOLID_DEV_") devReportRange(id);
+    if ("_NOVA_DEV_") devReportRange(id);
     // Truncated: abandon the rest of this sibling list. Step over the
     // parent's subtree: from its deepest last descendant, the walker's
     // `nextNode` climbs out (a `nextSibling` call would stop at an accepted
@@ -2715,7 +2715,7 @@ function findMarker(start, end) {
  * broken range.
  */
 function devReportRange(id) {
-  if (!"_SOLID_DEV_") return;
+  if (!"_NOVA_DEV_") return;
   const end = slotEnd(id);
   // A finding on the one channel (`FRAME_MARKER_CORRUPTED`) and its console
   // face — the same code the server table reserves for the frames pair, so a

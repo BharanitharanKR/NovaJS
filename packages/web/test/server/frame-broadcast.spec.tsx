@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  *
  * `broadcast(fn)`: a live server component whose answer is the same for
  * every viewer. At the live address, callers with the same arguments share
@@ -10,7 +10,7 @@
  */
 import { AsyncLocalStorage } from "node:async_hooks";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { createMemo, onCleanup } from "solid-js";
+import { createMemo, onCleanup } from "nova-js";
 import { getRequestEvent } from "../../src/server.js";
 import { frameTransformResult } from "../../frames/src/frame-sink.js";
 import {
@@ -22,7 +22,7 @@ import {
 } from "../../server-functions/src/server.js";
 import { getServerFunctionsCodec, serializeString } from "../../server-functions/src/shared.js";
 
-const RequestContext = Symbol.for("solid.RequestContext");
+const RequestContext = Symbol.for("nova.RequestContext");
 beforeAll(() => {
   (globalThis as any)[RequestContext] = new AsyncLocalStorage();
 });

@@ -19,17 +19,17 @@ import {
   registerServerFunction,
   registerServerReference,
   createServerReference as createServerSideReference
-} from "@solidjs/web/server-functions/server";
+} from "@novajs/web/server-functions/server";
 import {
   GET,
   SERVER_FUNCTION_INVOKE,
   createServerReference,
   invoke,
   live
-} from "@solidjs/web/server-functions/client";
-import type { InvokeOptions } from "@solidjs/web/server-functions/client";
+} from "@novajs/web/server-functions/client";
+import type { InvokeOptions } from "@novajs/web/server-functions/client";
 
-const RequestContext = Symbol.for("solid.RequestContext");
+const RequestContext = Symbol.for("nova.RequestContext");
 
 beforeAll(() => {
   (globalThis as any)[RequestContext] = new AsyncLocalStorage();
@@ -203,7 +203,7 @@ describe("invoke — per-call invocation (built bundles)", () => {
     // a branded wrapper that did NOT forward the channel gets the directed
     // wrapper error, not the generic one
     const half = (() => {}) as any;
-    half[Symbol.for("solid.ServerFunctionMetadata")] = {};
+    half[Symbol.for("nova.ServerFunctionMetadata")] = {};
     expect(() => invoke(half, {})).toThrow(/does not forward the invocation channel/);
 
     // a wrapper that forwards the channel (adapting options) is invocable —
@@ -213,7 +213,7 @@ describe("invoke — per-call invocation (built bundles)", () => {
     try {
       const inner = createServerReference("inv-wrap-0");
       const wrapper = ((...args: unknown[]) => (inner as any)(...args)) as any;
-      wrapper[Symbol.for("solid.ServerFunctionMetadata")] = {};
+      wrapper[Symbol.for("nova.ServerFunctionMetadata")] = {};
       wrapper[SERVER_FUNCTION_INVOKE] = (args: unknown[], options?: InvokeOptions) =>
         invoke(inner, options || {}, ...args);
       expect(await invoke(wrapper, {}, 41)).toBe(42);

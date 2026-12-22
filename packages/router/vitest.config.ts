@@ -1,13 +1,13 @@
 import { defineConfig, Plugin } from "vitest/config";
-import solidPlugin from "@solidjs/vite-plugin";
+import novaPlugin from "@novajs/vite-plugin";
 
 export default defineConfig({
-  plugins: [solidPlugin() as Plugin],
+  plugins: [novaPlugin() as Plugin],
   // Vite string-replaces this; Vitest pulls simple identifiers off `define`
   // and assigns the parsed boolean onto `globalThis` per worker, so tests can
   // stub it. `"true"` parses to the boolean `true`.
   define: {
-    __SOLID_SERVER_COMPONENTS__: "true"
+    __NOVA_SERVER_COMPONENTS__: "true"
   },
   resolve: {
     conditions: ["module", "browser", "development|production"],

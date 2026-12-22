@@ -31,7 +31,7 @@ async function bundleFixture(
   retained: string[];
   bundledCode: string;
 }> {
-  const dir = mkdtempSync(join(tmpdir(), "solid-treeshake-"));
+  const dir = mkdtempSync(join(tmpdir(), "nova-treeshake-"));
   tempDirs.push(dir);
   const entry = join(dir, "entry.ts");
   writeFileSync(entry, code);
@@ -592,7 +592,7 @@ describe("pay-for-use tree-shaking (#2883)", { timeout: 30_000 }, () => {
     retained: string[];
     bundledCode: string;
   }> {
-    const dir = mkdtempSync(join(tmpdir(), "solid-treeshake-dist-"));
+    const dir = mkdtempSync(join(tmpdir(), "nova-treeshake-dist-"));
     tempDirs.push(dir);
     const entry = join(dir, "entry.ts");
     writeFileSync(entry, code);
@@ -700,7 +700,7 @@ describe("pay-for-use tree-shaking (#2883)", { timeout: 30_000 }, () => {
   );
 
   async function bundleAttribution(code: string, entryFile: string): Promise<string[]> {
-    const dir = mkdtempSync(join(tmpdir(), "solid-treeshake-attr-"));
+    const dir = mkdtempSync(join(tmpdir(), "nova-treeshake-attr-"));
     tempDirs.push(dir);
     const entry = join(dir, "entry.ts");
     writeFileSync(entry, code);

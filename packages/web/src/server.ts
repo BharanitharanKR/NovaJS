@@ -17,7 +17,7 @@ import {
   untrack,
   merge as mergeProps,
   $PROXY
-} from "solid-js";
+} from "nova-js";
 import {
   sharedConfig,
   ssrHandleError,
@@ -29,9 +29,9 @@ import {
   ssrSanitizeError,
   reportServerError,
   beginEdgesRender
-} from "solid-js/internal";
-import type { Owner } from "solid-js";
-import type { ServerErrorSite } from "solid-js/internal";
+} from "nova-js/internal";
+import type { Owner } from "nova-js";
+import type { ServerErrorSite } from "nova-js/internal";
 import { effect, memo } from "./render.js";
 import { setRequestErrorHook } from "./request-error-hook.js";
 // Trace context (W3C `traceparent`): derived per request, exposed through
@@ -157,10 +157,10 @@ export type PreloadLink = PreloadLinkAttributes &
   );
 
 /**
- * Static asset graph consumed by the SSR pipeline. This is Solid's own
+ * Static asset graph consumed by the SSR pipeline. This is Nova's own
  * contract — a parsed Vite client manifest satisfies it structurally
  * (unknown fields pass through untyped), but any bundler integration can
- * produce it. Only these fields are ever read: `preloads` is Solid's
+ * produce it. Only these fields are ever read: `preloads` is Nova's
  * extension slot for explicit typed links the integration selects.
  *
  * Keys are module ids, except `_`-prefixed metadata strings: `_base` (the
@@ -268,7 +268,7 @@ export type HeadTag = {
  * (e.g. JSX response components) writes to it during render, and the
  * handler reads it when the head goes out. Core does not declare the
  * `response` property on `RequestEvent` itself: integrations that provide
- * one declare it through module augmentation (as `@solidjs/router` does),
+ * one declare it through module augmentation (as `@novajs/router` does),
  * and this type names the shape they agree on. Core's server-function
  * handler folds it onto the outgoing response when present — its
  * `Set-Cookie` values (cookies appended during the call via
@@ -299,7 +299,7 @@ export interface ResponseStub {
  * identity flows through the re-export chain):
  *
  * ```ts
- * declare module "@solidjs/web" {
+ * declare module "@novajs/web" {
  *   interface RequestEventLocals {
  *     user: User;
  *   }
@@ -476,11 +476,11 @@ function resolveAssets(moduleUrl, manifest) {
           // A source-set link needs no href, but an unusable one must not
           // reach `ResolvedAssets.preloads`, whose href is typed as a string.
           const { href: bad, ...rest } = link;
-          if ("_SOLID_DEV_" && bad !== undefined)
+          if ("_NOVA_DEV_" && bad !== undefined)
             preloadInvalid("href", "Preload href must be a non-empty string; dropping it.", bad);
           preloads.push(rest);
         }
-        if ("_SOLID_DEV_" && srcset && hasRelativeCandidate(srcset))
+        if ("_NOVA_DEV_" && srcset && hasRelativeCandidate(srcset))
           preloadInvalid(
             "imagesrcset",
             "imagesrcset candidates are not joined with the manifest base — they resolve " +
@@ -590,7 +590,7 @@ function createAssetTracking(lowPriorityPreloads) {
 // (`registerModule` is never reached on a miss), the client cannot preload
 // the module, and hydration fails far from the cause with a cryptic
 // `lazy() module "…" was not preloaded before hydration` error. The
-// resolution seam is the one choke point every consumer (solid's lazy,
+// resolution seam is the one choke point every consumer (nova's lazy,
 // frames) passes through and the only place the miss is still observable —
 // recording/serialization never sees the module at all. The warning is
 // unconditional (the server bundle has no dev build variant, and an
@@ -750,7 +750,7 @@ function preloadInvalid(field, message, value) {
 // as `$` (`Symbol.for`, so duplicate runtime copies agree). No data, JSON
 // included, can hold a symbol value, so a plain object with a `t` key is data
 // and never markup. A named key keeps the check one plain property read.
-const SSR_NODE = /*#__PURE__*/ Symbol.for("solid.ssrNode");
+const SSR_NODE = /*#__PURE__*/ Symbol.for("nova.ssrNode");
 function unrecognizedInsert(node) {
   devCheck({
     code: "UNRECOGNIZED_INSERT_VALUE",
@@ -808,12 +808,12 @@ function headTagInvalid(reason, message, detail) {
 }
 function registerPreloadLink(tracking, headRegistry, link, nonce) {
   if (!link || typeof link !== "object") {
-    if ("_SOLID_DEV_")
+    if ("_NOVA_DEV_")
       preloadInvalid("descriptor", 'registerAsset("preload") requires a descriptor object.', link);
     return null;
   }
   if (typeof link.as !== "string") {
-    if ("_SOLID_DEV_") preloadInvalid("as", 'registerAsset("preload") requires an as destination.');
+    if ("_NOVA_DEV_") preloadInvalid("as", 'registerAsset("preload") requires an as destination.');
     return null;
   }
   const as = asciiLowerCase(link.as);
@@ -833,7 +833,7 @@ function registerPreloadLink(tracking, headRegistry, link, nonce) {
     case "track":
       break;
     default:
-      if ("_SOLID_DEV_")
+      if ("_NOVA_DEV_")
         preloadInvalid(
           "as",
           `registerAsset("preload") received an unsupported as destination "${link.as}".`,
@@ -849,7 +849,7 @@ function registerPreloadLink(tracking, headRegistry, link, nonce) {
   // filtered too — `String(42)` would ship `imagesrcset="42"`, a source set
   // no browser can parse, and forge a resource identity out of garbage.
   const responsive = as === "image";
-  if ("_SOLID_DEV_" && !responsive && (isSetAttr(link.imagesrcset) || isSetAttr(link.imagesizes)))
+  if ("_NOVA_DEV_" && !responsive && (isSetAttr(link.imagesrcset) || isSetAttr(link.imagesizes)))
     preloadInvalid(
       isSetAttr(link.imagesrcset) ? "imagesrcset" : "imagesizes",
       'registerAsset("preload") only supports imagesrcset and imagesizes with as="image".'
@@ -861,7 +861,7 @@ function registerPreloadLink(tracking, headRegistry, link, nonce) {
       const value = link[name];
       if (!isSetAttr(value)) continue;
       if (typeof value !== "string") {
-        if ("_SOLID_DEV_")
+        if ("_NOVA_DEV_")
           preloadInvalid(name, `registerAsset("preload") expects a string ${name}.`, value);
         continue;
       }
@@ -870,12 +870,12 @@ function registerPreloadLink(tracking, headRegistry, link, nonce) {
     }
   }
   const href = typeof link.href === "string" && link.href ? link.href : null;
-  if ("_SOLID_DEV_" && !href && link.href != null && link.href !== false)
+  if ("_NOVA_DEV_" && !href && link.href != null && link.href !== false)
     preloadInvalid("href", "Preload href must be a non-empty string; dropping it.", link.href);
   // Spec: "One or both of the href or imagesrcset attributes must be present."
   // A source set only counts once it survived the image-only filter above.
   if (!href && !srcset) {
-    if ("_SOLID_DEV_")
+    if ("_NOVA_DEV_")
       preloadInvalid(
         "href",
         'registerAsset("preload") requires a non-empty string href or imagesrcset.'
@@ -887,7 +887,7 @@ function registerPreloadLink(tracking, headRegistry, link, nonce) {
   // present." Without it the source size defaults to 100vw, so a preload meant
   // for a narrower slot silently fetches the wrong candidate and the <img>
   // downloads a second one.
-  if ("_SOLID_DEV_" && srcset && !sizes && hasWidthDescriptor(srcset))
+  if ("_NOVA_DEV_" && srcset && !sizes && hasWidthDescriptor(srcset))
     preloadInvalid(
       "imagesizes",
       "imagesrcset uses a width descriptor, so imagesizes is required; without it the " +
@@ -913,7 +913,7 @@ function registerPreloadLink(tracking, headRegistry, link, nonce) {
   const identity = resourceIdentity("link", props);
   if (headRegistry.resources.has(identity)) return null;
   // A different CORS or credentials mode has a different preload key.
-  if ("_SOLID_DEV_" && props.crossorigin == null && (as === "font" || as === "fetch"))
+  if ("_NOVA_DEV_" && props.crossorigin == null && (as === "font" || as === "fetch"))
     preloadInvalid(
       "crossorigin",
       `registerAsset("preload") with as="${as}" has no crossorigin and may not match the eventual request.`
@@ -1000,7 +1000,7 @@ function registerHeadTags(registry, context, tracking, emitResource, nonce, tags
   for (let i = 0; i < tags.length; i++) {
     const desc = tags[i];
     if (!desc || !HEAD_ELIGIBLE_TAGS.has(desc.tag)) {
-      if ("_SOLID_DEV_")
+      if ("_NOVA_DEV_")
         headTagInvalid(
           "non-head-tag",
           `useHead: ignoring non-head tag <${desc && desc.tag}>`,
@@ -1064,7 +1064,7 @@ function headShellReady(registry, block) {
       evalHeadProps(desc.props || {}, rel !== undefined ? { rel } : undefined);
     } catch (err) {
       if (pends(err)) continue;
-      if ("_SOLID_DEV_")
+      if ("_NOVA_DEV_")
         headTagInvalid(
           "props-error",
           `useHead: error evaluating resource tag props: ${errorText(err)}`,
@@ -1135,7 +1135,7 @@ function emitHeadResource(registry, context, tracking, emitResource, nonce, desc
       });
       return;
     }
-    if ("_SOLID_DEV_")
+    if ("_NOVA_DEV_")
       headTagInvalid(
         "props-error",
         `useHead: error evaluating resource tag props: ${errorText(err)}`,
@@ -1218,7 +1218,7 @@ function commitHeadBoundary(registry, boundary, isPendingFragment) {
       try {
         resolved = reg.list();
       } catch (err) {
-        if ("_SOLID_DEV_")
+        if ("_NOVA_DEV_")
           headTagInvalid(
             "group-error",
             `useHead: error evaluating head group membership: ${errorText(err)}`,
@@ -1231,7 +1231,7 @@ function commitHeadBoundary(registry, boundary, isPendingFragment) {
       for (let j = 0; j < resolved.length; j++) {
         const desc = resolved[j];
         if (!desc || !HEAD_ELIGIBLE_TAGS.has(desc.tag)) {
-          if ("_SOLID_DEV_")
+          if ("_NOVA_DEV_")
             headTagInvalid(
               "non-head-tag",
               `useHead: ignoring non-head tag <${desc && desc.tag}>`,
@@ -1262,7 +1262,7 @@ function commitHeadBoundary(registry, boundary, isPendingFragment) {
         );
         key = evalHeadValue(desc.key);
       } catch (err) {
-        if ("_SOLID_DEV_")
+        if ("_NOVA_DEV_")
           headTagInvalid(
             "props-error",
             `useHead: error evaluating tag props: ${errorText(err)}`,
@@ -1274,7 +1274,7 @@ function commitHeadBoundary(registry, boundary, isPendingFragment) {
       if ((identity === "base" || identity === "charset") && registry.shellFlushed) {
         // Shell-only: a charset that changes mid-stream or a base that
         // changes after relative URLs resolved is incoherent by definition.
-        if ("_SOLID_DEV_")
+        if ("_NOVA_DEV_")
           headTagInvalid(
             "after-shell-flush",
             `useHead: <${desc.tag}> (${identity}) registered after shell flush is ignored`,
@@ -1409,7 +1409,7 @@ function flushHeadFragment(registry, boundary, nonce) {
       for (const name in t.props) {
         if (name === "children" || name === "ref" || isEventName(name)) continue;
         if (!HEAD_ATTR_NAME.test(name)) {
-          if ("_SOLID_DEV_")
+          if ("_NOVA_DEV_")
             headTagInvalid(
               "invalid-attribute",
               `useHead: ignoring invalid attribute name "${name}"`,
@@ -1531,7 +1531,7 @@ function renderHeadAttrHtml(props) {
   for (const name in props) {
     if (name === "children" || name === "ref" || isEventName(name)) continue;
     if (!HEAD_ATTR_NAME.test(name)) {
-      if ("_SOLID_DEV_")
+      if ("_NOVA_DEV_")
         headTagInvalid(
           "invalid-attribute",
           `useHead: ignoring invalid attribute name "${name}"`,
@@ -1598,7 +1598,7 @@ export function useHead(tag: HeadTag | HeadTag[] | (() => HeadTag | HeadTag[])):
 export function useHead(tags) {
   const ctx = sharedConfig.context;
   if (!ctx || !ctx.registerHeadTags) {
-    if ("_SOLID_DEV_")
+    if ("_NOVA_DEV_")
       headTagInvalid(
         "outside-render",
         "useHead() called outside of a server render; registration ignored."
@@ -1936,7 +1936,7 @@ export function renderToString(code, options = {}) {
     // still write.
     //
     // A string render's shell is the whole document: complete here, so the
-    // commit below reads its `shellMs` for `solid-shell`.
+    // commit below reads its `shellMs` for `nova-shell`.
     if (render) render.shell();
     if (requestEvent && requestEvent.response) {
       commitResponseStub(requestEvent.response, { event: requestEvent });
@@ -2019,7 +2019,7 @@ export function renderToStream<T>(
      * through the stream itself and apply in the browser. The resolved
      * `useHead` title is a literal `<title>` tag in the string: a host that
      * writes its own `<title>` should route it through `useHead` instead
-     * (one source, precedence resolved by Solid), or place this string
+     * (one source, precedence resolved by Nova), or place this string
      * ahead of its tag. Not called when the shell has a `</head>`
      * (splicing is automatic then).
      */
@@ -2180,7 +2180,7 @@ export function renderToStream(code, options = {}) {
   // chose to discard the page (a pre-flush redirect) — nobody left.
   const abandon = (disconnect, quiet) => {
     if (dead) return;
-    if ("_SOLID_OBSERVE_" && disconnect && !quiet)
+    if ("_NOVA_OBSERVE_" && disconnect && !quiet)
       emitFinding(
         {
           code: "SSR_STREAM_ABANDONED",
@@ -2279,7 +2279,7 @@ export function renderToStream(code, options = {}) {
   // owns the failure, so this is where its finding is recorded (a boundary
   // records its own before calling `failRender`, with its owner path).
   const failRootRender = err => {
-    if ("_SOLID_OBSERVE_")
+    if ("_NOVA_OBSERVE_")
       emitFinding(
         {
           code: "SSR_RENDER_ERROR_CONTAINED",
@@ -2899,7 +2899,7 @@ export function renderToStream(code, options = {}) {
     // its length would turn one fragment's failure into a whole-request one.
     if (key == null) return;
     const { fragments, serialized } = releaseSubtree(key, false);
-    if ("_SOLID_OBSERVE_" && (fragments || serialized))
+    if ("_NOVA_OBSERVE_" && (fragments || serialized))
       emitFinding(
         {
           code: "SSR_SUBTREE_ABANDONED",
@@ -3031,9 +3031,9 @@ export function renderToStream(code, options = {}) {
     document: !options.sink,
     // Dependency edges (deferred hydration): a render configured with the
     // server-components codec names its plain signals and records which ones
-    // each slot fill reads (solid's server edges.ts). Every other render
+    // each slot fill reads (nova's server edges.ts). Every other render
     // takes the plain paths.
-    edges: !!options.plugins && options.plugins.some(p => p.tag === "solid/server-component"),
+    edges: !!options.plugins && options.plugins.some(p => p.tag === "nova/server-component"),
     // The document face's live-hole carrier (Stage 4). Components render
     // under per-component context CLONES (spread copies), so a mutation on
     // the clone a server component armed under never reaches this root
@@ -3550,7 +3550,7 @@ export function renderToStream(code, options = {}) {
     // The shell is complete — html and head resolved, about to be handed to
     // the sink: the render record's `shellMs` is final here, BEFORE the
     // handoff, because the response head commits from inside the sink's
-    // first write (`createSSRResponse`) and projects `solid-shell` from it.
+    // first write (`createSSRResponse`) and projects `nova-shell` from it.
     if (render) render.shell();
     // `preloads`, `preloadLinks` and `inlineStyles` are the LIVE tracking
     // containers, not snapshots: a post-shell registration pushes into them
@@ -4208,7 +4208,7 @@ export function createLiveHoles(sink, scoped, settled, errorScope) {
   // finding is located by the hole's owner (its component path); the hole's
   // expression is not named, because keeping it on every scoped hole costs
   // the render even in dev.
-  const latched = !"_SOLID_DEV_"
+  const latched = !"_NOVA_DEV_"
     ? null
     : (owner, cause, content) => {
         devCheck(
@@ -4323,7 +4323,7 @@ export function createLiveHoles(sink, scoped, settled, errorScope) {
     for (let i = 0; i < rows.length; i++)
       if (i >= last.length || rows[i] !== last[i]) {
         const patch = i < last.length ? rowPatch(last[i], rows[i]) : null;
-        ops.push(patch ? ("_SOLID_DEV_" ? [i, patch.p, patch.h] : [i, patch.p]) : [i, rows[i]]);
+        ops.push(patch ? ("_NOVA_DEV_" ? [i, patch.p, patch.h] : [i, patch.p]) : [i, rows[i]]);
         html.push(rows[i]);
       }
     if (ops.length >= rows.length) return null;
@@ -4612,7 +4612,7 @@ export function createLiveHoles(sink, scoped, settled, errorScope) {
           // impure part ran): the hole is not re-runnable. Close and latch
           // what the retry path shipped.
           if (engine.sweptOwners && res.h.length) {
-            if ("_SOLID_DEV_") latched(owner, "owners", true);
+            if ("_NOVA_DEV_") latched(owner, "owners", true);
             b.closed = true;
             sink.closeBinding(b.key);
             return;
@@ -4866,7 +4866,7 @@ export function createLiveHoles(sink, scoped, settled, errorScope) {
             // `swept`); a real error is terminal, same rule as content holes.
             if (ssrHandleError(err, true)) {
               if (!engine.sweptOwners) return;
-              if ("_SOLID_DEV_") latched(owner, "owners", false);
+              if ("_NOVA_DEV_") latched(owner, "owners", false);
               b.closed = true;
               sink.closeBinding(b.key);
               return;
@@ -4880,7 +4880,7 @@ export function createLiveHoles(sink, scoped, settled, errorScope) {
             engine.scope = prevScope;
           }
           if (engine.gateHit) {
-            if ("_SOLID_DEV_") latched(owner, "records", false);
+            if ("_NOVA_DEV_") latched(owner, "records", false);
             b.closed = true;
             sink.closeBinding(b.key);
             return;
@@ -4929,7 +4929,7 @@ function attrNames(text) {
 // when the structure differs or a text run carries an entity this
 // decoder doesn't know; the row then ships whole. Shares `rowShape` with
 // the client (wire-tier.ts), which must hash identically.
-const ROW_HTML = Symbol.for("solid.rowHtml");
+const ROW_HTML = Symbol.for("nova.rowHtml");
 const ROW_TOKEN = /<(\/?)([a-zA-Z][^\s/>]*)((?:[^>"']|"[^"]*"|'[^']*')*)>|<!--([\s\S]*?)-->/g;
 const ROW_VOID = /^(?:area|base|br|col|embed|hr|img|input|link|meta|source|track|wbr)$/i;
 const ROW_FOREIGN = /^(?:svg|math)$/i;
@@ -4984,7 +4984,7 @@ function rowPatch(a, b) {
       stack.pop();
     } else {
       el++;
-      if ("_SOLID_DEV_") h = rowShape(h, ma[2], top[0]);
+      if ("_NOVA_DEV_") h = rowShape(h, ma[2], top[0]);
       top[1]++;
       const foreign = top[2] || ROW_FOREIGN.test(ma[2]);
       if (ma[3] !== mb[3]) {
@@ -5184,7 +5184,7 @@ export function ssr(t) {
       // set by `escapeLate`; scope wrappers and group fns are not candidates
       // and skip the read). `checkUnscopedHole` reports a hole that built
       // content at a position other than the one it was registered at.
-      const devNext = "_SOLID_DEV_" && hole.$reg !== undefined ? devPeekId() : undefined;
+      const devNext = "_NOVA_DEV_" && hole.$reg !== undefined ? devPeekId() : undefined;
       // Live frame renders route thunk content holes through the live-hole
       // engine (mark + ledger binding). In-tag positions must never be
       // intercepted — a comment cannot sit inside a tag — including by the
@@ -5246,7 +5246,7 @@ export function ssr(t) {
           if (live && !hp.pos[i - 1]) for (const h of result.h) live.retry(h, capturing && cap);
         }
       }
-      if ("_SOLID_DEV_" && devNext !== undefined) checkUnscopedHole(devNext, t, i - 1, hole);
+      if ("_NOVA_DEV_" && devNext !== undefined) checkUnscopedHole(devNext, t, i - 1, hole);
     } else if (result !== null) {
       resolveSSRNode(hole, result);
     } else {
@@ -5916,7 +5916,7 @@ function escapeLate(fn) {
   // `UNSCOPED_HOLE_ALLOCATED_IDS` (`checkUnscopedHole`) names it.
   w.$fn = fn;
   // Dev: the counter position it was registered at.
-  if ("_SOLID_DEV_") w.$reg = devPeekId();
+  if ("_NOVA_DEV_") w.$reg = devPeekId();
   if (fn.$lhSkip) w.$lhSkip = true;
   if (fn.$lhSuppress) w.$lhSuppress = true;
   if (fn.$lhBinding) w.$lhBinding = fn.$lhBinding;
@@ -6466,7 +6466,7 @@ function tryResolveString(node, nested?: boolean) {
     if (node.$ !== SSR_NODE) {
       // Not a template object — mirror the client's dev warn-and-skip
       // instead of crashing downstream on a malformed template shape.
-      if ("_SOLID_DEV_") unrecognizedInsert(node);
+      if ("_NOVA_DEV_") unrecognizedInsert(node);
       return "";
     }
     if (node.h && node.h.length > 0) return { merge: node };
@@ -6520,7 +6520,7 @@ export function resolveSSRNode(node, result = { t: [""], h: [], p: [], $: SSR_NO
     }
   } else if (t === "object") {
     if (node.$ !== SSR_NODE) {
-      if ("_SOLID_DEV_") unrecognizedInsert(node);
+      if ("_NOVA_DEV_") unrecognizedInsert(node);
     } else if (node.h) {
       result.t[result.t.length - 1] += node.t[0];
       if (node.t.length > 1) {
@@ -6587,7 +6587,7 @@ function resolveSSRSync(node) {
 // Registered symbol: the AsyncLocalStorage parked on globalThis must be
 // found by every copy of this module (core entry and server-functions entry
 // bundle separately downstream).
-export const RequestContext: unique symbol = Symbol.for("solid.RequestContext") as any; /**
+export const RequestContext: unique symbol = Symbol.for("nova.RequestContext") as any; /**
  * Where a server-side failure was met, as the server error hook hears it.
  *
  * `kind: "render"` — `fallback`: an `<Errored>` rendered its fallback;
@@ -6644,7 +6644,7 @@ export interface ServerErrorsConfig {
   onError?: ServerErrorHook;
 }
 
-const ServerErrors: unique symbol = Symbol.for("solid-js/server/errors") as any;
+const ServerErrors: unique symbol = Symbol.for("nova-js/server/errors") as any;
 
 /**
  * Registers the ambient server error hook — the one call a server
@@ -6663,7 +6663,7 @@ const ServerErrors: unique symbol = Symbol.for("solid-js/server/errors") as any;
  * configureServerErrors({
  *   onError: (error, { kind, handling, boundary, functionId }) => {
  *     Sentry.captureException(error, {
- *       mechanism: { type: `solid.${kind}.${handling}`, handled: handling !== "failed" }
+ *       mechanism: { type: `nova.${kind}.${handling}`, handled: handling !== "failed" }
  *     });
  *   }
  * });
@@ -6723,7 +6723,7 @@ export function reportRequestFailure(error, event) {
 
 /**
  * The current request event, when called on the server inside a request
- * scope (established by `provideRequestEvent` from `@solidjs/web/storage`
+ * scope (established by `provideRequestEvent` from `@novajs/web/storage`
  * or by the framework). Undefined on the client and outside a request.
  * Read it above `await` boundaries in partially-polyfilled environments.
  */
@@ -6755,7 +6755,7 @@ export function getRequestEvent() {
 // Parked on the global under a registered symbol, like `RequestContext`:
 // the server-functions entry bundles its own copy of `getRequestEvent`
 // (a direct call's event) and must see the roots this copy's renders claim.
-const RENDER_ROOTS = Symbol.for("@solidjs/web/render-roots");
+const RENDER_ROOTS = Symbol.for("@novajs/web/render-roots");
 
 function renderRoots(): WeakMap<object, any> {
   const g = globalThis as any;
@@ -6793,7 +6793,7 @@ export interface HydrationWriter {
    * already written by this render (the first write wins) or the render no
    * longer takes values (a finished `renderToString`, a completed stream).
    * `deferStream` holds the shell until a promise settles. Prefix keys with
-   * the library's own namespace (`"sq:"`); Solid's own entries are keyed by
+   * the library's own namespace (`"sq:"`); Nova's own entries are keyed by
    * hydration id.
    */
   write(key: string, value: unknown, options?: { deferStream?: boolean }): boolean;
@@ -6912,7 +6912,7 @@ export function setLinkClaim(handler: LinkClaimHandler | undefined): boolean;
 export function setLinkClaim(handler) {
   const ctx = currentRenderContext();
   if (!ctx) {
-    if ("_SOLID_DEV_")
+    if ("_NOVA_DEV_")
       console.warn(
         "setLinkClaim was called outside a render: no render was found through the current owner or the request scope. Call it during component setup."
       );
@@ -6976,11 +6976,11 @@ function peekRequestEvent() {
 /**
  * Opens the render's recording, from which the response's `Server-Timing`
  * metrics are projected at head commit (trace.ts `TimedWork`): the
- * `"render"` record (`observeRender` — `solid-shell` is its `shellMs`,
+ * `"render"` record (`observeRender` — `nova-shell` is its `shellMs`,
  * stamped when the shell completes) under its own gate, and the seam the
  * reactive library's boundary files its `"boundary"` records through
  * (`_recordBoundary` on the render context — it formats nothing) for
- * `solid-boundary`. The seam is installed under the boundary record's own
+ * `nova-boundary`. The seam is installed under the boundary record's own
  * gate (`timesServerWork("boundary")`, the rule the boundary applies before
  * building one): the two sides of one measurement agree by construction,
  * and a render context from a build tier the boundary's differs from (a
@@ -6989,7 +6989,7 @@ function peekRequestEvent() {
  * render; a closure in observe builds, nothing in prod.
  */
 function timeDocument(context, trace, mode, requestEvent) {
-  if (!"_SOLID_OBSERVE_" || records() === undefined) return undefined;
+  if (!"_NOVA_OBSERVE_" || records() === undefined) return undefined;
   const render = observeRender(trace, mode, requestEvent);
   // The router's initial-route declaration (the server entry's `withOrigin`
   // files it here) lands on the render record: under the record's own gate,
@@ -7097,7 +7097,7 @@ function reportLostHeaderWrite(method, name) {
   // Located by the current owner when there is one (a write from inside a
   // late-rendering component names that component); none for a handler
   // writing after the render.
-  if ("_SOLID_OBSERVE_")
+  if ("_NOVA_OBSERVE_")
     recordFinding({
       code: "LATE_HEADER_WRITE",
       kind: "head",
@@ -7105,7 +7105,7 @@ function reportLostHeaderWrite(method, name) {
       message,
       data: { method, name: String(name) }
     });
-  if ("_SOLID_DEV_") throw new Error(message);
+  if ("_NOVA_DEV_") throw new Error(message);
   console.error(message);
 } /**
  * Flips a response stub to `committed` — the moment its head freezes on

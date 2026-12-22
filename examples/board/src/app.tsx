@@ -1,6 +1,6 @@
 // The app root. One screen and nowhere to navigate, so there is no router:
 // the board under this tab's identity.
-import { Errored } from "solid-js";
+import { Errored } from "nova-js";
 import { IdentityProvider } from "~/identity";
 import BoardScreen from "~/board";
 import "./app.css";

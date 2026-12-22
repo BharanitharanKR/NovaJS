@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 // #4841: a detail memo keyed on the selection fails while other actions are
@@ -23,7 +23,7 @@ import {
   createSignal,
   refresh,
   flush
-} from "solid-js";
+} from "nova-js";
 import { render } from "../src/index.js";
 
 const tick = async () => {

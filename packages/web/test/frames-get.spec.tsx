@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 // Stage 8 B6 — `GET` server components end to end, the client half. A
@@ -10,7 +10,7 @@
 // to POST at the same address and the same frame stream comes back. A live
 // reference's url is its live address (open decision (d)).
 import { afterEach, describe, expect, test, vi } from "vitest";
-import { createRoot, Loading } from "solid-js";
+import { createRoot, Loading } from "nova-js";
 import { dynamic } from "../src/index.js";
 import { installServerComponents } from "../frames/src/client.js";
 import {

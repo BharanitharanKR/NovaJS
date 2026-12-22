@@ -58,7 +58,7 @@ describe("Type checking the typed path proxy", () => {
     paths.users.settings;
 
     // Search params are typed by the route's Standard Schema
-    paths.search({ q: "solid", page: 2 });
+    paths.search({ q: "nova", page: 2 });
     // @ts-expect-error page is a number
     paths.search({ page: "2" });
 
@@ -164,7 +164,7 @@ describe("Type checking the typed path proxy", () => {
     Defined.paths.users("abc");
     // @ts-expect-error no such route segment
     Defined.paths.missing;
-    Defined.paths.find({ q: "solid", page: 2 });
+    Defined.paths.find({ q: "nova", page: 2 });
     // @ts-expect-error page is a number (schema survives defineRoute)
     Defined.paths.find({ page: "2" });
 

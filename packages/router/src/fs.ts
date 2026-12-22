@@ -1,5 +1,5 @@
-import { DEV, lazy } from "solid-js";
-import { isServerFunction } from "@solidjs/web";
+import { DEV, lazy } from "nova-js";
+import { isServerFunction } from "@novajs/web";
 import { serverRoutes } from "filesystem-routing/flags";
 
 import * as server from "./fsServer.js";
@@ -27,7 +27,7 @@ import type {
  *
  * ```ts
  * import { pageRoutes } from "virtual:file-routes";
- * import { fileRoutes } from "@solidjs/router/fs";
+ * import { fileRoutes } from "@novajs/router/fs";
  *
  * const router = createRouter({ routes: fileRoutes(pageRoutes) });
  * ```
@@ -183,7 +183,7 @@ export function fileRoutes<const T extends readonly FileRouteEntry[]>(
     }
     let component = components.get(ref.src);
     if (!component) {
-      // moduleUrl is lazy()'s third argument as of solid 2.0.0-rc.1 (options
+      // moduleUrl is lazy()'s third argument as of nova 2.0.0-rc.1 (options
       // moved second); route components are default exports, so no { export }.
       component = lazy(
         // A `"use server"` default the scanner did not see (behind a wrapper

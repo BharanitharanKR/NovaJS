@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  *
  * The plain-response streaming bound (frames savings pass §6 decision 4,
  * ruled 2026-10-06; frames-rulings §"The server half" (ii)). A plain
@@ -13,8 +13,8 @@
  * ends a plain response as the time bound does.
  */
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { createMemo } from "solid-js";
-import { Loading } from "@solidjs/web";
+import { createMemo } from "nova-js";
+import { Loading } from "@novajs/web";
 import { renderServerComponent, serverComponentResponse } from "../../frames/src/frame-sink.js";
 import { ChunkReader } from "../../server-functions/src/shared.js";
 import { completion, has, records, values, writesSegment } from "./wire.js";

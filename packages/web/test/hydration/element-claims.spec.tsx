@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  *
  * Hydration variant of the element-claim ordering (#3923): a server-rendered
@@ -10,8 +10,8 @@
  * hydration — and later client writes to declared attributes re-claim.
  */
 import { afterEach, beforeEach, describe, expect, test } from "vitest";
-import { hydrate, registerElementClaim } from "@solidjs/web";
-import { createSignal, flush, getOwner, onCleanup } from "solid-js";
+import { hydrate, registerElementClaim } from "@novajs/web";
+import { createSignal, flush, getOwner, onCleanup } from "nova-js";
 
 describe("element claims under hydration", () => {
   const container = document.createElement("div");

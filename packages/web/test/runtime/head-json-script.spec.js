@@ -12,7 +12,7 @@
  * singleton and this file seeds server-shaped head markup.
  */
 import * as r from "../../src/client.js";
-import { createRoot } from "solid-js";
+import { createRoot } from "nova-js";
 
 // Registry applies on a microtask.
 const tick = () => Promise.resolve();

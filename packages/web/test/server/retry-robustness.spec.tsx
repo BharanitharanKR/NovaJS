@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  */
 // Regression coverage for the SSR stack-overflow diagnosis amplifiers
 // (router-free minimal repros). The incident's trigger was a plugin
@@ -18,9 +18,9 @@
 //    render reports through `onError` and winds down — the request fails,
 //    the process survives.
 import { describe, expect, test } from "vitest";
-import { renderToStream, Loading } from "@solidjs/web";
-import type { JSX } from "@solidjs/web";
-import { lazy, NotReadyError } from "solid-js";
+import { renderToStream, Loading } from "@novajs/web";
+import type { JSX } from "@novajs/web";
+import { lazy, NotReadyError } from "nova-js";
 
 function renderComplete(code: () => any, options: any = {}): Promise<string> {
   return new Promise(resolve => {

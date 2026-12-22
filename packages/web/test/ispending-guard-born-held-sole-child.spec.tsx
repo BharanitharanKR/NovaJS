@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 // D-23 with the guarded branch as the ONLY child of its parent (a
@@ -9,7 +9,7 @@
 // enabled, empty input before the commit. Same contract as the sibling form
 // in ispending-guard-born-held.spec.tsx.
 import { expect, test } from "vitest";
-import { Loading, Show, action, createMemo, createSignal, flush, isPending } from "solid-js";
+import { Loading, Show, action, createMemo, createSignal, flush, isPending } from "nova-js";
 import { render } from "../src/index.js";
 const tick = async () => {
   for (let i = 0; i < 8; i++) await Promise.resolve();

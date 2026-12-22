@@ -1,4 +1,4 @@
-import type { Component, VoidComponent } from "solid-js";
+import type { Component, VoidComponent } from "nova-js";
 import { createRouter, defineRoute } from "../src/routers/factory.jsx";
 import { intentPreload } from "../src/preload.js";
 import { useMatch } from "../src/routing.js";

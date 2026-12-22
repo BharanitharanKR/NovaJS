@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  *
  * Client half of the document live-channel parity pair (see
@@ -15,8 +15,8 @@
  * module state — one page per module instance.
  */
 import { afterEach, describe, expect, test, vi } from "vitest";
-import { flush } from "solid-js";
-import { hydrate } from "@solidjs/web";
+import { flush } from "nova-js";
+import { hydrate } from "@novajs/web";
 import { installServerComponents, createFrameHost } from "../../frames/src/client.js";
 import { createJSONDataTable } from "../../serialization/src/serializer.js";
 import { reviveContainerTraces } from "../../frames/src/frame-container-plugin.js";
@@ -65,7 +65,7 @@ describe("document live channel — hydration (streamed)", () => {
 
     // The shell: first yield in the markup.
     applyChunk(container, shell, true);
-    const frame = container.querySelector(`solid-frame[data-fid="${FID}"]`)!;
+    const frame = container.querySelector(`nova-frame[data-fid="${FID}"]`)!;
     expect(frame).toBeTruthy();
     const md = container.querySelector(".md")!;
     expect(md.textContent).toBe(YIELDS[0]);

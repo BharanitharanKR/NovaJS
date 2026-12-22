@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  *
  * C13 — one sweep, one frame: the SERVER half (frames-rulings §"The server
  * half", the sweep delimiter). The sink's `sweep()` walks every binding in
@@ -15,8 +15,8 @@
  */
 import { describe, expect, it } from "vitest";
 import vm from "node:vm";
-import { createMemo, For } from "solid-js";
-import { Loading, renderToStream } from "@solidjs/web";
+import { createMemo, For } from "nova-js";
+import { Loading, renderToStream } from "@novajs/web";
 import {
   frameTransformDirectResult,
   renderServerComponent,

@@ -9,9 +9,9 @@ export const DEVTOOLS_MOUNT_ID = 'virtual:solid-devtools/mount';
  */
 export function devtoolsConnectCode(): string[] {
   return [
-    `import * as __solidDevtools from '${DEVTOOLS_PACKAGE}';`,
-    `if (import.meta.hot && typeof __solidDevtools.connectDevServer === 'function') {`,
-    `  __solidDevtools.connectDevServer(import.meta.hot);`,
+    `import * as __novaDevtools from '${DEVTOOLS_PACKAGE}';`,
+    `if (import.meta.hot && typeof __novaDevtools.connectDevServer === 'function') {`,
+    `  __novaDevtools.connectDevServer(import.meta.hot);`,
     `}`,
   ];
 }

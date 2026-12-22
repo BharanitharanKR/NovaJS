@@ -4,14 +4,14 @@
 // `dynamicComponent()` over a server-function reference, inside the compiled
 // shell of sc-shell.jsx (templates with ordinary attributes — no element
 // spread — For / Show / Loading / Errored, a lazy child). Compiled hydratable by the measured
-// checkout's @solidjs/compiler, like the `app: compiled hydrating` scenario.
+// checkout's @novajs/compiler, like the `app: compiled hydrating` scenario.
 // The delta against the hand-written page is what the compiled templates
-// retain of @solidjs/web — the attribute runtime and the hydratable walk
+// retain of @novajs/web — the attribute runtime and the hydratable walk
 // helpers — plus the compiled app's own bytes (the `app` package).
-import { hydrate } from "@solidjs/web";
-import { dynamicComponent } from "solid-js";
-import { installServerComponents } from "@solidjs/web/frames";
-import { createServerReference } from "@solidjs/web/server-functions/client";
+import { hydrate } from "@novajs/web";
+import { dynamicComponent } from "nova-js";
+import { installServerComponents } from "@novajs/web/frames";
+import { createServerReference } from "@novajs/web/server-functions/client";
 import Shell from "./sc-shell.jsx";
 
 installServerComponents();

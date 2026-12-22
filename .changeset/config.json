@@ -3,9 +3,9 @@
   "changelog": "@changesets/cli/changelog",
   "commit": false,
   "fixed": [
-    ["solid-js", "@solidjs/signals", "@solidjs/web", "@solidjs/universal", "@solidjs/diagnostics"]
+    ["nova-js", "@novajs/signals", "@novajs/web", "@novajs/universal", "@novajs/diagnostics"]
   ],
-  "linked": [["@solidjs/compiler", "@solidjs/babel-plugin"]],
+  "linked": [["@novajs/compiler", "@novajs/babel-plugin"]],
   "access": "public",
   "baseBranch": "main",
   "updateInternalDependencies": "patch",

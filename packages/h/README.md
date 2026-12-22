@@ -1,6 +1,6 @@
-# Solid HyperScript
+# Nova HyperScript
 
-This sub module provides a HyperScript method for Solid. This is useful to use Solid in non-compiled environments or in some environments where you can only use a standard JSX transform. This method can be used as the JSX factory function.
+This sub module provides a HyperScript method for Nova. This is useful to use Nova in non-compiled environments or in some environments where you can only use a standard JSX transform. This method can be used as the JSX factory function.
 
 HyperScript function takes a few forms. The 2nd props argument is optional. Children may be passed as either an array to the 2nd/3rd argument or as every argument past the 2nd.
 
@@ -15,7 +15,7 @@ h(Button, { title: "My button" }, "Click Me");
 h("div", { title: "My button" }, h("span", "1"), h("span", "2"), h("span", "3"));
 ```
 
-This is the least efficient way to use Solid as it requires a slightly larger runtime that isn't treeshakeable, and cannot leverage anything in the way of analysis, so it requires manual wrapping of expressions and has a few other caveats (see below).
+This is the least efficient way to use Nova as it requires a slightly larger runtime that isn't treeshakeable, and cannot leverage anything in the way of analysis, so it requires manual wrapping of expressions and has a few other caveats (see below).
 
 **Rendering:** `render(h(App), el)`.
 
@@ -26,9 +26,9 @@ Nested `h(...)` thunks, including ones returned from accessors like `() => (show
 ## Example
 
 ```js
-import { render } from "@solidjs/web";
-import h from "@solidjs/h";
-import { createSignal } from "solid-js";
+import { render } from "@novajs/web";
+import h from "@novajs/h";
+import { createSignal } from "nova-js";
 
 function Button(props) {
   return h("button.btn-primary", props);
@@ -46,22 +46,22 @@ render(h(Counter), document.getElementById("app"));
 
 ## TypeScript JSX
 
-When using TypeScript's automatic JSX runtime with hyperscript, point `jsxImportSource` at `@solidjs/h`:
+When using TypeScript's automatic JSX runtime with hyperscript, point `jsxImportSource` at `@novajs/h`:
 
 ```json
 {
   "compilerOptions": {
     "jsx": "react-jsx",
-    "jsxImportSource": "@solidjs/h"
+    "jsxImportSource": "@novajs/h"
   }
 }
 ```
 
-`solid-js` does not provide JSX runtime types in 2.0. Web JSX should use `@solidjs/web`; hyperscript JSX should use `@solidjs/h`.
+`nova-js` does not provide JSX runtime types in 2.0. Web JSX should use `@novajs/web`; hyperscript JSX should use `@novajs/h`.
 
 ## Differences from JSX
 
-There are a few differences from Solid's JSX that are important to note. And also apply when attempting use any transformation that would compile to HyperScript.
+There are a few differences from Nova's JSX that are important to note. And also apply when attempting use any transformation that would compile to HyperScript.
 
 1. Reactive expression must be manually wrapped in functions to be reactive.
 
@@ -80,14 +80,14 @@ h("div", { id: () => props.id }, () => firstName() + lastName());
 <div class={selectedClass()} {...props} />;
 
 // hyperscript
-import { merge } from "solid-js";
+import { merge } from "nova-js";
 
 h("div", merge({ class: selectedClass }, props));
 ```
 
 3. Events on components require explicit event in the arguments
 
-Solid's HyperScript automatically wraps functions passed to props of components with no arguments in getters so you need to provide one to prevent this. The same applies to render props like in the `<For>` component.
+Nova's HyperScript automatically wraps functions passed to props of components with no arguments in getters so you need to provide one to prevent this. The same applies to render props like in the `<For>` component.
 
 ```js
 // good

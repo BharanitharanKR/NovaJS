@@ -1,6 +1,6 @@
-import { createMemo, isHydrating, Loading, Show } from "solid-js";
-import { sharedConfig } from "solid-js/internal";
-import { isServer } from "@solidjs/web";
+import { createMemo, isHydrating, Loading, Show } from "nova-js";
+import { sharedConfig } from "nova-js/internal";
+import { isServer } from "@novajs/web";
 import { createRouter, query, useIsRouting } from "../../src/index.js";
 
 // Captured before hydration can swap the global for a tracking run.

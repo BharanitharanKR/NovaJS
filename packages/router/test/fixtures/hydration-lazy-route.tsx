@@ -1,6 +1,6 @@
-import { createMemo, lazy, Loading } from "solid-js";
-import { sharedConfig } from "solid-js/internal";
-import { isServer } from "@solidjs/web";
+import { createMemo, lazy, Loading } from "nova-js";
+import { sharedConfig } from "nova-js/internal";
+import { isServer } from "@novajs/web";
 import { createRouter, query, useIsRouting } from "../../src/index.js";
 
 // Route components are lazy with a moduleUrl, as the Vite plugin's file routes

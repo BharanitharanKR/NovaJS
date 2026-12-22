@@ -1,13 +1,13 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  */
 // #4568: under a `<Loading>` that has not revealed yet, a rejection reaches
 // `<Errored>` at once even when a `latest()` reader under the same boundary
 // reads a derive whose upstream still has a flight out for an older question.
 // An error is an answer: it ends the wait like a value (F-12, D-41), and the
 // obsolete flight answers a question no reader asks anymore.
-import { render } from "@solidjs/web";
-import { createMemo, createSignal, Errored, flush, latest, Loading } from "solid-js";
+import { render } from "@novajs/web";
+import { createMemo, createSignal, Errored, flush, latest, Loading } from "nova-js";
 import { describe, expect, it } from "vitest";
 
 const tick = async () => {

@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  *
  * Hydration safety for `clientOnly`: the server renders only the fallback
@@ -9,8 +9,8 @@
  * component swaps in only after settle + module load.
  */
 import { describe, expect, test, vi, beforeEach, afterEach } from "vitest";
-import { flush, type Component } from "solid-js";
-import { hydrate, clientOnly } from "@solidjs/web";
+import { flush, type Component } from "nova-js";
+import { hydrate, clientOnly } from "@novajs/web";
 import type * as WebServer from "../../types/server.js";
 
 function setupHydration() {

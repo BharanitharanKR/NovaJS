@@ -2,8 +2,8 @@
 // provider's `url` prop supplies the location, so one module-scope router
 // instance (and one compiled route tree) serves every URL.
 import { vi } from "vitest";
-import { renderToString } from "@solidjs/web";
-import { provideRequestEvent } from "@solidjs/web/storage";
+import { renderToString } from "@novajs/web";
+import { provideRequestEvent } from "@novajs/web/storage";
 import { createRouter, useLocation } from "../../src/index.js";
 
 describe("static render without a request event", () => {

@@ -1,9 +1,9 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  */
 import { describe, expect, test } from "vitest";
-import { createComponent, Errored, Loading } from "solid-js";
-import { renderToString } from "@solidjs/web";
+import { createComponent, Errored, Loading } from "nova-js";
+import { renderToString } from "@novajs/web";
 
 // A boundary's content never passes a compiled `escape` hole: the boundary
 // resolves it itself. <Loading> escaped it; <Errored> wrote a string child as

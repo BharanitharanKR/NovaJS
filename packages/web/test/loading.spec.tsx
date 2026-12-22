@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 
@@ -20,7 +20,7 @@ import {
   isPending,
   latest,
   flush
-} from "solid-js";
+} from "nova-js";
 import { render } from "../src/index.js";
 
 beforeEach(() => {

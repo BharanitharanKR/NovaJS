@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  *
  * `dynamicComponent` parity fixture: one page, two mounts — a plain client
  * component (a sync source) and a NON-LIVE server component reference (an
@@ -19,8 +19,8 @@
  * test/hydration/dynamic-component-parity.spec.tsx (hydrates the artifact
  * with each entry point).
  */
-import { createSignal, Loading, type Component } from "solid-js";
-import { dynamic, dynamicComponent } from "@solidjs/web";
+import { createSignal, Loading, type Component } from "nova-js";
+import { dynamic, dynamicComponent } from "@novajs/web";
 
 export const VIAS = ["dynamic", "dynamicComponent"] as const;
 export type Via = (typeof VIAS)[number];

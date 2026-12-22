@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  *
  * Output invariants for a spread element with static attributes
  * (test/harness/spread-static-tail.tsx). The three forms are compiled
@@ -9,8 +9,8 @@
  * resolve the way JSX order says: the later one wins, the loser unread.
  */
 import { describe, expect, test } from "vitest";
-import { renderToString } from "@solidjs/web";
-import { createMemo } from "solid-js";
+import { renderToString } from "@novajs/web";
+import { createMemo } from "nova-js";
 import {
   collidingReads,
   collidingRows,

@@ -14,7 +14,7 @@ import type { Owner } from "./types.js";
  * Called once per error object: a boundary's `reset()` recomputing the same
  * failing node re-collects the same error and does not report it again.
  * Two tiers: ambient (`configureClientErrors`) and per root
- * (`render`/`hydrate`'s `onError` in `@solidjs/web`), the nearest root's
+ * (`render`/`hydrate`'s `onError` in `@novajs/web`), the nearest root's
  * winning. Fires in every tier; no return — the client has no wire to map
  * for. `ownerPath` carries the component labels where the runtime keeps
  * owner names (the observe and dev artifacts).
@@ -61,7 +61,7 @@ const reported = new WeakSet<object>();
  * configureClientErrors({
  *   onError: (error, { ownerPath }) =>
  *     Sentry.captureException(error, {
- *       mechanism: { type: "solid.error_boundary", handled: true }
+ *       mechanism: { type: "nova.error_boundary", handled: true }
  *     })
  * });
  * ```

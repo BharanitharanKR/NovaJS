@@ -1,6 +1,6 @@
-/** @jsxImportSource @solidjs/web */
+/** @jsxImportSource @novajs/web */
 
-import { createSignal, For, Match, Show, Switch } from "solid-js";
+import { createSignal, For, Match, Show, Switch } from "nova-js";
 
 const [count] = createSignal(1);
 

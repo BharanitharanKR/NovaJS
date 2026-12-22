@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  *
  * #4240: a lone spread (`<label {...props()} />`) compiled to
  * `ssrElement(tag, props(), ...)`, so `props()` ran in argument position,
@@ -10,8 +10,8 @@
  * thunk. Both shapes must give the element the same key.
  */
 import { describe, expect, test } from "vitest";
-import { createMemo, Show } from "solid-js";
-import { renderToString } from "@solidjs/web";
+import { createMemo, Show } from "nova-js";
+import { renderToString } from "@novajs/web";
 
 const withMemo = () => {
   const title = createMemo(() => "spread");

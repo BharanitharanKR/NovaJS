@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  *
  * #5284: the client keys a server component call's content, binding and
@@ -10,7 +10,7 @@
  * showed the other's markup.
  */
 import { afterEach, expect, test, vi } from "vitest";
-import { createRoot, Loading } from "solid-js";
+import { createRoot, Loading } from "nova-js";
 import { dynamic } from "../src/index.js";
 import { installServerComponents } from "../frames/src/client.js";
 import { createServerReference } from "../server-functions/src/client.js";

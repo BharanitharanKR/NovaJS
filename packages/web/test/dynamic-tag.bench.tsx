@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 
@@ -27,7 +27,7 @@
 // slow" claim honest with numbers before anything is optimized.
 
 import { afterAll, bench } from "vitest";
-import { createRoot, createSignal, flush, For, getOwner } from "solid-js";
+import { createRoot, createSignal, flush, For, getOwner } from "nova-js";
 import { dynamic, Dynamic, insert, type JSX } from "../src/index.js";
 
 interface Row {

@@ -25,7 +25,7 @@
 
 import { FLASH_COOKIE, parseCookieHeader, serializeCookie } from "../../src/cookies.js";
 
-const DEV = "_SOLID_DEV_" === true;
+const DEV = "_NOVA_DEV_" === true;
 
 // ---------------------------------------------------------------------------
 // Key resolution (#3239). The AES key derives from THE DEPLOYMENT SECRET —
@@ -35,8 +35,8 @@ const DEV = "_SOLID_DEV_" === true;
 // consumers configure one value, ever. Resolution order:
 //
 //   1. `configureServerFunctionsServer({ secret })` — the explicit option.
-//   2. `globalThis.__SOLID_SECRET__` — the INTERNAL bundler contract: the
-//      Solid vite plugin injects `globalThis.__SOLID_SECRET__ ??=
+//   2. `globalThis.__NOVA_SECRET__` — the INTERNAL bundler contract: the
+//      Nova vite plugin injects `globalThis.__NOVA_SECRET__ ??=
 //      "<random-per-build>"` into the app's server entry, so every instance
 //      of one deployment shares one secret with zero configuration. Injected
 //      into server output only; not public API.
@@ -55,7 +55,7 @@ export function setFlashSecret(secret) {
 }
 
 function resolveSecret() {
-  return configuredSecret !== undefined ? configuredSecret : globalThis.__SOLID_SECRET__;
+  return configuredSecret !== undefined ? configuredSecret : globalThis.__NOVA_SECRET__;
 }
 
 // The flash key is a DOMAIN-SEPARATED derivation of the deployment secret,
@@ -74,7 +74,7 @@ function resolveSecret() {
 // payload (the submitted form input, passwords included) and forging new
 // ones. The iterations do not make a weak secret safe, they only raise the
 // price; the `secret` option documents the entropy requirement.
-const FLASH_KEY_DOMAIN = "solid.flash.v1\0";
+const FLASH_KEY_DOMAIN = "nova.flash.v1\0";
 
 // Capped at 100k because that is the ceiling some edge runtimes enforce on
 // PBKDF2, and a key that cannot derive there is a flash that never sends.
@@ -116,8 +116,8 @@ function warnMissingKey() {
   if (!DEV || warnedMissingKey) return;
   warnedMissingKey = true;
   console.warn(
-    "[solid] A no-JS form outcome was not flashed: the flash cookie is encrypted and no key " +
-      "is configured. Set configureServerFunctionsServer({ secret }) — or build with the Solid " +
+    "[nova] A no-JS form outcome was not flashed: the flash cookie is encrypted and no key " +
+      "is configured. Set configureServerFunctionsServer({ secret }) — or build with the Nova " +
       "bundler plugin, which provides a per-deployment key automatically. The submission " +
       "committed and the redirect was served; only the outcome echo was withheld."
   );

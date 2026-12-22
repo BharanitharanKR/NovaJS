@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  */
 /**
  * #3734 — a `<Loading>` whose hole waits on an async value and then creates
@@ -9,8 +9,8 @@
  * hands back a fresh object per call and the slot is never consulted.
  */
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
-import { renderToStream, ssr, escape } from "@solidjs/web";
-import { createComponent, createMemo, Loading } from "solid-js";
+import { renderToStream, ssr, escape } from "@novajs/web";
+import { createComponent, createMemo, Loading } from "nova-js";
 
 const tick = <T,>(v: T) => new Promise<T>(r => setTimeout(() => r(v), 1));
 const delay = (ms: number) => new Promise(r => setTimeout(r, ms));

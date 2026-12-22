@@ -1,9 +1,9 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 import { describe, expect, test } from "vitest";
-import { createRoot, createSignal, For, flush } from "solid-js";
+import { createRoot, createSignal, For, flush } from "nova-js";
 import { insert } from "../src/index.js";
 
 describe("Testing an only child each control flow", () => {

@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 // #4527: an action re-asks a store and a memo, so its transition stays open.
@@ -21,8 +21,8 @@ import {
   untrack,
   flush,
   refresh
-} from "solid-js";
-import { createErrorBoundary } from "solid-js/internal";
+} from "nova-js";
+import { createErrorBoundary } from "nova-js/internal";
 import { render } from "../src/index.js";
 
 const tick = async () => {

@@ -17,7 +17,7 @@ runFixtures({
   fixtures: path.join(__dirname, "__dom_source_names_fixtures__")
 });
 
-// `sourceNames` follows `dev` when unset; `@solidjs/compiler`'s
+// `sourceNames` follows `dev` when unset; `@novajs/compiler`'s
 // `transform.test.js` asserts the same on the same source.
 describe("sourceNames defaults", () => {
   const babel = require("@babel/core");

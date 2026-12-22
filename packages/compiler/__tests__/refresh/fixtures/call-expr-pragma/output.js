@@ -1,6 +1,6 @@
-import { $$component as _$$component } from "solid-refresh";
-import { $$refresh as _$$refresh } from "solid-refresh";
-import { $$registry as _$$registry } from "solid-refresh";
+import { $$component as _$$component } from "nova-refresh";
+import { $$refresh as _$$refresh } from "nova-refresh";
+import { $$registry as _$$registry } from "nova-refresh";
 import { createButton, createBox } from "./factory";
 const _REGISTRY = _$$registry();
 // #3090 (native-first divergence from the frozen Babel reference): the

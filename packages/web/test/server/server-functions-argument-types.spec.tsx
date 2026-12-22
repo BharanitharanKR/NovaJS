@@ -26,12 +26,12 @@ import {
   createServerReference as createServerSideReference,
   handleServerFunctionRequest,
   registerServerReference
-} from "@solidjs/web/server-functions/server";
-import { createServerReference, serializeString } from "@solidjs/web/server-functions/client";
+} from "@novajs/web/server-functions/server";
+import { createServerReference, serializeString } from "@novajs/web/server-functions/client";
 // @ts-ignore built entry without a test alias; its client import resolves through the alias above
 import { enableRichArguments } from "../../server-functions/dist/rich-args.js";
 
-const RequestContext = Symbol.for("solid.RequestContext");
+const RequestContext = Symbol.for("nova.RequestContext");
 const BODY_FORMAT_HEADER = "X-Server-Function-Format";
 const SERIALIZED = "0";
 const MARKUP = "<p>hello</p>";

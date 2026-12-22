@@ -1,23 +1,23 @@
-# @solidjs/signals
+# @novajs/signals
 
-The reactive core that powers [SolidJS 2.0](https://github.com/solidjs/solid). It is developed in the Solid monorepo and includes first-class support for async, transitions, optimistic updates, and deeply reactive stores that go beyond what general-purpose signals libraries offer.
+The reactive core that powers [NovaJS 2.0](https://github.com/solidjs/solid). It is developed in the Nova monorepo and includes first-class support for async, transitions, optimistic updates, and deeply reactive stores that go beyond what general-purpose signals libraries offer.
 
-> This package is the reactive foundation of SolidJS 2.0.
+> This package is the reactive foundation of NovaJS 2.0.
 
 ## Installation
 
 ```bash
-npm install @solidjs/signals
+npm install @novajs/signals
 # or
-pnpm add @solidjs/signals
+pnpm add @novajs/signals
 ```
 
 ## Overview
 
-`@solidjs/signals` is a push-pull hybrid reactive system. Signals hold values, computeds derive from them, and effects run side effects — all connected through an automatic dependency graph. Updates are **batched** and flushed asynchronously via microtask, giving you consistent state without glitches.
+`@novajs/signals` is a push-pull hybrid reactive system. Signals hold values, computeds derive from them, and effects run side effects — all connected through an automatic dependency graph. Updates are **batched** and flushed asynchronously via microtask, giving you consistent state without glitches.
 
 ```typescript
-import { createEffect, createMemo, createRoot, createSignal, flush } from "@solidjs/signals";
+import { createEffect, createMemo, createRoot, createSignal, flush } from "@novajs/signals";
 
 createRoot(() => {
   const [count, setCount] = createSignal(0);
@@ -142,7 +142,7 @@ Also available for stores via `createOptimisticStore()`.
 Proxy-based deeply reactive objects with per-property tracking:
 
 ```typescript
-import { createStore, reconcile } from "@solidjs/signals";
+import { createStore, reconcile } from "@novajs/signals";
 
 const [store, setStore] = createStore({ todos: [], filter: "all" });
 
@@ -168,7 +168,7 @@ setStore(s => {
 Derived stores that transform data reactively:
 
 ```typescript
-import { createProjection } from "@solidjs/signals";
+import { createProjection } from "@novajs/signals";
 
 const filtered = createProjection(
   draft => {
@@ -183,7 +183,7 @@ const filtered = createProjection(
 Intercept async loading and error states in the reactive graph:
 
 ```typescript
-import { createErrorBoundary, createLoadingBoundary } from "@solidjs/signals";
+import { createErrorBoundary, createLoadingBoundary } from "@novajs/signals";
 
 createErrorBoundary(
   () => riskyComputation(),
@@ -201,7 +201,7 @@ createLoadingBoundary(
 All reactive nodes exist within an **owner** tree that handles disposal and context propagation:
 
 ```typescript
-import { createContext, createRoot, getContext, onCleanup, setContext } from "@solidjs/signals";
+import { createContext, createRoot, getContext, onCleanup, setContext } from "@novajs/signals";
 
 const ThemeContext = createContext("light");
 
@@ -248,11 +248,11 @@ From the monorepo root:
 
 ```bash
 pnpm install
-pnpm --filter @solidjs/signals build
-pnpm --filter @solidjs/signals test
-pnpm --filter @solidjs/signals test:watch
-pnpm --filter @solidjs/signals test:gc
-pnpm --filter @solidjs/signals bench
+pnpm --filter @novajs/signals build
+pnpm --filter @novajs/signals test
+pnpm --filter @novajs/signals test:watch
+pnpm --filter @novajs/signals test:gc
+pnpm --filter @novajs/signals bench
 ```
 
 ## License

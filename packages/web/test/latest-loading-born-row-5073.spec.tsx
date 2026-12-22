@@ -1,10 +1,10 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 import { test, expect } from "vitest";
-import { render } from "@solidjs/web";
-import { createMemo, latest, For, Show } from "solid-js";
+import { render } from "@novajs/web";
+import { createMemo, latest, For, Show } from "nova-js";
 
 const wait = <T,>(value: T) => new Promise<T>(resolve => setTimeout(() => resolve(value), 5));
 

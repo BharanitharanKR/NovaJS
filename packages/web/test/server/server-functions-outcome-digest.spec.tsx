@@ -33,16 +33,16 @@ import {
   redirect,
   reload,
   respond
-} from "@solidjs/web";
+} from "@novajs/web";
 import {
   SINGLE_FLIGHT_HEADER,
   foldSetCookies,
   handleServerFunctionRequest,
   registerServerFunction
-} from "@solidjs/web/server-functions/server";
-import type { ServerFunctionOutcome } from "@solidjs/web/server-functions/server";
+} from "@novajs/web/server-functions/server";
+import type { ServerFunctionOutcome } from "@novajs/web/server-functions/server";
 
-const RequestContext = Symbol.for("solid.RequestContext");
+const RequestContext = Symbol.for("nova.RequestContext");
 
 beforeAll(() => {
   (globalThis as any)[RequestContext] = new AsyncLocalStorage();

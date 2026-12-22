@@ -4,7 +4,7 @@
  * package entry — so apps can augment it for typed, discoverable metadata:
  *
  * ```ts
- * declare module "@solidjs/router" {
+ * declare module "@novajs/router" {
  *   interface RouteInfo {
  *     breadcrumb?: string;
  *   }

@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  *
  * #5090: a For row and a detail over the same optimistic store show a fresh
@@ -17,7 +17,7 @@ import {
   createMemo,
   createOptimisticStore,
   flush
-} from "solid-js";
+} from "nova-js";
 import { render } from "../src/index.js";
 const tick = async () => {
   for (let i = 0; i < 4; i++) {

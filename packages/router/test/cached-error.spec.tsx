@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
-import { Errored, Loading, createMemo, type ParentProps } from "solid-js";
-import { render } from "@solidjs/web";
+import { Errored, Loading, createMemo, type ParentProps } from "nova-js";
+import { render } from "@novajs/web";
 import { vi } from "vitest";
 import { createRouter, memoryHistory, query, useNavigate } from "../src/index.js";
 
@@ -44,7 +44,7 @@ describe("#385 error from cached preload stays an error", () => {
     };
     const Root = (props: ParentProps) => {
       nav = useNavigate();
-      // the fallback receives an error *accessor* in Solid 2, not the error itself
+      // the fallback receives an error *accessor* in Nova 2, not the error itself
       return (
         <div>
           <Errored

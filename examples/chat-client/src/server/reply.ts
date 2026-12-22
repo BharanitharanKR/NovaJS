@@ -10,7 +10,7 @@
 // Called in-process — a server render, or the test — there is no request
 // event and no signal; closing the iterator through `return()` is what
 // stops the model then.
-import { getRequestEvent } from "@solidjs/web";
+import { getRequestEvent } from "@novajs/web";
 import * as model from "./model";
 import type { Turn } from "~/types";
 

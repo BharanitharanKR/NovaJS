@@ -293,7 +293,7 @@ export function getStaticExpression(
   );
 }
 
-const coverageIgnoreCommentData = "solid.coverageIgnoreComments";
+const coverageIgnoreCommentData = "nova.coverageIgnoreComments";
 
 export function getCoverageIgnoreComments(path: NodePath): t.Comment[] | undefined {
   return path.getData(coverageIgnoreCommentData) as t.Comment[] | undefined;

@@ -342,7 +342,7 @@ const template86 = <div style={styleProp.style} />;
 
 const style = {
   background: "red",
-  border: "solid black " + count() + "px"
+  border: "nova black " + count() + "px"
 };
 
 const template87 = (

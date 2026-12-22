@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  */
 import { describe, expect, test } from "vitest";
 import {
@@ -16,7 +16,7 @@ import {
   dynamic,
   Dynamic,
   useHead
-} from "@solidjs/web";
+} from "@novajs/web";
 import {
   NoHydration,
   createEffect,
@@ -26,7 +26,7 @@ import {
   isPending,
   lazy,
   type Component
-} from "solid-js";
+} from "nova-js";
 import { hydrationRecordKeys } from "../harness/hydration-records.js";
 import { frameTransformDirectResult, ServerComponentPlugin } from "../../frames/src/frame-sink.js";
 
@@ -668,7 +668,7 @@ describe("SSR Streaming — deferStream", () => {
   // previous allSettled snapshot's continuation. Pre-fix the newly-registered
   // deferStream blocker was never re-awaited: the shell flushed with the
   // skeleton and the content streamed later, defeating deferStream for the
-  // exact shape @solidjs/router/fs generates.
+  // exact shape @novajs/router/fs generates.
   test("deferStream holds the shell when its boundary mounts behind a lazy root hole (#3047)", async () => {
     const Route: Component = () => {
       const data = createMemo(async () => asyncValue("Team Roster", 30), {
@@ -731,7 +731,7 @@ describe("SSR Streaming — Error Handling", () => {
 
   test("isPending inside an Errored fallback resolves to false on the errored source (#2790)", async () => {
     // Server parity for the client #2790 fix. The server uses its own pull-based
-    // primitives (packages/solid/src/server/signals.ts): `isPending` runs the
+    // primitives (packages/nova/src/server/signals.ts): `isPending` runs the
     // thunk once and swallows non-NotReadyErrors, the async memo read throws the
     // stored (real) error, and there is no observer graph / retry-on-read. So
     // `isPending(data)` on the errored source is false, the `<Show>` renders

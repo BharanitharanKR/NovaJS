@@ -4,7 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createServer, type ViteDevServer } from 'vite';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import solidPlugin from './index.js';
+import novaPlugin from './index.js';
 
 let root: string;
 let server: ViteDevServer;
@@ -13,7 +13,7 @@ let server: ViteDevServer;
 const cjsSource = 'var lazyValue = 1;\nif (lazyValue) return;\nmodule.exports = lazyValue;\n';
 
 beforeAll(async () => {
-  root = await mkdtemp(path.join(tmpdir(), 'solid-lazy-transform-'));
+  root = await mkdtemp(path.join(tmpdir(), 'nova-lazy-transform-'));
   await symlink(
     fileURLToPath(new URL('../node_modules', import.meta.url)),
     path.join(root, 'node_modules'),
@@ -23,7 +23,7 @@ beforeAll(async () => {
   await writeFile(path.join(root, 'src/Page.tsx'), 'export default () => <main />;\n');
   await writeFile(
     path.join(root, 'src/routes.ts'),
-    "import { lazy } from 'solid-js';\nexport const Page = lazy(() => import('./Page'));\n",
+    "import { lazy } from 'nova-js';\nexport const Page = lazy(() => import('./Page'));\n",
   );
   await mkdir(path.join(root, 'vendor/node_modules/cjslib'), { recursive: true });
   await writeFile(path.join(root, 'vendor/node_modules/cjslib/index.js'), cjsSource);
@@ -32,7 +32,7 @@ beforeAll(async () => {
   await mkdir(path.join(root, 'vendor/node_modules/routeslib'), { recursive: true });
   await writeFile(
     path.join(root, 'vendor/node_modules/routeslib/index.js'),
-    "import { lazy } from 'solid-js';\nexport const Page = lazy(() => import('../../../src/Page'));\n",
+    "import { lazy } from 'nova-js';\nexport const Page = lazy(() => import('../../../src/Page'));\n",
   );
   server = await createServer({
     root,
@@ -43,7 +43,7 @@ beforeAll(async () => {
     logLevel: 'silent',
     server: { middlewareMode: true, hmr: false, watch: null },
     optimizeDeps: { noDiscovery: true, include: [] },
-    plugins: [solidPlugin()],
+    plugins: [novaPlugin()],
   });
 });
 
@@ -60,12 +60,12 @@ describe('lazy module URLs in non-JSX modules', () => {
     expect(result?.code).toContain('if (lazyValue) return;');
   });
 
-  it('still adds the module URL to lazy imported from solid-js', async () => {
+  it('still adds the module URL to lazy imported from nova-js', async () => {
     const result = await server.environments.client.transformRequest('/src/routes.ts');
     expect(result?.code).toContain('"src/Page.tsx"');
   });
 
-  it("adds the module URL to a dependency's lazy imported from solid-js", async () => {
+  it("adds the module URL to a dependency's lazy imported from nova-js", async () => {
     const result = await server.environments.client.transformRequest(
       '/vendor/node_modules/routeslib/index.js',
     );

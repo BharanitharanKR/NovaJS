@@ -6,10 +6,10 @@
 // parameters. There is no attribution engine on the server; the declaration
 // is the whole of what the call does there.
 import { vi } from "vitest";
-import { OBSERVE } from "solid-js";
-import { renderToStream, renderToString } from "@solidjs/web";
-import type { RenderEvent } from "@solidjs/web";
-import { provideRequestEvent } from "@solidjs/web/storage";
+import { OBSERVE } from "nova-js";
+import { renderToStream, renderToString } from "@novajs/web";
+import type { RenderEvent } from "@novajs/web";
+import { provideRequestEvent } from "@novajs/web/storage";
 import { createRouter, defineRoutes, useParams } from "../../src/index.js";
 
 const unsubscribes: Array<() => void> = [];

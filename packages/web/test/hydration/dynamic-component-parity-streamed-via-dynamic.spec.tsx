@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  *
  * The cross arm, streamed: the `dynamicComponent` document hydrated through
  * `dynamic`, the frame landing as a late fragment after hydrate. One page

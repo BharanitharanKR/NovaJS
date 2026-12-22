@@ -8,24 +8,24 @@ import {
   getNextChildId,
   type Component,
   type DynamicOptions
-} from "solid-js";
-import { dynamicCore } from "solid-js/internal";
+} from "nova-js";
+import { dynamicCore } from "nova-js/internal";
 import type { JSX } from "../jsx/jsx.js";
 // The container tier's server half: the runtime's trace plugin rides every
 // render's serializer (both faces — it is part of the codec's default
 // plugin set), but it is inert until the reactive core answers "is this
 // value a traced container".
-// Installing solid's projection-trace resolver here arms it for every SSR
+// Installing nova's projection-trace resolver here arms it for every SSR
 // consumer of this entry — no per-app wiring.
 import {
   setAsyncIterableSharer,
   setContainerTraceResolver
 } from "../frames/src/frame-container-plugin.js";
-import { getProjectionTrace, shareAsyncIterable, sharedConfig } from "solid-js/internal";
+import { getProjectionTrace, shareAsyncIterable, sharedConfig } from "nova-js/internal";
 
 setContainerTraceResolver(getProjectionTrace);
 // The same seam carries the async-iterable sharer: the border walk swaps
-// each iterable in a serialized value for a seat on solid's multicast of it.
+// each iterable in a serialized value for a seat on nova's multicast of it.
 setAsyncIterableSharer(shareAsyncIterable);
 
 export * from "./server.js";
@@ -63,11 +63,11 @@ export {
   Errored,
   NoHydration,
   Hydration
-} from "solid-js";
+} from "nova-js";
 
 /**
  * Build-time constant indicating whether code is running on the server. This
- * is the server entry; the value is `true`. The client entry of `@solidjs/web`
+ * is the server entry; the value is `true`. The client entry of `@novajs/web`
  * sets it to `false`. See the client-entry JSDoc for the canonical guard
  * pattern.
  */
@@ -75,13 +75,13 @@ export const isServer: boolean = true;
 
 /**
  * Build-time constant indicating whether code is running in a dev build.
- * Set by `_SOLID_DEV_` substitution per artifact, exactly like the client
+ * Set by `_NOVA_DEV_` substitution per artifact, exactly like the client
  * entry: `dist/server.dev.*` (the `development` export condition) → `true`,
- * `dist/server.*` → `false`. The server runtime's own `_SOLID_DEV_` gates are
+ * `dist/server.*` → `false`. The server runtime's own `_NOVA_DEV_` gates are
  * replaced by the same pass, so this flag and the bundle's internal behavior
  * cannot disagree.
  */
-export const isDev: boolean = "_SOLID_DEV_" as unknown as boolean;
+export const isDev: boolean = "_NOVA_DEV_" as unknown as boolean;
 
 export type IntrinsicElement = Extract<keyof JSX.IntrinsicElements, string>;
 export type ValidComponent = IntrinsicElement | Component<any> | (string & {});
@@ -92,10 +92,10 @@ export type ComponentProps<T extends ValidComponent> =
       ? JSX.IntrinsicElements[T]
       : Record<string, unknown>;
 
-// `dynamicComponent` lives in `solid-js`. Re-exported so existing
-// `@solidjs/web` imports keep working. The tag arm stays here.
-export type { DynamicOptions } from "solid-js";
-export { dynamicComponent } from "solid-js";
+// `dynamicComponent` lives in `nova-js`. Re-exported so existing
+// `@novajs/web` imports keep working. The tag arm stays here.
+export type { DynamicOptions } from "nova-js";
+export { dynamicComponent } from "nova-js";
 
 /** `dynamic`'s string arm on the server: a tag name is one `ssrElement()`. */
 const ssrTag = (tag: string, props: any) =>
@@ -253,7 +253,7 @@ export function clientOnly<T extends Component<any>>(
     // memo so the fallback's elements derive their hydration ids at the same
     // owner depth on both sides and the client claims them instead of
     // duplicating (the same id-alignment trick as lazy(), see
-    // solid/src/server/component.ts).
+    // nova/src/server/component.ts).
     return createMemo(() => props.fallback as JSX.Element) as unknown as JSX.Element;
   };
 }
@@ -287,7 +287,7 @@ const headerLedgers = /* @__PURE__ */ new WeakMap<ResponseStub, Map<string, Head
  * integration).
  *
  * Naming note — this is a scope-tied *declaration*, not a mutation: "while
- * this reactive scope is live, the response has this status." Solid reserves
+ * this reactive scope is live, the response has this status." Nova reserves
  * `set*` verbs for event-time mutation; `httpStatus` is called bare in a
  * component or reactive-scope body (like `createSignal`/`onCleanup`) and
  * un-declares on scope disposal.
@@ -343,7 +343,7 @@ export function httpStatus(code: number, text?: string): void {
  * integration).
  *
  * Naming note — this is a scope-tied *declaration*, not a mutation: "while
- * this reactive scope is live, the response has this header." Solid reserves
+ * this reactive scope is live, the response has this header." Nova reserves
  * `set*` verbs for event-time mutation; `httpHeader` is called bare in a
  * component or reactive-scope body (like `createSignal`/`onCleanup`) and
  * un-declares on scope disposal.

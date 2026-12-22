@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 // A `class` object value may be `undefined` — an optional prop passed straight
@@ -7,8 +7,8 @@
 // The runtime treats it as off; `test-types` pins the type and this pins the
 // toggle.
 import { describe, expect, test } from "vitest";
-import { render } from "@solidjs/web";
-import { createSignal, flush } from "solid-js";
+import { render } from "@novajs/web";
+import { createSignal, flush } from "nova-js";
 
 describe("class object values", () => {
   test("an undefined value is off", () => {

@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment node
  */
 // The HN-shaped acceptance slice, server half: a server function returns a
@@ -34,18 +34,18 @@ import {
 // The client half here is the frame RUNTIME alone (frame-client.ts), not
 // the frames client entry — so the entry's built-in tier loaders are not
 // registered. The nested regions this slice is about are the REGIONS TIER's
-// (`@solidjs/web/frames/regions`, frames savings pass §3 row C4): wire its
+// (`@novajs/web/frames/regions`, frames savings pass §3 row C4): wire its
 // loader as the entry does and warm it, so every region binds as it would
 // on a page that announced it.
 // Navigation morphs the boundary, and the morph rides the WIRE TIER
-// (`@solidjs/web/frames/wire`): wired and warmed the same way.
+// (`@novajs/web/frames/wire`): wired and warmed the same way.
 tierLoaders.regions = () => import("../../frames/src/regions-tier.js");
 tierLoaders.wire = () => import("../../frames/src/wire-tier.js");
 beforeAll(() => Promise.all([prepareTier("regions"), prepareTier("wire")]));
 
 // A raw slot callback owns its range: it places its output before the
 // range's end marker over `ctx.existing` (the frame never writes an
-// interior — the Solid binding does the same through `insert`).
+// interior — the Nova binding does the same through `insert`).
 function fillRange(ctx: any, node: Node) {
   for (const n of ctx.existing) n.remove();
   ctx.range.end.before(node);

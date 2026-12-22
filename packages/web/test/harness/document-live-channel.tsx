@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  *
  * The chat welcome's markup shape, shared by the document live-channel
  * parity pair (test/server/document-live-channel-artifact.spec.tsx writes
@@ -9,7 +9,7 @@
  * rides the document's `sc:live` channel as a `hole` op the adopted
  * boundary morphs into its range — the card "streams in as the page loads".
  */
-import { createMemo, Loading } from "solid-js";
+import { createMemo, Loading } from "nova-js";
 
 export const FID = "parity/document-live-channel";
 

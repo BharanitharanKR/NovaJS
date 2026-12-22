@@ -1,13 +1,13 @@
 import { defineConfig } from "vite";
-// Exercises the current @solidjs/vite-plugin pipeline: native JSX compiler by
-// default, native lazy/refresh passes, solid-js/refresh HMR runtime, and
-// the built-in lazy() manifest handling (`virtual:solid-manifest`).
-import solid from "@solidjs/vite-plugin";
+// Exercises the current @novajs/vite-plugin pipeline: native JSX compiler by
+// default, native lazy/refresh passes, nova-js/refresh HMR runtime, and
+// the built-in lazy() manifest handling (`virtual:nova-manifest`).
+import nova from "@novajs/vite-plugin";
 
 export default defineConfig({
   root: import.meta.dirname,
   publicDir: "../shared/static",
-  plugins: [solid({ ssr: true })],
+  plugins: [nova({ ssr: true })],
   build: {
     // The plugin reads the client manifest from <root>/dist/client, so the
     // client build must use `--outDir dist/client` (see package.json).

@@ -1,7 +1,7 @@
 # Frames rulings — the three seams (2026-10-05)
 
 **Status: ruled.** **3.1, ruled 2026-10-05** (hydration-done follows non-SC
-Solid 2) and the **Principle** below, which is the maintainer's (three
+Nova 2) and the **Principle** below, which is the maintainer's (three
 statements, 2026-10-05); every other ruling was re-derived from it and
 marked _recommended-by-principle_ where the principle decides a reading —
 and on **2026-10-06** the maintainer nodded the lot (_"other than that lets
@@ -78,24 +78,24 @@ is a response too — version 0, the t = 0 frame (DR-4).
 ## Principle — SCs are no different than other rendered data (maintainer, 2026-10-05)
 
 **A server component's output — its frame markup, its records, its traces —
-is rendered data like any other async data in Solid 2, and follows the rules
-Solid 2 already has for async data; the frames layer adds a transport, never
+is rendered data like any other async data in Nova 2, and follows the rules
+Nova 2 already has for async data; the frames layer adds a transport, never
 a second model.** The maintainer's three statements, verbatim: _"SCs are no
 different than other rendered data."_ _"Hydration ending should follow our
-Solid 2 non-SC."_ _"SCs participate in `<Loading>` until their first flush
+Nova 2 non-SC."_ _"SCs participate in `<Loading>` until their first flush
 the same way [as any async data], and can have their own internal loading
 states that the client doesn't care about."_ Every ruling below is therefore
 one of two things — the frames **form of a rule the core already has**
 (`Restates:` names it: the L2 rulings 1–9 and A-rules of
 `packages/signals/docs/SPEC-ASYNC-SEMANTICS.md`; the `<Loading>` rules of
-`documentation/solid-2.0/05-async-data.md`; the hydration rules of
-`packages/solid/src/client/hydration.ts`), or a **property of the transport**
+`documentation/nova-2.0/05-async-data.md`; the hydration rules of
+`packages/nova/src/client/hydration.ts`), or a **property of the transport**
 (`Frames-specific:` names why — a wire delimiter is one; a second notion of
 "done" is not). A ruling that is neither is wrong as drafted, and this
 document says so where it found one (3.3's client error arm; the contract's
 C12 (c) expectation). The design doc carries this as **A0 — Equivalence**
 ([`server-components-principles.md`](server-components-principles.md) §2,
-above A1, same date), with A1–A7/L1 each annotated with the Solid 2 rule it
+above A1, same date), with A1–A7/L1 each annotated with the Nova 2 rule it
 is the SC form of, and §4's note on which of the contract's reds A0 would have
 made unrepresentable.
 
@@ -125,14 +125,14 @@ Four corollaries, one per seam and one for the boundary the seams meet at:
    is the moment readers of it re-derive — A15's reveal corollary); "applied"
    is a cache of the store keyed by the landing. Seam 2.
 3. **Hydration-done IS non-SC hydration-done — ruled.** _"Hydration ending
-   should follow our Solid 2 non-SC."_ Done is what
+   should follow our Nova 2 non-SC."_ Done is what
    `hydration.ts:checkHydrationComplete` says: the root pass over and
    `_pendingBoundaries === 0`; every hold the frames client takes registers
    **as a pending boundary**, the way a `<Loading>` resume does
    (`initBoundaryResume`), and there is no parallel accounting, no second
    "done", no SC consumer API. `onHydrationEnd` and `isHydrationInProgress()`
    mean the same thing with or without SC. Seam 3 (3.1, with 3.2 as its
-   mechanism). `onHydrationEnd` is the one public signal for it (`solid-js`,
+   mechanism). `onHydrationEnd` is the one public signal for it (`nova-js`,
    `@experimental`, #4000; `isHydrationInProgress` stays internal), so SC
    pages get the same channel, not one of their own.
 4. **A frame is one async value outward; its inner boundaries are the
@@ -653,12 +653,12 @@ nothing consults; that is C18 (3.5), the only page-halting red the contract
 holds. And a claim that lands after a hold reads state the markup was not
 rendered from, and shows the markup anyway — C19 (3.6).
 
-### 3.1 Hydration-done follows non-SC Solid 2 — **ruled 2026-10-05**
+### 3.1 Hydration-done follows non-SC Nova 2 — **ruled 2026-10-05**
 
 **SC follows non-SC: done is what plain hydration says it is; frames
 register their holds with it.** Maintainer, verbatim: _"hydration ending
-should follow our Solid 2 non-SC."_ Server components get no notion of done
-of their own. Hydration is done when plain Solid 2 hydration says so — the
+should follow our Nova 2 non-SC."_ Server components get no notion of done
+of their own. Hydration is done when plain Nova 2 hydration says so — the
 root pass completes and every registered pending boundary has resolved
 (`_pendingBoundaries` / `checkHydrationComplete`) — and the frames client
 participates **through that mechanism**: every hold it takes (the #2968
@@ -667,7 +667,7 @@ wait) registers as a pending boundary the way a `<Loading>` resume does, and
 introduces no parallel accounting, no second "done" signal, no SC-specific
 consumer API.
 
-- **Mechanism today.** `solid/src/client/hydration.ts:checkHydrationComplete`
+- **Mechanism today.** `nova/src/client/hydration.ts:checkHydrationComplete`
   (`!_hydratingValue && _pendingBoundaries === 0`), `drainHydrationCallbacks`
   (`_hydrationDone`, the `flush()`, the callbacks, then on a timeout
   `verifyHydration`, `_$HY.done = true`, `registry.clear()`),
@@ -833,7 +833,7 @@ place and reads its declared records synchronously (#3844).
 hydrating (no stores)` vs base `d9d217959`, edited dist copies).** The
   plan's A5 as specified — S-adopted (`_adoptedRoots`, `fr.adopt`/`unadopt`,
   held-swap replay) plus S-key (`whenRevealed` published, the covering
-  fragment key on the SC reference) — came in at **+504** solid-side (S-adopted
+  fragment key on the SC reference) — came in at **+504** nova-side (S-adopted
   +221 with `claim`/`release` dropped, +290 kept; S-key +283), against a
   budget of ≈ +80. Alternatives measured: (a) adopted-roots set without
   replay +167, (b) +170, (c) +100, (d) +260, (e) +16 (semantically unusable),
@@ -944,7 +944,7 @@ rule:
   resolved before — default #1's "the root, the stream's error, or its
   completion" read the error as a landing); the mount's content node
   (`client.ts:landing`) throws it, so the covering `<Loading>` never
-  releases over an empty `<solid-frame>` and the nearest client `<Errored>`
+  releases over an empty `<nova-frame>` and the nearest client `<Errored>`
   catches. The `:complete` that follows an errored response's `:error`
   settles nothing. `frame.error` still records the error (the diagnostic;
   the store is the truth). _Restates:_ `handleAsync`'s rejection → the
@@ -1209,7 +1209,7 @@ update it is. The claim pass never rewrites a hole.**
   `#invokeSlot`'s `adopted` → `#resolveArgs(occurrence, record, claiming)` →
   `FrameHostOptions.revive(value, claiming)` → `reviveContainerTraces(value,
 claiming)` → `materialize(marker, claiming)` → `materializeContainerTrace
-(marker, claiming)` (now `solid-js/internal/container-trace`, the traces
+(marker, claiming)` (now `nova-js/internal/container-trace`, the traces
   tier's entry) — and the materializer parks only when `claiming` is true:
   every adopt-time mount of an adopt frame (t = 0, under the tier's hold,
   at a fragment's reveal, on a frame adopted after done — `ctx.adopted` is
@@ -1222,9 +1222,9 @@ claiming)` → `materialize(marker, claiming)` → `materializeContainerTrace
   under `needsTrace` materializes with `claiming`, the frame's hold releases
   after that sync, done after the hold, the backlog after done
   (`container-trace-hold-{snapshot,hydration-end}`, `tier-trace-hold`;
-  solid's `container-trace.spec` pins the keyed park itself: a fresh mount
+  nova's `container-trace.spec` pins the keyed park itself: a fresh mount
   during hydration parks nothing either). The +4 B this costs on the
-  `@solidjs/web` server floor is `materialize`'s second parameter in the
+  `@novajs/web` server floor is `materialize`'s second parameter in the
   codec plugin the SSR runtime bundles (within the minified allowance;
   brotli −9).
 
@@ -1333,7 +1333,7 @@ collapsed carrier.**
 - **S1's `.fails`** (3.4) — parity, under C10 read one level up; needs the
   server's consumption pinned.
 
-**Ruled.** **3.1** — hydration-done follows non-SC Solid 2 (2026-10-05).
+**Ruled.** **3.1** — hydration-done follows non-SC Nova 2 (2026-10-05).
 **2026-10-06, the nod** (_"other than that lets do your recommendations"_):
 **1.3, 1.4 full, 1.6 (i), 2.3, 3.3** ruled as recommended below; **3.6
 (iii)** ruled; the wire order ruled unspecified-with-tolerance; **3.5**
@@ -1398,7 +1398,7 @@ alternatives stay written as the record of what was weighed.
    (any fan-out released it), and this document's own "B's first chunk
    releases it" repeated it. A0: the boundary waits for "the frame's first
    flush"; a `start` is the response announcing itself, and an empty
-   `<solid-frame>` revealed at it is the flash the gate exists to prevent.
+   `<nova-frame>` revealed at it is the flash the gate exists to prevent.
    `FrameHost.landing` resolves at the root, the stream's error, or its
    completion. _Alternative:_ resolve the landing on `start` too (one line
    in `createFrameHost.apply`) and restore the pin's first assertion.
@@ -1450,7 +1450,7 @@ alternatives stay written as the record of what was weighed.
    never ran `hydrate()` (a `createRoot` render adopting server markup)
    would on release flip the page to done and hold every later swap, so the
    frames client registers only while hydration is in progress.
-   _Alternative:_ a counting-only registration in solid without the
+   _Alternative:_ a counting-only registration in nova without the
    fragment bookkeeping (≈ +150 B min on hydrating pages, the first cut).
    The cost as landed is ≈ +59 B min on every hydrating page — more than
    the ≈ 25 estimated here — and over the size gate's 20 B minified
@@ -1464,10 +1464,10 @@ alternatives stay written as the record of what was weighed.
    use `console.error`; a structured code is new surface. The server half
    (the blank template) is drafted below, not coded.
 8. **S-adopted (`claimRegionFragments → fr.adopt`) documented, not built**
-   (3.3's code-sites list): ≈ +80 B in solid on every hydrating page, on
+   (3.3's code-sites list): ≈ +80 B in nova on every hydrating page, on
    top of 6's +59 — the maintainer's call. **Superseded 2026-10-06
    (12:55): built as A5′** — not the `fr.adopt`/`unadopt` shape (measured
-   +221 min solid, +504 with S-key) but the ownership predicate
+   +221 min nova, +504 with S-key) but the ownership predicate
    `_$HY.fa(placeholder)` (3.3: "by rendering, not by adoption"; +50 min on
    hydrating pages including the exhaustion fix), with `claimRegionFragments`
    and `fr.claim`/`release` deleted and `documentBoundary` collapsed onto the
@@ -1638,7 +1638,7 @@ design record, and what landed differs from it only where stated here.
 onStream`, `FrameHostOptions.resolve` / `FrameHost.resolve`, `FrameHost.
 preview` / `Frame.preview`, `STAGED_DATA`: "not even beta"; they go.
 - **S-adopted is to be built** (`_$HY.fr.adopt / unadopt`,
-  `claimRegionFragments` deleted; ≈ +80 B solid on hydrating pages).
+  `claimRegionFragments` deleted; ≈ +80 B nova on hydrating pages).
 - **The 30 KB target** (savings pass §4.1) is stated against `page: base`
   **without the router**, to be reviewed after the first size pass.
 
@@ -1691,7 +1691,7 @@ same `value` and adds a keyed `error` chunk. For a boundary with a client
 twin the blank is harmless — `hydratedCreateLoadingBoundary`'s `s === 2`
 arm resumes fresh and renders the nearest client `<Errored>` over it. For a
 server component's boundary there is no twin: the blank is what shows
-(#3833's c2 pin). _The shape:_ the server `<Loading>` (`solid/src/server/
+(#3833's c2 pin). _The shape:_ the server `<Loading>` (`nova/src/server/
 hydration.ts`, `finalizeError`) already holds the enclosing `parentHandler`
 — pre-flush the failure is met by it (an `<Errored>` rendering its
 fallback, into the shell); post-flush its only output channel is the
@@ -1750,10 +1750,10 @@ lands outside its band is the finding, not a failure to hide.
 | ------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | --------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 1 / 3d — C18 (A0)                                                   | #3827 (another agent) — **closed 2026-10-06, superseded**                                                                        | C18 ×3 (there, by the predicate; in #3830 by `#` deciding the class)             | —                                                         | the two meet at the pins; both are right. Closed per the maintainer: under S-flush the occurrence name decides the class on every sync, so C18 is unrepresentable and the predicate's third term has nothing left to guard; 3.5's diagnosis (delivered is not drained) stands as the record.                                      |
 | 4+6+3 / A1 — S-flush (1.5, 1.6 (i), 1.4 full, 2.1/2.2, 2.3 interim) | #3830 `fix/frames-s-flush-address-source`                                                                                        | C2 (b), C4 (d), C6 (a1, b2), C7 (c), C17 (a re-pinned, c), harness C2 ×1, C18 ×3 | **43,123 / 13,642 (−187 / −128)**                         | `FrameHost.landing(address)`; the store is one response's; `argsEquivalent`, `clearStreamRecords`, both hand-rolled gates, the re-arm/waiter deleted. **1b not done:** `preview` / `stage`'s client half / `#refArgsUnchanged` (≈ 1,300 B min) — the pull form is written in the PR; it needs the fills' props to read the token. |
-| 2 / A2 — C3 (3.1 ruled, 3.2)                                        | #3831 `fix/frames-c3-hold-is-pending-boundary` (on #3830)                                                                        | C3 (a), harness C3 ×1; campaign C3 280 → 0 / 268 → 0                             | 43,411 / 13,768 (+288 / +126 vs #3830)                    | `sharedConfig.holdBoundary` (solid, ≈ +59 B min on hydrating pages — over the 20 B allowance; **accepted by the maintainer 2026-10-06**, caps raised), `FrameOptions.hold`. Not done: `hydrateWindow` / R.claim's deletion, the 3e port (C19 ×2 stay red).                                                                        |
+| 2 / A2 — C3 (3.1 ruled, 3.2)                                        | #3831 `fix/frames-c3-hold-is-pending-boundary` (on #3830)                                                                        | C3 (a), harness C3 ×1; campaign C3 280 → 0 / 268 → 0                             | 43,411 / 13,768 (+288 / +126 vs #3830)                    | `sharedConfig.holdBoundary` (nova, ≈ +59 B min on hydrating pages — over the 20 B allowance; **accepted by the maintainer 2026-10-06**, caps raised), `FrameOptions.hold`. Not done: `hydrateWindow` / R.claim's deletion, the 3e port (C19 ×2 stay red).                                                                        |
 | 7 / A3 — C2 / C4 (2.3, 2.4)                                         | in #3830                                                                                                                         | C2 (b), C4 (d), harness C2 ×1                                                    | (in #3830's figure)                                       | the interim form (an empty write at the frame's version from the reveal cascade). Not done: R.reveal's readiness/retry deletion; DR-4 (2c). C2 (a2) is S-record's.                                                                                                                                                                |
 | 4 / A4 — C5 (1.2)                                                   | #3832 `fix/frames-c5-data-response-scoped` (on #3830)                                                                            | C5 (a, b, e)                                                                     | 43,194 / 13,659 (+71 / +17 vs #3830)                      | the data path under the store's version guard. Not done: the per-response cell, S-ref (the pending `{$ref}` read), S-record.                                                                                                                                                                                                      |
-| 9 / A5 — C12 (c) client half                                        | #3833 `fix/frames-c12-server-outcome` (on #3830)                                                                                 | C12 (c) → c1 green (dev report), c2 red (server half)                            | 43,123 / 13,642 (±0)                                      | S-adopted documented, not built (+80 B solid).                                                                                                                                                                                                                                                                                    |
+| 9 / A5 — C12 (c) client half                                        | #3833 `fix/frames-c12-server-outcome` (on #3830)                                                                                 | C12 (c) → c1 green (dev report), c2 red (server half)                            | 43,123 / 13,642 (±0)                                      | S-adopted documented, not built (+80 B nova).                                                                                                                                                                                                                                                                                    |
 | A6 — server-half drafts                                             | this branch (docs); **built** on `fix/frames-a6-server-half` (2026-10-06, three commits — see the drafts section's status block) | C13 (a, b), C12 (c2); new: C12 (c3), the refetch pin (a) as `test.fails`         | see the A6 PR's size table                                | C13's `ops` chunk, `complete.bound` + the `maxYields` / `maxDurationMs` options, C12 (c)'s error outcome on both faces (the escape as the frame's `:error`). Not built: the client's outward `:error` face; the refetch rule's two parts.                                                                                         |
 
 Still red after the pass (on #3831 ∪ #3832 ∪ #3833 over #3830): C2 (a2 —
@@ -1858,7 +1858,7 @@ its PR:**
   on the request's abort after the first flush (was a bare close); the
   `SSR_STREAM_ABANDONED` finding is suppressed for an abort whose reason
   carries `quiet: true` (`renderToStream`).
-- **solid (server, `@internal`):** `HydrationContext.registerFragment`'s
+- **nova (server, `@internal`):** `HydrationContext.registerFragment`'s
   resolver gains `escaped?: { frame?: string }`; `HydrationContext.frameId`;
   the module-internal `ErrorContext` handler takes `(err, outcome?: true)`
   and may return the rendered outcome (`BoundaryErrorHandler` — not on the
@@ -1931,7 +1931,7 @@ each flagged in its PR — all `@experimental`/`@internal`, none wire:**
   compatibility surface, §6.5 S7–S10, §7 open questions, Appendix A function
   sizes.
 - Maintainer statements, 2026-10-05 (the Principle and the 3.1 ruling):
-  "hydration ending should follow our Solid 2 non-SC"; "SCs are no different
+  "hydration ending should follow our Nova 2 non-SC"; "SCs are no different
   than other rendered data"; "SCs participate in `<Loading>` until their
   first flush the same way, and can have their own internal loading states
   that the client doesn't care about."
@@ -1939,16 +1939,16 @@ each flagged in its PR — all `@experimental`/`@internal`, none wire:**
   (2026-10-04)" rulings 1–9 (the voice; ruling 5 provenance at 1.3/1.5/1.6;
   ruling 1 at 2.1/C13), A15, A18 (supersession, provenance, store
   corollary), A19/A27, A28, A29 (#3540 boundary exemption), A30, A33, A5 —
-  cited per ruling under `Restates:`; `documentation/solid-2.0/05-async-data.md`
+  cited per ruling under `Restates:`; `documentation/nova-2.0/05-async-data.md`
   ("`Loading` is the UI boundary", the `on`/retain rule; "SSR and
-  hydration: `ssrSource`" at 3.5/3.6); `packages/solid/src/client/hydration.ts`
+  hydration: `ssrSource`" at 3.5/3.6); `packages/nova/src/client/hydration.ts`
   (`checkHydrationComplete`, `initBoundaryResume`, `fragmentPolicy`,
   `claimFragment`) at 3.1–3.3;
   `documentation/archive/plans/size-reduction-carve-step1.md` §38 (the two-readings
   memo form), §40–§42 (rulings → fixes → re-pins → numbers).
 - `documentation/server-components/server-components-principles.md` A0
   (equivalence, 2026-10-05 — this document's Principle in axiom form), A1–A7,
-  L1 with their Solid 2 annotations, DR-2, DR-4, §4 rows 6, 14, 19, 20 and
+  L1 with their Nova 2 annotations, DR-2, DR-4, §4 rows 6, 14, 19, 20 and
   the 2026-10-05 note, §5.2.
 - Code on `next` @ `01e80a601`: `packages/web/frames/src/frame-client.ts`
   (`createFrameHost`, `FrameImpl.apply`/`preview`/`#resetStreamState`/`#flush`/
@@ -1958,6 +1958,6 @@ each flagged in its PR — all `@experimental`/`@internal`, none wire:**
   `stageTables`, `followAddress`, `boundaryComponent`, `documentBoundary`,
   `adoptBoundary` with `drainRecords`/`claimRegionFragments`, `installServerComponents`),
   `frame-transport.ts` (`createServerComponentHandler`: `stage`/`named`/`settled`/
-  `bump`/`handle`, `applyFrames.drain`), `packages/solid/src/client/hydration.ts`
+  `bump`/`handle`, `applyFrames.drain`), `packages/nova/src/client/hydration.ts`
   (`_pendingBoundaries`, `isHydrationInProgress`, `onHydrationEnd`,
   `drainHydrationCallbacks`, `checkHydrationComplete`, `initBoundaryResume`).

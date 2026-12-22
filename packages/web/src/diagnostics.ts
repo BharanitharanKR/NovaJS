@@ -1,6 +1,6 @@
 // The web runtime's findings, on the one structured channel
 // (`OBSERVE.diagnostics`) — the same two gates as the facade's
-// `solid-js/src/server/diagnostics.ts`: `IS_OBSERVE` for WIRING (a fact the
+// `nova-js/src/server/diagnostics.ts`: `IS_OBSERVE` for WIRING (a fact the
 // runtime reports in any observing tier — a stream the client abandoned, a
 // subtree the render gave up on, a header write that missed the wire),
 // `IS_DEV` for CHECKS (guidance for a developer at a console — an invalid
@@ -13,15 +13,15 @@
 // a component locates to it on the server (`SSROwner._name`) and the client
 // (the owner's `_name`) alike.
 //
-// This package cannot import `@solidjs/signals` (a transitive dependency a
+// This package cannot import `@novajs/signals` (a transitive dependency a
 // strict layout does not expose), so the channel and the console face are
-// reached through `solid-js` — `OBSERVE.diagnostics.emit` and `DEV.report`,
+// reached through `nova-js` — `OBSERVE.diagnostics.emit` and `DEV.report`,
 // the host-runtime seams the core exposes for exactly this.
-import { DEV, OBSERVE, getOwner, type DiagnosticEvent } from "solid-js";
+import { DEV, OBSERVE, getOwner, type DiagnosticEvent } from "nova-js";
 import { DOMWithState } from "./constants.js";
 
-const IS_DEV = "_SOLID_DEV_" as unknown as boolean;
-const IS_OBSERVE = "_SOLID_OBSERVE_" as unknown as boolean;
+const IS_DEV = "_NOVA_DEV_" as unknown as boolean;
+const IS_OBSERVE = "_NOVA_OBSERVE_" as unknown as boolean;
 
 export type Finding = Omit<DiagnosticEvent, "sequence">;
 
@@ -135,17 +135,17 @@ export function lowercaseEventAttribute(name: string, node: Element): void {
     severity: "warn",
     message:
       `[LOWERCASE_EVENT_ATTRIBUTE] \`${name}\` received a function, but \`${name}\` is an attribute ` +
-      `in Solid 2.0, not an event handler: the function was set as the attribute's text. ` +
+      `in Nova 2.0, not an event handler: the function was set as the attribute's text. ` +
       `Use \`${handler}\` for event handlers.`,
     data: { name, handler, tag: node.localName }
   });
 }
 
-// Per element, per stateful property: the value Solid last wrote (`v`), what
+// Per element, per stateful property: the value Nova last wrote (`v`), what
 // the element read back right after that write (`d`, so the browser's own
 // coercion and sanitization never look like a user edit), and whether the
 // warning already fired for it (`w`). Dev only: every reader and writer is
-// behind a `"_SOLID_DEV_"` gate, so the prod and observe artifacts drop it.
+// behind a `"_NOVA_DEV_"` gate, so the prod and observe artifacts drop it.
 const statefulWrites = /*#__PURE__*/ new WeakMap<
   Element,
   Record<string, { v: unknown; d: unknown; w?: 1 }>
@@ -165,9 +165,9 @@ function statefulRecord(node: Element, prop: string) {
 /**
  * Dev CHECK, before every compiled or spread write of a stateful DOM
  * property (`input.value`, `input.checked`, `option.selected`,
- * `video.muted`, ...): Solid is about to write the same value it wrote last
+ * `video.muted`, ...): Nova is about to write the same value it wrote last
  * time, but the element no longer holds what that write left there. Nothing
- * Solid wrote changed it, so the user did — typed, clicked, toggled — and
+ * Nova wrote changed it, so the user did — typed, clicked, toggled — and
  * that edit never reached the bound signal; the write is about to erase it.
  * The write re-applies an unchanged value because the binding re-ran
  * without its value changing: another binding in the same template effect
@@ -196,7 +196,7 @@ export function checkStatefulWrite(node: Element, prop: string, value: unknown):
     severity: "warn",
     message:
       `[UNCOMMITTED_INPUT_OVERWRITTEN] ${element} was changed by the user, but the change was ` +
-      `never committed to the signal bound to \`${prop}\`, and Solid is writing the bound value ` +
+      `never committed to the signal bound to \`${prop}\`, and Nova is writing the bound value ` +
       `back over it: the user's input is lost. A compiled \`${prop}\` binding re-applies the ` +
       `bound value whenever its effect runs — here with the value unchanged, because another ` +
       `binding in the same template changed, a spread re-ran, or the source fired with an equal ` +

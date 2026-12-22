@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 // #4165: a row's cleanup that writes a signal when a keyed <For> removes the
@@ -9,7 +9,7 @@
 // computation, so its write is an owned write. Either way the row is removed
 // and the list keeps updating.
 import { afterEach, expect, test } from "vitest";
-import { createSignal, flush, For, onCleanup, onSettled, resetErrorHalt } from "solid-js";
+import { createSignal, flush, For, onCleanup, onSettled, resetErrorHalt } from "nova-js";
 import { render } from "../src/index.js";
 
 afterEach(() => resetErrorHalt());

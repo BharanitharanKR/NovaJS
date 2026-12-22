@@ -1,10 +1,10 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 
 import { expect, test } from "vitest";
-import { createSignal, flush, latest } from "solid-js";
+import { createSignal, flush, latest } from "nova-js";
 import { render } from "../src/index.js";
 
 function deferred<T>() {
@@ -66,7 +66,7 @@ test("latest() condition does not reveal an unready async branch (#3276)", async
 
   toggle();
   flush();
-  if (process.env.SOLID_ISSUE_3276_TRACE)
+  if (process.env.NOVA_ISSUE_3276_TRACE)
     process.stderr.write(`ISSUE-3276 TRACE ${JSON.stringify(trace)}\n`);
 
   // A must obey the same async gate as B: neither branch may expose an

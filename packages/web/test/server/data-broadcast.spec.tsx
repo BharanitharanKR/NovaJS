@@ -17,7 +17,7 @@ import {
 } from "../../server-functions/src/server.js";
 import { createJSONDeserializer } from "../../serialization/src/serializer-decode.js";
 
-const RequestContext = Symbol.for("solid.RequestContext");
+const RequestContext = Symbol.for("nova.RequestContext");
 beforeAll(() => {
   (globalThis as any)[RequestContext] = new AsyncLocalStorage();
 });

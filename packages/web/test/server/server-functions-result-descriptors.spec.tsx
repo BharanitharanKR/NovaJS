@@ -27,10 +27,10 @@ import { afterAll, beforeAll, describe, expect, test } from "vitest";
 import {
   handleServerFunctionRequest,
   registerServerFunction
-} from "@solidjs/web/server-functions/server";
-import { createRequestEvent } from "@solidjs/web";
+} from "@novajs/web/server-functions/server";
+import { createRequestEvent } from "@novajs/web";
 
-const RequestContext = Symbol.for("solid.RequestContext");
+const RequestContext = Symbol.for("nova.RequestContext");
 
 beforeAll(() => {
   (globalThis as any)[RequestContext] = new AsyncLocalStorage();
@@ -56,7 +56,7 @@ function scriptedPost(id: string) {
 /** Decodes a result response on whichever road it took. */
 async function decode(response: Response) {
   if (response.headers.get("X-Server-Function-Format") === "8") return response.json();
-  const { deserializeStream } = await import("@solidjs/web/server-functions/client");
+  const { deserializeStream } = await import("@novajs/web/server-functions/client");
   return deserializeStream(response);
 }
 

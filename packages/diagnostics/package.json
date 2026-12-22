@@ -1,13 +1,13 @@
 {
-  "name": "@solidjs/diagnostics",
+  "name": "@novajs/diagnostics",
   "version": "2.0.6",
-  "description": "Agent-consumable diagnostics harness for Solid: capture the dev-mode diagnostic and attribution channels as structured artifacts, with assertion helpers for tests and agent loops.",
-  "author": "Ryan Carniato",
+  "description": "Agent-consumable diagnostics harness for Nova: capture the dev-mode diagnostic and attribution channels as structured artifacts, with assertion helpers for tests and agent loops.",
+  "author": "NovaJS contributors",
   "license": "MIT",
-  "homepage": "https://solidjs.com",
+  "homepage": "https://github.com/BharanitharanKR/NovaJS/tree/main/packages/diagnostics#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/solidjs/solid.git",
+    "url": "git+https://github.com/BharanitharanKR/NovaJS.git",
     "directory": "packages/diagnostics"
   },
   "publishConfig": {
@@ -52,11 +52,11 @@
     "test:watch": "vitest watch tests"
   },
   "dependencies": {
-    "@solidjs/signals": "^2.0.6"
+    "@novajs/signals": "workspace:^"
   },
   "peerDependencies": {
-    "@solidjs/web": "^2.0.6",
-    "solid-js": "^2.0.6",
+    "@novajs/web": "^2.0.6",
+    "nova-js": "^2.0.6",
     "vitest": ">=2.0.0"
   },
   "peerDependenciesMeta": {
@@ -65,20 +65,24 @@
     }
   },
   "devDependencies": {
-    "@solidjs/web": "workspace:*",
+    "@novajs/web": "workspace:*",
     "@types/node": "^25.0.8",
-    "solid-js": "workspace:*",
+    "nova-js": "workspace:*",
     "rimraf": "^5.0.1",
     "typescript": "^6.0.3",
     "vite": "^7.3.7",
     "vitest": "^4.1.6"
   },
   "keywords": [
-    "solid",
-    "solidjs",
+    "nova",
+    "novajs",
     "diagnostics",
     "attribution",
     "agents",
     "tanstack-intent"
+  ],
+  "contributors": [
+    "Ryan Carniato",
+    "SolidJS contributors"
   ]
 }

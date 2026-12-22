@@ -1,8 +1,8 @@
-// Headless verification that the R channel threads through Solid context.
+// Headless verification that the R channel threads through Nova context.
 //
-// Build the sources first, then run against the client build of solid-js:
-//   npx esbuild src/solid-effect.ts src/api.ts --outdir=.verify --bundle \
-//     --format=esm --external:solid-js --external:effect --external:effect/Utils
+// Build the sources first, then run against the client build of nova-js:
+//   npx esbuild src/nova-effect.ts src/api.ts --outdir=.verify --bundle \
+//     --format=esm --external:nova-js --external:effect --external:effect/Utils
 //   node --conditions=browser verify-r.mjs
 //
 // Case 1: memo reads runEffect(searchPackages(q)) under a RuntimeContext
@@ -16,8 +16,8 @@ import {
   createRenderEffect,
   createRoot,
   flush
-} from "solid-js";
-import { createRuntime, RuntimeContext, runEffect } from "./.verify/solid-effect.js";
+} from "nova-js";
+import { createRuntime, RuntimeContext, runEffect } from "./.verify/nova-effect.js";
 import { searchPackages, SearchConfigLive } from "./.verify/api.js";
 
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -26,7 +26,7 @@ function run(withProvider) {
   return new Promise(resolve => {
     createRoot(() => {
       const body = () => {
-        const results = createMemo(() => runEffect(searchPackages("solid")));
+        const results = createMemo(() => runEffect(searchPackages("nova")));
         createEffect(() => results(), {
           effect: value => resolve({ ok: true, count: value.length }),
           error: err => resolve({ ok: false, error: String(err) })

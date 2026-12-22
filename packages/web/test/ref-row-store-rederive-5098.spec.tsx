@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 // #5098: a list's async derive re-runs in the same flush, the list replaces
@@ -7,7 +7,7 @@
 // re-ask is pending. A ref is imperative, like an event handler: it reads the
 // screen (the committed value) instead of throwing NotReadyError.
 import { expect, test } from "vitest";
-import { For, Show, createEffect, createSignal, createStore, flush } from "solid-js";
+import { For, Show, createEffect, createSignal, createStore, flush } from "nova-js";
 import { render } from "../src/index.js";
 
 const tick = async () => {

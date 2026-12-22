@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  *
  * #4348: an `<Errored>` the server rendered as its fallback (inside a
@@ -21,9 +21,9 @@ import { describe, expect, test, vi } from "vitest";
 import { existsSync, readFileSync } from "node:fs";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { flush } from "solid-js";
-import { sharedConfig } from "solid-js/internal";
-import { hydrate } from "@solidjs/web";
+import { flush } from "nova-js";
+import { sharedConfig } from "nova-js/internal";
+import { hydrate } from "@novajs/web";
 import {
   lazyErroredShapes,
   lazyErroredContent,

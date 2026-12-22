@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  *
  * #4647: an async memo whose value the server could not serialize, after the
@@ -23,8 +23,8 @@ import { readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { afterEach, beforeEach, describe, expect, test } from "vitest";
-import { enableHydration, flush } from "solid-js";
-import { hydrate } from "@solidjs/web";
+import { enableHydration, flush } from "nova-js";
+import { hydrate } from "@novajs/web";
 import { AppBare, AppInside, AppOutside, env } from "../harness/errored-unserializable-4647.jsx";
 
 enableHydration();

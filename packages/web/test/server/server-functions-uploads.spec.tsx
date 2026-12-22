@@ -16,12 +16,12 @@ import {
   handleServerFunctionRequest,
   registerServerFunction,
   registerServerReference
-} from "@solidjs/web/server-functions/server";
-import { GET, createServerReference } from "@solidjs/web/server-functions/client";
+} from "@novajs/web/server-functions/server";
+import { GET, createServerReference } from "@novajs/web/server-functions/client";
 // @ts-ignore — the rich-args dist has no adjacent type declarations.
 import { enableRichArguments } from "../../server-functions/dist/rich-args.js";
 
-const RequestContext = Symbol.for("solid.RequestContext");
+const RequestContext = Symbol.for("nova.RequestContext");
 const BODY_FORMAT_HEADER = "X-Server-Function-Format";
 const SERIALIZED_FORMAT = "0";
 
@@ -405,7 +405,7 @@ describe("uploads from older clients", () => {
     const strip = (value: unknown) => {
       if (typeof value !== "object" || value === null) return;
       const node = value as Record<string, any>;
-      if (node.c === "solid/server-function-upload" && node.s) {
+      if (node.c === "nova/server-function-upload" && node.s) {
         for (const key of ["t", "n", "l"]) {
           if (key in node.s) {
             delete node.s[key];

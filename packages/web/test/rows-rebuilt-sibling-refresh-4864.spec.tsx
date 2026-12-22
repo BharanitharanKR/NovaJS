@@ -1,12 +1,12 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 // #4864: rows the guess lane rebuilds while a sibling refresh is out bind
 // `intoDoing` as it shows (D-34 ¶3, F-1). The signals version is
 // packages/signals/tests/rows-rebuilt-sibling-refresh-4864.test.ts.
 import { test, expect } from "vitest";
-import { For, action, createMemo, createSignal, createOptimistic, flush, refresh } from "solid-js";
+import { For, action, createMemo, createSignal, createOptimistic, flush, refresh } from "nova-js";
 import { render } from "../src/index.js";
 const tick = async () => {
   for (let i = 0; i < 4; i++) {

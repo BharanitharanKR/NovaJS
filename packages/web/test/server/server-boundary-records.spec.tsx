@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  */
 // The `"boundary"` record on `OBSERVE.records` (sentry-integration-plan
 // C3): one record per `<Loading>` boundary that WAITED during a server
@@ -41,9 +41,9 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
-import { Loading, Reveal, renderToStream, renderToString } from "@solidjs/web";
-import { OBSERVE, createMemo, type BoundaryEvent, type BoundaryLive } from "solid-js";
-import type { JSX } from "@solidjs/web";
+import { Loading, Reveal, renderToStream, renderToString } from "@novajs/web";
+import { OBSERVE, createMemo, type BoundaryEvent, type BoundaryLive } from "nova-js";
+import type { JSX } from "@novajs/web";
 
 const delay = (ms: number) => new Promise(r => setTimeout(r, ms));
 
@@ -667,7 +667,7 @@ describe("the channel", () => {
 describe("tiers, in the built artifacts", () => {
   test("the emitter (and the slots) fold out of prod; observe and dev carry them", () => {
     const read = (name: string) =>
-      readFileSync(resolve(import.meta.dirname, "../../../solid/dist", name), "utf8");
+      readFileSync(resolve(import.meta.dirname, "../../../nova/dist", name), "utf8");
     // The emitter's pre-check, gated on the tier: prod has no boundary that
     // asks whether it is observed.
     const marker = '.observed("boundary")';
@@ -678,7 +678,7 @@ describe("tiers, in the built artifacts", () => {
 
   test("the Reveal group's onReveal plumbing folds out of prod with it", () => {
     const read = (name: string) =>
-      readFileSync(resolve(import.meta.dirname, "../../../solid/dist", name), "utf8");
+      readFileSync(resolve(import.meta.dirname, "../../../nova/dist", name), "utf8");
     // The hook is registered under this option name and read back from the
     // group's map; prod has no boundary that registers one, so the tier
     // gate takes both out of the artifact.

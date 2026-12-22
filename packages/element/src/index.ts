@@ -8,8 +8,8 @@ import {
 } from "component-register";
 export { hot, getCurrentElement, noShadowDOM } from "component-register";
 export type ComponentType<T> = mComponentType<T>;
-import { createRoot, createSignal, runWithOwner } from "solid-js";
-import { insert, registerDelegatedRoot, unregisterDelegatedRoot } from "@solidjs/web";
+import { createRoot, createSignal, runWithOwner } from "nova-js";
+import { insert, registerDelegatedRoot, unregisterDelegatedRoot } from "@novajs/web";
 
 function createProps<T extends object>(raw: T) {
   const keys = Object.keys(raw) as (keyof T)[];
@@ -39,7 +39,7 @@ function lookupContext(el: ICustomElement & { _$owner?: any }) {
   return el._$owner;
 }
 
-function withSolid<T extends object>(ComponentType: ComponentType<T>): ComponentType<T> {
+function withNova<T extends object>(ComponentType: ComponentType<T>): ComponentType<T> {
   return (rawProps: T, options: ComponentOptions) => {
     const { element } = options as {
       element: ICustomElement & { _$owner?: any };
@@ -71,16 +71,16 @@ function withSolid<T extends object>(ComponentType: ComponentType<T>): Component
       } catch (e) {
         // A throw before the root body ever ran can only be the owner
         // adoption itself failing: the looked-up `_$owner` was stamped by a
-        // DIFFERENT copy of the Solid runtime (an element library bundling
-        // its own solid-js embedded in a Solid host page — #3053), whose
+        // DIFFERENT copy of the Nova runtime (an element library bundling
+        // its own nova-js embedded in a Nova host page — #3053), whose
         // owner layout this copy cannot link into. Context can't
         // meaningfully cross runtime copies anyway, so render in an
         // ownerless root instead of leaving the shadow root empty. Anything
         // thrown after the body started is a real component error — rethrow.
         if (rootBodyStarted) throw e;
         console.warn(
-          `<${element.localName}>: found an _\$owner from a different copy of the Solid ` +
-            "runtime (a second solid-js is on this page — likely bundled into a compiled " +
+          `<${element.localName}>: found an _\$owner from a different copy of the Nova ` +
+            "runtime (a second nova-js is on this page — likely bundled into a compiled " +
             "element library). Owners cannot be adopted across copies; rendering without " +
             "an owner. Context will not cross this boundary."
         );
@@ -109,7 +109,7 @@ function customElement<T extends object>(
     ComponentType = props as ComponentType<T>;
     props = {} as PropsDefinitionInput<T>;
   }
-  return register<T>(tag, props as PropsDefinitionInput<T>)(withSolid(ComponentType!));
+  return register<T>(tag, props as PropsDefinitionInput<T>)(withNova(ComponentType!));
 }
 
-export { withSolid, customElement };
+export { withNova, customElement };

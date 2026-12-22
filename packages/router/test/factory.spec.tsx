@@ -1,4 +1,4 @@
-import { render } from "@solidjs/web";
+import { render } from "@novajs/web";
 import { vi } from "vitest";
 import {
   createRouter,
@@ -78,7 +78,7 @@ describe("createRouter factory", () => {
     test("terminates with a search object and optional hash", () => {
       expect(paths.users(2, { tab: "x" })).toBe("/users/2?tab=x");
       expect(paths.users(2, { tab: "x" }, "comments")).toBe("/users/2?tab=x#comments");
-      expect(paths.about({ q: "solid", page: 2 })).toBe("/about?q=solid&page=2");
+      expect(paths.about({ q: "nova", page: 2 })).toBe("/about?q=nova&page=2");
       expect(paths({ q: "root" })).toBe("/?q=root");
     });
 
@@ -685,13 +685,13 @@ describe("createRouter factory", () => {
             }
           }
         ] as const,
-        history: memoryHistory("/search?q=solid")
+        history: memoryHistory("/search?q=nova")
       });
 
       const dispose = render(() => <Router />, div);
       try {
         // parsed output: defaults applied, page coerced to a number
-        expect(search.q).toBe("solid");
+        expect(search.q).toBe("nova");
         expect(search.page).toBe(1);
 
         setSearch({ page: 2 });

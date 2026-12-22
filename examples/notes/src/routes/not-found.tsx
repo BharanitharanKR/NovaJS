@@ -1,4 +1,4 @@
-import { useNavigate } from "@solidjs/router";
+import { useNavigate } from "@novajs/router";
 
 export default function NotFound() {
   useNavigate()("/", { replace: true });

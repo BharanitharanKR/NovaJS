@@ -68,10 +68,10 @@ describe("createRoutes should", () => {
         path: "foo/:id/bar/:name"
       };
       const route = createRoute(routeDef);
-      const { params } = route.matcher("/foo/123/bar/solid")!;
+      const { params } = route.matcher("/foo/123/bar/nova")!;
       expect(params).toEqual({
         id: "123",
-        name: "solid"
+        name: "nova"
       });
     });
 
@@ -80,8 +80,8 @@ describe("createRoutes should", () => {
         path: "foo/:id/bar/:name"
       };
       const route = createRoute(routeDef);
-      const { path } = route.matcher("/foo/123/bar/solid")!;
-      expect(path).toBe("/foo/123/bar/solid");
+      const { path } = route.matcher("/foo/123/bar/nova")!;
+      expect(path).toBe("/foo/123/bar/nova");
     });
 
     test(`allow partial match for routes with children`, () => {
@@ -92,7 +92,7 @@ describe("createRoutes should", () => {
         }
       };
       const route = createRoute(routeDef);
-      const match = route.matcher("/foo/123/bar/solid");
+      const match = route.matcher("/foo/123/bar/nova");
       expect(match).not.toBeNull();
       expect(match!.path).toBe("/foo/123");
       expect(match!.params).toEqual({
@@ -105,7 +105,7 @@ describe("createRoutes should", () => {
         path: "foo/:id/*"
       };
       const route = createRoute(routeDef);
-      const match = route.matcher("/foo/123/bar/solid");
+      const match = route.matcher("/foo/123/bar/nova");
       expect(match).not.toBeNull();
       expect(match!.path).toBe("/foo/123");
       expect(match!.params).toEqual({
@@ -118,12 +118,12 @@ describe("createRoutes should", () => {
         path: "foo/:id/*all"
       };
       const route = createRoute(routeDef);
-      const match = route.matcher("/foo/123/bar/solid");
+      const match = route.matcher("/foo/123/bar/nova");
       expect(match).not.toBeNull();
       expect(match!.path).toBe("/foo/123");
       expect(match!.params).toEqual({
         id: "123",
-        all: "bar/solid"
+        all: "bar/nova"
       });
     });
 
@@ -141,10 +141,10 @@ describe("createRoutes should", () => {
         path: "foo/:sUpEr/*aLL"
       };
       const route = createRoute(routeDef);
-      const { params } = route.matcher("/foo/123/bar/solid")!;
+      const { params } = route.matcher("/foo/123/bar/nova")!;
       expect(params).toEqual({
         sUpEr: "123",
-        aLL: "bar/solid"
+        aLL: "bar/nova"
       });
     });
 
@@ -170,9 +170,9 @@ describe("createRoutes should", () => {
         }
       };
       const route = createRoute(routeDef);
-      const match = route.matcher("/foo/123/bar/solid.html")!;
+      const match = route.matcher("/foo/123/bar/nova.html")!;
       expect(match).not.toBeNull();
-      expect(match.path).toBe("/foo/123/bar/solid.html");
+      expect(match.path).toBe("/foo/123/bar/nova.html");
     });
   });
 
@@ -352,7 +352,7 @@ describe("createBranch should", () => {
             path: "foo/:id/bar/:name"
           })
         ]);
-        const location = "/foo/123/bar/solid";
+        const location = "/foo/123/bar/nova";
         const match = branch.matcher(location);
         expect(match).not.toBeNull();
 

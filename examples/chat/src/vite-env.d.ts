@@ -1,2 +1,2 @@
 /// <reference types="vite/client" />
-/// <reference types="@solidjs/vite-plugin/boundary-modules" />
+/// <reference types="@novajs/vite-plugin/boundary-modules" />

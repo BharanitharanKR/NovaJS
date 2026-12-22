@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  */
 /**
  * #3920 — an `<Errored>` fallback that shares a `{props.children}` slot with
@@ -9,8 +9,8 @@
  * client renders it once.
  */
 import { describe, expect, test } from "vitest";
-import { Errored, renderToStream, type JSX } from "@solidjs/web";
-import { createMemo, createUniqueId } from "solid-js";
+import { Errored, renderToStream, type JSX } from "@novajs/web";
+import { createMemo, createUniqueId } from "nova-js";
 
 const delay = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
 

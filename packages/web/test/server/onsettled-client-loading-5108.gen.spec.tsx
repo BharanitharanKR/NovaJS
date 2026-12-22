@@ -1,4 +1,4 @@
-/** @jsxImportSource @solidjs/web */
+/** @jsxImportSource @novajs/web */
 import { expect, test } from "vitest";
 import { App } from "../harness/onsettled-client-loading-5108.jsx";
 import { recordStream, writeArtifact } from "./artifact-recorder.js";

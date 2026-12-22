@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  *
  * `getRequestEvent()` × concurrent requests when the request store comes
  * back empty. The module-global `sharedConfig.context` is whichever render
@@ -12,12 +12,12 @@
  */
 import { AsyncLocalStorage } from "node:async_hooks";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
-import { renderToStream, renderToString, getRequestEvent, Loading } from "@solidjs/web";
-import { createMemo, createRoot, getOwner } from "solid-js";
-import { sharedConfig } from "solid-js/internal";
-import { createServerReference } from "@solidjs/web/server-functions/server";
+import { renderToStream, renderToString, getRequestEvent, Loading } from "@novajs/web";
+import { createMemo, createRoot, getOwner } from "nova-js";
+import { sharedConfig } from "nova-js/internal";
+import { createServerReference } from "@novajs/web/server-functions/server";
 
-const RequestContext = Symbol.for("solid.RequestContext");
+const RequestContext = Symbol.for("nova.RequestContext");
 
 function delay(ms: number) {
   return new Promise(r => setTimeout(r, ms));

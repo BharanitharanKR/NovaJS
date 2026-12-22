@@ -1,7 +1,7 @@
-import { createRoot, createSignal, flush, createMemo, Loading } from "solid-js";
+import { createRoot, createSignal, flush, createMemo, Loading } from "nova-js";
 import htmlTag from "../src/tagged-jsx.js";
 import { expect, it, describe, beforeEach, vi } from "vitest";
-import { insert, render, registerElementClaim, setTrustedTypesPolicy } from "@solidjs/web";
+import { insert, render, registerElementClaim, setTrustedTypesPolicy } from "@novajs/web";
 
 const For = (props: any) => {
   return createMemo(() => props.each.map((v: any) => props.children(v))) as any;
@@ -425,7 +425,7 @@ describe("Tagged JSX Integration Tests", () => {
   });
 
   describe("Logic and Control Flow", () => {
-    it("works with Solid's <Show> component", () => {
+    it("works with Nova's <Show> component", () => {
       const [visible, setVisible] = createSignal(false);
       const container = document.createElement("div");
       const dispose = createRoot(d => {
@@ -449,7 +449,7 @@ describe("Tagged JSX Integration Tests", () => {
       dispose();
     });
 
-    it("works with Solid's <For> component", () => {
+    it("works with Nova's <For> component", () => {
       const [items, setItems] = createSignal(["A", "B"]);
       const container = document.createElement("div");
       const dispose = createRoot(d => {

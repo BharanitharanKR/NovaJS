@@ -26,13 +26,13 @@ import {
   type ServerErrorMessage,
 } from './protocol.js';
 
-/** The registered symbol `@solidjs/web` keeps the ambient server error hook under. */
-const SERVER_ERRORS = Symbol.for('solid-js/server/errors');
+/** The registered symbol `@novajs/web` keeps the ambient server error hook under. */
+const SERVER_ERRORS = Symbol.for('nova-js/server/errors');
 
 /** Errors kept for a page that connects after the render that served it. */
 const KEPT_ERRORS = 50;
 
-const VERSIONED_PACKAGES = ['solid-js', '@solidjs/web', '@solidjs/vite-plugin', 'vite'] as const;
+const VERSIONED_PACKAGES = ['nova-js', '@novajs/web', '@novajs/vite-plugin', 'vite'] as const;
 
 type ServerErrorHook = (error: unknown, context: ServerErrorContext) => unknown;
 
@@ -207,13 +207,13 @@ export function listenToServerErrors(
   };
 }
 
-export function solidDevtoolsServer(): Plugin {
+export function novaDevtoolsServer(): Plugin {
   let root = process.cwd();
   let versions: DevServerVersions = {};
   let enabled = false;
 
   return {
-    name: 'solid:devtools/server',
+    name: 'nova:devtools/server',
     // Like the diagnostics surface: the toolbar exists in dev serve only, and
     // test runs (Vitest serves too) never render it.
     apply(_config, env) {

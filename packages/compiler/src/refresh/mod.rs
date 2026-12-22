@@ -1,15 +1,15 @@
-//! solid-refresh HMR transform — the dev-only pass that registers components
-//! with the solid-refresh runtime so edits hot-swap instead of reloading.
-//! Ported from the `solid-refresh` Babel plugin (v0.8.0-next.7, the version
-//! vite-plugin-solid ships) with `jsx: false` semantics — the option surface
-//! vite-plugin-solid exercises (`{ bundler: 'vite', fixRender: true,
+//! nova-refresh HMR transform — the dev-only pass that registers components
+//! with the nova-refresh runtime so edits hot-swap instead of reloading.
+//! Ported from the `nova-refresh` Babel plugin (v0.8.0-next.7, the version
+//! @novajs/vite-plugin ships) with `jsx: false` semantics — the option surface
+//! @novajs/vite-plugin exercises (`{ bundler: 'vite', fixRender: true,
 //! jsx: false }`).
 //!
 //! The runtime ABI is frozen: `$$registry()`, `$$component(registry, name,
 //! component, { location?, signature?, dependencies? })`, `$$refresh(bundler,
 //! hot, registry)`, and `$$decline(bundler, hot)`. The import source is
 //! configurable (`importSource`) because the runtime also ships as the
-//! dev-only `solid-js/refresh` entry; the default stays `"solid-refresh"` to
+//! dev-only `nova-js/refresh` entry; the default stays `"nova-refresh"` to
 //! match the Babel plugin byte-for-byte.
 //!
 //! Signature hashes reuse the directive pass's `xxhash32` port and a
@@ -29,7 +29,7 @@ use crate::error::{Error, Result};
 use crate::pass::{TransformResult, secondary_source_type};
 use transform::{Bundler, RefreshConfig, RefreshTransform};
 
-pub const DEFAULT_IMPORT_SOURCE: &str = "solid-refresh";
+pub const DEFAULT_IMPORT_SOURCE: &str = "nova-refresh";
 
 #[cfg_attr(feature = "node", napi(object))]
 #[derive(Default)]
@@ -38,22 +38,22 @@ pub struct TransformRefreshOptions {
     /// and to pick the parser dialect. Without it no locations are emitted.
     pub filename: Option<String>,
     /// `"vite" | "standard"` (default `"standard"`) — the runtime modes
-    /// `solid-js/refresh` knows: `import.meta.hot`, or the `module.hot` /
+    /// `nova-js/refresh` knows: `import.meta.hot`, or the `module.hot` /
     /// `import.meta.webpackHot` shape (webpack, Rspack) the runtime probes
     /// itself.
     pub bundler: Option<String>,
     /// Wrap top-level `render()`/`hydrate()` calls (imported from
-    /// `@solidjs/web`) with `hot.dispose` cleanup. Default `true`.
+    /// `@novajs/web`) with `hot.dispose` cleanup. Default `true`.
     pub fix_render: Option<bool>,
     /// Emit per-component `signature`/`dependencies` metadata for granular
     /// HMR. Default `true`.
     pub granular: Option<bool>,
     /// The Babel plugin's JSX-granularity mode. Only `false` is supported by
-    /// the native port (vite-plugin-solid always passes `false`); validated
+    /// the native port (@novajs/vite-plugin always passes `false`); validated
     /// in `index.js`.
     pub jsx: Option<bool>,
     /// Module the runtime helpers are imported from. Default
-    /// `"solid-refresh"`; set to `"solid-js/refresh"` for the Solid core
+    /// `"nova-refresh"`; set to `"nova-js/refresh"` for the Nova core
     /// entry (same frozen ABI).
     pub import_source: Option<String>,
     pub source_map: Option<bool>,
@@ -76,7 +76,7 @@ pub fn transform_refresh(
     };
     if options.jsx == Some(true) {
         return Err(Error::from_reason(
-            "transformRefresh does not support `jsx: true` (JSX-granularity mode); pass `jsx: false` like vite-plugin-solid does",
+            "transformRefresh does not support `jsx: true` (JSX-granularity mode); pass `jsx: false` like @novajs/vite-plugin does",
         ));
     }
 

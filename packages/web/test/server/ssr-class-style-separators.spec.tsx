@@ -1,12 +1,12 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  */
 // `ssrClassName` and `ssrStyle` join object entries with a separator. A
 // skipped first entry — a false class, a nullish style value — must not leave
 // one behind: the client writes `on` and `top: 1px`, not ` on` and `;top:1px`.
 import { describe, expect, test } from "vitest";
-import { renderToString } from "@solidjs/web";
-import { createSignal } from "solid-js";
+import { renderToString } from "@novajs/web";
+import { createSignal } from "nova-js";
 
 describe("SSR class and style separators", () => {
   test("a skipped first class key leaves no leading space", () => {

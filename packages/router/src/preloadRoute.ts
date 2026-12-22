@@ -1,4 +1,4 @@
-import { runWithOwner, untrack } from "solid-js";
+import { runWithOwner, untrack } from "nova-js";
 import {
   getInPreloadFn,
   resolveLazySubtree,

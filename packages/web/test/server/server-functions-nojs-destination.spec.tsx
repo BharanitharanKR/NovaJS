@@ -25,19 +25,19 @@
  * (server-functions/dist/*, wired up in vite.config.server.mjs).
  */
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { redirect } from "@solidjs/web";
+import { redirect } from "@novajs/web";
 import {
   FLASH_COOKIE,
   createNoJSHandler,
   decodeFlashCookie
-} from "@solidjs/web/server-functions/server";
+} from "@novajs/web/server-functions/server";
 
 // the internal bundler contract: the secret the vite plugin injects (#3239)
 beforeAll(() => {
-  (globalThis as any).__SOLID_SECRET__ = "nojs-destination-spec-key";
+  (globalThis as any).__NOVA_SECRET__ = "nojs-destination-spec-key";
 });
 afterAll(() => {
-  delete (globalThis as any).__SOLID_SECRET__;
+  delete (globalThis as any).__NOVA_SECRET__;
 });
 
 /** A browser form post to a server function, as the no-JS leg receives it. */

@@ -1,9 +1,9 @@
 {
   "name": "hackernews-example",
-  "description": "Solid Server Components over frame streams: the same HN app as ../hackernews-spa — same routes, same markup, same data layer — with the static markup returned by server components, so it arrives as HTML once and never again as hydration data",
+  "description": "Nova Server Components over frame streams: the same HN app as ../hackernews-spa — same routes, same markup, same data layer — with the static markup returned by server components, so it arrives as HTML once and never again as hydration data",
   "version": "0.0.0",
   "private": true,
-  "author": "Ryan Carniato",
+  "author": "NovaJS contributors",
   "license": "MIT",
   "type": "module",
   "scripts": {
@@ -13,12 +13,16 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@solidjs/router": "2.0.0-next.42",
-    "@solidjs/web": "workspace:*",
-    "solid-js": "workspace:*"
+    "@novajs/router": "workspace:^",
+    "@novajs/web": "workspace:*",
+    "nova-js": "workspace:*"
   },
   "devDependencies": {
-    "@solidjs/vite-plugin": "3.0.0-next.50",
+    "@novajs/vite-plugin": "workspace:*",
     "vite": "^8.0.0"
-  }
+  },
+  "contributors": [
+    "Ryan Carniato",
+    "SolidJS contributors"
+  ]
 }

@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  *
  * Adopted claims derive their prefix from the WIRE id, not the call address.
@@ -21,8 +21,8 @@
  * while the markup's `_hk` keys carry the wire id.
  */
 import { afterEach, describe, expect, test, vi } from "vitest";
-import { flush } from "solid-js";
-import { hydrate } from "@solidjs/web";
+import { flush } from "nova-js";
+import { hydrate } from "@novajs/web";
 import { installServerComponents, createFrameHost } from "../../frames/src/client.js";
 import { createJSONDataTable } from "../../serialization/src/serializer.js";
 
@@ -54,11 +54,11 @@ describe("adopted claim scope on an args-bearing call", () => {
     // wrapper with an `_hk` chained from the WIRE id occurrence scope.
     const container = document.createElement("div");
     container.innerHTML =
-      `<solid-frame data-fid="${FID}" style="display:contents">` +
+      `<nova-frame data-fid="${FID}" style="display:contents">` +
       "<article><!--slot:comment#c1:start-->" +
       `<div class="comment" _hk="sc-${FID}-comment#c1-0"><button>[-]</button></div>` +
       "<!--slot:comment#c1:end--></article>" +
-      "</solid-frame>";
+      "</nova-frame>";
     document.body.appendChild(container);
     (globalThis as any)._$HY = {
       events: [],

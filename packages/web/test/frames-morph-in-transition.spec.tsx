@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 // A region's new markup is part of the transition that asked for it, as a
@@ -14,7 +14,7 @@
 //   single-flight — the mutation answers with the region and seeds the
 //                   integration's cache with the call's reference.
 import { afterEach, describe, expect, test, vi } from "vitest";
-import { action, createMemo, createRoot, createSignal, Loading } from "solid-js";
+import { action, createMemo, createRoot, createSignal, Loading } from "nova-js";
 import { dynamic } from "../src/index.js";
 import { installServerComponents } from "../frames/src/client.js";
 import {

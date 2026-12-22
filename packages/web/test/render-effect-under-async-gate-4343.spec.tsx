@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 import { describe, expect, it } from "vitest";
@@ -11,7 +11,7 @@ import {
   createRenderEffect,
   createSignal,
   flush
-} from "solid-js";
+} from "nova-js";
 import { render } from "../src/index.js";
 
 // #4343: `<Loading> > <Show when={ready()}> > <Loading fallback="inner"> > Screen`,

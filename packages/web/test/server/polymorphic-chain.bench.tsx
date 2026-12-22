@@ -16,10 +16,10 @@
 // Vitest's reported mean is the full `renderToString` cycle.
 
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  */
 import { bench } from "vitest";
-import { renderToString } from "@solidjs/web";
+import { renderToString } from "@novajs/web";
 import { forms, makeRows, TriggerList } from "../harness/polymorphic.jsx";
 
 const ROWS = 200;

@@ -6,7 +6,7 @@ import {
   flush
 } from "../src/index.js";
 
-// #4112: throws raised while Solid invokes the async-iterator / thenable
+// #4112: throws raised while Nova invokes the async-iterator / thenable
 // protocol (not rejections delivered through it) must reach the owning memo's
 // error handling, and error formatting must never replace the original error.
 

@@ -1,18 +1,18 @@
 /**
  * Dev: duplicate-copy detection.
  *
- * Two copies of Solid on a page are only a bug when they meet: one copy's
+ * Two copies of Nova on a page are only a bug when they meet: one copy's
  * code runs inside the other's computation or component and finds no owner
  * or listener of its own (each copy keeps them in its own module state), so
  * it neither reacts nor sees the other's providers. That is the shape of
  * every duplicate report on record: a library's precompiled JSX on copy B
  * reading the app's props or signals from copy A, a runtime that bundled its
- * own solid-js. Copies that never meet (a devtools panel rendering into its
+ * own nova-js. Copies that never meet (a devtools panel rendering into its
  * own root, an isolated widget) are fine at any version, so nothing is
  * checked when a copy loads.
  *
- * Every copy from 2.0 on shares one global record, `Solid$$copies`. It is a
- * contract between all future versions of Solid, so its shape never changes:
+ * Every copy from 2.0 on shares one global record, `Nova$$copies`. It is a
+ * contract between all future versions of Nova, so its shape never changes:
  *
  * - `copies`: each copy adds 1 when it loads.
  * - `running`: while `copies > 1`, each copy names itself here (an object
@@ -20,29 +20,29 @@
  *   and components, and restores the previous value after.
  *
  * A copy that sees `copies < 2` skips the slot entirely, so a page with one
- * copy pays one property read per check. v1 keeps its own load-time `Solid$$`
+ * copy pays one property read per check. v1 keeps its own load-time `Nova$$`
  * check, which this never sets, so neither side warns about the other.
  */
-interface SolidCopy {
+interface NovaCopy {
   /** This copy has created a root of its own (it renders by itself). */
   rooted: boolean;
 }
 
-interface SolidCopies {
+interface NovaCopies {
   copies: number;
-  running: SolidCopy | undefined;
+  running: NovaCopy | undefined;
 }
 
 declare global {
-  var Solid$$copies: SolidCopies | undefined;
+  var Nova$$copies: NovaCopies | undefined;
 }
 
-const COPY: SolidCopy = { rooted: false };
+const COPY: NovaCopy = { rooted: false };
 let warned = false;
-let shared: SolidCopies;
+let shared: NovaCopies;
 
 if (__DEV__) {
-  shared = globalThis.Solid$$copies ||= { copies: 0, running: undefined };
+  shared = globalThis.Nova$$copies ||= { copies: 0, running: undefined };
   shared.copies++;
 }
 
@@ -50,7 +50,7 @@ function warnOnce(detail: string): void {
   if (warned) return;
   warned = true;
   console.warn(
-    `You appear to have multiple instances of Solid: ${detail} Make sure every package resolves the same solid-js (e.g. \`resolve.dedupe\` in Vite) and that libraries keep solid-js external.`
+    `You appear to have multiple instances of Nova: ${detail} Make sure every package resolves the same nova-js (e.g. \`resolve.dedupe\` in Vite) and that libraries keep nova-js external.`
   );
 }
 
@@ -62,19 +62,19 @@ export function markCopyRooted(): void {
  * Marks this copy as the one running; returns the slot's previous value. A
  * nested run of the same copy (most runs inside a flush) only reads the slot.
  */
-export function enterCopy(): SolidCopy | undefined {
+export function enterCopy(): NovaCopy | undefined {
   if (!__DEV__ || shared.copies < 2) return COPY;
   const prev = shared.running;
   if (prev !== COPY) shared.running = COPY;
   return prev;
 }
 
-export function exitCopy(prev: SolidCopy | undefined): void {
+export function exitCopy(prev: NovaCopy | undefined): void {
   if (prev !== COPY) shared.running = prev;
 }
 
 /** @internal Runs `fn` with this copy marked as the one running. */
-export function runAsSolidCopy<T>(fn: () => T): T {
+export function runAsNovaCopy<T>(fn: () => T): T {
   if (!__DEV__ || shared.copies < 2) return fn();
   const prev = enterCopy();
   try {

@@ -45,12 +45,12 @@ class FakeStorage {
 beforeEach(() => {
   globalThis[RequestContext] = new FakeStorage();
   // the flash codec is encrypted (#3239); the no-JS assertions need a key
-  globalThis.__SOLID_SECRET__ = "cookies-spec-key";
+  globalThis.__NOVA_SECRET__ = "cookies-spec-key";
 });
 
 afterEach(() => {
   delete globalThis[RequestContext];
-  delete globalThis.__SOLID_SECRET__;
+  delete globalThis.__NOVA_SECRET__;
 });
 
 function eventWithCookies(cookieHeader) {
@@ -218,7 +218,7 @@ describe("flash cookie detection", () => {
   });
 });
 
-// Raw source is the dev build (`"_SOLID_DEV_"` is a truthy string until a
+// Raw source is the dev build (`"_NOVA_DEV_"` is a truthy string until a
 // bundler replaces it), so the never-silent policy surfaces as throws
 // here; the production build reports through console.error and no-ops.
 describe("commitResponseStub write loudness", () => {

@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  *
  * C14 — disposal leaves nothing.
@@ -26,8 +26,8 @@
  * where a mount can follow — that a fresh mount is unaffected by the dead one.
  */
 import { afterEach, describe, expect, test, vi } from "vitest";
-import { createMemo, createRoot, Loading, onCleanup } from "solid-js";
-import { dynamic, hydrate } from "@solidjs/web";
+import { createMemo, createRoot, Loading, onCleanup } from "nova-js";
+import { dynamic, hydrate } from "@novajs/web";
 import { installServerComponents } from "../../frames/src/client.js";
 import { createServerReference } from "../../server-functions/src/client.js";
 import {
@@ -157,7 +157,7 @@ describe("C14 — disposal leaves nothing", () => {
       html: `<ul>${slotRange("item#0")}</ul>`
     });
     await pump();
-    const frameEl = site.div.querySelector("solid-frame")!;
+    const frameEl = site.div.querySelector("nova-frame")!;
     expect(frameEl.querySelector("ul")).not.toBeNull();
     expect(log.invocations).toBe(0);
     const html = frameEl.innerHTML;
@@ -210,7 +210,7 @@ describe("C14 — disposal leaves nothing", () => {
     await quiesce();
     await quiesce();
     expect(dead.invocations).toBe(0);
-    expect(page.container.querySelector("solid-frame")).not.toBeNull();
+    expect(page.container.querySelector("nova-frame")).not.toBeNull();
     const li = page.container.querySelector("li")!;
     expect(li.textContent).toBe("one");
     // A fresh mount adopts the element the dead one never claimed (a fill's
@@ -252,7 +252,7 @@ describe("C14 — disposal leaves nothing", () => {
     expect(log.invocations).toBe(1);
     expect(log.seen).toEqual(["one"]);
     expect(site.div.querySelector("p")!.textContent).toBe("h0");
-    const frameEl = site.div.querySelector("solid-frame")!;
+    const frameEl = site.div.querySelector("nova-frame")!;
     const html = frameEl.innerHTML;
     site.dispose();
     expect(log.cleanups).toBe(1);
@@ -277,7 +277,7 @@ describe("C14 — disposal leaves nothing", () => {
   // Arm (e): document face, adopted, disposed IN PLACE, then a post-done
   // reveal into the dead element. The adopted element is the component's
   // return value, so a root disposed without detaching it leaves the
-  // `<solid-frame>` standing in the document with a server `<Loading>`'s
+  // `<nova-frame>` standing in the document with a server `<Loading>`'s
   // placeholder still inside it. By geometry alone that placeholder reads
   // as the frame's content (frames A5′, `_$HY.fa`: inside a `data-fid`
   // element) and the swap would land — server markup nobody drives,
@@ -293,8 +293,8 @@ describe("C14 — disposal leaves nothing", () => {
       frameHtml(
         fid,
         `<ul>${placeholderHtml(frag, "<i>loading</i>")}` +
-          `<solid-frame data-fid="${fid}.sub#0.k" style="display:contents">` +
-          `${placeholderHtml(nested, "<i>inner</i>")}</solid-frame></ul>`
+          `<nova-frame data-fid="${fid}.sub#0.k" style="display:contents">` +
+          `${placeholderHtml(nested, "<i>inner</i>")}</nova-frame></ul>`
       )
     );
     completeHydrationPass();
@@ -307,13 +307,13 @@ describe("C14 — disposal leaves nothing", () => {
       return d;
     });
     await quiesce();
-    const frameEl = page.container.querySelector("solid-frame")!;
+    const frameEl = page.container.querySelector("nova-frame")!;
     expect(frameEl).not.toBeNull();
     expect(page.container.textContent).toBe("loadinginner");
     dispose();
     // Disposed, but still in the document — the shape under test.
     expect(frameEl.isConnected).toBe(true);
-    expect(page.container.querySelector("solid-frame")).toBe(frameEl);
+    expect(page.container.querySelector("nova-frame")).toBe(frameEl);
     const html = frameEl.innerHTML;
     page.slotRecord(fid, "item#0", { text: "one" });
     expect(page.revealFragment(frag, slotRange("item#0", fillHtml(fid, "item#0", "one")))).toBe(0);

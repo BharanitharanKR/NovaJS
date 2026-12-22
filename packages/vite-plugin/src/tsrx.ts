@@ -1,6 +1,6 @@
-export const TSRX_CSS_QUERY = '?solid-tsrx-css&lang.css';
+export const TSRX_CSS_QUERY = '?nova-tsrx-css&lang.css';
 // Hook filter for the stylesheet modules (see isTsrxCssModule).
-export const TSRX_CSS_IDS = /[?&]solid-tsrx-css(?:&|$)/;
+export const TSRX_CSS_IDS = /[?&]nova-tsrx-css(?:&|$)/;
 const NULL_BYTE_PLACEHOLDER = '/@id/__x00__';
 
 export function cleanModuleId(id: string): string {
@@ -23,7 +23,7 @@ export function isTsrxCssModule(id: string): boolean {
   const queryIndex = unwrapped.indexOf('?');
   if (queryIndex === -1) return false;
   const params = unwrapped.slice(queryIndex + 1).split('&');
-  return params.includes('solid-tsrx-css') && params.includes('lang.css');
+  return params.includes('nova-tsrx-css') && params.includes('lang.css');
 }
 
 export function resolveTsrxCssModule(id: string): string | null {

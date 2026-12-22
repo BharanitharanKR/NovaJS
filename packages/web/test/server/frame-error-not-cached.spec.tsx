@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  *
  * A server component wrapped in `respond(View, { headers })` contributes
  * those headers to the frame response. The component renders while the
@@ -13,7 +13,7 @@
  */
 import { AsyncLocalStorage } from "node:async_hooks";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { respond } from "@solidjs/web";
+import { respond } from "@novajs/web";
 import { frameTransformResult } from "../../frames/src/frame-sink.js";
 import {
   GET,
@@ -24,7 +24,7 @@ import {
 import { ChunkReader } from "../../server-functions/src/shared.js";
 import { record, writes } from "./wire.js";
 
-const RequestContext = Symbol.for("solid.RequestContext");
+const RequestContext = Symbol.for("nova.RequestContext");
 beforeAll(() => {
   (globalThis as any)[RequestContext] = new AsyncLocalStorage();
 });

@@ -9,14 +9,14 @@
     "strictPropertyInitialization": false,
     "types": ["node"],
     "paths": {
-      "@solidjs/web": ["./src/index.ts"],
-      "@solidjs/web/server-functions/client": ["./server-functions/src/client.ts"],
-      "@solidjs/web/serialization": ["./serialization/src/serializer.ts"],
-      "@solidjs/web/serialization/decode": ["./serialization/src/serializer-decode.ts"],
-      "@solidjs/web/frames/trace": ["./frames/src/trace-tier.ts"],
-      "@solidjs/web/frames/regions": ["./frames/src/regions-tier.ts"],
-      "@solidjs/web/frames/assets": ["./frames/src/assets-tier.ts"],
-      "@solidjs/web/frames/wire": ["./frames/src/wire-tier.ts"]
+      "@novajs/web": ["./src/index.ts"],
+      "@novajs/web/server-functions/client": ["./server-functions/src/client.ts"],
+      "@novajs/web/serialization": ["./serialization/src/serializer.ts"],
+      "@novajs/web/serialization/decode": ["./serialization/src/serializer-decode.ts"],
+      "@novajs/web/frames/trace": ["./frames/src/trace-tier.ts"],
+      "@novajs/web/frames/regions": ["./frames/src/regions-tier.ts"],
+      "@novajs/web/frames/assets": ["./frames/src/assets-tier.ts"],
+      "@novajs/web/frames/wire": ["./frames/src/wire-tier.ts"]
     }
   },
   "include": [

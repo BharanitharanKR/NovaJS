@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  *
  * #4087: a streamed `<Loading>` fragment that is the first to carry a
@@ -16,8 +16,8 @@
  * with a manifest answering `"/" + key`).
  */
 import { expect, test, vi } from "vitest";
-import { createMemo, createSignal, flush, lazy, Loading, Show } from "solid-js";
-import { hydrate } from "@solidjs/web";
+import { createMemo, createSignal, flush, lazy, Loading, Show } from "nova-js";
+import { hydrate } from "@novajs/web";
 
 const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));
 

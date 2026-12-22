@@ -2,8 +2,8 @@
 // The table's code loads on demand — hover intent or navigation kicks it and
 // the load folds into the navigation transition — while matching, params,
 // preloads, and `match()` all continue through the resolved routes.
-import { Errored } from "solid-js";
-import { render } from "@solidjs/web";
+import { Errored } from "nova-js";
+import { render } from "@novajs/web";
 import { vi } from "vitest";
 import {
   createRouter,

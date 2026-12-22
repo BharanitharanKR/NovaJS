@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  *
  * The adopted boundary's claim index (frames/src/client.ts `claimScope`):
@@ -27,9 +27,9 @@
  *       at the content's claim).
  */
 import { afterEach, describe, expect, test, vi } from "vitest";
-import { createSignal, flush } from "solid-js";
-import { hydrate } from "@solidjs/web";
-import { sharedConfig } from "solid-js/internal";
+import { createSignal, flush } from "nova-js";
+import { hydrate } from "@novajs/web";
+import { sharedConfig } from "nova-js/internal";
 import {
   bootPage,
   fillHtml,
@@ -88,7 +88,7 @@ describe("adopted boundary claim index — one gather per adoption, not per occu
       for (let i = 0; i < n; i++) page.slotRecord(fid, `item#${i}`, { text: `t${i}` });
       const Comp = (globalThis as any)._$SC.r(fid);
       const before = [...page.container.querySelectorAll("li")];
-      const frameEl = page.container.querySelector("solid-frame")!;
+      const frameEl = page.container.querySelector("nova-frame")!;
       const watch = watchKeyScans();
       const dispose = hydrate(
         () => <Comp item={(p: { text: string }) => <li>{p.text}</li>} />,
@@ -129,7 +129,7 @@ describe("adopted boundary claim index — one gather per adoption, not per occu
     page.declareFragment(frag);
     page.slotRecord(fid, "item#0", { text: "one" });
     const Comp = (globalThis as any)._$SC.r(fid);
-    const frameEl = page.container.querySelector("solid-frame")!;
+    const frameEl = page.container.querySelector("nova-frame")!;
     const pending = page.container.querySelector("li.pending")!;
     let invocations = 0;
     const dispose = hydrate(

@@ -4,7 +4,7 @@ The frames-free arm of the consistency contract
 (`documentation/server-components/frames-consistency-contract.md`, §"Generic
 hydration — classification and pins"). Same idea as `../harness` — a
 fast-check schedule generator plus an oracle of the contract's laws — over a
-PLAIN Solid 2 page: `hydrate()` of a `renderToStream` document with two
+PLAIN Nova 2 page: `hydrate()` of a `renderToStream` document with two
 sibling streamed `<Loading>` boundaries reading module-level state
 (`test/harness/generic-hydration.tsx`). No frames, slots or records.
 

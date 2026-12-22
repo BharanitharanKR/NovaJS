@@ -2,7 +2,7 @@
 // hyphenated names on intrinsic elements, and an object typed with the same
 // element's props now accepts them too, so a function returning props to
 // spread type-checks without a cast.
-import type { ComponentProps, JSX } from "@solidjs/web";
+import type { ComponentProps, JSX } from "@novajs/web";
 
 export const attrs: JSX.HTMLAttributes<HTMLDivElement> = { "data-state": "open" };
 export const props: ComponentProps<"div"> = { role: "button", "data-state": "open" };

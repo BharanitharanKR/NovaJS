@@ -16,7 +16,7 @@ import { acceptedEncodings, PRECOMPRESSIBLE_EXTENSIONS } from './encoding.js';
 
 // Baked in at build time by the plugin (the generated header above this
 // module's code).
-declare const SOLID_NODE_CONFIG: {
+declare const NOVA_NODE_CONFIG: {
   /** Client build directory, relative to this file. */
   clientDir: string;
   /** Hashed-asset directory inside it (served immutable); '' disables. */
@@ -31,7 +31,7 @@ declare const SOLID_NODE_CONFIG: {
   precompressed: boolean;
 };
 
-const { clientDir, assetsDir, base, spa, entry, precompressed } = SOLID_NODE_CONFIG;
+const { clientDir, assetsDir, base, spa, entry, precompressed } = NOVA_NODE_CONFIG;
 const here = path.dirname(fileURLToPath(import.meta.url));
 const clientRoot = path.resolve(here, clientDir);
 const assetsRoot = assetsDir ? path.join(clientRoot, assetsDir) + path.sep : null;

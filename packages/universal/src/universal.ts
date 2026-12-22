@@ -11,7 +11,7 @@ import {
   flush,
   getOwner,
   $PROXY
-} from "solid-js";
+} from "nova-js";
 import {
   viewOf,
   OmitView,
@@ -24,7 +24,7 @@ import {
   SOURCE_OMIT,
   SOURCE_PROXY,
   SOURCE_MEMO
-} from "solid-js/internal";
+} from "nova-js/internal";
 
 export interface RendererOptions<NodeType> {
   createElement(tag: string, staticProps?: Record<string, unknown>): NodeType;
@@ -94,7 +94,7 @@ export interface Renderer<NodeType> {
 const transparentOptions = { transparent: true, sync: true };
 const syncOptions = { sync: true };
 
-// Copied from @solidjs/web's render.js — same compiled-output contract.
+// Copied from @novajs/web's render.js — same compiled-output contract.
 // `scope: true` makes the render effect non-transparent so the hole gets
 // its own id scope. memo is NOT transparent (#3033).
 const effect = (fn, effectFn, options) =>
@@ -109,10 +109,10 @@ const memo = fn => (getOwner() ? createMemo(() => fn(), syncOptions) : fn);
 // Renderer-owned effects get stable fallback names so diagnostics and
 // attribution can locate updates flowing through renderer output (#3063);
 // callers override them via the trailing RendererEffectOptions argument.
-// Observe-tier wiring: `"_SOLID_OBSERVE_"` is replaced at build time (true in
+// Observe-tier wiring: `"_NOVA_OBSERVE_"` is replaced at build time (true in
 // dev and observe builds), so production folds this back to `options`.
 const named = (options, fallback) =>
-  "_SOLID_OBSERVE_" && (!options || options.name == null)
+  "_NOVA_OBSERVE_" && (!options || options.name == null)
     ? { ...options, name: fallback }
     : options;
 
@@ -379,7 +379,7 @@ export function createRenderer({
     }
   }
 
-  // Same contract as @solidjs/web's spread (#3388, #3419), minus the DOM
+  // Same contract as @novajs/web's spread (#3388, #3419), minus the DOM
   // specifics: at most TWO reactive nodes per element, one when nothing
   // flows through `children`.
   //
@@ -474,7 +474,7 @@ export function createRenderer({
         // A merge() proxy is read through its sources and an omit() proxy
         // through its view record, never through their traps; a view over
         // plain objects through its resolved table, one read per key on
-        // every rerun (see @solidjs/web).
+        // every rerun (see @novajs/web).
         const table = resolvedTable(s);
         if (table !== undefined) {
           for (const [prop, leaf] of table) {
@@ -529,7 +529,7 @@ export function createRenderer({
     return out;
   }
 
-  // One source into the resolved entry lists (see @solidjs/web).
+  // One source into the resolved entry lists (see @novajs/web).
   function pushEntry(resolved, kinds, s, kind) {
     if (kind !== SOURCE_MEMO) {
       resolved.push(s);
@@ -576,7 +576,7 @@ export function createRenderer({
 
   function ref(fn, element) {
     const resolved = untrack(fn);
-    // Always through `runRefCallback` (#4761, #4767): see `@solidjs/web` `ref`.
+    // Always through `runRefCallback` (#4761, #4767): see `@novajs/web` `ref`.
     runRefCallback(() => applyRef(resolved, element));
   }
 
@@ -598,13 +598,13 @@ export function createRenderer({
               mounted = collectMounted(element, value);
             }
           };
-          if ("_SOLID_OBSERVE_") renderOptions.name = "renderer render";
+          if ("_NOVA_OBSERVE_") renderOptions.name = "renderer render";
           insert(element, () => tree, undefined, undefined, renderOptions);
         });
         // Drain the queued mount so the no-async path is attached by return.
         // Uncaught top-level async holds the initial commit on the active
         // transition and attaches atomically once it settles — same as
-        // `@solidjs/web`'s `render`.
+        // `@novajs/web`'s `render`.
         flush();
       } catch (err) {
         if (disposer) disposer();

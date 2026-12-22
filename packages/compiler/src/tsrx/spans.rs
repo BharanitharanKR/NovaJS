@@ -1,6 +1,6 @@
 //! Span hygiene for the directly lowered TSRX program.
 //!
-//! The lowering builds Solid JSX nodes in place of TSRX constructs. Nodes it
+//! The lowering builds Nova JSX nodes in place of TSRX constructs. Nodes it
 //! synthesizes carry empty (`start == end`) spans so the source map only
 //! anchors authored text; without source maps every span is cleared so the
 //! codegen never mistakes a stale authored offset for a real position.

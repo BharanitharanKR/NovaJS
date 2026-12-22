@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  *
  * Server half of test/hydration/errored-pending-reask-4375.spec.tsx: renders
  * each shape and writes its shell plus each later chunk.

@@ -1,12 +1,12 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 // #4966: a value read for the first time behind an `isPending(...)` check in
 // a mounted binding updates while the fetch is in flight, as it does when it
 // is read before the check (F-6, D-23: either read order).
 import { test, expect } from "vitest";
-import { Loading, createProjection, createSignal, isPending, flush } from "solid-js";
+import { Loading, createProjection, createSignal, isPending, flush } from "nova-js";
 import { render } from "../src/index.js";
 const tick = async () => {
   for (let i = 0; i < 4; i++) {

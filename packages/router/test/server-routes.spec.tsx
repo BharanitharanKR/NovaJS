@@ -9,10 +9,10 @@
 // These specs run without a transport: a "server function" here is a plain
 // async function carrying the registered-symbol brand `isServerFunction`
 // detects, resolving to a component. Frame-stream morphing is the transport's
-// business (@solidjs/web frames) — what the router owns is WHICH call is made,
+// business (@novajs/web frames) — what the router owns is WHICH call is made,
 // WHEN it is re-made, and where the outlet lands.
-import { Loading } from "solid-js";
-import { render } from "@solidjs/web";
+import { Loading } from "nova-js";
+import { render } from "@novajs/web";
 import { vi } from "vitest";
 import {
   createRouter,
@@ -26,7 +26,7 @@ import {
 } from "../src/index.js";
 import type { Navigator, ServerRouteArgs, StandardSchemaV1 } from "../src/index.js";
 
-const SERVER_FUNCTION_METADATA = Symbol.for("solid.ServerFunctionMetadata");
+const SERVER_FUNCTION_METADATA = Symbol.for("nova.ServerFunctionMetadata");
 
 let nextId = 0;
 /** Brand `fn` as a server function reference (what compiled `"use server"` output produces). */

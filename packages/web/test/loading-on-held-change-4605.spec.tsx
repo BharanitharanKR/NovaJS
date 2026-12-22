@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  *
  * #4605 (F-5, D-15; D-34/#4336): a keyed list store asked by `filter()`,
@@ -23,7 +23,7 @@ import {
   createSignal,
   flush,
   refresh
-} from "solid-js";
+} from "nova-js";
 import { render } from "../src/index.js";
 
 const tick = async () => {

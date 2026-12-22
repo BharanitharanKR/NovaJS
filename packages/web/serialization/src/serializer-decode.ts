@@ -20,7 +20,7 @@ import {
 } from "../../frames/src/frame-container-plugin.js";
 
 // The DECODE half of the serialization surface (published as
-// `@solidjs/web/serialization/decode`): what reading a serialized payload
+// `@novajs/web/serialization/decode`): what reading a serialized payload
 // needs — `fromCrossJSON`-backed deserializers and the shared plugin set —
 // with none of the encode machinery. Lazy client consumers (the frames
 // data tables, `deserializeStream`) load this module so the encode half
@@ -233,7 +233,7 @@ setContainerTraceStreamMint(iterable => {
 // happen at the MODULE level: a dynamic import loads its module whole, and
 // one entry carrying both halves costs every decoder the encoder too
 // (~13 kB gz instead of ~6.5). serializer.js re-exports everything here, so
-// the full `@solidjs/web/serialization` entry is unchanged for authoring
+// the full `@novajs/web/serialization` entry is unchanged for authoring
 // and integrations.
 
 /**
@@ -298,7 +298,7 @@ const JSON_CODEC_DEPTH_LIMIT = 64;
 // uses it to decode with a narrower set than the defaults (see
 // server-functions/argument-codec.js). Deliberately not a `JSONCodecOptions`
 // field: integrations configure `plugins`.
-const RESOLVED_PLUGINS = Symbol.for("solid.codec.resolvedPlugins");
+const RESOLVED_PLUGINS = Symbol.for("nova.codec.resolvedPlugins");
 
 // Single source of truth for codec defaults — encode and decode must agree
 // on plugins and feature policy or payloads won't roundtrip. The encode

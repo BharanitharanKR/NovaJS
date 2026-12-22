@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  */
 import { describe, expect, test } from "vitest";
 import {
@@ -13,8 +13,8 @@ import {
   Match,
   dynamic,
   escape
-} from "@solidjs/web";
-import { createMemo } from "solid-js";
+} from "@novajs/web";
+import { createMemo } from "nova-js";
 
 // SSR escaping contract: `escape(x)` at a template hole covers everything
 // reachable from `x` — including what a function yields when the resolver

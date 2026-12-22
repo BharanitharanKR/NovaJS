@@ -1,9 +1,9 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  */
 import { describe, expect, test } from "vitest";
-import { renderToString, renderToStream, Loading } from "@solidjs/web";
-import { createMemo, NoHydration } from "solid-js";
+import { renderToString, renderToStream, Loading } from "@novajs/web";
+import { createMemo, NoHydration } from "nova-js";
 
 // A spread element's `() => scope(fn)` child must render as the template path renders it.
 

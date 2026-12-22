@@ -1,9 +1,9 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 import { describe, expect, test, vi } from "vitest";
-import { createRoot, createSignal, flush } from "solid-js";
+import { createRoot, createSignal, flush } from "nova-js";
 import { Dynamic, dynamic, render } from "../src/index.js";
 
 const SVG = "http://www.w3.org/2000/svg";
@@ -117,7 +117,7 @@ describe("dynamic() namespace (#3386)", () => {
   });
 });
 
-// Kobalte's solid2 branch carries a TODO working around "Dynamic/spread
+// Kobalte's nova2 branch carries a TODO working around "Dynamic/spread
 // doesn't pass ref callbacks correctly" (an array of refs through a spread
 // into a string tag, at rc.3). Pin the current behavior.
 describe("dynamic() ref through spread", () => {

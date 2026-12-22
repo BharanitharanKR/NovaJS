@@ -1,5 +1,5 @@
-import { createSignal, Show } from "solid-js";
-import { render } from "@solidjs/web";
+import { createSignal, Show } from "nova-js";
+import { render } from "@novajs/web";
 import { Canvas } from "./Canvas";
 
 type Slot = "hero" | "pip" | "dock";

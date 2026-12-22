@@ -12,8 +12,8 @@ import {
   onSettled,
   type Accessor,
   type ParentComponent
-} from "solid-js";
-import { isServer } from "@solidjs/web";
+} from "nova-js";
+import { isServer } from "@novajs/web";
 import type { Identity } from "~/types";
 
 const ADJECTIVES = ["quick", "quiet", "bright", "brave", "calm", "keen", "warm", "wry"];

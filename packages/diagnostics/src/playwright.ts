@@ -4,7 +4,7 @@
  * the same adapter drives any page-like object that can round-trip
  * serializable values into the app's realm.
  *
- * NOTE: only type-level imports from `@solidjs/signals` are allowed here.
+ * NOTE: only type-level imports from `@novajs/signals` are allowed here.
  * The app's signals instance lives in the page; importing it in Node would
  * create a second, unrelated instance.
  */
@@ -39,10 +39,10 @@ export async function captureBrowserArtifact<T>(
 ): Promise<BrowserCaptureResult<T>> {
   await page.evaluate(
     beginOptions => {
-      const bridge = (globalThis as Record<string, any>)["__SOLID_DIAGNOSTICS__"];
+      const bridge = (globalThis as Record<string, any>)["__NOVA_DIAGNOSTICS__"];
       if (!bridge) {
         throw new Error(
-          '@solidjs/diagnostics bridge not found in the page. Import "@solidjs/diagnostics/browser" ' +
+          '@novajs/diagnostics bridge not found in the page. Import "@novajs/diagnostics/browser" ' +
             "from your dev entry and call installDiagnosticsBridge()."
         );
       }
@@ -58,7 +58,7 @@ export async function captureBrowserArtifact<T>(
     // Tear the session down so a failed interaction doesn't poison the next.
     await page
       .evaluate(() => {
-        const bridge = (globalThis as Record<string, any>)["__SOLID_DIAGNOSTICS__"];
+        const bridge = (globalThis as Record<string, any>)["__NOVA_DIAGNOSTICS__"];
         if (bridge?.active()) bridge.end();
       })
       .catch(() => {});
@@ -66,7 +66,7 @@ export async function captureBrowserArtifact<T>(
   }
 
   const payload = await page.evaluate(() => {
-    const bridge = (globalThis as Record<string, any>)["__SOLID_DIAGNOSTICS__"];
+    const bridge = (globalThis as Record<string, any>)["__NOVA_DIAGNOSTICS__"];
     return bridge.end() as BridgePayload;
   });
 

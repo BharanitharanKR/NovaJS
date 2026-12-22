@@ -555,7 +555,7 @@ _$effect(() => _$readShallow(styleProp.style), (_v$, _$p) => {
 const template86 = _el$103;
 const style = {
 	background: "red",
-	border: "solid black " + count() + "px"
+	border: "nova black " + count() + "px"
 };
 var _el$104 = _tmpl$47();
 _$insert(_el$104, count);

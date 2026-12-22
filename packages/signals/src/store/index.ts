@@ -9,7 +9,7 @@ export type {
   NotWrappable,
   ProjectionOptions,
   ProjectionStoreReturn,
-  SolidStore,
+  NovaStore,
   Store,
   StoreOptions,
   StoreReturn,

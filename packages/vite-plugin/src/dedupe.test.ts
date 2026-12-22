@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { build, type Rolldown } from 'vite';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import solidPlugin from './index.js';
+import novaPlugin from './index.js';
 
 let root: string;
 
@@ -16,24 +16,24 @@ async function writePackage(dir: string, pkg: Record<string, unknown>, files: Re
 }
 
 beforeAll(async () => {
-  root = await mkdtemp(path.join(tmpdir(), 'solid-dedupe-'));
-  const fakeSolid = (copy: string) => [
-    { name: 'solid-js', version: '2.0.0', type: 'module', exports: { '.': './index.js' } },
+  root = await mkdtemp(path.join(tmpdir(), 'nova-dedupe-'));
+  const fakeNova = (copy: string) => [
+    { name: 'nova-js', version: '2.0.0', type: 'module', exports: { '.': './index.js' } },
     { 'index.js': `export const copy = ${JSON.stringify(copy)};\n` },
   ] as const;
-  await writePackage(path.join(root, 'node_modules/solid-js'), ...fakeSolid('root'));
-  // A dependency that ships its own nested copy of solid-js.
+  await writePackage(path.join(root, 'node_modules/nova-js'), ...fakeNova('root'));
+  // A dependency that ships its own nested copy of nova-js.
   const lib = path.join(root, 'node_modules/lib');
   await writePackage(
     lib,
     { name: 'lib', version: '1.0.0', type: 'module', exports: { '.': './index.js' } },
-    { 'index.js': "export { copy as libCopy } from 'solid-js';\n" },
+    { 'index.js': "export { copy as libCopy } from 'nova-js';\n" },
   );
-  await writePackage(path.join(lib, 'node_modules/solid-js'), ...fakeSolid('nested'));
+  await writePackage(path.join(lib, 'node_modules/nova-js'), ...fakeNova('nested'));
   await writeFile(path.join(root, 'package.json'), JSON.stringify({ name: 'app', type: 'module' }));
   await writeFile(
     path.join(root, 'entry.js'),
-    "import { copy } from 'solid-js';\nimport { libCopy } from 'lib';\nexport const copies = [copy, libCopy];\n",
+    "import { copy } from 'nova-js';\nimport { libCopy } from 'lib';\nexport const copies = [copy, libCopy];\n",
   );
 });
 
@@ -42,13 +42,13 @@ afterAll(async () => {
 });
 
 describe('resolve.dedupe', () => {
-  // #112: dev deduped solid-js, but production builds bundled the nested copy too.
-  it('bundles a single solid-js copy in production builds', async () => {
+  // #112: dev deduped nova-js, but production builds bundled the nested copy too.
+  it('bundles a single nova-js copy in production builds', async () => {
     const result = (await build({
       root,
       configFile: false,
       logLevel: 'silent',
-      plugins: [solidPlugin()],
+      plugins: [novaPlugin()],
       build: {
         write: false,
         minify: false,

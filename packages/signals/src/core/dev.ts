@@ -115,8 +115,8 @@ export type DiagnosticCode =
   | "EFFECT_RELAY_TEAR"
   | "IMMUTABLE_UPDATE_IN_STORE"
   | "UNSTABLE_LIST_IDENTITY"
-  // Server / SSR — emitted by the server runtimes (`solid-js`'s server
-  // facade, `@solidjs/web`'s server entries) through `OBSERVE.diagnostics.emit`.
+  // Server / SSR — emitted by the server runtimes (`nova-js`'s server
+  // facade, `@novajs/web`'s server entries) through `OBSERVE.diagnostics.emit`.
   | "SSR_RENDER_ERROR_CONTAINED"
   | "SSR_SUBTREE_ABANDONED"
   | "SSR_STREAM_ABANDONED"
@@ -232,13 +232,13 @@ export interface Diagnostics {
  * The core's side of attribution: the slot the engine installs into, and
  * the interaction frame the rendering runtime opens around event dispatch.
  * The engine itself — "why did this run", costs, holds, feedback — is
- * `@solidjs/signals/attribution`, a separate entry so an observe build pays
+ * `@novajs/signals/attribution`, a separate entry so an observe build pays
  * for it only when something imports it; enabling it is what installs.
  */
 export interface AttributionSlot {
   /**
    * The installed engine, or `null` when none is enabled — the one fact a
-   * runtime reads off the slot (`solid-js` opens a `console.createTask` per
+   * runtime reads off the slot (`nova-js` opens a `console.createTask` per
    * component only while an engine is there to attribute to it). The
    * object is the engine's hook table, opaque here: the hook contract is
    * between the core and its engine, not public surface.
@@ -266,7 +266,7 @@ export interface AttributionSlot {
    * frame open, or inside a recompute the origin of the change that caused
    * it — as the installed engine sees it; `undefined` with no engine, or when
    * nothing is in effect (external). For a runtime recording a fact of its
-   * own beside the engine's records: `@solidjs/web` stamps its `"call"`
+   * own beside the engine's records: `@novajs/web` stamps its `"call"`
    * record with this, so a server-function call joins the interaction or
    * navigation it ran for by the identity of the object, not by time.
    */
@@ -296,20 +296,20 @@ export interface AttributionSlot {
  * the engine ships in this package, behind its own entry, and emits on the
  * same channel as every runtime — and the runtimes that emit declare theirs
  * by augmentation, so the union of record types is whatever loaded.
- * `solid-js` augments THIS interface (its `"boundary"` and `"recovery"`
- * records); the runtimes above it — `@solidjs/web`'s `"invocation"`,
+ * `nova-js` augments THIS interface (its `"boundary"` and `"recovery"`
+ * records); the runtimes above it — `@novajs/web`'s `"invocation"`,
  * `"frame"` and `"call"`, a router's — augment `HostRecordTypes`, reached
- * through the `solid-js` re-export, which this interface extends so the
+ * through the `nova-js` re-export, which this interface extends so the
  * channel sees one catalogue.
  *
  * Two interfaces, one augmenter each, by design: TypeScript merges an
  * augmentation into a re-exported interface by following the alias, and
  * two augmentations reaching the same interface through DIFFERENT aliases
- * (`"@solidjs/signals"` from solid-js, `"solid-js"` from web) merge
+ * (`"@novajs/signals"` from nova-js, `"nova-js"` from web) merge
  * order-dependently — one set is lost. So each layer augments an interface
  * of its own, through one module name.
  *
- * The engine's records (`@solidjs/signals/attribution`; none is emitted
+ * The engine's records (`@novajs/signals/attribution`; none is emitted
  * until `attribution.enable()`): `live` is the computation the record is
  * about where there is one — the node that ran for `rerun`, `create` and
  * `effect`, the async node for `flight`, the boundary's subtree for
@@ -384,7 +384,7 @@ export interface RecordSubscribeOptions {
  * passed BESIDE it. Any number of listeners; none can alter what it
  * observes; one that throws is reported and the rest run. The engine's
  * records are declared here and emitted only while the engine
- * (`@solidjs/signals/attribution`, a separate entry the observe build pays
+ * (`@novajs/signals/attribution`, a separate entry the observe build pays
  * for only when imported) is enabled; `observed(type)` is the one gate an
  * emitter of either kind checks before building a record.
  *
@@ -438,18 +438,18 @@ export interface Records {
  * The server runtime's observe surface — where a server-side consumer
  * installs what only the server has: the trace-context provider slot.
  * Declared EMPTY here and typed by the runtime that owns the surface:
- * `solid-js`'s server entry augments this interface with `trace:
- * ServerTrace`, an interface of its own that `@solidjs/web`'s server
+ * `nova-js`'s server entry augments this interface with `trace:
+ * ServerTrace`, an interface of its own that `@novajs/web`'s server
  * entries fill in (`provide`) — so the core never learns that shape and
  * the consumer still finds it on the one `OBSERVE`. One augmenter per
  * interface: see `RecordTypes` for why.
  *
  * The OBJECT behind it is not the core's either: the core has one artifact
  * per tier for both platforms, and the client would carry it for nothing.
- * `solid-js`'s server entry replaces this empty literal with the
+ * `nova-js`'s server entry replaces this empty literal with the
  * process-wide slot the moment it evaluates (see `serverSlots` in
- * solid-js/src/server/observe.ts), so a consumer that imports only
- * `solid-js` can provide before the web runtime that reads it has loaded,
+ * nova-js/src/server/observe.ts), so a consumer that imports only
+ * `nova-js` can provide before the web runtime that reads it has loaded,
  * and from a second copy when a host bundles one. On the client this stays
  * `{}`.
  */
@@ -589,7 +589,7 @@ export function setDevSignal(node: Signal<any>, value: unknown): void {
 // nobody can subscribe to. Fail at module init rather than at the first
 // silently dropped finding.
 if (__DEV__ && !__OBSERVE__)
-  throw new Error("@solidjs/signals: __DEV__ requires __OBSERVE__ (dev is a superset of observe)");
+  throw new Error("@novajs/signals: __DEV__ requires __OBSERVE__ (dev is a superset of observe)");
 
 const hooks: DevHooks = {};
 const diagnosticListeners = new Set<DiagnosticListener>();
@@ -606,7 +606,7 @@ const footeredCodes = new Set<DiagnosticCode>();
  * undefined for an event suppresses the footer. Passing undefined
  * unregisters and resets the once-per-code memory.
  *
- * @internal A seam for `solid-js`, which owns the repair skill the footer
+ * @internal A seam for `nova-js`, which owns the repair skill the footer
  * names and installs it from both of its entries; not part of `DEV`. No-op
  * outside dev builds, where nothing reports to the console.
  */
@@ -690,7 +690,7 @@ const attributionSlot: AttributionSlot = {
 // added, left when it is removed), so a second unsubscribe of the same
 // listener finds it in neither.
 type AnyRecordListener = (event: unknown, live: unknown) => void;
-const RECORDS = Symbol.for("@solidjs/signals/observe/records");
+const RECORDS = Symbol.for("@novajs/signals/observe/records");
 function recordsChannel(): Records {
   const g = globalThis as { [RECORDS]?: Records };
   if (g[RECORDS]) return g[RECORDS];
@@ -744,7 +744,7 @@ export const OBSERVE: Observe = __OBSERVE__
       diagnostics,
       records: recordsChannel(),
       attribution: attributionSlot,
-      // Replaced by solid-js's server entry (see `ServerObserve`); on the
+      // Replaced by nova-js's server entry (see `ServerObserve`); on the
       // client the slot stays this placeholder. The cast: the interface is
       // empty HERE and gains its members by augmentation downstream.
       server: {} as ServerObserve,
@@ -798,7 +798,7 @@ export function isSuppressed(entry: DiagnosticEvent): boolean {
   return suppressedEvents.has(entry);
 }
 
-// The repair guide: the `reactivity-diagnostics` skill `solid-js` ships,
+// The repair guide: the `reactivity-diagnostics` skill `nova-js` ships,
 // one page per code on the docs site. The slug is the code lowercased with
 // `_` → `-` (`STRICT_READ_UNTRACKED` → `strict-read-untracked`).
 const GUIDE_URL = "https://docs.solidjs.com/reference/solid-js/diagnostics/";
@@ -1345,7 +1345,7 @@ export function noteFanIn(node: Computed<any>, count: number): void {
  * Dev-only: attribute reads that run after an `await` inside an async compute.
  * JS has no async context, so a native-promise flight is consumed by a uniquely
  * named async function instead of `.then`; V8's async stack traces then carry a
- * `__solidAsyncCompute_<id>` frame on every read in the compute's continuation.
+ * `__novaAsyncCompute_<id>` frame on every read in the compute's continuation.
  * `await` on a native promise settles on the same tick as `.then`, so dev and
  * prod timing match. Other thenables, and engines without async frames
  * (Firefox, Safari), are left alone and never warn.
@@ -1356,14 +1356,14 @@ export let asyncTailFlights = 0;
 const tailFlights = new Map<number, { el: WeakRef<Computed<any>>; flight: WeakRef<object> }>();
 const warnedTailReads = new WeakMap<object, WeakMap<object, Set<PropertyKey | undefined>>>();
 let tailFlightId = 0;
-const TAIL_FRAME = /^__solidAsyncCompute_(\d+)$/;
+const TAIL_FRAME = /^__novaAsyncCompute_(\d+)$/;
 
 export function watchAsyncTail<T>(el: Computed<T>, flight: PromiseLike<T>): PromiseLike<T> {
   if (!(flight instanceof Promise) || flight.constructor !== Promise) return flight;
   return {
     then(onFulfilled: (value: T) => void, onRejected: (error: unknown) => void) {
       const id = ++tailFlightId;
-      const name = `__solidAsyncCompute_${id}`;
+      const name = `__novaAsyncCompute_${id}`;
       // Retire the entry before settling so reads made by the landing itself stay quiet.
       const done = () => {
         if (tailFlights.delete(id)) asyncTailFlights--;
@@ -1402,7 +1402,7 @@ export function checkPostAwaitRead(
 ): void {
   // Continuations resume with no owner; mount, flush, and effect reads always have one.
   if (context !== null) return;
-  // Code Solid itself runs synchronously on the continuation's stack also has
+  // Code Nova itself runs synchronously on the continuation's stack also has
   // no owner: effect callbacks (the continuation called flush()), cleanups (it
   // called dispose()), and an action's body (it invoked the action). Their
   // reads are imperative by design, and the async frame below them belongs to
@@ -1494,7 +1494,7 @@ export function checkPostAwaitRead(
 // body's rethrow never reaches the check), a landed value is the catch. The
 // runtime's own sanctioned catches — a `<Loading>` boundary's output and its
 // `on` computed, `isPending`'s probe, `watch`'s error arm, a comparator
-// throw, a cleanup's, an effect callback's escalation, solid-js's hydration
+// throw, a cleanup's, an effect callback's escalation, nova-js's hydration
 // trace — forget the slot (`forgetThrownRead`) before completing.
 // Module-level and weak: no node field, nothing outlives the node.
 // ---------------------------------------------------------------------------
@@ -1525,7 +1525,7 @@ export function noteThrownRead(source: Signal<any> | Computed<any>, error: unkno
 
 /** The runtime's own catch swallowed (or re-routed) the last throw into the
  * running pass: it is the mechanism, not a user catch. Dev only.
- * @internal Also solid-js's: its hydration trace runs a compute whose
+ * @internal Also nova-js's: its hydration trace runs a compute whose
  * throws the tracer, not user code, observes. */
 export function forgetThrownRead(): void {
   if (!__DEV__) return;

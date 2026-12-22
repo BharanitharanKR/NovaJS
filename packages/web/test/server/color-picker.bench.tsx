@@ -1,5 +1,5 @@
 // Tier-1 SSR-lane bench. Structurally mirrors Tier-2
-// `isomorphic-ui-benchmarks/color-picker` solid-next entry: a small nested
+// `isomorphic-ui-benchmarks/color-picker` nova-next entry: a small nested
 // tree with a per-row component rendered under `<For>`, plus a single
 // conditional class expression and an outer `selectedColor` text accessor.
 //
@@ -17,11 +17,11 @@
 // is enough to gate the AI loop without bouncing to the external repo.
 
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  */
 import { bench } from "vitest";
-import { renderToString } from "@solidjs/web";
-import { createSignal, For } from "solid-js";
+import { renderToString } from "@novajs/web";
+import { createSignal, For } from "nova-js";
 
 interface Color {
   name: string;

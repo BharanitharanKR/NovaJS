@@ -8,7 +8,7 @@ use std::collections::{BTreeMap, BTreeSet};
 
 use super::project::ProjectError;
 use super::{
-    semantic::SolidTsrxModule,
+    semantic::NovaTsrxModule,
     tape::{self, Node},
 };
 use crate::style::{
@@ -41,7 +41,7 @@ pub(super) struct StyleProjection<'t> {
 pub(super) fn plan<'s, 't>(
     source: &'s str,
     filename: &'s str,
-    module: &SolidTsrxModule<'t>,
+    module: &NovaTsrxModule<'t>,
 ) -> Result<StyleProjection<'t>, ProjectError> {
     StyleProcessor::process(source, filename, module)
 }
@@ -49,7 +49,7 @@ pub(super) fn plan<'s, 't>(
 struct StyleProcessor<'s, 't> {
     source: &'s str,
     filename: &'s str,
-    module: &'s SolidTsrxModule<'t>,
+    module: &'s NovaTsrxModule<'t>,
     consumed: BTreeSet<u32>,
     actions: BTreeMap<u32, StyleAction>,
     element_hashes: BTreeMap<u32, Vec<String>>,
@@ -63,7 +63,7 @@ impl<'s, 't> StyleProcessor<'s, 't> {
     fn process(
         source: &'s str,
         filename: &'s str,
-        module: &'s SolidTsrxModule<'t>,
+        module: &'s NovaTsrxModule<'t>,
     ) -> Result<StyleProjection<'t>, ProjectError> {
         let root = module.root;
         let mut identifiers = BTreeSet::new();
@@ -490,7 +490,7 @@ fn structural_children(node: Node<'_>, mode: StructuralMode) -> Vec<Node<'_>> {
 
 fn collect_runtime_styles<'t>(
     node: Node<'t>,
-    module: &SolidTsrxModule<'t>,
+    module: &NovaTsrxModule<'t>,
     consumed: &BTreeSet<u32>,
     styles: &mut Vec<Node<'t>>,
 ) {
@@ -508,7 +508,7 @@ fn collect_runtime_styles<'t>(
     }
 }
 
-fn build_style_elements(nodes: &[Node<'_>], module: &SolidTsrxModule<'_>) -> Vec<Element> {
+fn build_style_elements(nodes: &[Node<'_>], module: &NovaTsrxModule<'_>) -> Vec<Element> {
     let mut roots = Vec::new();
     for node in nodes {
         append_style_nodes(*node, module, &mut roots);
@@ -529,7 +529,7 @@ fn collect_annotatable_ids(elements: &[Element], out: &mut BTreeSet<u32>) {
     }
 }
 
-fn append_style_nodes(node: Node<'_>, module: &SolidTsrxModule<'_>, out: &mut Vec<Element>) {
+fn append_style_nodes(node: Node<'_>, module: &NovaTsrxModule<'_>, out: &mut Vec<Element>) {
     if is_function_or_class_boundary(node) || module.is_style_element(node) {
         return;
     }
@@ -544,7 +544,7 @@ fn append_style_nodes(node: Node<'_>, module: &SolidTsrxModule<'_>, out: &mut Ve
     }
 }
 
-fn build_style_element(node: Node<'_>, module: &SolidTsrxModule<'_>) -> Element {
+fn build_style_element(node: Node<'_>, module: &NovaTsrxModule<'_>) -> Element {
     let id = node.span().map_or(0, |span| span.0);
     let opening = node.node_field("openingElement");
     let name = opening.and_then(|opening| opening.node_field("name"));
@@ -606,7 +606,7 @@ fn build_style_element(node: Node<'_>, module: &SolidTsrxModule<'_>) -> Element 
 
 fn append_style_children(
     node: Node<'_>,
-    module: &SolidTsrxModule<'_>,
+    module: &NovaTsrxModule<'_>,
     out: &mut Vec<ElementChild>,
 ) {
     if is_function_or_class_boundary(node) || module.is_style_element(node) {

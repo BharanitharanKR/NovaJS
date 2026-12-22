@@ -1,4 +1,4 @@
-import { lazy } from 'solid-js';
+import { lazy } from 'nova-js';
 
 function scope() {
   // Local shadowing wins: this `lazy` is not the import.

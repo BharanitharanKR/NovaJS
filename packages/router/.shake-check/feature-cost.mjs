@@ -13,16 +13,16 @@ import { gzipSync } from "node:zlib";
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, "..");
 
-const SHIMMED = ["@solidjs/web", "@solidjs/web/server-functions"];
+const SHIMMED = ["@novajs/web", "@novajs/web/server-functions"];
 const EXT = "\0ext:";
-// solid-js stays external (its cost is counted separately), but app bundlers
-// see `const DEV = undefined` from solid's production build and fold `DEV &&`
+// nova-js stays external (its cost is counted separately), but app bundlers
+// see `const DEV = undefined` from nova's production build and fold `DEV &&`
 // branches away — replicate that folding for our source.
 const devFold = {
   name: "dev-fold",
   transform(code, id) {
     if (id.includes("/src/"))
-      return code.replace(/import \{ DEV \} from "solid-js";/, "const DEV = undefined;");
+      return code.replace(/import \{ DEV \} from "nova-js";/, "const DEV = undefined;");
   }
 };
 const webShim = {
@@ -72,7 +72,7 @@ const stubs = {
   pathsProxy: {
     load(id) {
       if (id.endsWith("/src/paths.ts"))
-        return "export const int = () => true; export const HREF = Symbol.for('solid.Href'); export function createPathsProxy() { return {}; }";
+        return "export const int = () => true; export const HREF = Symbol.for('nova.Href'); export function createPathsProxy() { return {}; }";
     }
   },
   // On by default with browser history, and imported at module scope, so the
@@ -98,7 +98,7 @@ async function measure(stub) {
   );
   const bundle = await rollup({
     input: virtual,
-    external: id => id === "solid-js" || id.startsWith("solid-js/"),
+    external: id => id === "nova-js" || id.startsWith("nova-js/"),
     treeshake: { moduleSideEffects: "no-external" },
     plugins: [
       ...(stub ? [{ name: "stub", ...stub }] : []),
@@ -109,7 +109,7 @@ async function measure(stub) {
         cwd: root,
         extensions: [".js", ".ts", ".tsx"],
         babelHelpers: "bundled",
-        presets: ["solid", "@babel/preset-typescript"],
+        presets: ["nova", "@babel/preset-typescript"],
         exclude: ["node_modules/**"]
       })
     ],

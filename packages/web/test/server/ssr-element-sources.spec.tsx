@@ -1,9 +1,9 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  */
 import { describe, expect, test } from "vitest";
-import { renderToString, ssrElement } from "@solidjs/web";
-import { $PROXY, createStore, merge, omit } from "solid-js";
+import { renderToString, ssrElement } from "@novajs/web";
+import { $PROXY, createStore, merge, omit } from "nova-js";
 
 // `ssrElement(tag, [a, b, c], ...)` serializes straight from several prop
 // sources. Its contract is the merged one — byte-for-byte what

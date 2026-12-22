@@ -1,15 +1,15 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 import { afterEach, describe, expect, test, vi } from "vitest";
-import { createContext, createSignal, flush, getOwner, onCleanup, useContext } from "solid-js";
+import { createContext, createSignal, flush, getOwner, onCleanup, useContext } from "nova-js";
 import { customElement } from "../src/index.js";
-import { render } from "@solidjs/web";
+import { render } from "@novajs/web";
 
 const nextTag = (name: string) => `${name}-${crypto.randomUUID()}`;
 
-describe("solid-element", () => {
+describe("nova-element", () => {
   afterEach(() => {
     document.body.innerHTML = "";
   });
@@ -126,27 +126,27 @@ describe("solid-element", () => {
     expect(reader.shadowRoot!.textContent).toBe("slot");
   });
 
-  test("Solid JSX-authored provider and reader custom elements share context through slot markers", () => {
+  test("Nova JSX-authored provider and reader custom elements share context through slot markers", () => {
     const Context = createContext("missing");
     const root = document.createElement("div");
 
-    customElement("solid-element-provider-jsx", () => (
+    customElement("nova-element-provider-jsx", () => (
       <Context value="jsx-slot">
         <slot />
       </Context>
     ));
-    customElement("solid-element-reader-jsx", () => <span>{useContext(Context)}</span>);
+    customElement("nova-element-reader-jsx", () => <span>{useContext(Context)}</span>);
 
     document.body.append(root);
     const dispose = render(
       () => (
-        <solid-element-provider-jsx>
-          <solid-element-reader-jsx />
-        </solid-element-provider-jsx>
+        <nova-element-provider-jsx>
+          <nova-element-reader-jsx />
+        </nova-element-provider-jsx>
       ),
       root
     );
-    const reader = root.querySelector("solid-element-reader-jsx")!;
+    const reader = root.querySelector("nova-element-reader-jsx")!;
 
     expect(reader.shadowRoot!.textContent).toBe("jsx-slot");
     dispose();
@@ -189,7 +189,7 @@ describe("solid-element", () => {
 
     const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
     try {
-      // A compiled element library bundles its own solid-js; a Solid host
+      // A compiled element library bundles its own nova-js; a Nova host
       // page stamps `_$owner` with ITS copy's owner. Across copies the field
       // layout doesn't line up (prod builds are property-mangled), so owner
       // adoption dereferences undefined and used to crash connectedCallback,
@@ -201,7 +201,7 @@ describe("solid-element", () => {
       wrapper.append(element);
       document.body.append(wrapper);
 
-      // Renders exactly as it would on a page with no Solid host at all.
+      // Renders exactly as it would on a page with no Nova host at all.
       expect(element.shadowRoot!.textContent).toBe("ok");
       expect(warn).toHaveBeenCalledWith(expect.stringContaining("different copy"));
 

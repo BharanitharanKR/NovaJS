@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  *
  * Server half of test/hydration/errored-unserializable-hydration-4647.spec.tsx:
  * renders each fixture and writes its shell plus each later chunk. The
@@ -7,7 +7,7 @@
  * completes and the payload rejects its key (maintainer ruling, 2026-11-03).
  */
 import { expect, test } from "vitest";
-import type { ServerErrorContext } from "@solidjs/web";
+import type { ServerErrorContext } from "@novajs/web";
 import { AppBare, AppInside, AppOutside } from "../harness/errored-unserializable-4647.jsx";
 import { recordStream, writeArtifact } from "./artifact-recorder.js";
 

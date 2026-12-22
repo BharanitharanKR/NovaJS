@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 // #5192: a row created inside a held transaction pass of `For` / `Repeat` has
@@ -15,7 +15,7 @@ import {
   createOptimistic,
   createSignal,
   flush
-} from "solid-js";
+} from "nova-js";
 import { render } from "../src/index.js";
 
 const tick = async () => {

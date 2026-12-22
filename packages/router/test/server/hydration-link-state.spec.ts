@@ -3,7 +3,7 @@
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 import { build, createServer, type Plugin, type ViteDevServer } from "vite";
-import solidPlugin from "@solidjs/vite-plugin";
+import novaPlugin from "@novajs/vite-plugin";
 import { vi } from "vitest";
 
 const { JSDOM, VirtualConsole } = createRequire(import.meta.url)("jsdom");
@@ -16,7 +16,7 @@ const sources = new Map<string, string>([
   [
     clientEntry,
     `
-      import { hydrate } from "@solidjs/web";
+      import { hydrate } from "@novajs/web";
       import { createApp } from "${fixture}";
       const app = createApp();
       const dispose = hydrate(() => <app.App />, document.getElementById("app"));
@@ -26,8 +26,8 @@ const sources = new Map<string, string>([
   [
     serverEntry,
     `
-      import { createRequestEvent, generateHydrationScript, renderToStream } from "@solidjs/web";
-      import { provideRequestEvent } from "@solidjs/web/storage";
+      import { createRequestEvent, generateHydrationScript, renderToStream } from "@novajs/web";
+      import { provideRequestEvent } from "@novajs/web/storage";
       import { createApp } from "${fixture}";
       export function start(url) {
         const event = createRequestEvent(new Request(url));
@@ -80,7 +80,7 @@ describe("link state across hydration", () => {
       root,
       configFile: false,
       logLevel: "silent",
-      plugins: [entries, solidPlugin({ ssr: true, refresh: false, solid: { hydratable: true } })],
+      plugins: [entries, novaPlugin({ ssr: true, refresh: false, nova: { hydratable: true } })],
       ssr: { noExternal: true, resolve: { conditions: ["node"] } },
       server: { middlewareMode: true },
       appType: "custom"
@@ -90,7 +90,7 @@ describe("link state across hydration", () => {
       root,
       configFile: false,
       logLevel: "silent",
-      plugins: [entries, solidPlugin({ refresh: false, dev: true, solid: { hydratable: true } })],
+      plugins: [entries, novaPlugin({ refresh: false, dev: true, nova: { hydratable: true } })],
       resolve: { conditions: ["browser", "development"] },
       build: {
         write: false,

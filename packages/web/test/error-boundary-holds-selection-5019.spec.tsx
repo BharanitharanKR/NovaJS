@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 import { test, expect } from "vitest";
@@ -13,10 +13,10 @@ import {
   createOptimisticStore,
   flush,
   untrack
-} from "solid-js";
-import * as Solid from "solid-js";
+} from "nova-js";
+import * as Nova from "nova-js";
 import { render } from "../src/index.js";
-const createErrorBoundary = (Solid as any).createErrorBoundary;
+const createErrorBoundary = (Nova as any).createErrorBoundary;
 
 const tick = async () => {
   for (let i = 0; i < 4; i++) {

@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 // #5123: a row's cleanup that calls an action when a keyed <For> removes the
@@ -8,7 +8,7 @@
 // the effect phase's and may; an `onCleanup` in the component body is the
 // component computation's, so the call is rejected as an owned one.
 import { afterEach, expect, test } from "vitest";
-import { action, createSignal, flush, For, onCleanup, onSettled, resetErrorHalt } from "solid-js";
+import { action, createSignal, flush, For, onCleanup, onSettled, resetErrorHalt } from "nova-js";
 import { render } from "../src/index.js";
 
 afterEach(() => resetErrorHalt());

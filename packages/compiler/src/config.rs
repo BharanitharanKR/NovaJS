@@ -36,12 +36,12 @@ pub struct TransformOptions {
     /// Defaults to the working directory, like `transformDirectives`'s
     /// `root`.
     pub root: Option<String>,
-    /// Source syntax routing, matching `@solidjs/babel-plugin`'s `syntax`:
+    /// Source syntax routing, matching `@novajs/babel-plugin`'s `syntax`:
     /// `"auto"` (default) compiles `.tsrx` filenames with the TSRX frontend,
     /// `"jsx"` never does, `"tsrx"` forces TSRX for every file.
     pub syntax: Option<String>,
     /// Runtime module compiled output imports helpers from.
-    /// Default `"@solidjs/web"`.
+    /// Default `"@novajs/web"`.
     pub module_name: Option<String>,
     pub generate: Option<String>,
     pub hydratable: Option<bool>,

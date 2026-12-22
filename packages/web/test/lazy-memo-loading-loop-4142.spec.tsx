@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 // #4142, the report's playground: a lazy async memo read in both operands of
@@ -7,7 +7,7 @@
 // condition is a child memo of the hole's pass, and rebuilding it released
 // the lazy memo, which re-fetched forever behind the fallback.
 import { expect, test } from "vitest";
-import { createMemo, createSignal, flush, Loading, Show } from "solid-js";
+import { createMemo, createSignal, flush, Loading, Show } from "nova-js";
 import { render } from "../src/index.js";
 
 const wait = (ms: number) => new Promise(r => setTimeout(r, ms));

@@ -1,6 +1,6 @@
-import { serverRouteComponent, type RouteParams, type ServerRouteArgs } from "@solidjs/router";
-import { respond } from "@solidjs/web";
-import { GET } from "@solidjs/web/server-functions";
+import { serverRouteComponent, type RouteParams, type ServerRouteArgs } from "@novajs/router";
+import { respond } from "@novajs/web";
+import { GET } from "@novajs/web/server-functions";
 import { cacheable } from "~/server/cache";
 import * as hn from "~/server/hn";
 

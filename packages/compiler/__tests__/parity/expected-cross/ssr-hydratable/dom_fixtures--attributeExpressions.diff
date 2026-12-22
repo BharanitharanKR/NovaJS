@@ -537,7 +537,7 @@
 +const template86 = _$ssr__r_server(_g24$, _g188$, _g189$);
  const style = {
    background: "red",
-   border: "solid black " + count() + "px"
+   border: "nova black " + count() + "px"
  };
 -var _g192$ = _$ssrHydrationKey__r_server();
 -var _g193$ = () => {

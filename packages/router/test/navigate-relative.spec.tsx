@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { render } from "@solidjs/web";
+import { render } from "@novajs/web";
 import { createRouter, memoryHistory, useLocation, useNavigate } from "../src/index.js";
 
 const wait = (ms: number) => new Promise(r => setTimeout(r, ms));

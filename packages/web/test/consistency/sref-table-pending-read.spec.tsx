@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  *
  * S-ref — the pending read is the decode table's (frames residue step 4).
@@ -23,8 +23,8 @@
  * c), where no earlier pin reached the rejection.
  */
 import { afterEach, describe, expect, test, vi } from "vitest";
-import { createMemo, createRoot, Errored, Loading } from "solid-js";
-import { dynamic } from "@solidjs/web";
+import { createMemo, createRoot, Errored, Loading } from "nova-js";
+import { dynamic } from "@novajs/web";
 import { getFrameHost, installServerComponents } from "../../frames/src/client.js";
 import { createJSONDataTable } from "../../serialization/src/serializer.js";
 import { createServerReference } from "../../server-functions/src/client.js";

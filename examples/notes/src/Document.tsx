@@ -1,4 +1,4 @@
-import { HydrationScript, type JSX } from "@solidjs/web";
+import { HydrationScript, type JSX } from "@novajs/web";
 
 export default function Document(props: { children?: JSX.Element }) {
   return (
@@ -6,9 +6,9 @@ export default function Document(props: { children?: JSX.Element }) {
       <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <meta name="description" content="Solid Notes — a server components demo" />
-        <title>Solid Notes</title>
-        <link rel="icon" href="/favicon.ico" />
+        <meta name="description" content="Nova Notes — a server components demo" />
+        <title>Nova Notes</title>
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
         <HydrationScript />
       </head>
       <body>{props.children}</body>

@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 // #4928 (fuzz seed 71, board app): three keyed optimistic stores, one per
@@ -7,7 +7,7 @@
 // acceptance re-ask the columns involved; a rename guesses a row path. When
 // the last move's answer lands, `reasks()` must not recurse forever.
 import { expect, test } from "vitest";
-import { For, action, createSignal, createOptimisticStore, flush, refresh, latest } from "solid-js";
+import { For, action, createSignal, createOptimisticStore, flush, refresh, latest } from "nova-js";
 import { render } from "../src/index.js";
 const tick = async () => {
   for (let i = 0; i < 4; i++) {

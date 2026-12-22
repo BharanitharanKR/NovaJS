@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  *
  * The document face of a live server component (Stage 8 B3; RFC 11 §9.5,
@@ -24,7 +24,7 @@
  *    serialized live node does: the compute re-runs, the new iteration
  *    yields the adopted binding first (equal — the instance stands), then
  *    connects at the LIVE address. Exactly one request, after hydration.
- *  - The connection's render MORPHS the adopted frame: same `solid-frame`,
+ *  - The connection's render MORPHS the adopted frame: same `nova-frame`,
  *    same `h1`, same composer `input` with its draft intact; no fallback.
  *  - A death after that reconnects and keeps the instance — the B2 loop,
  *    now starting from adopted content.
@@ -34,8 +34,8 @@
  * is module state, so a spec that needs a fresh page gets its own file.
  */
 import { afterEach, describe, expect, test, vi } from "vitest";
-import { flush } from "solid-js";
-import { hydrate } from "@solidjs/web";
+import { flush } from "nova-js";
+import { hydrate } from "@novajs/web";
 import { installServerComponents } from "../../frames/src/client.js";
 import { createServerReference, live } from "../../server-functions/src/client.js";
 import { frameAddress } from "../../server-functions/src/shared.js";
@@ -109,7 +109,7 @@ describe("document face — live server component (hydrate + takeover)", () => {
 
       // t=0: the document's markup, adopted — the server's first value is on
       // screen and the composer input is the SSR'd one.
-      const frameEl = container.querySelector(`solid-frame[data-fid="${FID}"]`)!;
+      const frameEl = container.querySelector(`nova-frame[data-fid="${FID}"]`)!;
       const h1 = container.querySelector("h1")!;
       const input = container.querySelector<HTMLInputElement>("input.draft")!;
       expect(frameEl).not.toBeNull();
@@ -129,7 +129,7 @@ describe("document face — live server component (hydrate + takeover)", () => {
       await until(() => status.includes("connected"));
       expect(status).toEqual(["connected"]);
       // The instance stood: same frame, same h1, same input; no fallback.
-      expect(container.querySelector("solid-frame")).toBe(frameEl);
+      expect(container.querySelector("nova-frame")).toBe(frameEl);
       expect(container.querySelector("h1")).toBe(h1);
       expect(container.querySelector("input.draft")).toBe(input);
 
@@ -143,7 +143,7 @@ describe("document face — live server component (hydrate + takeover)", () => {
       held[0].send({ type: "start", id: address, version: 1 });
       held[0].send({ type: "html", id: address, version: 1, html: roomHtml("room v2") });
       await until(() => container.querySelector("h1")!.textContent === "room v2");
-      expect(container.querySelector("solid-frame")).toBe(frameEl);
+      expect(container.querySelector("nova-frame")).toBe(frameEl);
       expect(container.querySelector("h1")).toBe(h1);
       expect(container.querySelector("input.draft")).toBe(input);
       expect(input.value).toBe("draft in progress");
@@ -157,7 +157,7 @@ describe("document face — live server component (hydrate + takeover)", () => {
       held[1].send({ type: "start", id: address, version: 1 });
       held[1].send({ type: "html", id: address, version: 1, html: roomHtml("room v3") });
       await until(() => container.querySelector("h1")!.textContent === "room v3");
-      expect(container.querySelector("solid-frame")).toBe(frameEl);
+      expect(container.querySelector("nova-frame")).toBe(frameEl);
       expect(container.querySelector("input.draft")).toBe(input);
       expect(input.value).toBe("draft in progress");
 

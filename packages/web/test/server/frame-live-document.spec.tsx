@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  */
 // The document face of a LIVE server component (Stage 8 B3; RFC 11 §9.5,
 // Server face 3). A `live`-declared component reaches the document render
@@ -10,11 +10,11 @@
 // hydration. Without the brand the same component pumps (the Stage 4 story,
 // pinned in document-live-holes.spec).
 import { describe, expect, test, vi } from "vitest";
-import { renderToStream, Loading } from "@solidjs/web";
-import { createMemo, OBSERVE } from "solid-js";
+import { renderToStream, Loading } from "@novajs/web";
+import { createMemo, OBSERVE } from "nova-js";
 import { frameTransformDirectResult, ServerComponentPlugin } from "../../frames/src/frame-sink.js";
 
-const LIVE_SOURCE = Symbol.for("solid.LiveSource");
+const LIVE_SOURCE = Symbol.for("nova.LiveSource");
 const wait = (ms: number) => new Promise(r => setTimeout(r, ms));
 
 function collect(code: () => any): Promise<string> {

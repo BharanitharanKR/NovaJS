@@ -3,10 +3,10 @@
 // output mutation. Callers label renderer output via the trailing
 // RendererEffectOptions argument on effect/insert/spread; without one, each
 // renderer-owned effect gets a stable "renderer ..." fallback (dev only —
-// the "_SOLID_DEV_" constant folds the fallbacks out of production builds).
+// the "_NOVA_DEV_" constant folds the fallbacks out of production builds).
 import * as r from "./custom.js";
-import { OBSERVE, createRoot, createSignal, flush } from "solid-js";
-import { attribution } from "solid-js/attribution";
+import { OBSERVE, createRoot, createSignal, flush } from "nova-js";
+import { attribution } from "nova-js/attribution";
 
 // The engine's records arrive on the channel, whose subscriptions are the
 // consumer's — not dropped by `disable()` — so each test's are released here.

@@ -1,7 +1,7 @@
 // Fake backends written as Effect programs. This is the Effect half of the
 // demo: typed errors (Data.TaggedError), declarative retry/timeout policies,
 // and interruption finalizers (onInterrupt) — all declared on the program,
-// none of it visible to the Solid components that consume them.
+// none of it visible to the Nova components that consume them.
 
 import { Context, Data, Effect, Layer, Schedule } from "effect";
 import { log } from "./log";
@@ -21,14 +21,14 @@ export class TransientNetworkError extends Data.TaggedError("TransientNetwork")<
 }> {}
 
 const REGISTRY: Package[] = [
-  { name: "solid-js", description: "Fine-grained reactive UI library", downloads: 1_450_000 },
-  { name: "@solidjs/web", description: "Solid web platform runtime", downloads: 1_310_000 },
-  { name: "@solidjs/signals", description: "Standalone reactive primitives", downloads: 890_000 },
-  { name: "@solidjs/router", description: "Universal router for Solid", downloads: 640_000 },
-  { name: "@solidjs/start", description: "Fullstack Solid meta-framework", downloads: 410_000 },
+  { name: "nova-js", description: "Fine-grained reactive UI library", downloads: 1_450_000 },
+  { name: "@novajs/web", description: "Nova web platform runtime", downloads: 1_310_000 },
+  { name: "@novajs/signals", description: "Standalone reactive primitives", downloads: 890_000 },
+  { name: "@novajs/router", description: "Universal router for Nova", downloads: 640_000 },
+  { name: "@solidjs/start", description: "Fullstack Nova meta-framework", downloads: 410_000 },
   { name: "@solidjs/meta", description: "Document head management", downloads: 350_000 },
   { name: "solid-devtools", description: "Reactivity graph devtools", downloads: 120_000 },
-  { name: "solid-transition-group", description: "Enter/exit animations", downloads: 95_000 },
+  { name: "nova-transition-group", description: "Enter/exit animations", downloads: 95_000 },
   { name: "effect", description: "Typed functional effect system", downloads: 980_000 },
   { name: "@effect/platform", description: "Cross-platform runtime services", downloads: 420_000 },
   {
@@ -61,8 +61,8 @@ const REGISTRY: Package[] = [
 
 /** A service the search program *requires* (the `R` channel): latency and
  * failure characteristics come from the environment, not the call site. The
- * demo provides it via `createRuntime(SearchConfigLive)` on Solid context —
- * Effect's context propagation riding Solid's ownership tree. */
+ * demo provides it via `createRuntime(SearchConfigLive)` on Nova context —
+ * Effect's context propagation riding Nova's ownership tree. */
 export class SearchConfig extends Context.Tag("SearchConfig")<
   SearchConfig,
   { readonly flakiness: number; readonly baseLatencyMs: number }
@@ -80,7 +80,7 @@ export const SearchConfigLive = Layer.succeed(SearchConfig, {
  *  - fails transiently (per config), retried up to 3 times with
  *    exponential backoff (typed `while` — only TransientNetwork retries),
  *  - times out at 4s,
- *  - logs interruption via a finalizer, which is what fires when Solid
+ *  - logs interruption via a finalizer, which is what fires when Nova
  *    supersedes the flight and `runEffect` interrupts the fiber.
  */
 export function searchPackages(query: string) {

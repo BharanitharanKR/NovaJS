@@ -28,7 +28,7 @@ import {
   registerServerReference,
   serverFunctionActionUrl as serverFunctionActionUrlServer,
   serverFunctionUrl as serverFunctionUrlServer
-} from "@solidjs/web/server-functions/server";
+} from "@novajs/web/server-functions/server";
 import {
   GET,
   configureServerFunctionsClient,
@@ -37,9 +37,9 @@ import {
   serverFunctionActionUrl,
   serverFunctionUrl,
   subscribeFlightData
-} from "@solidjs/web/server-functions/client";
+} from "@novajs/web/server-functions/client";
 
-const RequestContext = Symbol.for("solid.RequestContext");
+const RequestContext = Symbol.for("nova.RequestContext");
 
 beforeAll(() => {
   (globalThis as any)[RequestContext] = new AsyncLocalStorage();
@@ -199,7 +199,7 @@ describe("server-function addressing (#3070, built bundles)", () => {
     const seen: Request[] = [];
     const restore = connectTransport(seen);
     try {
-      expect(await createServerReference("addr-post-0")("solid")).toBe("SOLID");
+      expect(await createServerReference("addr-post-0")("nova")).toBe("NOVA");
     } finally {
       restore();
     }
@@ -217,7 +217,7 @@ describe("server-function addressing (#3070, built bundles)", () => {
     try {
       const measure = GET(createServerReference("addr-long-0"));
       // short arguments stay on the cacheable transport
-      expect(await measure("solid")).toBe(5);
+      expect(await measure("nova")).toBe(5);
       // long ones dispatch, uncached, rather than meeting a 414 somewhere
       expect(await measure("x".repeat(3000))).toBe(3000);
     } finally {
@@ -259,7 +259,7 @@ describe("server-function addressing (#3070, built bundles)", () => {
       return "saved";
     });
     const body = new FormData();
-    body.set("title", "Async Solid");
+    body.set("title", "Async Nova");
     // what a rendered `<form action>` for a bound action posts, with no client
     // runtime on the other end: the outcome rides the no-JS redirect
     const response = await unscripted(serverFunctionActionUrl("addr-bound-0", "story-7"), {
@@ -269,7 +269,7 @@ describe("server-function addressing (#3070, built bundles)", () => {
     });
     expect(response.status).toBe(303);
     expect(seen[0]).toBe("story-7");
-    expect((seen[1] as FormData).get("title")).toBe("Async Solid");
+    expect((seen[1] as FormData).get("title")).toBe("Async Nova");
   });
 
   it("builds and reads back the urls integrations compose", async () => {
@@ -304,9 +304,9 @@ describe("server-function addressing (#3070, built bundles)", () => {
         }))
       )
     );
-    const response = await unscripted("/_server/addr-form-0?q=solid&page=2");
+    const response = await unscripted("/_server/addr-form-0?q=nova&page=2");
     expect(response.status).toBe(200);
-    expect(await response.json()).toEqual({ q: "solid", page: "2" });
+    expect(await response.json()).toEqual({ q: "nova", page: "2" });
   });
 
   it("describes the same read on HEAD: same arguments, no body", async () => {
@@ -315,7 +315,7 @@ describe("server-function addressing (#3070, built bundles)", () => {
         registerServerReference("addr-form-2", async (params: URLSearchParams) => params.get("q"))
       )
     );
-    const response = await unscripted("/_server/addr-form-2?q=solid", { method: "HEAD" });
+    const response = await unscripted("/_server/addr-form-2?q=nova", { method: "HEAD" });
     expect(response.status).toBe(200);
     expect(response.body).toBeNull();
   });

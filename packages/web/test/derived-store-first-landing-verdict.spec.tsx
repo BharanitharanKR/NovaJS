@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 // async-gen campaign 1 (seed 3289), E3 store twin, minimized case 34:
@@ -19,7 +19,7 @@ import {
   latest,
   Loading,
   Show
-} from "solid-js";
+} from "nova-js";
 import { render } from "../src/index.js";
 
 const settle = async () => {

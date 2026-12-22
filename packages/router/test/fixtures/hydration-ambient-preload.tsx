@@ -1,6 +1,6 @@
-import { createMemo, Loading } from "solid-js";
-import { sharedConfig } from "solid-js/internal";
-import { isServer } from "@solidjs/web";
+import { createMemo, Loading } from "nova-js";
+import { sharedConfig } from "nova-js/internal";
+import { isServer } from "@novajs/web";
 import { createRouter, eagerPreload, query } from "../../src/index.js";
 import type { RouteDefinition } from "../../src/types.js";
 

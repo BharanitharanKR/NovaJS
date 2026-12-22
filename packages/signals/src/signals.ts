@@ -301,7 +301,7 @@ export interface MemoOptions<T> {
    */
   transparent?: boolean;
   /**
-   * @internal Framework plumbing (the `solid-js/refresh` HMR memo): in the
+   * @internal Framework plumbing (the `nova-js/refresh` HMR memo): in the
    * observe tiers the memo has no name, is no owner-path segment, and the
    * attribution engine records nothing about it, while what it owns stays
    * observed. Not part of the public API.
@@ -896,7 +896,7 @@ export function resolve<T>(fn: () => T): Promise<T> {
  * haven't changed, and returns a promise for the target's NEXT QUIESCENT
  * STATE — the re-ask (and anything that supersedes it) has settled.
  *
- * Pass either a Solid-created accessor or a projected store created from
+ * Pass either a Nova-created accessor or a projected store created from
  * `createStore(fn, ...)` / `createProjection(...)`. `refresh()` is a
  * write-like invalidation operation: it does not read the target's value, and
  * refreshing a plain signal accessor is a no-op that resolves immediately.
@@ -933,7 +933,7 @@ export function refresh<T>(
   if (!node) {
     if (__DEV__) {
       const message =
-        "[INVALID_REFRESH_TARGET] refresh() expects a Solid source accessor or refreshable store. " +
+        "[INVALID_REFRESH_TARGET] refresh() expects a Nova source accessor or refreshable store. " +
         "Pass the original source target, not a wrapper function or derived property read.";
       emitDiagnostic({
         code: "INVALID_REFRESH_TARGET",

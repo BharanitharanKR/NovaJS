@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  *
  * Stage 8 B6 — `GET` server components end to end, the server half. A
  * server component declared with `GET(fn)` answers a GET at its data
@@ -27,7 +27,7 @@ import {
 import { ChunkReader, EventStreamReader } from "../../server-functions/src/shared.js";
 import { writes } from "./wire.js";
 
-const RequestContext = Symbol.for("solid.RequestContext");
+const RequestContext = Symbol.for("nova.RequestContext");
 beforeAll(() => {
   (globalThis as any)[RequestContext] = new AsyncLocalStorage();
 });

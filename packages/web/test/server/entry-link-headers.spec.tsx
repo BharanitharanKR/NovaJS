@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  */
 import { AsyncLocalStorage } from "node:async_hooks";
 import { afterAll, beforeAll, describe, expect, test } from "vitest";
@@ -8,12 +8,12 @@ import {
   renderToString,
   createRequestEvent,
   createSSRResponse
-} from "@solidjs/web";
-import type { RequestEvent, ResponseStub } from "@solidjs/web";
+} from "@novajs/web";
+import type { RequestEvent, ResponseStub } from "@novajs/web";
 
 type HttpEvent = RequestEvent & { response: ResponseStub };
 
-const RequestContext = Symbol.for("solid.RequestContext");
+const RequestContext = Symbol.for("nova.RequestContext");
 let storage: AsyncLocalStorage<HttpEvent>;
 
 beforeAll(() => {

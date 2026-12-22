@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  *
  * The client side of link claims in server HTML (solidjs/solid#3878): a page
@@ -19,8 +19,8 @@ import {
   claimElementTree,
   hasServerLinkState,
   setLinkClaim
-} from "@solidjs/web";
-import { createSignal, flush, isHydrating, Show } from "solid-js";
+} from "@novajs/web";
+import { createSignal, flush, isHydrating, Show } from "nova-js";
 
 // The server's output for `<Nav />` at `/about` — what `renderToString`
 // produces with a router handler set (test/server/link-claim.spec.tsx); the

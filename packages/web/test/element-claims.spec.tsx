@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  *
  * Element claims fire AFTER an element's initial attributes are applied, and
@@ -13,8 +13,8 @@
  * `onCleanup` disposes with the element.
  */
 import { afterEach, describe, expect, test } from "vitest";
-import { createMemo, createRoot, createSignal, flush, getOwner, onCleanup, Show } from "solid-js";
-import { Dynamic, registerElementClaim, render } from "@solidjs/web";
+import { createMemo, createRoot, createSignal, flush, getOwner, onCleanup, Show } from "nova-js";
+import { Dynamic, registerElementClaim, render } from "@novajs/web";
 
 const delay = <T = void,>(ms: number, value?: T) =>
   new Promise<T>(r => setTimeout(r, ms, value as T));

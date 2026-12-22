@@ -1,10 +1,10 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 import { describe, expect, test, vi } from "vitest";
-import { addEvent, render, spread } from "@solidjs/web";
-import { createRoot, createSignal, flush } from "solid-js";
+import { addEvent, render, spread } from "@novajs/web";
+import { createRoot, createSignal, flush } from "nova-js";
 import type { JSX } from "../src/index.js";
 
 describe("Event handlers", () => {

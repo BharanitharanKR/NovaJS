@@ -54,7 +54,7 @@ function toSubscribe<T>(source: FromSource<T>): SubscribeFn<T> | null {
 const DONE: IteratorResult<any> = { value: undefined, done: true };
 
 /**
- * Ties an iterator's `finish` to the computation iterating it. Solid reaches
+ * Ties an iterator's `finish` to the computation iterating it. Nova reaches
  * an iterator's return() only when the compute returns the iterable directly.
  * Inside an async generator the generator's own return() is queued behind its
  * pending `await`, and owner cleanups wait for the replacing pass to commit,
@@ -127,7 +127,7 @@ const toCleanup = (t: Teardown): (() => void) =>
 
 /**
  * Converts a callback subscription, an Observable or an AsyncIterable into an
- * AsyncIterable for a Solid computation. A subscription keeps only the latest
+ * AsyncIterable for a Nova computation. A subscription keeps only the latest
  * value, and a value the source emits during `subscribe` is served without a
  * loading frame; an AsyncIterable streams every value through.
  *

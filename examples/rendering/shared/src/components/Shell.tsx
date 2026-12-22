@@ -1,5 +1,5 @@
-import type { ParentProps } from "solid-js";
-import { HydrationScript } from "@solidjs/web";
+import type { ParentProps } from "nova-js";
+import { HydrationScript } from "@novajs/web";
 
 /**
  * SSR-only shell. Wraps the shared `<App />` content in an `<html>` document
@@ -14,7 +14,7 @@ export default function Shell(props: ParentProps<{ clientEntry: string }>) {
   return (
     <html lang="en">
       <head>
-        <title>🔥 Solid Rendering 🔥</title>
+        <title>🔥 Nova Rendering 🔥</title>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <link rel="stylesheet" href="/styles.css" />

@@ -1,9 +1,9 @@
-import { $$component as _$$component } from "solid-refresh";
-import { $$refresh as _$$refresh } from "solid-refresh";
-import { $$registry as _$$registry } from "solid-refresh";
+import { $$component as _$$component } from "nova-refresh";
+import { $$refresh as _$$refresh } from "nova-refresh";
+import { $$registry as _$$registry } from "nova-refresh";
 const _REGISTRY = _$$registry();
 // solid-refresh#77 reproduction: under `jsx: false` (the only mode
-// vite-plugin-solid and this pass support) JSX is never rewritten, so a
+// @novajs/vite-plugin and this pass support) JSX is never rewritten, so a
 // member-expression `ref` passes through verbatim for the runtime's
 // own typeof-guarded ref handling. The crash in #77 only exists in the
 // plugin's `jsx: true` extraction, which the native pass rejects.

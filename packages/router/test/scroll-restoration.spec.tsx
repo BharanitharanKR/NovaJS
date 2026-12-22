@@ -1,5 +1,5 @@
-import { createRoot } from "solid-js";
-import { render } from "@solidjs/web";
+import { createRoot } from "nova-js";
+import { render } from "@novajs/web";
 import { vi } from "vitest";
 import { createRouter, memoryHistory, useNavigate } from "../src/index.js";
 import type { Navigator } from "../src/index.js";
@@ -65,7 +65,7 @@ describe("scroll restoration (#577)", () => {
     try {
       window.dispatchEvent(new PageTransitionEvent("pagehide", { persisted: true }));
       modes.push(window.history.scrollRestoration);
-      saved = sessionStorage.getItem("solid-router:scroll");
+      saved = sessionStorage.getItem("nova-router:scroll");
       window.dispatchEvent(new PageTransitionEvent("pageshow", { persisted: false }));
       modes.push(window.history.scrollRestoration);
       window.dispatchEvent(new PageTransitionEvent("pageshow", { persisted: true }));
@@ -87,7 +87,7 @@ describe("scroll restoration (#577)", () => {
 
   test("a client-rendered reload restores at the first settle even when the entry is auto", async () => {
     const scrolling = stubScrolling();
-    sessionStorage.setItem("solid-router:scroll", JSON.stringify({ 0: 600 }));
+    sessionStorage.setItem("nova-router:scroll", JSON.stringify({ 0: 600 }));
     window.history.replaceState({ _depth: 0 }, "", "/");
     const entries = [{ type: "reload" }];
     const getEntriesByType = performance.getEntriesByType;
@@ -198,7 +198,7 @@ describe("scroll restoration on a server-rendered arrival", () => {
     window.history.replaceState({ _depth: 0 }, "", "/");
     window.history.scrollRestoration = "auto";
     sessionStorage.clear();
-    sessionStorage.setItem("solid-router:scroll", JSON.stringify({ 0: 800 }));
+    sessionStorage.setItem("nova-router:scroll", JSON.stringify({ 0: 800 }));
     readyState = "loading";
     Object.defineProperty(document, "readyState", { configurable: true, get: () => readyState });
     getEntriesByType = performance.getEntriesByType;
@@ -241,7 +241,7 @@ describe("scroll restoration on a server-rendered arrival", () => {
   test("an entry handed back on pagehide is deferred even when the mode reads manual (Firefox after a reload)", async () => {
     const { scrollTo } = stubScrolling();
     window.history.scrollRestoration = "manual";
-    sessionStorage.setItem("solid-router:scroll-auto", JSON.stringify({ 0: 1 }));
+    sessionStorage.setItem("nova-router:scroll-auto", JSON.stringify({ 0: 1 }));
     const { restoration, dispose } = arrive(true);
     try {
       restoration.settled();
@@ -298,7 +298,7 @@ describe("scroll restoration on a server-rendered arrival", () => {
     stubScrolling();
     window.history.scrollRestoration = "manual";
     const { restoration, dispose } = arrive(false);
-    const stored = () => JSON.parse(sessionStorage.getItem("solid-router:scroll-auto")!);
+    const stored = () => JSON.parse(sessionStorage.getItem("nova-router:scroll-auto")!);
     try {
       window.history.pushState({ _depth: 1 }, "", "/a");
       window.dispatchEvent(new PageTransitionEvent("pagehide", { persisted: true }));

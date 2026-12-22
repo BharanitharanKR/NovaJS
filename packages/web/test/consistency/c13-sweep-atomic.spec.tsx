@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  *
  * C13 — one sweep, one frame.
@@ -27,8 +27,8 @@
  * where exactly one of the two holes moved.
  */
 import { afterEach, describe, expect, test, vi } from "vitest";
-import { createRoot, Loading } from "solid-js";
-import { dynamic, hydrate } from "@solidjs/web";
+import { createRoot, Loading } from "nova-js";
+import { dynamic, hydrate } from "@novajs/web";
 import { installServerComponents } from "../../frames/src/client.js";
 import { createServerReference } from "../../server-functions/src/client.js";
 import {

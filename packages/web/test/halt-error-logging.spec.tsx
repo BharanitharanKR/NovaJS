@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 
@@ -11,7 +11,7 @@
 // must now surface: rethrown to the caller and logged with the halt message.
 
 import { describe, expect, test, afterEach, vi } from "vitest";
-import { Loading, Show, flush } from "solid-js";
+import { Loading, Show, flush } from "nova-js";
 import { render } from "../src/index.js";
 
 afterEach(() => {

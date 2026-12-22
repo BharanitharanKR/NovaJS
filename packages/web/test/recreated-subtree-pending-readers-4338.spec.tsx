@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 // #4338: a section the change mounts commits once both of its async memos
@@ -17,7 +17,7 @@ import {
   flush,
   isPending,
   latest
-} from "solid-js";
+} from "nova-js";
 import { render } from "../src/index.js";
 
 beforeEach(() => vi.useFakeTimers());

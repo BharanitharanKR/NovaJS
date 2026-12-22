@@ -4,7 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createServer, type Plugin, type ViteDevServer } from 'vite';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import solidPlugin from './index.js';
+import novaPlugin from './index.js';
 
 let root: string;
 let server: ViteDevServer;
@@ -26,8 +26,8 @@ const iconsPlugin: Plugin = {
 };
 
 beforeAll(async () => {
-  root = await mkdtemp(path.join(tmpdir(), 'solid-transform-ids-'));
-  // The modules import @solidjs/web from this repo's install.
+  root = await mkdtemp(path.join(tmpdir(), 'nova-transform-ids-'));
+  // The modules import @novajs/web from this repo's install.
   await symlink(
     fileURLToPath(new URL('../node_modules', import.meta.url)),
     path.join(root, 'node_modules'),
@@ -44,7 +44,7 @@ beforeAll(async () => {
     logLevel: 'silent',
     server: { middlewareMode: true, hmr: false, watch: null },
     optimizeDeps: { noDiscovery: true, include: [] },
-    plugins: [solidPlugin({ extensions: ['.custom'] }), iconsPlugin],
+    plugins: [novaPlugin({ extensions: ['.custom'] }), iconsPlugin],
   });
 });
 

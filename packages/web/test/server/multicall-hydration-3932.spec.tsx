@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  *
  * Server half of #3932. Three calls of one server function, each with its
  * own argument, each answering with its own component. Writes the artifact
@@ -29,7 +29,7 @@ describe("three calls of one server function (#3932) — server render", () => {
     expect(visible).not.toContain("loading");
     for (const text of TEXTS) expect(visible).toContain(text);
     expect(full.match(/class="block"/g)?.length).toBe(3);
-    expect(full.match(/<solid-frame\b/g)?.length).toBe(3);
+    expect(full.match(/<nova-frame\b/g)?.length).toBe(3);
     // The first site keeps the function id. Each later call stamps its own.
     expect(full).toContain(`data-fid="${FID}"`);
     expect(full).toContain(`data-fid="${FID}~2"`);

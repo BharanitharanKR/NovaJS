@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 // #4929 (fuzz seed 100, board app): a toggle's guess on the checklist store
@@ -19,7 +19,7 @@ import {
   createOptimisticStore,
   refresh,
   flush
-} from "solid-js";
+} from "nova-js";
 import { render } from "../src/index.js";
 const tick = async () => {
   for (let i = 0; i < 4; i++) {

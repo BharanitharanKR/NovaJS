@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  *
  * C16 — one component identity per function.
@@ -16,18 +16,18 @@
  * binding, `settled`, `showing`, `resolveServerComponent`),
  * frames/src/client.ts `installServerComponents` (`_$SC.r` and its `c`/`b`
  * tables; `component: fnId => _$SC.r(fnId)` makes the transport's component
- * THE document placeholder), `solid-js` `dynamicCore` (`bindingOf`,
+ * THE document placeholder), `nova-js` `dynamicCore` (`bindingOf`,
  * `resolveBinding`, `sameInstance`, `deliveredAddress`).
  *
  * Identity is read two ways: `COMPONENT_BINDING.component` on every
- * resolution (must be `_$SC.r(fid)`), and the mounted `<solid-frame>`
+ * resolution (must be `_$SC.r(fid)`), and the mounted `<nova-frame>`
  * element (must be the same node through every resolution). The document
  * face adopts the SSR'd element; no fill is involved, so the mounts are
  * plain roots (a fill's claim is C1/C10's business).
  */
 import { afterEach, describe, expect, test, vi } from "vitest";
-import { createMemo, createRoot, createSignal, Loading, type Component } from "solid-js";
-import { dynamic, dynamicComponent, hydrate } from "@solidjs/web";
+import { createMemo, createRoot, createSignal, Loading, type Component } from "nova-js";
+import { dynamic, dynamicComponent, hydrate } from "@novajs/web";
 import { installServerComponents } from "../../frames/src/client.js";
 import {
   COMPONENT_BINDING,
@@ -119,7 +119,7 @@ const VIA: ReadonlyArray<[string, Dyn]> = [
 
 /**
  * A site over `source`. The document face hydrates INTO `container` (the
- * shell is the bare `<solid-frame>`); the dom face mounts a fresh root under
+ * shell is the bare `<nova-frame>`); the dom face mounts a fresh root under
  * a `<Loading>`, appended to `container`.
  */
 function mountSite(dyn: Dyn, source: () => unknown, container: Element, face: "document" | "dom") {
@@ -153,7 +153,7 @@ function mountSite(dyn: Dyn, source: () => unknown, container: Element, face: "d
     get div() {
       return div;
     },
-    frame: () => div.querySelector("solid-frame"),
+    frame: () => div.querySelector("nova-frame"),
     h1: () => div.querySelector("h1")?.textContent
   };
 }
@@ -238,7 +238,7 @@ describe.each(VIA)("C16 — one component identity per function — via %s", (_v
     expect(site.frame()).toBe(el);
     expect(site.h1()).toBe("A3");
     // One adoption, no fresh frame, nothing logged.
-    expect(page.container.querySelectorAll("solid-frame").length).toBe(1);
+    expect(page.container.querySelectorAll("nova-frame").length).toBe(1);
     expect(page.errors).toEqual([]);
     expect(page.warnings).toEqual([]);
   });
@@ -294,6 +294,6 @@ describe.each(VIA)("C16 — one component identity per function — via %s", (_v
     // The region landed in the SAME element — the site never remounted.
     expect(site.frame()).toBe(el);
     expect(site.h1()).toBe("v2");
-    expect(site.div.querySelectorAll("solid-frame").length).toBe(1);
+    expect(site.div.querySelectorAll("nova-frame").length).toBe(1);
   });
 });

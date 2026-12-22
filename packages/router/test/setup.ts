@@ -1,7 +1,7 @@
 import { vi } from "vitest";
 
-vi.mock("@solidjs/web", async importOriginal => {
-  const actual = await importOriginal<typeof import("@solidjs/web")>();
+vi.mock("@novajs/web", async importOriginal => {
+  const actual = await importOriginal<typeof import("@novajs/web")>();
 
   return {
     ...actual,

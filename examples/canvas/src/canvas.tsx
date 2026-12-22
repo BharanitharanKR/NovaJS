@@ -27,9 +27,9 @@ import {
   Show,
   until,
   useContext
-} from "solid-js";
-import { getRequestEvent, isServer } from "@solidjs/web";
-import { broadcast, live } from "@solidjs/web/server-functions";
+} from "nova-js";
+import { getRequestEvent, isServer } from "@novajs/web";
+import { broadcast, live } from "@novajs/web/server-functions";
 import { IdentityContext, mintId } from "~/identity";
 import { colorOf, PALETTE, SIZES } from "~/kinds";
 import * as room from "~/server/room";

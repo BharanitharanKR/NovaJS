@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  *
  * Server half of test/hydration/client-only-dismiss.spec.tsx: renders the
  * page and writes its shell plus the preview's later chunk.

@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  *
  * #4807: two sibling `<Loading>` boundaries after an element, all under one
  * parent. `a` answers before `b`, so the server streams a's fragment, then
@@ -7,7 +7,7 @@
  * after the `<Show>`, so its hole is marker-bounded; `lead-show` adds one
  * before it.
  */
-import { createMemo, Errored, Loading, Show } from "solid-js";
+import { createMemo, Errored, Loading, Show } from "nova-js";
 
 const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));
 export const parents = ["errored", "show", "show-tail", "lead-show", "loading", "div"] as const;

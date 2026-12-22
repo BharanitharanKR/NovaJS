@@ -1,5 +1,5 @@
-import { createSignal } from "solid-js";
-import { customElement } from "solid-element";
+import { createSignal } from "nova-js";
+import { customElement } from "nova-element";
 
 const style = `div * {
           font-size: 200%;

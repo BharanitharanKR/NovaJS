@@ -1,13 +1,13 @@
-import type { Component, Owner, Signal } from "solid-js";
-import type { JSX, ResponseEnvelope } from "@solidjs/web";
+import type { Component, Owner, Signal } from "nova-js";
+import type { JSX, ResponseEnvelope } from "@novajs/web";
 
-declare module "@solidjs/web" {
+declare module "@novajs/web" {
   interface RequestEvent {
     response: {
       status?: number;
       statusText?: string;
       headers: Headers;
-      // Mirrors core's `ResponseStub.committed` (@solidjs/web >= 2.0.0-beta.29):
+      // Mirrors core's `ResponseStub.committed` (@novajs/web >= 2.0.0-beta.29):
       // set by the integration once the head is sent, gating
       // `httpStatus`/`httpHeader` writes and retractions.
       committed?: boolean;
@@ -29,11 +29,11 @@ declare module "@solidjs/web" {
   }
 }
 
-// Solid 2 type-checks `<a>` against `@solidjs/web/jsx-runtime` (`jsxImportSource`),
-// not `solid-js` and not the `@solidjs/web` entry. `link` stays on core.
+// Nova 2 type-checks `<a>` against `@novajs/web/jsx-runtime` (`jsxImportSource`),
+// not `nova-js` and not the `@novajs/web` entry. `link` stays on core.
 // Values match the other anchor props there: jsx-sync unwraps `FunctionMaybe`,
 // so these are `T | RemoveAttribute`. `preload` also accepts `"viewport"` and `"eager"`.
-declare module "@solidjs/web/jsx-runtime" {
+declare module "@novajs/web/jsx-runtime" {
   namespace JSX {
     interface AnchorHTMLAttributes<T> {
       /** Serialized (JSON) history state pushed alongside the navigation. */
@@ -140,7 +140,7 @@ export interface LocationChange<S = unknown> {
  * What the router hands the integration to write. `value` may compose on
  * `headed` — the location the router is heading to: the last write, whether
  * or not a flush has carried it yet. A write is invisible to every read
- * channel until its flush (solid's A28 rule: `latest()` answers the
+ * channel until its flush (nova's A28 rule: `latest()` answers the
  * pre-write value, `isPending()` is false), so a second synchronous write
  * that builds on the first — `setSearchParams` twice in one handler, or once
  * behind a `navigate()` — composes through the writer's own channel, the
@@ -152,12 +152,12 @@ export interface LocationWrite<S = unknown> extends Omit<LocationChange<S>, "val
   value: string | ((headed: LocationChange) => string | undefined);
 }
 export interface RouterIntegration {
-  // Structural getter/setter pair rather than solid's `Signal` — the server's
+  // Structural getter/setter pair rather than nova's `Signal` — the server's
   // static integration provides plain functions that can't carry the
   // `$REFRESH` brand.
   signal: [get: () => LocationChange, set: (next: LocationWrite) => void];
   /**
-   * Whether a navigation write's settle has run: Solid's `onSettled`,
+   * Whether a navigation write's settle has run: Nova's `onSettled`,
    * registered beside the write, fired for the transition that carried it.
    * Until then the write is in flight: its destination was never shown, so a
    * `navigate()` issued meanwhile (a guard redirecting as the held route
@@ -322,7 +322,7 @@ export type RouteDefinition<S extends string | string[] = any, T = any> = {
 };
 
 // Type-only circular import: `RouteInfo` must be *declared* in the package
-// entry for `declare module "@solidjs/router"` augmentation to merge (TS
+// entry for `declare module "@novajs/router"` augmentation to merge (TS
 // cannot augment re-exported interfaces). Re-exported here for internal
 // consumers (this module is upstream of everything else).
 import type { RouteInfo } from "./index.jsx";

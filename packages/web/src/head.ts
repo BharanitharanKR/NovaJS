@@ -226,7 +226,7 @@ export function resolveHead(groups) {
     }
     for (const [identity, tags] of byIdentity) {
       if (identity === "title") {
-        if ("_SOLID_DEV_" && tags.length > 1)
+        if ("_NOVA_DEV_" && tags.length > 1)
           devCheck({
             code: "HEAD_TAG_INVALID",
             kind: "head",

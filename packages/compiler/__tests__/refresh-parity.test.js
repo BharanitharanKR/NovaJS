@@ -1,8 +1,8 @@
-// Frozen-reference suite for the solid-refresh HMR pass.
+// Frozen-reference suite for the nova-refresh HMR pass.
 //
 // Every fixture is compiled with the native `transformRefresh` and the
 // normalized output must match the committed `expected.js` byte-for-byte.
-// Those files were generated one final time from the actual solid-refresh
+// Those files were generated one final time from the actual nova-refresh
 // Babel plugin (solid-refresh@0.8.0-next.7) and are now the spec — see
 // refresh/fixtures/README.md for how to update them deliberately.
 //
@@ -24,7 +24,7 @@ const {
   extractSignatures
 } = require("./refresh/harness");
 
-describe("solid-refresh frozen Babel reference", () => {
+describe("nova-refresh frozen Babel reference", () => {
   for (const fixture of fixtureNames()) {
     describe(fixture, () => {
       it("matches the frozen output", () => {

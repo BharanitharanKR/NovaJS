@@ -462,7 +462,7 @@ impl<'a> VisitMut<'a> for Remover<'_, 'a> {
                         // edge to a server module is exactly the leak this
                         // shake guards against. The Babel implementation
                         // counts VALUE specifiers when deciding whole-
-                        // declaration removal (solid-start #2273); mirror
+                        // declaration removal (nova-start #2273); mirror
                         // it: the declaration goes with its last value
                         // specifier. Imports the shake never touched stay
                         // untouched.

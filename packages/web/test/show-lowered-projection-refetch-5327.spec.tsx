@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  *
  * #5327: the production compile lowers `<Show>` to a branch memo that makes
@@ -20,7 +20,7 @@ import {
   isPending,
   Loading,
   Show
-} from "solid-js";
+} from "nova-js";
 import { memo, render } from "../src/index.js";
 
 const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));

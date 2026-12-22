@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  */
 // Dependency edges — client half, dev: a client that names a shared signal
 // differently from the server (one extra client-only plain signal ahead of

@@ -1,5 +1,5 @@
 // Augmentation from a plain `.ts` module that imports NOTHING from
-// `@solidjs/web`: the merge must not depend on the augmenting file also
+// `@novajs/web`: the merge must not depend on the augmenting file also
 // importing the interface (or anything else) from the package — the
 // existing type-tests file imports `RequestEventLocals` alongside its
 // augmentation, which would mask a broken re-export chain. Mirrors an
@@ -8,7 +8,7 @@
 // request-event-locals.type-tests.ts.
 export {};
 
-declare module "@solidjs/web" {
+declare module "@novajs/web" {
   interface RequestEventLocals {
     augmentedFromTs?: { source: "ts" };
   }

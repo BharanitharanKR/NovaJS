@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 /**
@@ -9,8 +9,8 @@
  * is on screen, so the accessor is not stale there, and the reads after it
  * link so the verdict flips while `q`'s update is held (D-23, F-9).
  */
-import { render } from "@solidjs/web";
-import { createMemo, createSignal, flush, isPending, Loading, Match, Show, Switch } from "solid-js";
+import { render } from "@novajs/web";
+import { createMemo, createSignal, flush, isPending, Loading, Match, Show, Switch } from "nova-js";
 import { expect, it } from "vitest";
 
 const tick = async (n = 3) => {

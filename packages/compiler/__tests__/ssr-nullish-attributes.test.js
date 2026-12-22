@@ -5,7 +5,7 @@ const { compileBabel, compileOxc } = require("./parity/harness");
 
 const repoRoot = path.resolve(__dirname, "../../..");
 const source = `
-export { renderToString } from "@solidjs/web";
+export { renderToString } from "@novajs/web";
 export const App = p => <div style={p.style} class={p.class} title={p.title} />;
 export const Calls = p => <div style={p.style()} class={p.class()} />;
 export const Nulls = () => <div style={null} class={undefined} />;
@@ -18,10 +18,10 @@ export const SpreadObjects = p => <div style={{ ...p.style }} class={{ ...p.clas
 // in memory so this suite does not depend on published or stale runtime builds.
 async function loadRuntime(code, generate = "ssr") {
   const aliases = {
-    "@solidjs/web": `packages/web/src/${generate === "ssr" ? "index.server.ts" : "index.ts"}`,
-    "solid-js": `packages/solid/src/${generate === "ssr" ? "server/index.ts" : "index.ts"}`,
-    "solid-js/internal": "packages/solid/src/internal.ts",
-    "@solidjs/signals": "packages/signals/src/index.ts"
+    "@novajs/web": `packages/web/src/${generate === "ssr" ? "index.server.ts" : "index.ts"}`,
+    "nova-js": `packages/nova/src/${generate === "ssr" ? "server/index.ts" : "index.ts"}`,
+    "nova-js/internal": "packages/nova/src/internal.ts",
+    "@novajs/signals": "packages/signals/src/index.ts"
   };
   const result = await build({
     stdin: { contents: code, resolveDir: repoRoot, sourcefile: "nullish-ssr.js" },
@@ -36,7 +36,7 @@ async function loadRuntime(code, generate = "ssr") {
         name: "workspace-ssr-runtime",
         setup(esbuild) {
           esbuild.onResolve(
-            { filter: /^(?:@solidjs\/web|solid-js(?:\/internal)?|@solidjs\/signals)$/ },
+            { filter: /^(?:@novajs\/web|nova-js(?:\/internal)?|@novajs\/signals)$/ },
             args => ({ path: path.join(repoRoot, aliases[args.path]) })
           );
           esbuild.onLoad({ filter: /\.ts$/ }, args => {
@@ -44,8 +44,8 @@ async function loadRuntime(code, generate = "ssr") {
             return {
               contents: fs
                 .readFileSync(args.path, "utf8")
-                .replaceAll('"_SOLID_DEV_"', "false")
-                .replaceAll('"_SOLID_OBSERVE_"', "false"),
+                .replaceAll('"_NOVA_DEV_"', "false")
+                .replaceAll('"_NOVA_OBSERVE_"', "false"),
               loader: "ts"
             };
           });
@@ -68,7 +68,7 @@ for (const compiler of ["babel", "oxc"]) {
       let runtime;
       beforeAll(async () => {
         const options = {
-          moduleName: "@solidjs/web",
+          moduleName: "@novajs/web",
           generate: "ssr",
           hydratable
         };
@@ -110,9 +110,9 @@ for (const compiler of ["babel", "oxc"]) {
         ).toBe(div(' style="color:red" class="a b"'));
       });
       const renderSource = async (code, name, props = {}) => {
-        const options = { moduleName: "@solidjs/web", generate: "ssr", hydratable };
+        const options = { moduleName: "@novajs/web", generate: "ssr", hydratable };
         const keys = await loadRuntime(
-          'export { renderToString } from "@solidjs/web";' +
+          'export { renderToString } from "@novajs/web";' +
             (compiler === "babel"
               ? compileBabel(code, options)
               : compileOxc(code, "literal-keys", options))
@@ -181,7 +181,7 @@ for (const compiler of ["babel", "oxc"]) {
       "SVGElement",
       "MutationObserver",
       "_$HY",
-      "Solid$$"
+      "Nova$$"
     ];
     const descriptors = new Map(
       names.map(name => [name, Object.getOwnPropertyDescriptor(globalThis, name)])
@@ -196,16 +196,16 @@ for (const compiler of ["babel", "oxc"]) {
       }
       const app = "export const App = p => <div style={p.style} class={p.class} />;";
       const compile = (code, generate) => {
-        const options = { moduleName: "@solidjs/web", generate, hydratable: true };
+        const options = { moduleName: "@novajs/web", generate, hydratable: true };
         return compiler === "babel"
           ? compileBabel(code, options)
           : compileOxc(code, "nullish-hydration", options);
       };
       const server = await loadRuntime(
-        compile('export { renderToString } from "@solidjs/web";' + app, "ssr")
+        compile('export { renderToString } from "@novajs/web";' + app, "ssr")
       );
       const client = await loadRuntime(
-        compile('export { hydrate } from "@solidjs/web";' + app, "dom"),
+        compile('export { hydrate } from "@novajs/web";' + app, "dom"),
         "dom"
       );
       const props = { style: undefined, class: null };

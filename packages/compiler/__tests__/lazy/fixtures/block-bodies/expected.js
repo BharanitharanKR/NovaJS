@@ -1,10 +1,10 @@
-import { lazy } from "solid-js";
+import { lazy } from "nova-js";
 const A = lazy(function () {
   return import("./A");
-}, void 0, "__SOLID_LAZY_MODULE__:./A");
+}, void 0, "__NOVA_LAZY_MODULE__:./A");
 const B = lazy(() => {
   return import("./B");
-}, void 0, "__SOLID_LAZY_MODULE__:./B");
+}, void 0, "__NOVA_LAZY_MODULE__:./B");
 const C = lazy(() => {
   console.log("loading");
   return import("./C");

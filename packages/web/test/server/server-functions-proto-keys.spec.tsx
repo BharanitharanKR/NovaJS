@@ -27,10 +27,10 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import {
   handleServerFunctionRequest,
   registerServerFunction
-} from "@solidjs/web/server-functions/server";
-import { serializeString } from "@solidjs/web/server-functions/client";
+} from "@novajs/web/server-functions/server";
+import { serializeString } from "@novajs/web/server-functions/client";
 
-const RequestContext = Symbol.for("solid.RequestContext");
+const RequestContext = Symbol.for("nova.RequestContext");
 
 beforeAll(() => {
   (globalThis as any)[RequestContext] = new AsyncLocalStorage();

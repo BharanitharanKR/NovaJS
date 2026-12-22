@@ -1,16 +1,16 @@
-import type { DiagnosticEvent, RecordEvent } from "solid-js";
-// Type-only: `@solidjs/web` declares the `invocation`, `call` and `frame`
+import type { DiagnosticEvent, RecordEvent } from "nova-js";
+// Type-only: `@novajs/web` declares the `invocation`, `call` and `frame`
 // records onto the channel's catalogue (`HostRecordTypes`, through
-// `solid-js`); importing its types is what puts that declaration in this
+// `nova-js`); importing its types is what puts that declaration in this
 // program, so `RecordEvent<"call">` resolves. Nothing of the web runtime is
-// loaded — the harness runs on `@solidjs/signals` alone.
-import type {} from "@solidjs/web";
+// loaded — the harness runs on `@novajs/signals` alone.
+import type {} from "@novajs/web";
 import type {
   AttributionCostTables,
   AttributionFeedbackTables,
   HoldEvent,
   RerunEvent
-} from "@solidjs/signals/attribution";
+} from "@novajs/signals/attribution";
 
 /**
  * The engine's types, by the names the engine exports them under — the
@@ -32,7 +32,7 @@ export type {
   FeedbackInteraction,
   FlightStats,
   FallbackStats
-} from "@solidjs/signals/attribution";
+} from "@novajs/signals/attribution";
 
 export interface ArtifactAttribution {
   /**
@@ -52,10 +52,10 @@ export interface ArtifactAttribution {
 
 /**
  * The record types the artifact tables — the runtimes' records on
- * `OBSERVE.records`, by the runtime that declares each: `solid-js`'s
+ * `OBSERVE.records`, by the runtime that declares each: `nova-js`'s
  * `boundary` (a `<Loading>` that waited during a server render) and
  * `recovery` (the client's re-render of a boundary the server handed
- * over); `@solidjs/web`'s `invocation` (a server-function execution),
+ * over); `@novajs/web`'s `invocation` (a server-function execution),
  * `call` (a server-function call from the browser) and `frame` (a frame
  * stream produced or applied). The engine's own records (`rerun`, `hold`,
  * …) live under `attribution`, not here.
@@ -66,8 +66,8 @@ export type ArtifactRecordType = "boundary" | "recovery" | "invocation" | "frame
  * What the runtimes recorded on `OBSERVE.records` during the scenario, one
  * table per record type, each in delivery (settle) order and typed as the
  * runtime that emits it types the record (`RecordEvent<K>` — `BoundaryEvent`
- * from `solid-js`, `InvocationEvent`/`CallEvent`/`FrameEvent` from
- * `@solidjs/web`), so a shape change there is a shape change here with no
+ * from `nova-js`, `InvocationEvent`/`CallEvent`/`FrameEvent` from
+ * `@novajs/web`), so a shape change there is a shape change here with no
  * mirror to keep in step. On the server the evidence is waits and calls
  * (`boundary`, `invocation`, the frame's server half); in the browser it is
  * the calls made, the streams applied and the boundaries recovered (`call`,
@@ -124,4 +124,4 @@ export interface DiagnosticsArtifact {
   records: ArtifactRecords;
 }
 
-export type { DiagnosticEvent, DiagnosticCode, DiagnosticSeverity } from "@solidjs/signals";
+export type { DiagnosticEvent, DiagnosticCode, DiagnosticSeverity } from "@novajs/signals";

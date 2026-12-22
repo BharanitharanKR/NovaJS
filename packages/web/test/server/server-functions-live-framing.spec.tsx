@@ -21,7 +21,7 @@ import {
   registerServerFunction,
   registerServerReference,
   live as liveServer
-} from "@solidjs/web/server-functions/server";
+} from "@novajs/web/server-functions/server";
 import {
   EventStreamReader,
   GET,
@@ -29,13 +29,13 @@ import {
   createServerReference,
   live,
   positionDigest
-} from "@solidjs/web/server-functions/client";
+} from "@novajs/web/server-functions/client";
 // the DEV client artifact, for the diagnostic that folds out of the prod one
 // prettier-ignore
 // @ts-ignore — the dist file has no adjacent type declarations.
 import { createServerReference as createServerReferenceDev, live as liveDev } from "../../server-functions/dist/client.dev.js";
 
-const RequestContext = Symbol.for("solid.RequestContext");
+const RequestContext = Symbol.for("nova.RequestContext");
 
 // A live source as an app declares it: `live(fn)` runs in both builds, and
 // the server half's implied GET grants the dispatch the client's call needs.

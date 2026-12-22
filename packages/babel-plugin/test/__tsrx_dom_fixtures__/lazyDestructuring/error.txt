@@ -1,1 +1,1 @@
-Solid's TSRX frontend does not support authored lazy destructuring
+Nova's TSRX frontend does not support authored lazy destructuring

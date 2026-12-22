@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 // Tier-1 DOM-lane bench. What a document-SSR boundary pays, at its
@@ -30,7 +30,7 @@
 // shape — how many root scans an adoption makes — is what this bench tracks.
 // The twin page's own numbers are in the PR that added this file.
 import { afterAll, bench, describe } from "vitest";
-import { getNextElement, hydrate } from "@solidjs/web";
+import { getNextElement, hydrate } from "@novajs/web";
 import {
   bootPage,
   fillKey,

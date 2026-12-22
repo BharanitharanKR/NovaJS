@@ -61,7 +61,7 @@ The markdown parser and the syntax highlighter that produced this reply never re
     /signal|reactiv|memo/i,
     {
       reasoning: `They asked about reactivity. Three primitives cover it: a value, a derivation, an effect. Keep it short and show the split effect, since that is the part that differs from other libraries.`,
-      text: `Solid's reactivity rests on three primitives:
+      text: `Nova's reactivity rests on three primitives:
 
 - \`createSignal\` — a value you can read and write
 - \`createMemo\` — a derivation, cached until what it read changes

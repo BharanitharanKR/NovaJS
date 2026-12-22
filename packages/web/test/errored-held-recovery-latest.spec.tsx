@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  *
  * D-39 / D-41: a sync memo that errored and recovers under an open action
@@ -10,7 +10,7 @@
  */
 import { expect, test } from "vitest";
 import { render } from "../src/index.js";
-import { Errored, action, createMemo, createSignal, flush, latest } from "solid-js";
+import { Errored, action, createMemo, createSignal, flush, latest } from "nova-js";
 
 const settle = async () => {
   for (let i = 0; i < 6; i++) {

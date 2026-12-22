@@ -16,7 +16,7 @@ import type { NodePath } from "@babel/traverse";
 export function removedAttributeMessage(tagName: string, key: string): string | undefined {
   if (key === "classList") {
     return (
-      `\`classList\` on <${tagName}> was removed in Solid 2.0. ` +
+      `\`classList\` on <${tagName}> was removed in Nova 2.0. ` +
       "Use `class` with an object or array instead: `class={{ active: isActive() }}` " +
       'or `class={["base", { active: isActive() }]}`.'
     );
@@ -25,12 +25,12 @@ export function removedAttributeMessage(tagName: string, key: string): string | 
   if (colon < 0) return;
   const namespace = key.slice(0, colon);
   const name = key.slice(colon + 1);
-  const removed = `\`${key}\` on <${tagName}> uses the \`${namespace}:\` namespace, which was removed in Solid 2.0.`;
+  const removed = `\`${key}\` on <${tagName}> uses the \`${namespace}:\` namespace, which was removed in Nova 2.0.`;
   switch (namespace) {
     case "on":
     case "oncapture":
       return (
-        `${removed} Use a camelCase handler such as \`onClick={handler}\` for Solid events, ` +
+        `${removed} Use a camelCase handler such as \`onClick={handler}\` for Nova events, ` +
         "or a `ref` callback that calls `addEventListener` for listener options or custom event names."
       );
     case "attr":

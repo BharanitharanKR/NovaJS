@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  *
  * A router-shaped page for "navigate while an SSR-streamed
  * boundary is still pending". Compiled with both generates: the server
@@ -14,8 +14,8 @@
  *    still pending when the client navigates away.
  *  - `<RouteB>`: the navigation target, rendered fresh.
  */
-import { createMemo, createSignal, Loading, onSettled, Show } from "solid-js";
-import { getHydrationWriter, isServer, takeHydrationValue } from "@solidjs/web";
+import { createMemo, createSignal, Loading, onSettled, Show } from "nova-js";
+import { getHydrationWriter, isServer, takeHydrationValue } from "@novajs/web";
 
 const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));
 

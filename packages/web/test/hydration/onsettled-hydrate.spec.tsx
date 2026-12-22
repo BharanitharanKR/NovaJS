@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  *
  * Repro: `onSettled` in a component body must fire after hydration's first
@@ -8,8 +8,8 @@
  * NO setup if it never runs (observed live in the chat example).
  */
 import { describe, expect, test, beforeEach, afterEach } from "vitest";
-import { flush, onSettled, createSignal, createMemo, Loading } from "solid-js";
-import { hydrate, render } from "@solidjs/web";
+import { flush, onSettled, createSignal, createMemo, Loading } from "nova-js";
+import { hydrate, render } from "@novajs/web";
 import type * as WebServer from "../../types/server.js";
 
 function setupHydration() {

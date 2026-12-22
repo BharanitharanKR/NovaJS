@@ -1,15 +1,15 @@
 /**
- * `@solidjs/web/performance-tracks` — Solid's records on the Chrome
+ * `@novajs/web/performance-tracks` — Nova's records on the Chrome
  * Performance panel.
  *
- * The attribution engine (`solid-js/attribution`) already knows why every
+ * The attribution engine (`nova-js/attribution`) already knows why every
  * effect and memo ran, what each click cost until the screen settled, which
  * holds the user waited in and what they waited on, which route a
  * navigation was; the web runtime knows every server-function call the
  * browser made — and all of it arrives on one channel, `OBSERVE.records`.
  * This module is a second RENDERING of those same
- * records: where `@solidjs/diagnostics` writes them into an artifact an
- * agent reads, this paints them as custom tracks (group `Solid`) beside
+ * records: where `@novajs/diagnostics` writes them into an artifact an
+ * agent reads, this paints them as custom tracks (group `Nova`) beside
  * Chrome's own main-thread and network tracks, using the panel's
  * extensibility API (`console.timeStamp` with a track, `performance.measure`
  * with `detail.devtools`). Same records, same formatters (`formatRerun`,
@@ -24,16 +24,16 @@
  *
  * @example
  * ```ts
- * import { enablePerformanceTracks } from "@solidjs/web/performance-tracks";
+ * import { enablePerformanceTracks } from "@novajs/web/performance-tracks";
  *
  * const disable = enablePerformanceTracks();
- * // …record a trace in the Performance panel; the `Solid` group appears…
+ * // …record a trace in the Performance panel; the `Nova` group appears…
  * disable();
  * ```
  */
-import { DEV, OBSERVE } from "solid-js";
-import type { ChangeOrigin, DiagnosticEvent, DiagnosticSubject } from "solid-js";
-import type { CallEvent, CallLive, FrameEvent } from "@solidjs/web";
+import { DEV, OBSERVE } from "nova-js";
+import type { ChangeOrigin, DiagnosticEvent, DiagnosticSubject } from "nova-js";
+import type { CallEvent, CallLive, FrameEvent } from "@novajs/web";
 import {
   attribution,
   formatOrigin,
@@ -50,12 +50,12 @@ import {
   type InteractionEvent,
   type NavigationEvent,
   type RerunEvent
-} from "solid-js/attribution";
+} from "nova-js/attribution";
 
 // Replaced per build (see rollup.config.js); module consts so the gates
 // below read as booleans and the prod build folds every branch.
-const IS_DEV = "_SOLID_DEV_" as unknown as boolean;
-const IS_OBSERVE = "_SOLID_OBSERVE_" as unknown as boolean;
+const IS_DEV = "_NOVA_DEV_" as unknown as boolean;
+const IS_OBSERVE = "_NOVA_OBSERVE_" as unknown as boolean;
 
 export interface PerformanceTracksOptions {
   /**
@@ -157,8 +157,8 @@ interface Emitter {
   dispose(): void;
 }
 
-/** The track group every track sits under — the name the panel shows for Solid's rows. */
-const GROUP = "Solid";
+/** The track group every track sits under — the name the panel shows for Nova's rows. */
+const GROUP = "Nova";
 
 /**
  * The tracks, in display order. Each is seeded with a zero-length entry at
@@ -616,7 +616,7 @@ class Painter {
       if (guide) properties.push(["Guide", guide]);
       if (event.severity !== "info") {
         issue = {
-          name: `Solid: ${event.code}`,
+          name: `Nova: ${event.code}`,
           severity: event.severity === "error" ? "error" : "warning",
           description: tooltip,
           learnMoreUrl: guide
@@ -1020,7 +1020,7 @@ class Painter {
 // `<Search> › results`, not `<Document> › body › <App> › <Router> › … ›
 // <Search> › results`. A track entry has the width of its span, and the
 // panel elides the middle of a label that does not fit — which in a full
-// path is exactly the part that says which component this is. Solid's own
+// path is exactly the part that says which component this is. Nova's own
 // flow controls (`<Show>`, `<For>`, `<Loading>`…) are not anchors: a node
 // under `<Card> › <Show>` belongs to `<Card>`. The full path is the
 // `Owner path` property. Presentation only: every record is what the
@@ -1053,7 +1053,7 @@ const FLOW_INTERNALS: Record<string, ReadonlySet<string> | undefined> = {
 };
 
 /**
- * Solid's own flow and platform components — tags a developer writes, but
+ * Nova's own flow and platform components — tags a developer writes, but
  * never "the component this node belongs to".
  */
 const FLOW_TAGS: ReadonlySet<string> = new Set([
@@ -1071,7 +1071,7 @@ const FLOW_TAGS: ReadonlySet<string> = new Set([
 
 /**
  * The segments from the nearest enclosing component — the last `<Tag>`
- * that is not one of Solid's own flow controls — to the end; the whole
+ * that is not one of Nova's own flow controls — to the end; the whole
  * path when there is none.
  */
 function nearest(segments: readonly string[]): readonly string[] {
@@ -1171,8 +1171,8 @@ function bySelfTime(selfMs: number): TrackColor {
 //
 // What the server did inside a client span. The server runtime puts its
 // timed work on the response's `Server-Timing` header (projected from its
-// records — trace.ts `appendTraceServerTiming`: `solid-invocation` on a
-// server-function response — `solid-shell` and the `solid-boundary`s that
+// records — trace.ts `appendTraceServerTiming`: `nova-invocation` on a
+// server-function response — `nova-shell` and the `nova-boundary`s that
 // settled inside it on the document), and this paints those durations on
 // the `Server` track under
 // the client span they belong to, so the wire is the visible gap between
@@ -1200,7 +1200,7 @@ interface PendingCall {
 }
 
 /** The runtime's metric names; anything else on the header is the app's. */
-const SOLID_METRIC = /^solid-(invocation|shell|boundary)$/;
+const NOVA_METRIC = /^nova-(invocation|shell|boundary)$/;
 /** How long a call waits for its resource entry before it is forgotten. */
 const PENDING_MS = 30_000;
 
@@ -1240,7 +1240,7 @@ class ServerSpans {
       return;
     }
     if (!header) return;
-    const metrics = parseServerTiming(header).filter(m => SOLID_METRIC.test(m.name));
+    const metrics = parseServerTiming(header).filter(m => NOVA_METRIC.test(m.name));
     if (metrics.length === 0) return;
     if (this.observer === undefined) {
       this.paint(metrics, event, undefined);
@@ -1284,7 +1284,7 @@ class ServerSpans {
   }
 
   /**
-   * The document: `solid-shell` ends where the response head arrived
+   * The document: `nova-shell` ends where the response head arrived
    * (`responseStart`); its boundaries settled at or before the flush — the
    * last one is what released the shell, the others some unknown margin
    * earlier (the header carries durations, not offsets) — so they end
@@ -1297,7 +1297,7 @@ class ServerSpans {
     const end = nav.responseStart;
     const rich = this.emit.rich;
     for (const metric of nav.serverTiming) {
-      if (!SOLID_METRIC.test(metric.name)) continue;
+      if (!NOVA_METRIC.test(metric.name)) continue;
       const kind = metric.name.slice(6);
       // The boundary's `desc` is its owner path — ASCII ` > ` on the wire —
       // shown the way the Async track's `fallback` spans label the same

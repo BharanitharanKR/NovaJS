@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  *
  * #4013: hydration traces an adopted async memo with the global Promise
@@ -9,8 +9,8 @@
  * module load: `.preload()` after hydration has to settle.
  */
 import { afterEach, describe, expect, test } from "vitest";
-import { createMemo, flush, isHydrating, lazy } from "solid-js";
-import { hydrate } from "@solidjs/web";
+import { createMemo, flush, isHydrating, lazy } from "nova-js";
+import { hydrate } from "@novajs/web";
 
 const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));
 

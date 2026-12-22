@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 // Two `<Loading>` boundaries share `id`, each over its own async memo of it;
@@ -9,7 +9,7 @@
 // stays behind the fallback until the frame lands — and then reaches the
 // screen. (It stayed on the fallback for good.)
 import { expect, test } from "vitest";
-import { Loading, createMemo, createSignal, flush, latest } from "solid-js";
+import { Loading, createMemo, createSignal, flush, latest } from "nova-js";
 import { render } from "../src/index.js";
 
 const tick = async () => {

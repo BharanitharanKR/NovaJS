@@ -3,8 +3,8 @@ import {
   type RouteParams,
   type RoutePreloadFuncArgs,
   type RouteProps
-} from "@solidjs/router";
-import { Show, createMemo } from "solid-js";
+} from "@novajs/router";
+import { Show, createMemo } from "nova-js";
 import * as hn from "~/server/hn";
 
 type Path = "/users/:id";

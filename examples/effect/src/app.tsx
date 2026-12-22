@@ -1,8 +1,8 @@
-import { createSignal, Errored, For, Show } from "solid-js";
+import { createSignal, Errored, For, Show } from "nova-js";
 import { Typeahead } from "./typeahead";
 import { Checkout } from "./checkout";
 import { clearLog, logEntries } from "./log";
-import { createRuntime, RuntimeContext } from "./solid-effect";
+import { createRuntime, RuntimeContext } from "./nova-effect";
 import { SearchConfigLive } from "./api";
 
 type Tab = "typeahead" | "checkout";
@@ -45,19 +45,19 @@ export function App() {
         </div>
       )}
     >
-      {/* Effect's R channel rides Solid context: this ManagedRuntime provides
+      {/* Effect's R channel rides Nova context: this ManagedRuntime provides
           SearchConfig to every Effect forked below it, and its Layer scope is
           disposed when this subtree unmounts. */}
       <RuntimeContext value={createRuntime(SearchConfigLive)}>
         <div class="app">
           <header class="app-header">
             <h1>
-              Solid 2.0 <span class="times">×</span> Effect
+              Nova 2.0 <span class="times">×</span> Effect
             </h1>
             <p>
-              Two demos, one tiny integration (<code>src/solid-effect.ts</code>): Effects as
+              Two demos, one tiny integration (<code>src/nova-effect.ts</code>): Effects as
               interruptible async sources on the read path, Effect sagas as transaction steps on the
-              action path, services provided through Solid context.
+              action path, services provided through Nova context.
             </p>
             <nav class="tabs">
               <button

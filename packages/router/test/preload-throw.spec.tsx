@@ -1,5 +1,5 @@
-import { Errored, createMemo, Loading, type ParentProps } from "solid-js";
-import { render } from "@solidjs/web";
+import { Errored, createMemo, Loading, type ParentProps } from "nova-js";
+import { render } from "@novajs/web";
 import { vi } from "vitest";
 import { createRouter, memoryHistory, query, useNavigate, usePreloadRoute } from "../src/index.js";
 import { getInPreloadFn, setInPreloadFn } from "../src/routing.js";

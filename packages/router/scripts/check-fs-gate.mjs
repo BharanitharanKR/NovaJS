@@ -1,4 +1,4 @@
-// Guards the size promise of `@solidjs/router/fs`: an app with no server page
+// Guards the size promise of `@novajs/router/fs`: an app with no server page
 // must not bundle the server component route machinery (serverRouteComponent,
 // query/liveQuery, frames). The adapter reaches it only through fsServer.ts,
 // gated on `serverRoutes` from `filesystem-routing/flags` — a literal the

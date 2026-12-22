@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  *
  * C19 — a claim shows the value it read, and reads what the markup was
@@ -10,7 +10,7 @@
  * moved before the claim lands after the claim as the update it is. The
  * claim pass never rewrites a hole."
  *
- * Mechanism: solid/src/client/hydration.ts `materializeContainerTrace`
+ * Mechanism: nova/src/client/hydration.ts `materializeContainerTrace`
  * parks a replayed backlog beyond the snapshot until hydration ends
  * (`onHydrationEnd`; the next microtask when none is in progress) and
  * creates its projection under a detached root. The shapes are S1's
@@ -27,12 +27,12 @@
  * once below, as the production host has it once that load has settled), so
  * the t=0 claim is synchronous. The park is keyed on the claim since C3
  * (`revive(value, claiming)`): a fresh mount pays no beat — pinned in
- * solid's `container-trace.spec`; the late claim UNDER THE TIER'S OWN HOLD
+ * nova's `container-trace.spec`; the late claim UNDER THE TIER'S OWN HOLD
  * is `container-trace-hold-snapshot.spec` (test/hydration).
  */
 import { afterEach, beforeAll, describe, expect, test, vi } from "vitest";
-import { createSignal, flush, untrack } from "solid-js";
-import { hydrate } from "@solidjs/web";
+import { createSignal, flush, untrack } from "nova-js";
+import { hydrate } from "@novajs/web";
 import { prepareTier } from "../../frames/src/frame-client.js";
 import "../../frames/src/client.js";
 import {

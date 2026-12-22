@@ -156,7 +156,7 @@ export interface Owner {
   /** Observe tier label: `name`, node kind, or a component label from the
    * rendering layer. Absent from prod. */
   _name?: string;
-  /** Observe tier source location. Reserved from mangling: solid-js writes it,
+  /** Observe tier source location. Reserved from mangling: nova-js writes it,
    * diagnostics read it. Absent from prod. */
   _loc?: string;
 }

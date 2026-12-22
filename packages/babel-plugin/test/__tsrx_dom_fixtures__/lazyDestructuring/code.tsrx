@@ -1,4 +1,4 @@
-import { createSignal } from "solid-js";
+import { createSignal } from "nova-js";
 
 let &[theme, setTheme] = createSignal("light");
 

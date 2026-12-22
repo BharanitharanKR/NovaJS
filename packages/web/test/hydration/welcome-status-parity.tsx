@@ -1,10 +1,10 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  *
  * Client half of the document-face slot-fill hydration parity pair (the chat
  * example's `welcome`/`Status` shape — see test/harness/frames-welcome.tsx).
  * Shared by welcome-status-loaded.spec.tsx / welcome-status-streamed.spec.tsx:
- * ONE MODE PER SPEC FILE, because solid's hydration module installs its
+ * ONE MODE PER SPEC FILE, because nova's hydration module installs its
  * document hooks (`_$HY.f`, the fragment ledger publication) once per module
  * graph — replaying a second artifact after deleting `_$HY` in the same
  * worker leaves the fresh object hookless, which no real page ever is.
@@ -18,7 +18,7 @@
  * as a hydration key miss and a re-rendered (or blank) range.
  *
  * The `usage` arg is a container trace, and the frames client loads the
- * materializer as its TRACES TIER (`@solidjs/web/frames/trace`, through
+ * materializer as its TRACES TIER (`@novajs/web/frames/trace`, through
  * `prepareTier("trace")` — plan step C3). Two configurations, one per spec
  * file:
  *   - resident (default): the tier is installed before `hydrate()`, as the
@@ -38,9 +38,9 @@ import { expect, vi } from "vitest";
 import { existsSync, readFileSync } from "node:fs";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { flush } from "solid-js";
-import { sharedConfig } from "solid-js/internal";
-import { hydrate } from "@solidjs/web";
+import { flush } from "nova-js";
+import { sharedConfig } from "nova-js/internal";
+import { hydrate } from "@novajs/web";
 import { installServerComponents, createFrameHost } from "../../frames/src/client.js";
 import { prepareTier, tierLoads } from "../../frames/src/frame-client.js";
 import { createJSONDataTable } from "../../serialization/src/serializer.js";
@@ -143,7 +143,7 @@ export async function runWelcomeStatusParity(
     expect(traceTierResident()).toBe(true);
   }
 
-  const frame = container.querySelector(`solid-frame[data-fid="${fid}"]`)!;
+  const frame = container.querySelector(`nova-frame[data-fid="${fid}"]`)!;
   const ssrStatus = container.querySelector(".status");
   expect(ssrStatus).toBeTruthy();
   const ssrText = frame.textContent;

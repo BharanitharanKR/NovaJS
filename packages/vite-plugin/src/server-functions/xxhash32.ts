@@ -1,6 +1,6 @@
 // @ts-nocheck
 /**
- * Hoisted from solid-start (packages/start/src/directives/xxhash32.ts).
+ * Hoisted from nova-start (packages/start/src/directives/xxhash32.ts).
  *
  * Copyright (c) 2019 Jason Dent
  * https://github.com/Jason3S/xxhash

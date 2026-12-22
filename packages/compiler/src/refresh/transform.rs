@@ -1,4 +1,4 @@
-//! The solid-refresh pass proper. Phases mirror the Babel plugin:
+//! The nova-refresh pass proper. Phases mirror the Babel plugin:
 //!
 //! 1. Pragma scan — the first `@refresh skip` / `@refresh reload` comment
 //!    anywhere in the file wins (skip bails entirely; reload emits a decline
@@ -39,7 +39,7 @@ use super::signature::{CommentInfo, Printer};
 
 const SPAN: Span = Span::new(0, 0);
 
-/// The runtime modes `solid-js/refresh` knows (`RuntimeType`): Vite's
+/// The runtime modes `nova-js/refresh` knows (`RuntimeType`): Vite's
 /// `import.meta.hot`, and the `module.hot` / `import.meta.webpackHot`
 /// shape every other bundler exposes (`standard`). The emitted string is
 /// what the runtime's `$$refresh`/`$$decline` switch on.
@@ -75,11 +75,11 @@ enum CalleeType {
 /// Import registrations the plugin recognizes, per source module.
 fn definitions_for_source(source: &str) -> &'static [(&'static str, CalleeType)] {
     match source {
-        "@solidjs/web" => &[
+        "@novajs/web" => &[
             ("render", CalleeType::Render),
             ("hydrate", CalleeType::Render),
         ],
-        "solid-js" | "solid-js/web" => &[("createContext", CalleeType::Context)],
+        "nova-js" | "nova-js/web" => &[("createContext", CalleeType::Context)],
         _ => &[],
     }
 }

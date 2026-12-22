@@ -1,4 +1,4 @@
-import { createContext, createSignal } from 'solid-js';
+import { createContext, createSignal } from 'nova-js';
 
 export const ThemeContext = createContext({ theme: 'light' });
 const InternalContext = createContext();

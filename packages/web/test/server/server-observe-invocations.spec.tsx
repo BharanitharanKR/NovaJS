@@ -16,22 +16,22 @@
  *    entirely — the channel is an observe/dev-tier feature.
  *
  * Like the other server-function specs these run against the built bundles.
- * The `@solidjs/web/server-functions/server` alias is the PROD artifact, so
+ * The `@novajs/web/server-functions/server` alias is the PROD artifact, so
  * the observing runtime is loaded from server-functions/dist/server.observe.js
- * directly (its `solid-js` import resolves to the same `OBSERVE` this file
+ * directly (its `nova-js` import resolves to the same `OBSERVE` this file
  * imports — one object, which is the point of the design). Requires a
  * prior `pnpm build`.
  */
 import { AsyncLocalStorage } from "node:async_hooks";
 import { readFileSync } from "node:fs";
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest";
-import { OBSERVE } from "solid-js";
-import { createRequestEvent, type InvocationEvent, type InvocationLive } from "@solidjs/web";
-import * as prodRuntime from "@solidjs/web/server-functions/server";
+import { OBSERVE } from "nova-js";
+import { createRequestEvent, type InvocationEvent, type InvocationLive } from "@novajs/web";
+import * as prodRuntime from "@novajs/web/server-functions/server";
 
 type Runtime = typeof prodRuntime;
 
-const RequestContext = Symbol.for("solid.RequestContext");
+const RequestContext = Symbol.for("nova.RequestContext");
 
 let observed: Runtime;
 const unsubscribes: Array<() => void> = [];
@@ -91,12 +91,12 @@ const sleep = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
 describe("the install point", () => {
   it("is the core's records channel, one object shared across bundles", () => {
     expect(OBSERVE).toBeDefined();
-    // Source (`@solidjs/web` alias), the prod artifact and the observe
+    // Source (`@novajs/web` alias), the prod artifact and the observe
     // artifact have all loaded by now; the channel is one object, the one
     // registered on globalThis — which is how the observe artifact's
     // emitter reaches it without importing the framework.
     expect(typeof channel().subscribe).toBe("function");
-    expect((globalThis as any)[Symbol.for("@solidjs/signals/observe/records")]).toBe(channel());
+    expect((globalThis as any)[Symbol.for("@novajs/signals/observe/records")]).toBe(channel());
     // The server surface as shipped: the trace-provider slot only (see
     // trace.ts / server-trace.spec.tsx). A new member joins here.
     expect(Object.keys(OBSERVE!.server)).toEqual(["trace"]);
@@ -333,7 +333,7 @@ describe("tiers", () => {
     // So the mark rides the observe/dev artifacts of the entries that emit —
     // server-functions (invocations) and frames (frame streams; see
     // server-frame-records.spec.tsx) — and no prod artifact anywhere.
-    const marker = "@solidjs/signals/observe/records";
+    const marker = "@novajs/signals/observe/records";
     const has = (file: string) => readFileSync(file, "utf8").includes(marker);
     for (const entry of ["dist", "server-functions/dist", "frames/dist"]) {
       expect(has(`${entry}/server.js`), `${entry}/server.js`).toBe(false);

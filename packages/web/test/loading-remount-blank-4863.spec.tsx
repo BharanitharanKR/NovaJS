@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 // #4863: a page remounted while an action that writes its source is out.
@@ -20,8 +20,8 @@ import {
   createSignal,
   createOptimistic,
   flush
-} from "solid-js";
-import { render } from "@solidjs/web";
+} from "nova-js";
+import { render } from "@novajs/web";
 
 const tick = async () => {
   for (let i = 0; i < 4; i++) {

@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  */
 /**
  * #3815 — a retry pass re-creates a component under the same owner ids while
@@ -9,7 +9,7 @@
  * promise in microtasks forever and no timer ever fires again.
  */
 import { describe, expect, test } from "vitest";
-import { renderToStream } from "@solidjs/web";
+import { renderToStream } from "@novajs/web";
 import {
   createComponent as h,
   createContext,
@@ -18,7 +18,7 @@ import {
   lazy,
   Loading,
   Show
-} from "solid-js";
+} from "nova-js";
 
 const delay = <T,>(value: T, ms: number) => new Promise<T>(r => setTimeout(() => r(value), ms));
 

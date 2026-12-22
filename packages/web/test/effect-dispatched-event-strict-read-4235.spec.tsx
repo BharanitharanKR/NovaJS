@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  *
  * #4235: a DOM call that dispatches events synchronously (`el.focus()`,
@@ -9,8 +9,8 @@
  * STRICT_READ_UNTRACKED — the same as a user-initiated event.
  */
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
-import { render } from "@solidjs/web";
-import { createEffect, createMemo, createRoot, createSignal, createStore, flush } from "solid-js";
+import { render } from "@novajs/web";
+import { createEffect, createMemo, createRoot, createSignal, createStore, flush } from "nova-js";
 
 let warn: ReturnType<typeof vi.spyOn>;
 beforeEach(() => {

@@ -1,5 +1,5 @@
-import { registerElementClaim } from "@solidjs/web";
-import { getOwner, onCleanup } from "solid-js";
+import { registerElementClaim } from "@novajs/web";
+import { getOwner, onCleanup } from "nova-js";
 import { setLinkPreloader } from "./data/events.js";
 import { preloadRoute } from "./preloadRoute.js";
 import type { LinkPreload, LinkPreloadContext } from "./types.js";

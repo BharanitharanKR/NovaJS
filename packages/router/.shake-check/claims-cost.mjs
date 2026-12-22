@@ -13,7 +13,7 @@ import { gzipSync } from "node:zlib";
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, "..");
 
-const SHIMMED = ["@solidjs/web", "@solidjs/web/server-functions"];
+const SHIMMED = ["@novajs/web", "@novajs/web/server-functions"];
 const EXT = "\0ext:";
 const webShim = {
   name: "web-shim",
@@ -45,7 +45,7 @@ async function measure(stub) {
   );
   const bundle = await rollup({
     input: virtual,
-    external: id => id === "solid-js" || id.startsWith("solid-js/"),
+    external: id => id === "nova-js" || id.startsWith("nova-js/"),
     treeshake: { moduleSideEffects: "no-external" },
     plugins: [
       ...(stub ? [claimsStub] : []),
@@ -55,7 +55,7 @@ async function measure(stub) {
         cwd: root,
         extensions: [".js", ".ts", ".tsx"],
         babelHelpers: "bundled",
-        presets: ["solid", "@babel/preset-typescript"],
+        presets: ["nova", "@babel/preset-typescript"],
         exclude: ["node_modules/**"]
       })
     ],

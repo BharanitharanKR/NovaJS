@@ -5,8 +5,8 @@
 // nothing: the store's record carried a copy of the memo's answer, and the
 // client decoded two objects. The clone pass is copy-on-write now.
 import { describe, expect, test } from "vitest";
-import { createMemo, createStore, Loading } from "solid-js";
-import { renderToStream } from "@solidjs/web";
+import { createMemo, createStore, Loading } from "nova-js";
+import { renderToStream } from "@novajs/web";
 import { createContext, runInContext } from "node:vm";
 
 async function decode(cyclic: boolean) {

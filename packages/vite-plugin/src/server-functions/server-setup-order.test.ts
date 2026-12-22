@@ -6,7 +6,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createServer } from 'vite';
 import { afterAll, beforeAll, expect, it } from 'vitest';
-import solidPlugin from '../index.js';
+import novaPlugin from '../index.js';
 
 declare global {
   // eslint-disable-next-line no-var
@@ -16,7 +16,7 @@ declare global {
 let root: string;
 
 beforeAll(async () => {
-  root = await mkdtemp(path.join(tmpdir(), 'solid-vite-plugin-server-setup-order-'));
+  root = await mkdtemp(path.join(tmpdir(), 'nova-vite-plugin-server-setup-order-'));
   await symlink(
     fileURLToPath(new URL('../../node_modules', import.meta.url)),
     path.join(root, 'node_modules'),
@@ -57,7 +57,7 @@ it('loads the server setup module before the function module on a first server-f
     server: { middlewareMode: true, hmr: false, watch: null },
     optimizeDeps: { noDiscovery: true, include: [] },
     plugins: [
-      solidPlugin({
+      novaPlugin({
         start: { serverSetup: './src/server-setup.ts' },
         ssr: true,
         serverFunctions: true,

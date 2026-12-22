@@ -14,7 +14,7 @@ import { COMPOSED_BODY_FRAMING } from "./constants.js";
 // Identity must survive duplicated module instances (e.g. the core entry
 // and the server-functions entry bundled separately both carrying a copy),
 // so the envelope is detected by a registered-symbol brand, not instanceof.
-const ENVELOPE = Symbol.for("solid.ResponseEnvelope");
+const ENVELOPE = Symbol.for("nova.ResponseEnvelope");
 
 /**
  * Envelope pairing HTTP metadata with a value. Produced by `respond()` and
@@ -24,7 +24,7 @@ const ENVELOPE = Symbol.for("solid.ResponseEnvelope");
  * while client-only integrations read `value` directly — no reparse.
  *
  * The envelope IS a `Response` — the given response's body, status and
- * headers — so a consumer that knows nothing of Solid (a filesystem
+ * headers — so a consumer that knows nothing of Nova (a filesystem
  * router's API dispatch, any fetch-style handler) answers with it as-is.
  * `response` is the envelope itself, or `undefined` when constructed
  * without one.
@@ -78,7 +78,7 @@ export function isResponseEnvelope(value: unknown): value is ResponseEnvelope {
 // by every object in the language, so without the brand the type would be
 // decorative and `redirect(someObject)` would silently put
 // "[object Object]" in a Location header.
-export const HREF: unique symbol = Symbol.for("solid.Href") as any;
+export const HREF: unique symbol = Symbol.for("nova.Href") as any;
 
 export interface Href {
   /**
@@ -102,7 +102,7 @@ export function isHref(value: unknown): value is Href {
   );
 }
 
-export const SAFE_ERROR: unique symbol = Symbol.for("solid.SafeError") as any;
+export const SAFE_ERROR: unique symbol = Symbol.for("nova.SafeError") as any;
 
 /**
  * Marks `error` as safe to serialize to the client verbatim, opting it out
@@ -152,7 +152,7 @@ export interface ResponseHelperInit extends ResponseInit {
   /**
    * The cache keys the mutation invalidated, sent as the `X-Revalidate`
    * header for the client's integrations to apply. Three declarations, three
-   * scopes: omitted sends no header — the host's default (Solid Router
+   * scopes: omitted sends no header — the host's default (Nova Router
    * revalidates everything after any mutation, form action or direct call;
    * a router without that convention reloads only what it owns); an empty
    * list (or `""`) sends `,`, a header naming no key — nothing, explicitly; `REVALIDATE_ALL` (`"*"`) — every entry,
@@ -243,7 +243,7 @@ export function redirect<T = never>(
 ): T {
   if (typeof url !== "string" && !isHref(url)) {
     throw new TypeError(
-      "redirect() expects a string URL or an Href-branded value (Symbol.for('solid.Href'))."
+      "redirect() expects a string URL or an Href-branded value (Symbol.for('nova.Href'))."
     );
   }
   const { responseInit, headers } = initWithRevalidate(init);

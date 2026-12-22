@@ -1,22 +1,22 @@
-# Solid Universal
+# Nova Universal
 
-> **Solid 2.0.** In 1.x this was the `solid-js/universal` subpath; in 2.0 it's a separate `@solidjs/universal` package. The `createRenderer` returned `render` now schedules the top-level mount through the effect queue and drains it with a tail `flush()`, matching `@solidjs/web`'s deferred-mount semantics so uncaught top-level async holds the initial commit on the active transition and attaches atomically once it settles.
+> **Nova 2.0.** In 1.x this was the `nova-js/universal` subpath; in 2.0 it's a separate `@novajs/universal` package. The `createRenderer` returned `render` now schedules the top-level mount through the effect queue and drains it with a tail `flush()`, matching `@novajs/web`'s deferred-mount semantics so uncaught top-level async holds the initial commit on the active transition and attaches atomically once it settles.
 
-This contains the means to create the runtime for a custom renderer for Solid. This can enable using Solid to render to different platforms like native mobile and desktop, canvas or WebGL, or even the terminal. It relies on custom compilation from `@solidjs/babel-plugin` (or `@solidjs/compiler`) and exporting the result of `createRenderer` at a referenceable location.
+This contains the means to create the runtime for a custom renderer for Nova. This can enable using Nova to render to different platforms like native mobile and desktop, canvas or WebGL, or even the terminal. It relies on custom compilation from `@novajs/babel-plugin` (or `@novajs/compiler`) and exporting the result of `createRenderer` at a referenceable location.
 
 ## Example
 
 ### Babel
 
-To use a custom renderer available in the (fictional) `solid-custom-dom` package you'd configure your babelrc as:
+To use a custom renderer available in the (fictional) `nova-custom-dom` package you'd configure your babelrc as:
 
 ```json
 {
   "plugins": [
     [
-      "@solidjs/babel-plugin",
+      "@novajs/babel-plugin",
       {
-        "moduleName": "solid-custom-dom",
+        "moduleName": "nova-custom-dom",
         "generate": "universal"
       }
     ]
@@ -26,17 +26,17 @@ To use a custom renderer available in the (fictional) `solid-custom-dom` package
 
 ### Vite
 
-To use a custom renderer available in the (fictional) `solid-custom-dom` package you'd configure your vite config as:
+To use a custom renderer available in the (fictional) `nova-custom-dom` package you'd configure your vite config as:
 
 ```js
 import { defineConfig } from "vite";
-import solidPlugin from "@solidjs/vite-plugin";
+import novaPlugin from "@novajs/vite-plugin";
 
 export default defineConfig({
   plugins: [
-    solidPlugin({
-      solid: {
-        moduleName: "solid-custom-dom",
+    novaPlugin({
+      nova: {
+        moduleName: "nova-custom-dom",
         generate: "universal"
       }
     })
@@ -44,11 +44,11 @@ export default defineConfig({
 });
 ```
 
-To create a custom renderer you must implement certain methods and export (as named exports) the results. You may also want to forward `solid-js` control flow to allow them to be auto imported as well.
+To create a custom renderer you must implement certain methods and export (as named exports) the results. You may also want to forward `nova-js` control flow to allow them to be auto imported as well.
 
 ```js
 // example custom dom renderer
-import { createRenderer } from "@solidjs/universal";
+import { createRenderer } from "@novajs/universal";
 
 const PROPERTIES = new Set(["className", "textContent"]);
 
@@ -102,14 +102,14 @@ export const {
   }
 });
 
-// Forward Solid control flow
-export { For, Repeat, Show, Switch, Match, Errored, Loading, Reveal } from "solid-js";
+// Forward Nova control flow
+export { For, Repeat, Show, Switch, Match, Errored, Loading, Reveal } from "nova-js";
 ```
 
 Then to consume:
 
 ```js
-import { render } from "solid-custom-dom";
+import { render } from "nova-custom-dom";
 
 function App() {
   // the skies the limits
@@ -120,27 +120,27 @@ render(() => <App />, mountNode);
 
 ## TypeScript JSX
 
-`solid-js` does not own renderer JSX types. A custom renderer package should provide its own `jsx-runtime` and `jsx-dev-runtime` type entries, then applications should point `jsxImportSource` at the renderer package:
+`nova-js` does not own renderer JSX types. A custom renderer package should provide its own `jsx-runtime` and `jsx-dev-runtime` type entries, then applications should point `jsxImportSource` at the renderer package:
 
 ```json
 {
   "compilerOptions": {
     "jsx": "preserve",
-    "jsxImportSource": "solid-custom-dom"
+    "jsxImportSource": "nova-custom-dom"
   }
 }
 ```
 
-The renderer's JSX namespace should describe its own renderable node values and intrinsic elements. A minimal `solid-custom-dom/jsx-runtime.d.ts` looks like:
+The renderer's JSX namespace should describe its own renderable node values and intrinsic elements. A minimal `nova-custom-dom/jsx-runtime.d.ts` looks like:
 
 ```ts
-import type { Element as SolidElement } from "solid-js";
+import type { Element as NovaElement } from "nova-js";
 
 // Replace this with the renderer's concrete node type.
 type RendererNode = { readonly type: string };
 
 export namespace JSX {
-  type Element = SolidElement | RendererNode | ArrayElement;
+  type Element = NovaElement | RendererNode | ArrayElement;
   interface ArrayElement extends Array<Element> {}
 
   interface ElementChildrenAttribute {
@@ -171,15 +171,15 @@ The package should expose those files from `package.json`:
 }
 ```
 
-If mixing multiple JSX implementations in the same project, use per-file pragmas such as `/** @jsxImportSource solid-custom-dom */`.
+If mixing multiple JSX implementations in the same project, use per-file pragmas such as `/** @jsxImportSource nova-custom-dom */`.
 
-Renderer packages can generate a JSX namespace from `@solidjs/web`'s `jsx-h.d.ts` source with `packages/web/scripts/jsx-sync.mjs`:
+Renderer packages can generate a JSX namespace from `@novajs/web`'s `jsx-h.d.ts` source with `packages/web/scripts/jsx-sync.mjs`:
 
 ```sh
 node packages/web/scripts/jsx-sync.mjs \
   --input packages/web/jsx/jsx-h.d.ts \
   --output ./types/jsx-runtime.d.ts \
   --compile \
-  --element "SolidElement | RendererNode | ArrayElement" \
-  --import 'import type { Element as SolidElement } from "solid-js";'
+  --element "NovaElement | RendererNode | ArrayElement" \
+  --import 'import type { Element as NovaElement } from "nova-js";'
 ```

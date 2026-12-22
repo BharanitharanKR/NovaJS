@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 import { expect, test } from "vitest";
@@ -16,7 +16,7 @@ import {
   flush,
   isPending,
   latest
-} from "solid-js";
+} from "nova-js";
 import { render } from "../src/index.js";
 
 const wait = (ms: number) => new Promise<void>(r => setTimeout(r, ms));

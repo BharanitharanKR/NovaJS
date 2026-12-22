@@ -1,5 +1,5 @@
 {
-  "name": "@solidjs/compiler-wasm32-wasi",
+  "name": "@novajs/compiler-wasm32-wasi",
   "version": "2.0.5",
   "main": "compiler.wasi.cjs",
   "files": [
@@ -9,21 +9,25 @@
     "wasi-worker.mjs",
     "wasi-worker-browser.mjs"
   ],
-  "description": "Solid native Oxc JSX compiler (wasm32-wasi)",
-  "author": "Ryan Carniato",
+  "description": "Nova native Oxc JSX compiler (wasm32-wasi)",
+  "author": "NovaJS contributors",
   "license": "MIT",
   "engines": {
     "node": ">=14.0.0"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/solidjs/solid.git",
-    "directory": "packages/compiler"
+    "url": "git+https://github.com/BharanitharanKR/NovaJS.git",
+    "directory": "packages/compiler/npm/wasm32-wasi"
   },
   "browser": "compiler.wasi-browser.js",
   "dependencies": {
     "@napi-rs/wasm-runtime": "^1.1.6",
     "@emnapi/core": "1.11.3",
     "@emnapi/runtime": "1.11.3"
-  }
+  },
+  "contributors": [
+    "Ryan Carniato",
+    "SolidJS contributors"
+  ]
 }

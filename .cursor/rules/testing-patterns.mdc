@@ -1,5 +1,5 @@
 ---
-description: Test conventions and patterns for the SolidJS monorepo
+description: Test conventions and patterns for the NovaJS monorepo
 globs: packages/*/test/**
 alwaysApply: false
 ---
@@ -10,11 +10,11 @@ alwaysApply: false
 
 Vitest with globals enabled — `describe`, `test`, `expect`, `vi` are available without imports. Environment is `jsdom` (set per-file via `/** @vitest-environment jsdom */` directive or in config).
 
-JSX files use the `@jsxImportSource solid-js` directive.
+JSX files use the `@jsxImportSource nova-js` directive.
 
 ## Flush After Writes
 
-Updates are batched via `@solidjs/signals`. Signal writes do NOT take effect until `flush()`:
+Updates are batched via `@novajs/signals`. Signal writes do NOT take effect until `flush()`:
 
 ```typescript
 const [count, setCount] = createSignal(0);
@@ -89,7 +89,7 @@ test("dispose", () => disposer());
 
 ## Test File Organization
 
-- `packages/solid/test/` — reactive primitives (signals, effects, memos, context, owner)
+- `packages/nova/test/` — reactive primitives (signals, effects, memos, context, owner)
 - `packages/web/test/` — DOM rendering, flow controls, Portal, Dynamic
 - `packages/test-integration/` — integration tests against external repos
 - Type tests in `.type-tests.ts` files using `@ts-expect-error` for negative cases
@@ -98,13 +98,13 @@ test("dispose", () => disposer());
 
 ```typescript
 // Reactive primitives
-import { createSignal, createMemo, createEffect, createRoot, flush } from "solid-js";
+import { createSignal, createMemo, createEffect, createRoot, flush } from "nova-js";
 
 // DOM utilities
-import { render, insert, clearDelegatedEvents } from "@solidjs/web";
+import { render, insert, clearDelegatedEvents } from "@novajs/web";
 
 // Flow controls
-import { For, Show, Switch, Match } from "solid-js";
+import { For, Show, Switch, Match } from "nova-js";
 ```
 
 ## Commands

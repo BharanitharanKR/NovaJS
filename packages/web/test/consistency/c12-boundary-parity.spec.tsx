@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  *
  * C12 — boundary parity at claim.
@@ -10,7 +10,7 @@
  * rejected one — and changes only when the document (or a stream)
  * delivers."
  *
- * Mechanism meant to carry it: solid/src/client/hydration.ts
+ * Mechanism meant to carry it: nova/src/client/hydration.ts
  * `hydratedCreateLoadingBoundary` (`_fr` states), `fragmentPolicy` (held
  * swaps) with its ownership-by-rendering term (`_$HY.fa`, installed by
  * frames/src/client.ts `installRevealHook`: a server-produced `pl-*`
@@ -24,7 +24,7 @@
  * placeholder/fallback/`_fr` triple and the ledger are the whole mechanism.
  */
 import { afterEach, describe, expect, test, vi } from "vitest";
-import { hydrate } from "@solidjs/web";
+import { hydrate } from "@novajs/web";
 import {
   bootPage,
   fillHtml,

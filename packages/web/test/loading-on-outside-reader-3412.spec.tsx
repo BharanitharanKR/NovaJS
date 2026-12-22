@@ -1,9 +1,9 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 import { describe, expect, test, beforeEach, afterEach, vi } from "vitest";
-import { createSignal, createMemo, Loading, flush } from "solid-js";
+import { createSignal, createMemo, Loading, flush } from "nova-js";
 import { render } from "../src/index.js";
 
 beforeEach(() => vi.useFakeTimers());

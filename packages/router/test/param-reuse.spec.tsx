@@ -1,5 +1,5 @@
-import { flush, onCleanup } from "solid-js";
-import { render } from "@solidjs/web";
+import { flush, onCleanup } from "nova-js";
+import { render } from "@novajs/web";
 import { describe, expect, it } from "vitest";
 import { createRouter, useNavigate, useParams } from "../src/index.js";
 import { memoryHistory } from "../src/index.js";

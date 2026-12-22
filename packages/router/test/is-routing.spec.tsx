@@ -1,9 +1,9 @@
-import { render } from "@solidjs/web";
+import { render } from "@novajs/web";
 import { vi } from "vitest";
 import { createRouter, useIsRouting } from "../src/index.js";
 import type { RouteDefinition } from "../src/types.js";
 
-// Every write is a transition in Solid 2, so isRouting must report native
+// Every write is a transition in Nova 2, so isRouting must report native
 // history traversals (popstate), not just programmatic navigation.
 describe("isRouting on native traversals", () => {
   test("flips during a popstate navigation that parks on a lazy subtree", async () => {

@@ -12,7 +12,7 @@ export interface Stats {
   cpu: number | undefined;
 }
 
-const VIEWERS = Symbol.for("solid.dbmon.viewers");
+const VIEWERS = Symbol.for("nova.dbmon.viewers");
 
 function viewers(): number | undefined {
   return (globalThis as any)[VIEWERS];

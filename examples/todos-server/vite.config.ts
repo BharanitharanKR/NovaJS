@@ -1,6 +1,6 @@
 import { fileURLToPath } from "node:url";
 import { defineConfig } from "vite";
-import solid from "@solidjs/vite-plugin";
+import nova from "@novajs/vite-plugin";
 
 // The same setup as ../notes: `serverFunctions.components` streams a
 // server component's markup over the server-function endpoint, and
@@ -13,7 +13,7 @@ export default defineConfig({
   },
   server: { port: 3010 },
   plugins: [
-    solid({
+    nova({
       // Every control is a form that works without JavaScript, so the page
       // has to arrive whole: `async` waits for the list instead of streaming
       // it in behind a fallback that only a script can swap out.

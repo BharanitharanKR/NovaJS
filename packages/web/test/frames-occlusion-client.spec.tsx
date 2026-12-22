@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 // Case 3, client half: a document arrives with an OCCLUDED region — content
@@ -9,7 +9,7 @@
 // the adopting frame, so the first slot sync claims WITH real args and the
 // wrapper mounts the body from the frame store on expand — zero network.
 import { afterEach, beforeAll, describe, expect, test, vi } from "vitest";
-import { createRoot, createSignal, flush, Loading } from "solid-js";
+import { createRoot, createSignal, flush, Loading } from "nova-js";
 import { dynamic } from "../src/index.js";
 import { installServerComponents, createFrameHost } from "../frames/src/client.js";
 import { prepareTier } from "../frames/src/frame-client.js";
@@ -18,7 +18,7 @@ import { createServerReference } from "../server-functions/src/client.js";
 
 const settle = () => new Promise(r => setTimeout(r));
 
-// Occluded regions are the REGIONS TIER's (`@solidjs/web/frames/regions`,
+// Occluded regions are the REGIONS TIER's (`@novajs/web/frames/regions`,
 // loaded through `prepareTier("regions")` at the first record naming one;
 // the document pages here announce nothing). Warmed, so these cells pin the
 // occlusion records with the tier resident; the load itself — the hold,
@@ -47,11 +47,11 @@ describe("occlusion records at adoption", () => {
     // The SSR'd document: boundary with a collapsed wrapper whose body was
     // never rendered (occluded), plus the records the producer flipped.
     document.body.innerHTML =
-      '<div id="app"><solid-frame data-fid="occ/thread" style="display:contents">' +
+      '<div id="app"><nova-frame data-fid="occ/thread" style="display:contents">' +
       "<article><!--slot:comment#c1:start-->" +
       '<div class="comment collapsed"><button>[+]</button></div>' +
       "<!--slot:comment#c1:end--></article>" +
-      "</solid-frame></div>";
+      "</nova-frame></div>";
     (window as any)._$HY = {
       r: {
         "sc:slot:occ/thread:comment#c1": {

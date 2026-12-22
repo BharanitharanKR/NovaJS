@@ -3,12 +3,12 @@
 // exists, so a server function called straight from an event handler still
 // gets its revalidation and redirect applied. `singleFlight: false` never
 // subscribes, and unmounting unsubscribes.
-import { render } from "@solidjs/web";
+import { render } from "@novajs/web";
 import { vi } from "vitest";
 
 const subscriptions = vi.hoisted(() => ({ active: 0, total: 0 }));
-vi.mock("@solidjs/web/server-functions", async importOriginal => ({
-  ...(await importOriginal<typeof import("@solidjs/web/server-functions")>()),
+vi.mock("@novajs/web/server-functions", async importOriginal => ({
+  ...(await importOriginal<typeof import("@novajs/web/server-functions")>()),
   subscribeFlightData: () => {
     subscriptions.active++;
     subscriptions.total++;

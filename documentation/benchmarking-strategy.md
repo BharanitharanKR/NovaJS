@@ -1,13 +1,13 @@
 # Benchmarking Strategy
 
-Master plan for Solid 2 performance work. The running journal of probes,
+Master plan for Nova 2 performance work. The running journal of probes,
 findings, and reverted experiments lives in
 [`performance-experiments.md`](./performance-experiments.md).
 
 ## Goal
 
 Build a fast AI-assisted performance workflow that starts narrow, uses
-the existing external Solid benchmarks as the source of truth, and
+the existing external Nova benchmarks as the source of truth, and
 promotes a hypothesis into an in-repo micro bench only when the AI
 loop on the external suite gets too slow to iterate.
 
@@ -17,7 +17,7 @@ loop on the external suite gets too slow to iterate.
   CI-runnable, AI-friendly. Cover signals graph work, stores, list
   reconciliation, JSX/runtime helpers, hydration-adjacent setup, and any
   hot path where headless Chromium round-trips are too slow to iterate.
-- **Tier 2 — external Solid benchmarks.** [`js-framework-benchmark`][jfb]
+- **Tier 2 — external Nova benchmarks.** [`js-framework-benchmark`][jfb]
   (DOM lane), [`js-reactivity-benchmark`][jsrb] (Node lane), UIBench /
   Sierpinski-style demos. Authoritative for absolute numbers and
   cross-framework comparison. Slower loop, used as validation.
@@ -83,13 +83,13 @@ flowchart TD
 
 ### Tier 1 today
 
-Reactivity lane — `pnpm --filter @solidjs/signals bench`:
+Reactivity lane — `pnpm --filter @novajs/signals bench`:
 
 - `packages/signals/tests/core/reactivity.bench.ts` — graph
   creation/update microbenches.
 - `packages/signals/tests/store/utilities.bench.ts` — store helpers.
 - `packages/signals/tests/store/listened-paths.bench.ts` —
-  Solid 2.0's unique listened-paths store optimization
+  Nova 2.0's unique listened-paths store optimization
   (`applyState` walks `Object.keys(nodes)` instead of the full tree
   unless `$TRACK` is subscribed). Three subscription shapes against
   a deeply-nested tree (~12k leaves, 4–6 levels):
@@ -103,11 +103,11 @@ Reactivity lane — `pnpm --filter @solidjs/signals bench`:
     listened-paths optimization; if anyone regresses `applyState` to
     always walk the full tree, that ratio collapses.
 - `packages/signals/tests/store/reconcile-tree.bench.ts` — the
-  UIBench lane. UIBench drives Solid entirely through `store` +
+  UIBench lane. UIBench drives Nova entirely through `store` +
   `reconcile()`: each frame hands the framework a fresh _immutable_
-  state tree that Solid reconciles into a `createStore`, so UIBench's
-  hot path for Solid is `store/reconcile.ts` (keyed map/LIS reorder,
-  node reuse, `applyState` walk) — **not** `mapArray`/`@solidjs/web`
+  state tree that Nova reconciles into a `createStore`, so UIBench's
+  hot path for Nova is `store/reconcile.ts` (keyed map/LIS reorder,
+  node reuse, `applyState` walk) — **not** `mapArray`/`@novajs/web`
   (that is the JFB/DOM lane; see `reconcile-permute.bench.tsx`). This
   bench mirrors UIBench's `tree` scenario: a nested tree of keyed
   `{ id, children }` nodes (root + 10 + 100 + 1000 = 1111) reconciled
@@ -124,7 +124,7 @@ Used during the 2026-04 → 2026-05 session for the missing-key store
 fast path, scheduler micro paths, and listened-paths regression gating.
 Working as intended for the signals lane.
 
-DOM lane — `pnpm --filter @solidjs/web bench`:
+DOM lane — `pnpm --filter @novajs/web bench`:
 
 - `packages/web/test/mount-clear-cycle.bench.tsx` — 1k-row `<For>`
   mounted then cleared every iteration. Vitest's reported mean is the
@@ -174,11 +174,11 @@ already enough to detect the deltas this session's optimizations
 moved on Tier 2 (`02_replace1k` ±0.5ms, `03_update10th1k_x16`
 ±0.3ms — both inside our σ band).
 
-SSR lane — `pnpm --filter @solidjs/web bench:server`:
+SSR lane — `pnpm --filter @novajs/web bench:server`:
 
 - `packages/web/test/server/color-picker.bench.tsx` —
   structurally mirrors Tier-2 `isomorphic-ui-benchmarks/color-picker`
-  solid-next entry: a small nested tree with a per-row component
+  nova-next entry: a small nested tree with a per-row component
   rendered under `<For>`, plus a single conditional class expression
   and an outer signal-derived text accessor. Captures: mapArray
   row-owner pool churn, deferred-closure walk in `tryResolveString`,
@@ -186,7 +186,7 @@ SSR lane — `pnpm --filter @solidjs/web bench:server`:
   ternary wrap.
 - `packages/web/test/server/search-results.bench.tsx` —
   structurally mirrors Tier-2
-  `isomorphic-ui-benchmarks/search-results` solid-next entry: a flat
+  `isomorphic-ui-benchmarks/search-results` nova-next entry: a flat
   list of 50 `<Item>` components, each with multiple dynamic JSX
   expressions and a `_$memo()`-wrapped conditional ternary. This is
   the bench where the residual gap to Solid 1.x lives — Solid 1.x
@@ -232,9 +232,9 @@ for Tier 1:
 - DBMon / Sierpinski / per-app demos for paint/layout-sensitive
   scenarios — used ad hoc.
 - `yak-bench` (`ryansolid/yak-bench`) for props composition and SSR
-  element shapes: a CSS-in-JS library's runtime built against Solid
+  element shapes: a CSS-in-JS library's runtime built against Nova
   primitives vs its hand-rolled versions vs React, SSR and Chromium
-  hydrate/mount, with `SOLID_DIR` A/Bs of a local checkout. Instruments
+  hydrate/mount, with `NOVA_DIR` A/Bs of a local checkout. Instruments
   and rulings in the
   [Props Composition Lane](./performance-experiments.md#props-composition-lane-2026-09-12--2026-09-30-the-yak-tracker).
 
@@ -247,11 +247,11 @@ needs isolation._ The Tier-1 candidates listed below are sketches,
 not commitments — promote them only if the Tier-2 work demands it.
 
 1. **Diff / reconcile.** **Tier-2 anchor:** UIBench (existing).
-   Run UIBench against `solid-next` to baseline diff/reconcile cost
-   and identify the hot operations. Note UIBench drives Solid through
+   Run UIBench against `nova-next` to baseline diff/reconcile cost
+   and identify the hot operations. Note UIBench drives Nova through
    `store` + `reconcile()` (fresh immutable tree reconciled per frame),
    so its hot path is `store/reconcile.ts`, not `mapArray`/
-   `@solidjs/web`. _Tier-1 covered:_
+   `@novajs/web`. _Tier-1 covered:_
    `store/reconcile-tree.bench.ts` (store lane) is the UIBench analog —
    a keyed nested `{ id, children }` tree reconciled per frame with
    `reverse`/`shuffle` permutations, exercising `store/reconcile.ts`'s
@@ -271,9 +271,9 @@ not commitments — promote them only if the Tier-2 work demands it.
    `../isomorphic-ui-benchmarks`). Two suites — `color-picker` and
    `search-results` — driving `renderToString` via Benchmark.js with
    100-cycle warmup and `--expose-gc`. The repo runs Solid 1.x and
-   `solid-next` (2.0) side-by-side via parallel `solid/` and
-   `solid-next/` entries with `file:` workspace dependencies for
-   `@solidjs/web` / `@solidjs/babel-plugin`, so every SSR run gives us
+   `nova-next` (2.0) side-by-side via parallel `nova/` and
+   `nova-next/` entries with `file:` workspace dependencies for
+   `@novajs/web` / `@novajs/babel-plugin`, so every SSR run gives us
    the 1.x→2.0 delta on `renderToString` plus React/Inferno
    competitors.
 
@@ -281,7 +281,7 @@ not commitments — promote them only if the Tier-2 work demands it.
    covers both shapes (`color-picker.bench.tsx`,
    `search-results.bench.tsx`) under node + SSR-mode JSX compile
    via `vite.config.server-bench.mjs`. Run with
-   `pnpm --filter @solidjs/web bench:server`. Promoted in the
+   `pnpm --filter @novajs/web bench:server`. Promoted in the
    2026-05-08 session because the Tier-2 iteration loop on
    `search-results` (rebuild bundle → run benchmark.js → wait for
    warmup + 100 cycles ≈ 25–30s per probe) was too slow for the
@@ -295,14 +295,14 @@ not commitments — promote them only if the Tier-2 work demands it.
    hydration benchmark to anchor against today. So this lane
    inverts the doctrine: there is no Tier-2 baseline to start from,
    only a Tier-1 bench (SSR → captured HTML → boot jsdom →
-   `hydrate()`) that measures _Solid-internal deltas_ — probe vs
-   baseline on the same machine, same Solid version. It is **not**
+   `hydrate()`) that measures _Nova-internal deltas_ — probe vs
+   baseline on the same machine, same Nova version. It is **not**
    evidence that hydration is fast in absolute terms. The "Tier-1
    win that vanishes on Tier 2 is not a win" guardrail is
    explicitly carved out for this lane (see Guardrails).
 
    If the hydration lane becomes a perf focus, the right answer is
-   to build our own Tier-2 anchor first — a small fixed Solid app
+   to build our own Tier-2 anchor first — a small fixed Nova app
    hydrated in real Chromium via Playwright / CDP, mirroring how we
    run JFB — and rerun the loop in the standard order. That uplift
    is intentionally deferred until perf focus actually lands here,
@@ -352,9 +352,9 @@ Some gaps are not optimization targets. From the 2026-05 investigation:
   Model](./performance-experiments.md).
 - `02_replace1k` — the ~`160 µs/iter` cost of the store proxy's lazy
   missing-key tracking on `selected[rowId]` is a benchmark-author
-  choice in JFB's Solid 2 source, not a runtime regression. Remaining
+  choice in JFB's Nova 2 source, not a runtime regression. Remaining
   ~`5.5 ms/iter` is inherent DOM cost (`remove`, `cloneNode`,
-  `insertBefore`), identical between Solid 1 and Solid 2. Not an
+  `insertBefore`), identical between Solid 1 and Nova 2. Not an
   optimization target on the runtime side.
 
 ### Open optimization targets (as of 2026-05)
@@ -373,7 +373,7 @@ Some gaps are not optimization targets. From the 2026-05 investigation:
   on Tier 2 is not a win. _Exception:_ the hydration lane has no
   Tier-2 anchor today and runs Tier-1-only by necessity (see Tier 1
   roadmap → Isomorphic / hydration). For that lane, "useful for
-  Solid-internal deltas" replaces "validated against Tier 2".
+  Nova-internal deltas" replaces "validated against Tier 2".
 - **Pair correctness tests with perf changes.** Any change to async
   boundaries, transitions, tracking, or rendering needs focused
   behavioral coverage before it's trusted. `pnpm test` must pass.
@@ -387,15 +387,15 @@ Some gaps are not optimization targets. From the 2026-05 investigation:
 ## Octane board workflow
 
 The cross-framework source of truth since 2026-08 is Octane's benchmark
-board run from our fork, with Solid linked to a local `next` build. The
+board run from our fork, with Nova linked to a local `next` build. The
 campaign that built this and what it found is the
 [Store / List Delivery Lane](./performance-experiments.md#store--list-delivery-lane-2026-08-16--2026-09-18-the-octane-board)
 in the journal. The mechanics:
 
 **Where.** Fork `ryansolid/octane`, branch `bench/next-linked-nov10`
 (upstream `octanejs/octane` `main` at 0.16.7, `75bcd3590`, plus our ten
-Solid commits — the fixture shape passes, `board-compare.mjs`, the
-`uibench/solid-reconcile` target, the signal-favoring `flush(fn)` adapter,
+Nova commits — the fixture shape passes, `board-compare.mjs`, the
+`uibench/nova-reconcile` target, the signal-favoring `flush(fn)` adapter,
 the streaming-ssr Worker pinning and the profiler tools). Local checkout
 `~/Development/octane-fork`. Upstream pins the published rc and never
 carries our shapes, so **move our commits onto upstream before every
@@ -408,34 +408,34 @@ then `git cherry-pick` our commits oldest first (list them with
 clean. If a pick conflicts in `pnpm-workspace.yaml` / `pnpm-lock.yaml`,
 take upstream's side; the lockfile is regenerated by the install below.
 Push the new branch to the `fork` remote; never the overrides or lockfile. Older branches are kept as they were:
-`bench/next-linked` and `solid-rc8-fixtures-rebase` are the 0.2.13-era
+`bench/next-linked` and `nova-rc8-fixtures-rebase` are the 0.2.13-era
 boards (Sep 9 / Sep 17). A second checkout, `~/Development/octane`, holds
 the pre-September experiment scaffolding and the older results directories.
 
 **Linking `next`.** Keep a worktree of this repo at the `next` commit under
-test (`~/Development/solid-next-bench`; `git worktree add -b
-bench/next-<date> ~/Development/solid-next-bench <sha>` — a worktree cannot
+test (`~/Development/nova-next-bench`; `git worktree add -b
+bench/next-<date> ~/Development/nova-next-bench <sha>` — a worktree cannot
 check out `next` itself while the main checkout is on it, hence the branch),
-`pnpm install --frozen-lockfile`, `pnpm --filter @solidjs/compiler build`
+`pnpm install --frozen-lockfile`, `pnpm --filter @novajs/compiler build`
 (native binary, needs cargo, ~30 s), then
-`pnpm turbo run build --filter=@solidjs/signals --filter=solid-js
---filter=@solidjs/web --filter=@solidjs/babel-plugin` (~25 s).
-In the fork's `pnpm-workspace.yaml` `overrides:` block, point `solid-js`,
-`@solidjs/web`, `@solidjs/signals`, `@solidjs/compiler` and
-`@solidjs/babel-plugin` at `link:../solid-next-bench/packages/<name>`,
+`pnpm turbo run build --filter=@novajs/signals --filter=nova-js
+--filter=@novajs/web --filter=@novajs/babel-plugin` (~25 s).
+In the fork's `pnpm-workspace.yaml` `overrides:` block, point `nova-js`,
+`@novajs/web`, `@novajs/signals`, `@novajs/compiler` and
+`@novajs/babel-plugin` at `link:../nova-next-bench/packages/<name>`,
 then `pnpm install --no-frozen-lockfile` (the fork is on pnpm 12; ~40 s
-with a warm store). `@solidjs/vite-plugin` stays npm (3.0.0-next.49 drives
+with a warm store). `@novajs/vite-plugin` stays npm (3.0.0-next.49 drives
 the compiler built from `next` at rc.15 without complaint) and picks the
 linked compiler up through the override — verify with
-`readlink -f node_modules/.pnpm/@solidjs+vite-plugin*/node_modules/@solidjs/compiler`.
+`readlink -f node_modules/.pnpm/@novajs+vite-plugin*/node_modules/@novajs/compiler`.
 **Keep the override and the lockfile it produces uncommitted**; the
 fixture branch must install from the published rc for anyone else.
 The 2026-10-15 session found the worktree deleted and the overrides
 dangling — the board was unrunnable until it was recreated; check
-`ls ~/Development/solid-next-bench` before trusting the link.
+`ls ~/Development/nova-next-bench` before trusting the link.
 
-**Solid-vs-Solid A/B.** A second worktree at the reference commit
-(`~/Development/solid-sep17-bench` at `dd908fc12`, the Sep 17 board's
+**Nova-vs-Nova A/B.** A second worktree at the reference commit
+(`~/Development/nova-sep17-bench` at `dd908fc12`, the Sep 17 board's
 `next`), built the same way. Flip the five overrides to it, reinstall,
 run the suites into one results dir, flip back, run again into another;
 the runner rebuilds the fixtures itself. Same machine, same Octane, same
@@ -465,7 +465,7 @@ failures were Octane's own targets.
 Then `node benchmarks/board-compare.mjs <dirA> <dirB> [labelA labelB]`
 for the two-sided geomean board (timed ops only). For a single suite,
 `node benchmarks/<suite>/run.mjs <iterations>` with
-`TARGETS='[{"name":"solid","url":"http://localhost:<port>/"}]'` against a
+`TARGETS='[{"name":"nova","url":"http://localhost:<port>/"}]'` against a
 `pnpm --filter <fixture> preview` you started yourself.
 
 **Gotchas, each learned the hard way:**
@@ -475,7 +475,7 @@ for the two-sided geomean board (timed ops only). For a single suite,
   and again when it finishes. The 2026-10-15 board's last two suites ran
   beside a game and a Chrome renderer each holding more than half a core:
   every target's uibench numbers came out 4–5× slower than the quick pass
-  an hour earlier and the Solid/Octane ratio there read 1.90× instead of
+  an hour earlier and the Nova/Octane ratio there read 1.90× instead of
   1.63× — load does not cancel in the ratio. The reference frameworks'
   absolute drift against the previous board (React, Inferno, Svelte,
   Preact; pins unchanged) is the tell: 0.97–1.05 on a clean suite, anything
@@ -490,7 +490,7 @@ for the two-sided geomean board (timed ops only). For a single suite,
   `streaming-ssr/run.mjs` does this by default (`--no-pin` opts out) and
   writes the probe before/after under `scheduling` in the suite JSON: a
   probe over ~1 ms means the run was parked, discard it. Pinned, the shell
-  column is a different board (Solid 3.3× Octane staggered, 2.05×
+  column is a different board (Nova 3.3× Octane staggered, 2.05×
   all-fast; see performance-experiments.md SSR lane §6), so never compare a
   pinned streaming-ssr run against an unpinned one. Pre-spinning the main
   thread for 1 ms does not help; attaching a sampling profiler does, which
@@ -514,7 +514,7 @@ for the two-sided geomean board (timed ops only). For a single suite,
   ops": the result JSONs also carry structural gate counters
   (`nodes_deep`, `comments_*`, `text_*`) that look like numbers.
 - Octane's own fixtures can regress or fail their gates between upstream
-  releases (0.2.13 did both). When the Solid/Octane ratio moves, check
+  releases (0.2.13 did both). When the Nova/Octane ratio moves, check
   Octane's _absolute_ times against the previous run before believing it.
 - The bundle-size suite's app/framework split is meaningless under local
   links (framework shows ~700 B); totals are fine.

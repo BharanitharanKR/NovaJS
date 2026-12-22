@@ -1,7 +1,7 @@
-//! Solid's Oxc JSX compiler.
+//! Nova's Oxc JSX compiler.
 //!
 //! The crate exposes two surfaces: the Node/N-API `transform()` interface
-//! (behind the default `node` feature) that `@solidjs/compiler`
+//! (behind the default `node` feature) that `@novajs/compiler`
 //! ships, and a host-independent Rust [`compile`] API for embedding the
 //! compiler directly. Frontends that build an Oxc AST themselves instead of
 //! source text hand it to [`compile_program`], which runs the same back ends.

@@ -19,18 +19,18 @@ const { compileBabel, compileOxc } = require("./parity/harness");
 
 const compilerDir = path.resolve(__dirname, "..");
 const repoRoot = path.resolve(compilerDir, "../..");
-const workspaceSourceRoots = ["solid", "web", "signals"].map(
+const workspaceSourceRoots = ["nova", "web", "signals"].map(
   name => path.join(repoRoot, "packages", name, "src") + path.sep
 );
 const aliases = new Map([
-  ["@solidjs/web", path.join(repoRoot, "packages/web/src/index.ts")],
-  ["solid-js", path.join(repoRoot, "packages/solid/src/index.ts")],
-  ["solid-js/internal", path.join(repoRoot, "packages/solid/src/internal.ts")],
-  ["@solidjs/signals", path.join(repoRoot, "packages/signals/src/index.ts")]
+  ["@novajs/web", path.join(repoRoot, "packages/web/src/index.ts")],
+  ["nova-js", path.join(repoRoot, "packages/nova/src/index.ts")],
+  ["nova-js/internal", path.join(repoRoot, "packages/nova/src/internal.ts")],
+  ["@novajs/signals", path.join(repoRoot, "packages/signals/src/index.ts")]
 ]);
 
 const source = `
-import { render } from "@solidjs/web";
+import { render } from "@novajs/web";
 
 const views = {
   selectValue: () => (
@@ -74,7 +74,7 @@ export function mount(root, view) {
 `;
 
 const styleSource = `
-import { render } from "@solidjs/web";
+import { render } from "@novajs/web";
 
 export function mount(root) {
   return render(
@@ -104,7 +104,7 @@ async function loadModule(code) {
         name: "workspace-runtime-sources",
         setup(esbuild) {
           esbuild.onResolve(
-            { filter: /^(?:@solidjs\/web|solid-js(?:\/internal)?|@solidjs\/signals)$/ },
+            { filter: /^(?:@novajs\/web|nova-js(?:\/internal)?|@novajs\/signals)$/ },
             args => ({ path: aliases.get(args.path) })
           );
           esbuild.onLoad({ filter: /\.ts$/ }, args => {
@@ -112,8 +112,8 @@ async function loadModule(code) {
             return {
               contents: fs
                 .readFileSync(args.path, "utf8")
-                .replaceAll('"_SOLID_DEV_"', "false")
-                .replaceAll('"_SOLID_OBSERVE_"', "false"),
+                .replaceAll('"_NOVA_DEV_"', "false")
+                .replaceAll('"_NOVA_OBSERVE_"', "false"),
               loader: "ts"
             };
           });
@@ -121,7 +121,7 @@ async function loadModule(code) {
       }
     ]
   });
-  delete globalThis.Solid$$;
+  delete globalThis.Nova$$;
   const mod = { exports: {} };
   new Function("require", "module", "exports", result.outputFiles[0].text)(
     require,
@@ -132,7 +132,7 @@ async function loadModule(code) {
 }
 
 function compile(compiler, hydratable, code = source, extra = {}) {
-  const options = { moduleName: "@solidjs/web", generate: "dom", hydratable, ...extra };
+  const options = { moduleName: "@novajs/web", generate: "dom", hydratable, ...extra };
   return compiler === "babel"
     ? compileBabel(code, options, "static-runtime-props.jsx")
     : compileOxc(code, "static-runtime-props", options);
@@ -140,7 +140,7 @@ function compile(compiler, hydratable, code = source, extra = {}) {
 
 afterEach(() => {
   document.body.textContent = "";
-  delete globalThis.Solid$$;
+  delete globalThis.Nova$$;
 });
 
 afterAll(() => {

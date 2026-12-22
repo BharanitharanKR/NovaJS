@@ -1,11 +1,11 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  */
 // #4937 on the server: a spread that evaluates to a falsy value contributes no
 // props, on a component and on an element.
 import { test, expect } from "vitest";
-import { createSignal } from "solid-js";
-import { renderToString } from "@solidjs/web";
+import { createSignal } from "nova-js";
+import { renderToString } from "@novajs/web";
 
 function Child(props: { k?: number }) {
   return <i>{props.k ?? "none"}</i>;

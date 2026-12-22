@@ -1,12 +1,12 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 // D-23: `<input disabled={isPending(data)}>` over a memo born held never
 // shows an enabled input before the hold commits — the reader is held with
 // the change (or caught by a fresh boundary), so no `false` is ever seen.
 import { expect, test } from "vitest";
-import { Loading, Show, action, createMemo, createSignal, flush, isPending } from "solid-js";
+import { Loading, Show, action, createMemo, createSignal, flush, isPending } from "nova-js";
 import { render } from "../src/index.js";
 const tick = async () => {
   for (let i = 0; i < 8; i++) await Promise.resolve();

@@ -13,7 +13,7 @@
 
 ## 1. The problem
 
-Solid 2.0 holds while async. A write stages into `_pendingValue` and joins the
+Nova 2.0 holds while async. A write stages into `_pendingValue` and joins the
 ambient batch; the moment any downstream async memo throws `NotReadyError`,
 `initTransition` adopts the whole batch — the shared write and every
 sibling's staged derivations — into one `Transition`. Every render effect that
@@ -326,7 +326,7 @@ in that family and falsely signal "same kind of thing as `latest`."
 
 The name is reclaimed from 1.x, where `createDeferred(source, { timeoutMs })`
 was the idle-scheduled `useDeferredValue` analog and was deliberately dropped
-from 2.0 ("take it outside", `packages/solid/src/index.ts`). Same lineage —
+from 2.0 ("take it outside", `packages/nova/src/index.ts`). Same lineage —
 "show the previous value while the new one isn't ready" — with readiness now
 defined by the async graph rather than a timer, no `timeoutMs`. The 1.x
 version didn't earn core because it was buildable in userland; this one earns
@@ -582,9 +582,9 @@ hot-path branch.
 `core/deferred.ts`: exports `createDeferred`; imports `optimistic.ts` (lanes)
 and `verdict.ts`; installs any new hooks on `GlobalQueue` (`_deferredLanding?`
 or similar) following the `optimistic.ts` pattern at its module bottom.
-Re-exported from `signals.ts`. Facades: `packages/solid/src/server/signals.ts`
+Re-exported from `signals.ts`. Facades: `packages/nova/src/server/signals.ts`
 (`createDeferred = createMemo`-equivalent identity, mirroring `latest`);
-`packages/solid/src/client/hydration.ts` if `createMemo` there needs a
+`packages/nova/src/client/hydration.ts` if `createMemo` there needs a
 hydration-aware twin (likely just delegation — nothing to serialize).
 
 ### 6.5 Constants

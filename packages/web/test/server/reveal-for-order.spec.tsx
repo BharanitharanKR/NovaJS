@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  *
  * A sequential `<Reveal>` reveals its boundaries in REGISTRATION order, and a
  * boundary registers when its component renders. A `<For>` of boundaries
@@ -11,8 +11,8 @@
  * that `perf/ssr-suspend-unwind`'s reverted second commit introduced.
  */
 import { describe, expect, test } from "vitest";
-import { createMemo } from "solid-js";
-import { For, Loading, renderToStream, Reveal } from "@solidjs/web";
+import { createMemo } from "nova-js";
+import { For, Loading, renderToStream, Reveal } from "@novajs/web";
 
 function deferred<T>() {
   let resolve!: (value: T | PromiseLike<T>) => void;

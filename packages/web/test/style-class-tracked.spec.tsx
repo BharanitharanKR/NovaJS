@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  *
  * Object-valued `style` / `class` bindings whose value is a PROXY (a store
@@ -10,8 +10,8 @@
  * strings pass through `readShallow()` by identity.
  */
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
-import { render, readShallow } from "@solidjs/web";
-import { createSignal, createStore, flush, merge } from "solid-js";
+import { render, readShallow } from "@novajs/web";
+import { createSignal, createStore, flush, merge } from "nova-js";
 
 let warn: ReturnType<typeof vi.spyOn>;
 beforeEach(() => {

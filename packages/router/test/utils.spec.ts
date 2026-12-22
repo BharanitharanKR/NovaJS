@@ -7,7 +7,7 @@ import {
   mergeSearchString,
   extractSearchParams
 } from "../src/utils.js";
-import { createRoot } from "solid-js";
+import { createRoot } from "nova-js";
 
 describe("resolvePath should", () => {
   test("normalize the base arg", () => {

@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  *
  * Removing the last pending streamed boundary before its fragment arrives
@@ -12,9 +12,9 @@ import { afterEach, expect, test, vi } from "vitest";
 import { readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { flush, onHydrationEnd } from "solid-js";
-import { sharedConfig } from "solid-js/internal";
-import { hydrate } from "@solidjs/web";
+import { flush, onHydrationEnd } from "nova-js";
+import { sharedConfig } from "nova-js/internal";
+import { hydrate } from "@novajs/web";
 import { createDismissApp } from "../harness/client-only-dismiss.jsx";
 
 const artifact = JSON.parse(

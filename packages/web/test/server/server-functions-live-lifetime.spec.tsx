@@ -22,23 +22,23 @@ import {
   setServerFunctionsDev,
   registerServerFunction,
   registerServerReference
-} from "@solidjs/web/server-functions/server";
+} from "@novajs/web/server-functions/server";
 import {
   createServerReference,
   invoke,
   live,
   positionDigest
-} from "@solidjs/web/server-functions/client";
+} from "@novajs/web/server-functions/client";
 
-const RequestContext = Symbol.for("solid.RequestContext");
+const RequestContext = Symbol.for("nova.RequestContext");
 
 // A live source as an app declares it: `live(fn)` runs in both builds, and
 // the server half's implied GET grants the dispatch the client's call needs.
 function registerLiveFunction(id: string, fn: (...args: any[]) => any) {
   liveServer(createServerSideReference(registerServerReference(id, fn)) as any);
 }
-const LIVE_SOURCE = Symbol.for("solid.LiveSource");
-const LIVE_RESUME_FROM = Symbol.for("solid.LiveResumeFrom");
+const LIVE_SOURCE = Symbol.for("nova.LiveSource");
+const LIVE_RESUME_FROM = Symbol.for("nova.LiveResumeFrom");
 
 beforeAll(() => {
   (globalThis as any)[RequestContext] = new AsyncLocalStorage();

@@ -26,9 +26,9 @@
  *     passed as children) continues to work.
  */
 
-import { createRoot, createSignal, flush } from "solid-js";
+import { createRoot, createSignal, flush } from "nova-js";
 import h from "../src/hyperscript.js";
-import * as r from "@solidjs/web";
+import * as r from "@novajs/web";
 
 const mount = fn => createRoot(() => fn()());
 
@@ -65,7 +65,7 @@ describe("component children contract", () => {
   });
 
   test("zero-arity function child is exposed as a reactive getter", () => {
-    // Same shape Solid's JSX compiler uses: reading `props.children`
+    // Same shape Nova's JSX compiler uses: reading `props.children`
     // invokes the accessor and returns the current value. That means a
     // naive `h("p", props.children)` consumer is a one-shot read — for
     // reactivity the consumer wraps in its own thunk.
@@ -201,7 +201,7 @@ describe("dynamicProperty wrapping regression guard", () => {
 
 describe("JSX-compiler output compatibility", () => {
   test("children passed as eagerly-evaluated array-of-Nodes renders statically", () => {
-    // Mirrors what Solid's JSX compiler emits for
+    // Mirrors what Nova's JSX compiler emits for
     // `<Comp>{items.map(i => <span>{i}</span>)}</Comp>` after running
     // the component — the children arg is already a real array of
     // Nodes by the time `h` sees it.
@@ -300,7 +300,7 @@ describe("callback prop wrap", () => {
   test("preserves `this` binding when the callback is forwarded as a DOM event handler", () => {
     // Any-arity event handler routed through a component prop hits
     // the wrap, so we have to forward `this` explicitly.
-    // The Solid hyperscript runtime binds `this` to the element when invoking
+    // The Nova hyperscript runtime binds `this` to the element when invoking
     // delegated handlers — that contract has to survive the wrap.
     let observedThis = null;
     const handler = function (e) {

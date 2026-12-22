@@ -1,13 +1,13 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 // #4542: a pending async memo nothing reads holds no boundary (F-2 Reader),
 // also when its subtree mounts under a held update and an inner Show's
 // condition reads a memo.
 import { describe, expect, test } from "vitest";
-import { render, type JSX } from "@solidjs/web";
-import { createMemo, createSignal, Loading, Show } from "solid-js";
+import { render, type JSX } from "@novajs/web";
+import { createMemo, createSignal, Loading, Show } from "nova-js";
 
 const wait = (ms: number) => new Promise(r => setTimeout(r, ms));
 

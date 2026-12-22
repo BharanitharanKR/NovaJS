@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 // #5202: a row moved into another keyed createOptimisticStore renders under
@@ -15,7 +15,7 @@ import {
   createOptimisticStore,
   flush,
   refresh
-} from "solid-js";
+} from "nova-js";
 import { render } from "../src/index.js";
 
 const tick = async () => {

@@ -8,13 +8,13 @@
 // record, which the `Server-Timing` metrics are projected from).
 //
 // Everything here folds out of the prod server artifacts behind the
-// `"_SOLID_OBSERVE_"` literal in `records()`: prod never reaches for the
+// `"_NOVA_OBSERVE_"` literal in `records()`: prod never reaches for the
 // channel. No state is kept in this module — the server runtime is bundled
 // once per entry (dist/server.*, server-functions/dist/server.*,
 // frames/dist/server.* each carry their own copy of this file) and a
 // subscriber must be reached by an invocation observed in any of them; the
 // channel is the core's, process-wide.
-import { sharedConfig } from "solid-js/internal";
+import { sharedConfig } from "nova-js/internal";
 import {
   frameRecordCensus,
   isDeferredBody,
@@ -28,18 +28,18 @@ import {
   type RenderLive,
   type RenderRoute
 } from "./observe.js";
-import type { NavigationRef } from "solid-js";
+import type { NavigationRef } from "nova-js";
 import { traceForEvent, type TraceRecord } from "./trace.js";
 import type { RequestEvent } from "./server.js";
 
 // Replaced per build; a module const so the gates below read as booleans.
-const IS_DEV = "_SOLID_DEV_" as unknown as boolean;
+const IS_DEV = "_NOVA_DEV_" as unknown as boolean;
 
 /**
  * The one gate for a server record and the `Server-Timing` metric projected
  * from it (`TimedWork` in trace.ts): whether the runtime builds the record
- * of `type` — `"invocation"` (→ `solid-invocation`), `"render"` (→
- * `solid-shell`), `"boundary"` (→ `solid-boundary`, gated in the reactive
+ * of `type` — `"invocation"` (→ `nova-invocation`), `"render"` (→
+ * `nova-shell`), `"boundary"` (→ `nova-boundary`, gated in the reactive
  * library's boundary with this same rule). Dev builds always: dev is the
  * panel's home, and the boundary already measures for its dev checks.
  * Observe builds while a listener is on the type (`observed`), so an app
@@ -57,7 +57,7 @@ export function timesServerWork(type: "invocation" | "render" | "boundary"): boo
 export interface RenderObservation {
   /**
    * The shell is complete — for a stream, handed to the sink; for a string,
-   * the document assembled: stamps `shellMs`, the `solid-shell` metric's
+   * the document assembled: stamps `shellMs`, the `nova-shell` metric's
    * duration. Once; a later call is ignored.
    */
   shell(): void;

@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 // A frame's error is an errored async value (frames-rulings 3.3; A0,
@@ -11,7 +11,7 @@
 //     is a promise rejected with the error record at the response's error
 //     write (it used to resolve: "the root, the stream's error, or its
 //     completion"); the mount's content node throws it, so the covering
-//     `<Loading>` never releases over an EMPTY `<solid-frame>` and the
+//     `<Loading>` never releases over an EMPTY `<nova-frame>` and the
 //     nearest client `<Errored>` catches.
 //  2. `reset` re-asks. The `<Errored>`'s `reset` recomputes the node that
 //     threw; it re-reads `host.landing(address)`, and an errored landing is
@@ -40,7 +40,7 @@ import {
   Loading,
   resetErrorHalt,
   type Component
-} from "solid-js";
+} from "nova-js";
 import { dynamic, dynamicComponent } from "../src/index.js";
 import { installServerComponents } from "../frames/src/client.js";
 import { createServerReference, GET } from "../server-functions/src/client.js";
@@ -126,12 +126,12 @@ describe.each(VIA)("a frame's error is an errored async value (3.3) — via %s",
     await pump();
 
     // STEP 1 — the frame's `:error` is the enclosing client <Errored>'s:
-    // the fallback shows the error record, no `<solid-frame>` is on screen
+    // the fallback shows the error record, no `<nova-frame>` is on screen
     // (the <Loading> did not release over an empty one), and the record is
     // still the frame's diagnostic.
     expect(call).toBe(1);
     expect(m.div.querySelector(".err")!.textContent).toBe("failed: boom");
-    expect(m.div.querySelector("solid-frame")).toBeNull();
+    expect(m.div.querySelector("nova-frame")).toBeNull();
     expect(m.div.querySelector(".shell")).toBeNull();
     const frame: any = host.get(frameAddress("frames-reset/story"));
     expect(frame.error).toEqual({ message: "boom" });
@@ -178,7 +178,7 @@ describe.each(VIA)("a frame's error is an errored async value (3.3) — via %s",
     await pump();
     expect(m.div.querySelector(".err")!.textContent).toBe("failed: boom");
     expect(m.div.querySelector(".shell")).toBeNull();
-    expect(m.div.querySelector("solid-frame")).toBeNull();
+    expect(m.div.querySelector("nova-frame")).toBeNull();
 
     resetFn!();
     await pump();
@@ -335,7 +335,7 @@ describe.each(VIA)("a frame's error is an errored async value (3.3) — via %s",
     expect(reported).toEqual([{ message: "boom" }]);
     expect(rethrown.length).toBe(1);
     // Nothing invented at the position: no empty frame was revealed.
-    expect(m.div.querySelector("solid-frame")).toBeNull();
+    expect(m.div.querySelector("nova-frame")).toBeNull();
     m.cleanup();
   });
 

@@ -25,7 +25,7 @@ stay valid as deltas; absolute targets should be read against the Rolldown caps 
 
 ## 1. Baseline
 
-| Scenario                                                                 |     min |         br | signals | solid-js |   web | frames |    sf |
+| Scenario                                                                 |     min |         br | signals | nova-js |   web | frames |    sf |
 | ------------------------------------------------------------------------ | ------: | ---------: | ------: | -------: | ----: | -----: | ----: |
 | `createSignal` alone (signals)                                           |  25,499 |  **9,217** |   25.5K |          |       |        |       |
 | signals floor (signal/memo/effect/root/flush)                            |  27,604 |  **9,844** |   27.6K |          |       |        |       |
@@ -39,7 +39,7 @@ stay valid as deltas; absolute targets should be read against the Rolldown caps 
 | live SC + client stores + `Dynamic`                                      | 169,462 | **53,537** |   83.7K |    16.1K | 20.3K |  31.8K | 17.2K |
 
 Solid 1.9.15 on the same shapes: floor **2.55 KB**, floor+store 3.8, render+signal **3.9**,
-hydrate+Show/For/Suspense/ErrorBoundary/lazy/Dynamic **9.2**. Solid 2 is 3–4.5× on every row.
+hydrate+Show/For/Suspense/ErrorBoundary/lazy/Dynamic **9.2**. Nova 2 is 3–4.5× on every row.
 
 ### Where the signals floor is (function-level, share of retained bytes)
 
@@ -51,7 +51,7 @@ hydrate+Show/For/Suspense/ErrorBoundary/lazy/Dynamic **9.2**. Solid 2 is 3–4.5
 root and flush together add 2 KB min. **The floor is not "features you imported"; it is the
 model.**
 
-## 2. Trajectory (published `@solidjs/signals`, same floor import)
+## 2. Trajectory (published `@novajs/signals`, same floor import)
 
 | version       | date       | signal only |     floor | floor + store |
 | ------------- | ---------- | ----------: | --------: | ------------: |
@@ -176,14 +176,14 @@ Same on `sc-live` without client stores: 46.5 → **39.5 KB** with the materiali
 
 Causes, each an "install everything on enable" pattern:
 
-- `@solidjs/web/frames` client: `setContainerTraceMaterializer(materializeContainerTrace)` at
-  module load; the materializer calls solid's hydration-aware `createProjection`, i.e. the whole
+- `@novajs/web/frames` client: `setContainerTraceMaterializer(materializeContainerTrace)` at
+  module load; the materializer calls nova's hydration-aware `createProjection`, i.e. the whole
   store engine, for a container trace most pages never receive. The previous audit found the
   document face needs the materializer _synchronously_ during the claim walk when a trace is
   present — so the fix is: the server knows whether it serialized a trace; when it did, it
   preloads the materializer module (through the same manifest path `lazy()` chunks use) and the
   frames client awaits it before that scope's claim; when it didn't, nothing loads.
-- `solid-js` `enableHydration()` installs `_hydrateStoreLike` → `hydrateStoreLikeFn`,
+- `nova-js` `enableHydration()` installs `_hydrateStoreLike` → `hydrateStoreLikeFn`,
   `hydrateStoreFromAsyncIterable`, `createShadowDraft`, `applyPatches` (~7.9K min un-mangled)
   in every hydrating app, store or not. **Measured and rejected (B.1, 2026-09-26).** Moving the
   reference into the wrappers (`createStore` etc.) saves **789 B** br on the hydrating no-store
@@ -200,15 +200,15 @@ Causes, each an "install everything on enable" pattern:
   expressible, and that is an API change. The hydrating no-store app does not pay for the
   store _engine_ (nothing from `signals/store/*` is retained); the 0.8 KB adapter is the only
   dead-by-construction piece, and it stays.
-- `solid-js` and `@solidjs/web` are flat single-file dists; route-level splitting through them
+- `nova-js` and `@novajs/web` are flat single-file dists; route-level splitting through them
   fails (a lazy route's `createStore` colors the engine into the main chunk). `preserveModules`
   for both, as signals already does. This does not move the single-entry harness numbers
   (brotli layout shifts a little) but fixes real apps' route splits; the previous audit measured
   ~9–10 KB br on the room example's `/`. **Measured 2026-09-26: `preserveModules` alone does
   not fix it.** Chunk assignment is per _module_ in both esbuild and Rollup, and each package is
-  effectively one module: a per-module build of `solid-js` yields `client/hydration.js` at
+  effectively one module: a per-module build of `nova-js` yields `client/hydration.js` at
   114 KB unminified carrying the signal, store, boundary and root wrappers together
-  (`flow.js` 14K, `component.js` 6K, `core.js` 6K, `index.js` 4K are the rest); `@solidjs/web`
+  (`flow.js` 14K, `component.js` 6K, `core.js` 6K, `index.js` 4K are the rest); `@novajs/web`
   yields `client.js` at 104 KB (the entire DOM/attribute runtime) plus `index.js` 32K. A
   synthetic entry + lazy route that uses `createStore`, split with esbuild: flat dists put
   the store engine in the shared chunk (main route 21,795 B br); the per-module tree does the
@@ -264,7 +264,7 @@ This is HTMX-sized on its own, sitting on a 21 KB reactive floor. Options:
    request-encoding side; a GET-only/`live` page never posts rich args. Split rich-arg encoding
    from the reader (**~−1 KB br**).
 
-### F7. `solid-js` hydration layer (15 KB min in every hydrating page)
+### F7. `nova-js` hydration layer (15 KB min in every hydrating page)
 
 `client/hydration.ts` is 3,178 lines; retained in the no-store hydrating app: hydrated
 boundary (3.8K un-mangled), store adapters (F4, ~8K), `enableHydration` 2K, `hydrateSignalLike`
@@ -311,7 +311,7 @@ every real baseline; a signals-free frames client is out.
 
 ### C. Module layout (no semantics)
 
-`solid-js` and `@solidjs/web` built `preserveModules` like signals. Single-entry numbers barely
+`nova-js` and `@novajs/web` built `preserveModules` like signals. Single-entry numbers barely
 move; route-level splitting through both packages starts working (prior audit: ~9–10 KB on the
 room example's `/`), and it is a **prerequisite for B.2 and B.3** — the materializer and
 `staticElement` are welded into flat files today, so a lazy import would lazy-load a facade and
@@ -329,7 +329,7 @@ of the scope that needs it. Build once, used three times.
 - Frames: base tier = html/fragment/hole apply + slots + morph; installed tiers = live holes +
   reconnect + have-list ledger, behaviors, grafts. **~−2–3 KB** on the base page.
 - sf transport: split rich-arg request encoding from the reader. **~−1 KB**.
-- `solid-js` hydration: the async-iterable handoff path installs only when the document carries
+- `nova-js` hydration: the async-iterable handoff path installs only when the document carries
   an unfinished stream (§D). **~−1.5–2.5 KB** on hydrating pages.
 
 ### F. Core floor without semantic change
@@ -363,12 +363,12 @@ in core; their store twins will be the same order. Not pursued unless measured o
 ### I. Density — the code everyone ships, made smaller (no semantics)
 
 Same rigor as G, aimed at "what does each package spend its bytes on" rather than "what could be
-shaken". Per package (signals 64.8K, frames client 31.8K, web 20.2K, solid 15.8K, sf 12.7K min
+shaken". Per package (signals 64.8K, frames client 31.8K, web 20.2K, nova 15.8K, sf 12.7K min
 on the base SC page), measured:
 
 1. The stage-3 perf trade — hot paths inlined/specialized for CodSpeed (~15% of rc growth);
    re-measure which still pay, un-inline the rest.
-2. Property mangling headroom in `solid-js` and `@solidjs/web` (signals mangles `_` props with a
+2. Property mangling headroom in `nova-js` and `@novajs/web` (signals mangles `_` props with a
    shared name cache; the other two do not).
 3. The frames client and sf transport as implementations — duplicated helpers, generality with
    no consumer, prod-retained diagnostics. The largest unaudited surface on the page.

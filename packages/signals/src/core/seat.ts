@@ -1692,7 +1692,7 @@ export function shadowSeatClose(
 
 // Report sink: `globalThis.__SEAT_SHADOW__` for reporters; with
 // `SEAT_SHADOW_REPORT=<file>` in the environment each worker appends its
-// record at exit (JSON lines) — the differential across solid/web/the
+// record at exit (JSON lines) — the differential across nova/web/the
 // generator reads those.
 if (__TEST__) {
   const g = globalThis as any;

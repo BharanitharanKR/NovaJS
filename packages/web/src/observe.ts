@@ -1,5 +1,5 @@
 // This runtime's records on `OBSERVE.records` (see `Records` in
-// @solidjs/signals): the TYPES of every record `@solidjs/web` emits, on
+// @novajs/signals): the TYPES of every record `@novajs/web` emits, on
 // either platform, and the emitters for the client's — the `"request"` and
 // `"call"` records (a server-function call made from the browser: the
 // request left; the call settled) and the client half of the `"frame"`
@@ -9,26 +9,26 @@
 // nothing of either platform's runtime, so every entry bundles it.
 //
 // The channel is reached by its REGISTERED SYMBOL, not by importing
-// `solid-js`: the server-function client is the wire layer, bundled without
-// a framework import (a router or a non-Solid caller can use it), and the
+// `nova-js`: the server-function client is the wire layer, bundled without
+// a framework import (a router or a non-Nova caller can use it), and the
 // core registers the channel on `globalThis` for exactly this — a reach
 // with no import, and the same object from every copy of the core. The
 // object is `OBSERVE.records` itself; `undefined` wherever the core is not
 // an observing tier.
 //
 // Everything here folds out of the prod artifacts behind the
-// `"_SOLID_OBSERVE_"` literal (replaced per build, like the `_SOLID_DEV_`
+// `"_NOVA_OBSERVE_"` literal (replaced per build, like the `_NOVA_DEV_`
 // gates): prod never reaches for the channel.
-import type { ChangeOrigin, Records } from "solid-js";
+import type { ChangeOrigin, Records } from "nova-js";
 import type { RequestEvent } from "./server.js";
 import type { TraceContext } from "./trace.js";
 
 // Replaced per build; a module const (not an inline literal) so the typed
 // gates below read as booleans (cookies.ts uses the same shape).
-const IS_OBSERVE = "_SOLID_OBSERVE_" as unknown as boolean;
+const IS_OBSERVE = "_NOVA_OBSERVE_" as unknown as boolean;
 
-const RECORDS = Symbol.for("@solidjs/signals/observe/records");
-const ATTRIBUTION = Symbol.for("@solidjs/signals/observe/attribution");
+const RECORDS = Symbol.for("@novajs/signals/observe/records");
+const ATTRIBUTION = Symbol.for("@novajs/signals/observe/attribution");
 
 /**
  * The one method this runtime calls on the engine registered under
@@ -133,7 +133,7 @@ export type InvocationListener = (event: InvocationEvent, live: InvocationLive) 
  * returned, the stream's last fragment written, or the render torn down.
  * The server-side account of the head's timing: what the shell cost, and
  * how many `<Loading>` boundaries it waited on (each also a `"boundary"`
- * record) — the facts the response's `Server-Timing` `solid-shell` metric
+ * record) — the facts the response's `Server-Timing` `nova-shell` metric
  * is projected from. Serializable; the request the render served and its
  * trace ride beside it in `RenderLive`.
  */
@@ -146,7 +146,7 @@ export interface RenderEvent {
    * Render start → the shell complete, in milliseconds: for a stream, the
    * head and shell handed to the sink (the head is frozen from here — a
    * fragment can no longer add to it); for a string, the document assembled
-   * (the whole render). What `solid-shell` carries. Absent when the render
+   * (the whole render). What `nova-shell` carries. Absent when the render
    * ended before its shell — torn down or failed pre-shell.
    */
   shellMs?: number;
@@ -159,7 +159,7 @@ export interface RenderEvent {
   /**
    * `<Loading>` boundaries the shell waited on — discovered with pending
    * async and settled before the shell completed, each a `"boundary"`
-   * record with `streamed: false` and a `solid-boundary` metric. A boundary
+   * record with `streamed: false` and a `nova-boundary` metric. A boundary
    * that settled after the shell streamed as a fragment and is not counted
    * here (its own record says `streamed: true`). Counted from the
    * `"boundary"` records the render filed, under that record's gate: in an
@@ -254,7 +254,7 @@ export interface CallEvent {
   status?: number;
   /**
    * What the call ran for, when the attribution engine
-   * (`solid-js/attribution`) is enabled and knows: the interaction whose
+   * (`nova-js/attribution`) is enabled and knows: the interaction whose
    * handler made it (`kind: "interaction"`), the navigation whose data
    * needed it (`kind: "navigation"`, its `interaction` the click), the
    * effect or action step, the async landing whose recompute called again —
@@ -523,13 +523,13 @@ export interface FrameLive {
 export type FrameListener = (event: FrameEvent, live: FrameLive) => void;
 
 // The catalogue: this runtime's records, onto the core's `HostRecordTypes`
-// through `solid-js` — the peer every consumer of this package resolves,
+// through `nova-js` — the peer every consumer of this package resolves,
 // which re-exports the interface (the merge follows the alias to the core's
-// declaration; pinned by the type tests). Not through `@solidjs/signals`:
+// declaration; pinned by the type tests). Not through `@novajs/signals`:
 // that is a transitive dependency a strict package layout does not expose
 // from here — and the core's `RecordTypes` has exactly one augmenter
-// (solid-js) for a reason it documents.
-declare module "solid-js" {
+// (nova-js) for a reason it documents.
+declare module "nova-js" {
   interface HostRecordTypes {
     /** Server-function executions, on the server — see `InvocationEvent`. */
     invocation: { event: InvocationEvent; live: InvocationLive };

@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  *
  * Server half of test/hydration/claim-stale-text.spec.tsx: renders the page
  * and writes its shell plus each later chunk.

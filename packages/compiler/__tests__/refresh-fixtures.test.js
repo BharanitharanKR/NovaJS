@@ -1,4 +1,4 @@
-// Snapshot suite for the solid-refresh HMR pass (transformRefresh).
+// Snapshot suite for the nova-refresh HMR pass (transformRefresh).
 //
 // Locks the raw native output for every fixture in
 // __tests__/refresh/fixtures. Unlike the parity suite this runs without any
@@ -23,7 +23,7 @@ function expectSnapshot(fixture, actual) {
   expect(actual).toBe(fs.readFileSync(file, "utf8"));
 }
 
-describe("solid-refresh output snapshots", () => {
+describe("nova-refresh output snapshots", () => {
   for (const fixture of fixtureNames()) {
     it(fixture, () => {
       const result = compileOxc(fixture);

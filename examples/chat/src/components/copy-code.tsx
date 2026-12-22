@@ -2,7 +2,7 @@
 // this client component in it (a slot) with the block's text. In the reply
 // being written the block keeps growing: each new text reaches the mounted
 // button as a new prop, so it stays the same button, "Copied" and all.
-import { createSignal } from "solid-js";
+import { createSignal } from "nova-js";
 
 export default function CopyCode(props: { code: string }) {
   const [copied, setCopied] = createSignal(false);

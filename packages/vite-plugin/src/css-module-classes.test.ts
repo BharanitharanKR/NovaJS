@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { build, type Rollup } from 'vite';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { createCssModuleClasses } from './css-module-classes.js';
-import solidPlugin from './index.js';
+import novaPlugin from './index.js';
 
 // Vite's output for a CSS module with `.foo` and `.bar-baz`.
 const cssOutput =
@@ -77,7 +77,7 @@ describe('CSS module classes in a build', () => {
   let root: string;
 
   beforeAll(async () => {
-    root = await realpath(await mkdtemp(path.join(tmpdir(), 'solid-css-module-classes-')));
+    root = await realpath(await mkdtemp(path.join(tmpdir(), 'nova-css-module-classes-')));
     await symlink(
       fileURLToPath(new URL('../node_modules', import.meta.url)),
       path.join(root, 'node_modules'),
@@ -117,7 +117,7 @@ describe('CSS module classes in a build', () => {
         minify: false,
         rollupOptions: { input: path.join(root, 'src/main.tsx') },
       },
-      plugins: [solidPlugin()],
+      plugins: [novaPlugin()],
     })) as Rollup.RollupOutput;
     const chunk = result.output.find((file) => file.type === 'chunk') as Rollup.OutputChunk;
     const css = result.output

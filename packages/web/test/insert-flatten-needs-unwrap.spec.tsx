@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  *
  * #3133 at the DOM layer: flattenArray losing `needsUnwrap` when a
@@ -12,7 +12,7 @@
  * crashes identically.
  */
 import { expect, test } from "vitest";
-import { createMemo, flush } from "solid-js";
+import { createMemo, flush } from "nova-js";
 import { render } from "../src/index.js";
 
 test("accessor followed by a fragment inside one children array renders (#3133)", () => {

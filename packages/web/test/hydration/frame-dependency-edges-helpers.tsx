@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  *
  * Shared by the frame-dependency-edges*.spec.tsx hydrate specs: boots the
  * document test/server/frame-dependency-edges.spec.tsx rendered and
@@ -10,7 +10,7 @@
  * timer, so every occurrence is still unmounted when they land.
  */
 import { afterAll, beforeAll, vi } from "vitest";
-import { hydrate } from "@solidjs/web";
+import { hydrate } from "@novajs/web";
 import { installServerComponents, setDeferredHydration } from "../../frames/src/client.js";
 import { createServerReference } from "../../server-functions/src/client.js";
 import { makeHost } from "../lifecycle-matrix/harness.js";

@@ -1,11 +1,11 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  *
  * Navigate (a location write) while boundaries streamed by the initial SSR
  * are still pending: shell nodes outside every pending boundary recompute on
  * the write instead of re-adopting their server values until the page's last
- * boundary resumes. Also pins why Solid Router's former
+ * boundary resumes. Also pins why Nova Router's former
  * `if (registry && !done) done = true` at the write is gone: ending
  * hydration there misclaims a boundary that is still pending. Replays the
  * chunks test/server/nav-before-resume.gen.spec.tsx renders.
@@ -14,9 +14,9 @@ import { afterEach, describe, expect, test, vi } from "vitest";
 import { readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { flush } from "solid-js";
-import { sharedConfig } from "solid-js/internal";
-import { hydrate } from "@solidjs/web";
+import { flush } from "nova-js";
+import { sharedConfig } from "nova-js/internal";
+import { hydrate } from "@novajs/web";
 import { createNavApp } from "../harness/nav-before-resume.jsx";
 
 const artifact = JSON.parse(
@@ -64,7 +64,7 @@ async function run(endAtNavigation: boolean) {
     inProgress: sharedConfig.isHydrationInProgress!()
   };
 
-  // Solid Router's former `if (registry && !done) done = true` at the write
+  // Nova Router's former `if (registry && !done) done = true` at the write
   if (endAtNavigation && sharedConfig.registry && !sharedConfig.done) sharedConfig.done = true;
   navigate("/b");
   flush();

@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 // #4862: `<Loading on={selected()}>` over a keyed projection. The key moves
@@ -20,7 +20,7 @@ import {
   createProjection,
   refresh,
   flush
-} from "solid-js";
+} from "nova-js";
 import { render } from "../src/index.js";
 
 const tick = async () => {

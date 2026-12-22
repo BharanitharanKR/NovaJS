@@ -1,13 +1,13 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  */
 import { describe, expect, test, vi } from "vitest";
-import { renderToStream, Loading, useHead } from "@solidjs/web";
-import { createMemo } from "solid-js";
+import { renderToStream, Loading, useHead } from "@novajs/web";
+import { createMemo } from "nova-js";
 
 // Head tags with async props (issue #2975). Head props are lazy descriptors
 // nothing reads during render, so without the registration-time readiness
-// probe (@solidjs/web registerHeadTags) a pending read would surface only
+// probe (@novajs/web registerHeadTags) a pending read would surface only
 // at flush and warn-drop the tag. Under a Loading boundary the probe rethrows
 // so the boundary suspends (gated on the `_loadingPhase` flag set by
 // runWithBoundaryErrorContext); at root it holds the streaming shell on the

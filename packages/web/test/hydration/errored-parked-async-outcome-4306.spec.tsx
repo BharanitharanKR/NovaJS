@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  *
  * #4306: `<Errored>` with an async hole in its fallback, around a
@@ -30,8 +30,8 @@ import { describe, expect, test, vi } from "vitest";
 import { existsSync, readFileSync } from "node:fs";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { createRenderEffect, createRoot, createSignal, flush, resetErrorHalt } from "solid-js";
-import { hydrate } from "@solidjs/web";
+import { createRenderEffect, createRoot, createSignal, flush, resetErrorHalt } from "nova-js";
+import { hydrate } from "@novajs/web";
 import {
   scenarios,
   parkedHoleAskCount,

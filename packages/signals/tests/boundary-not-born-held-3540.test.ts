@@ -204,7 +204,7 @@ describe("a Loading mounted mainline while a transaction holds what it reads (A2
   });
 });
 
-/** The web matrix at the signals level (#3540), with @solidjs/web's `insert`
+/** The web matrix at the signals level (#3540), with @novajs/web's `insert`
  * modelled: an outer render effect reads the accessor; a function value gets
  * an inner render effect that resolves it. */
 const INNER_OWNED = {};
@@ -228,7 +228,7 @@ function insert(accessor: () => unknown, apply: (v: unknown) => void) {
   );
 }
 
-/** solid-js's `<Show keyed>`: a condition memo over `when`, a sync value memo
+/** nova-js's `<Show keyed>`: a condition memo over `when`, a sync value memo
  * picking the child. A function child with parameters is a render callback,
  * invoked per key; a static child is a getter, evaluated per key. */
 function Show(props: { when: () => unknown; children: unknown }) {

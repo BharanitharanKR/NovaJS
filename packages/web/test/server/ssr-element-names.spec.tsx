@@ -1,9 +1,9 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  */
 import { describe, expect, test } from "vitest";
-import { Errored } from "solid-js";
-import { Dynamic, renderToString, ssrElement } from "@solidjs/web";
+import { Errored } from "nova-js";
+import { Dynamic, renderToString, ssrElement } from "@novajs/web";
 
 // A spread's keys and a dynamic tag are runtime strings. The HTML tokenizer
 // ends a name at whitespace, `/`, `>` or `=`, so a name containing one of

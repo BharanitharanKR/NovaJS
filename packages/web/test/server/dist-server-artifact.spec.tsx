@@ -1,20 +1,20 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  *
  * Direct coverage of the built PRODUCTION server artifact (dist/server.js).
- * The rest of this suite aliases `@solidjs/web` to src/index.server.ts source,
+ * The rest of this suite aliases `@novajs/web` to src/index.server.ts source,
  * so a build-only regression is invisible to it — which is exactly how the
  * main server Rollup target shipped without `replaceDev(false)`: babel
- * constant-folded the unreplaced truthy `"_SOLID_DEV_"` literal and the prod
+ * constant-folded the unreplaced truthy `"_NOVA_DEV_"` literal and the prod
  * bundle took the dev branch of the committed-stub header guard, turning a
  * late header write into a thrown error on a live production request
  * (#2982). A string scan of the output can't catch this (the folding erases
- * the `_SOLID_DEV_` marker whether or not the replace ran), so the contract is
+ * the `_NOVA_DEV_` marker whether or not the replace ran), so the contract is
  * pinned behaviorally here. Requires a prior `pnpm build`, like the
  * server-function specs that run against their dist bundles.
  */
 import { describe, expect, test, vi } from "vitest";
-// Relative import on purpose: it bypasses the `@solidjs/web` → source alias
+// Relative import on purpose: it bypasses the `@novajs/web` → source alias
 // in vite.config.server.mjs so the built artifact itself is under test.
 // @ts-ignore — the dist file has no adjacent type declarations; the runtime
 // behavior is what's being asserted.

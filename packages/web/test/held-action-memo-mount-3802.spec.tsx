@@ -1,9 +1,9 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 import { afterEach, expect, test, vi } from "vitest";
-import { Show, action, createMemo, createSignal, flush } from "solid-js";
+import { Show, action, createMemo, createSignal, flush } from "nova-js";
 import { render } from "../src/index.js";
 
 function deferred() {

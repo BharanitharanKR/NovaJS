@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  *
  * `waitAsset` reached while `hydrate()` is running: the gate memo is created
@@ -8,8 +8,8 @@
  * (reading '_config')" and halted the reactive system.
  */
 import { expect, test, vi } from "vitest";
-import { createEffect, flush } from "solid-js";
-import { hydrate, waitAsset } from "@solidjs/web";
+import { createEffect, flush } from "nova-js";
+import { hydrate, waitAsset } from "@novajs/web";
 
 test("a pending waitAsset read during hydration holds, then applies on settle", async () => {
   (globalThis as any)._$HY = { events: [], completed: new WeakSet(), r: {}, fe() {} };

@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  */
 // #4032: an in-tag hole that escalates (its value is still pending) drops
 // its attribute capture. The address that capture spliced into the tag must
@@ -7,8 +7,8 @@
 // a leftover address both duplicated `data-lha` on the element and rode in
 // every later attr op for it, moving the element off its bound address.
 import { describe, expect, test } from "vitest";
-import { renderToStream, Loading } from "@solidjs/web";
-import { createMemo } from "solid-js";
+import { renderToStream, Loading } from "@novajs/web";
+import { createMemo } from "nova-js";
 import { frameTransformDirectResult, ServerComponentPlugin } from "../../frames/src/frame-sink.js";
 
 const wait = (ms: number) => new Promise(r => setTimeout(r, ms));

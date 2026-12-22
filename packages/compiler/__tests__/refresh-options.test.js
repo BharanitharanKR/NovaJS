@@ -1,10 +1,10 @@
 // API-surface tests for transformRefresh: option validation, the async
 // variant, sourcemaps, and the configurable runtime import source.
 //
-// The import source defaults to "solid-refresh" (byte-for-byte what the
+// The import source defaults to "nova-refresh" (byte-for-byte what the
 // Babel plugin emits — the frozen parity fixtures depend on that), but the
-// vite-plugin-solid integration will point it at the dev-only
-// `solid-js/refresh` entry that carries the same frozen runtime ABI
+// @novajs/vite-plugin integration will point it at the dev-only
+// `nova-js/refresh` entry that carries the same frozen runtime ABI
 // ($$registry / $$component / $$refresh / $$decline, same hot.data
 // protocol), so overriding it is a first-class, tested path.
 
@@ -30,7 +30,7 @@ describe("transformRefresh options", () => {
     expect(() => transformRefresh(CODE, { ...OPTIONS, bundler: "webpack" })).toThrow(
       /`bundler` option must be "vite" or "standard"/
     );
-    // The modes `solid-js/refresh` dropped: the runtime probes `module.hot`
+    // The modes `nova-js/refresh` dropped: the runtime probes `module.hot`
     // / `import.meta.webpackHot` itself under `standard`, and Snowpack's
     // `esm` shape is Vite's.
     for (const bundler of ["esm", "webpack5", "rspack-esm"]) {
@@ -76,19 +76,19 @@ describe("transformRefresh options", () => {
 });
 
 describe("transformRefresh importSource", () => {
-  it("defaults to solid-refresh", () => {
+  it("defaults to nova-refresh", () => {
     const code = transformRefresh(CODE, OPTIONS).code;
-    expect(code).toContain('from "solid-refresh"');
-    expect(code).not.toContain("solid-js/refresh");
+    expect(code).toContain('from "nova-refresh"');
+    expect(code).not.toContain("nova-js/refresh");
   });
 
-  it("overriding to solid-js/refresh only rewrites the runtime imports", () => {
+  it("overriding to nova-js/refresh only rewrites the runtime imports", () => {
     for (const fixture of fixtureNames()) {
       const base = compileOxc(fixture).code;
-      const overridden = compileOxc(fixture, { importSource: "solid-js/refresh" }).code;
+      const overridden = compileOxc(fixture, { importSource: "nova-js/refresh" }).code;
       // Same frozen ABI, so the output must be identical except for the
       // module specifier on the runtime imports.
-      expect(overridden).toBe(base.replaceAll('from "solid-refresh"', 'from "solid-js/refresh"'));
+      expect(overridden).toBe(base.replaceAll('from "nova-refresh"', 'from "nova-js/refresh"'));
     }
   });
 
@@ -99,9 +99,9 @@ describe("transformRefresh importSource", () => {
       bundler: "vite",
       fixRender: true,
       jsx: false,
-      importSource: "solid-js/refresh"
+      importSource: "nova-js/refresh"
     }).code;
-    expect(code).toContain('import { $$registry as _$$registry } from "solid-js/refresh"');
-    expect(code).not.toContain('"solid-refresh"');
+    expect(code).toContain('import { $$registry as _$$registry } from "nova-js/refresh"');
+    expect(code).not.toContain('"nova-refresh"');
   });
 });

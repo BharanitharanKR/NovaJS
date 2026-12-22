@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  *
  * Fixture for solidjs/solid#3950: a streamed `<Loading>` whose content
  * renders a store array through `<For>` and, from `onSettled`, removes the
@@ -8,7 +8,7 @@
  * generates: test/server/onsettled-store-write-3950.gen.spec.tsx writes the
  * chunks test/hydration/onsettled-store-write-3950.spec.tsx replays.
  */
-import { createStore, For, Loading, onSettled, reconcile } from "solid-js";
+import { createStore, For, Loading, onSettled, reconcile } from "nova-js";
 
 type Item = { id: string; label: string };
 type State = { items: Item[] };

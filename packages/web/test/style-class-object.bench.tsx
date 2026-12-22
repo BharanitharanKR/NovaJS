@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 
@@ -17,7 +17,7 @@
 //               re-applied these).
 
 import { afterAll, bench } from "vitest";
-import { createRoot, createSignal, createStore, flush } from "solid-js";
+import { createRoot, createSignal, createStore, flush } from "nova-js";
 import { insert } from "../src/index.js";
 
 const N = 500;

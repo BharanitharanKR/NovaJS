@@ -2,7 +2,7 @@
  * @vitest-environment jsdom
  */
 import { describe, expect, test } from "vitest";
-import { createSignal, flush } from "solid-js";
+import { createSignal, flush } from "nova-js";
 import { assign, render, setProperty, spread } from "../src/client.js";
 
 function createInput(type: string) {

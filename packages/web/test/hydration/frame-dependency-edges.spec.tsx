@@ -1,12 +1,12 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  */
 // Dependency edges — client half, deferred hydration: a write before the idle
 // pass mounts only the unmounted occurrences the server recorded as reading
 // the written signal, before the write applies. Hydrates the document
 // test/server/frame-dependency-edges.spec.tsx rendered.
 import { describe, expect, test } from "vitest";
-import { flush } from "solid-js";
+import { flush } from "nova-js";
 import { shop } from "../harness/frame-dependency-edges.jsx";
 import { drain } from "./frame-live-document-helpers.js";
 import { bootEdges, deferredHydration } from "./frame-dependency-edges-helpers.jsx";

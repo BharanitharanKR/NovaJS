@@ -1,6 +1,6 @@
 /**
  * Types for `generate-diagnostics-json.mjs`, for the agreement test in
- * `packages/solid/test/diagnostics-catalog.spec.ts`.
+ * `packages/nova/test/diagnostics-catalog.spec.ts`.
  */
 export const DEV_TS: string;
 export const RFC_MD: string;

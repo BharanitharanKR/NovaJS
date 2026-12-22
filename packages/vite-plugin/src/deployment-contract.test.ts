@@ -11,12 +11,12 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createBuilder, type InlineConfig, type Plugin } from 'vite';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import solidPlugin from './index.js';
+import novaPlugin from './index.js';
 
 let root: string;
 
 beforeAll(async () => {
-  root = await realpath(await mkdtemp(path.join(tmpdir(), 'solid-deployment-contract-')));
+  root = await realpath(await mkdtemp(path.join(tmpdir(), 'nova-deployment-contract-')));
   await symlink(
     fileURLToPath(new URL('../node_modules', import.meta.url)),
     path.join(root, 'node_modules'),
@@ -26,7 +26,7 @@ beforeAll(async () => {
   await writeFile(
     path.join(root, 'src/App.tsx'),
     [
-      "import { getRequestEvent } from '@solidjs/web';",
+      "import { getRequestEvent } from '@novajs/web';",
       'export default function App() {',
       '  const event = getRequestEvent() as { nativeEvent?: { marker?: string } } | undefined;',
       "  return <h1>native event: {event?.nativeEvent?.marker ?? 'none'}</h1>;",
@@ -61,7 +61,7 @@ function provider(output: string): Plugin {
 
 async function buildApp(
   output: string,
-  options: Parameters<typeof solidPlugin>[0],
+  options: Parameters<typeof novaPlugin>[0],
   config: InlineConfig = {},
 ) {
   const builder = await createBuilder({
@@ -70,7 +70,7 @@ async function buildApp(
     // Own optimizer cache: node_modules is a symlink to the repo's.
     cacheDir: path.join(root, '.vite'),
     logLevel: 'silent',
-    plugins: [solidPlugin(options), provider(output)],
+    plugins: [novaPlugin(options), provider(output)],
     ...config,
   });
   await builder.buildApp();
@@ -130,17 +130,17 @@ describe('deployment contract', () => {
 
   it('reads the client manifest from memory when a config file makes a plugin per environment', async () => {
     let evaluations = 0;
-    (globalThis as any).__solidContractConfig = () => {
+    (globalThis as any).__novaContractConfig = () => {
       evaluations++;
       return {
         plugins: [
-          solidPlugin({ start: true, ssr: true, serverFunctions: true }),
+          novaPlugin({ start: true, ssr: true, serverFunctions: true }),
           provider('.file-output'),
         ],
       };
     };
     const configFile = path.join(root, 'vite.config.mjs');
-    await writeFile(configFile, 'export default globalThis.__solidContractConfig();\n');
+    await writeFile(configFile, 'export default globalThis.__novaContractConfig();\n');
     try {
       const builder = await createBuilder({
         root,
@@ -151,13 +151,13 @@ describe('deployment contract', () => {
       await builder.buildApp();
     } finally {
       await rm(configFile);
-      delete (globalThis as any).__solidContractConfig;
+      delete (globalThis as any).__novaContractConfig;
     }
     expect(evaluations).toBeGreaterThan(1);
     const publicDir = path.join(root, '.file-output/public');
     expect(existsSync(path.join(publicDir, '.vite'))).toBe(false);
     expect(
-      existsSync(path.join(root, '.file-output/server/.vite/solid-server-functions.json')),
+      existsSync(path.join(root, '.file-output/server/.vite/nova-server-functions.json')),
     ).toBe(true);
 
     const serverEntry = path.join(root, '.file-output/server/server.js');
@@ -185,7 +185,7 @@ describe('deployment contract', () => {
     await writeFile(
       path.join(root, 'src/LazyApp.tsx'),
       [
-        "import { lazy } from 'solid-js';",
+        "import { lazy } from 'nova-js';",
         "const Page = lazy(() => import('./Page'));",
         'export default function LazyApp() {',
         '  return <Page />;',
@@ -223,7 +223,7 @@ describe('deployment contract', () => {
       enumerable: true,
       get: () => {
         instances++;
-        return [solidPlugin({ ssr: true, start: { app: 'src/LazyApp.tsx' } }), rebuildingProvider];
+        return [novaPlugin({ ssr: true, start: { app: 'src/LazyApp.tsx' } }), rebuildingProvider];
       },
     });
     const builder = await createBuilder(config);
@@ -260,7 +260,7 @@ describe('deployment contract', () => {
     expect(clientEntry(html, publicDir)).toEqual({ src: expect.any(String), exists: true });
     // The rebuild wrote the same files instead of a second copy of the app.
     const entries = readdirSync(path.join(publicDir, 'assets')).filter((file) =>
-      file.startsWith('virtual_solid-ssr-entry-client-'),
+      file.startsWith('virtual_nova-ssr-entry-client-'),
     );
     expect(entries).toHaveLength(1);
   }, 120_000);

@@ -20,10 +20,10 @@ export interface TransformOptions {
    * Defaults to the working directory.
    */
   root?: string;
-  /** Default `"@solidjs/web"`. */
+  /** Default `"@novajs/web"`. */
   moduleName?: string;
   /**
-   * Source syntax frontend, matching `@solidjs/babel-plugin`: `"auto"`
+   * Source syntax frontend, matching `@novajs/babel-plugin`: `"auto"`
    * (default) routes `.tsrx` filenames through the TSRX frontend and
    * everything else through standard JSX; `"tsrx"` and `"jsx"` force a
    * frontend regardless of filename. TSRX support is experimental.
@@ -212,7 +212,7 @@ export function transformDirectivesAsync(
 
 /**
  * Options for the experimental `lazy()` module-URL pass (ported from
- * vite-plugin-solid's `lazy-module-url` Babel plugin).
+ * @novajs/vite-plugin's `lazy-module-url` Babel plugin).
  */
 export interface TransformLazyOptions {
   /**
@@ -231,8 +231,8 @@ export function transformLazyAsync(
 ): Promise<TransformResult>;
 
 /**
- * Options for the experimental solid-refresh HMR pass (ported from the
- * `solid-refresh` Babel plugin, `jsx: false` mode). Dev-only.
+ * Options for the experimental nova-refresh HMR pass (ported from the
+ * `nova-refresh` Babel plugin, `jsx: false` mode). Dev-only.
  */
 export interface TransformRefreshOptions {
   /**
@@ -241,7 +241,7 @@ export interface TransformRefreshOptions {
    */
   filename?: string;
   /**
-   * Selects the HMR API — the runtime modes `solid-js/refresh` knows:
+   * Selects the HMR API — the runtime modes `nova-js/refresh` knows:
    * `import.meta.hot` (vite), or `module.hot` / `import.meta.webpackHot`
    * (standard: webpack, Rspack — the runtime probes for whichever exists).
    * @default "standard"
@@ -249,7 +249,7 @@ export interface TransformRefreshOptions {
   bundler?: "vite" | "standard";
   /**
    * Wrap top-level `render()`/`hydrate()` calls (imported from
-   * `@solidjs/web`) with `hot.dispose` cleanup.
+   * `@novajs/web`) with `hot.dispose` cleanup.
    * @default true
    */
   fixRender?: boolean;
@@ -260,14 +260,14 @@ export interface TransformRefreshOptions {
   granular?: boolean;
   /**
    * The Babel plugin's JSX-granularity mode is not ported; only `false` is
-   * accepted (what vite-plugin-solid passes).
+   * accepted (what @novajs/vite-plugin passes).
    */
   jsx?: false;
   /**
    * Module the runtime helpers (`$$registry`, `$$component`, `$$refresh`,
-   * `$$decline`) are imported from. The dev-only `solid-js/refresh` entry
+   * `$$decline`) are imported from. The dev-only `nova-js/refresh` entry
    * exposes the same frozen ABI.
-   * @default "solid-refresh"
+   * @default "nova-refresh"
    */
   importSource?: string;
   sourceMap?: boolean;
@@ -287,13 +287,13 @@ export function transformRefreshAsync(
  * after the identifier they are declared as. `const [count, setCount] =
  * createSignal(0)` becomes `createSignal(0, { name: "count" })`; inside a
  * non-component function the name is prefixed with that function's
- * (`createCounter.count`). Only calls resolving to imports from `solid-js` /
- * `@solidjs/signals` are named, and an explicit `name` is never overridden.
+ * (`createCounter.count`). Only calls resolving to imports from `nova-js` /
+ * `@novajs/signals` are named, and an explicit `name` is never overridden.
  * Plain JavaScript in and out, so it applies to `.ts`/`.js` modules too.
  * This standalone pass is the single owner of primitive naming: the build
- * tool (`@solidjs/vite-plugin`) runs it on every module — `.ts`, `.js` and
+ * tool (`@novajs/vite-plugin`) runs it on every module — `.ts`, `.js` and
  * JSX files alike — independently of which JSX compiler (this one or
- * `@solidjs/babel-plugin`) handles the file's JSX. `transform()`'s
+ * `@novajs/babel-plugin`) handles the file's JSX. `transform()`'s
  * `sourceNames` option covers only the JSX-level kinds.
  */
 export interface TransformSourceNamesOptions {

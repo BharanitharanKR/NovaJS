@@ -7,8 +7,8 @@
  * component's output changes.
  */
 
-import { createMemo, createSignal, flush, Loading, Show } from "solid-js";
-import { render } from "@solidjs/web";
+import { createMemo, createSignal, flush, Loading, Show } from "nova-js";
+import { render } from "@novajs/web";
 import h from "../src/hyperscript.js";
 
 const settle = async () => {

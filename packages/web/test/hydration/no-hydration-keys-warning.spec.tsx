@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  *
  * A server build compiled without hydratable output (the Vite plugin without
@@ -8,7 +8,7 @@
  * warns at hydration end instead.
  */
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
-import { hydrate } from "@solidjs/web";
+import { hydrate } from "@novajs/web";
 
 const settle = () => new Promise(r => setTimeout(r, 20));
 

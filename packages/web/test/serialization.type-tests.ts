@@ -1,8 +1,8 @@
 // Compile-only guard for the serialization subpath's plugin-authoring
 // surface: `createPlugin` and `OpaqueReference` must be importable from
-// `@solidjs/web/serialization` — the version-pinned re-export (a plugin
+// `@novajs/web/serialization` — the version-pinned re-export (a plugin
 // built against the author's own seroval dependency edge emits nodes the
-// runtime's copy can't interpret; solid-start #1474) — and the authored
+// runtime's copy can't interpret; nova-start #1474) — and the authored
 // plugin must be usable with every `plugins`/codec option the entry
 // exposes. Runs under `test-types` against the built serialization types
 // (`pnpm types` first).
@@ -14,7 +14,7 @@ import {
   serializeJSON,
   type SerializerPlugin,
   type SerovalNode
-} from "@solidjs/web/serialization";
+} from "@novajs/web/serialization";
 
 class Money {
   constructor(readonly cents: number) {}

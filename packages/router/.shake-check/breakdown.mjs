@@ -19,7 +19,7 @@ writeFileSync(
 );
 
 // client build: isServer folds to false, rest of the web runtime stays external
-const SHIMMED = ["@solidjs/web", "@solidjs/web/server-functions"];
+const SHIMMED = ["@novajs/web", "@novajs/web/server-functions"];
 const EXT = "\0ext:";
 const webShim = {
   name: "web-shim",
@@ -37,7 +37,7 @@ const webShim = {
 
 const bundle = await rollup({
   input: virtual,
-  external: id => id === "solid-js" || id.startsWith("solid-js/"),
+  external: id => id === "nova-js" || id.startsWith("nova-js/"),
   treeshake: { moduleSideEffects: "no-external" },
   plugins: [
     webShim,
@@ -46,7 +46,7 @@ const bundle = await rollup({
       cwd: root,
       extensions: [".js", ".ts", ".tsx"],
       babelHelpers: "bundled",
-      presets: ["solid", "@babel/preset-typescript"],
+      presets: ["nova", "@babel/preset-typescript"],
       exclude: ["node_modules/**"]
     })
   ],

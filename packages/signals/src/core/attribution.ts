@@ -38,7 +38,7 @@ import type { Computed, Owner, Signal } from "./types.js";
 
 /**
  * "Why did this run" attribution — the engine behind
- * `@solidjs/signals/attribution`.
+ * `@novajs/signals/attribution`.
  *
  * The runtime already knows the full dependency set of every scope; this
  * module surfaces it. Every value commit stamps its node with a ChangeRecord
@@ -1690,7 +1690,7 @@ function logRerun(event: RerunEvent): void {
  * the runtimes' records arrive, so a consumer has one subscribe. The folds
  * over those records — `costs()`, `feedback()` — and the point queries —
  * `why()`, `subscriptions()` — and the formatters — `formatRerun()`,
- * `formatOrigin()` — are named exports of `@solidjs/signals/attribution`
+ * `formatOrigin()` — are named exports of `@novajs/signals/attribution`
  * rather than methods here, so a consumer that only wants records (a
  * production adapter) does not ship the tables a console or an agent reads;
  * importing a fold is what turns its accounting on.
@@ -2030,7 +2030,7 @@ function checkEffectCycle(el: Computed<any>, causes: ChangeRecord[]): void {
 // --- Effect relay tears -------------------------------------------------------
 //
 // Derived state kept in sync by an effect — `createEffect(() => filter(a()),
-// v => setS(v))` — is the React habit Solid does not need, but "should have
+// v => setS(v))` — is the React habit Nova does not need, but "should have
 // been a memo" is a claim about intent the runtime cannot see. What it CAN
 // see is the harm: every scope that reads both `a` and `S` runs twice for one
 // write of `a` — once in the flush where `a` changed (against stale `S`), and
@@ -2042,7 +2042,7 @@ function checkEffectCycle(el: Computed<any>, causes: ChangeRecord[]): void {
 // The intent heuristics are then confidence modifiers on the message, not
 // gates. Two are cheap and honest:
 // - copy: the written value IS the effect's compute output (one `===` per
-//   effect-phase write). By Solid's contract the compute half is a pure
+//   effect-phase write). By Nova's contract the compute half is a pure
 //   function of its tracked reads, so the written value is derivable — a
 //   memo — with no guess about the callback's purity. Near-certain, so it
 //   warns on its own once it has repeated, even with no double-running
@@ -2514,7 +2514,7 @@ function checkListIdentity(
 // indirection (an effect that imperatively writes a signal a fetch depends
 // on) are not chained — only graph-provable causality counts. And a cache
 // handing out FRESH wrapper promises over old work defeats identity tracking
-// unless it marks them (Solid Router's query() wraps exactly this way — its
+// unless it marks them (Nova Router's query() wraps exactly this way — its
 // preloads must mark) — the residual blind spot is why the depth-2 verdict
 // stays at `info` severity with no console output.
 
@@ -2691,7 +2691,7 @@ function checkWaterfall(el: Computed<any>, chain: FlightLink[], ms: number): voi
     `dependency is intrinsic, preload the dependent data or join the requests ` +
     `server-side. If this work WAS already started elsewhere (a preloader or request ` +
     `cache), have that layer stamp its promises with attribution.markFlight() ` +
-    `from "@solidjs/signals/attribution".`;
+    `from "@novajs/signals/attribution".`;
   // Depth 2 is advisory-only (structured consumers see it; the console does
   // not): a 2-chain can be an intrinsic data dependency or an unmarked
   // preload. A 3+ chain that survived the origin test is near-certainly
@@ -2717,7 +2717,7 @@ function checkWaterfall(el: Computed<any>, chain: FlightLink[], ms: number): voi
 // write (and everything derived from it) stays staged in a transition until
 // the async settles, so the screen never shows a torn state. That guarantee
 // has a cost the graph cannot see on its own — from the user's side, the
-// click did nothing until the data came back. Solid gives the screen four
+// click did nothing until the data came back. Nova gives the screen four
 // ways to acknowledge the wait: `isPending()` companions, `latest()` shadows,
 // optimistic values (`createOptimistic`/`createOptimisticStore`, or an action
 // writing them), and `affects()` marks. Each one is a graph fact this engine
@@ -3618,7 +3618,7 @@ function checkStackedHolds(t: Transition, hold: HoldEvent, subject: Signal<any>)
 
 // --- Navigations ------------------------------------------------------------------
 //
-// A navigation in Solid 2 is not a primitive: it is a plain write to the
+// A navigation in Nova 2 is not a primitive: it is a plain write to the
 // location (reads pull the route's async, and the runtime holds the write
 // until the data is ready), so the engine already sees everything a
 // navigation costs — the hold, the re-runs, the blockers, the silence — with

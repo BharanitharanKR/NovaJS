@@ -1,9 +1,9 @@
-import { onCleanup, onSettled, runWithOwner } from "solid-js";
+import { onCleanup, onSettled, runWithOwner } from "nova-js";
 import { bindEvent, saveCurrentDepth } from "./history.js";
 import type { RouterHistory } from "./history.js";
 
-const STORAGE_KEY = "solid-router:scroll";
-const AUTO_KEY = "solid-router:scroll-auto";
+const STORAGE_KEY = "nova-router:scroll";
+const AUTO_KEY = "nova-router:scroll-auto";
 
 /**
  * Explicit scroll restoration for back/forward navigation. The browser's

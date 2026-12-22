@@ -19,16 +19,16 @@
  */
 import { AsyncLocalStorage } from "node:async_hooks";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { markSafeError, respond } from "@solidjs/web";
+import { markSafeError, respond } from "@novajs/web";
 import {
   ERROR_HEADER,
   decodeErrorHeaderValue,
   handleServerFunctionRequest,
   registerServerFunction
-} from "@solidjs/web/server-functions/server";
-import { createServerReference } from "@solidjs/web/server-functions/client";
+} from "@novajs/web/server-functions/server";
+import { createServerReference } from "@novajs/web/server-functions/client";
 
-const RequestContext = Symbol.for("solid.RequestContext");
+const RequestContext = Symbol.for("nova.RequestContext");
 
 beforeAll(() => {
   (globalThis as any)[RequestContext] = new AsyncLocalStorage();

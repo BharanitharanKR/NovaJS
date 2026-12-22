@@ -26,7 +26,7 @@ import { observeFrameApply } from "../../src/observe.js";
 
 // Replaced per build (see src/observe.ts): the observe emitters fold out of
 // the prod artifact behind it, call sites included.
-const IS_OBSERVE = "_SOLID_OBSERVE_" as unknown as boolean;
+const IS_OBSERVE = "_NOVA_OBSERVE_" as unknown as boolean;
 
 // EXPERIMENTAL — the frames/server-components surface ships as an
 // experimental preview, excluded from the 2.0 stability guarantee: API
@@ -361,13 +361,13 @@ function applyFrames(response, host, options = {}, observation) {
 }
 
 /** Brands an inline-rendered server component with its function id. */
-export const SERVER_COMPONENT = /*#__PURE__*/ Symbol.for("solid.server-component");
+export const SERVER_COMPONENT = /*#__PURE__*/ Symbol.for("nova.server-component");
 
 /** The unwrapped server component behind an inline-render wrap. */
-export const SERVER_COMPONENT_SOURCE = /*#__PURE__*/ Symbol.for("solid.server-component-source");
+export const SERVER_COMPONENT_SOURCE = /*#__PURE__*/ Symbol.for("nova.server-component-source");
 
 /** The call's wire address (`frameAddress`), for regions to be emitted under. */
-export const SERVER_COMPONENT_ADDRESS = /*#__PURE__*/ Symbol.for("solid.server-component-address");
+export const SERVER_COMPONENT_ADDRESS = /*#__PURE__*/ Symbol.for("nova.server-component-address");
 
 /**
  * The binding brand on values the transport resolves: `{ component, address }`
@@ -381,7 +381,7 @@ export const SERVER_COMPONENT_ADDRESS = /*#__PURE__*/ Symbol.for("solid.server-c
  * address's resident store) — and a different function swaps normally.
  * `Symbol.for`, so consumers honor it without importing this module.
  */
-export const COMPONENT_BINDING = /*#__PURE__*/ Symbol.for("solid.component-binding");
+export const COMPONENT_BINDING = /*#__PURE__*/ Symbol.for("nova.component-binding");
 
 // A content TOKEN names one staged response for an address: `address`, the
 // separator, the response's version. Mounts receive tokens through their
@@ -522,7 +522,7 @@ function parseServerComponent(value, ctx) {
 // transports are built around. The JSDoc cast keeps the type contract.
 /** @type {import("seroval").Plugin<Function, { id: any, address: any }>} */
 export const ServerComponentPlugin = {
-  tag: "solid/server-component",
+  tag: "nova/server-component",
   test(value) {
     return typeof value === "function" && SERVER_COMPONENT in value;
   },
@@ -593,7 +593,7 @@ export function flightCodec(codec) {
  * The client mirror of `frameTransformResult`, shaped for the server-function
  * client's `responseHandler` seam: frame-stream responses resolve the call
  * with a **binding** — a callable wrapper branded `COMPONENT_BINDING` — so
- * an equals-gated consumer (Solid's `dynamic`) never remounts across
+ * an equals-gated consumer (Nova's `dynamic`) never remounts across
  * refetches or argument changes; the response streams into the address's
  * resident store as the only observable effect.
  *
@@ -664,7 +664,7 @@ export function createServerComponentHandler<C>(options: ServerComponentHandlerO
  * client's `responseHandler` seam: frame-stream responses resolve the call
  * with a **binding** instead of data — a callable wrapper branded
  * `COMPONENT_BINDING: { component, address }` — so an equals-gated consumer
- * (Solid's `dynamic`) never remounts across refetches OR argument changes;
+ * (Nova's `dynamic`) never remounts across refetches OR argument changes;
  * the response streams into the address's resident store as the only
  * observable effect.
  *

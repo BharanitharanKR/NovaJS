@@ -1,5 +1,5 @@
 /**
- * `@solidjs/web/frames/wire` — the frames client's LIVE WIRE tier (frames
+ * `@novajs/web/frames/wire` — the frames client's LIVE WIRE tier (frames
  * savings pass §3 row C2, E.a2): what a `live()` loop's connection needs of
  * the frames transport, loaded on demand through the tier mechanism
  * (`prepareTier("wire")`, frame-client.ts).
@@ -56,7 +56,7 @@
  */
 // The eager frames client — the SHARED instance the app runs (external in the
 // dist build: rollup.config.js's externalizeFramesClient resolves this to
-// `@solidjs/web/frames`; `applyFrameResponse` must be the one the handler's
+// `@novajs/web/frames`; `applyFrameResponse` must be the one the handler's
 // own host routes through).
 import { applyFrameResponse } from "./client.js";
 // The transport's have-list header name and budget — two literals, bundled
@@ -64,7 +64,7 @@ import { applyFrameResponse } from "./client.js";
 import { FRAME_HAVE_BUDGET, FRAME_HAVE_HEADER, ends } from "./frame-transport.js";
 // The server-function wire layer — the SHARED built instance (external:
 // rollup.config.js's externalizeSharedTransport resolves this to
-// `@solidjs/web/server-functions/client`).
+// `@novajs/web/server-functions/client`).
 import {
   ChunkReader,
   LIVE_WIRE,

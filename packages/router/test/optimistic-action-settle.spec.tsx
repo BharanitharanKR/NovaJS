@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
-import { action, createMemo, createOptimisticStore, Loading } from "solid-js";
-import { redirect, render } from "@solidjs/web";
+import { action, createMemo, createOptimisticStore, Loading } from "nova-js";
+import { redirect, render } from "@novajs/web";
 import {
   formAction as routerAction,
   createRouter,

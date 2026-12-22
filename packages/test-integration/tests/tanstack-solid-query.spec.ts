@@ -14,11 +14,11 @@ import { dirname, join, resolve } from "path";
 import { spawnSync } from "child_process";
 
 /**
- * Integration check: the TanStack Solid Query adapter's full suite against the
- * WORKSPACE-BUILT core — solid-js, @solidjs/signals, and @solidjs/web packed
+ * Integration check: the TanStack Nova Query adapter's full suite against the
+ * WORKSPACE-BUILT core — nova-js, @novajs/signals, and @novajs/web packed
  * from this tree and installed together, never a registry mix — compiled by
- * the WORKSPACE-BUILT compiler (@solidjs/compiler with this tree's native
- * binding, @solidjs/babel-plugin), never the registry's.
+ * the WORKSPACE-BUILT compiler (@novajs/compiler with this tree's native
+ * binding, @novajs/babel-plugin), never the registry's.
  *
  * Both halves matter. Compiled output and runtime are one contract: rc.9
  * moved delegated event handlers to the `_$$<type>` key, and against the
@@ -45,25 +45,25 @@ import { spawnSync } from "child_process";
  */
 
 // The ref the gate tracks — overridable for one-off runs via
-// SOLID_QUERY_GATE_REPO. The question a release must answer is "does OUR
+// NOVA_QUERY_GATE_REPO. The question a release must answer is "does OUR
 // next core break the adapter people will install alongside it". That
 // adapter is @tanstack/solid-query 6 (the `rc` dist-tag), developed and
-// released from TanStack's `solid-query-v6-pre` branch — the Solid 2.0
+// released from TanStack's `solid-query-v6-pre` branch — the Nova 2.0
 // pairing (TanStack/query#11326) merged there, not `main`, which still
 // carries the Solid 1.x adapter. Flip to "TanStack/query" when v6 lands on
 // main.
-const QUERY_REPO = process.env.SOLID_QUERY_GATE_REPO ?? "TanStack/query#solid-query-v6-pre";
+const QUERY_REPO = process.env.NOVA_QUERY_GATE_REPO ?? "TanStack/query#solid-query-v6-pre";
 
-const CORE_PACKAGES = ["signals", "solid", "web"] as const;
-// The compiler side of the contract. The fixture's @solidjs/vite-plugin
-// loads both: @solidjs/compiler in every mode (lazy/refresh/server-function
-// passes and, by default, JSX), @solidjs/babel-plugin for `compiler: "babel"`.
+const CORE_PACKAGES = ["signals", "nova", "web"] as const;
+// The compiler side of the contract. The fixture's @novajs/vite-plugin
+// loads both: @novajs/compiler in every mode (lazy/refresh/server-function
+// passes and, by default, JSX), @novajs/babel-plugin for `compiler: "babel"`.
 const COMPILER_PACKAGES = ["compiler", "babel-plugin"] as const;
-// @solidjs/compiler's optionalDependencies pin platform binaries to THIS
+// @novajs/compiler's optionalDependencies pin platform binaries to THIS
 // version, which reaches the registry only after release.mjs publishes them
 // — after this gate. Resolve them to the in-repo stubs (no .node inside),
 // exactly as the workspace's own pnpm-workspace.yaml does, and hand the
-// loader the locally built binding through SOLID_COMPILER_NATIVE.
+// loader the locally built binding through NOVA_COMPILER_NATIVE.
 const COMPILER_PLATFORMS = [
   "darwin-x64",
   "darwin-arm64",
@@ -100,7 +100,7 @@ function pack(packageRoot: string) {
 // (stripped from the published declarations: TS2305 in the adapter's
 // type-check), and rc.13 adds the public hydration API that replaces it. Until the
 // adapter migrates upstream, the gate applies that migration to the fetched
-// fixture; when upstream no longer imports `sharedConfig` from solid-js,
+// fixture; when upstream no longer imports `sharedConfig` from nova-js,
 // detection finds nothing and the patch is skipped on its own.
 const SHARED_CONFIG_PATCH = join(
   __dirname,
@@ -108,7 +108,7 @@ const SHARED_CONFIG_PATCH = join(
   "tanstack-solid-query-public-hydration.diff"
 );
 const ADAPTER_SOURCES = ["packages/solid-query/src", "packages/solid-query-devtools/src"];
-const SHARED_CONFIG_IMPORT = /import\s*\{[^}]*\bsharedConfig\b[^}]*\}\s*from\s*['"]solid-js['"]/;
+const SHARED_CONFIG_IMPORT = /import\s*\{[^}]*\bsharedConfig\b[^}]*\}\s*from\s*['"]nova-js['"]/;
 
 // TEMPORARY — delete this block and the patch file once the adapter's
 // hydration test stops pinning the old latch. A shell node outside every
@@ -202,7 +202,7 @@ function newestMtime(dir: string): number {
   return newest;
 }
 
-// The native binding `pnpm --filter @solidjs/compiler run build` leaves next
+// The native binding `pnpm --filter @novajs/compiler run build` leaves next
 // to index.js, in the loader's own preference order. The published package
 // ships no local binary (see its "files"), so the packed tarball needs this
 // handed to it explicitly.
@@ -221,7 +221,7 @@ function locateCompilerBinding(): string {
   const found = candidates.map(file => join(compilerDir, file)).find(existsSync);
   if (!found) {
     throw new Error(
-      "packages/compiler has no native binding. Run `pnpm --filter @solidjs/compiler run build` first."
+      "packages/compiler has no native binding. Run `pnpm --filter @novajs/compiler run build` first."
     );
   }
   // A binding older than the compiler's sources would silently gate the
@@ -229,13 +229,13 @@ function locateCompilerBinding(): string {
   // to catch. (CI builds it in the release job; this guards local runs.)
   if (statSync(found).mtimeMs < newestMtime(join(compilerDir, "src"))) {
     throw new Error(
-      `${found} is older than packages/compiler/src. Rebuild with \`pnpm --filter @solidjs/compiler run build\`.`
+      `${found} is older than packages/compiler/src. Rebuild with \`pnpm --filter @novajs/compiler run build\`.`
     );
   }
   return found;
 }
 
-describe("TanStack Solid Query against workspace-built core", () => {
+describe("TanStack Nova Query against workspace-built core", () => {
   const queryRepoDir = resolve(
     join(__dirname, "fixtures", "downloaded", QUERY_REPO.replace(/[#/]/g, "-"))
   );
@@ -279,20 +279,20 @@ describe("TanStack Solid Query against workspace-built core", () => {
     // pnpm.overrides is silently ignored there — measured, not assumed).
     const workspaceYamlPath = join(queryRepoDir, "pnpm-workspace.yaml");
     const workspaceYaml = readFileSync(workspaceYamlPath, "utf8");
-    // The fixture's own @solidjs/vite-plugin predates the switch from
-    // @dom-expressions/compiler to @solidjs/compiler; older plugins ignore the
+    // The fixture's own @novajs/vite-plugin predates the switch from
+    // @dom-expressions/compiler to @novajs/compiler; older plugins ignore the
     // packed compiler entirely. Lift it to the plugin this tree is tested
     // with — the root devDependency, one source of truth — so the fixture is
     // compiled through the same plugin the examples and suites use.
     const vitePluginVersion = JSON.parse(readFileSync(join(repoRoot, "package.json"), "utf8"))
-      .devDependencies["@solidjs/vite-plugin"];
-    expect(vitePluginVersion, "root devDependency @solidjs/vite-plugin").toBeTruthy();
+      .devDependencies["@novajs/vite-plugin"];
+    expect(vitePluginVersion, "root devDependency @novajs/vite-plugin").toBeTruthy();
     const overrideLines = [
       ...tarballs.map(t => `  '${t.name}': 'file:${t.path}'`),
       ...COMPILER_PLATFORMS.map(
-        p => `  '@solidjs/compiler-${p}': 'link:${join(packageRoot("compiler"), "npm", p)}'`
+        p => `  '@novajs/compiler-${p}': 'link:${join(packageRoot("compiler"), "npm", p)}'`
       ),
-      `  '@solidjs/vite-plugin': '${vitePluginVersion}'`
+      `  '@novajs/vite-plugin': '${vitePluginVersion}'`
     ].join("\n");
     if (/^overrides:/m.test(workspaceYaml)) {
       writeFileSync(
@@ -314,7 +314,7 @@ describe("TanStack Solid Query against workspace-built core", () => {
     // same version string); pnpm materializes file: overrides under a
     // store path containing `file+`, so the symlink's real path is the
     // honest probe.
-    const solidQueryDir = join(queryRepoDir, "packages", "solid-query");
+    const novaQueryDir = join(queryRepoDir, "packages", "solid-query");
     const fromTarball = (path: string, dep: string) => {
       expect(existsSync(path), `${dep} is not installed`).toBe(true);
       const real = realpathSync(path);
@@ -324,44 +324,44 @@ describe("TanStack Solid Query against workspace-built core", () => {
       ).toBe(true);
       return real;
     };
-    const solidJsReal = fromTarball(join(solidQueryDir, "node_modules", "solid-js"), "solid-js");
-    // signals is transitive (a dependency of solid-js), so it only exists
-    // in the store — probe it through solid-js's sibling links.
-    fromTarball(join(solidJsReal, "..", "@solidjs", "signals"), "@solidjs/signals");
-    // @solidjs/web becomes a solid-query dependency with TanStack/query
+    const novaJsReal = fromTarball(join(novaQueryDir, "node_modules", "nova-js"), "nova-js");
+    // signals is transitive (a dependency of nova-js), so it only exists
+    // in the store — probe it through nova-js's sibling links.
+    fromTarball(join(novaJsReal, "..", "@novajs", "signals"), "@novajs/signals");
+    // @novajs/web becomes a solid-query dependency with TanStack/query
     // PR #11326; on earlier mains nothing requests it, so there is
     // nothing the registry could poison. When present it must be ours.
-    const webLink = join(solidQueryDir, "node_modules", "@solidjs", "web");
-    if (existsSync(webLink)) fromTarball(webLink, "@solidjs/web");
-    // The compiler pair is requested by @solidjs/vite-plugin, not by
+    const webLink = join(novaQueryDir, "node_modules", "@novajs", "web");
+    if (existsSync(webLink)) fromTarball(webLink, "@novajs/web");
+    // The compiler pair is requested by @novajs/vite-plugin, not by
     // solid-query, so probe it through the plugin's own resolution — the
     // path the fixture's vite config actually loads.
     const vitePluginReal = realpathSync(
-      join(solidQueryDir, "node_modules", "@solidjs", "vite-plugin")
+      join(novaQueryDir, "node_modules", "@novajs", "vite-plugin")
     );
     expect(
       JSON.parse(readFileSync(join(vitePluginReal, "package.json"), "utf8")).version,
-      "@solidjs/vite-plugin was not lifted to the workspace's version"
+      "@novajs/vite-plugin was not lifted to the workspace's version"
     ).toBe(vitePluginVersion);
-    // (vitePluginReal is `<store>/node_modules/@solidjs/vite-plugin`; its
+    // (vitePluginReal is `<store>/node_modules/@novajs/vite-plugin`; its
     // dependencies are siblings under the same scope directory.)
-    for (const name of ["@solidjs/compiler", "@solidjs/babel-plugin"]) {
-      fromTarball(join(vitePluginReal, "..", name.slice("@solidjs/".length)), name);
+    for (const name of ["@novajs/compiler", "@novajs/babel-plugin"]) {
+      fromTarball(join(vitePluginReal, "..", name.slice("@novajs/".length)), name);
     }
 
     // The suite's typecheck half resolves @tanstack/query-core through
     // project references — dist-ts must exist (`tsc --build` follows the
     // reference graph). A type error here fails the gate: it is exactly how
     // a declaration the adapter relies on going missing shows up (TS2305).
-    run("pnpm run compile", solidQueryDir);
+    run("pnpm run compile", novaQueryDir);
 
     // spawnSync, not shelljs: a runner that dies on a signal (V8's heap OOM
     // aborts) has no exit code, and shelljs reported that as 0 — a crashed
     // suite read as green. Judge the exit and the signal separately.
     const result = spawnSync("npx", ["vitest", "run"], {
-      cwd: solidQueryDir,
+      cwd: novaQueryDir,
       stdio: "inherit",
-      env: { ...process.env, SOLID_COMPILER_NATIVE: compilerBinding }
+      env: { ...process.env, NOVA_COMPILER_NATIVE: compilerBinding }
     });
     expect(result.error, "vitest could not be started").toBeUndefined();
     expect(result.signal, "vitest was killed by a signal").toBeNull();

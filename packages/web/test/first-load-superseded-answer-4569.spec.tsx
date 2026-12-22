@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  *
  * #4569 (ruled 2026-10-31, today's behaviour; D-23, F-9, S-40; #3373, #4459, #4495): a first
@@ -18,7 +18,7 @@
  * `packages/signals/tests/first-load-superseded-answer-4569.test.ts`.
  */
 import { render } from "../src/index.js";
-import { createMemo, createSignal, flush, isPending, Loading } from "solid-js";
+import { createMemo, createSignal, flush, isPending, Loading } from "nova-js";
 import { expect, it } from "vitest";
 
 const tick = async () => {

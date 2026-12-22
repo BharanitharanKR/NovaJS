@@ -10,7 +10,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { acceptedEncodings } from './node-entry/encoding.js';
 import { precompressDir, precompressFile } from './precompress.js';
 
-const root = mkdtempSync(path.join(tmpdir(), 'solid-node-compress-'));
+const root = mkdtempSync(path.join(tmpdir(), 'nova-node-compress-'));
 afterAll(() => rmSync(root, { recursive: true, force: true }));
 
 // Repetitive enough to compress well, large enough to clear the 1 KiB floor.
@@ -102,7 +102,7 @@ async function emitNodeEntry(serverDir: string, clientDir: string, precompressed
     `export const handleRequest = async () => new Response('from handler', { status: 404 });\n`,
   );
   const file = path.join(serverDir, 'node.js');
-  writeFileSync(file, `const SOLID_NODE_CONFIG = ${JSON.stringify(config)};\n${output[0].code}`);
+  writeFileSync(file, `const NOVA_NODE_CONFIG = ${JSON.stringify(config)};\n${output[0].code}`);
   return file;
 }
 

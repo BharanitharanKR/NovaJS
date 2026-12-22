@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 // #4440: a per-key guess whose action landed and whose `refresh` is still in
@@ -16,7 +16,7 @@ import {
   flush,
   refresh,
   untrack
-} from "solid-js";
+} from "nova-js";
 import { render } from "../src/index.js";
 
 const tick = async () => {

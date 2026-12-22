@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 // The HN slice, client half: the collapse UX. Two acceptance behaviors:
@@ -12,7 +12,7 @@
 //    claim their rendered DOM via ctx.existing (Astro-style opaque slots) —
 //    zero hydration data, the page source carries each text once.
 import { afterEach, beforeAll, describe, expect, test, vi } from "vitest";
-import { createRoot, createSignal, flush, Loading } from "solid-js";
+import { createRoot, createSignal, flush, Loading } from "nova-js";
 import { dynamic } from "../src/index.js";
 import { installServerComponents, createFrame, createFrameHost } from "../frames/src/client.js";
 import { prepareTier } from "../frames/src/frame-client.js";
@@ -25,7 +25,7 @@ const settle = () => new Promise(r => setTimeout(r));
 
 // The hand-framed responses below announce no tier; the story comments are
 // `{$frame}` regions, so the frames client's REGIONS TIER
-// (`@solidjs/web/frames/regions`, loaded through `prepareTier("regions")` at
+// (`@novajs/web/frames/regions`, loaded through `prepareTier("regions")` at
 // the first record naming one) is warmed here — these cells pin the slice's
 // UX with the tier resident, as the production host has it after that
 // first load; the load itself is pinned in

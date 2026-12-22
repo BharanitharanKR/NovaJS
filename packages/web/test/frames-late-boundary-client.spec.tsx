@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 // A server component whose source resolves AFTER the shell flush: the document
@@ -8,7 +8,7 @@
 // The producer emits the resolution and the markup separately, in this order:
 //
 //   <script>$R[10]($R[8],$R[11]=self._$SC.r("late/feed"));</script>
-//   <template id="1902">...<solid-frame data-fid="late/feed">...</solid-frame></template>
+//   <template id="1902">...<nova-frame data-fid="late/feed">...</nova-frame></template>
 //   <script>$df("1902")</script>
 //
 // The resolver script runs FIRST — so the placeholder mounts, and
@@ -23,7 +23,7 @@
 // So a missing element must mean WAIT, not "render fresh": adopt when the swap
 // delivers it, and stream into that same element afterwards.
 import { afterEach, describe, expect, test, vi } from "vitest";
-import { createRoot, enableHydration, flush, Loading } from "solid-js";
+import { createRoot, enableHydration, flush, Loading } from "nova-js";
 import { dynamic } from "../src/index.js";
 import { installServerComponents, createFrameHost } from "../frames/src/client.js";
 import { createJSONDataTable } from "../serialization/src/serializer.js";
@@ -130,18 +130,18 @@ describe("boundary that arrives after the shell flush", () => {
 
     // Nothing to adopt yet, so nothing may claim the id: a fresh client frame
     // here is the bug — it would take the stream the server's markup is owed.
-    expect(mount.querySelectorAll(`solid-frame[data-fid="${FID}"]`).length).toBe(0);
+    expect(mount.querySelectorAll(`nova-frame[data-fid="${FID}"]`).length).toBe(0);
 
     // The swap arrives.
     swapIn(
       mount,
-      `<solid-frame data-fid="${FID}" style="display:contents"><ul><li>server-item</li></ul></solid-frame>`
+      `<nova-frame data-fid="${FID}" style="display:contents"><ul><li>server-item</li></ul></nova-frame>`
     );
     flush();
     await settle();
     flush();
 
-    const frames = mount.querySelectorAll(`solid-frame[data-fid="${FID}"]`);
+    const frames = mount.querySelectorAll(`nova-frame[data-fid="${FID}"]`);
     expect(frames.length).toBe(1);
     const frameEl = frames[0] as HTMLElement;
     expect(frameEl.textContent).toContain("server-item");
@@ -160,7 +160,7 @@ describe("boundary that arrives after the shell flush", () => {
     await settle();
     flush();
 
-    expect(mount.querySelectorAll(`solid-frame[data-fid="${FID}"]`).length).toBe(1);
+    expect(mount.querySelectorAll(`nova-frame[data-fid="${FID}"]`).length).toBe(1);
     expect(frameEl.textContent).toContain("navigated-item");
     expect(mount.textContent).not.toContain("server-item");
 
@@ -207,17 +207,17 @@ describe("boundary that arrives after the shell flush", () => {
     await settle();
     flush();
 
-    expect(mount.querySelectorAll(`solid-frame[data-fid="${FID_HELD}"]`).length).toBe(0);
+    expect(mount.querySelectorAll(`nova-frame[data-fid="${FID_HELD}"]`).length).toBe(0);
 
     swapIn(
       mount,
-      `<solid-frame data-fid="${FID_HELD}" style="display:contents"><ul><li>server-item</li></ul></solid-frame>`
+      `<nova-frame data-fid="${FID_HELD}" style="display:contents"><ul><li>server-item</li></ul></nova-frame>`
     );
     flush();
     await settle();
     flush();
 
-    const frames = mount.querySelectorAll(`solid-frame[data-fid="${FID_HELD}"]`);
+    const frames = mount.querySelectorAll(`nova-frame[data-fid="${FID_HELD}"]`);
     expect(frames.length).toBe(1);
     expect((frames[0] as HTMLElement).textContent).toContain("server-item");
 
@@ -272,7 +272,7 @@ describe("boundary that arrives after the shell flush", () => {
     await settle();
     flush();
 
-    expect(mount.querySelectorAll(`solid-frame[data-fid="${FID_EXHAUSTED}"]`).length).toBe(0);
+    expect(mount.querySelectorAll(`nova-frame[data-fid="${FID_EXHAUSTED}"]`).length).toBe(0);
 
     // The fragment reveals — but it carried someone else's content, and it was
     // the last one the page had.
@@ -283,7 +283,7 @@ describe("boundary that arrives after the shell flush", () => {
 
     // A client-owned frame for the id, ready to take the stream a call fills
     // it with — rather than a permanently pending boundary.
-    expect(mount.querySelectorAll(`solid-frame[data-fid="${FID_EXHAUSTED}"]`).length).toBe(1);
+    expect(mount.querySelectorAll(`nova-frame[data-fid="${FID_EXHAUSTED}"]`).length).toBe(1);
 
     dispose();
   });
@@ -325,7 +325,7 @@ describe("boundary that arrives after the shell flush", () => {
 
     swapIn(
       mount,
-      `<solid-frame data-fid="${FID_DEFERRED}" style="display:contents"><ul><li>server-item</li></ul></solid-frame>`
+      `<nova-frame data-fid="${FID_DEFERRED}" style="display:contents"><ul><li>server-item</li></ul></nova-frame>`
     );
     flush();
     await settle();
@@ -335,7 +335,7 @@ describe("boundary that arrives after the shell flush", () => {
 
     // Landed: the call resolved to the binding and the mount adopted the
     // server's element (one frame, the swapped-in one).
-    const frames = mount.querySelectorAll(`solid-frame[data-fid="${FID_DEFERRED}"]`);
+    const frames = mount.querySelectorAll(`nova-frame[data-fid="${FID_DEFERRED}"]`);
     expect(frames.length).toBe(1);
     expect(frames[0].textContent).toContain("server-item");
     expect(mount.textContent).not.toContain("fallback");
@@ -388,7 +388,7 @@ describe("boundary that arrives after the shell flush", () => {
     expect(fetched).toHaveLength(1);
     await settle();
     flush();
-    expect(mount.querySelectorAll(`solid-frame[data-fid="${FID_MISSED}"]`).length).toBe(1);
+    expect(mount.querySelectorAll(`nova-frame[data-fid="${FID_MISSED}"]`).length).toBe(1);
     expect(mount.textContent).toContain("fetched-item");
 
     dispose();

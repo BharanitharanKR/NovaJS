@@ -1,9 +1,9 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  *
  * Regression (#2919): with whole-document streamed SSR, a <Loading> boundary
- * duplicated resolved content after a Solid Refresh HMR update instead of
+ * duplicated resolved content after a Nova Refresh HMR update instead of
  * replacing it ("Hello World2Hello World2333"). Repro conditions: hydration
  * begins against the streamed fallback (cached async client entry), the $df
  * reveal swaps the settled content in, hydration completes, and then the
@@ -16,8 +16,8 @@
  * spec covers component replacement via the HMR proxy instead.
  */
 import { describe, expect, test, vi, beforeEach, afterEach } from "vitest";
-import { createComponent, createMemo, flush, Loading } from "solid-js";
-import { $$component, $$refresh, $$registry } from "solid-js/refresh";
+import { createComponent, createMemo, flush, Loading } from "nova-js";
+import { $$component, $$refresh, $$registry } from "nova-js/refresh";
 import { hydrate } from "../../src/index.js";
 
 function setupHydration() {

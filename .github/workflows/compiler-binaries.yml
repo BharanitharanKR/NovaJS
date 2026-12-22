@@ -95,7 +95,7 @@ jobs:
       # comparison, and its entry point is a rollup artifact.
       - name: Build babel plugin (needed by parity suites)
         if: matrix.settings.target != 'x86_64-apple-darwin'
-        run: pnpm --filter @solidjs/babel-plugin run build
+        run: pnpm --filter @novajs/babel-plugin run build
 
       - name: Test binary (native targets)
         if: matrix.settings.target == 'aarch64-apple-darwin' || matrix.settings.target == 'x86_64-unknown-linux-gnu' || matrix.settings.target == 'aarch64-unknown-linux-gnu' || matrix.settings.target == 'x86_64-pc-windows-msvc'
@@ -111,7 +111,7 @@ jobs:
         run: |
           git checkout -- index.js
           cp compiler.wasm32-wasi.wasm compiler.wasi.cjs wasi-worker.mjs npm/wasm32-wasi/
-          NODE_NO_WARNINGS=1 SOLID_COMPILER_TEST_WASI=1 pnpm exec vitest run --exclude '**/binding-loader.test.js'
+          NODE_NO_WARNINGS=1 NOVA_COMPILER_TEST_WASI=1 pnpm exec vitest run --exclude '**/binding-loader.test.js'
 
       - uses: actions/upload-artifact@v4
         with:

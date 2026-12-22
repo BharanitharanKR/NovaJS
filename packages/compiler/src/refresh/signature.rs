@@ -1,4 +1,4 @@
-//! Babel-generator-faithful printer for solid-refresh signature hashing.
+//! Babel-generator-faithful printer for nova-refresh signature hashing.
 //!
 //! The Babel plugin computes `signature: xxHash32(generate(component).code)`
 //! where `generate` is `@babel/generator` with default options. The hash is

@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  *
  * Stage 8 B1 — teardown on disconnect. A frame render lives as long as
  * someone reads its response: the body's `cancel()` (the client left) and the
@@ -10,7 +10,7 @@
  * render ran until its sources happened to end.
  */
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { OBSERVE, createMemo } from "solid-js";
+import { OBSERVE, createMemo } from "nova-js";
 import {
   frameTransformFlightResult,
   frameTransformResult,

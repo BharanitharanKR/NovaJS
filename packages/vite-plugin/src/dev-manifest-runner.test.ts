@@ -38,7 +38,7 @@ async function edit(file: string, code: string) {
 
 beforeEach(async () => {
   globalThis.__evals = {};
-  root = await realpath(await mkdtemp(path.join(tmpdir(), 'solid-dev-manifest-')));
+  root = await realpath(await mkdtemp(path.join(tmpdir(), 'nova-dev-manifest-')));
   await writeFile(path.join(root, 'page.css'), '.page { color: red }\n');
   await writeFile(
     path.join(root, 'ctx.js'),

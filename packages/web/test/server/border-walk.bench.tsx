@@ -1,7 +1,7 @@
 // Tier-1 SSR-lane bench: the serialization-border walk (`toBorderForm`,
 // frames/src/tree-rewrite.ts) — what every document-face memo value and
 // every slot-arg record passes through before it meets the serializer, with
-// the production hooks installed (`@solidjs/web`'s server entry installs the
+// the production hooks installed (`@novajs/web`'s server entry installs the
 // projection trace resolver and the async-iterable sharer). Three payloads:
 //
 //   acyclic — 1000 plain rows under a meta object, nothing to rewrite: the
@@ -16,10 +16,10 @@
 // The walk is measured alone (no render): a payload's shape, not a page's.
 
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  */
 import { bench } from "vitest";
-import "@solidjs/web";
+import "@novajs/web";
 import { toBorderForm } from "../../frames/src/frame-container-plugin.js";
 
 const ROWS = 1000;

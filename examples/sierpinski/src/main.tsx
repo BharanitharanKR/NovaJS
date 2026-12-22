@@ -1,5 +1,5 @@
-import { createSignal, onCleanup, createMemo, Loading } from "solid-js";
-import { render } from "@solidjs/web";
+import { createSignal, onCleanup, createMemo, Loading } from "nova-js";
+import { render } from "@novajs/web";
 
 type TriangleProps = {
   x: number;

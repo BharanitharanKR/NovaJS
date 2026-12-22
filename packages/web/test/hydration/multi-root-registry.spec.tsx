@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  *
  * #2917 follow-up: per-root registry/gather isolation.
@@ -23,8 +23,8 @@
  * shell flushed so each root streams its content fragment late.
  */
 import { describe, expect, test, vi, beforeEach, afterEach } from "vitest";
-import { createMemo, createSignal, flush, Loading } from "solid-js";
-import { hydrate } from "@solidjs/web";
+import { createMemo, createSignal, flush, Loading } from "nova-js";
+import { hydrate } from "@novajs/web";
 import { A_SHELL, A_REST, B_SHELL, B_REST } from "./multi-root-registry.chunks.js";
 
 const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));

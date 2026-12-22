@@ -1,7 +1,7 @@
 // The realistic small app behind the `app: compiled …` scenarios: a todo
-// list written as JSX and compiled by @solidjs/compiler at measure time
+// list written as JSX and compiled by @novajs/compiler at measure time
 // (bundle.mjs), so the gate sees what the compiler emits and what
-// @solidjs/web retains for it — none of which the hand-written `app:`
+// @novajs/web retains for it — none of which the hand-written `app:`
 // fixtures reach (they call the runtime directly and never compile a
 // template). Each construct is here because a real app has it:
 //
@@ -19,7 +19,7 @@
 // - a store beside signals and memos.
 //
 // Shared by csr.jsx and hydrating.jsx; only the compile mode differs.
-import { createMemo, createSignal, createStore, lazy, merge, omit } from "solid-js";
+import { createMemo, createSignal, createStore, lazy, merge, omit } from "nova-js";
 
 const Stats = lazy(() => import("./stats.jsx"));
 

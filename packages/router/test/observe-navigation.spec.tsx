@@ -1,12 +1,12 @@
-// Observe tier: every client location write is declared to solid's
+// Observe tier: every client location write is declared to nova's
 // attribution engine as a navigation (`OBSERVE.attribution.withOrigin`), so
 // holds and re-runs it causes are named after the route, redirect hops fold
 // onto the navigation they belong to, and a lazy subtree that resolved during
 // the hold names the exact route it landed on. Nothing here exists in the
 // production build: `OBSERVE` is undefined there and the declaration folds out.
-import { createMemo, createSignal } from "solid-js";
-import { render } from "@solidjs/web";
-import { attribution, feedback } from "solid-js/attribution";
+import { createMemo, createSignal } from "nova-js";
+import { render } from "@novajs/web";
+import { attribution, feedback } from "nova-js/attribution";
 import { vi } from "vitest";
 import {
   formAction,

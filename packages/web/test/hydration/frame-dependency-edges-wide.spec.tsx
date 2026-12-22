@@ -1,11 +1,11 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  */
 // Dependency edges — client half: a write the records cannot vouch for —
 // a wide signal (read by a projection, whose readers are not tracked) — mounts every occurrence left before it applies, as deferred
 // hydration did before edges.
 import { describe, expect, test } from "vitest";
-import { flush } from "solid-js";
+import { flush } from "nova-js";
 import { shop } from "../harness/frame-dependency-edges.jsx";
 import { ALL, bootEdges, deferredHydration } from "./frame-dependency-edges-helpers.jsx";
 

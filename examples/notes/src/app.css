@@ -247,17 +247,17 @@ hr {
   margin-inline-start: 6px;
   transition: all 0.2s ease-in-out;
 }
-.edit-button--solid {
+.edit-button--nova {
   background: var(--primary-blue);
   color: var(--white);
   border: none;
   margin-inline-start: 6px;
   transition: all 0.2s ease-in-out;
 }
-.edit-button--solid:hover {
+.edit-button--nova:hover {
   background: var(--secondary-blue);
 }
-.edit-button--solid:focus {
+.edit-button--nova:focus {
   box-shadow: var(--outline-box-shadow-contrast);
 }
 .edit-button--outline {

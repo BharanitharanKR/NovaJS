@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  *
  * solidjs/solid#3569 — `renderToStream` with a rejecting async read as the
  * DIRECT child of `<Loading>` (no element between them, no `<Errored>`):
@@ -7,7 +7,7 @@
  * (reading 'emit')` escaped from `traceMetaMarkup`/`doShell`, and the
  * awaited promise never settled (a hung request). Two independent layers:
  *
- *  (a) ROUTING (solid-js, `runDiscovery`): a template hole
+ *  (a) ROUTING (nova-js, `runDiscovery`): a template hole
  *      (`<p>{data()}</p>`) that throws is routed through `ssrHandleError` to
  *      the boundary's own ErrorContext handler, which — once the fragment is
  *      registered — owns the error: `<key>_fr` rejects and the client
@@ -17,7 +17,7 @@
  *      Same rejection, same boundary, two verdicts depending only on whether
  *      the read sat inside an element. Bare child ≡ template hole now.
  *
- *  (b) CONTAINMENT (@solidjs/web, `failRender`): the wind-down disposed the
+ *  (b) CONTAINMENT (@novajs/web, `failRender`): the wind-down disposed the
  *      render (clearing `context.trace`) but never completed the consumer,
  *      and seroval's `onDone` still ran `doShell()` on the disposed render —
  *      the 'emit' TypeError. A render failure now completes the consumer
@@ -47,9 +47,9 @@ import {
   Loading,
   Errored,
   type ServerErrorContext
-} from "@solidjs/web";
-import { NotReadyError, createMemo } from "solid-js";
-import type { JSX } from "@solidjs/web";
+} from "@novajs/web";
+import { NotReadyError, createMemo } from "nova-js";
+import type { JSX } from "@novajs/web";
 import { hydrationRecordKeys } from "../harness/hydration-records.js";
 
 function delay(ms: number) {

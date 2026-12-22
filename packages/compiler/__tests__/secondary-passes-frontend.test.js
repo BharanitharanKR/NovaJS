@@ -4,7 +4,7 @@ const compilerDir = path.resolve(__dirname, "..");
 const { transformDirectives, transformLazy, transformRefresh } = require(compilerDir);
 
 // Another front end (ReactiveScript's `.rx`, through a bundler's frontends hook)
-// lowers its own modules to Solid's output, then hands that ordinary
+// lowers its own modules to Nova's output, then hands that ordinary
 // JavaScript to the secondary passes under the module's own filename — the
 // path server-function ids hash, as the bundler's manifest keys it.
 const ROOT = "/project";
@@ -57,7 +57,7 @@ describe("secondary passes for another front end's modules", () => {
 
   it("runs the lazy and refresh passes under that filename", () => {
     const lazy = transformLazy(
-      `import { lazy } from "solid-js";\nexport const Page = lazy(() => import("./Page.rx"));\n`,
+      `import { lazy } from "nova-js";\nexport const Page = lazy(() => import("./Page.rx"));\n`,
       { filename: FILENAME }
     );
     expect(lazy.code).toContain("lazy(");

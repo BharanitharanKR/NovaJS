@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 // #5077 (board-app timing fuzzer): after a failed re-ask, a `For` row and a
@@ -28,7 +28,7 @@ import {
   createMemo,
   createOptimisticStore,
   flush
-} from "solid-js";
+} from "nova-js";
 import { render } from "../src/index.js";
 
 const tick = async () => {

@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  *
  * #3706, second playground (nested <Show> preview): six overlapping
@@ -16,7 +16,7 @@ import {
   isPending,
   latest,
   Show
-} from "solid-js";
+} from "nova-js";
 import { render } from "../src/index.js";
 
 type Card = { id: string; column: number };

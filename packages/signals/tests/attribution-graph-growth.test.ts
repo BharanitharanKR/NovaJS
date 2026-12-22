@@ -579,7 +579,7 @@ describe("GRAPH_GROWTH", () => {
     const before = graphSize();
     const { findings, graphs } = arm();
     const [location, setLocation] = createSignal("/");
-    // solid-refresh's registry: a signal per component, as long-lived as its
+    // nova-refresh's registry: a signal per component, as long-lived as its
     // module, read by a plumbing memo in each rendered instance.
     const registry = ["Title", "Card", "Button"].map(
       name => createSignal({ current: name }, { name })[0]

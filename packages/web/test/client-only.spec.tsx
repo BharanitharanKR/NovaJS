@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  *
  * Client half of `clientOnly`: shows the fallback until the import resolves,
@@ -7,7 +7,7 @@
  * first render.
  */
 import { describe, expect, test, vi } from "vitest";
-import { flush, type Component } from "solid-js";
+import { flush, type Component } from "nova-js";
 import { render, clientOnly } from "../src/index.js";
 
 function deferredModule<T extends Component<any>>(component: T) {

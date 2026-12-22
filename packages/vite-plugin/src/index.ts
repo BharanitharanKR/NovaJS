@@ -1,5 +1,5 @@
 import type * as babel from '@babel/core';
-import type { TransformOptions as JsxCompilerOptions } from '@solidjs/compiler';
+import type { TransformOptions as JsxCompilerOptions } from '@novajs/compiler';
 import remapping from '@ampproject/remapping';
 import { existsSync, readFileSync, realpathSync } from 'fs';
 import { mergeAndConcat } from 'merge-anything';
@@ -15,10 +15,10 @@ import {
   DEV_MANIFEST_INVALIDATE_EVENT,
 } from './dev-manifest.js';
 import { boundaryModules } from './boundary-modules.js';
-import { solidDiagnostics } from './diagnostics/index.js';
+import { novaDiagnostics } from './diagnostics/index.js';
 import {
   resolvePerformanceTracksOptions,
-  solidPerformanceTracks,
+  novaPerformanceTracks,
   type PerformanceTracksOption,
 } from './performance-tracks/index.js';
 
@@ -96,11 +96,11 @@ import { crawlFrameworkPkgs } from 'vitefu';
  * The `lazy()` module-URL placeholder contract, shared with the native
  * compiler's `transformLazy` pass: `lazy(() => import("spec"))` calls gain a
  * second string-literal argument of the form
- * `"__SOLID_LAZY_MODULE__:" + spec`, which `resolveLazyModuleUrls` swaps for
+ * `"__NOVA_LAZY_MODULE__:" + spec`, which `resolveLazyModuleUrls` swaps for
  * the project-relative resolved module path. The prefix and shape are FROZEN
- * — the emitting side lives in @solidjs/compiler and must match.
+ * — the emitting side lives in @novajs/compiler and must match.
  */
-const LAZY_PLACEHOLDER_PREFIX = '__SOLID_LAZY_MODULE__:';
+const LAZY_PLACEHOLDER_PREFIX = '__NOVA_LAZY_MODULE__:';
 
 /** Optional peers, loaded on first use: the default native compiler never needs Babel. */
 function optionalPeers<T>(load: () => Promise<T>, packages: string[], feature: string) {
@@ -114,7 +114,7 @@ function optionalPeers<T>(load: () => Promise<T>, packages: string[], feature: s
       if (!missing) throw error;
       const named = packages.map((pkg) => `\`${pkg}\``).join(' and ');
       throw new Error(
-        `[@solidjs/vite-plugin] ${feature} needs ${named}: install ${packages.length > 1 ? 'them' : 'it'} in the project, then restart the Vite process.`,
+        `[@novajs/vite-plugin] ${feature} needs ${named}: install ${packages.length > 1 ? 'them' : 'it'} in the project, then restart the Vite process.`,
         { cause: error },
       );
     }));
@@ -129,34 +129,34 @@ const loadBabelJsx = optionalPeers(
   async () => {
     const [core, plugin] = await Promise.all([
       import('@babel/core'),
-      import('@solidjs/babel-plugin'),
+      import('@novajs/babel-plugin'),
     ]);
-    return { transformAsync: core.transformAsync, solid: plugin.default as babel.PluginItem };
+    return { transformAsync: core.transformAsync, nova: plugin.default as babel.PluginItem };
   },
-  ['@babel/core', '@solidjs/babel-plugin'],
+  ['@babel/core', '@novajs/babel-plugin'],
   '`compiler: "babel"`',
 );
 
 /**
- * The HMR runtime: the dev-only `solid-js/refresh` core entry. Refresh
+ * The HMR runtime: the dev-only `nova-js/refresh` core entry. Refresh
  * wrappers are compiled by the native `transformRefresh` pass in every mode
  * and import the runtime through normal module resolution (the legacy
- * solid-refresh package — whose runtime carries a known Solid 2.0 HMR bug,
+ * nova-refresh package — whose runtime carries a known Nova 2.0 HMR bug,
  * solid-refresh#85 — is no longer used at all).
  */
-const REFRESH_RUNTIME_SOURCE = 'solid-js/refresh';
+const REFRESH_RUNTIME_SOURCE = 'nova-js/refresh';
 
 // Appended to the document shell's client compile instead of a refresh
-// boundary (see documentModuleId in solidPlugin): self-accept, then
+// boundary (see documentModuleId in novaPlugin): self-accept, then
 // invalidate — Vite's spelling for "this module cannot hot-update, reload".
 const DOCUMENT_HMR_DECLINE =
   '\nif (import.meta.hot) {\n  import.meta.hot.accept(() => import.meta.hot.invalidate());\n}\n';
 
 const DEFAULT_STYLE_EXCLUDE = /node_modules/;
 
-const VIRTUAL_MANIFEST_ID = 'virtual:solid-manifest';
+const VIRTUAL_MANIFEST_ID = 'virtual:nova-manifest';
 const RESOLVED_VIRTUAL_MANIFEST_ID = '\0' + VIRTUAL_MANIFEST_ID;
-const VIRTUAL_MANIFEST_BRIDGE_ID = 'virtual:solid-manifest-bridge';
+const VIRTUAL_MANIFEST_BRIDGE_ID = 'virtual:nova-manifest-bridge';
 const RESOLVED_VIRTUAL_MANIFEST_BRIDGE_ID = '\0' + VIRTUAL_MANIFEST_BRIDGE_ID;
 
 // In dev the virtual manifest exports a `{ resolve, resolveSync }` resolver:
@@ -170,7 +170,7 @@ const RESOLVED_VIRTUAL_MANIFEST_BRIDGE_ID = '\0' + VIRTUAL_MANIFEST_BRIDGE_ID;
 // build fallback, where js-only resolution remains). Bridge failures log
 // loudly and resolve to null so the runtime's own no-assets warning stays
 // the final catch-all. Generated before the server listens (#414), it has no
-// origin yet: `deferBridge` imports it from `virtual:solid-manifest-bridge`
+// origin yet: `deferBridge` imports it from `virtual:nova-manifest-bridge`
 // on first lookup (waiting in `load` deadlocks environment `listen()`).
 //
 // The generated `moduleUrl` mirrors `devModuleUrl` (src/dev-manifest.ts) —
@@ -285,7 +285,7 @@ async function fetchAssets(key) {
     response = await fetch(url);
   } catch (error) {
     console.error(
-      '[@solidjs/vite-plugin] Dev manifest bridge request failed for module key "' + key +
+      '[@novajs/vite-plugin] Dev manifest bridge request failed for module key "' + key +
         '" (' + url.href + '): ' + ((error && error.message) || error) +
         ". SSR will render without this module's client assets, so its hydration preload entry will be missing.",
     );
@@ -296,7 +296,7 @@ async function fetchAssets(key) {
     // SSR'd hydration asset map and hydration fails much later with a
     // cryptic client-side error — report the miss where it happens.
     console.error(
-      '[@solidjs/vite-plugin] Dev manifest bridge request failed with status ' + response.status +
+      '[@novajs/vite-plugin] Dev manifest bridge request failed with status ' + response.status +
         ' for module key "' + key + '" (' + url.href +
         "). SSR will render without this module's client assets, so its hydration preload entry will be missing.",
     );
@@ -316,9 +316,9 @@ export type Compiler = 'babel' | 'native';
 export type { SourceNamesOptions };
 
 /**
- * Another front end for Solid (see `Options.frontends`): a language whose
- * modules it compiles itself, to what `@solidjs/compiler` emits for a JSX
- * module — Solid's output, no JSX left. The plugin then treats the module
+ * Another front end for Nova (see `Options.frontends`): a language whose
+ * modules it compiles itself, to what `@novajs/compiler` emits for a JSX
+ * module — Nova's output, no JSX left. The plugin then treats the module
  * the way it treats lowered `.tsrx`: primitive names, `lazy()` module URLs,
  * the HMR refresh pass, server functions, and the stylesheet as a CSS module.
  */
@@ -366,11 +366,11 @@ export interface FrontendContext {
   /** Vite's resolved project root. */
   root: string;
   /**
-   * The options this plugin would hand `@solidjs/compiler` for a JSX module
+   * The options this plugin would hand `@novajs/compiler` for a JSX module
    * in this environment (`generate`, `hydratable`, `moduleName`, `dev`, …),
-   * so a front end that ends in Solid's compiler compiles alike.
+   * so a front end that ends in Nova's compiler compiles alike.
    */
-  solid: SolidOptions & { root?: string };
+  nova: NovaOptions & { root?: string };
   /**
    * Marks a file the front end read for this module (an imported module's
    * declarations, say): a change to it recompiles this module.
@@ -395,7 +395,7 @@ export interface FrontendResult {
 
 // `root` (the project root `sourceNames.locations` paths are relative to)
 // is not a user option: the plugin passes Vite's resolved `config.root`.
-export type SolidOptions = Omit<
+export type NovaOptions = Omit<
   JsxCompilerOptions,
   'filename' | 'sourceMap' | 'sourceNames' | 'root'
 > & {
@@ -407,10 +407,10 @@ export type SolidOptions = Omit<
    */
   sourceNames?: boolean | SourceNamesOptions;
 };
-type NativeCompiler = typeof import('@solidjs/compiler');
+type NativeCompiler = typeof import('@novajs/compiler');
 let nativeCompilerPromise: Promise<NativeCompiler> | undefined;
 /**
- * Whether the loaded `@solidjs/compiler` takes `sourceNames.locations` and
+ * Whether the loaded `@novajs/compiler` takes `sourceNames.locations` and
  * `root` (see `detectLocationSupport`). Probed once, when the compiler
  * loads, so it is only meaningful after `loadNativeCompiler()` resolved —
  * every caller that builds native options awaits the compiler first.
@@ -419,7 +419,7 @@ let nativeLocations = false;
 
 async function loadNativeCompiler() {
   try {
-    return await (nativeCompilerPromise ??= import('@solidjs/compiler').then((compiler) => {
+    return await (nativeCompilerPromise ??= import('@novajs/compiler').then((compiler) => {
       nativeLocations = detectLocationSupport(compiler);
       return compiler;
     }));
@@ -427,10 +427,10 @@ async function loadNativeCompiler() {
     nativeCompilerPromise = undefined;
     const reason = error instanceof Error ? `\n\nCause: ${error.message}` : '';
     throw new Error(
-      '@solidjs/vite-plugin: failed to load @solidjs/compiler, which is required ' +
+      '@novajs/vite-plugin: failed to load @novajs/compiler, which is required ' +
         'in every mode (it drives the lazy, refresh, and server-function transforms; ' +
         'compiler: "babel" only switches the JSX transform). Your platform should get ' +
-        'a prebuilt native binary or the @solidjs/compiler-wasm32-wasi fallback ' +
+        'a prebuilt native binary or the @novajs/compiler-wasm32-wasi fallback ' +
         '— check that optional dependencies were installed.' +
         reason,
     );
@@ -444,7 +444,7 @@ export interface BabelOptions {
   [option: string]: any;
 }
 
-/** Configuration options for @solidjs/vite-plugin. */
+/** Configuration options for @novajs/vite-plugin. */
 export interface Options {
   /**
    * A [picomatch](https://github.com/micromatch/picomatch) pattern, or array of patterns, which specifies the files
@@ -459,8 +459,8 @@ export interface Options {
    */
   exclude?: FilterPattern;
   /**
-   * Use Solid's development builds: the `development` export condition of
-   * `solid-js` and `@solidjs/web`, which carry the extra checks, warnings
+   * Use Nova's development builds: the `development` export condition of
+   * `nova-js` and `@novajs/web`, which carry the extra checks, warnings
    * and diagnostics, plus the compiler's dev output.
    *
    * Left unset, they are used under `vite dev` (and vitest) only. `true`
@@ -474,7 +474,7 @@ export interface Options {
    */
   dev?: boolean;
   /**
-   * Resolve Solid's observe builds: the production-speed runtime that keeps
+   * Resolve Nova's observe builds: the production-speed runtime that keeps
    * the diagnostics and attribution channels (`OBSERVE`) alive for
    * production observability tooling. Adds the `observe` export condition
    * to every environment (client and server, inlined and externalized) and
@@ -487,16 +487,16 @@ export interface Options {
    */
   observe?: boolean;
   /**
-   * Dev-serve only: expose Solid's diagnostic and attribution channels to
+   * Dev-serve only: expose Nova's diagnostic and attribution channels to
    * out-of-process consumers (agents, tests, curl). Injects a client module
    * that installs the in-page bridge from the app's own
-   * `@solidjs/diagnostics`, and serves a `/__solid/diagnostics` endpoint on
+   * `@novajs/diagnostics`, and serves a `/__nova/diagnostics` endpoint on
    * the dev server that forwards capture control (`begin`/`end`),
    * `whyDidRun`, and cost queries to the page over the Vite WebSocket. No
    * effect on builds or preview.
    *
    * Omitted (the default), the surface auto-enables when the app declares
-   * `@solidjs/diagnostics` in its package.json — adding the dev dependency
+   * `@novajs/diagnostics` in its package.json — adding the dev dependency
    * is the whole setup. `true` forces it on (erroring if the package is
    * missing); `false` opts out entirely. Never active in test mode
    * (vitest) or on builds/preview.
@@ -505,9 +505,9 @@ export interface Options {
    */
   diagnostics?: boolean;
   /**
-   * Dev-serve only: paint Solid's records — re-runs, interactions, holds,
+   * Dev-serve only: paint Nova's records — re-runs, interactions, holds,
    * async flights, navigations, server-function calls — as custom tracks
-   * in the Chrome Performance panel (`@solidjs/web/performance-tracks`),
+   * in the Chrome Performance panel (`@novajs/web/performance-tracks`),
    * without the app calling `enablePerformanceTracks()` itself. Injects a
    * client module that enables the tracks ahead of the app's entry (a
    * `<head>` script for index.html apps, an import at the top of the
@@ -517,7 +517,7 @@ export interface Options {
    *
    * Omitted or `true` enables under `vite dev` with the adapter's defaults;
    * an object enables with those options passed through
-   * (`PerformanceTracksOptions` from `@solidjs/web/performance-tracks`:
+   * (`PerformanceTracksOptions` from `@novajs/web/performance-tracks`:
    * `minMs`, `rich`, `attribution` — plain data, serialized into the
    * injected module); `false` opts out. Never active on `vite build` —
    * not for `dev: true` or `observe` builds (an observe app enables its
@@ -555,8 +555,8 @@ export interface Options {
    * Typed, validated environment variables. A schema file, conventionally
    * `env.ts` or `env.js` at the project root, default-exports `{ server?,
    * client? }` maps of Standard Schema validators. Validated values are
-   * exposed through `virtual:solid-env/server` (server module graphs only) and
-   * `virtual:solid-env/client` (the `VITE_`-prefixed client side).
+   * exposed through `virtual:nova-env/server` (server module graphs only) and
+   * `virtual:nova-env/client` (the `VITE_`-prefixed client side).
    *
    * Independent of {@link start}: `true` requires the conventional file and
    * a string selects an explicit schema path, in any setup. Left unset,
@@ -587,7 +587,7 @@ export interface Options {
    *   HTML-accepting GET requests — `vite` just works, no server file.
    * - Build: a plain `vite build` produces both bundles (client to
    *   `dist/client`, server to `dist/server` via the environments/builder
-   *   API). The server bundle's entry is `virtual:solid-ssr-handler`, whose
+   *   API). The server bundle's entry is `virtual:nova-ssr-handler`, whose
    *   `handleRequest(request)` export maps a web `Request` to a streamed
    *   `Response`; its default `{ fetch(request) }` export provides the same
    *   handler in the Fetchable shape used by deployment integrations.
@@ -630,7 +630,7 @@ export interface Options {
     /**
      * Which module graphs dev SSR crawls for the CSS it inlines into
      * `<head>`, in start mode and in `ssr: true` setups reading
-     * `virtual:solid-manifest`. Patterns are
+     * `virtual:nova-manifest`. Patterns are
      * [picomatch](https://github.com/micromatch/picomatch) globs or regexes;
      * relative globs resolve against the Vite root. The patterns select the
      * modules whose imports are followed, not stylesheets: CSS files and
@@ -652,11 +652,11 @@ export interface Options {
 
   /**
    * JSX compiler backend to use. The default `"native"` compiles through
-   * `@solidjs/compiler`; `"babel"` is the escape hatch running
-   * `@solidjs/babel-plugin` instead — if native output ever differs from your
+   * `@novajs/compiler`; `"babel"` is the escape hatch running
+   * `@novajs/babel-plugin` instead — if native output ever differs from your
    * expectations, set `compiler: "babel"` and file an issue (the behavioral
    * diff between the modes is the bug report; it needs `@babel/core` and
-   * `@solidjs/babel-plugin` installed in the project). Platforms without a prebuilt
+   * `@novajs/babel-plugin` installed in the project). Platforms without a prebuilt
    * native binary (e.g. StackBlitz WebContainers) automatically use the wasm
    * fallback; the compiler package itself is required in every mode.
    *
@@ -666,7 +666,7 @@ export interface Options {
 
   /**
    * This registers additional extensions that should be processed by
-   * @solidjs/vite-plugin. Experimental `.tsrx` is always registered as
+   * @novajs/vite-plugin. Experimental `.tsrx` is always registered as
    * TypeScript TSRX and does not need to be listed here.
    *
    * @default undefined
@@ -674,7 +674,7 @@ export interface Options {
   extensions?: (string | [string, ExtensionOptions])[];
   /**
    * Other front ends, by file extension (`{ ".x": x() }`): a module of that
-   * extension is compiled by the front end instead of Solid's JSX compiler,
+   * extension is compiled by the front end instead of Nova's JSX compiler,
    * then takes the route lowered `.tsrx` takes (see `Frontend`). Its
    * extension joins the default server-functions filter and the dependency
    * scan. `.rx` (ReactiveScript) is built in, from the
@@ -685,7 +685,7 @@ export interface Options {
   frontends?: Record<string, Frontend>;
   /**
    * Pass any additional babel transform options. They will be merged with
-   * the transformations required by Solid.
+   * the transformations required by Nova.
    *
    * Note: with `compiler: "native"` the plugin is normally fully Babel-free
    * (native lazy/refresh/JSX passes). Supplying custom babel options
@@ -701,24 +701,24 @@ export interface Options {
     | ((source: string, id: string, ssr: boolean) => BabelOptions)
     | ((source: string, id: string, ssr: boolean) => Promise<BabelOptions>);
   /**
-   * Solid JSX compiler options, for whichever compiler runs:
-   * `@solidjs/compiler` by default, `@solidjs/babel-plugin` with
-   * `compiler: "babel"`. They are merged with the plugin's Solid defaults.
+   * Nova JSX compiler options, for whichever compiler runs:
+   * `@novajs/compiler` by default, `@novajs/babel-plugin` with
+   * `compiler: "babel"`. They are merged with the plugin's Nova defaults.
    *
    * @default {}
    */
-  solid?: SolidOptions;
+  nova?: NovaOptions;
 
   /**
    * Enable `"use server"` server function compilation (experimental). Pass
-   * `true` for the defaults (runtime from @solidjs/web/server-functions) or
+   * `true` for the defaults (runtime from @novajs/web/server-functions) or
    * an options object to customize. The directive transform sub-plugins are
    * emitted ahead of the JSX transform in the returned plugin array.
    *
    * Zero-config setup: in dev, a middleware on the Vite server handles the
    * endpoint (default `/_server`, joined with `base`) end to end — no
    * server-function code needed in the server entry. For production SSR
-   * builds, import `virtual:solid-server-function-handler` in the server
+   * builds, import `virtual:nova-server-function-handler` in the server
    * entry and mount its `handleServerFunctionRequest(request)` export on the
    * endpoint; it eagerly imports every module containing server functions so
    * registrations survive tree-shaking.
@@ -787,35 +787,35 @@ function getTransformPath(id: string, isHandled: (path: string) => boolean): str
 // The packages whose dev/production server builds are selected by the
 // `development` export condition. A dependency on either means the package
 // consumes the runtime and must resolve it through Vite in dev.
-const SOLID_RUNTIME_PKGS = ['solid-js', '@solidjs/web'];
+const NOVA_RUNTIME_PKGS = ['nova-js', '@novajs/web'];
 
-// Tooling that declares solid-js as a peer but never runs inside the SSR
+// Tooling that declares nova-js as a peer but never runs inside the SSR
 // module runner. Kept out of the crawl entirely: classifying them as
 // semi-framework would also crawl THEIR dependencies, which vitefu deep-
-// includes in the client optimizer (`@solidjs/vite-plugin > @babel/core`
+// includes in the client optimizer (`@novajs/vite-plugin > @babel/core`
 // pre-bundled for the browser — ~2.6 MB of dead weight per cold start).
 // Mirrors vite-plugin-svelte's isCommonDepWithoutSvelteField list.
-const NON_RUNTIME_SOLID_PKGS = ['@solidjs/vite-plugin', 'vite', 'vitest', 'eslint-plugin-solid'];
-const NON_RUNTIME_SOLID_PREFIXES = [
+const NON_RUNTIME_NOVA_PKGS = ['@novajs/vite-plugin', 'vite', 'vitest', 'eslint-plugin-solid'];
+const NON_RUNTIME_NOVA_PREFIXES = [
   'vite-plugin-',
   'eslint-plugin-',
   'prettier-plugin-',
   '@types/',
 ];
-function isNonRuntimeSolidPkg(name: string): boolean {
+function isNonRuntimeNovaPkg(name: string): boolean {
   const bare = name.slice(name.lastIndexOf('/') + 1);
   return (
-    NON_RUNTIME_SOLID_PKGS.includes(name) ||
-    NON_RUNTIME_SOLID_PREFIXES.some((p) => (p.startsWith('@') ? name : bare).startsWith(p))
+    NON_RUNTIME_NOVA_PKGS.includes(name) ||
+    NON_RUNTIME_NOVA_PREFIXES.some((p) => (p.startsWith('@') ? name : bare).startsWith(p))
   );
 }
 
-function containsSolidField(fields: Record<string, any>) {
+function containsNovaField(fields: Record<string, any>) {
   const keys = Object.keys(fields);
   for (let i = 0; i < keys.length; i++) {
     const key = keys[i];
-    if (key === 'solid') return true;
-    if (typeof fields[key] === 'object' && fields[key] != null && containsSolidField(fields[key]))
+    if (key === 'nova') return true;
+    if (typeof fields[key] === 'object' && fields[key] != null && containsNovaField(fields[key]))
       return true;
   }
   return false;
@@ -893,7 +893,7 @@ function getJestDomExport(setupFiles: string[], root: string) {
  * resolved) for the probe to have run. `root` is the resolved Vite root
  * the locations are made relative to.
  */
-function getSolidOptions(
+function getNovaOptions(
   options: Partial<Options>,
   isSsr: boolean,
   dev: boolean,
@@ -901,8 +901,8 @@ function getSolidOptions(
   isTestMode: boolean,
   jsxCompiler: Compiler,
   root: string,
-): SolidOptions & { root?: string } {
-  let solidOptions: Pick<SolidOptions, 'generate' | 'hydratable'>;
+): NovaOptions & { root?: string } {
+  let novaOptions: Pick<NovaOptions, 'generate' | 'hydratable'>;
 
   if (isTestMode) {
     // Vitest compiles with the client posture regardless of the app's `ssr`
@@ -910,25 +910,25 @@ function getSolidOptions(
     // test, so hydratable output would look for markers that aren't there.
     // `generate` still follows the transform's own ssr flag, so explicit
     // node-environment tests (renderToString) keep their server codegen.
-    solidOptions = { generate: isSsr ? 'ssr' : 'dom', hydratable: false };
+    novaOptions = { generate: isSsr ? 'ssr' : 'dom', hydratable: false };
   } else if (options.start && !options.ssr) {
     // Client start mode: client code compiles exactly like a plain SPA
     // (dom, non-hydratable — nothing hydrates); only the document shell
     // render goes through the SSR transforms, also non-hydratable since
     // the shell is inert HTML the client never claims.
-    solidOptions = { generate: isSsr ? 'ssr' : 'dom', hydratable: false };
+    novaOptions = { generate: isSsr ? 'ssr' : 'dom', hydratable: false };
   } else if (options.ssr) {
     if (isSsr) {
-      solidOptions = { generate: 'ssr', hydratable: true };
+      novaOptions = { generate: 'ssr', hydratable: true };
     } else {
-      solidOptions = { generate: 'dom', hydratable: true };
+      novaOptions = { generate: 'dom', hydratable: true };
     }
   } else {
     // A client-rendered app can still load modules on the server, for
     // example to prerender static pages with `ssrLoadModule`. DOM output
     // cannot run there, so server transforms use the SSR generate. Nothing
     // hydrates the result, so it stays non-hydratable.
-    solidOptions = { generate: isSsr ? 'ssr' : 'dom', hydratable: false };
+    novaOptions = { generate: isSsr ? 'ssr' : 'dom', hydratable: false };
   }
 
   // Server components (serverFunctions.components) turn on the SSR-side
@@ -946,9 +946,9 @@ function getSolidOptions(
   const serverComponents =
     typeof options.serverFunctions === 'object' && !!options.serverFunctions.components;
 
-  // Solid-specific defaults (moduleName "@solidjs/web", the control-flow
+  // Nova-specific defaults (moduleName "@novajs/web", the control-flow
   // builtIns, contextToCustomElements, wrapConditionals) are baked into both
-  // backends — @solidjs/compiler and @solidjs/babel-plugin — so only the
+  // backends — @novajs/compiler and @novajs/babel-plugin — so only the
   // posture this plugin actually decides is passed.
   // Source names: the dev and observe runtimes label each component's owner
   // (`<Home>`) and each compiled binding effect (`span.textContent`) for
@@ -965,18 +965,18 @@ function getSolidOptions(
   // The compilers default their own `sourceNames` on under `dev` (rc.10), so
   // the resolved value is always passed — `false` when both kinds are off —
   // and the plugin's table (getSourceNames), not the compiler default,
-  // decides. That is what makes `solid.sourceNames: false` an opt-out in dev
+  // decides. That is what makes `nova.sourceNames: false` an opt-out in dev
   // rather than a no-op. `locations` rides inside the same object, with
   // `root` (the Vite root the paths are relative to) beside it, on a
   // compiler that takes them: see getJsxSourceNamesOptions.
-  const { sourceNames: _userSourceNames, ...userSolidOptions } = options.solid || {};
-  const names = getSourceNames(options.solid?.sourceNames, dev, observe);
+  const { sourceNames: _userSourceNames, ...userNovaOptions } = options.nova || {};
+  const names = getSourceNames(options.nova?.sourceNames, dev, observe);
   return {
-    ...solidOptions,
-    ...(serverComponents && solidOptions.generate === 'ssr' ? { serverComponents: true } : {}),
+    ...novaOptions,
+    ...(serverComponents && novaOptions.generate === 'ssr' ? { serverComponents: true } : {}),
     dev,
     ...getJsxSourceNamesOptions(names, locationTarget(jsxCompiler, root)),
-    ...userSolidOptions,
+    ...userNovaOptions,
   };
 }
 
@@ -999,14 +999,14 @@ function locationTarget(compiler: Compiler, root: string): LocationTarget {
  */
 const PRIMITIVES_ONLY_MODULE = /\.[mc]?[jt]s$/i;
 const DECLARATION_MODULE = /\.d\.[mc]?ts$/i;
-// transformLazy only rewrites `lazy` from `solid-js` and fails on CommonJS it can't parse as ESM.
-const mayCallLazy = (code: string) => code.includes('lazy') && code.includes('solid-js');
+// transformLazy only rewrites `lazy` from `nova-js` and fails on CommonJS it can't parse as ESM.
+const mayCallLazy = (code: string) => code.includes('lazy') && code.includes('nova-js');
 /**
  * Cheap pre-check ahead of the native call: the pass only names calls that
  * resolve to imports from these modules, so source without either string
  * cannot change.
  */
-const PRIMITIVE_SOURCES = ['solid-js', '@solidjs/signals'];
+const PRIMITIVE_SOURCES = ['nova-js', '@novajs/signals'];
 
 let warnedMissingSourceNamesPass = false;
 let warnedMissingLocations = false;
@@ -1019,12 +1019,12 @@ let warnedMissingLocations = false;
  */
 function warnMissingLocations(ctx: { warn(message: string): void }, options: Partial<Options>) {
   if (nativeLocations || warnedMissingLocations) return;
-  if (!requestedLocations(options.solid?.sourceNames)) return;
+  if (!requestedLocations(options.nova?.sourceNames)) return;
   warnedMissingLocations = true;
   ctx.warn(
-    '@solidjs/vite-plugin: the installed @solidjs/compiler does not take the `locations` ' +
-      'source-names kind, so `solid.sourceNames.locations` is ignored and diagnostics ' +
-      'carry no file:line:col. Update @solidjs/compiler.',
+    '@novajs/vite-plugin: the installed @novajs/compiler does not take the `locations` ' +
+      'source-names kind, so `nova.sourceNames.locations` is ignored and diagnostics ' +
+      'carry no file:line:col. Update @novajs/compiler.',
   );
 }
 
@@ -1032,7 +1032,7 @@ function warnMissingLocations(ctx: { warn(message: string): void }, options: Par
  * Run the compiler's `transformSourceNames` pass, or leave the code alone
  * (warning once) on a compiler predating it — the pass is a default-on
  * nicety for dev/observe, not something to fail a build over. `names` is
- * the resolved `solid.sourceNames` (its `locations` flag goes to the pass)
+ * the resolved `nova.sourceNames` (its `locations` flag goes to the pass)
  * and `root` the Vite root locations are made relative to.
  */
 async function transformPrimitiveNames(
@@ -1048,9 +1048,9 @@ async function transformPrimitiveNames(
     if (!warnedMissingSourceNamesPass) {
       warnedMissingSourceNamesPass = true;
       ctx.warn(
-        '@solidjs/vite-plugin: the installed @solidjs/compiler has no transformSourceNames ' +
+        '@novajs/vite-plugin: the installed @novajs/compiler has no transformSourceNames ' +
           'pass, so primitives keep their generic labels (`signal`, `computed`) in ' +
-          'diagnostics. Update @solidjs/compiler, or set `solid.sourceNames.primitives: false`.',
+          'diagnostics. Update @novajs/compiler, or set `nova.sourceNames.primitives: false`.',
       );
     }
     return null;
@@ -1204,10 +1204,10 @@ interface NormalizeLazyEntriesOptions {
  *
  * Being a dynamic-import target alone does not make a chunk a lazy facade,
  * though: the real client entry becomes one whenever it absorbs a module
- * that is also dynamically imported somewhere else. Solid 2 produces that
- * shape on its own — `@solidjs/web/frames/client` lazily imports the
+ * that is also dynamically imported somewhere else. Nova 2 produces that
+ * shape on its own — `@novajs/web/frames/client` lazily imports the
  * serialization decoder (`loadCodec()`), so a static import of
- * `@solidjs/web/serialization/decode` anywhere in the client graph merges
+ * `@novajs/web/serialization/decode` anywhere in the client graph merges
  * the decoder into the entry chunk, and the entry then lists itself (or is
  * listed by another lazy chunk) under `dynamicImports`. Stripping `isEntry`
  * there leaves the bundle with no entry at all ("No entry file found"
@@ -1247,11 +1247,11 @@ function normalizeEmittedLazyEntries(
       entry.isDynamicEntry = true;
       if (warn && !knownLazyKeys?.has(key)) {
         warn(
-          `[@solidjs/vite-plugin] Reclassified the entry chunk "${key}" as a dynamic entry ` +
+          `[@novajs/vite-plugin] Reclassified the entry chunk "${key}" as a dynamic entry ` +
             `because "${importer}" dynamically imports it and it does not match a configured ` +
             `build input. If "${key}" is the application entry, its chunk absorbed a module ` +
             'that is also imported dynamically elsewhere (for example a static import of ' +
-            '"@solidjs/web/serialization/decode" alongside Solid\'s own lazy import of it); ' +
+            '"@novajs/web/serialization/decode" alongside Nova\'s own lazy import of it); ' +
             'list the entry in `build.rollupOptions.input` so the plugin can recognize it.',
         );
       }
@@ -1312,7 +1312,7 @@ function resolveClientEntryKey(
  * explicit: `_entry` names its key (the generated handler reads it before
  * falling back to scanning for `isEntry`), and its record is moved to the
  * front. The ordering matters for consumers that still identify the entry
- * by the first `isEntry` record — `@solidjs/web`'s `registerEntryAssets`,
+ * by the first `isEntry` record — `@novajs/web`'s `registerEntryAssets`,
  * which links the entry graph's stylesheets and modulepreloads into
  * `<head>`, and hand-rolled server entries — so they and `_entry` agree on
  * the same chunk. Other configured inputs keep `isEntry`; they are genuine
@@ -1382,7 +1382,7 @@ function collapseDotRuns(
  * be eliminated. `"true"` when `serverFunctions.components` is set, including
  * `'external'`. A user-provided `define` value wins.
  */
-const SERVER_COMPONENTS_DEFINE = '__SOLID_SERVER_COMPONENTS__';
+const SERVER_COMPONENTS_DEFINE = '__NOVA_SERVER_COMPONENTS__';
 
 /**
  * `.rx` out of the box: ReactiveScript's front end, the default export of
@@ -1400,7 +1400,7 @@ function lazyFrontend(pkg: string, extension: string): Frontend {
           entry = createRequire(path.join(context.root, 'package.json')).resolve(`${pkg}/vite`);
         } catch {
           throw new Error(
-            `[@solidjs/vite-plugin] compiling ${extension} needs the \`${pkg}\` package: install it in the project.`,
+            `[@novajs/vite-plugin] compiling ${extension} needs the \`${pkg}\` package: install it in the project.`,
           );
         }
         const mod = await import(pathToFileURL(entry).href);
@@ -1421,25 +1421,25 @@ function lazyFrontend(pkg: string, extension: string): Frontend {
   };
 }
 
-export default function solidPlugin(options: Partial<Options> = {}): Plugin[] {
+export default function novaPlugin(options: Partial<Options> = {}): Plugin[] {
   if (typeof options.ssr === 'object') {
     throw new Error(
-      '[@solidjs/vite-plugin] `ssr` now only accepts a boolean ("is the app server-rendered"); ' +
+      '[@novajs/vite-plugin] `ssr` now only accepts a boolean ("is the app server-rendered"); ' +
         'move start-mode options to `start: {}` and set `ssr: true`. Example: ' +
-        '`solid({ ssr: { document: … } })` becomes `solid({ start: { document: … }, ssr: true })`.',
+        '`nova({ ssr: { document: … } })` becomes `nova({ start: { document: … }, ssr: true })`.',
     );
   }
   // Removed before the stable release, without aliases: name the
   // replacement instead of silently ignoring the old key.
   if ('hot' in options) {
     throw new Error(
-      '[@solidjs/vite-plugin] `hot` has been removed. HMR is on by default; ' +
+      '[@novajs/vite-plugin] `hot` has been removed. HMR is on by default; ' +
         'disable it with `refresh: false`.',
     );
   }
   if (options.refresh && typeof options.refresh === 'object' && 'disabled' in options.refresh) {
     throw new Error(
-      '[@solidjs/vite-plugin] `refresh.disabled` has been replaced by `refresh: false`.',
+      '[@novajs/vite-plugin] `refresh.disabled` has been replaced by `refresh: false`.',
     );
   }
   const refreshOptions: RefreshOptions =
@@ -1454,7 +1454,7 @@ export default function solidPlugin(options: Partial<Options> = {}): Plugin[] {
   }).map(([extension, frontend]) => {
     if (!/^\.[\w.-]+$/.test(extension) || /^\.(?:[mc]?[jt]sx?|tsrx)$/i.test(extension)) {
       throw new Error(
-        `[@solidjs/vite-plugin] \`frontends\` takes file extensions other than Solid's own, such as ".rx"; got ${JSON.stringify(extension)}.`,
+        `[@novajs/vite-plugin] \`frontends\` takes file extensions other than Nova's own, such as ".rx"; got ${JSON.stringify(extension)}.`,
       );
     }
     return [extension.toLowerCase(), frontend] as const;
@@ -1464,7 +1464,7 @@ export default function solidPlugin(options: Partial<Options> = {}): Plugin[] {
     const path = cleanModuleId(id).toLowerCase();
     return frontends.find(([extension]) => path.endsWith(extension))?.[1];
   };
-  // A module that reaches Solid's pipeline already lowered: `.tsrx` (lowered
+  // A module that reaches Nova's pipeline already lowered: `.tsrx` (lowered
   // here, first) or another front end's.
   const isLoweredModule = (id: string) => isTsrxModule(id) || !!frontendFor(id);
   const scanExtensions = ['.tsrx', ...frontends.map(([extension]) => extension)];
@@ -1473,7 +1473,7 @@ export default function solidPlugin(options: Partial<Options> = {}): Plugin[] {
   const registeredExtensions = (options.extensions || []).map((extension) =>
     typeof extension === 'string' ? extension : extension[0],
   );
-  const solidModuleIds = [
+  const novaModuleIds = [
     /\.[mc]?[jt]sx?(?:$|\?)/i,
     extensionIds([...scanExtensions, ...registeredExtensions]),
   ];
@@ -1492,7 +1492,7 @@ export default function solidPlugin(options: Partial<Options> = {}): Plugin[] {
   const serverFunctionsClientRuntime = options.serverFunctions
     ? typeof options.serverFunctions === 'object' && options.serverFunctions.runtime
       ? options.serverFunctions.runtime.client
-      : '@solidjs/web/server-functions'
+      : '@novajs/web/server-functions'
     : undefined;
   const serverFunctionsClientDep =
     serverFunctionsClientRuntime && isPackageSpecifier(serverFunctionsClientRuntime)
@@ -1501,7 +1501,7 @@ export default function solidPlugin(options: Partial<Options> = {}): Plugin[] {
   // `start: true` is sugar for the empty options bag — one start mode,
   // two spellings — so normalize here and let everything downstream see a
   // single shape (`false` behaves exactly like omission).
-  // The diagnostics channels exist only in Solid's dev and observe builds.
+  // The diagnostics channels exist only in Nova's dev and observe builds.
   const diagnosticsEnabled =
     options.diagnostics !== false && (options.dev !== false || options.observe === true);
   const startOptions: StartOptions | null =
@@ -1509,38 +1509,38 @@ export default function solidPlugin(options: Partial<Options> = {}): Plugin[] {
   if (startOptions && 'css' in startOptions) {
     // Moved before the stable release, without an alias.
     throw new Error(
-      '[@solidjs/vite-plugin] `start.css` has moved to the top-level `css` option. ' +
-        'Example: `solid({ start: { css: { devInline } } })` becomes ' +
-        '`solid({ start: true, css: { devInline } })`.',
+      '[@novajs/vite-plugin] `start.css` has moved to the top-level `css` option. ' +
+        'Example: `nova({ start: { css: { devInline } } })` becomes ' +
+        '`nova({ start: true, css: { devInline } })`.',
     );
   }
   if (startOptions && 'external' in startOptions) {
     // Renamed before the stable release, without an alias.
     throw new Error(
-      '[@solidjs/vite-plugin] `start.external` has been renamed to `start.externalServer`.',
+      '[@novajs/vite-plugin] `start.external` has been renamed to `start.externalServer`.',
     );
   }
   if (startOptions && 'setup' in startOptions) {
     // Renamed before the stable release, without an alias.
     throw new Error(
-      '[@solidjs/vite-plugin] `start.setup` has been renamed to `start.serverRenderSetup`.',
+      '[@novajs/vite-plugin] `start.setup` has been renamed to `start.serverRenderSetup`.',
     );
   }
   if (startOptions && 'instrument' in startOptions) {
     // Renamed before the stable release, without an alias.
     throw new Error(
-      '[@solidjs/vite-plugin] `start.instrument` has been renamed to `start.serverSetup`.',
+      '[@novajs/vite-plugin] `start.instrument` has been renamed to `start.serverSetup`.',
     );
   }
   if (startOptions && 'node' in startOptions) {
     // Renamed before the stable release, without an alias.
     throw new Error(
-      '[@solidjs/vite-plugin] `start.node` has been renamed to `start.nodeServer`.',
+      '[@novajs/vite-plugin] `start.node` has been renamed to `start.nodeServer`.',
     );
   }
   if (options.css && 'filter' in options.css) {
     // Renamed before the stable release, without an alias.
-    throw new Error('[@solidjs/vite-plugin] `css.filter` has been renamed to `css.devInline`.');
+    throw new Error('[@novajs/vite-plugin] `css.filter` has been renamed to `css.devInline`.');
   }
   const styleFilterOptions = options.css?.devInline;
   // The CSS crawl walks the module graph from the app's own entries, so a
@@ -1569,7 +1569,7 @@ export default function solidPlugin(options: Partial<Options> = {}): Plugin[] {
   const externalDevServer = !!options.ssr && !!startOptions?.externalServer;
   // Chrome Performance panel tracks: `null` opts out, otherwise the options
   // the injected module enables them with (dev serve only; see the
-  // `solid:performance-tracks` plugin and the start-mode entry codegen).
+  // `nova:performance-tracks` plugin and the start-mode entry codegen).
   const performanceTracksOptions = resolvePerformanceTracksOptions(options.performanceTracks);
 
   let needHmr = false;
@@ -1592,7 +1592,7 @@ export default function solidPlugin(options: Partial<Options> = {}): Plugin[] {
   let projectRoot = process.cwd();
   let isTestMode = false;
   let serverTestPosture = false;
-  // True when a jsdom or happy-dom test run inlines the Solid runtime. The
+  // True when a jsdom or happy-dom test run inlines the Nova runtime. The
   // `ssr` environment then does not get the `browser` condition (see
   // `configEnvironment`).
   let domTestRuntimeInlined = false;
@@ -1601,7 +1601,7 @@ export default function solidPlugin(options: Partial<Options> = {}): Plugin[] {
   // environment's `optimizeDeps` (top-level for client, configEnvironment
   // for the rest).
   const tsrxDepScanPlugin = {
-    name: 'solid:tsrx-dep-scan',
+    name: 'nova:tsrx-dep-scan',
     async transform(source: string, id: string) {
       if (!isLoweredModule(id) || isTsrxCssModule(id)) return null;
       const compiler = await loadNativeCompiler();
@@ -1612,7 +1612,7 @@ export default function solidPlugin(options: Partial<Options> = {}): Plugin[] {
           moduleId: id,
           ssr: false,
           root: projectRoot,
-          solid: getSolidOptions(
+          nova: getNovaOptions(
             options,
             false,
             replaceDev,
@@ -1626,7 +1626,7 @@ export default function solidPlugin(options: Partial<Options> = {}): Plugin[] {
         return result ? { code: result.code, map: null } : null;
       }
       const result = await compiler.transformAsync(source, {
-        ...getSolidOptions(options, false, replaceDev, observe, isTestMode, 'native', projectRoot),
+        ...getNovaOptions(options, false, replaceDev, observe, isTestMode, 'native', projectRoot),
         filename: cleanModuleId(id),
         sourceMap: false,
       });
@@ -1650,7 +1650,7 @@ export default function solidPlugin(options: Partial<Options> = {}): Plugin[] {
   let renderBuiltUrl = false;
   let logger: Logger | null = null;
   // Set in configResolved when a worker-targeted server build would carry
-  // the plugin's `@solidjs/web/storage` import; emitted once from buildStart.
+  // the plugin's `@novajs/web/storage` import; emitted once from buildStart.
   let workerTargetWarning = false;
   // The client environment's resolved build options, for the configured
   // entry input. Read off the resolved config so the SSR half of a
@@ -1664,11 +1664,11 @@ export default function solidPlugin(options: Partial<Options> = {}): Plugin[] {
   // as opposed to further inputs other plugins add (e.g. filesystem-routing's
   // `buildInputs`, which lists every route module). Null outside start mode.
   let startClientEntryId: string | null = null;
-  let solidPkgsConfig: Awaited<ReturnType<typeof crawlFrameworkPkgs>>;
+  let novaPkgsConfig: Awaited<ReturnType<typeof crawlFrameworkPkgs>>;
   // Names of the packages `isSemiFrameworkPkgByJson` classified, so their
   // dependencies can be taken back out of `optimizeDeps.include` (see below).
   const semiFrameworkPkgs = new Set<string>();
-  // Packages that import the Solid runtime without a `solid` export
+  // Packages that import the Nova runtime without a `nova` export
   // condition, found by the same crawl in the vitest client posture. They are
   // inlined there with the runtime (see `test.server.deps` below).
   const testRuntimeConsumers = new Set<string>();
@@ -1823,7 +1823,7 @@ export default function solidPlugin(options: Partial<Options> = {}): Plugin[] {
         moduleId: id,
         ssr: false,
         root: projectRoot,
-        solid: getSolidOptions(
+        nova: getNovaOptions(
           options,
           false,
           replaceDev,
@@ -1841,7 +1841,7 @@ export default function solidPlugin(options: Partial<Options> = {}): Plugin[] {
 
   async function compileTsrxCss(source: string, id: string): Promise<string> {
     if (options.compiler === 'babel') {
-      const solidOptions = getSolidOptions(
+      const novaOptions = getNovaOptions(
         options,
         false,
         replaceDev,
@@ -1851,7 +1851,7 @@ export default function solidPlugin(options: Partial<Options> = {}): Plugin[] {
         projectRoot,
       );
       const babelUserOptions = await getBabelUserOptions(options, source, id, false);
-      const { transformAsync, solid } = await loadBabelJsx();
+      const { transformAsync, nova } = await loadBabelJsx();
       const babelOptions = mergeAndConcat(babelUserOptions, {
         root: projectRoot,
         // Keep .tsrx: the Babel plugin uses it to select its TSRX parser.
@@ -1865,16 +1865,16 @@ export default function solidPlugin(options: Partial<Options> = {}): Plugin[] {
         parserOpts: {
           plugins: ['jsx', 'decorators', 'typescript'],
         },
-        plugins: [[solid, solidOptions]],
+        plugins: [[nova, novaOptions]],
       }) as babel.TransformOptions;
       const result = await transformAsync(source, babelOptions);
       return result ? babelTsrxCss(result) : '';
     }
 
     // The compiler is loaded ahead of the options: its location probe runs
-    // at load, and getSolidOptions reads the result.
+    // at load, and getNovaOptions reads the result.
     const compiler = await loadNativeCompiler();
-    const solidOptions = getSolidOptions(
+    const novaOptions = getNovaOptions(
       options,
       false,
       replaceDev,
@@ -1884,7 +1884,7 @@ export default function solidPlugin(options: Partial<Options> = {}): Plugin[] {
       projectRoot,
     );
     const result = await compiler.transformAsync(source, {
-      ...solidOptions,
+      ...novaOptions,
       filename: id,
       sourceMap: false,
     });
@@ -1892,7 +1892,7 @@ export default function solidPlugin(options: Partial<Options> = {}): Plugin[] {
   }
 
   const mainPlugin: Plugin = {
-    name: 'solid',
+    name: 'nova',
     enforce: 'pre',
 
     async config(userConfig, { command }) {
@@ -1918,20 +1918,20 @@ export default function solidPlugin(options: Partial<Options> = {}): Plugin[] {
         ((userConfig as any).test?.environment === 'node' ||
           (userConfig as any).test?.environment === 'edge-runtime');
 
-      solidPkgsConfig = await crawlFrameworkPkgs({
+      novaPkgsConfig = await crawlFrameworkPkgs({
         viteUserConfig: userConfig,
         root: projectRoot || process.cwd(),
         isBuild: command === 'build',
         isFrameworkPkgByJson(pkgJson) {
-          return containsSolidField(pkgJson.exports || {});
+          return containsNovaField(pkgJson.exports || {});
         },
         // `false` = neither framework nor semi-framework, and don't crawl
         // its deps; `undefined` = unknown, fall through to the json checks.
         isFrameworkPkgByName(name) {
-          return isNonRuntimeSolidPkg(name) ? false : undefined;
+          return isNonRuntimeNovaPkg(name) ? false : undefined;
         },
         // Under `vite dev` the runtime must not be split in two. Inlined
-        // modules resolve `solid-js` through Vite with `development` (its dev
+        // modules resolve `nova-js` through Vite with `development` (its dev
         // server build); an externalized package's own imports are resolved by
         // Node, which has no `development` condition, so it loads the
         // production build instead. Both then run, each with its own
@@ -1940,14 +1940,14 @@ export default function solidPlugin(options: Partial<Options> = {}): Plugin[] {
         // fixes the external's own entry, not what it imports, so every
         // package that consumes the runtime has to go through Vite as well.
         // Semi-framework is the right class: `ssr.noExternal` without
-        // `optimizeDeps.exclude`, since these hold no raw Solid components.
+        // `optimizeDeps.exclude`, since these hold no raw Nova components.
         isSemiFrameworkPkgByJson(pkgJson) {
           // Same gate as the core inlining in configEnvironment: dev serve or
           // an observe build (the `observe` condition selects a server build
           // the same way `development` does, and an externalized consumer
           // would split it just the same), never vitest (it manages inlining
           // via test.server.deps).
-          const semi = SOLID_RUNTIME_PKGS.some(
+          const semi = NOVA_RUNTIME_PKGS.some(
             (name) => pkgJson.dependencies?.[name] || pkgJson.peerDependencies?.[name],
           );
           if (isTestMode) {
@@ -1983,15 +1983,15 @@ export default function solidPlugin(options: Partial<Options> = {}): Plugin[] {
           root: workspaceRoot,
           isBuild: command === 'build',
           isFrameworkPkgByJson(pkgJson) {
-            return containsSolidField(pkgJson.exports || {});
+            return containsNovaField(pkgJson.exports || {});
           },
           isFrameworkPkgByName(name) {
-            return isNonRuntimeSolidPkg(name) ? false : undefined;
+            return isNonRuntimeNovaPkg(name) ? false : undefined;
           },
         });
         for (const name of workspacePkgs.ssr.noExternal) {
-          if (!solidPkgsConfig.ssr.noExternal.includes(name)) {
-            solidPkgsConfig.ssr.noExternal.push(name);
+          if (!novaPkgsConfig.ssr.noExternal.includes(name)) {
+            novaPkgsConfig.ssr.noExternal.push(name);
           }
         }
       }
@@ -2009,44 +2009,44 @@ export default function solidPlugin(options: Partial<Options> = {}): Plugin[] {
       // that runs through a semi-framework package is dropped; a browser-side
       // CJS dependency of such a package is discovered and optimized on
       // first use instead, as it was before the package was classified at
-      // all. Framework packages (a `solid` export condition) keep vitefu's
+      // all. Framework packages (a `nova` export condition) keep vitefu's
       // full treatment — that is the long-standing contract for them.
       if (semiFrameworkPkgs.size > 0) {
-        solidPkgsConfig.optimizeDeps.include = solidPkgsConfig.optimizeDeps.include.filter(
+        novaPkgsConfig.optimizeDeps.include = novaPkgsConfig.optimizeDeps.include.filter(
           (entry) => !entry.split(' > ').some((name) => semiFrameworkPkgs.has(name)),
         );
       }
 
       // fix for bundling dev in production
-      const nestedDeps = replaceDev ? ['solid-js', '@solidjs/web'] : [];
-      // `@solidjs/signals` is the reactive core `solid-js` depends on.
-      // `@solidjs/diagnostics/browser` and `solid-js/attribution` import it
+      const nestedDeps = replaceDev ? ['nova-js', '@novajs/web'] : [];
+      // `@novajs/signals` is the reactive core `nova-js` depends on.
+      // `@novajs/diagnostics/browser` and `nova-js/attribution` import it
       // directly, so a nested/duplicated install (npm nesting a second copy
       // under a package that lists it as a dependency) yields a second
-      // engine beside the one `solid-js` loads — the same two-engines
+      // engine beside the one `nova-js` loads — the same two-engines
       // symptom the `optimizeDeps.include` entries below guard against on
       // the pre-bundle path. Dedupe it to the app's copy — but only when the
       // app root can reach one. `resolve.dedupe` resolves the listed package
       // from the root, and Vite's Node-side resolver (`fetchModule` for
       // externalized SSR imports, and the externalize decision itself) has
       // no importer fallback when that misses. Under pnpm's isolated layout
-      // signals exists only as `solid-js`'s transitive dependency, so with
-      // the entry always on, `import "@solidjs/signals"` from the inlined
-      // `solid-js` fails with ERR_MODULE_NOT_FOUND as soon as anything
+      // signals exists only as `nova-js`'s transitive dependency, so with
+      // the entry always on, `import "@novajs/signals"` from the inlined
+      // `nova-js` fails with ERR_MODULE_NOT_FOUND as soon as anything
       // externalizes it (vitefu does, once a semi-framework package such as
-      // `@solidjs/diagnostics` lists it under `dependencies`). With no root
+      // `@novajs/diagnostics` lists it under `dependencies`). With no root
       // copy there is nothing to dedupe TO, so the gate loses nothing.
       //
       // Dedupe applies to builds as well as dev. A dependency that ships its
-      // own nested copy of `solid-js` would otherwise put a second runtime
+      // own nested copy of `nova-js` would otherwise put a second runtime
       // in the production bundle, with its own owner tree and contexts. #112
       // Each package is only listed when the root can resolve it, for the
-      // reason given above for `@solidjs/signals`.
+      // reason given above for `@novajs/signals`.
       const dedupeRoot = path.resolve(projectRoot || process.cwd());
-      const dedupe = ['solid-js', '@solidjs/web', '@solidjs/signals'].filter((name) =>
+      const dedupe = ['nova-js', '@novajs/web', '@novajs/signals'].filter((name) =>
         findPackageDir(name, dedupeRoot),
       );
-      const rootSignals = dedupe.includes('@solidjs/signals');
+      const rootSignals = dedupe.includes('@novajs/signals');
 
       const userTest = (userConfig as any).test ?? {};
       const test = {} as any;
@@ -2080,16 +2080,16 @@ export default function solidPlugin(options: Partial<Options> = {}): Plugin[] {
           // THIS project's (server) conditions instead: one server-build
           // instance end to end (request-event storage included).
           if (!userTest.server?.deps?.inline) {
-            test.server = { deps: { inline: [/solid-js/, /@solidjs[+/]web/] } };
+            test.server = { deps: { inline: [/nova-js/, /@novajs[+/]web/] } };
           }
         } else if (
           // `inline: true` inlines everything already (and Vite's config
           // merge would turn it into `[true, ...]`, which vitest can't read).
           // A user list is merged with this one; a user who externalizes
-          // solid-js keeps it external.
+          // nova-js keeps it external.
           userTest.server?.deps?.inline !== true &&
           !userTest.server?.deps?.external?.find((item: string | RegExp) =>
-            /solid-js/.test(item.toString()),
+            /nova-js/.test(item.toString()),
           )
         ) {
           // An externalized package is imported natively, and its own imports
@@ -2098,17 +2098,17 @@ export default function solidPlugin(options: Partial<Options> = {}): Plugin[] {
           // does not apply them in worker threads. It resolves `deno`/`node`
           // and lands on the server build (`isServer` true inside
           // `@solidjs/testing-library`'s `render`, #369). Inline the runtime and the packages that consume it, so
-          // every import of `solid-js` and `@solidjs/web` goes through Vite's
+          // every import of `nova-js` and `@novajs/web` goes through Vite's
           // `browser` condition and loads one client-build instance. A
           // consumer left external would load a second, native copy, so the
           // consumers found by the crawl are inlined with the runtime.
-          // Packages with a `solid` export condition are inlined already
+          // Packages with a `nova` export condition are inlined already
           // through vitefu's `ssr.noExternal`.
           test.server = {
             deps: {
               inline: [
-                /[\\/]node_modules[\\/]solid-js[\\/]/,
-                /[\\/]node_modules[\\/]@solidjs[\\/]web[\\/]/,
+                /[\\/]node_modules[\\/]nova-js[\\/]/,
+                /[\\/]node_modules[\\/]@novajs[\\/]web[\\/]/,
                 ...testRuntimeConsumers,
               ],
             },
@@ -2120,7 +2120,7 @@ export default function solidPlugin(options: Partial<Options> = {}): Plugin[] {
           !userTest.browser?.enabled &&
           (environment === 'jsdom' || environment === 'happy-dom') &&
           !userTest.server?.deps?.external?.find((item: string | RegExp) =>
-            /solid-js/.test(item.toString()),
+            /nova-js/.test(item.toString()),
           );
         // jest-dom's DOM matchers have no place in a server-posture project;
         // vitest browser mode already has bundled jest-dom assertions
@@ -2158,7 +2158,7 @@ export default function solidPlugin(options: Partial<Options> = {}): Plugin[] {
           extensions: scanExtensions,
           include: [
             ...nestedDeps,
-            // Dev refresh wrappers import the solid-js/refresh runtime in
+            // Dev refresh wrappers import the nova-js/refresh runtime in
             // every mode; pre-bundle it up front so its discovery doesn't
             // trigger a re-optimize + full reload on first use.
             ...(command === 'serve' &&
@@ -2173,58 +2173,58 @@ export default function solidPlugin(options: Partial<Options> = {}): Plugin[] {
             // can't trigger a re-optimize + full reload, and both entries
             // share one instance of the transport config module (the
             // server-components runtime installs its response policy there).
-            // `@solidjs/web/frames` imports that runtime as
-            // `@solidjs/web/server-functions/client`, so list that subpath
-            // too: when the app excludes `@solidjs/web`, the frames bundle
+            // `@novajs/web/frames` imports that runtime as
+            // `@novajs/web/server-functions/client`, so list that subpath
+            // too: when the app excludes `@novajs/web`, the frames bundle
             // would otherwise load it raw from node_modules, a second
             // instance the response policy never reaches.
             ...(command === 'serve' && serverComponents
               ? [
-                  '@solidjs/web/frames',
-                  '@solidjs/web/server-functions',
-                  '@solidjs/web/server-functions/client',
+                  '@novajs/web/frames',
+                  '@novajs/web/server-functions',
+                  '@novajs/web/server-functions/client',
                 ]
               : []),
             // Plain `serverFunctions` needs the runtime too: the scanner never
             // runs the transform that adds its import, so the first "use server"
             // module forces the same re-optimize + full reload (in Vitest
             // browser mode, "Vite unexpectedly reloaded a test").
-            // `@solidjs/web/server-functions/rich-args`, which the app imports
+            // `@novajs/web/server-functions/rich-args`, which the app imports
             // itself, also reaches the default runtime by the `/client`
             // subpath, so that is listed as well for the same reason as
             // frames above.
             ...(command === 'serve' &&
             serverFunctionsClientDep &&
-            !(serverComponents && serverFunctionsClientDep === '@solidjs/web/server-functions')
-              ? serverFunctionsClientDep === '@solidjs/web/server-functions'
-                ? [serverFunctionsClientDep, '@solidjs/web/server-functions/client']
+            !(serverComponents && serverFunctionsClientDep === '@novajs/web/server-functions')
+              ? serverFunctionsClientDep === '@novajs/web/server-functions'
+                ? [serverFunctionsClientDep, '@novajs/web/server-functions/client']
                 : [serverFunctionsClientDep]
               : []),
             // The attribution engine and the Chrome performance-tracks
             // recorder are subpaths the scanner only sees when the app's own
             // graph imports them; a consumer it never crawls (a linked
-            // package, a `solid`-condition package vitefu excluded from the
+            // package, a `nova`-condition package vitefu excluded from the
             // scan) importing one mid-session would discover it late →
-            // re-optimize → a second `@solidjs/signals` core beside the one
-            // `solid-js` was bundled with. Pre-bundle both in the first pass
+            // re-optimize → a second `@novajs/signals` core beside the one
+            // `nova-js` was bundled with. Pre-bundle both in the first pass
             // so they share that core. Both subpaths exist for every version
-            // in the peer range (^2.0.0-rc.10: `solid-js/attribution` since
-            // rc.8, `@solidjs/web/performance-tracks` since rc.10).
+            // in the peer range (^2.0.0-rc.10: `nova-js/attribution` since
+            // rc.8, `@novajs/web/performance-tracks` since rc.10).
             ...(command === 'serve'
-              ? ['solid-js/attribution', '@solidjs/web/performance-tracks']
+              ? ['nova-js/attribution', '@novajs/web/performance-tracks']
               : []),
-            // An app that depends on `@solidjs/signals` directly can import
+            // An app that depends on `@novajs/signals` directly can import
             // it from a module the scanner never reaches (a test file in
             // Vitest browser mode, a non-literal dynamic import). The first
-            // pass bundled signals inside `solid-js`, so that import is a
+            // pass bundled signals inside `nova-js`, so that import is a
             // late discovery: re-optimize, full reload. Only when it resolves
             // from the root: otherwise the app can't import it by name, and
             // an include entry that doesn't resolve warns on every start.
-            ...(command === 'serve' && rootSignals ? ['@solidjs/signals'] : []),
-            ...solidPkgsConfig.optimizeDeps.include,
+            ...(command === 'serve' && rootSignals ? ['@novajs/signals'] : []),
+            ...novaPkgsConfig.optimizeDeps.include,
           ],
-          exclude: solidPkgsConfig.optimizeDeps.exclude,
-          // Keep Solid TSX from injecting React's automatic runtime during scanning.
+          exclude: novaPkgsConfig.optimizeDeps.exclude,
+          // Keep Nova TSX from injecting React's automatic runtime during scanning.
           rolldownOptions: {
             transform: { jsx: { runtime: 'classic' as const } },
             plugins: [tsrxDepScanPlugin],
@@ -2255,10 +2255,10 @@ export default function solidPlugin(options: Partial<Options> = {}): Plugin[] {
         }
       }
       config.resolve.conditions = [
-        'solid',
+        'nova',
         // A server build with `ssr.target: 'webworker'` starts from Vite's
-        // client conditions, which select the browser builds of `solid-js`
-        // and `@solidjs/web`. Their `worker` export points at the server
+        // client conditions, which select the browser builds of `nova-js`
+        // and `@novajs/web`. Their `worker` export points at the server
         // build, so add it for that environment. #153
         ...(opts.isSsrTargetWebworker ? ['worker'] : []),
         ...(replaceDev ? ['development'] : []),
@@ -2297,7 +2297,7 @@ export default function solidPlugin(options: Partial<Options> = {}): Plugin[] {
 
       // Vite seeds only the `client` environment from the top-level
       // `optimizeDeps` set in `config`, so every other environment would
-      // scan Solid TSX with Rolldown's default (React's automatic runtime)
+      // scan Nova TSX with Rolldown's default (React's automatic runtime)
       // and fail on an unresolvable `react/jsx-dev-runtime`. Server
       // environments default to `noDiscovery: true`, but hosts that run SSR
       // outside Node turn discovery back on (@cloudflare/vite-plugin), #387.
@@ -2322,7 +2322,7 @@ export default function solidPlugin(options: Partial<Options> = {}): Plugin[] {
       // `resolve.externalConditions` (default `['node', 'module-sync']`) and
       // handed to the module runner as concrete file paths — without
       // `development` there, packages that select their dev build through
-      // the `development` export condition (@solidjs/web's server-functions
+      // the `development` export condition (@novajs/web's server-functions
       // runtime among them) run their PRODUCTION copy under `vite dev`:
       // server errors reach the client sanitized to "Internal Server Error"
       // instead of carrying the real message, dev-only diagnostics vanish.
@@ -2339,10 +2339,10 @@ export default function solidPlugin(options: Partial<Options> = {}): Plugin[] {
         // `externalConditions` only reaches the imports the module runner
         // resolves itself. An externalized package's OWN imports are resolved
         // by Node, with Node's conditions — never `development`. Since
-        // solid 2.0.0-rc.7 both `solid-js` and `@solidjs/web` ship a
+        // nova 2.0.0-rc.7 both `nova-js` and `@novajs/web` ship a
         // `dist/server.dev.*` behind that condition, so leaving them external
-        // splits the framework in two under `vite dev`: the app's `solid-js`
-        // is the runner's dev copy while `@solidjs/web`'s `import "solid-js"`
+        // splits the framework in two under `vite dev`: the app's `nova-js`
+        // is the runner's dev copy while `@novajs/web`'s `import "nova-js"`
         // lands on Node's prod copy. `renderToStream` then installs the asset
         // resolver on one `sharedConfig` and `lazy()` reads the other ("no
         // asset manifest is set"), with every other module-level singleton
@@ -2350,16 +2350,16 @@ export default function solidPlugin(options: Partial<Options> = {}): Plugin[] {
         // way. Inlining the two core packages makes every resolution — theirs
         // included — go through the environment's conditions, so one dev
         // build is loaded end to end. Framework packages that declare the
-        // `solid` export condition are already inlined via vitefu below and
+        // `nova` export condition are already inlined via vitefu below and
         // reach the same copy. Vitest projects manage their own inlining
         // (`test.server.deps` above) and are left alone, as is a host that
         // set `noExternal: true` (everything is inlined already).
         //
         // `seroval` and `seroval-plugins` split the same way: both ship a
-        // `dist/dev` build behind `development`, and `@solidjs/web` imports
+        // `dist/dev` build behind `development`, and `@novajs/web` imports
         // both. Left external, `seroval-plugins` loads through Node and its
         // own `import "seroval"` lands on the prod copy, while the inlined
-        // `@solidjs/web` gets the runner's dev copy. Seroval tells a stream
+        // `@novajs/web` gets the runner's dev copy. Seroval tells a stream
         // apart with `instanceof Stream`, so the `Stream` that
         // `ReadableStreamPlugin` builds from one copy is rejected by the
         // other's serializer ("cannot be parsed/serialized"). A server
@@ -2369,8 +2369,8 @@ export default function solidPlugin(options: Partial<Options> = {}): Plugin[] {
           const noExternal = config.resolve.noExternal;
           config.resolve.noExternal = [
             ...(Array.isArray(noExternal) ? noExternal : noExternal ? [noExternal] : []),
-            'solid-js',
-            '@solidjs/web',
+            'nova-js',
+            '@novajs/web',
             'seroval',
             'seroval-plugins',
           ];
@@ -2379,7 +2379,7 @@ export default function solidPlugin(options: Partial<Options> = {}): Plugin[] {
 
       // Set resolve.noExternal and resolve.external for the SSR environment.
       // Only set resolve.external if noExternal is not true (to avoid conflicts with plugins like Cloudflare)
-      if (name === 'ssr' && solidPkgsConfig) {
+      if (name === 'ssr' && novaPkgsConfig) {
         if (config.resolve.noExternal !== true) {
           const hostNoExternal = config.resolve.noExternal;
           const noExternal = [
@@ -2388,14 +2388,14 @@ export default function solidPlugin(options: Partial<Options> = {}): Plugin[] {
               : hostNoExternal
                 ? [hostNoExternal]
                 : []),
-            ...solidPkgsConfig.ssr.noExternal,
+            ...novaPkgsConfig.ssr.noExternal,
           ];
           config.resolve.noExternal = noExternal;
           // vitefu externalizes the non-framework deps of every framework
           // package in dev, and Vite gives `external` precedence over
-          // `noExternal`. A framework package that lists solid-js or
-          // @solidjs/web under `dependencies` (not peer — e.g.
-          // @tanstack/solid-router 2.0.0-rc.7 → @solidjs/web) would therefore
+          // `noExternal`. A framework package that lists nova-js or
+          // @novajs/web under `dependencies` (not peer — e.g.
+          // @tanstack/solid-router 2.0.0-rc.7 → @novajs/web) would therefore
           // re-externalize a core inlined above and split the runtime again.
           // Nothing inlined may appear in `external`.
           //
@@ -2407,8 +2407,8 @@ export default function solidPlugin(options: Partial<Options> = {}): Plugin[] {
           // its packages by pattern — TanStack Start's `@tanstack/start**`,
           // whose start-server-core resolves `#tanstack-*` imports only when
           // Vite processes it — saw them re-externalized once the
-          // semi-framework crawl reached them through its Solid adapter
-          // (their non-Solid dependencies land in vitefu's `ssr.external`),
+          // semi-framework crawl reached them through its Nova adapter
+          // (their non-Nova dependencies land in vitefu's `ssr.external`),
           // and `vite dev` failed with ERR_PACKAGE_IMPORT_NOT_DEFINED.
           const keepsExternal =
             noExternal.length > 0
@@ -2416,7 +2416,7 @@ export default function solidPlugin(options: Partial<Options> = {}): Plugin[] {
               : () => true;
           config.resolve.external = [
             ...(Array.isArray(config.resolve.external) ? config.resolve.external : []),
-            ...solidPkgsConfig.ssr.external.filter((dep) => keepsExternal(dep)),
+            ...novaPkgsConfig.ssr.external.filter((dep) => keepsExternal(dep)),
           ];
         }
       }
@@ -2434,7 +2434,7 @@ export default function solidPlugin(options: Partial<Options> = {}): Plugin[] {
       filter = createFilter(options.include, options.exclude, { resolve: projectRoot });
       styleFilter = createStyleFilter(projectRoot);
       // `components: 'external'` is the acknowledgement that a composing
-      // host (e.g. the Astro adapter or TanStack Start's Solid integration)
+      // host (e.g. the Astro adapter or TanStack Start's Nova integration)
       // owns the document wiring itself — behavior is identical to `true`,
       // only this warning is skipped. Under SSR start mode it's redundant
       // but harmless (treated exactly as `true`).
@@ -2444,7 +2444,7 @@ export default function solidPlugin(options: Partial<Options> = {}): Plugin[] {
         !(options.start && options.ssr)
       ) {
         config.logger.warn(
-          '[@solidjs/vite-plugin] serverFunctions.components is set without SSR start mode (the `start` ' +
+          '[@novajs/vite-plugin] serverFunctions.components is set without SSR start mode (the `start` ' +
             'option with `ssr: true`), so the plugin only installs the endpoint response transform ' +
             '(server functions returning components stream correctly). The document wiring — the ' +
             'render plugin (with the direct-call transform) and the client-side ' +
@@ -2455,8 +2455,8 @@ export default function solidPlugin(options: Partial<Options> = {}): Plugin[] {
         );
       }
       // The generated server code — the start-mode handler and the
-      // server-function handler module — imports `@solidjs/web/storage`,
-      // the one Solid module that needs `node:async_hooks`
+      // server-function handler module — imports `@novajs/web/storage`,
+      // the one Nova module that needs `node:async_hooks`
       // (AsyncLocalStorage keeps the request event live across `await`s;
       // there is no sync-scope fallback, solidjs/solid#3597). A worker-
       // targeted server build (`ssr.target: 'webworker'`, e.g. Shopify
@@ -2475,7 +2475,7 @@ export default function solidPlugin(options: Partial<Options> = {}): Plugin[] {
       needHmr =
         config.command === 'serve' &&
         config.mode !== 'production' &&
-        // The production `solid-js/refresh` runtime is an inert stub.
+        // The production `nova-js/refresh` runtime is an inert stub.
         options.dev !== false &&
         options.refresh !== false;
     },
@@ -2494,7 +2494,7 @@ export default function solidPlugin(options: Partial<Options> = {}): Plugin[] {
       }
       if (!needHmr) return;
       // When a module has a syntax error, Vite sends the error overlay via
-      // WebSocket but the failed import triggers invalidation in solid-refresh.
+      // WebSocket but the failed import triggers invalidation in nova-refresh.
       // This propagates up to @refresh reload boundaries (e.g. document-level
       // App components in SSR), causing a full-reload that overrides the overlay.
       // We suppress update/full-reload messages that immediately follow an error.
@@ -2533,8 +2533,8 @@ export default function solidPlugin(options: Partial<Options> = {}): Plugin[] {
       // --ssr`-less client-only build.
       if (!workerTargetWarning || this.environment?.name !== 'ssr') return;
       logger!.warn(
-        '[@solidjs/vite-plugin] The server build targets a worker runtime (ssr.target = "webworker"). ' +
-          "Solid's server runtime requires Node's async context (node:async_hooks / AsyncLocalStorage). " +
+        '[@novajs/vite-plugin] The server build targets a worker runtime (ssr.target = "webworker"). ' +
+          "Nova's server runtime requires Node's async context (node:async_hooks / AsyncLocalStorage). " +
           'On Cloudflare Workers and compatible runtimes (e.g. Shopify Oxygen) set a compatibility_date ' +
           'of 2026-08-04 or later (nodejs_compat is on by default from that date), or enable the ' +
           'nodejs_compat flag. See https://github.com/solidjs/solid/issues/3597',
@@ -2555,7 +2555,7 @@ export default function solidPlugin(options: Partial<Options> = {}): Plugin[] {
             if (picked) modules = picked;
           } catch (error) {
             // Vite's own list still updates the page, as it would without the hook
-            logger?.warn(`[@solidjs/vite-plugin] ${file}: the front end's hotUpdate failed: ${error}`);
+            logger?.warn(`[@novajs/vite-plugin] ${file}: the front end's hotUpdate failed: ${error}`);
           }
         }
         updateTsrxCss(tsrxCss, file, await compileLoweredCss(await read(), file));
@@ -2568,7 +2568,7 @@ export default function solidPlugin(options: Partial<Options> = {}): Plugin[] {
         return modules;
       }
 
-      // solid-refresh only injects HMR boundaries into client modules, so
+      // nova-refresh only injects HMR boundaries into client modules, so
       // non-client environments have no accept handlers. Without this, Vite
       // would see no boundaries and send full-reload messages that race with
       // client-side HMR updates. Provider-owned (non-runnable) environments
@@ -2841,10 +2841,10 @@ export default manifest;`;
       const frontend = frontendFor(id);
       const inNodeModules = /node_modules/.test(id);
       // Primitive names stop at node_modules: a dependency's internals
-      // (Solid's own flow controls included) name what they mean to name,
+      // (Nova's own flow controls included) name what they mean to name,
       // and a composed primitive from a library is identified by its
       // package, not re-labelled by this app's build.
-      const sourceNames = getSourceNames(options.solid?.sourceNames, replaceDev, observe);
+      const sourceNames = getSourceNames(options.nova?.sourceNames, replaceDev, observe);
       const namePrimitives = !inNodeModules && sourceNames.primitives;
 
       if (!(
@@ -2867,7 +2867,7 @@ export default manifest;`;
         let code = source;
         const maps: ChainableMap[] = [];
         // Same cheap pre-check as primitive naming: `transformLazy` only
-        // rewrites `lazy` imported from `solid-js`, so other source cannot
+        // rewrites `lazy` imported from `nova-js`, so other source cannot
         // change. SSR still appends `$$moduleUrl` below.
         const needsCompiler = namePrimitives || mayCallLazy(code);
         if (needsCompiler) {
@@ -2950,7 +2950,7 @@ export default manifest;`;
 
       // Shared native prelude for every mode: (dev/observe) the primitive
       // naming pass, the lazy() module-URL pass, then (dev/client/
-      // non-node_modules) the solid-refresh HMR pass, all operating on
+      // non-node_modules) the nova-refresh HMR pass, all operating on
       // pre-JSX source. Only the JSX transform itself differs between
       // compiler backends. Sourcemaps are collected in application order and
       // merged at the end.
@@ -2958,7 +2958,7 @@ export default manifest;`;
       // After the compiler load: the options carry `sourceNames.locations`
       // and `root` only when the load-time probe found the native compiler
       // takes them (the babel backend always does).
-      const solidOptions = getSolidOptions(
+      const novaOptions = getNovaOptions(
         options,
         !!isSsr,
         replaceDev,
@@ -3002,7 +3002,7 @@ export default manifest;`;
       }
 
       // Authored TSRX (or another front end's source) cannot be parsed by a
-      // standalone pass; its primitives are named after Solid lowering, on
+      // standalone pass; its primitives are named after Nova lowering, on
       // the generated module, below.
       if (namePrimitives && !isTsrx && !frontend) {
         const named = await transformPrimitiveNames(
@@ -3020,7 +3020,7 @@ export default manifest;`;
       }
 
       if (isTsrx || frontend) {
-        // Solid lowering preserves authored TypeScript annotations; secondary
+        // Nova lowering preserves authored TypeScript annotations; secondary
         // passes therefore parse the generated module as TSX even though no
         // template syntax remains.
         const generatedFilename = id + '.tsx';
@@ -3046,7 +3046,7 @@ export default manifest;`;
             moduleId,
             ssr: !!isSsr,
             root: projectRoot,
-            solid: getSolidOptions(
+            nova: getNovaOptions(
               options,
               !!isSsr,
               replaceDev,
@@ -3064,7 +3064,7 @@ export default manifest;`;
           maps.push(result.map as ChainableMap);
         } else if (options.compiler !== 'babel') {
           const result = await compiler.transformAsync(code, {
-            ...solidOptions,
+            ...novaOptions,
             filename: id,
             sourceMap: true,
           });
@@ -3089,10 +3089,10 @@ export default manifest;`;
             maps.push(supportResult.map);
           }
         } else {
-          const { transformAsync, solid } = await loadBabelJsx();
+          const { transformAsync, nova } = await loadBabelJsx();
           const babelOptions = mergeAndConcat(babelUserOptions, {
             ...babelBaseOptions,
-            plugins: [[solid, solidOptions]],
+            plugins: [[nova, novaOptions]],
           }) as babel.TransformOptions;
           const result = await transformAsync(code, babelOptions);
           if (!result) return undefined;
@@ -3148,7 +3148,7 @@ export default manifest;`;
         }
         // Vite selects its TypeScript stripping by file extension. Since the
         // real module identity remains `.tsrx`, strip the annotations here
-        // after Solid lowering instead of handing typed JavaScript to Rollup.
+        // after Nova lowering instead of handing typed JavaScript to Rollup.
         const stripped = await transformWithOxc(
           code,
           generatedFilename,
@@ -3233,7 +3233,7 @@ export default manifest;`;
         }
 
         const result = await compiler.transformAsync(code, {
-          ...solidOptions,
+          ...novaOptions,
           filename: nativeFilename,
           sourceMap: true,
         });
@@ -3253,14 +3253,14 @@ export default manifest;`;
       }
 
       // Babel JSX backend: one babel.transformAsync hosting the user's
-      // options plus @solidjs/babel-plugin. Appended to `plugins` (was the
+      // options plus @novajs/babel-plugin. Appended to `plugins` (was the
       // sole preset pre-rename): user plugins still run before it, user
       // presets still run after — babel runs plugins before presets and
       // presets in reverse order, so the pass order is unchanged.
-      const { transformAsync, solid } = await loadBabelJsx();
+      const { transformAsync, nova } = await loadBabelJsx();
       const babelOptions = mergeAndConcat(babelUserOptions, {
         ...babelBaseOptions,
-        plugins: [[solid, solidOptions]],
+        plugins: [[nova, novaOptions]],
       }) as babel.TransformOptions;
 
       const result = await transformAsync(code, babelOptions);
@@ -3292,7 +3292,7 @@ export default manifest;`;
         exactIds(RESOLVED_VIRTUAL_MANIFEST_ID, RESOLVED_VIRTUAL_MANIFEST_BRIDGE_ID),
       ],
     },
-    transform: { id: { include: solidModuleIds, exclude: TSRX_CSS_IDS } },
+    transform: { id: { include: novaModuleIds, exclude: TSRX_CSS_IDS } },
   });
 
   // Ordinary modules need the directive transform before JSX. Authored TSRX
@@ -3305,7 +3305,7 @@ export default manifest;`;
         {
           devMiddleware: true,
           externalDevServer,
-          tsrxAfterSolid: true,
+          tsrxAfterNova: true,
           tsrxSourceMap: options.compiler === 'babel',
           frontendExtensions: frontends.map(([extension]) => extension),
           // With start mode on (either variant), the dev middleware dispatches
@@ -3315,9 +3315,9 @@ export default manifest;`;
         },
       )
     : [];
-  // The TSRX compiler runs after Solid's (dev and build variants alike).
+  // The TSRX compiler runs after Nova's (dev and build variants alike).
   const tsrxServerFunctionPlugins = serverFunctionPlugins.filter(
-    (plugin) => plugin.name === 'solid:server-functions/tsrx-compiler',
+    (plugin) => plugin.name === 'nova:server-functions/tsrx-compiler',
   );
   const plugins: Plugin[] = [
     boundaryModules(),
@@ -3327,15 +3327,15 @@ export default manifest;`;
     ...tsrxServerFunctionPlugins,
   ];
 
-  // Typed env: config-time validation, the virtual:solid-env/{server,client}
+  // Typed env: config-time validation, the virtual:nova-env/{server,client}
   // modules, generated types, and the client-bundle leak scan. An explicit
   // `env` works in any setup; left unset, only start mode probes for the
   // conventional env.ts / env.js.
   if (startOptions && 'env' in startOptions) {
     // Moved before the stable release, without an alias.
     throw new Error(
-      '[@solidjs/vite-plugin] `start.env` has moved to the top-level `env` option. ' +
-        'Example: `solid({ start: { env: true } })` becomes `solid({ start: true, env: true })`.',
+      '[@novajs/vite-plugin] `start.env` has moved to the top-level `env` option. ' +
+        'Example: `nova({ start: { env: true } })` becomes `nova({ start: true, env: true })`.',
     );
   }
   plugins.push(...envPlugin(options.env ?? (startOptions ? undefined : false)));
@@ -3379,9 +3379,9 @@ export default manifest;`;
   // Agent diagnostics endpoint + injected bridge (dev serve only — the
   // plugin no-ops itself for builds and preview via `apply`, and in the
   // default auto mode additionally disables itself unless the app has
-  // `@solidjs/diagnostics` installed).
+  // `@novajs/diagnostics` installed).
   if (diagnosticsEnabled) {
-    plugins.push(solidDiagnostics(options.diagnostics === true ? true : 'auto'));
+    plugins.push(novaDiagnostics(options.diagnostics === true ? true : 'auto'));
   }
 
   // Chrome Performance panel tracks, on by default (dev serve only — the
@@ -3389,11 +3389,11 @@ export default manifest;`;
   // imports the module from the client entry (`performanceTracks` above);
   // plain apps get it from this plugin's `transformIndexHtml`.
   if (performanceTracksOptions !== null) {
-    plugins.push(solidPerformanceTracks(performanceTracksOptions));
+    plugins.push(novaPerformanceTracks(performanceTracksOptions));
   }
 
   // Builder-mode (environments API) client-before-server build ordering.
-  // Server builds read the client manifest — `virtual:solid-manifest` bakes
+  // Server builds read the client manifest — `virtual:nova-manifest` bakes
   // dist/client/.vite/manifest.json in, and the persisted server-function
   // manifest merges the client build's discoveries — so the client
   // environment must build first. Start mode's own orchestration already
@@ -3440,7 +3440,7 @@ export default manifest;`;
     let clientBuiltFirst = false;
     plugins.push(
       {
-        name: 'solid:client-build-first',
+        name: 'nova:client-build-first',
         apply: 'build',
         async buildApp(builder) {
           const client = builder.environments.client;
@@ -3462,7 +3462,7 @@ export default manifest;`;
         },
       },
       {
-        name: 'solid:client-build-first/complete',
+        name: 'nova:client-build-first/complete',
         apply: 'build',
         buildApp: {
           order: 'post',
@@ -3472,7 +3472,7 @@ export default manifest;`;
             // app build is spoken for, even if that hook sorts after this
             // one and hasn't run yet.
             const otherOrchestrator = builder.config.plugins.some((p) => {
-              if (!p.buildApp || p.name.startsWith('solid:client-build-first')) return false;
+              if (!p.buildApp || p.name.startsWith('nova:client-build-first')) return false;
               return typeof p.buildApp !== 'object' || p.buildApp.order !== 'pre';
             });
             if (otherOrchestrator) return;
@@ -3496,7 +3496,7 @@ export default manifest;`;
 }
 
 /**
- * The parsed client build manifest that `virtual:solid-manifest` exports in
+ * The parsed client build manifest that `virtual:nova-manifest` exports in
  * an SSR build, keyed by source path, plus the plugin's metadata keys.
  */
 export type ViteManifest = Record<
@@ -3521,7 +3521,7 @@ export type ViteManifest = Record<
   /**
    * Never present on a build manifest. Declared so `if (manifest.resolve)`
    * tells it apart from the dev `DevAssetResolver` that
-   * `virtual:solid-manifest` exports instead.
+   * `virtual:nova-manifest` exports instead.
    */
   resolve?: undefined;
   resolveSync?: undefined;

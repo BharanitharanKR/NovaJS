@@ -1,9 +1,9 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  */
 import { describe, expect, test } from "vitest";
-import { HydrationScript, renderToStream, ssr } from "@solidjs/web";
-import { createMemo, Loading } from "solid-js";
+import { HydrationScript, renderToStream, ssr } from "@novajs/web";
+import { createMemo, Loading } from "nova-js";
 
 const sleep = (ms: number) => new Promise<void>(r => setTimeout(r, ms));
 

@@ -4,8 +4,8 @@ import {
   useContext,
   type Component,
   type ParentProps
-} from "solid-js";
-import { isServer } from "@solidjs/web";
+} from "nova-js";
+import { isServer } from "@novajs/web";
 
 type RouterValue = [
   () => string,

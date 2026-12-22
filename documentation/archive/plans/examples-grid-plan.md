@@ -101,7 +101,7 @@ confirms with its build: passing with the `server-only` markers in place
 _Confirmed by `hackernews`' build (2026-09-29): both hold, the references
 are named from their bindings (`getStory-<hash>`, the same in both twins),
 and a module with the marker needs
-`/// <reference types="@solidjs/vite-plugin/boundary-modules" />` in
+`/// <reference types="@novajs/vite-plugin/boundary-modules" />` in
 `vite-env.d.ts`, since TypeScript 6 rejects an undeclared side-effect
 import (TS2882)._
 
@@ -282,7 +282,7 @@ Revised in review (2026-09-30), toward React's own shape:
 - `router.tsx` holds the route table, the root preload and `getNoteList`,
   and `server-config.ts` passes that Router to the flight collector. This is
   the fullstack template's layout. The collector takes a router instance
-  because not every app uses Solid Router; each router template does this
+  because not every app uses Nova Router; each router template does this
   wiring itself.
 
 ### `todos` — top-left. LANDED (#3717). Built 2026-09-30
@@ -416,7 +416,7 @@ Off-grid on purpose. `rendering` is the one kitchen sink.
 ## Verification items (gate the reshapes)
 
 _2026-10-01, from the `todos-server` build: V1–V4 hold on
-`@solidjs/router` 2.0.0-next.34. V3 needed a router fix — a server-rendered
+`@novajs/router` 2.0.0-next.34. V3 needed a router fix — a server-rendered
 `.with()` url missed the client's action registry, so the hooks never ran
 (solid-router#646, which also makes a chained `.with()` carry every bound
 argument). The build also surfaced a hang: rendering the document with a
@@ -424,7 +424,7 @@ flash cookie present never finished the stream render, because a server
 `Errored` retry re-created the router and every router restarted the flash
 decode (solid-router#647 decodes once per request). Framework follow-ups —
 `Errored` re-creating ancestors on retry, and no guard for a retry that
-never converges — are open. Examples moved to `@solidjs/vite-plugin` 3.0.0-next.47,
+never converges — are open. Examples moved to `@novajs/vite-plugin` 3.0.0-next.47,
 the first to inject the flash-cookie secret, so the no-JS path is live._
 
 - **V1 — Flight collector carries a result plus regions.** `notes` exercises
@@ -457,7 +457,7 @@ something the framework lacks, the gap is recorded here and the example is
 not done while it blocks it — no workaround in example code.
 
 Vocabulary (settled 2026-09-29): a server component hands the client one
-of two things, as Solid's compiler splits JSX into templates and bindings.
+of two things, as Nova's compiler splits JSX into templates and bindings.
 A **template slot** (`Slot<Args>`) is placed; the client fills it with
 markup. A **binding slot** (`BindingSlot<Args, Bindings>`, today
 `AttributeSlot`) is called for an object whose properties the server puts
@@ -479,7 +479,7 @@ value to branch on, and a stand-in is always truthy.
     values are excluded — the existing `fill-shape` finding, and a
     `SlotError` type constraint on `Bindings` (prototyped: a bad shape
     fails at the server's use and the client's fill with the reason in
-    the message). The accessor return is deferred: getters are Solid's
+    the message). The accessor return is deferred: getters are Nova's
     idiom for a props-like object, `createMemo` in the body covers
     "compute once, share", and a function return being an error today
     keeps adding it later non-breaking.

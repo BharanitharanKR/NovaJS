@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  *
  * #3835 at a component root: `<>{visible() ? <b>child</b> : undefined}</>`
@@ -8,7 +8,7 @@
  * an element.
  */
 import { expect, test } from "vitest";
-import { Show, action, createOptimistic, createSignal, flush } from "solid-js";
+import { Show, action, createOptimistic, createSignal, flush } from "nova-js";
 import { render } from "../src/index.js";
 
 async function settle() {

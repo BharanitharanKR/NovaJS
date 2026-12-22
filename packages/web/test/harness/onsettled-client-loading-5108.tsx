@@ -1,6 +1,6 @@
-/** @jsxImportSource @solidjs/web */
-import { Loading, Show, createMemo, createSignal, latest, onSettled } from "solid-js";
-import { isServer } from "@solidjs/web";
+/** @jsxImportSource @novajs/web */
+import { Loading, Show, createMemo, createSignal, latest, onSettled } from "nova-js";
+import { isServer } from "@novajs/web";
 
 function live<T>(value: T, ready?: Promise<void>) {
   async function* values() {
@@ -8,7 +8,7 @@ function live<T>(value: T, ready?: Promise<void>) {
     yield value;
     await new Promise(() => {});
   }
-  return Object.assign(values(), { [Symbol.for("solid.LiveSource")]: true });
+  return Object.assign(values(), { [Symbol.for("nova.LiveSource")]: true });
 }
 
 export function App(props: {

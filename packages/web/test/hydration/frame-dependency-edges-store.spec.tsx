@@ -1,11 +1,11 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  */
 // Dependency edges — client half: a plain store goes by its root's name. A
 // setter call on it mounts only the unmounted occurrences that read the
 // store (any property, at any depth), before the write applies.
 import { describe, expect, test } from "vitest";
-import { flush } from "solid-js";
+import { flush } from "nova-js";
 import { shop } from "../harness/frame-dependency-edges.jsx";
 import { bootEdges, deferredHydration } from "./frame-dependency-edges-helpers.jsx";
 

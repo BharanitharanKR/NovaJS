@@ -1,12 +1,12 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 // #4377 (async-app generator, pair E9): `latest(m)` read in a memo shows
 // `m`'s error as the same read at the leaf does. The signals-side pins are
 // `packages/signals/tests/latest-derived-sync-error-4377.test.ts`.
 import { describe, expect, test } from "vitest";
-import { createMemo, createSignal, Errored, flush, latest } from "solid-js";
+import { createMemo, createSignal, Errored, flush, latest } from "nova-js";
 import { render } from "../src/index.js";
 
 describe("a memo over latest(m) when m starts throwing (#4377)", () => {

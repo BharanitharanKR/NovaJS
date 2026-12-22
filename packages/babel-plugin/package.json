@@ -1,12 +1,12 @@
 {
-  "name": "@solidjs/babel-plugin",
-  "description": "Babel compiler plugin for Solid templates",
+  "name": "@novajs/babel-plugin",
+  "description": "Babel compiler plugin for Nova templates",
   "version": "2.0.5",
-  "author": "Ryan Carniato",
+  "author": "NovaJS contributors",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/solidjs/solid.git",
+    "url": "git+https://github.com/BharanitharanKR/NovaJS.git",
     "directory": "packages/babel-plugin"
   },
   "main": "index.js",
@@ -38,9 +38,13 @@
   "devDependencies": {
     "@babel/core": "^7.29.0",
     "@rollup/plugin-babel": "7.0.0",
-    "@solidjs/web": "workspace:*",
+    "@novajs/web": "workspace:*",
     "@tsrx/core": "0.1.63",
     "@types/babel__core": "^7.20.5",
     "@types/babel__traverse": "^7.28.0"
-  }
+  },
+  "contributors": [
+    "Ryan Carniato",
+    "SolidJS contributors"
+  ]
 }

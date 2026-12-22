@@ -1,4 +1,4 @@
-import { render } from "@solidjs/web";
+import { render } from "@novajs/web";
 export const App = () => <div />;
 const _cleanup = render(() => <App />, root);
 if (import.meta.hot) import.meta.hot.dispose(_cleanup);

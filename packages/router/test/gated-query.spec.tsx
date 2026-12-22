@@ -4,7 +4,7 @@
 // navigation transition (lazy import -> profile -> gated record). The gate
 // memo re-runs mid-transition when the profile query re-reads (query()
 // returns a fresh `.then` chain per read), superseding the record's
-// in-flight fetch while re-parking on the profile. On solid-js < 2.0.0-rc.6
+// in-flight fetch while re-parking on the profile. On nova-js < 2.0.0-rc.6
 // the superseded flight's stale self pending-source wedged the settle walk
 // and the Loading fallback never resolved (solidjs/solid#3226).
 import {
@@ -15,9 +15,9 @@ import {
   Loading,
   Show,
   useContext
-} from "solid-js";
-import { render } from "@solidjs/web";
-import type { JSX } from "@solidjs/web";
+} from "nova-js";
+import { render } from "@novajs/web";
+import type { JSX } from "@novajs/web";
 import { vi } from "vitest";
 import { createRouter, memoryHistory, query, useNavigate, useParams } from "../src/index.js";
 import type { Navigator } from "../src/index.js";

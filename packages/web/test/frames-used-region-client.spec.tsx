@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 // #547, facade half — updated for live slot props: an invoked occurrence
@@ -13,7 +13,7 @@
 // which needs `_hk` on the adopted wrapper — can't engage here.)
 // Own spec file: the boundary marker index is a once-per-boot module cache.
 import { afterEach, beforeAll, describe, expect, test, vi } from "vitest";
-import { createRoot, flush, Loading } from "solid-js";
+import { createRoot, flush, Loading } from "nova-js";
 import { dynamic } from "../src/index.js";
 import { installServerComponents, createFrameHost } from "../frames/src/client.js";
 import { prepareTier } from "../frames/src/frame-client.js";
@@ -24,7 +24,7 @@ import { encodeFrameChunk } from "./wire-fixture.js";
 const settle = () => new Promise(r => setTimeout(r));
 
 // The `{$frame}` region the changed record introduces is the REGIONS TIER's
-// (`@solidjs/web/frames/regions`, loaded through `prepareTier("regions")` at
+// (`@novajs/web/frames/regions`, loaded through `prepareTier("regions")` at
 // the first record naming one; the hand-applied chunks here announce
 // nothing). Warmed, so this cell pins the #547 guarantee with the tier
 // resident; the load itself is pinned in
@@ -48,11 +48,11 @@ describe("adopted boundary stream re-calls (#547)", () => {
 
   test("an identical re-sent record does not re-call; a changed record updates the live instance and its {$frame} region mounts and morphs", async () => {
     document.body.innerHTML =
-      '<div id="app"><solid-frame data-fid="occ/used" style="display:contents">' +
+      '<div id="app"><nova-frame data-fid="occ/used" style="display:contents">' +
       "<article><!--slot:comment#c1:start-->" +
       '<div class="comment"><button>[-]</button></div>' +
       "<!--slot:comment#c1:end--></article>" +
-      "</solid-frame></div>";
+      "</nova-frame></div>";
     (window as any)._$HY = {
       r: { "sc:slot:occ/used:comment#c1": { cid: "c1" } }
     };

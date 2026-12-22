@@ -9,9 +9,9 @@
  * URL, so a morph that strips the attribute or a re-render that replaces the
  * form element gets it back on (re-)claim.
  */
-import { action, createMemo, createRoot, createSignal, For, Loading, Show } from "solid-js";
+import { action, createMemo, createRoot, createSignal, For, Loading, Show } from "nova-js";
 import { vi } from "vitest";
-import { claimElementTree, redirect, render } from "@solidjs/web";
+import { claimElementTree, redirect, render } from "@novajs/web";
 import {
   formAction as routerAction,
   createRouter,

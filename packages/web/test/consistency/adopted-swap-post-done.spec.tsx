@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  *
  * G4 — a post-done swap into a server component's markup (frames A5′,
@@ -23,8 +23,8 @@
  * placeholder OUTSIDE any frame element is held exactly as before.
  */
 import { afterEach, describe, expect, test } from "vitest";
-import { createSignal, flush } from "solid-js";
-import { hydrate } from "@solidjs/web";
+import { createSignal, flush } from "nova-js";
+import { hydrate } from "@novajs/web";
 import {
   bootPage,
   fillHtml,
@@ -179,8 +179,8 @@ describe("G4 — post-done swap into server-component markup is owned by renderi
     page = bootPage(
       frameHtml(
         fid,
-        `<ul><solid-frame data-fid="${fid}.sub#0.k" style="display:contents">` +
-          `${placeholderHtml(frag, "<i>loading</i>")}</solid-frame></ul>`
+        `<ul><nova-frame data-fid="${fid}.sub#0.k" style="display:contents">` +
+          `${placeholderHtml(frag, "<i>loading</i>")}</nova-frame></ul>`
       )
     );
     completeHydrationPass();

@@ -6,58 +6,58 @@
       "dependsOn": ["^build", "^types"],
       "outputLogs": "new-only"
     },
-    "@solidjs/signals#build": {
+    "@novajs/signals#build": {
       // The pinned mangled-prop map is written back by the build when a field
       // is added or removed (scripts/mangle-props.mjs).
       "outputs": ["dist/**", "scripts/mangle-props.json"]
     },
-    "@solidjs/signals#types": {
+    "@novajs/signals#types": {
       "outputs": ["dist/types/**"]
     },
-    "@solidjs/diagnostics#build": {
-      // Runtime imports are `@solidjs/signals` only; the record tables are
-      // typed off `solid-js`'s and `@solidjs/web`'s catalogue augmentations,
+    "@novajs/diagnostics#build": {
+      // Runtime imports are `@novajs/signals` only; the record tables are
+      // typed off `nova-js`'s and `@novajs/web`'s catalogue augmentations,
       // so their generated declarations must exist first.
       "dependsOn": [
-        "@solidjs/signals#build",
-        "@solidjs/signals#types",
-        "solid-js#types",
-        "@solidjs/web#types"
+        "@novajs/signals#build",
+        "@novajs/signals#types",
+        "nova-js#types",
+        "@novajs/web#types"
       ],
       "outputs": ["dist/**"]
     },
-    "solid-js#build": {
-      "dependsOn": ["@solidjs/signals#build", "@solidjs/signals#types"],
-      "outputs": ["dist/**", "**/dist/**", "skills/solid-2.0-cheatsheet/**"]
+    "nova-js#build": {
+      "dependsOn": ["@novajs/signals#build", "@novajs/signals#types"],
+      "outputs": ["dist/**", "**/dist/**", "skills/nova-2.0-cheatsheet/**"]
     },
-    "solid-js#types": {
-      "dependsOn": ["@solidjs/signals#types"],
+    "nova-js#types": {
+      "dependsOn": ["@novajs/signals#types"],
       "outputs": ["types/**", "**/types/**"]
     },
-    "@solidjs/web#link": {
-      "dependsOn": ["solid-js#build"],
+    "@novajs/web#link": {
+      "dependsOn": ["nova-js#build"],
       "outputs": []
     },
-    "@solidjs/web#build": {
-      "dependsOn": ["solid-js#types", "@solidjs/web#link", "@solidjs/web#types"],
+    "@novajs/web#build": {
+      "dependsOn": ["nova-js#types", "@novajs/web#link", "@novajs/web#types"],
       "outputs": ["dist/**", "**/dist/**"]
     },
-    "@solidjs/h#link": {
-      "dependsOn": ["@solidjs/web#build"],
+    "@novajs/h#link": {
+      "dependsOn": ["@novajs/web#build"],
       "outputs": []
     },
-    "@solidjs/h#build": {
-      "dependsOn": ["@solidjs/web#types", "@solidjs/h#link"],
+    "@novajs/h#build": {
+      "dependsOn": ["@novajs/web#types", "@novajs/h#link"],
       "outputs": ["dist/**", "**/dist/**"]
     },
-    "@solidjs/element#build": {
-      "dependsOn": ["solid-js#types", "@solidjs/web#types"]
+    "@novajs/element#build": {
+      "dependsOn": ["nova-js#types", "@novajs/web#types"]
     },
     "types": {
       "dependsOn": ["^types"],
       "outputs": ["types/**", "**/types/**"]
     },
-    "@solidjs/web#types": {
+    "@novajs/web#types": {
       "dependsOn": ["^types"],
       "outputs": ["types/**", "**/types/**", "jsx/jsx.d.ts", "jsx/jsx-properties.d.ts"]
     },
@@ -71,58 +71,69 @@
     "test": {
       "outputs": []
     },
-    "@solidjs/signals#test": {
-      "dependsOn": ["@solidjs/signals#build"],
+    "@novajs/signals#test": {
+      "dependsOn": ["@novajs/signals#build"],
       "outputs": []
     },
-    "solid-js#test": {
-      // `solid-js#types`: internal-surface.spec.ts reads the GENERATED
+    "nova-js#test": {
+      // `nova-js#types`: internal-surface.spec.ts reads the GENERATED
       // declarations — what `stripInternal` did or did not keep is the thing
       // under test (see src/internal.ts).
-      "dependsOn": ["@solidjs/signals#build", "solid-js#build", "solid-js#types"],
+      "dependsOn": ["@novajs/signals#build", "nova-js#build", "nova-js#types"],
       "outputs": []
     },
-    "@solidjs/web#test": {
-      "dependsOn": ["solid-js#build", "@solidjs/web#build"],
+    "@novajs/web#test": {
+      "dependsOn": ["nova-js#build", "@novajs/web#build"],
       "outputs": []
     },
-    "@solidjs/h#test": {
-      "dependsOn": ["@solidjs/web#build", "@solidjs/h#build"],
+    "@novajs/h#test": {
+      "dependsOn": ["@novajs/web#build", "@novajs/h#build"],
       "outputs": []
     },
-    "@solidjs/html#test": {
-      "dependsOn": ["@solidjs/web#build", "@solidjs/html#build"],
+    "@novajs/html#test": {
+      "dependsOn": ["@novajs/web#build", "@novajs/html#build"],
       "outputs": []
     },
-    "@solidjs/universal#test": {
-      "dependsOn": ["solid-js#build", "@solidjs/universal#build"],
+    "@novajs/universal#test": {
+      "dependsOn": ["nova-js#build", "@novajs/universal#build"],
       "outputs": []
     },
-    "@solidjs/babel-plugin#build": {
+    // The Vite plugin keeps @novajs/compiler external (loaded at run time),
+    // so its own build only needs the runtime's declarations — not a Rust
+    // toolchain. Build the compiler with `pnpm build:compiler`.
+    "@novajs/vite-plugin#build": {
+      "dependsOn": ["nova-js#build", "nova-js#types", "@novajs/web#build", "@novajs/web#types"],
+      "outputs": ["dist/**"]
+    },
+    "@novajs/router#build": {
+      "dependsOn": ["nova-js#build", "nova-js#types", "@novajs/web#build", "@novajs/web#types", "@novajs/babel-plugin#build"],
+      "outputs": ["dist/**"]
+    },
+    "@novajs/babel-plugin#build": {
       "outputs": ["index.js"]
     },
-    "@solidjs/babel-plugin#test": {
-      "dependsOn": ["@solidjs/babel-plugin#build"],
+    "@novajs/babel-plugin#test": {
+      "dependsOn": ["@novajs/babel-plugin#build"],
       "outputs": []
     },
-    "@solidjs/compiler#test": {
+    "@novajs/compiler#test": {
       "cache": false
     },
     "test-integration#test": {
       "dependsOn": [
-        "@solidjs/signals#build",
-        "solid-js#build",
-        "@solidjs/web#build",
-        "@solidjs/h#build",
-        "@solidjs/html#build",
-        "@solidjs/universal#build"
+        "@novajs/signals#build",
+        "nova-js#build",
+        "@novajs/web#build",
+        "@novajs/h#build",
+        "@novajs/html#build",
+        "@novajs/universal#build"
       ]
     },
-    "solid-js#test-types": {
+    "nova-js#test-types": {
       "outputs": [],
       "dependsOn": ["types"]
     },
-    "@solidjs/web#test-types": {
+    "@novajs/web#test-types": {
       "outputs": [],
       "dependsOn": ["types"]
     }

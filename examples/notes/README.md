@@ -1,7 +1,7 @@
-# Notes — Solid Server Components + Single-Flight Mutations
+# Notes — Nova Server Components + Single-Flight Mutations
 
 The [React server-components notes demo](https://github.com/reactjs/server-components-demo),
-ported to **Solid Server Components** with the same server/client split: the
+ported to **Nova Server Components** with the same server/client split: the
 sidebar list and the note viewer render on the server and arrive as HTML;
 the browser gets the shell, the router, the search field, the
 expand/collapse behavior, and the editor.

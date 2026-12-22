@@ -3,7 +3,7 @@
  * artifacts (server-owner-walks.fixture.mjs in a child Node under Node's
  * real resolver). The suite aliases to source, where nothing is mangled, so
  * only a built run can show that `ownerPath` and `OBSERVE.exclude` see
- * solid-js's SSR owners through signals' property mangling — the `_parent`
+ * nova-js's SSR owners through signals' property mangling — the `_parent`
  * + `_name` reservation. Requires a prior `pnpm build`.
  */
 import { execFileSync } from "node:child_process";

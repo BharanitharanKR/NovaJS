@@ -1,5 +1,5 @@
 // Read this file for its layering, not its syntax. It is not a list of
-// React-to-Solid renames: the point is what this one file does — fetch,
+// React-to-Nova renames: the point is what this one file does — fetch,
 // per-item optimistic writes, per-item errors with retry, bulk operations,
 // loading and transitions — with the layering enforced by how the
 // primitives compose rather than by convention.
@@ -30,7 +30,7 @@
 // own identity, but exposes intermediate views as accidental footguns; the
 // single-primitive form is canonical.
 
-import { action, createOptimisticStore, refresh } from "solid-js";
+import { action, createOptimisticStore, refresh } from "nova-js";
 import { api, type Todo as ServerTodo } from "./api";
 
 export type TodoError = {

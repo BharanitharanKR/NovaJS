@@ -27,9 +27,9 @@ recognize and apply. The first implementation can use an explicit consumer to
 prove the model, but frame ownership, cleanup, and marker placement should be
 designed so they can move into the normal DOM insertion path later.
 
-Solid Server Components are the motivating consumer, but the first implementation
+Nova Server Components are the motivating consumer, but the first implementation
 target is the native producer/consumer pair in `dom-expressions`, independent of
-Solid authoring semantics, the compiler, and any network transport.
+Nova authoring semantics, the compiler, and any network transport.
 
 The first spike should be even narrower than the producer/consumer pair: a
 standalone client-side frame mechanism using plain DOM boundaries and in-memory
@@ -43,7 +43,7 @@ exercised early so the morph path does not choose an incompatible shape. It
 should not integrate with `insert`, SSR production, serialization, or public APIs
 yet.
 
-The open question this RFC answers is **not** "what does Solid authoring look
+The open question this RFC answers is **not** "what does Nova authoring look
 like." It is: can `dom-expressions` produce and consume a native frame stream
 that
 
@@ -144,7 +144,7 @@ client reconciler.
 ## Non-goals (for v1)
 
 - Full React Flight compatibility.
-- Solid authoring semantics (`"use server"`, `dynamic`) and compiler transforms.
+- Nova authoring semantics (`"use server"`, `dynamic`) and compiler transforms.
 - Network/closure serialization of server functions.
 - Client-side slot slotting as the _first_ milestone (the format reserves
   room for it; see [Slot Model](#slot-model)).
@@ -176,7 +176,7 @@ client reconciler.
 > - a server [producer spike](#producer--consumer-api) (`renderToFrameStream`) closing
 >   the produce → host → client loop with generated (not hand-authored) chunks.
 >
-> No dependency on `dom-expressions`, Solid, Seroval, or the compiler. What
+> No dependency on `dom-expressions`, Nova, Seroval, or the compiler. What
 > remains: the SSR envelope + hydration handoff, real Seroval, `moveBefore` as a
 > progressive enhancement for reorder focus, and the `dom-expressions` integration
 > seam — the point at which the double-data question becomes measurable.
@@ -184,7 +184,7 @@ client reconciler.
 Before implementing `renderToFrameStream`, an insertable value protocol, or any
 `dom-expressions` core integration, build a plain DOM proof of the frame
 mechanism in a separate prototype repo/package. This is intentionally outside
-`dom-expressions`: the spike must not depend on `dom-expressions`, Solid,
+`dom-expressions`: the spike must not depend on `dom-expressions`, Nova,
 SolidStart, Seroval, the JSX compiler, or package internals.
 
 ```ts
@@ -313,7 +313,7 @@ flowchart TD
   SSRAdapter --> HTMLStream["HTML stream and hydration metadata"]
   APIAdapter --> FetchStream["Fetch/readable stream"]
   ClientAdapter --> BoundaryPatch["Boundary patch"]
-  BoundaryPatch --> SolidIntegration["Future Solid dynamic/use server integration"]
+  BoundaryPatch --> NovaIntegration["Future Nova dynamic/use server integration"]
 ```
 
 ### Boundary is an insert range
@@ -876,13 +876,13 @@ dynamically as content streams in.
 
 **Updates are re-call; server-content updates are not.** The frame models a data
 update as re-calling the callback with new props (React re-renders; a reactive
-adapter like Solid instead updates proxied props without re-running). A re-call
+adapter like Nova instead updates proxied props without re-running). A re-call
 reuses the occurrence's cached server-content regions, so it delivers new props
 without recreating or disposing those regions. Crucially, streamed updates to a
 server-content region are addressed to _its_ frame and reconcile in place with
 **no** re-call of any ancestor callback — the "reconcile at the insertion point
 even while props stream" contract. Preserving per-callback client state across a
-_data_ re-call is the adapter's job (Solid fine-grain / React hooks); the frame
+_data_ re-call is the adapter's job (Nova fine-grain / React hooks); the frame
 preserves server regions and client-owned DOM ranges, not closure state.
 
 > **Implemented — live slot props (`ctx.onUpdate`).** The "reactive adapter
@@ -922,7 +922,7 @@ produces slot records equivalent to:
 ```
 
 On update, old slot `1` rematches new slot `1`. If server output
-changes slot order, state follows position — consistent with Solid's
+changes slot order, state follows position — consistent with Nova's
 unkeyed behavior. An explicit keyed slot helper can be considered later but
 must not be required for the base model.
 
@@ -1037,7 +1037,7 @@ This is a rare per-slot escape hatch, not a global CSR fallback.
 
 > **Open risk.** This invariant is the main value over plain islands/hypermedia.
 > Whether the "uncertain before flush" escape hatch is rare or common in real
-> Solid Suspense usage is unproven. A design-only proof of this policy should
+> Nova Suspense usage is unproven. A design-only proof of this policy should
 > precede committing to the full substrate, because if the escape hatch is
 > common the no-double-serialize invariant is theoretical.
 
@@ -1281,13 +1281,13 @@ serializer instances request/render/frame-local, but centralize configuration an
 chunking policy.
 
 `dom-expressions` should be the source of truth because it already owns SSR
-hydration serialization and is the source bundled into the `solid-js/web` facade.
+hydration serialization and is the source bundled into the `nova-js/web` facade.
 Expose the substrate through that facade so SolidStart server functions and
 dom-expressions SSR/frame streams share one substrate, without Start owning a
 separate serialization stack.
 
 > **Coordination note.** This is a multi-repo change:
-> `dom-expressions` → `@solidjs/web` → SolidStart (whose
+> `dom-expressions` → `@novajs/web` → SolidStart (whose
 > `packages/start/src/fns/serialization.ts` is the duplicate to reconcile). The
 > migration is coupled across repos and should be tracked as its own dependency,
 > not assumed local.
@@ -1331,9 +1331,9 @@ question captured in [Payload modes](#payload-modes): HTML frame stream vs.
 template+data stream vs. DOM op stream. HTML chunks are the DOM v1 target;
 `template` / `block` / `ops` stay open as later modes.
 
-### Why not closure serialization (future Solid layer)
+### Why not closure serialization (future Nova layer)
 
-For the later Solid integration, do not model `use server` component factories as
+For the later Nova integration, do not model `use server` component factories as
 closure serialization. Captured server state is consumed while rendering the
 frame on the server. The wire format carries frame chunks, rendered HTML or
 renderer operations, slot markers, and explicit slot arguments. The
@@ -1361,7 +1361,7 @@ standalone spike proves the mechanism. There are three plausible outcomes:
 - **SolidStart / server functions** (later): `"use server"` transformation,
   routing, preload/query integration, transport envelopes, cache keys,
   invalidation, deployment.
-- **Solid runtime** (later): `dynamic`, async memo/component semantics,
+- **Nova runtime** (later): `dynamic`, async memo/component semantics,
   owner/disposal, execution of local slots/render props.
 - **Future renderer adapters**: renderer-native frame materialization and
   sentinel/slot movement once the protocol is stable.
@@ -1377,11 +1377,11 @@ Adopt a native `dom-expressions` frame stream:
 - A bundled client consumer separate from the document `$df*` helpers, with
   passive control-flow records.
 - A shared Seroval/chunk-framing substrate centralized in `dom-expressions` and
-  exposed via `solid-js/web`.
+  exposed via `nova-js/web`.
 - HTML payload chunks as the DOM v1 target, with `template` / `block` / `ops` and
   slot/slot records reserved as extension points.
 
-Defer client-side slot slotting, double-data dedup, the Solid integration
+Defer client-side slot slotting, double-data dedup, the Nova integration
 layer, compiler boundary analysis, and non-DOM renderers — but reserve schema
 space for each.
 
@@ -1396,7 +1396,7 @@ space for each.
    media preserved everywhere), while a keyed reorder physically moves a range and
    loses that state wherever `moveBefore` is unavailable (see open question 7).
    Which should be the default authoring model remains open.
-2. Is the "uncertain before flush" slot escape hatch rare in real Solid
+2. Is the "uncertain before flush" slot escape hatch rare in real Nova
    Suspense usage, or common enough to undermine the no-double-serialize
    invariant? _Bounded by proof:_ an executable policy model
    (`src/double-data.ts`) shows the no-double invariant holds and that the escape
@@ -1404,7 +1404,7 @@ space for each.
    forwarded into a pending segment defers cleanly (HTML or serialize) with no
    occlusion. So the question reduces to the frequency of conditional (not
    statically forwarded) slot reads inside async segments, which needs real
-   Solid Suspense usage to measure but is a much narrower target than "any read
+   Nova Suspense usage to measure but is a much narrower target than "any read
    after flush."
 3. Can a clean `FrameSink` seam actually be extracted from the current
    `renderToStream`, or does the document entanglement force a near-parallel
@@ -1415,7 +1415,7 @@ space for each.
 5. Should the first frame payload commit to HTML chunks only, or carry a
    `template`/`block` mode early to validate the dedupe story sooner?
 6. Where should the shared serialization substrate's public surface live on the
-   `solid-js/web` facade, and what is the SolidStart migration path?
+   `nova-js/web` facade, and what is the SolidStart migration path?
 7. For the keyed-reorder case where a client range must physically move, what is
    the acceptable behavior on engines without `moveBefore` (currently Safari)? Is
    a focus + selection save/restore fallback sufficient, or should keyed reorder
@@ -1424,7 +1424,7 @@ space for each.
 ## Non-goals (restated)
 
 - No React Flight compatibility in v1.
-- No Solid authoring/compiler transforms in v1.
+- No Nova authoring/compiler transforms in v1.
 - No closure serialization of server functions.
 - No general-purpose DOM morphing library.
 - No renderer-neutral runtime promise gating DOM v1.

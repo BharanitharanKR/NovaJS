@@ -1,4 +1,4 @@
-import { createMemo, createProjection, For, Loading, Repeat } from "solid-js";
+import { createMemo, createProjection, For, Loading, Repeat } from "nova-js";
 
 interface StreamItem {
   id: number;

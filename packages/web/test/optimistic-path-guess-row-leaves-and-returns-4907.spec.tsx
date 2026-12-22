@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 // #4907: a keyed optimistic store whose derive returns its answer. A path
@@ -8,7 +8,7 @@
 // its action is still out (F-11), as it does when the derive writes its
 // draft (keyed merge, then `length`).
 import { test, expect } from "vitest";
-import { For, action, createSignal, createOptimisticStore, flush, refresh } from "solid-js";
+import { For, action, createSignal, createOptimisticStore, flush, refresh } from "nova-js";
 import { render } from "../src/index.js";
 
 const tick = async () => {

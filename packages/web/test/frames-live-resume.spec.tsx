@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 // The client half of the conditional reconnect (Stage 8 B4, RFC 11 §9.5
@@ -12,7 +12,7 @@
 // but not yet revealed is not claimed.
 //
 // The ledger, the encoder and the resume request are the LIVE WIRE TIER's
-// (frames savings pass §3 row C2, `@solidjs/web/frames/wire`): the frame
+// (frames savings pass §3 row C2, `@novajs/web/frames/wire`): the frame
 // hands every applied record to the tier's `have`, the handler's `resume`
 // answers through its `resume`, and `haveOf(frame)` reads what a mount
 // shows (`Frame.have()` left the interface with the move). The tier is
@@ -20,7 +20,7 @@
 // shape a live page is in once `live()`'s preload-at-call has landed;
 // `tier-wire-preload.spec` pins the load itself.
 import { afterEach, beforeAll, describe, expect, test, vi } from "vitest";
-import { createRoot, Loading } from "solid-js";
+import { createRoot, Loading } from "nova-js";
 import { dynamic } from "../src/index.js";
 import { installServerComponents } from "../frames/src/client.js";
 import { prepareTier } from "../frames/src/frame-client.js";

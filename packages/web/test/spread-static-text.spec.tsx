@@ -1,9 +1,9 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 import { describe, expect, test } from "vitest";
-import { createRoot, flush } from "solid-js";
+import { createRoot, flush } from "nova-js";
 
 // Client counterpart of test/server/spread-static-text.spec.tsx (#3557): a
 // spread element's static string props reach the runtime decoded, and a

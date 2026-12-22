@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  *
  * An async shell memo `b` reading another, `a`, both read only inside a
@@ -19,8 +19,8 @@ import { describe, expect, test, vi } from "vitest";
 import { existsSync, readFileSync } from "node:fs";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { createRenderEffect, createRoot, createSignal, flush } from "solid-js";
-import { hydrate } from "@solidjs/web";
+import { createRenderEffect, createRoot, createSignal, flush } from "nova-js";
+import { hydrate } from "@novajs/web";
 import { scenarios, servedSourceAskCount, servedSourceControl } from "../harness/scenarios.jsx";
 
 const name = "served-source-landing";

@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  *
  * Server half of the async-gen hydration campaign
  * (test/consistency/async-gen/hydrate.spec.tsx). Off by default; run with

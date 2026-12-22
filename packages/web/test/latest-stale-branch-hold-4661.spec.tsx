@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 
@@ -12,7 +12,7 @@
 // tearing." (maintainer, 2026-11-03). The issue's table had `[-1]` meanwhile.
 
 import { expect, test } from "vitest";
-import { Loading, createEffect, createMemo, createSignal, flush, latest } from "solid-js";
+import { Loading, createEffect, createMemo, createSignal, flush, latest } from "nova-js";
 import { render } from "../src/index.js";
 
 async function settle() {

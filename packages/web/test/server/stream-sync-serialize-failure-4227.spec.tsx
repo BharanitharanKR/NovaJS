@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  *
  * solidjs/solid#4227: a value the serializer cannot handle, handed over
  * already settled. #4206 covers the failure that lands when a serialized
@@ -18,9 +18,9 @@ import {
   getHydrationWriter,
   renderToStream,
   type ServerErrorContext
-} from "@solidjs/web";
+} from "@novajs/web";
 import { provideRequestEvent } from "../../storage/src/index.js";
-import { createComponent, createMemo, Loading, onCleanup } from "solid-js";
+import { createComponent, createMemo, Loading, onCleanup } from "nova-js";
 import { pipeSettle, settle, watchEscapes } from "./stream-settle-harness.js";
 
 /** The hydration registry the page's scripts build, run as a browser would. */

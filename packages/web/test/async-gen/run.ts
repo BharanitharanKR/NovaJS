@@ -1,6 +1,6 @@
 /**
- * Runs one async-gen scenario through the real runtime (signals, solid's
- * Loading / Errored / Show, @solidjs/web's insert / effect / render) and
+ * Runs one async-gen scenario through the real runtime (signals, nova's
+ * Loading / Errored / Show, @novajs/web's insert / effect / render) and
  * checks the oracles that need no per-case ruling:
  *
  * - SAFETY (every step): nothing throws out of a step, no console.error (a
@@ -28,7 +28,7 @@ import {
   latest,
   refresh,
   resetErrorHalt
-} from "solid-js";
+} from "nova-js";
 import { createComponent, effect, insert, render, setAttribute } from "../../src/index.js";
 import {
   describeScenario,

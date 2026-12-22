@@ -22,8 +22,8 @@ export let externalSourceConfig: {
 
 /**
  * Registers a factory that bridges external reactive systems (e.g. MobX, Vue refs)
- * into Solid's tracking graph. Every computation will be wrapped so that the
- * external library can track its own dependencies alongside Solid's.
+ * into Nova's tracking graph. Every computation will be wrapped so that the
+ * external library can track its own dependencies alongside Nova's.
  *
  * Multiple calls pipe together: each new factory wraps the previous one.
  *
@@ -33,10 +33,10 @@ export let externalSourceConfig: {
  *
  * @example
  * ```ts
- * // Bridge an external "subscribe / notify" library into Solid's graph.
- * // `factory` wraps every Solid compute so the external library can attach
+ * // Bridge an external "subscribe / notify" library into Nova's graph.
+ * // `factory` wraps every Nova compute so the external library can attach
  * // its own dependency tracker; `trigger` re-runs the compute on external
- * // change. `untrack` mirrors Solid's `untrack()` into the external library
+ * // change. `untrack` mirrors Nova's `untrack()` into the external library
  * // so that reads inside `untrack(...)` don't get tracked twice.
  * enableExternalSource({
  *   factory: (compute, trigger) => {

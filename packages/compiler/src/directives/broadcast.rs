@@ -43,7 +43,7 @@ const BROADCAST: &str = "broadcast";
 const RESPOND: &str = "respond";
 /// Reads the calling request, which is the first caller's in a shared answer.
 const GET_REQUEST_EVENT: &str = "getRequestEvent";
-const WEB_SOURCE: &str = "@solidjs/web";
+const WEB_SOURCE: &str = "@novajs/web";
 
 /// Checks every function passed to `broadcast` imported from one of the
 /// runtime `sources`, returning a
@@ -58,7 +58,7 @@ pub(crate) fn validate_broadcast_captures(
         return Ok(());
     }
     // Imported from the runtime under its own name, possibly renamed:
-    // `import { broadcast as shared } from "@solidjs/web/server-functions"`.
+    // `import { broadcast as shared } from "@novajs/web/server-functions"`.
     let specifiers = || {
         program
             .body
@@ -93,7 +93,7 @@ pub(crate) fn validate_broadcast_captures(
     let callees: HashSet<SymbolId> = specifiers()
         .filter_map(|local| local.symbol_id.get())
         .collect();
-    // `respond` and `getRequestEvent` come from `@solidjs/web` or a framework
+    // `respond` and `getRequestEvent` come from `@novajs/web` or a framework
     // re-export of it.
     let from_web = |name: &str| -> HashSet<SymbolId> {
         program

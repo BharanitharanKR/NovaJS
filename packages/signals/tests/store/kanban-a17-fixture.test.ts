@@ -1,5 +1,5 @@
 /**
- * Gabriel's kanban (GabbeV/solid-kanban, `board/cards.tsx`; Discord,
+ * Gabriel's kanban (GabbeV/nova-kanban, `board/cards.tsx`; Discord,
  * 2026-10-02; plan §27.2, §31 Q-C, §39) — the A17 fixture for stores.
  *
  * The shape: a plain store holds the board's truth; an optimistic view is

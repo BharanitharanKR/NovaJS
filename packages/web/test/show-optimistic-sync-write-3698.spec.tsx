@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 
@@ -17,8 +17,8 @@
  * while the action stays open.
  */
 import { describe, expect, test } from "vitest";
-import { action, createOptimistic, createSignal, flush, isPending, latest, Show } from "solid-js";
-import { render } from "@solidjs/web";
+import { action, createOptimistic, createSignal, flush, isPending, latest, Show } from "nova-js";
+import { render } from "@novajs/web";
 
 const delay = (ms: number) => new Promise<void>(r => setTimeout(r, ms));
 

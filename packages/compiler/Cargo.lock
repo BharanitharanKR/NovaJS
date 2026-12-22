@@ -399,6 +399,31 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "610a5acd306ec67f907abe5567859a3c693fb9886eb1f012ab8f2a47bef3db51"
 
 [[package]]
+name = "novajs-compiler"
+version = "0.0.0"
+dependencies = [
+ "html5ever",
+ "htmlize",
+ "markup5ever_rcdom",
+ "napi",
+ "napi-build",
+ "napi-derive",
+ "oxc_allocator 0.144.0",
+ "oxc_ast 0.144.0",
+ "oxc_ast_visit 0.144.0",
+ "oxc_codegen",
+ "oxc_parser 0.144.0",
+ "oxc_semantic 0.144.0",
+ "oxc_sourcemap",
+ "oxc_span 0.144.0",
+ "oxc_str 0.144.0",
+ "oxc_syntax 0.144.0",
+ "tsrx_parser_engine",
+ "tsrx_syntax",
+ "tsrx_tape_schema",
+]
+
+[[package]]
 name = "num-bigint"
 version = "0.5.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1215,31 +1240,6 @@ name = "smawk"
 version = "0.3.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e8e2fb0f499abb4d162f2bedad68f5ef91a1682b5a03596ddb67efd37768d100"
-
-[[package]]
-name = "solidjs-compiler"
-version = "0.0.0"
-dependencies = [
- "html5ever",
- "htmlize",
- "markup5ever_rcdom",
- "napi",
- "napi-build",
- "napi-derive",
- "oxc_allocator 0.144.0",
- "oxc_ast 0.144.0",
- "oxc_ast_visit 0.144.0",
- "oxc_codegen",
- "oxc_parser 0.144.0",
- "oxc_semantic 0.144.0",
- "oxc_sourcemap",
- "oxc_span 0.144.0",
- "oxc_str 0.144.0",
- "oxc_syntax 0.144.0",
- "tsrx_parser_engine",
- "tsrx_syntax",
- "tsrx_tape_schema",
-]
 
 [[package]]
 name = "static_assertions"

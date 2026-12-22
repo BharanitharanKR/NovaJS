@@ -4,8 +4,8 @@
 // and routing.ts is in every app's eager graph. The heavy half (the helper
 // that builds the branded component) lives in serverRouteComponent.ts and only
 // enters a bundle when an app calls `serverRouteComponent()`.
-import type { Accessor } from "solid-js";
-import type { JSX } from "@solidjs/web";
+import type { Accessor } from "nova-js";
+import type { JSX } from "@novajs/web";
 import type {
   Params,
   RouteDefinition,
@@ -16,7 +16,7 @@ import type {
 } from "./types.js";
 import { validateSearch } from "./utils.js";
 
-export const SERVER_ROUTE = Symbol("solid-router.serverRoute");
+export const SERVER_ROUTE = Symbol("nova-router.serverRoute");
 
 /**
  * What `serverRouteComponent()` attaches to the route component it returns, and

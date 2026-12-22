@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  *
  * Shared by the frame-nested-fill-context*.spec.tsx hydrate specs: boots the
  * document test/server/frame-nested-fill-context.spec.tsx rendered and
@@ -7,8 +7,8 @@
  * boundary index and claim set are module state — one page per module.
  */
 import { expect, vi } from "vitest";
-import { flush } from "solid-js";
-import { hydrate } from "@solidjs/web";
+import { flush } from "nova-js";
+import { hydrate } from "@novajs/web";
 import { installServerComponents } from "../../frames/src/client.js";
 import { prepareTier } from "../../frames/src/frame-client.js";
 import { createServerReference } from "../../server-functions/src/client.js";

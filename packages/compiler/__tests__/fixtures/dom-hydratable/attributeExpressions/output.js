@@ -573,7 +573,7 @@ _$effect(() => _$readShallow(styleProp.style), (_v$, _$p) => {
 const template86 = _el$109;
 const style = {
 	background: "red",
-	border: "solid black " + count() + "px"
+	border: "nova black " + count() + "px"
 };
 var _el$110 = _$getNextElement(_tmpl$47);
 _$insert(_el$110, _$scope(() => {

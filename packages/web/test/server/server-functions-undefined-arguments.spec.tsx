@@ -4,15 +4,15 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import {
   handleServerFunctionRequest,
   registerServerFunction
-} from "@solidjs/web/server-functions/server";
+} from "@novajs/web/server-functions/server";
 import {
   configureServerFunctionsClient,
   createServerReference,
   getServerFunctionsCodec,
   serializeString
-} from "@solidjs/web/server-functions/client";
+} from "@novajs/web/server-functions/client";
 
-const RequestContext = Symbol.for("solid.RequestContext");
+const RequestContext = Symbol.for("nova.RequestContext");
 const BODY_FORMAT_HEADER = "X-Server-Function-Format";
 const SERIALIZED_FORMAT = "0";
 const FORM_DATA_FORMAT = "2";

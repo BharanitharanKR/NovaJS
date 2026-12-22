@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  */
 // `dynamicComponent` — server half. The page of
 // test/harness/dynamic-component-parity.tsx rendered through `dynamic` and

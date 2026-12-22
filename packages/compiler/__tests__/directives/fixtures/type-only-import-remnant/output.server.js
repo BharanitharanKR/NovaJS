@@ -1,9 +1,9 @@
-import { createServerReference as createServerReference_1 } from "@solidjs/web/server-functions";
-import { registerServerReference as registerServerReference_1 } from "@solidjs/web/server-functions";
+import { createServerReference as createServerReference_1 } from "@novajs/web/server-functions";
+import { registerServerReference as registerServerReference_1 } from "@novajs/web/server-functions";
 // A pruned import whose surviving specifiers are all type-only must go
 // entirely: `import { type Session } from "./server-module"` emits no
 // runtime binding but still loads the module — a server-code leak in the
-// client bundle (solid-start #2273). A mixed import that keeps a live value
+// client bundle (nova-start #2273). A mixed import that keeps a live value
 // specifier survives, type specifiers and all.
 import { type Session, verify } from "./server-module";
 import { type Meta, mixedValue, helper } from "./mixed-module";

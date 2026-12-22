@@ -44,7 +44,7 @@ describe('createDevAssetResolver', () => {
   let server: ViteDevServer;
 
   beforeAll(async () => {
-    root = await realpath(await mkdtemp(path.join(tmpdir(), 'solid-dev-manifest-')));
+    root = await realpath(await mkdtemp(path.join(tmpdir(), 'nova-dev-manifest-')));
     await mkdir(path.join(root, 'src'));
     await writeFile(
       path.join(root, 'src/App.js'),

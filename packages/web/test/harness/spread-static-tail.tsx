@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  *
  * Spread element with static attributes — shared fixture.
  *
@@ -28,7 +28,7 @@
  *   - test/server/spread-static-tail.bench.tsx   (ssr lane)
  *   - test/server/spread-static-tail.spec.tsx    (output invariants)
  */
-import type { JSX } from "@solidjs/web";
+import type { JSX } from "@novajs/web";
 
 export interface Row {
   id: string;

@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  *
  * solidjs/solid#3973 — under `renderToStream`, an `<Errored>` that shares a
  * `{props.children}` slot with an async sibling contains a rejection (its
@@ -8,9 +8,9 @@
  * reported as unhandled and exited Node.
  */
 import { describe, expect, test } from "vitest";
-import { renderToStream, Loading, Errored } from "@solidjs/web";
-import { createMemo } from "solid-js";
-import type { ParentProps } from "solid-js";
+import { renderToStream, Loading, Errored } from "@novajs/web";
+import { createMemo } from "nova-js";
+import type { ParentProps } from "nova-js";
 
 function delay(ms: number) {
   return new Promise(r => setTimeout(r, ms));

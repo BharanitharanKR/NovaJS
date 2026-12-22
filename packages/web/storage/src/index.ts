@@ -1,6 +1,6 @@
 import { AsyncLocalStorage } from "node:async_hooks";
-import type { RequestEvent } from "@solidjs/web";
-import { isServer, RequestContext } from "@solidjs/web";
+import type { RequestEvent } from "@novajs/web";
+import { isServer, RequestContext } from "@novajs/web";
 
 /**
  * Establishes the request-event scope for a server request: everything
@@ -14,7 +14,7 @@ import { isServer, RequestContext } from "@solidjs/web";
  *
  * @example
  * ```ts
- * import { provideRequestEvent } from "@solidjs/web/storage";
+ * import { provideRequestEvent } from "@novajs/web/storage";
  *
  * async function handler(request: Request) {
  *   return provideRequestEvent({ request, locals: {} }, () =>

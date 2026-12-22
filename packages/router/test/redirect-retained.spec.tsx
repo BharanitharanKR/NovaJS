@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 // A redirect's revalidation sweep only refires queries under retained route
-// sections. Leaving sections keep their invalidated entry: since solid
+// sections. Leaving sections keep their invalidated entry: since nova
 // 2.0.0-beta.30 the scheduler cancels recomputes that a parking transition's
 // own writes queued on nodes the same navigation orphans, so the outgoing
 // section's query memo never re-runs — no phantom second request on a
@@ -8,8 +8,8 @@
 // itself is universal: any later real use (a new navigation's preload or
 // read, forward or back) sees the miss and fetches fresh. A plain
 // revalidation with no navigation still sweeps everything.
-import { createMemo, getOwner, runWithOwner, Loading, type ParentProps } from "solid-js";
-import { render } from "@solidjs/web";
+import { createMemo, getOwner, runWithOwner, Loading, type ParentProps } from "nova-js";
+import { render } from "@novajs/web";
 import {
   createRouter,
   memoryHistory,

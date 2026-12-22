@@ -1,5 +1,5 @@
-import { Loading } from "solid-js";
-import { hydrate } from "@solidjs/web";
+import { Loading } from "nova-js";
+import { hydrate } from "@novajs/web";
 import Shell from "../shared/src/components/Shell";
 import App from "../shared/src/components/App";
 

@@ -20,13 +20,13 @@ const plugins = [
   })
 ];
 
-// Two literals, three tiers (mirrors solid-js): dev sets both, observe sets
-// only "_SOLID_OBSERVE_" (the renderer-effect labels survive, checks fold),
+// Two literals, three tiers (mirrors nova-js): dev sets both, observe sets
+// only "_NOVA_OBSERVE_" (the renderer-effect labels survive, checks fold),
 // prod neither. Both must be replaced in every build.
 const replaceFlags = (isDev, isObserve) =>
   replace({
-    '"_SOLID_DEV_"': isDev,
-    '"_SOLID_OBSERVE_"': isObserve,
+    '"_NOVA_DEV_"': isDev,
+    '"_NOVA_OBSERVE_"': isObserve,
     preventAssignment: true,
     delimiters: ["", ""]
   });
@@ -34,7 +34,7 @@ const replaceFlags = (isDev, isObserve) =>
 const build = (name, isDev, isObserve) => ({
   input: "src/index.ts",
   output: { file: `dist/${name}.js`, format: "es" },
-  external: ["solid-js", "solid-js/internal"],
+  external: ["nova-js", "nova-js/internal"],
   plugins: [replaceFlags(isDev, isObserve)].concat(plugins)
 });
 

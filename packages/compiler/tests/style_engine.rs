@@ -7,7 +7,7 @@
 //! N-API host to link against).
 #![cfg(not(feature = "node"))]
 
-use solidjs_compiler::style::{
+use novajs_compiler::style::{
     Attribute, AttributeValue, Element, ElementChild, ElementKind, StyleInput, StyleKind,
     StyleLocation, compile_style, compile_style_with_class_map_selectors,
 };
@@ -57,7 +57,7 @@ fn input<'a>(elements: &'a [Element], kind: StyleKind) -> StyleInput<'a> {
 #[cfg(feature = "tsrx")]
 #[test]
 fn produces_the_stylesheet_a_tsrx_file_gets() {
-    use solidjs_compiler::{CompileOptions, Syntax, compile};
+    use novajs_compiler::{CompileOptions, Syntax, compile};
 
     let tsrx = compile(
         &format!(

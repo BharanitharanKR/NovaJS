@@ -1,4 +1,4 @@
-import { createSignal, onSettled } from "solid-js";
+import { createSignal, onSettled } from "nova-js";
 
 const Home = () => {
   const [s, set] = createSignal(0);

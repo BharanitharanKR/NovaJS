@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  *
  * #4203: a `<Loading>` that `<Show when={latest(gate) ?? gate()}>` mounts
@@ -9,7 +9,7 @@
  * reaches holds nothing and reaches no boundary.
  */
 import { expect, test } from "vitest";
-import { Loading, Show, createMemo, createSignal, flush, latest } from "solid-js";
+import { Loading, Show, createMemo, createSignal, flush, latest } from "nova-js";
 import { render } from "../src/index.js";
 
 async function settle() {

@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  *
  * The Kobalte-shaped component chain (test/harness/polymorphic.tsx) must
@@ -10,8 +10,8 @@
  * it means so the plumbing can change underneath without moving the target.
  */
 import { describe, expect, test } from "vitest";
-import { render } from "@solidjs/web";
-import { flush } from "solid-js";
+import { render } from "@novajs/web";
+import { flush } from "nova-js";
 import { forms, makeRows, TriggerList, type Row } from "./harness/polymorphic.jsx";
 
 function mount(form: keyof typeof forms, rows: Row[]) {

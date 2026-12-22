@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 // Adopting a document whose server content nests regions (server JSX passed
@@ -10,7 +10,7 @@
 // like the router re-resolved its URL on every one.
 // Own spec file: the boundary marker index is a once-per-boot module cache.
 import { afterEach, beforeAll, describe, expect, test, vi } from "vitest";
-import { createRoot, flush, Loading } from "solid-js";
+import { createRoot, flush, Loading } from "nova-js";
 import { dynamic, registerElementClaim } from "../src/index.js";
 import { installServerComponents, createFrameHost } from "../frames/src/client.js";
 import { prepareTier } from "../frames/src/frame-client.js";
@@ -35,9 +35,9 @@ const comment = (user: string, inner = "") =>
 const toggle = (key: string, body: string) =>
   `<!--slot:toggle#${key}:start-->` +
   `<div class="toggle open"><a>[-]</a></div><ul class="comment-children">` +
-  `<solid-frame data-fid="occ/thread.toggle#${key}.replies" style="display:contents">` +
+  `<nova-frame data-fid="occ/thread.toggle#${key}.replies" style="display:contents">` +
   body +
-  `</solid-frame></ul><!--slot:toggle#${key}:end-->`;
+  `</nova-frame></ul><!--slot:toggle#${key}:end-->`;
 
 describe("element claims at adoption of nested regions", () => {
   afterEach(() => {
@@ -49,10 +49,10 @@ describe("element claims at adoption of nested regions", () => {
   test("each link in a nested region is claimed once", async () => {
     // Three levels: top -> c1's replies -> c2's replies.
     document.body.innerHTML =
-      '<div id="app"><solid-frame data-fid="occ/thread" style="display:contents">' +
+      '<div id="app"><nova-frame data-fid="occ/thread" style="display:contents">' +
       '<ul class="comment-children">' +
       comment("top", toggle("c1", comment("mid", toggle("c2", comment("leaf"))))) +
-      "</ul></solid-frame></div>";
+      "</ul></nova-frame></div>";
     (window as any)._$HY = {
       r: {
         "sc:slot:occ/thread:toggle#c1": { replies: { $frame: "occ/thread.toggle#c1.replies" } },

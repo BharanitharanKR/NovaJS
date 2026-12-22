@@ -1,10 +1,10 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  *
  * Direct coverage of the built DEV server artifact (dist/server.dev.js) — the
  * twin of dist-server-artifact.spec.tsx. Until this artifact existed, SSR had
  * no dev build: the only server bundle was `replaceDev(false)`, so the 26
- * `_SOLID_DEV_` gates in src/server.ts (head/preload validation, useHead
+ * `_NOVA_DEV_` gates in src/server.ts (head/preload validation, useHead
  * warnings, the late-header throw) were stripped from every deployment and
  * only ever ran in this suite, which imports source. The dev artifact is
  * selected by the `development` export condition nested under
@@ -14,14 +14,14 @@
  * Requires a prior `pnpm build`.
  */
 import { describe, expect, test, vi } from "vitest";
-// Relative import on purpose: bypasses the `@solidjs/web` → source alias in
+// Relative import on purpose: bypasses the `@novajs/web` → source alias in
 // vite.config.server.mjs so the built artifact itself is under test.
 // @ts-ignore — the dist file has no adjacent type declarations.
 import { commitEventResponse, createRequestEvent, isDev } from "../../dist/server.dev.js";
 
 describe("dist/server.dev.js development artifact", () => {
   test("exports isDev === true, agreeing with its internal gates", () => {
-    // The public flag and the bundle's `_SOLID_DEV_` gates come from the same
+    // The public flag and the bundle's `_NOVA_DEV_` gates come from the same
     // replace pass; this pins that the server entry no longer hard-codes it.
     expect(isDev).toBe(true);
   });

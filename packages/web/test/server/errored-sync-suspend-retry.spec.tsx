@@ -1,10 +1,10 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  */
 import { describe, expect, test } from "vitest";
-import { renderToStream, Errored, Loading } from "@solidjs/web";
-import type { JSX } from "@solidjs/web";
-import { createMemo, lazy, NotReadyError } from "solid-js";
+import { renderToStream, Errored, Loading } from "@novajs/web";
+import type { JSX } from "@novajs/web";
+import { createMemo, lazy, NotReadyError } from "nova-js";
 
 const delay = (ms: number) => new Promise(r => setTimeout(r, ms));
 

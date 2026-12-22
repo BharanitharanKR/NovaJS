@@ -1,6 +1,6 @@
 //! xxHash32 over UTF-8 bytes, matching the JS implementation vendored in
-//! vite-plugin-solid (`src/server-functions/xxhash32.ts`, itself hoisted from
-//! solid-start). Server-function IDs are `hash(relative path)-<counter>`, a
+//! @novajs/vite-plugin (`src/server-functions/xxhash32.ts`, itself hoisted from
+//! nova-start). Server-function IDs are `hash(relative path)-<counter>`, a
 //! frozen wire contract — the hex digest here must match the JS output
 //! byte-for-byte so manifests from either compiler are interchangeable.
 //!

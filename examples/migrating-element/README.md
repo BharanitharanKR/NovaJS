@@ -1,6 +1,6 @@
 # Migrating Element
 
-A side-by-side demo of one of Solid 2.0's quieter superpowers: a single DOM
+A side-by-side demo of one of Nova 2.0's quieter superpowers: a single DOM
 element can be **referenced from multiple JSX slots** and the runtime will
 migrate the node — preserving its identity and every piece of state attached
 to it — instead of destroying and re-creating it.
@@ -16,7 +16,7 @@ Until then the example is this canvas.
 The page renders a `<canvas>` and three layout slots: a hero stage, a
 picture-in-picture corner, and a bottom dock. Buttons let you choose which slot
 the canvas lives in. A `requestAnimationFrame` loop continuously draws a
-SolidJS logo onto the canvas; clicking either canvas adds a colored splat
+NovaJS logo onto the canvas; clicking either canvas adds a colored splat
 at the cursor position.
 
 Two panels render the same set of slots side-by-side:
@@ -36,7 +36,7 @@ targets atomically, but only by changing one `to` prop, not by referencing
 the same element from multiple `v-if` slots. Svelte has no native primitive
 at all.
 
-Solid 2.0's compiler-emitted `insert`/`reconcile` paths now recognise this
+Nova 2.0's compiler-emitted `insert`/`reconcile` paths now recognise this
 migration shape and resolve it to a single `insertBefore` per slot toggle.
 
 This resolves the long-standing bug class reported as
@@ -44,7 +44,7 @@ This resolves the long-standing bug class reported as
 [solidjs/solid#2357](https://github.com/solidjs/solid/issues/2357) — a single
 node referenced from multiple sibling slots used to either crash
 `replaceChild` ("new child contains the parent") or vanish during sibling-slot
-cleanup. `@solidjs/web`'s insert/reconcile path tags each node with the slot that
+cleanup. `@novajs/web`'s insert/reconcile path tags each node with the slot that
 owns it and gates every destructive operation on that ownership, so a
 migration becomes a single move.
 

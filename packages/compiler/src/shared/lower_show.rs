@@ -33,7 +33,7 @@ use oxc_syntax::operator::UnaryOperator;
 
 use crate::shared::ast_builder::AstBuilder;
 
-const SOLID_SOURCES: [&str; 2] = ["solid-js", "@solidjs/web"];
+const NOVA_SOURCES: [&str; 2] = ["nova-js", "@novajs/web"];
 
 pub(crate) fn lower_show<'a>(
     allocator: &'a Allocator,
@@ -63,7 +63,7 @@ pub(crate) fn lower_show<'a>(
 
 #[derive(Default)]
 struct Facts {
-    /// Local import symbol -> the Solid export it names.
+    /// Local import symbol -> the Nova export it names.
     imports: HashMap<SymbolId, String>,
     /// `const` signal/memo getters never written.
     accessors: HashSet<SymbolId>,
@@ -83,7 +83,7 @@ fn collect_facts(program: &Program<'_>, scoping: &Scoping, module_name: &str, fa
             continue;
         }
         let source = import.source.value.as_str();
-        if !SOLID_SOURCES.contains(&source) && source != module_name {
+        if !NOVA_SOURCES.contains(&source) && source != module_name {
             continue;
         }
         let Some(specifiers) = &import.specifiers else {
@@ -499,7 +499,7 @@ impl<'a> Lower<'_, 'a> {
         body
     }
 
-    /// A member chain (or plain read) whose root object is a Solid store.
+    /// A member chain (or plain read) whose root object is a Nova store.
     fn store_rooted(&self, object: &Expression<'a>) -> bool {
         match unwrap(object) {
             Expression::Identifier(id) => {

@@ -35,9 +35,9 @@ import {
   configureServerFunctionsServer,
   createServerReference as createServerSideReference,
   registerServerReference
-} from "@solidjs/web/server-functions/server";
+} from "@novajs/web/server-functions/server";
 
-const RequestContext = Symbol.for("solid.RequestContext");
+const RequestContext = Symbol.for("nova.RequestContext");
 
 /**
  * `configure` ignores `undefined` — that is its spelling of "not

@@ -1,4 +1,4 @@
-// @solidjs/web/frames — server half. Frame streams: render server components
+// @novajs/web/frames — server half. Frame streams: render server components
 // (functions returned from server functions) to transport-agnostic chunk
 // streams, and serve them as framed HTTP responses through the
 // server-function handler's transformResult hook.
@@ -8,18 +8,18 @@
 // shapes and the wire format may change between prereleases (RFC 11).
 // Every export in this entry is @experimental.
 
-import type { Element as SolidElement } from "solid-js";
+import type { Element as NovaElement } from "nova-js";
 // The container tier's server half, installed HERE as well as in the main
 // server entry: the SSR runtime itself is external to this artifact
-// (`@solidjs/web`, see rollup.config.js externalizeFramesServerRuntime), but
+// (`@novajs/web`, see rollup.config.js externalizeFramesServerRuntime), but
 // the sink's own codec — createJSONSerializer and the container trace plugin
 // it carries — is bundled (single-file outputs can't share a chunk), so this
 // copy's trace plugin needs the resolver and the sharer too. Wire
 // compatibility across copies is by plugin TAG, which every seam compares;
-// the resolver and sharer functions themselves come from external solid-js,
+// the resolver and sharer functions themselves come from external nova-js,
 // so both copies answer identically.
 import { setAsyncIterableSharer, setContainerTraceResolver } from "./frame-container-plugin.js";
-import { getProjectionTrace, shareAsyncIterable } from "solid-js/internal";
+import { getProjectionTrace, shareAsyncIterable } from "nova-js/internal";
 
 setContainerTraceResolver(getProjectionTrace);
 setAsyncIterableSharer(shareAsyncIterable);
@@ -49,7 +49,7 @@ setAsyncIterableSharer(shareAsyncIterable);
  * the right default; `$key` matters when a live list reorders.
  * @experimental
  */
-export type Slot<P = {}> = (props: P & { $key?: string | number }) => SolidElement;
+export type Slot<P = {}> = (props: P & { $key?: string | number }) => NovaElement;
 
 /**
  * Types an async value crossing the slot border (DR-2, value tier). What you

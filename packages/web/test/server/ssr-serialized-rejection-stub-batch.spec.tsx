@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  *
  * A serialized source that rejects while its stub still waits in the pre-shell
  * batch.
@@ -19,9 +19,9 @@
  * THIS test instead of surfacing as a run-level error.
  */
 import { describe, expect, test } from "vitest";
-import { renderToStream, Loading, Errored } from "@solidjs/web";
-import { createMemo } from "solid-js";
-import { sharedConfig } from "solid-js/internal";
+import { renderToStream, Loading, Errored } from "@novajs/web";
+import { createMemo } from "nova-js";
+import { sharedConfig } from "nova-js/internal";
 
 function delay(ms: number) {
   return new Promise(r => setTimeout(r, ms));

@@ -1,6 +1,6 @@
 // A representative CSR app surface: flow components, boundaries, lazy.
-import { render, Show, For, Loading, Errored } from "@solidjs/web";
-import { createSignal, createMemo, lazy } from "solid-js";
+import { render, Show, For, Loading, Errored } from "@novajs/web";
+import { createSignal, createMemo, lazy } from "nova-js";
 
 const [n, setN] = createSignal(0);
 const Page = lazy(() => import("./lazy-page.js"));

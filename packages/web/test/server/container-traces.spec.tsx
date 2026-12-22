@@ -1,7 +1,7 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  */
-// The container tier at the slot border (DR-2 case 3), real core: solid
+// The container tier at the slot border (DR-2 case 3), real core: nova
 // projections passed as slot args serialize as TRACES — snapshot then patch
 // batches, the continuation protocol hydration resume uses — and plain
 // stores serialize as the plain data they are (constants within a
@@ -15,11 +15,11 @@
 //    boundary like any server async read.
 //
 // The trace resolver is installed by the entries themselves (src/index.server.ts
-// and frames/src/server.ts): importing @solidjs/web here is what arms it,
+// and frames/src/server.ts): importing @novajs/web here is what arms it,
 // which is exactly the no-wiring contract apps get.
 import { describe, expect, test } from "vitest";
-import { renderToStream, Loading } from "@solidjs/web";
-import { createStore, createProjection, createMemo } from "solid-js";
+import { renderToStream, Loading } from "@novajs/web";
+import { createStore, createProjection, createMemo } from "nova-js";
 import {
   renderServerComponent,
   frameTransformDirectResult,
@@ -27,7 +27,7 @@ import {
 } from "../../frames/src/frame-sink.js";
 import { has, records } from "./wire.js";
 
-const TRACE_TAG = "solid/container-trace";
+const TRACE_TAG = "nova/container-trace";
 const wait = (ms: number) => new Promise(r => setTimeout(r, ms));
 
 function collectStream(component: any) {

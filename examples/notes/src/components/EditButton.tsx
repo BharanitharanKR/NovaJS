@@ -5,14 +5,14 @@
  * LICENSE file in the root directory of this source tree.
  *
  */
-import type { JSX } from "@solidjs/web";
+import type { JSX } from "@novajs/web";
 
 export default function EditButton(props: { noteId?: number; children: JSX.Element }) {
   const isDraft = !("noteId" in props);
   return (
     <a
       href={!isDraft ? `/notes/${props.noteId}/edit` : `/new`}
-      class={["edit-button", isDraft ? "edit-button--solid" : "edit-button--outline"].join(" ")}
+      class={["edit-button", isDraft ? "edit-button--nova" : "edit-button--outline"].join(" ")}
       role="menuitem"
     >
       {props.children}

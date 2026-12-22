@@ -6,7 +6,7 @@ const path = require("path");
 const compilerDir = path.resolve(__dirname, "..");
 const { transformLazy, transformLazyAsync } = require(compilerDir);
 
-const CODE = `import { lazy } from 'solid-js';
+const CODE = `import { lazy } from 'nova-js';
 const Home = lazy(() => import('./Home'));
 export default Home;
 `;
@@ -38,7 +38,7 @@ describe("transformLazy options", () => {
 
   it("transforms with a filename and appends the placeholder", () => {
     const result = transformLazy(CODE, { filename: "src/routes.jsx" });
-    expect(result.code).toContain('"__SOLID_LAZY_MODULE__:./Home"');
+    expect(result.code).toContain('"__NOVA_LAZY_MODULE__:./Home"');
     expect(result.map).toBeNull();
   });
 

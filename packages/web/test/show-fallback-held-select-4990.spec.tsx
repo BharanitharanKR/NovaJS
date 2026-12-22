@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 import { test, expect } from "vitest";
@@ -15,12 +15,12 @@ import {
   refresh,
   flush,
   untrack
-} from "solid-js";
-import * as Solid from "solid-js";
+} from "nova-js";
+import * as Nova from "nova-js";
 import { render } from "../src/index.js";
 
 // Not in the public types: the boundary `x catch () => alt` compiles to.
-const createErrorBoundary = (Solid as any).createErrorBoundary;
+const createErrorBoundary = (Nova as any).createErrorBoundary;
 
 // #4990: a Show's fallback reads what its condition read. A held select,
 // a list's first load failing, and an unread error boundary over a memo of

@@ -124,13 +124,13 @@ describe("TSRX diagnostics", () => {
     "export function C(&{ value }) @{ <p>{value}</p> }",
     "export function C(source) @{ &{ value } = source; <p>{value}</p> }",
     "export function C() @{ @try { <Broken /> } @catch (&{ message }) { <p>{message}</p> } }"
-  ])("authored lazy destructuring is unsupported by the Solid target", async source => {
+  ])("authored lazy destructuring is unsupported by the Nova target", async source => {
     await expect(compile(source)).rejects.toThrow(
-      /Solid's TSRX frontend does not support authored lazy destructuring/
+      /Nova's TSRX frontend does not support authored lazy destructuring/
     );
   });
 
-  // #3474: the bindings pass through as the accessors Solid hands out, so a
+  // #3474: the bindings pass through as the accessors Nova hands out, so a
   // destructuring pattern there has nothing to destructure. The message is
   // shared byte-for-byte with the Oxc frontend.
   test.each([
@@ -142,7 +142,7 @@ describe("TSRX diagnostics", () => {
   </ul>
 }`,
       message:
-        "A destructured `@for` item binding is not supported together with `index` or `key`: Solid passes the item as an accessor. Bind a name and read it as a call (`item().name`) (3:16)"
+        "A destructured `@for` item binding is not supported together with `index` or `key`: Nova passes the item as an accessor. Bind a name and read it as a call (`item().name`) (3:16)"
     },
     {
       name: "a destructured @for item with a custom key",
@@ -152,7 +152,7 @@ describe("TSRX diagnostics", () => {
   </ul>
 }`,
       message:
-        "A destructured `@for` item binding is not supported together with `index` or `key`: Solid passes the item as an accessor. Bind a name and read it as a call (`item().name`) (3:16)"
+        "A destructured `@for` item binding is not supported together with `index` or `key`: Nova passes the item as an accessor. Bind a name and read it as a call (`item().name`) (3:16)"
     },
     {
       name: "a destructured @catch error binding",
@@ -160,7 +160,7 @@ describe("TSRX diagnostics", () => {
   @try { <Broken /> } @catch ({ message }, reset) { <p onClick={reset}>{message}</p> }
 }`,
       message:
-        "A destructured `@catch` error binding is not supported: Solid passes the error as an accessor. Bind a name and read it as a call (`err().message`) (2:30)"
+        "A destructured `@catch` error binding is not supported: Nova passes the error as an accessor. Bind a name and read it as a call (`err().message`) (2:30)"
     }
   ])("rejects $name", async ({ source, message }) => {
     await expect(compile(source)).rejects.toThrow(message);

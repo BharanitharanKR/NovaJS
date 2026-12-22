@@ -14,12 +14,12 @@ import { gzipSync } from "node:zlib";
 const here = dirname(fileURLToPath(import.meta.url));
 
 const BASELINE = "./baseline/package/dist/index.js";
-// The `solid` condition is what every bundled project resolves (@solidjs/vite-plugin
+// The `nova` condition is what every bundled project resolves (@novajs/vite-plugin
 // puts it first, SSR or not): index.jsx + the per-module tsc output, compiled by
-// the app's solid preset. The flat dist/index.js only serves no-build usage.
+// the app's nova preset. The flat dist/index.js only serves no-build usage.
 const V1 = "../dist/index.jsx";
 
-const SHIMMED = ["solid-js/web", "@solidjs/web", "@solidjs/web/server-functions"];
+const SHIMMED = ["nova-js/web", "@novajs/web", "@novajs/web/server-functions"];
 const EXT = "\0ext:";
 
 /** isServer folds to false; everything else re-exports from an external id. */
@@ -69,16 +69,16 @@ for (const [name, source] of Object.entries(entries)) {
   writeFileSync(virtual, source);
   const bundle = await rollup({
     input: virtual,
-    external: id => id === "solid-js" || id.startsWith("solid-js/store"),
+    external: id => id === "nova-js" || id.startsWith("nova-js/store"),
     treeshake: { moduleSideEffects: "no-external" },
     plugins: [
       webShim,
       nodeResolve({
         browser: true,
         extensions: [".js", ".jsx"],
-        exportConditions: ["solid", "browser", "production", "import"]
+        exportConditions: ["nova", "browser", "production", "import"]
       }),
-      babel({ extensions: [".jsx"], babelHelpers: "bundled", presets: ["solid"] })
+      babel({ extensions: [".jsx"], babelHelpers: "bundled", presets: ["nova"] })
     ],
     onwarn(warning, warn) {
       if (warning.code === "CIRCULAR_DEPENDENCY") return;

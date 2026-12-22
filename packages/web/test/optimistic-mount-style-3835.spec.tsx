@@ -1,11 +1,11 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 import { expect, test } from "vitest";
-import { Show, action, createMemo, createOptimistic, createSignal, flush } from "solid-js";
+import { Show, action, createMemo, createOptimistic, createSignal, flush } from "nova-js";
 import { render } from "../src/index.js";
-import type { JSX } from "@solidjs/web";
+import type { JSX } from "@novajs/web";
 
 async function settle() {
   for (let i = 0; i < 8; i++) await Promise.resolve();

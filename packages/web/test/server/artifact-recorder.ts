@@ -32,7 +32,7 @@ import { vi } from "vitest";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { renderToStream } from "@solidjs/web";
+import { renderToStream } from "@novajs/web";
 
 export const artifactsDir = resolve(
   dirname(fileURLToPath(import.meta.url)),

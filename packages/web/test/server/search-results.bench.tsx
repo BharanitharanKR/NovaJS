@@ -1,5 +1,5 @@
 // Tier-1 SSR-lane bench. Structurally mirrors Tier-2
-// `isomorphic-ui-benchmarks/search-results` solid-next entry: a flat list of
+// `isomorphic-ui-benchmarks/search-results` nova-next entry: a flat list of
 // 50 `<Item>` components, each with multiple dynamic JSX expressions and a
 // conditional ternary wrapped in `_$memo()` by the compiler.
 //
@@ -16,11 +16,11 @@
 // Vitest's reported mean is the full `renderToString` cycle.
 
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  */
 import { bench } from "vitest";
-import { renderToString } from "@solidjs/web";
-import { createSignal, For } from "solid-js";
+import { renderToString } from "@novajs/web";
+import { createSignal, For } from "nova-js";
 
 interface SearchItem {
   id: number;

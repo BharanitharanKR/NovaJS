@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  */
 // Companion to dynamic-shell-gating.spec.tsx. A lazy() module load is CODE,
 // not data: the shell's "no new async discovered during the sync render" rule
@@ -16,8 +16,8 @@
 // is proven by settling gates by hand — see shell-gating-harness.ts for why
 // the wall clock was retired.
 import { describe, expect, test } from "vitest";
-import { Loading, Errored } from "@solidjs/web";
-import { createMemo, lazy } from "solid-js";
+import { Loading, Errored } from "@novajs/web";
+import { createMemo, lazy } from "nova-js";
 import { collect, drain, gate } from "./shell-gating-harness.js";
 
 const manifest = { "./Slow.tsx": { file: "assets/slow.js" } };

@@ -119,7 +119,7 @@ passes its fill; `{ $x; ok }` errors with the reserved key; a valid
 ### Deferred: the accessor return
 
 A fill returning an accessor (`() => ({ … })`) would be one effect over a
-whole object. It is not added: getters are Solid's idiom for a props-like
+whole object. It is not added: getters are Nova's idiom for a props-like
 object, `createMemo` in the body covers "compute once, share across keys",
 and a function return is an error today (runtime finding and type), so
 adding it later is not breaking. Revisit when real fills show getters over
@@ -136,7 +136,7 @@ one source reading as noise.
 - **The dev signal exists.** 2.0's `STRICT_READ_UNTRACKED`
   (`08-dev-diagnostics.md:303`) fires for untracked reads in a scope
   entered with `untrack(fn, label)` (`packages/signals/src/core/core.ts:1601`);
-  dev components use it with their name (`packages/solid/src/client/core.ts:284`),
+  dev components use it with their name (`packages/nova/src/client/core.ts:284`),
   `<Show>`/`<Match>` with theirs (`flow.ts:226`, `317`). The fill runs as
   `untrack(() => fill(args), IS_DEV && "the \`row\` binding-slot fill")`.
   No new diagnostic.
@@ -235,7 +235,7 @@ Each is a change to documented or observable behavior:
 4. Types: `BindingSlot`, `SlotOutput`, `SlotError` in
    `packages/web/frames/src/server.ts`; type tests for each rejected shape
    on both sides.
-5. Docs and skill in the same PR; changeset for `@solidjs/web`; the PR
+5. Docs and skill in the same PR; changeset for `@novajs/web`; the PR
    body lists every change above under its own heading.
 
 G1 (text positions) follows

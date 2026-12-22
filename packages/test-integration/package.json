@@ -9,13 +9,13 @@
     "test:solid-query": "vitest run tests/tanstack-solid-query.spec.ts"
   },
   "dependencies": {
-    "@solidjs/babel-plugin": "workspace:*",
-    "@solidjs/h": "workspace:*",
-    "@solidjs/html": "workspace:*",
-    "@solidjs/signals": "workspace:*",
-    "@solidjs/universal": "workspace:*",
-    "@solidjs/web": "workspace:*",
-    "solid-js": "workspace:*"
+    "@novajs/babel-plugin": "workspace:*",
+    "@novajs/h": "workspace:*",
+    "@novajs/html": "workspace:*",
+    "@novajs/signals": "workspace:*",
+    "@novajs/universal": "workspace:*",
+    "@novajs/web": "workspace:*",
+    "nova-js": "workspace:*"
   },
   "devDependencies": {
     "gitly": "^2.2.1",

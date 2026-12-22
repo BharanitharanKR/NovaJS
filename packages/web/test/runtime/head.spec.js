@@ -12,9 +12,9 @@
  * first registration and stays for the whole file.
  */
 import * as r from "../../src/client.js";
-import { createRoot, createSignal, flush, runWithOwner } from "solid-js";
-import { createOwner } from "solid-js/internal";
-import { peekNextChildId } from "@solidjs/signals";
+import { createRoot, createSignal, flush, runWithOwner } from "nova-js";
+import { createOwner } from "nova-js/internal";
+import { peekNextChildId } from "@novajs/signals";
 
 // Registry applies on a microtask.
 const tick = () => Promise.resolve();

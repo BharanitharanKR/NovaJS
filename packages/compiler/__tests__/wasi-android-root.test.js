@@ -4,8 +4,8 @@ const { spawnSync } = require("node:child_process");
 const path = require("node:path");
 
 // The WASI binding only exists after a wasm32-wasip1-threads build, which
-// the WASI test run (SOLID_COMPILER_TEST_WASI) has.
-const describeWasi = process.env.SOLID_COMPILER_TEST_WASI ? describe : describe.skip;
+// the WASI test run (NOVA_COMPILER_TEST_WASI) has.
+const describeWasi = process.env.NOVA_COMPILER_TEST_WASI ? describe : describe.skip;
 
 const compilerDir = path.resolve(__dirname, "..");
 const shim = path.join(__dirname, "wasi-android", "simulate-termux.cjs");

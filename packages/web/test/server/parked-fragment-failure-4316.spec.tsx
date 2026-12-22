@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  *
  * #4316 follow-up: a `<Loading>` fragment failing while parked in an
  * enclosing fragment still pending, with a nested `<Loading>` that settled
@@ -15,7 +15,7 @@
  *   document keeps: nothing is swapped in, #5223).
  */
 import { describe, expect, test } from "vitest";
-import { Errored, Loading, createMemo } from "solid-js";
+import { Errored, Loading, createMemo } from "nova-js";
 import { recordStream } from "./artifact-recorder.js";
 
 const sleep = (ms: number) => new Promise<void>(r => setTimeout(r, ms));

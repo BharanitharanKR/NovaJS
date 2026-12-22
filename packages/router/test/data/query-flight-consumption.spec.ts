@@ -1,4 +1,4 @@
-import { createRoot } from "solid-js";
+import { createRoot } from "nova-js";
 import { vi } from "vitest";
 import { query } from "../../src/data/query.js";
 import { createMockRouter } from "../helpers.js";
@@ -16,10 +16,10 @@ vi.mock("../../src/routing.js", () => ({
   getIntent: () => currentIntent,
   getInPreloadFn: () => false
 }));
-// Whether the read happens while Solid is hydrating (claiming server DOM).
+// Whether the read happens while Nova is hydrating (claiming server DOM).
 let hydrating = false;
-vi.mock("solid-js", async importOriginal => ({
-  ...(await importOriginal<typeof import("solid-js")>()),
+vi.mock("nova-js", async importOriginal => ({
+  ...(await importOriginal<typeof import("nova-js")>()),
   isHydrating: () => hydrating
 }));
 
@@ -256,7 +256,7 @@ describe("query cache freshness windows", () => {
       });
     });
 
-    test("a settled entry adopted inside a hydration trace still resolves for later reads (solid #3721)", async () => {
+    test("a settled entry adopted inside a hydration trace still resolves for later reads (nova #3721)", async () => {
       return createRoot(async () => {
         // The registry as the page leaves it once the entry's settlement
         // streamed in: the revived promise stamped resolved.
@@ -268,7 +268,7 @@ describe("query cache freshness windows", () => {
           return "fresh-data";
         }, "tracedAdoption");
 
-        // Solid's hydration trace: the compute runs once with the global
+        // Nova's hydration trace: the compute runs once with the global
         // Promise swapped for a mock that never settles.
         class NeverSettles {
           then() {
@@ -318,7 +318,7 @@ describe("query cache freshness windows", () => {
       });
     });
 
-    test("a late hydration read reuses the adopted entry at any age (solid #3721)", async () => {
+    test("a late hydration read reuses the adopted entry at any age (nova #3721)", async () => {
       return createRoot(async () => {
         seedFlightEntry("lateHydrationRead[]", "server-data");
         let callCount = 0;

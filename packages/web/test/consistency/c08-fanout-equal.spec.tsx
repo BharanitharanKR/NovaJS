@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  *
  * C8 — fan-out equality.
@@ -22,8 +22,8 @@
  * then a same-args refetch (a later version) reaches both.
  */
 import { afterEach, describe, expect, test, vi } from "vitest";
-import { createMemo, createRoot, createSignal, Loading } from "solid-js";
-import { dynamic } from "@solidjs/web";
+import { createMemo, createRoot, createSignal, Loading } from "nova-js";
+import { dynamic } from "@novajs/web";
 import { installServerComponents } from "../../frames/src/client.js";
 import { createServerReference } from "../../server-functions/src/client.js";
 import { createDataSource, freshFid, makeHost, pump, stubHeldFetch } from "./support.js";
@@ -51,7 +51,7 @@ afterEach(() => {
 
 /** A frame's shown markup with the slot/claim markers stripped. */
 const shown = (root: ParentNode, section: string) =>
-  root.querySelector(`#${section} solid-frame`)!.innerHTML.replace(/<!--[^]*?-->/g, "");
+  root.querySelector(`#${section} nova-frame`)!.innerHTML.replace(/<!--[^]*?-->/g, "");
 
 /**
  * Two sites of one `dynamic()`; site `b` mounts when `showB` flips. Each

@@ -1,4 +1,4 @@
-import { $$decline as _$$decline } from "solid-refresh";
+import { $$decline as _$$decline } from "nova-refresh";
 /* @refresh reload */
 export const App = () => <div />;
 if (module.hot) {

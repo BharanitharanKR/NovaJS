@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 import { describe, expect, test, beforeEach, afterEach, vi } from "vitest";
@@ -12,7 +12,7 @@ import {
   flush,
   Show,
   Loading
-} from "solid-js";
+} from "nova-js";
 import { Dynamic, dynamic, Portal, type IntrinsicElement, type JSX } from "../src/index.js";
 
 describe("Testing Dynamic control flow", () => {

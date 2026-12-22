@@ -1,5 +1,5 @@
-import { createServerReference as createServerReference_1 } from "@solidjs/web/server-functions";
-import { registerServerReference as registerServerReference_1 } from "@solidjs/web/server-functions";
+import { createServerReference as createServerReference_1 } from "@novajs/web/server-functions";
+import { registerServerReference as registerServerReference_1 } from "@novajs/web/server-functions";
 import { createClient } from "./db";
 import { loadConfig } from "./config";
 const { db } = createClient(loadConfig());

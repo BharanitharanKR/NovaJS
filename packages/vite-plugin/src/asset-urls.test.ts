@@ -14,12 +14,12 @@ import { fileURLToPath } from 'node:url';
 import { build, type Rollup } from 'vite';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { transformAssetUrls } from './asset-urls.js';
-import solidPlugin from './index.js';
+import novaPlugin from './index.js';
 
 let root: string;
 
 beforeAll(async () => {
-  root = await realpath(await mkdtemp(path.join(tmpdir(), 'solid-asset-urls-')));
+  root = await realpath(await mkdtemp(path.join(tmpdir(), 'nova-asset-urls-')));
   await symlink(
     fileURLToPath(new URL('../node_modules', import.meta.url)),
     path.join(root, 'node_modules'),
@@ -46,10 +46,10 @@ describe('asset URLs in JSX', () => {
     const code = transform(
       'export const A = () => <><img src="./logo.svg" /><video poster={"./logo.svg"} /></>;',
     );
-    expect(code).toContain('import __solidAsset0 from "./logo.svg";');
-    expect(code).toContain('<img src={__solidAsset0} />');
-    expect(code).toContain('<video poster={__solidAsset0} />');
-    expect(code).not.toContain('__solidAsset1');
+    expect(code).toContain('import __novaAsset0 from "./logo.svg";');
+    expect(code).toContain('<img src={__novaAsset0} />');
+    expect(code).toContain('<video poster={__novaAsset0} />');
+    expect(code).not.toContain('__novaAsset1');
   });
 
   it('keeps a fragment and rewrites each srcset candidate', () => {
@@ -57,8 +57,8 @@ describe('asset URLs in JSX', () => {
       'export const A = () => <><use href="./logo.svg#home" /><img srcset="./logo.svg 1x, /icon.svg 2x" /></>;',
       { base: '/app/' },
     );
-    expect(code).toContain('<use href={`${__solidAsset0}#home`} />');
-    expect(code).toContain('<img srcset={`${__solidAsset0} 1x, /app/icon.svg 2x`} />');
+    expect(code).toContain('<use href={`${__novaAsset0}#home`} />');
+    expect(code).toContain('<img srcset={`${__novaAsset0} 1x, /app/icon.svg 2x`} />');
   });
 
   it('gives public-directory URLs the base, or imports them', () => {
@@ -66,7 +66,7 @@ describe('asset URLs in JSX', () => {
     expect(transform(source)).toBeUndefined();
     expect(transform(source, { base: '/app/' })).toContain('<img src={"/app/icon.svg"} />');
     const imported = transform(source, 'import');
-    expect(imported).toContain('import __solidAsset0 from "/icon.svg";');
+    expect(imported).toContain('import __novaAsset0 from "/icon.svg";');
     expect(imported).toContain('<img src="/api/avatar" />');
   });
 
@@ -81,7 +81,7 @@ describe('asset URLs in JSX', () => {
 
   it('imports after the directive prologue', () => {
     const code = transform('"use server";\nexport const A = () => <img src="./logo.svg" />;');
-    expect(code?.startsWith('"use server";\nimport __solidAsset0 from "./logo.svg";')).toBe(true);
+    expect(code?.startsWith('"use server";\nimport __novaAsset0 from "./logo.svg";')).toBe(true);
   });
 
   it('serves the assets from a relative-base build', async () => {
@@ -103,7 +103,7 @@ describe('asset URLs in JSX', () => {
         assetsInlineLimit: 0,
         rollupOptions: { input: path.join(root, 'src/main.tsx') },
       },
-      plugins: [solidPlugin()],
+      plugins: [novaPlugin()],
     })) as Rollup.RollupOutput;
     const chunk = result.output.find((file) => file.type === 'chunk') as Rollup.OutputChunk;
     const logo = result.output.find((file) => file.fileName.includes('logo'));

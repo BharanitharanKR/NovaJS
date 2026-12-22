@@ -2,7 +2,7 @@
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 import { build, createServer, type Plugin, type ViteDevServer } from "vite";
-import solidPlugin from "@solidjs/vite-plugin";
+import novaPlugin from "@novajs/vite-plugin";
 import { vi } from "vitest";
 
 const { JSDOM, VirtualConsole } = createRequire(import.meta.url)("jsdom");
@@ -26,7 +26,7 @@ for (const fixture of fixtures) {
   sources.set(
     clientEntry(fixture),
     `
-      import { hydrate } from "@solidjs/web";
+      import { hydrate } from "@novajs/web";
       import { createApp } from "./${fixture}";
       const app = createApp(globalThis.hydrationOptions);
       app.preload?.(globalThis._$HY);
@@ -37,8 +37,8 @@ for (const fixture of fixtures) {
   sources.set(
     serverEntry(fixture),
     `
-      import { createRequestEvent, generateHydrationScript, renderToStream } from "@solidjs/web";
-      import { provideRequestEvent } from "@solidjs/web/storage";
+      import { createRequestEvent, generateHydrationScript, renderToStream } from "@novajs/web";
+      import { provideRequestEvent } from "@novajs/web/storage";
       import { createApp } from "./${fixture}";
       export function start() {
         const event = createRequestEvent(new Request("http://localhost/"));
@@ -85,7 +85,7 @@ describe("navigation during hydration", () => {
       root,
       configFile: false,
       logLevel: "silent",
-      plugins: [entries, solidPlugin({ ssr: true, refresh: false, solid: { hydratable: true } })],
+      plugins: [entries, novaPlugin({ ssr: true, refresh: false, nova: { hydratable: true } })],
       ssr: { noExternal: true, resolve: { conditions: ["node"] } },
       server: { middlewareMode: true },
       appType: "custom"
@@ -96,7 +96,7 @@ describe("navigation during hydration", () => {
         root,
         configFile: false,
         logLevel: "silent",
-        plugins: [entries, solidPlugin({ refresh: false, dev: true, solid: { hydratable: true } })],
+        plugins: [entries, novaPlugin({ refresh: false, dev: true, nova: { hydratable: true } })],
         resolve: { conditions: ["browser", "development"] },
         build: {
           write: false,
@@ -166,7 +166,7 @@ describe("navigation during hydration", () => {
           const log = options.scrollLog;
           const positions: Record<number, number> = {};
           for (let d = 0; d < 100; d++) positions[d] = 400;
-          window.sessionStorage.setItem("solid-router:scroll", JSON.stringify(positions));
+          window.sessionStorage.setItem("nova-router:scroll", JSON.stringify(positions));
           Object.defineProperty(window, "scrollTo", {
             configurable: true,
             value: (_x: number, y: number) =>
@@ -273,7 +273,7 @@ describe("navigation during hydration", () => {
     }
   });
 
-  test("a link click mid-stream settles and later navigations run (solid #3721)", async () => {
+  test("a link click mid-stream settles and later navigations run (nova #3721)", async () => {
     const { dom, window, app, errors, finish } = await setup();
     try {
       const click = new window.MouseEvent("click", { bubbles: true, cancelable: true, button: 0 });
@@ -648,7 +648,7 @@ describe("navigation during hydration", () => {
       log.push("| loaded");
       window.sessionStorage.clear();
       window.dispatchEvent(new window.PageTransitionEvent("pagehide", { persisted: true }));
-      log.push(`| pagehide saved=${window.sessionStorage.getItem("solid-router:scroll") !== null}`);
+      log.push(`| pagehide saved=${window.sessionStorage.getItem("nova-router:scroll") !== null}`);
       window.dispatchEvent(new window.PageTransitionEvent("pageshow", { persisted: false }));
       log.push("| pageshow (fresh)");
       window.dispatchEvent(new window.PageTransitionEvent("pageshow", { persisted: true }));

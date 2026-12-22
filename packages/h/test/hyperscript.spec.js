@@ -1,6 +1,6 @@
-import { createRoot, createSignal, flush } from "solid-js";
+import { createRoot, createSignal, flush } from "nova-js";
 import h from "../src/hyperscript.js";
-import * as r from "@solidjs/web";
+import * as r from "@novajs/web";
 
 // `h(...)` always returns a tagged zero-arity thunk; the tests below
 // invoke it inside a `createRoot` to materialize DOM in a proper reactive

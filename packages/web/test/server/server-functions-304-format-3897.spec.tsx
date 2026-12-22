@@ -18,16 +18,16 @@
  */
 import { AsyncLocalStorage } from "node:async_hooks";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { getRequestEvent, respond } from "@solidjs/web";
+import { getRequestEvent, respond } from "@novajs/web";
 import {
   GET as serverGET,
   createServerReference,
   decodeResponse,
   handleServerFunctionRequest,
   registerServerReference
-} from "@solidjs/web/server-functions/server";
+} from "@novajs/web/server-functions/server";
 
-const RequestContext = Symbol.for("solid.RequestContext");
+const RequestContext = Symbol.for("nova.RequestContext");
 const BODY_FORMAT_HEADER = "X-Server-Function-Format";
 
 // Hop-by-hop and content-framing fields a cache does not take from a 304.

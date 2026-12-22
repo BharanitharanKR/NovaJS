@@ -15,7 +15,7 @@ heap r3 pins intact, the floor scenario goes from **9508 → 5145 B brotli
 retained test passes at every step; the posture matrix and oracle lose cells
 and flip exactly one 8-row class (reported as the headline semantic delta);
 the fuzzer's retained class is 69/69; the carved build is faster on every
-retained path (micro-benches 0.73× time, Octane Solid-only 0.92×).
+retained path (micro-benches 0.73× time, Octane Nova-only 0.92×).
 
 The number refutes "the structure itself is the cost" (the decision rule's
 ~9 KB branch). But the inventory shows that ≈2.9 KB of the 4.4 KB removed
@@ -69,7 +69,7 @@ Hello world (`createSignal` + `render` + one binding) uses none of the
 removed capabilities. Its 4.4 KB delta is entirely residue paid for
 features it does not use: store 0.33, optimistic/verdict 1.6, implicit
 transition 2.1, boundaries 0.28. What remains is 5.1 KB of signals floor
-and ≈2.5 KB of renderer (`web.js`, `solid.js`, `flatten`).
+and ≈2.5 KB of renderer (`web.js`, `nova.js`, `flatten`).
 
 ## 4. Capability → marginal bytes → couplings → classification
 
@@ -106,7 +106,7 @@ it moves to the machinery side.
   (8 rows, "pending own async" × effect readers: served `0` → `HELD` — the
   A15 render-effect stale-reader carve-out). Oracle: 0 violations
   throughout.
-- Fuzzer (`solid-fuzzer` fuzz/6b, seed 3289, 1000 cases): retained class
+- Fuzzer (`nova-fuzzer` fuzz/6b, seed 3289, 1000 cases): retained class
   **69/69**; 483 stubbed (boundary readers); **359 fail S1/S2** — the hold
   invariant stated as an oracle, nothing else. The fuzzer is ~¾ a
   hold-model oracle, less a core gate than assumed. (Harness drift fixed in
@@ -114,10 +114,10 @@ it moves to the machinery side.
   scores 995/5 on the same seed.)
 - Perf, A/B on one machine, base = 309b08730 from a detached worktree:
   in-repo benches **0.73× time** (prod tier, 14 retained benches,
-  order-independent; propagation −43 %, disposal −36 %); Octane Solid-only
+  order-independent; propagation −43 %, disposal −36 %); Octane Nova-only
   **0.92× median / 0.86× min** over 113 timed ops in the 5 store-free suites
   (uibench, memo-wall, portal-swarm, recursive-context, signal-favoring).
-  js-framework and effectful-list Solid fixtures build their rows with
+  js-framework and effectful-list Nova fixtures build their rows with
   `createStore` and are stubbed on this branch; with `createSelector`
   retired there is no store-free js-framework fixture to author.
 - The speed is the removed layers' runtime cost, not an optimization of
@@ -164,7 +164,7 @@ if their seams are real — today they cost it 2.2 KB. The only one in doubt
 is the optimistic channel (1.6 KB today): expressed as a parked frame with a
 visible override it is L2's slots; as a second channel it is ≈10.2. The CSR
 band (~8) is a separate problem: 9.5 KB at the end state with ≈2.7 KB of it
-in `web.js`/`map.js`/`solid.js`, untouched by this step.
+in `web.js`/`map.js`/`nova.js`, untouched by this step.
 
 ## 8. The two contracts, reframed
 
@@ -294,7 +294,7 @@ smaller").
   `/tmp/carve/`: `step1..4.patch`, `s*-posture.md`, `s*-oracle.md`,
   `s*-tests.json`, `bench-*`, `fuzz-*`, `octane/`).
 - Base for A/B: detached worktree of 309b08730 with its own `node_modules`
-  so `@solidjs/signals` resolves to the base dist; compiler and babel-plugin
+  so `@novajs/signals` resolves to the base dist; compiler and babel-plugin
   are byte-identical between the two and shared.
 - Octane: the fork's `link:` overrides pointed at each build in turn with
   `pnpm install --no-frozen-lockfile`; the override/lockfile edits are not
@@ -2163,7 +2163,7 @@ instantiated once per show (×2), user effects held behind the fallback
 (×2), the keyed-Show remount count in the #3540 matrix. Web client suite
 (built dist): **878 passed**, 186 carved, 9 failed (loading.spec #2700/#2701
 — see 23.5; performance-tracks ×3 and the rest are attribution, server
-functions and stores); solid: 670 passed, 139 carved, 10 failed
+functions and stores); nova: 670 passed, 139 carved, 10 failed
 (client-hydration ×4 are createProjection, the rest are declaration-file
 checks against a stale `types` build).
 
@@ -2238,7 +2238,7 @@ walk term; effect.js the `_heldRun` gate. The fixes made alongside (+47):
 off the hot path — reached only for a staged node), the ancestor walk in
 `removalStagedBy`, map.ts's per-pass wiring (−2 lines there, net 0). CSR
 pays the module (≈2.4 KB min), `error-hooks.js` back (457,
-`reportClientError`), solid's `Loading`/`Errored` bodies no longer folding
+`reportClientError`), nova's `Loading`/`Errored` bodies no longer folding
 around stubs, minus `carved.js`'s stubs. Against `next`: floor 6,956 vs
 9,508; simple app 9,444 (556 under 10 KB) vs 11,970; CSR 12,271 vs 14,901
 (cap 14.94 KB). Hot paths: `read` 1023 → 1052/88 (the staged-read arm),
@@ -2305,7 +2305,7 @@ released, holding `lb`/`lc`/`ld` on visible fallbacks) is as pinned.
 **Tests.** `createRevealOrder` ×29 + `loading-on-rearm-reveal-3540` ×7 +
 2 reveal cases elsewhere: carved→passed 38, carved→failed 0. Full suite
 4760: **passed 1402**, carved 3290, failed 66 (unchanged set), 0
-passed→not-passed vs the boundaries run and vs s4. Web 878 / solid 678
+passed→not-passed vs the boundaries run and vs s4. Web 878 / nova 678
 (+8: the `Reveal`-wrapped hydration cases), same failure sets as before.
 
 **Size, boundaries → reveal (br / min):** floor 6956 → 6961 (+5 / +62,
@@ -2761,7 +2761,7 @@ a held one); `transition-corpse-revival` rewritten (the landing clears
 **Tests.** Signals 4759: **passed 2096 → 2094 after the 7a revert**
 (baseline 2049; +45), carved 2536, failed 125 (was 173): 66 pre-existing,
 the rest below; passed→not-passed **0** vs the actions baseline and vs s4.
-Web **888** (+2), 185 carved/failed, 0 regressions; solid 678, unchanged.
+Web **888** (+2), 185 carved/failed, 0 regressions; nova 678, unchanged.
 
 Still red in the family (for the next pass): `createOptimistic` checkout
 ×6 (`latest()` of a lane-held derivation served committed by a render
@@ -2811,7 +2811,7 @@ error-flag reset inside the action, read by a `<Show>` in a drag ghost
 mounted mid-move. Probe: under A29 the mount's read joins the hold and the
 unrelated `dragging` write is held with it (`drag=no ghost=(none)` until
 the move lands); with `latest()` in the ghost, or the flag optimistic, both
-show at once. His actual code (`GabbeV/solid-kanban`, `board/cards.tsx`)
+show at once. His actual code (`GabbeV/nova-kanban`, `board/cards.tsx`)
 already shadows the flag optimistically AND writes the plain truth at the
 start — the entanglement there is the store layer joining a reader of an
 _overridden_ leaf to the hold on the base beneath it (A17 says it must
@@ -2894,7 +2894,7 @@ correction (#3409; regressed a rapid-action pin without fixing it).
 **Tests.** Signals 4759: **passed 2125** (rulings step 2094; +31), carved
 2536, failed 97 — 66 pre-existing, **15 in the family** (below), the rest
 store/`affects`-dependent; passed→not-passed **0** vs the rulings step. Web
-888, solid 678, unchanged.
+888, nova 678, unchanged.
 
 Still red: `lane-outside-view` #3479 (boundary mounted mid-hold over a
 lane-born memo) and #3463; `lane-uninitialized-landing-3648` shape B;
@@ -3225,7 +3225,7 @@ Public surface: none. Behaviour: the re-pins listed in 28.12.
 ### 28.12 Build order and acceptance
 
 Each step: full signals suite vs the current baseline (`vs7-tests.json`:
-2125 passed, 97 failed) with `cmp.py`, web/solid sanity, whole size suite
+2125 passed, 97 failed) with `cmp.py`, web/nova sanity, whole size suite
 with `measure.sh`, recorded here. No step merges into the next with
 unexplained passed→not-passed.
 
@@ -3351,7 +3351,7 @@ every store` 19606 → 18410 (−1196; it pulls `isPending`); floor 7202 → 719
 evening.** Built in one pass from 28.3–28.9, then driven against the pins.
 Result: signals **2128 passed** (pre-replay 2125; +3), carved 2536, failed
 94; **0 passed→not-passed against both baselines** (carved and `vs7`); web
-888, solid 678, unchanged. Two of the fifteen family reds fell on the way
+888, nova 678, unchanged. Two of the fifteen family reds fell on the way
 (#3409 — the correction round; #3698 held-lane — children of a lane pass).
 
 _What the code taught the design_ — amendments to §28, each a rule, not a
@@ -3444,7 +3444,7 @@ the worker tree. Fresh baselines: `s0-final3-tests.json`, `s0-final3.json`.
 
 **S1 — holds and seams, 2026-10-02 evening.** The lane-family reds, each
 by a rule. Signals **2138 passed** (S0 2128; the §28.12 target was 2138),
-**0 passed→not-passed** vs S0 and vs the carved core; web 888, solid 678.
+**0 passed→not-passed** vs S0 and vs the carved core; web 888, nova 678.
 The family is down to the two store/`affects` pins.
 
 1. **A15 LANE trio (#3334) — no new edge, as 28.6 predicted.** `laneRead`
@@ -3508,7 +3508,7 @@ dissolve flag); the floor fell (the `blockedBy` condition simplified). S2
 consolidates.
 
 **S2 — verdicts and consolidation (with S3/S4 folded in), 2026-10-02
-night.** Signals 2138, web 888, solid 678, 0 passed→not-passed throughout.
+night.** Signals 2138, web 888, nova 678, 0 passed→not-passed throughout.
 
 _The unification, as far as it goes._ What is lane-like about a verdict
 reader was already the lane's: `verdictLane(t)` is a lane (judged at the
@@ -3616,7 +3616,7 @@ assertion (nothing else enforces it today; cheap to add later).
 `affects` pin: `affects-propagation` ×6, `affects-audit-2893` ×7,
 `question-scoped-pending` ×3, `action-done-window`, `resolve-in-action`,
 the `createOptimistic` declared reload), **0 passed→not-passed** vs S2 and
-vs the carved core; web 888, solid 678. The remaining `affects` failures
+vs the carved core; web 888, nova 678. The remaining `affects` failures
 are store targets (carved).
 
 **Size.** `affects.js` is a module behind the two-import pattern: it
@@ -3724,7 +3724,7 @@ held)`: `optimistic` is `lane !== null` (the pass ran as lane work —
 **Tests.** Signals **2219 passed** (`affects` commit 2156; +63: attribution
 ×44, the re-pins above, and the fallback/perf families), **0
 passed→not-passed** vs the `affects` commit and vs the carved core; web
-**891** (+3: the three `performance-tracks` hold/fallback pins); solid 678.
+**891** (+3: the three `performance-tracks` hold/fallback pins); nova 678.
 Remaining non-carved signal failures: **6** — `rules-index` ×3 (src cites
 plan sections §19/§28; resolves when the rulings move to the spec at PR
 time), `dist-artifacts` observe-literals (`slotSignal`, a store-leaf
@@ -3771,7 +3771,7 @@ under holds / lane twins ≈ 200 (`adoption-unchanged-key-read-3706` 17,
 `createProjection.draft-lifetime-3585` 17, `strict-read-pending-store`,
 `held-truth-lane-only`, `late-pending-equality`, `latest-held-till-flush`,
 `owned-scope-write-guard`, `question-scoped-pending` 32, …), attribution 11. Web: 177 carved (spread runtime → `viewOf`/`hasStaticKeys`/
-`resolvedTable`/`merge`/`omit` ≈ 120; store fixtures ≈ 57). Web/solid
+`resolvedTable`/`merge`/`omit` ≈ 120; store fixtures ≈ 57). Web/nova
 runtime imports, by count: `snapshot` 58, `merge` 41, `omit` 24,
 `createStore` 18, `createProjection` 17, `reconcile` 16,
 `createOptimisticStore` 12, `viewOf` 9, source dispatch (`sourceHas/
@@ -3898,14 +3898,14 @@ ruled otherwise (Q-E):
 7. **Shallow stores** exist only for performance (O4: "if I could retire
    it I would") — a retirement candidate, not a port target (Q-F).
 8. **Benchmarks** (`~/Development/octane-dbmon-local`,
-   `~/Development/solid-uibench`, CodSpeed) only when asked (standing
+   `~/Development/nova-uibench`, CodSpeed) only when asked (standing
    constraint); the perf gate is at the end state.
 
 ### 31.5 Phases and gates
 
 Same discipline as §28: carve stays; each step measured on the full
 matrix vs the carved core and the previous step (0 passed→not-passed),
-web/solid, the size suite; re-pins flagged individually; a Q-list ruled
+web/nova, the size suite; re-pins flagged individually; a Q-list ruled
 before each step that needs one.
 
 | step    | scope                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        | gate                                                                                                                                                                          |
@@ -3916,7 +3916,7 @@ before each step that needs one.
 | **S2**  | stores under holds: setter writes in actions; container staging; adoption as diff + container staging; born-held leaves; `latest`/`isPending` on leaves; **Gabriel's fixture** (plain truth + optimistic shadow on one leaf in an action; a new reader mid-action shows now, joins nothing — A17) as the first new pin; `adoption-unchanged-key-read-3706`, `store-unchanged-read-independent-write-3688`, `held-derivation-3612`, `latest-held-till-flush`, `owned-scope-write-guard`, `visibility-oracle-store` plain rows | 0 regressions; A17 fixture; no store-side hold state                                                                                                                          |
 | **S3**  | projections / derived stores: `createProjection`, `createStore(fn, seed)`, `reconcile` (the adoption channel), draft lifetime (R37, #3585), A25 seed gate, chained backings (§7b), the `read()` firewall seam resolved per Q-B; `createProjection*`, `reconcile*`, `projection-*`, `fold-*`, `late-pending-equality`, `loading-value`, `strict-read-pending-store`                                                                                                                                                           | firewall either returns as one bit or does not return; `reconcile`/`projection` shed from plain bundles stays as ruled (API symmetry — they do not)                           |
 | **S4**  | `createOptimisticStore`: lanes on nodes; structural optimism on presence/container; retained-setter replay (RUL-2 re-ruling); `optimistic-list-mutation-matrix` optimistic rows (336), `visibility-oracle-posture` (629), `question-scoped-pending`, lane twins; web F1/3706 fixtures                                                                                                                                                                                                                                        | optimistic module sheds from plain-store bundles; `every store family` **≤ hydrating + 7 kB br** (next: +11.1)                                                                |
-| **S5**  | store half of `affects`; store attribution (path names, `storeOwners`); `dist-artifacts` literal pin; `shallow` decision executed (Q-F); web/solid store fixtures; **PR #3761 assessed** against the built thing; final matrix vs `next`                                                                                                                                                                                                                                                                                     | page live target; perf gate request                                                                                                                                           |
+| **S5**  | store half of `affects`; store attribution (path names, `storeOwners`); `dist-artifacts` literal pin; `shallow` decision executed (Q-F); web/nova store fixtures; **PR #3761 assessed** against the built thing; final matrix vs `next`                                                                                                                                                                                                                                                                                     | page live target; perf gate request                                                                                                                                           |
 
 **Risk, named.** S2 is the bet: if container-node staging cannot express
 adoption diffs and held views at `next`'s perf, the fallback is `next`'s
@@ -4007,8 +4007,8 @@ overlay (never the clone) for large records, deleted keys behave as
 signals, and **release on unmount is non-negotiable** (below).
 _Benchmark plan:_ two-arm A/B with the existing harnesses
 (`octane-dbmon-local/ab-dbmon.mjs` builds `iso-dbmon-deep` + `-shallow`
-per Solid root and alternates rounds; `iso-jfb-deep`/`-shallow`/`-signal`;
-`solid-uibench` headless two-arm) — arm A = `next` @ 309b08730, arm B =
+per Nova root and alternates rounds; `iso-jfb-deep`/`-shallow`/`-signal`;
+`nova-uibench` headless two-arm) — arm A = `next` @ 309b08730, arm B =
 this branch after S1; **both shapes for every scenario** ("shallow might
 overshadow it anyway? We'd need to compare both versions for each");
 creation first. **No third arm** (maintainer, 2:26 AM: "don't need a
@@ -4022,8 +4022,8 @@ ratio vs vue-vapor, and `analyze-iso.mjs`'s per-scenario **geomean** vs a
 baseline under the no-default-regression rule (12 % noise band).
 _Reference points on record:_ 2026-08-17 shipped rebaseline
 (`baselines/`), dbmon vs vue-vapor — octane-tsrx 1.07× mount / 1.22× tick;
-`solid-next` **3.61× mount / 5.15× tick** / 1.95× tick_partial / 2.52×
-remount / 1.64× sort / 3.68× unmount; `solid-shallow` 1.54× / 0.97× / 0.70×
+`nova-next` **3.61× mount / 5.15× tick** / 1.95× tick_partial / 2.52×
+remount / 1.64× sort / 3.68× unmount; `nova-shallow` 1.54× / 0.97× / 0.70×
 / 1.20× / 0.90× / 2.70×; diff-skip ratio (tick_partial ÷ tick) next 0.162
 vs vue-vapor 0.430 — the fine-grained strength in numbers, the thing not to
 lose. 2026-09-15 `results-iso/a28ab-next-r3`: dbmon-deep mount 19.6 ms /
@@ -4203,7 +4203,7 @@ exactly the touched leaves", `fold-scheduling`, `lane-authority-twins`;
 **affects' store half, S5** — `question-scoped-pending` ×6,
 `affects-audit-2893`, `affects-propagation`; `rules-index` ×3;
 `refresh-await` (projection). Web **924** (0 passed→not-passed; +33 — the
-spread/`For`/store fixtures that only needed `createStore`); solid 691
+spread/`For`/store fixtures that only needed `createStore`); nova 691
 (+13).
 
 **Size (br / min).** Floor 7189 → **7215 (+26 / +30)**: the sweep
@@ -4295,7 +4295,7 @@ vs S1 and vs the carved core. Green: `latest-held-till-flush`,
 `fold-scheduling`. Remaining non-carved 19: `posture-store-parity` ×6 and
 `lane-authority-twins` (`reconcile` — S3), `refresh-await` (projection —
 S3), `question-scoped-pending` ×6 + `affects-*` ×2 (affects' store half —
-S5), `rules-index` ×3. Web 924, solid 691 (unchanged). The A17 kanban
+S5), `rules-index` ×3. Web 924, nova 691 (unchanged). The A17 kanban
 fixture needs the optimistic store — S4.
 
 **Size (br / min).** Floor 7215 → 7213 (−2 / +2); `+ createStore` 11134 →
@@ -4310,7 +4310,7 @@ elsewhere.
 `createStore(fn, seed)`) and `src/store/reconcile.ts` (the adoption-channel
 diff, ported with the optimistic branches out) are new; `store.ts` grew the
 family hooks. Committed as **S3a** with 19 projection reds still open
-(below) — 0 regressions and the solid suite's store-dependent half came
+(below) — 0 regressions and the nova suite's store-dependent half came
 back, so the checkpoint is worth having.
 
 **The firewall, as built (Q-B (a)).** Every read through a family target
@@ -4398,7 +4398,7 @@ the family's live index instead of the firewall child chain (assertions
 unchanged, all six pass — removed rows release their slots).
 
 **Tests.** Signals **3185 passed** (S2 2849; +336), **0 passed→not-passed**
-vs S2 and vs the carved core; carved 1616. Web 931 (+7); **solid 789
+vs S2 and vs the carved core; carved 1616. Web 931 (+7); **nova 789
 (+98)** — the projection-dependent half of its suite. Open, S3b (19):
 `adoption-unchanged-key-read-3706` ×3 (prototype swap / enumerability /
 fresh-node rows), `finalize-reentry` ×2, `held-derivation-3612`,
@@ -4565,7 +4565,7 @@ the write (`await setup()` yielded the landing its microtasks).
 
 **Results.** Signals **4707 passed** (+1513 vs S3b), **0 passed→not-passed
 vs S3b and vs the carved core**; carved 76 (utils). Web **998** (+67, 0
-regressions), solid **812** (+23). Size (br): floor 7250 (−7),
+regressions), nova **812** (+23). Size (br): floor 7250 (−7),
 `+ createStore` **13968** (+666 — the optimistic seams in the plain store
 paths; `next` 16848), `+ isPending/latest` 9322 (+54), every store family
 **27800** (`next` 30789; the gate is a size pass), page base/live
@@ -4667,7 +4667,7 @@ every carved capability is back.
 
 **Results.** Signals **4783 passed** (+76: the last carved pins), 0
 regressions; web **1109** (+111; the `dynamic.spec` ×4 reds were
-utils-dependent and are green), 0 carved; solid **813**, 0 carved. Size
+utils-dependent and are green), 0 carved; nova **813**, 0 carved. Size
 (br): page base 42566 → **43402** (`next` 46193), page live 46216 →
 **46969** (`next` 50442) — utils enters the page bundles through `dynamic`
 and spread; every other scenario unchanged.
@@ -4675,7 +4675,7 @@ and spread; every other scenario unchanged.
 **Open after S-U (whole-suite, non-carved):** signals 51 (§35's list),
 web 7 (`frames-optimistic-hold` multi-flight timeout,
 `optimistic-for-index-frame-f1` ×5, `call-driven-lifecycle` mid-flight
-switch), solid 6 (`internal-surface` ×3, `published-declarations` ×3 — the
+switch), nova 6 (`internal-surface` ×3, `published-declarations` ×3 — the
 dist/declarations pass, S5).
 
 ---
@@ -4718,19 +4718,19 @@ transaction (if still live) to the hook; `GlobalQueue._mark` (a bare
 registration, for inheritance), `_storeMarks`, `_releaseMarkScope`,
 `_witnessMark`.
 
-**Declarations.** The solid `internal-surface` ×3 / `published-declarations`
+**Declarations.** The nova `internal-surface` ×3 / `published-declarations`
 ×3 reds were stale generated `types/` (Sep 28) plus one real gap: **`StoreNode`**
-— a public type on `next` (re-exported by `solid-js`) — had no export. It is
+— a public type on `next` (re-exported by `nova-js`) — had no export. It is
 back as `export type { StoreTarget as StoreNode }` (public API, flagged:
 the name is kept; its shape is the L2 target's, the symbol-keyed legacy
 record being gone with S1's representation). `pnpm types` regenerated for
-signals/solid/web: solid **819 / 819**.
+signals/nova/web: nova **819 / 819**.
 
 **Results.** Signals **4808 passed** (+25: every store `affects` pin —
 `question-scoped-pending` ×15, the six optimistic deep/length contrasts,
 `affects-propagation` ×2, `affects-audit` flagship,
 `latest-isPending-consistency`'s store row), 0 regressions; web 1109
-(unchanged); solid 819 (+6). Size (br): floor 7250 → **7265** (+15: the
+(unchanged); nova 819 (+6). Size (br): floor 7250 → **7265** (+15: the
 seam's parked-transaction argument), `+ isPending/latest` +14,
 `+ createStore` 13939 → **13988** (+49: store/affects.js, the birth seam,
 the witness gates), every store family 27783 → **27745** (−38), page live
@@ -4922,14 +4922,14 @@ fixture's `isPending` row).
 `#2951 compose half` (0, 1, 2, 3 monotonic, no replay); web
 `optimistic-for-index-frame-f1` ×5; `3672` "delete and re-add … without
 re-running its reader". **New: `tests/store/kanban-a17-fixture.test.ts`**
-(Gabriel's `GabbeV/solid-kanban` shape — plain truth written and shadowed
+(Gabriel's `GabbeV/nova-kanban` shape — plain truth written and shadowed
 optimistically in one action; a drag ghost mounted mid-move shows the
 guess now, an unrelated `dragging` write shows with it, `latest`/`isPending`
 read the guess; the landing moves nothing).
 
 **Results.** Signals **4815 passed** (+7), **0 passed→not-passed vs S5**;
 web **1114** (+5, 2 left: `frames-optimistic-hold` multi-flight,
-`call-driven-lifecycle` mid-flight); solid 819. Size (br): floor 7263
+`call-driven-lifecycle` mid-flight); nova 819. Size (br): floor 7263
 (−2), `+ isPending/latest` 9360 (+24: the gate, `covered`),
 `+ createStore` **14075** (+87: the question stamps, `_slotCovered`, the
 hot-path reorder), every store family **28415** (+670 — the keyed re-base;
@@ -4978,7 +4978,7 @@ Signals **4819** (+4), 0 regressions.
 
 Working the remaining signals reds under "continue" (no benchmarks — not
 on power). **22 → 3** (the three `rules-index` pins, PR-time: spec files
-untouched); web **2 → 1**; solid 0. Of the 19 closed, 15 are engine fixes
+untouched); web **2 → 1**; nova 0. Of the 19 closed, 15 are engine fixes
 and 4 are re-pins — each re-pin listed below with the rule it moved to, for
 the maintainer to veto.
 
@@ -5100,7 +5100,7 @@ pending` through phase 2 — the store now agrees; A22-1/A22-2 in the
 Signals **4838** passed / 3 failed (rules-index) / 2 suites not importing
 (`next-smoke`, `owner-stamp` — `src/store/next/` is gone; PR-time cleanup);
 0 passed→not-passed vs `qd8`. Web 1115/1 (`call-driven-lifecycle` mid-flight
-switch; pre-existing). Solid 819/0.
+switch; pre-existing). Nova 819/0.
 
 **The web red, diagnosed (not fixed — frames design under L2).** Switch 1
 arms gate P1 (the gate memo pends on it; the frame T holds `count`, the
@@ -5133,7 +5133,7 @@ Core seams touched (flagged): `handleAsync(el, result, setter, onError?)`
 
 On power; the maintainer's ruled order (§33 Q-A: signals first — "if
 signals are slow this will be too" — then stores, two arms, deep + shallow).
-Arm A = `~/Development/solid` @ `8950bb7b7` (before the fork; zero signals
+Arm A = `~/Development/nova` @ `8950bb7b7` (before the fork; zero signals
 commits between it and `309b08730`; dists rebuilt), arm B = this branch at
 `cb04977b0` + the two fixes in §41.3, dists rebuilt. Same Node (26.4),
 same sitting, arms interleaved.
@@ -5215,14 +5215,14 @@ store item if the +20% is not acceptable.
 
 **jfb (signal / shallow / deep) and the reorder matrix.** First run
 blocked: the fixtures compiled with
-`@dom-expressions/babel-plugin-jsx@0.50.0-next.42` (`vite-plugin-solid
+`@dom-expressions/babel-plugin-jsx@0.50.0-next.42` (`@novajs/vite-plugin
 3.0.0-next.5`), which emits `el.$$click = …`, while the web runtime on
 both arms reads `EVENT_KEY = "_$$"` — every delegated click inert
 (listener on `#main` attached and firing, handler never reached;
 `btn.$$click()` directly rendered 1000 rows). Fixed in the harness
 (10:15 PM): the three `iso-jfb-*` fixtures now build with
-`@solidjs/vite-plugin@3.0.0-next.35` (`compiler: 'babel'` →
-`@solidjs/babel-plugin@2.0.0-rc.13`, the same version as both arms'
+`@novajs/vite-plugin@3.0.0-next.35` (`compiler: 'babel'` →
+`@novajs/babel-plugin@2.0.0-rc.13`, the same version as both arms'
 workspace package); the `iso-dbmon-*` fixtures (no events) were left on
 the old plugin. The sequential `battery.mjs` run then showed `reverse`
 1.6–1.7× and `prepend/append/insert` +27–38% on every fixture, the pure
@@ -5383,7 +5383,7 @@ user's raws the same way (clones, or a lazier registration); the next
 thing to look at if the deep tick is to be closed fully. Everything else
 on dbmon deep/shallow 0.88–1.00×.
 
-Signals 4853/3 (0 moved; +1 pin), web 1115/1, solid 819/0. Size:
+Signals 4853/3 (0 moved; +1 pin), web 1115/1, nova 819/0. Size:
 +createStore 14388 (+124 br — `stageOn`, `_storePark`, the born-staged
 node, the list drain), floor +6, every-store +109, page live +124. Core
 seams: `GlobalQueue._storePark` (new hook), `stagedScreen` exported from
@@ -5409,7 +5409,7 @@ then derivations re-run" (`87ce0fce9`): its core already held on the carve
 (its pins — `createMemo` R31 ×7, `held-derivation-3612` ×19,
 `derived-write-then-derivation-3733` — pass against the carve's `core.ts`),
 so `core.ts`/`heap.ts`/`types.ts` kept the carve's text and `next`'s docs,
-tests, changeset, `signals.ts` doc comment and `solid` hydration change were
+tests, changeset, `signals.ts` doc comment and `nova` hydration change were
 taken; the carve's `resolveAsync` re-pin re-applied; `src/store/next/*`
 stays deleted. #3740 (`3ed381009`, the frame-scoped mask #3742 reverted) is
 not picked — its net effect is nil and its changeset was deleted upstream.
@@ -5418,7 +5418,7 @@ transaction holds through its draft now joins that transaction
 (`readSource`'s draft arm, derive only), so the re-derived result reveals
 with the action ("under the transaction and revealed with it") instead of
 key by key — `["A3!", "B0"]` through the hold. Compilers rebuilt (#3753
-changes both); compiler 5957, babel-plugin 271, h 70, html 206, solid 819.
+changes both); compiler 5957, babel-plugin 271, h 70, html 206, nova 819.
 
 **Spec pass** (`SPEC-ASYNC-SEMANTICS.md`, `INTERNALS-ASYNC-STATE.md`,
 `RULES-INDEX.md` regenerated). A new top section, **"The hold model — L2
@@ -5444,7 +5444,7 @@ INTERNALS-STORE-STATE's); `rules-index` ×3 green — 57 ids cited from src,
 all resolving; every live A-rule cited by a test.
 
 **The branch is green.** Signals **4894 / 0** (0 suites failing — the two
-`store/next` suites re-pointed), web **1132 / 0**, solid 819 / 0, compiler
+`store/next` suites re-pointed), web **1132 / 0**, nova 819 / 0, compiler
 5957, babel-plugin 271, h 70, html 206. Size (br, vs `next` @ fork): floor
 **7315** (−23.1%), render + one signal **9801** (−18.1%), CSR 12807
 (−14.1%), hydrating 17632 (−10.3%), +createStore 14435 (−14.3%),
@@ -5571,7 +5571,7 @@ storebench parity; GC totals over the store battery identical to the head
 cap (`+ createStore` 14519, every-store 28755, page base 44029 — 1 B under
 its cap — live 47654); a few bytes over the head per scenario, the arrays
 and the lazy index against the three collections. Signals **4894 / 0**,
-web 1132 / 0, solid 819 / 0.
+web 1132 / 0, nova 819 / 0.
 
 ---
 
@@ -5616,7 +5616,7 @@ Oracle report: /tmp/carve/baseline-oracle.md (violations/unspecified lists).
 #### Step 1 — store family (1a: module removal, 1b: core slot removal)
 
 1a = `git rm -r src/store`, throw-stubs in `src/carved.ts` for every store
-export (solid/web dists re-export them; 0 B unless reached), `$TRACK` read
+export (nova/web dists re-export them; 0 B unless reached), `$TRACK` read
 dropped from `mapArray`, `affects()` store overload/branch dropped.
 1b = removal of everything core carried FOR the store that the bundler
 cannot fold (node-literal slots, `_firewall || el` owner reads, CONFIG-bit
@@ -5881,7 +5881,7 @@ origin, the pre-throw `initTransition`s), constants.js 209 → 131 (−78: 6
 bits), effect.js 832 → 781 (−51: `_valueTransition`, ownership gate),
 heap.js 957 → 936 (−21: `queueFor`), graph.js 725 → 735, error.js 273 → 280,
 signals.js 271 → 278 (mangler shift). Signals total 21118 → **14730 min**.
-CSR: web.js +169, map.js +95, boundaries.js +58, solid.js +40 — the
+CSR: web.js +169, map.js +95, boundaries.js +58, nova.js +40 — the
 name-cache shift, as in every step (boundaries also carries the +`_forwarded`
 seam, ≈30 B br).
 
@@ -5899,7 +5899,7 @@ read 1001 → 687 (−314), setSignal 473 → 201 (−272), recompute 4708 → 1
 
 Gates: typecheck clean (29 files; `Transition` survives as a type in
 attribution-hooks.ts for the observe tier; no downstream reference to any
-removed internal — `solid`/`web` `action` re-exports resolve to the stub).
+removed internal — `nova`/`web` `action` re-exports resolve to the stub).
 Full suite 4711 run, 1005 pass, 3706 fail. Direct `[CARVED]` throws: 3533
 (1383 createStore, 984 createOptimisticStore, 542 createOptimistic, **298
 action**, 103 isPending, 99 createProjection, 57 latest, 46 merge, 18 omit,
@@ -6055,7 +6055,7 @@ Scope. `src/boundaries.ts` (`BoundaryComputed`, `CollectionQueue`,
 `RevealController`, `createLoadingBoundary`/`createErrorBoundary`/
 `createRevealOrder`, `flattenArray`) → throw stubs for the three
 constructors; `RevealOrder` kept as a type. **`flatten` is not a boundary** —
-it is the children resolver `web`/`universal`/`solid` walk through — so it
+it is the children resolver `web`/`universal`/`nova` walk through — so it
 moved verbatim to `src/flatten.ts` (550 B min, stays in every app
 scenario). 4a also strips what the scheduler carried for the queue tree:
 `Rearmable`/`pendingRearms`/`queueRearm`/`drainRearms` (#3540 re-arm between
@@ -6120,8 +6120,8 @@ slot, mangler), async.js 3319 → 3243 (−76, name cache), owner.js 1124 →
 property loads became `globalQueue.x` — a module binding reference is the
 same or one byte longer per site after mangling; the per-dispatch
 `_parent` chain walk it replaced lived in scheduler.js). Signals total
-14730 → **13674 min**. CSR per-module: web.js −151, map.js −82, solid.js
-−36 (shift); hydrating solid.js −412 (the `Loading`/`Errored`/`Reveal`
+14730 → **13674 min**. CSR per-module: web.js −151, map.js −82, nova.js
+−36 (shift); hydrating nova.js −412 (the `Loading`/`Errored`/`Reveal`
 component bodies fold around opaque stubs — downstream, not core).
 
 Bytecode (prod dist, length/frame) 3a → 4: read **687/80 → 687/80**,
@@ -6133,8 +6133,8 @@ does not bytecode-diff. Cumulative vs base unchanged: read −314, setSignal
 −272, recompute −3003, frame 512 → 336.
 
 Gates: typecheck clean (`tsc -p tsconfig.build.json`); no downstream
-reference to any removed internal (`solid`/`web`/`universal` import
-`flatten` — resolves to the new module; `solid/src/server/signals.ts`
+reference to any removed internal (`nova`/`web`/`universal` import
+`flatten` — resolves to the new module; `nova/src/server/signals.ts`
 imports `IQueue` as a type — still exported, narrowed; `web/src/client.ts`'s
 `enforceLoadingBoundary` — kept). Full suite 4713 run, 807 pass, 3904 fail,
 2 skipped. **Transition matrix vs 3a (every test, by name):**
@@ -6178,7 +6178,7 @@ Semantic deltas of 4 (user-visible, measurement branch):
   `Loading`-wrapped and stubbed, not flatten failures).
 - S8 **public surface on the branch:** `createLoadingBoundary`/
   `createErrorBoundary`/`createRevealOrder` → stubs (`RevealOrder` type
-  kept); **`IQueue` (public type, `solid/src/server/signals.ts`) narrowed to
+  kept); **`IQueue` (public type, `nova/src/server/signals.ts`) narrowed to
   `enqueue/run/notify`** — `addChild`/`removeChild`/`created`/`_parent`/
   `_collectionType`/`_initialized` removed; `Queue` class removed from
   core/index (internal; `GlobalQueue` kept). `flatten`'s export path is
@@ -6228,11 +6228,11 @@ state.
 
 All three perf gates were run A/B on this machine, base = `next` 309b08730
 built from a detached worktree (`/tmp/carve/wt-base`, own `node_modules`
-so `@solidjs/signals` resolves to the base dist), carve = this worktree.
+so `@novajs/signals` resolves to the base dist), carve = this worktree.
 Compiler and babel-plugin are byte-identical between the two (the carve
 touches `packages/signals/src` only) and were shared.
 
-##### Fuzzer (semantic fuzzer, `~/Development/solid-fuzzer` fuzz/6b, seed 3289, 1000 cases, ordinary cohort)
+##### Fuzzer (semantic fuzzer, `~/Development/nova-fuzzer` fuzz/6b, seed 3289, 1000 cases, ordinary cohort)
 
 Harness drift first: the fuzzer branch predates three observe-tier hooks
 (`flushStart`, `optimisticReverted`, `currentOrigin`); against ANY current
@@ -6292,18 +6292,18 @@ left `read`/`setSignal`. Disposal-heavy (`createDispose:memoTree` −36 %) is
 slots on the literal. `createSignals` barely moves: a signal literal lost
 one slot (`_transition`).
 
-##### Octane board (`~/Development/octane-fork`, Solid target only, A/B)
+##### Octane board (`~/Development/octane-fork`, Nova target only, A/B)
 
 Setup: the fork's `link:` overrides pointed at `/tmp/carve/wt-base` (base)
 then at this worktree (carve), `pnpm install --no-frozen-lockfile` each
-time; each Solid fixture vite-built and served (`pnpm --filter <fixture>
-preview`), the suite's own `run.mjs` run with `TARGETS=[solid]` at the
+time; each Nova fixture vite-built and served (`pnpm --filter <fixture>
+preview`), the suite's own `run.mjs` run with `TARGETS=[nova]` at the
 board's normal iteration count. **The override/lockfile files were restored
-afterwards; the fork's `node_modules` currently resolves Solid to this
-worktree** (the previous `solid-next-bench` link target no longer exists on
+afterwards; the fork's `node_modules` currently resolves Nova to this
+worktree** (the previous `nova-next-bench` link target no longer exists on
 disk — the links were already dangling).
 
-Suite eligibility: the Solid fixtures of **js-framework** (and
+Suite eligibility: the Nova fixtures of **js-framework** (and
 js-framework-reorder) and **effectful-list** build their rows with
 `createStore` → `[CARVED]` at mount (js-framework: `#run` never visible;
 effectful-list: `page.evaluate: Error: [CARVED]`). They are removed cells
@@ -6316,7 +6316,7 @@ fixture. Five suites are store/boundary/transition-free and ran on both:
 | signal-favoring   | 2         | 0.939                  | 0.935     | mount −12 %; the rest sub-resolution by design                                                     |
 | portal-swarm      | 5         | 0.868                  | 0.890     | mount_closed −27 %, open_all −18 %, open/close cycles −9…−11 %                                     |
 | recursive-context | 3         | 0.842                  | 0.600     | mount −11 %, update_root −33 %, unmount min −50 %                                                  |
-| uibench (solid)   | 96        | 0.922                  | 0.864     | render −2…−10 %; `removeAll` −15…−29 % median / −24…−76 % min; `no_change` −15 %; reorder ops ±2 % |
+| uibench (nova)   | 96        | 0.922                  | 0.864     | render −2…−10 %; `removeAll` −15…−29 % median / −24…−76 % min; `no_change` −15 %; reorder ops ±2 % |
 | **all five**      | **113**   | **0.919**              | **0.864** |                                                                                                    |
 
 No op regresses outside harness resolution: the "worst" ratios (uibench

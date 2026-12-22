@@ -1,5 +1,5 @@
 /**
- * `@solidjs/signals/attribution` — the "why did this run" engine.
+ * `@novajs/signals/attribution` — the "why did this run" engine.
  *
  * A separate entry on purpose: the core ships only the hook slot
  * (`OBSERVE.attribution`, which `enable()` installs into) and the declared

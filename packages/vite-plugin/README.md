@@ -1,19 +1,16 @@
 <p>
-  <img width="100%" src="https://assets.solidjs.com/banner?project=Vite%20Plugin&type=core&version=2.0" alt="Solid Vite Plugin">
+  <img src="https://raw.githubusercontent.com/BharanitharanKR/NovaJS/main/assets/logo.svg" alt="NovaJS" width="96" height="96" />
 </p>
 
-# ⚡ @solidjs/vite-plugin
+# ⚡ @novajs/vite-plugin
 
-> [`vite-plugin-solid`](https://www.npmjs.com/package/vite-plugin-solid) has moved to
-> `@solidjs/vite-plugin`. See [Migrating from vite-plugin-solid](#migrating-from-vite-plugin-solid).
-
-A simple integration to run [solid-js](https://github.com/solidjs/solid) with [vite](https://github.com/vitejs/vite)
-
-<img alt="HMR demonstration" src=".github/hmr.gif">
+The [Vite](https://github.com/vitejs/vite) integration for [NovaJS](https://github.com/BharanitharanKR/NovaJS):
+JSX compilation (native Rust compiler by default), HMR, SSR, server functions and a production server.
+It is a fork of [`@solidjs/vite-plugin`](https://github.com/solidjs/solid-vite-plugin) (MIT).
 
 ## Got a question? / Need help?
 
-Join [solid discord](https://discord.com/invite/solidjs) and check the [troubleshooting section](#troubleshooting) to see if your question hasn't been already answered.
+Open an issue on [GitHub](https://github.com/BharanitharanKR/NovaJS/issues), and check the [troubleshooting section](#troubleshooting) to see if your question hasn't been already answered.
 
 ## Features
 
@@ -27,7 +24,7 @@ Join [solid discord](https://discord.com/invite/solidjs) and check the [troubles
 ## Requirements
 
 This module is 100% ESM compatible and requires Node.js `>=22.12.0` (the same
-floor as the `solid-js` 2.0 runtime packages).
+floor as the `nova-js` 2.0 runtime packages).
 
 You can check your current Node.js version by running `node -v`. Use a version
 manager such as [Volta](https://volta.sh/) or [nvm](https://github.com/nvm-sh/nvm)
@@ -37,37 +34,36 @@ Supported Vite versions: **Vite 8 and 9**.
 
 ## Quickstart
 
-Start from one of the Solid 2 [templates](https://github.com/solidjs/templates/tree/main/solid-v2):
+Scaffold an app with [`create-novajs`](../create-novajs):
 
 ```bash
-$ npx degit solidjs/templates/solid-v2/basic my-solid-project
-$ cd my-solid-project
+$ npm create novajs@latest my-nova-project
+$ cd my-nova-project
 $ npm install # or pnpm install or yarn install
 $ npm run dev # starts the dev server with hot module replacement
 $ npm run build # builds to /dist
 ```
 
-`solid-v2/bare` is the minimal starting point, and `solid-v2/fullstack` adds streaming SSR,
-middleware and server functions.
+`--template basic` is the single-page starting point, and `--template router` adds `@novajs/router`.
 
 ## Installation
 
-Install `vite` and `@solidjs/vite-plugin` as dev dependencies, and Solid's runtime, `solid-js`
-and `@solidjs/web`, as dependencies. Both runtime packages are peer dependencies of the plugin,
-so you control which Solid version your code is compiled against.
+Install `vite` and `@novajs/vite-plugin` as dev dependencies, and Nova's runtime, `nova-js`
+and `@novajs/web`, as dependencies. Both runtime packages are peer dependencies of the plugin,
+so you control which Nova version your code is compiled against.
 
 ```bash
 # with npm
-$ npm install -D vite @solidjs/vite-plugin
-$ npm install solid-js @solidjs/web
+$ npm install -D vite @novajs/vite-plugin
+$ npm install nova-js @novajs/web
 
 # with pnpm
-$ pnpm add -D vite @solidjs/vite-plugin
-$ pnpm add solid-js @solidjs/web
+$ pnpm add -D vite @novajs/vite-plugin
+$ pnpm add nova-js @novajs/web
 
 # with yarn
-$ yarn add -D vite @solidjs/vite-plugin
-$ yarn add solid-js @solidjs/web
+$ yarn add -D vite @novajs/vite-plugin
+$ yarn add nova-js @novajs/web
 ```
 
 Add it as plugin to `vite.config.js`
@@ -75,10 +71,10 @@ Add it as plugin to `vite.config.js`
 ```js
 // vite.config.ts
 import { defineConfig } from 'vite';
-import solidPlugin from '@solidjs/vite-plugin';
+import novaPlugin from '@novajs/vite-plugin';
 
 export default defineConfig({
-  plugins: [solidPlugin()],
+  plugins: [novaPlugin()],
 });
 ```
 
@@ -121,8 +117,8 @@ A [picomatch](https://github.com/micromatch/picomatch) pattern, or array of patt
 - Type: Boolean
 - Default: undefined (development builds under `vite dev`, production builds otherwise)
 
-Use Solid's development builds: the `development` export condition of `solid-js` and
-`@solidjs/web`, which carry the extra checks, warnings and diagnostics, plus the compiler's
+Use Nova's development builds: the `development` export condition of `nova-js` and
+`@novajs/web`, which carry the extra checks, warnings and diagnostics, plus the compiler's
 dev output. Left unset, they are used under `vite dev` (and vitest) only. `true` forces them in
 `vite build` too, for example to debug a production bundle with the dev warnings on. `false`
 serves the production builds under `vite dev` as well; HMR then falls back to full reloads,
@@ -133,26 +129,26 @@ since the production refresh runtime is an inert stub.
 - Type: Boolean
 - Default: false
 
-Resolve Solid's observe builds in production: the production-speed runtime that keeps the
+Resolve Nova's observe builds in production: the production-speed runtime that keeps the
 diagnostics and attribution channels (`OBSERVE`) alive for observability tooling (error
 monitoring, performance tracing). Adds the `observe` export condition to every environment
-and turns on the compiler's source names (see `options.solid.sourceNames`), so graph labels
+and turns on the compiler's source names (see `options.nova.sourceNames`), so graph labels
 (`<Home>`, `span.textContent`, `count`) survive minification. Under `vite dev` the dev build
 still wins.
 
 #### options.diagnostics
 
 - Type: Boolean
-- Default: undefined (on when the app declares `@solidjs/diagnostics`)
+- Default: undefined (on when the app declares `@novajs/diagnostics`)
 
-Dev-serve only: expose Solid's diagnostic and attribution channels to out-of-process
+Dev-serve only: expose Nova's diagnostic and attribution channels to out-of-process
 consumers (agents, tests, `curl`). The plugin injects a client module that installs the
-in-page bridge from the app's own `@solidjs/diagnostics`, and serves a `/__solid/diagnostics`
+in-page bridge from the app's own `@novajs/diagnostics`, and serves a `/__nova/diagnostics`
 endpoint on the dev server: `GET` reports status, and `POST { method, params }` forwards
 capture control (`begin`/`end`), `whyDidRun` and cost queries to the page over the Vite
 WebSocket. The dev server prints the endpoint at startup.
 
-Left unset, it turns on when the nearest `package.json` declares `@solidjs/diagnostics`, so
+Left unset, it turns on when the nearest `package.json` declares `@novajs/diagnostics`, so
 adding the dev dependency is the whole setup. `true` forces it on (and errors if the package
 is missing), `false` opts out. Never active on `vite build`, preview or in test mode, and off
 with `dev: false` unless `observe` is on, since the channels only exist in the dev and
@@ -160,23 +156,23 @@ observe builds.
 
 #### options.performanceTracks
 
-- Type: `boolean | PerformanceTracksOptions` (from `@solidjs/web/performance-tracks`)
+- Type: `boolean | PerformanceTracksOptions` (from `@novajs/web/performance-tracks`)
 - Default: true
 
-Dev-serve only: paint Solid's records — effect and memo re-runs, interactions, holds, async
+Dev-serve only: paint Nova's records — effect and memo re-runs, interactions, holds, async
 flights, navigations, server-function calls — as custom tracks in the Chrome Performance
 panel, without the app calling `enablePerformanceTracks()` itself. Record a trace with the
-Performance panel while the dev server serves the page; the `Solid` group appears beside
+Performance panel while the dev server serves the page; the `Nova` group appears beside
 Chrome's main-thread and network tracks (`Interactions`, `Propagation`, `Effects`, `Memos`,
 `Async`, `Holds`, `Navigations`, `Server`), every span labelled by *why* it ran, findings as
 markers on the Timings track. See [Chrome Performance panel](https://github.com/solidjs/solid/blob/next/documentation/solid-2.0/08-dev-diagnostics.md#chrome-performance-panel-solidjswebperformance-tracks)
-in the Solid 2.0 diagnostics guide for how to read them.
+in the Nova 2.0 diagnostics guide for how to read them.
 
 The plugin injects a small client module that enables the tracks *ahead of the app's entry*
 — a `<script type="module">` prepended to `<head>` for `index.html` apps, the first import
 of the client entry (generated or authored) in start mode — so hydration and the first
 interaction are on the timeline. The dev server needs nothing: it already writes its side
-of the work (`Server-Timing`: `solid-shell`, `solid-boundary`, `solid-invocation`), which the
+of the work (`Server-Timing`: `nova-shell`, `nova-boundary`, `nova-invocation`), which the
 tracks read back onto the `Server` track.
 
 | Value | `vite dev` | `vite build` / preview / vitest |
@@ -192,7 +188,7 @@ level). All plain data: the options are serialized into the injected module. Nev
 `vite build` — not for `dev: true` or `observe` builds; an observe app that wants tracks in
 production calls `enablePerformanceTracks()` itself — and never in test mode or preview.
 With `dev: false` (and no `observe`) the production runtime is served under `vite dev` and
-the adapter is a no-op. Requires the installed `@solidjs/web` to export `./performance-tracks` (every version
+the adapter is a no-op. Requires the installed `@novajs/web` to export `./performance-tracks` (every version
 in the peer range does); an older install warns once at startup and skips the injection.
 
 #### options.refresh
@@ -238,10 +234,10 @@ zero-config spelling; add `ssr: true` for streaming SSR:
 ```ts
 // vite.config.ts
 import { defineConfig } from 'vite';
-import solidPlugin from '@solidjs/vite-plugin';
+import novaPlugin from '@novajs/vite-plugin';
 
 export default defineConfig({
-  plugins: [solidPlugin({ start: true, ssr: true })],
+  plugins: [novaPlugin({ start: true, ssr: true })],
 });
 ```
 
@@ -276,7 +272,7 @@ During `vite dev` the plugin also connects the toolbar to the dev server. The
 toolbar then lists the errors the server runtime reports through
 `configureServerErrors` (renders, server functions and requests), beside the
 app's own hook. It opens files in the editor through
-`/__solid/devtools/open-in-editor`, which resolves paths against the Vite root.
+`/__nova/devtools/open-in-editor`, which resolves paths against the Vite root.
 Server errors are heard when the server environment runs in the dev server's
 process, as Vite's default Node runner does.
 
@@ -323,7 +319,7 @@ With `ssr: true` — **SSR start mode**:
   client — e.g. @cloudflare/vite-plugin — with no hand-written ordering
   plugin; setups without another orchestrator keep Vite's stock
   build-everything behavior, just client-first.
-- **Prod**: the server bundle's entry is `virtual:solid-ssr-handler`.
+- **Prod**: the server bundle's entry is `virtual:nova-ssr-handler`.
   Its named `handleRequest(request)` export maps a web-standard `Request`
   to a streamed `Response`; its default `{ fetch(request) }` export provides
   the same handler in the Fetchable shape used by Workers, Nitro, Netlify
@@ -338,7 +334,7 @@ const sameResponse = await app.fetch(request);
 
 The Fetchable wrapper deliberately accepts only the request. Hosts may pass
 environment or execution-context arguments after it; those are not the
-Solid options accepted by `handleRequest`'s second parameter.
+Nova options accepted by `handleRequest`'s second parameter.
 
 - **Deploying to Node** (**`nodeServer`**): Node is the one mainstream
   runtime without a fetch-shaped server API (Workers, Deno, Bun, Netlify, and Nitro
@@ -435,7 +431,7 @@ createServer(async (req, res) => {
 
 ```js
 // anywhere inside the request scope (middleware, serverRenderSetup, app code)
-import { getRequestEvent } from '@solidjs/web';
+import { getRequestEvent } from '@novajs/web';
 const event = getRequestEvent();
 event.nativeEvent; // the Node IncomingMessage the entry passed
 ```
@@ -460,13 +456,13 @@ works during the render; hashed client assets (entry script, CSS) are
 resolved through the build manifest and injected into `<head>`.
 
 Every dispatch runs under a stub-backed request event
-(`createRequestEvent` from `@solidjs/web`), and page responses go through
+(`createRequestEvent` from `@novajs/web`), and page responses go through
 the runtime's response-head lifecycle (`createSSRResponse`):
 `httpStatus()` / `httpHeader()` writes made during the render land on the
 wire at shell flush, a `Location` header set before the flush becomes a
 real 3xx redirect, and one set after it (streamed responses) falls back to
 a `<script>window.location=...</script>` tail. That stub is
-`event.response`, which `@solidjs/web`'s base `RequestEvent` type does not
+`event.response`, which `@novajs/web`'s base `RequestEvent` type does not
 declare: type start-mode events as `StartRequestEvent` (exported from the
 plugin, and what `StartMiddleware` receives), or cast a `getRequestEvent()`
 result to it.
@@ -488,7 +484,7 @@ before the chain and wins over a middleware write.
 
 ```ts
 // vite.config.ts
-solid({ start: { middleware: './src/middleware.ts' }, ssr: true });
+nova({ start: { middleware: './src/middleware.ts' }, ssr: true });
 
 // src/middleware.ts
 export default async (event, next) => {
@@ -528,7 +524,7 @@ Whatever escapes the chain is settled at the handler edge. A thrown
 counts as a failure. In a production build any other failure (a middleware
 throw, a `serverRenderSetup` failure, or an invalid `event.renderMode` / `event.nonce`) is contained by the
 handler instead of rejecting to the host. It is reported once to the hook
-registered with `configureServerErrors` from `@solidjs/web` (through its
+registered with `configureServerErrors` from `@novajs/web` (through its
 `reportRequestFailure`: `{ kind: 'request', handling: 'failed' }` and the
 request `event`; an error the runtime already reported is not heard
 again), or logged with `console.error` when no hook is
@@ -551,10 +547,10 @@ request, `await router.load()`, then render):
 
 ```ts
 // vite.config.ts
-solid({ start: { serverRenderSetup: './src/server-render-setup.tsx' }, ssr: true });
+nova({ start: { serverRenderSetup: './src/server-render-setup.tsx' }, ssr: true });
 
 // src/server-render-setup.tsx
-import type { StartServerRenderSetup } from '@solidjs/vite-plugin';
+import type { StartServerRenderSetup } from '@novajs/vite-plugin';
 
 const serverRenderSetup: StartServerRenderSetup = async (event, App) => {
   const router = createRouter({ url: event.request.url });
@@ -586,14 +582,14 @@ naturally.
 
 **`serverSetup`** points at a server-only module that runs to
 completion before anything else in the server graph loads: the app, the
-middleware, `@solidjs/web`, every dependency. It is the seam for code that
+middleware, `@novajs/web`, every dependency. It is the seam for code that
 must run first, typically instrumentation that patches the runtime before
 the modules it patches are loaded (an APM's OpenTelemetry setup, a
 profiler, a `module.register` hook):
 
 ```ts
 // vite.config.ts
-solid({ start: { serverSetup: './src/server-setup.ts' }, ssr: true });
+nova({ start: { serverSetup: './src/server-setup.ts' }, ssr: true });
 
 // src/server-setup.ts
 import * as Sentry from '@sentry/node';
@@ -625,7 +621,7 @@ for browser setup that must be in place before the first render:
 
 ```ts
 // vite.config.ts
-solid({ start: { clientSetup: './src/client-setup.ts' }, ssr: true });
+nova({ start: { clientSetup: './src/client-setup.ts' }, ssr: true });
 
 // src/client-setup.ts
 window.addEventListener('vite:preloadError', () => window.location.reload());
@@ -662,7 +658,7 @@ scripts disabled — is left looking at the fallbacks forever
 every boundary has settled and sends one complete document.
 
 ```ts
-solid({ start: { renderMode: 'async' }, ssr: true });
+nova({ start: { renderMode: 'async' }, ssr: true });
 ```
 
 Because nothing has flushed when a boundary resolves, its content is spliced
@@ -746,25 +742,25 @@ front pages and server functions identically.
 The normal `ssr` environment exposes the default Fetchable handler as its
 `index` service entry in development and production. Provider Vite plugins
 can adopt that environment directly: they supply its runtime and build
-orchestration while Solid continues to supply the application entry,
+orchestration while Nova continues to supply the application entry,
 manifest, middleware, and server-function dispatch. When a provider replaces
-the development environment with a non-runnable one, Solid detects that
+the development environment with a non-runnable one, Nova detects that
 ownership and stands its HTTP middlewares down automatically.
 
 Two explicit switches remain for custom host setups:
 
 1. **`start.externalServer: true`** — hands the whole server side to a host that
-   does not adopt Solid's normal `ssr` environment. Solid skips its
+   does not adopt Nova's normal `ssr` environment. Nova skips its
    server-build wiring and stands its development middlewares down, while
    continuing to provide the generated entries, client manifest, and
-   `virtual:solid-ssr-handler`. This is mainly for differently named or
+   `virtual:nova-ssr-handler`. This is mainly for differently named or
    independently configured environments.
 2. **[`serverFunctions.devMiddleware: false`](#optionsserverfunctions)** —
    the narrow, endpoint-only switch: keeps start mode's server build and SSR
    serving, hands only server-function dispatch in dev to the host. For
    setups without `start`, or when only the endpoint should move.
 
-**`virtual:solid-manifest`** exposes the client asset manifest that serving
+**`virtual:nova-manifest`** exposes the client asset manifest that serving
 works from — a server-side module, available in dev and in SSR builds. In
 an SSR build its default export is the parsed client manifest
 (`dist/client/.vite/manifest.json`), keyed by source path with the resolved
@@ -774,7 +770,7 @@ the seam for frameworks and routers that do their own asset gating —
 deciding which scripts and styles a response carries, as the TanStack Start
 integration does — without re-reading the manifest from disk or re-deriving
 `base`. Ambient types ship with the plugin
-(`/// <reference types="@solidjs/vite-plugin/virtual-modules" />`, which
+(`/// <reference types="@novajs/vite-plugin/virtual-modules" />`, which
 also covers the plugin's other virtual modules): the default export is
 typed `ViteManifest | DevAssetResolver` (both exported
 from the plugin). Either one can be passed to `renderToStream`'s `manifest`
@@ -785,7 +781,7 @@ with client-only rendering:
 
 ```js
 export default defineConfig({
-  plugins: [solidPlugin({ start: true })],
+  plugins: [novaPlugin({ start: true })],
 });
 ```
 
@@ -843,7 +839,7 @@ with an unrelated `env.ts` is unaffected:
 
 ```ts
 // vite.config.ts (without start mode)
-solidPlugin({ ssr: true, env: true });
+novaPlugin({ ssr: true, env: true });
 ```
 
 ```ts
@@ -865,10 +861,10 @@ The validated values come back through two fully typed virtual modules:
 
 ```ts
 // server-only modules (middleware, "use server" modules, the server entry)
-import { env } from 'virtual:solid-env/server'; // every var
+import { env } from 'virtual:nova-env/server'; // every var
 
 // anywhere
-import { env } from 'virtual:solid-env/client'; // the VITE_-prefixed client vars
+import { env } from 'virtual:nova-env/client'; // the VITE_-prefixed client vars
 ```
 
 - **Validation is node-only and layered.** The plugin loads the `.env*`
@@ -882,9 +878,9 @@ import { env } from 'virtual:solid-env/client'; // the VITE_-prefixed client var
   `server` failures only warn — a build machine may legitimately not have
   the production secrets — and boot validation enforces them.
 - **Client values are baked, server values are runtime.** That's what the
-  public `VITE_` prefix means: `virtual:solid-env/client` is the validated
+  public `VITE_` prefix means: `virtual:nova-env/client` is the validated
   output serialized as plain JSON (defaults applied, coercions done) with
-  zero schema-library bytes. `virtual:solid-env/server` is not baked: it reads
+  zero schema-library bytes. `virtual:nova-env/server` is not baked: it reads
   `process.env` when the server boots and validates through your own
   schema (imported into the server bundle, where shipping the validator
   is fine). Platform-injected vars that don't exist at build time work,
@@ -898,7 +894,7 @@ import { env } from 'virtual:solid-env/client'; // the VITE_-prefixed client var
   server key is rejected at config time with the fix in the message
   (`client` keys may stay async; they are awaited at build time where
   the values are baked).
-- **Leaks are errors.** Importing `virtual:solid-env/server` from a client
+- **Leaks are errors.** Importing `virtual:nova-env/server` from a client
   module graph is a hard error naming the importer (the app root and
   everything it imports hydrate — they are client code; keep server env
   in middleware, `"use server"` modules, or an authored server entry).
@@ -908,7 +904,7 @@ import { env } from 'virtual:solid-env/client'; // the VITE_-prefixed client var
   is a heuristic: it skips non-string values, strings under 8 characters,
   values a client var also has, and chunks built only from `node_modules`
   code.
-- **Types are generated by inference.** A `solid-env.d.ts` is written next
+- **Types are generated by inference.** A `nova-env.d.ts` is written next
   to the schema file (keep both inside your tsconfig `include`): it
   derives each var's type from your own schema through the Standard
   Schema output type, so `env.VITE_APP_NAME` is whatever your validator
@@ -931,7 +927,7 @@ Standard Schema as the only contract (and runtime-read server values).
 - Default: undefined
 
 Enables `"use server"` server function compilation (experimental). Pass
-`true` for the defaults (runtime from `@solidjs/web/server-functions`,
+`true` for the defaults (runtime from `@novajs/web/server-functions`,
 endpoint `/_server`) or an options object (`runtime`, `endpoint`, `filter`,
 `directive`, `devMiddleware`, `serverSetup`) to customize.
 
@@ -939,10 +935,10 @@ The setup is zero-config: in dev a middleware on the Vite server handles the
 endpoint end to end — no server-function code needed in your server entry.
 For production SSR builds, either use SSR start mode ([`start`](#optionsstart)
 with `ssr: true`, whose handler serves the endpoint automatically) or
-import `virtual:solid-server-function-handler` in your server entry and
+import `virtual:nova-server-function-handler` in your server entry and
 mount its `handleServerFunctionRequest(request)` export on the endpoint.
 
-The client build also writes `.vite/solid-server-functions.json` into its
+The client build also writes `.vite/nova-server-functions.json` into its
 output directory (`dist/client` in start mode), typed
 `PersistedServerFunctionManifest`: the modules containing server functions,
 every function the client references (by wire id), and the build id, with
@@ -957,12 +953,12 @@ of the plugin's middleware. The middleware executes functions in Vite's
 node-side SSR environment; when another plugin's server environment should
 run them — e.g. @cloudflare/vite-plugin, so functions see workerd bindings
 (`env`/`ctx`) in dev exactly like production — turn it off and let the host
-dispatch: it loads `virtual:solid-server-function-handler` through its own
+dispatch: it loads `virtual:nova-server-function-handler` through its own
 environment and calls `handleServerFunctionRequest(request)`, the same
 contract as production. Compilation and the virtual modules keep working;
 endpoint requests simply fall through to the host. Since the middleware's
 on-demand module loading is off too, a host owning dev dispatch should
-side-effect import `virtual:solid-server-function-manifest` in its server
+side-effect import `virtual:nova-server-function-manifest` in its server
 entry so functions referenced only by client code still register. (When a
 provider owns the `ssr` environment outright — it isn't runnable — the
 middleware already stands down automatically; see the `externalServer` option
@@ -971,7 +967,7 @@ three options relate.)
 
 **`serverSetup: './src/server-functions-setup.ts'`** pins a server-only
 module (path resolved against the Vite root) into the handler graph: the
-generated `virtual:solid-server-function-handler` module side-effect imports
+generated `virtual:nova-server-function-handler` module side-effect imports
 it before dispatching anything. Unlike [`start.serverSetup`](#optionsstart),
 which runs before the whole server graph and needs `start`, it only precedes
 server-function dispatch and works in any setup. It's the guaranteed
@@ -980,7 +976,7 @@ single-flight collector:
 
 ```ts
 // src/server-functions-setup.ts
-import { configureServerFunctionsServer } from '@solidjs/web/server-functions/server';
+import { configureServerFunctionsServer } from '@novajs/web/server-functions/server';
 configureServerFunctionsServer({ collectFlightData: createFlightDataCollector(router) });
 ```
 
@@ -991,11 +987,11 @@ production handler alike), and edits to the module hot-invalidate the
 handler in dev. Config calls merge per key, so it composes with the
 plugin's own runtime configuration.
 
-Server-function requests are same-origin protected by `@solidjs/web`. To
+Server-function requests are same-origin protected by `@novajs/web`. To
 allow another trusted origin, configure it in the same server-only module:
 
 ```ts
-import { configureServerFunctionsServer } from '@solidjs/web/server-functions/server';
+import { configureServerFunctionsServer } from '@novajs/web/server-functions/server';
 
 configureServerFunctionsServer({
   csrf: { origin: ['https://app.example.com'] },
@@ -1011,16 +1007,16 @@ server codec in the `serverSetup` module and the client codec in
 
 ```ts
 // src/serialization.ts
-import type { JSONCodecOptions } from '@solidjs/web/serialization';
+import type { JSONCodecOptions } from '@novajs/web/serialization';
 export default { plugins: [MoneyPlugin] } satisfies JSONCodecOptions;
 
 // src/server-functions-setup.ts (serverFunctions.serverSetup)
-import { configureServerFunctionsServer } from '@solidjs/web/server-functions/server';
+import { configureServerFunctionsServer } from '@novajs/web/server-functions/server';
 import codec from './serialization';
 configureServerFunctionsServer({ codec });
 
 // src/client-setup.ts (start.clientSetup)
-import { configureServerFunctionsClient } from '@solidjs/web/server-functions/client';
+import { configureServerFunctionsClient } from '@novajs/web/server-functions/client';
 import codec from './serialization';
 configureServerFunctionsClient({ codec });
 ```
@@ -1045,10 +1041,10 @@ document wiring is emitted too: server components render inline in the
 SSR'd document and are adopted
 at boot with zero endpoint requests. With authored entries, the app-side
 pieces (the render plugin and the client's `installServerComponents()`
-call, both from `@solidjs/web/frames`) live in your entry files instead.
+call, both from `@novajs/web/frames`) live in your entry files instead.
 See `examples/start-ssr` for a complete page.
 
-Composing hosts (e.g. the Astro adapter or TanStack Start's Solid
+Composing hosts (e.g. the Astro adapter or TanStack Start's Nova
 integration) that emit that document wiring themselves — the render plugin
 around their renders plus a client-side `installServerComponents()` call —
 should set `components: 'external'` instead of `true`. It behaves
@@ -1067,14 +1063,14 @@ the option is enabled without SSR start mode. It reuses the plugin's
 relative globs resolve against the Vite root) for the module graphs the dev
 server crawls when collecting the CSS it inlines into `<head>` (the no-FOUC
 guarantee), in start mode and in `ssr: true` setups reading
-`virtual:solid-manifest`. By default the crawl covers the app's own sources and skips
+`virtual:nova-manifest`. By default the crawl covers the app's own sources and skips
 `node_modules`. `exclude` prunes matching graphs (providing one replaces
 the default `node_modules` exclusion), and `include` opts matching files in
 on top of that baseline, which is how a dependency's CSS gets
 server-inlined in dev:
 
 ```ts
-solid({
+nova({
   start: true,
   css: { devInline: { include: /node_modules\/some-ui-lib/ } },
   ssr: true,
@@ -1094,8 +1090,8 @@ assets.
 - Default: `"native"`
 
 Choose the JSX compiler backend. The default `"native"` compiles JSX through
-the native compiler from `@solidjs/compiler`. `"babel"` runs
-`@solidjs/babel-plugin` instead and only switches the JSX transform — every
+the native compiler from `@novajs/compiler`. `"babel"` runs
+`@novajs/babel-plugin` instead and only switches the JSX transform — every
 other pass (the `lazy()` module-URL transform and the HMR refresh
 transform) is native in both modes.
 
@@ -1105,20 +1101,20 @@ between the two modes is the bug report. Babel is not installed with the
 plugin, so add its packages first:
 
 ```bash
-$ npm install -D @babel/core @solidjs/babel-plugin
+$ npm install -D @babel/core @novajs/babel-plugin
 ```
 
 Platforms without a prebuilt native
 binary (for example StackBlitz WebContainers) automatically fall back to the
-`@solidjs/compiler-wasm32-wasi` build, so no configuration is needed
+`@novajs/compiler-wasm32-wasi` build, so no configuration is needed
 there.
 
 ```ts
 import { defineConfig } from 'vite';
-import solidPlugin from '@solidjs/vite-plugin';
+import novaPlugin from '@novajs/vite-plugin';
 
 export default defineConfig({
-  plugins: [solidPlugin({ compiler: 'babel' })],
+  plugins: [novaPlugin({ compiler: 'babel' })],
 });
 ```
 
@@ -1153,23 +1149,23 @@ for stable client/server function IDs. TSRX's host-defined
 - Type: `BabelOptions` (accepts Babel's `TransformOptions`)
 - Default: {}
 
-Pass any additional [babel transform options](https://babeljs.io/docs/en/options). Those will be merged with the transformations required by Solid.
+Pass any additional [babel transform options](https://babeljs.io/docs/en/options). Those will be merged with the transformations required by Nova.
 Install `@babel/core` in the project to use this option, and `@types/babel__core`
 if you want Babel's own types for the options you write.
 With the native compiler these options normally run before JSX lowering; for
 `.tsrx` only, they run after native TSRX lowering as described above.
 
-#### options.solid
+#### options.nova
 
-- Type: [@solidjs/compiler](https://github.com/solidjs/solid/tree/main/packages/compiler) / [@solidjs/babel-plugin](https://github.com/solidjs/solid/tree/main/packages/babel-plugin)
+- Type: [@novajs/compiler](https://github.com/solidjs/solid/tree/main/packages/compiler) / [@novajs/babel-plugin](https://github.com/solidjs/solid/tree/main/packages/babel-plugin)
 - Default: {}
 
-Pass additional Solid JSX compiler options. Both backends carry the Solid
-defaults (`moduleName: "@solidjs/web"`, the control-flow built-ins,
+Pass additional Nova JSX compiler options. Both backends carry the Nova
+defaults (`moduleName: "@novajs/web"`, the control-flow built-ins,
 custom-element context, and conditional wrapping) internally; anything set
 here is merged over them and applied to whichever backend is selected.
 
-##### options.solid.sourceNames
+##### options.nova.sourceNames
 
 - Type:
   `boolean | { components?: boolean; bindings?: boolean; primitives?: boolean; locations?: boolean }`
@@ -1197,7 +1193,7 @@ owner paths, and the Chrome performance tracks. Three kinds:
 
 The kinds come from two different places. `components` and `bindings` are the JSX compiler's
 own `sourceNames` option, passed through to whichever backend compiles your JSX
-(`@solidjs/compiler` or `@solidjs/babel-plugin`). `primitives` is the native compiler's
+(`@novajs/compiler` or `@novajs/babel-plugin`). `primitives` is the native compiler's
 standalone `transformSourceNames` pass — plain JavaScript in and out — which the plugin runs
 on every module it sees, `.ts`/`.js` files included, never inside `node_modules`. The plugin
 always runs its non-JSX work through the native compiler, so babel apps get primitive names
@@ -1220,7 +1216,7 @@ the primitives pass; `{ locations: true }` ships locations in an observe build.
 | `false`                | all off                | all off                      | all off                     |
 | `{ kind: true/false }` | as given; the rest on  | as given; the rest as unset  | as given; the rest off      |
 
-`locations` needs a compiler release that takes the option; on an older `@solidjs/compiler`
+`locations` needs a compiler release that takes the option; on an older `@novajs/compiler`
 the names keep coming without locations, with a one-time warning when it was asked for
 explicitly.
 
@@ -1229,7 +1225,7 @@ explicitly.
 - Type: (string, [string, { typescript: boolean }])[]
 - Default: []
 
-An array of custom extension that will be passed through the solid compiler.
+An array of custom extension that will be passed through the nova compiler.
 By default, the plugin transforms `jsx`, `tsx`, and experimental `tsrx` files.
 TSRX is always recognized and does not need to be added here.
 This is useful if you want to transform `mdx` files for example.
@@ -1239,7 +1235,7 @@ This is useful if you want to transform `mdx` files for example.
 - Type: `Record<string, Frontend>`
 - Default: `{}` (plus the built-in `.rx`, below)
 
-Front ends for languages that lower to Solid themselves, keyed by file
+Front ends for languages that lower to Nova themselves, keyed by file
 extension (`{ ".x": x() }`). Unlike `extensions`, whose files are parsed as
 JSX text, a front end's module is handed to its `compile` function, which
 returns the module's code, source map and stylesheet:
@@ -1253,18 +1249,18 @@ interface Frontend {
       moduleId: string; // its full id, query included (`./x.rx?dep`)
       ssr: boolean; // compiled for a server environment
       root: string; // Vite's resolved root
-      solid: SolidOptions; // what this plugin would pass @solidjs/compiler for a JSX module here
+      nova: NovaOptions; // what this plugin would pass @novajs/compiler for a JSX module here
       addWatchFile(file: string): void; // recompile this module when `file` changes
     },
   ): { code: string; map?: string | object | null; css?: string } | null;
 }
 ```
 
-A front end usually ends in `@solidjs/compiler` with `context.solid`, so its
+A front end usually ends in `@novajs/compiler` with `context.nova`, so its
 output matches this environment's `generate`, `hydratable` and `moduleName`.
 From there the module takes the route a lowered `.tsrx` module takes: the
 lazy and HMR refresh passes, server functions (IDs from the module's own
-path), and `css` as a CSS module the module imports. Solid's own extensions
+path), and `css` as a CSS module the module imports. Nova's own extensions
 (`.jsx`, `.tsx`, `.tsrx`, ...) can't be claimed. Return `null` to leave a
 module to the rest of the pipeline.
 
@@ -1300,7 +1296,7 @@ in this README are internal.
    safe to cache forever. Build metadata goes under `.vite/`, which is not
    for serving. When one process builds both environments, the server reads
    it from memory, and the plugin then removes Vite's manifest (unless
-   `build.manifest` is set) and moves `solid-server-functions.json` to the
+   `build.manifest` is set) and moves `nova-server-functions.json` to the
    server output. The server bundle goes to the `ssr` environment's
    `outDir`. A provider may move either directory; the plugin follows the
    configured `outDir`.
@@ -1361,19 +1357,19 @@ For TypeScript, the ambient declarations ship with the plugin (TypeScript 6
 and later reject the bare import without them). Add to an `env.d.ts`:
 
 ```ts
-/// <reference types="@solidjs/vite-plugin/boundary-modules" />
+/// <reference types="@novajs/vite-plugin/boundary-modules" />
 ```
 
 Note: these markers shadow React's `server-only` / `client-only` npm
 packages if they happen to be installed; the semantics are the same, and the
-plugin's errors are prefixed `[@solidjs/vite-plugin]`.
+plugin's errors are prefixed `[@novajs/vite-plugin]`.
 
 ## Note on HMR
 
 HMR works out of the box under `vite dev`. The refresh transform is compiled
-natively by `@solidjs/compiler` and drives the dev-only `solid-js/refresh`
-runtime entry that ships with Solid (the standalone
-[solid-refresh](https://github.com/solidjs/solid-refresh) package is no
+natively by `@novajs/compiler` and drives the dev-only `nova-js/refresh`
+runtime entry that ships with Nova (the standalone
+[nova-refresh](https://github.com/solidjs/solid-refresh) package is no
 longer used). A few things to keep in mind:
 
 - When you modify a file every state below this component will be reset to default state (including the current file). The state in parent component is preserved.
@@ -1393,26 +1389,26 @@ if (import.meta.hot) {
 
 ## Building a library
 
-Publish your components as JSX source under a `solid` export condition. The app that uses the library then compiles it with its own settings.
+Publish your components as JSX source under a `nova` export condition. The app that uses the library then compiles it with its own settings.
 
-Solid compiles JSX at build time, and the output depends on the target. Client code, server code (`ssr`), and hydratable code are all different. A library that ships only compiled JavaScript has fixed one of these choices. For example, DOM output throws "Client-only API called on the server side" when an app renders it on the server. React and Vue libraries do not have this problem, because their compiled output is the same on the client and the server.
+Nova compiles JSX at build time, and the output depends on the target. Client code, server code (`ssr`), and hydratable code are all different. A library that ships only compiled JavaScript has fixed one of these choices. For example, DOM output throws "Client-only API called on the server side" when an app renders it on the server. React and Vue libraries do not have this problem, because their compiled output is the same on the client and the server.
 
-This plugin adds `solid` to Vite's `resolve.conditions`. It also scans your dependencies, and every package that has a `solid` key in its `exports` is excluded from dependency pre-bundling and is bundled into the SSR build instead of being externalized. Its JSX then goes through the same compile step as your own files.
+This plugin adds `nova` to Vite's `resolve.conditions`. It also scans your dependencies, and every package that has a `nova` key in its `exports` is excluded from dependency pre-bundling and is bundled into the SSR build instead of being externalized. Its JSX then goes through the same compile step as your own files.
 
 ### package.json
 
-Put `solid` before `import` so Vite picks it first. Keep `import` for tools that do not know the `solid` condition. List `solid-js` and `@solidjs/web` as peer dependencies, so the app and the library share one copy.
+Put `nova` before `import` so Vite picks it first. Keep `import` for tools that do not know the `nova` condition. List `nova-js` and `@novajs/web` as peer dependencies, so the app and the library share one copy.
 
 ```json
 {
-  "name": "my-solid-lib",
+  "name": "my-nova-lib",
   "type": "module",
   "files": ["dist"],
   "sideEffects": ["**/*.css"],
   "exports": {
     ".": {
       "types": "./dist/source/index.d.ts",
-      "solid": "./dist/source/index.jsx",
+      "nova": "./dist/source/index.jsx",
       "import": "./dist/index.js"
     }
   },
@@ -1420,13 +1416,13 @@ Put `solid` before `import` so Vite picks it first. Keep `import` for tools that
     "build": "vite build && tsc -p tsconfig.build.json && cp src/*.css dist/source/"
   },
   "peerDependencies": {
-    "@solidjs/web": "^2.0.0",
-    "solid-js": "^2.0.0"
+    "@novajs/web": "^2.0.0",
+    "nova-js": "^2.0.0"
   }
 }
 ```
 
-Each subpath export, such as `"./button"`, needs its own `solid` entry.
+Each subpath export, such as `"./button"`, needs its own `nova` entry.
 
 ### Source output and types
 
@@ -1440,7 +1436,7 @@ TypeScript can write the JSX source and the type declarations in one step. Set `
     "module": "ESNext",
     "moduleResolution": "bundler",
     "jsx": "preserve",
-    "jsxImportSource": "@solidjs/web",
+    "jsxImportSource": "@novajs/web",
     "declaration": true,
     "outDir": "dist/source",
     "rootDir": "src",
@@ -1455,18 +1451,18 @@ TypeScript can write the JSX source and the type declarations in one step. Set `
 
 ### Compiled output
 
-Vite's [library mode](https://vite.dev/guide/build.html#library-mode) builds the `import` entry. Mark `solid-js` and `@solidjs/web` as external so they are not bundled into the library.
+Vite's [library mode](https://vite.dev/guide/build.html#library-mode) builds the `import` entry. Mark `nova-js` and `@novajs/web` as external so they are not bundled into the library.
 
 ```js
 // vite.config.js
 import { defineConfig } from 'vite';
-import solid from '@solidjs/vite-plugin';
+import nova from '@novajs/vite-plugin';
 
 export default defineConfig({
-  plugins: [solid()],
+  plugins: [nova()],
   build: {
     lib: { entry: 'src/index.tsx', formats: ['es'], fileName: 'index' },
-    rolldownOptions: { external: [/^solid-js(\/|$)/, /^@solidjs\/web(\/|$)/] },
+    rolldownOptions: { external: [/^nova-js(\/|$)/, /^@novajs\/web(\/|$)/] },
   },
 });
 ```
@@ -1477,62 +1473,39 @@ This output is client-only DOM code that cannot hydrate. Library mode also write
 
 Install the library and import it. No extra configuration is needed. This also works for a package in the same monorepo that is linked through the workspace, as long as it is listed in the app's `package.json`.
 
-If a library ships only compiled code and fails during SSR, ask its author to add a `solid` export condition.
+If a library ships only compiled code and fails during SSR, ask its author to add a `nova` export condition.
 
 ## Troubleshooting
 
 - WebStorm can trigger extra reloads when saving a file. To prevent that, follow [this thread](https://intellij-support.jetbrains.com/hc/en-us/community/posts/360000154544-I-m-having-a-huge-problem-with-Webstorm-and-react-hot-loader-) and disable the **"Safe Write"** option in **"Settings | Appearance & Behavior | System Settings"**.
 
-- If a dependency outputs React code instead of Solid, it doesn't expose its JSX source properly. Exclude it from [dependency optimization](https://vitejs.dev/config/dep-optimization-options.html#optimizedeps-exclude) to work around it.
+- If a dependency outputs React code instead of Nova, it doesn't expose its JSX source properly. Exclude it from [dependency optimization](https://vitejs.dev/config/dep-optimization-options.html#optimizedeps-exclude) to work around it.
 
-## Migrating from vite-plugin-solid
+## Migrating from `@solidjs/vite-plugin`
 
-`vite-plugin-solid` has moved to `@solidjs/vite-plugin`. Upgrade the app itself with Solid's
-[2.0 migration guide](https://github.com/solidjs/solid/blob/next/documentation/solid-2.0/MIGRATION.md)
-(it covers `jsxImportSource` and the move from `solid-js/web` to `@solidjs/web`). On the plugin
-side, swap the package and the import:
+The options are the same. Swap the packages and the import, and rename the `solid` option to `nova`:
 
 ```bash
-$ npm uninstall vite-plugin-solid
-$ npm install -D @solidjs/vite-plugin
-$ npm install solid-js @solidjs/web
+$ npm uninstall @solidjs/vite-plugin vite-plugin-solid solid-js @solidjs/web
+$ npm install nova-js @novajs/web
+$ npm install -D @novajs/vite-plugin
 ```
 
 ```ts
 // vite.config.ts
-import solid from '@solidjs/vite-plugin'; // was 'vite-plugin-solid'
+import nova from '@novajs/vite-plugin'; // was '@solidjs/vite-plugin'
+
+export default defineConfig({ plugins: [nova({ nova: { /* was `solid: {}` */ } })] });
 ```
 
-The plugin now requires Vite 8 or 9 and Node.js `>=22.12.0`, and `@solidjs/web` is a peer
-dependency next to `solid-js`.
-
-Every `vite-plugin-solid` option except `hot` keeps its name, but some behave differently:
-
-| `vite-plugin-solid` | `@solidjs/vite-plugin` |
-| --- | --- |
-| `hot: false` | `refresh: false`. `hot` is now a config error. |
-| `dev: true` | Remove it. Development builds under `vite dev` are still the default, and `true` now also forces them in `vite build`. |
-| `dev: false` | Serves the production builds of `solid-js` and `@solidjs/web` under `vite dev`, and HMR falls back to full reloads. |
-| `solid: { moduleName: 'solid-js/web' }` | Remove it. Both compilers default to `@solidjs/web`. |
-| `babel` | Still applied, but JSX is compiled by the native `@solidjs/compiler`, and your Babel options run in their own pass before it. Install `@babel/core` to use it. `compiler: 'babel'` switches the JSX transform back to Babel and also needs `@solidjs/babel-plugin`. |
-| `include` / `exclude` | Relative globs resolve against the Vite root instead of `process.cwd()`. |
-| `ssr: false` | Modules Vite loads on the server (for example through `ssrLoadModule` to prerender a page) compile to SSR output instead of DOM output. |
-
-For Vitest, the plugin no longer sets `test.environment: 'jsdom'`. Add `environment: 'jsdom'`
-(or `'happy-dom'`) to your test config for DOM component tests. An `ssr: mode !== 'test'`
-workaround can go: tests compile for the client unless a project sets `environment: 'node'`
-(see [Testing](#testing)).
-
-Everything else is new and opt-in. [`start`](#optionsstart) is the framework layer for Solid 2
-(the generated entries, dev server, middleware and production server that SolidStart used to
-provide), alongside [`serverFunctions`](#optionsserverfunctions), [`env`](#optionsenv) and
-[`css`](#optionscss).
+Then replace `solid-js` with `nova-js` and `@solidjs/*` with `@novajs/*` in your imports and in
+`jsxImportSource`. The plugin requires Vite 8 or 9 and Node.js `>=22.12.0`.
 
 ## Testing
 
 If you are using [vitest](https://vitest.dev/), this plugin already injects the necessary configuration for you. It even automatically detects if you have `@testing-library/jest-dom` installed in your project and automatically adds it to the `setupFiles`. All you need to add (if you want) is `globals`, `coverage`, and other testing configuration of your choice. If you can live without those, enjoy using vitest without the need to configure it yourself.
 
-Tests default to the client posture, regardless of the app's `ssr` flag: DOM codegen, non-hydratable (nothing hydrates in a test), and browser export conditions. The plugin does not set `test.environment`: set `environment: 'jsdom'` (or `'happy-dom'`) for DOM component tests, as Vitest's own default is `node`. `solid-js`, `@solidjs/web` and the packages that import them (such as `@solidjs/testing-library`) are inlined, so their imports resolve the browser build through Vite on any host runtime, Deno included. A server-rendered app needs no `ssr: mode !== 'test'` workaround — DOM component tests just work.
+Tests default to the client posture, regardless of the app's `ssr` flag: DOM codegen, non-hydratable (nothing hydrates in a test), and browser export conditions. The plugin does not set `test.environment`: set `environment: 'jsdom'` (or `'happy-dom'`) for DOM component tests, as Vitest's own default is `node`. `nova-js`, `@novajs/web` and the packages that import them (such as `@solidjs/testing-library`) are inlined, so their imports resolve the browser build through Vite on any host runtime, Deno included. A server-rendered app needs no `ssr: mode !== 'test'` workaround — DOM component tests just work.
 
 Server-runtime unit tests (server functions, sessions, `renderToString` — anything that needs `isServer` to be `true` and the real server build of the framework) opt out per [vitest project](https://vitest.dev/guide/projects) by setting `test.environment: 'node'` (or `'edge-runtime'`) explicitly. That project gets the server posture end to end: server export conditions, ssr codegen, and the framework inlined so the whole graph — request-event storage included — resolves into one server-build instance. No inline/alias configuration needed. Both postures coexist in one workspace:
 
@@ -1556,5 +1529,5 @@ The posture is chosen while each project resolves its own Vite config. Vitest 5 
 
 ## Credits
 
-- [solid-js](https://github.com/solidjs/solid)
+- [SolidJS](https://github.com/solidjs/solid) and [solid-vite-plugin](https://github.com/solidjs/solid-vite-plugin), which this plugin is forked from
 - [vite](https://github.com/vitejs/vite)

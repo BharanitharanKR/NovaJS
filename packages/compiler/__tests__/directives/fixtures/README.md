@@ -6,7 +6,7 @@ Each fixture directory contains:
 - `expected.server.js` / `expected.client.js` /
   `expected.server.dev.js` / `expected.client.dev.js` — the **frozen
   reference**: the output of the original Babel implementation
-  (vite-plugin-solid `src/server-functions/` at commit `c052963e`), generated
+  (@novajs/vite-plugin `src/server-functions/` at commit `c052963e`), generated
   one final time before that implementation was retired, normalized through
   the harness's Babel re-print (printer cosmetics only — literal raws,
   shorthand, import aliasing). These files are the spec for the native pass.

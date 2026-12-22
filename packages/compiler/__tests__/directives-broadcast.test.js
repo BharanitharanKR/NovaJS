@@ -11,7 +11,7 @@ const path = require("path");
 const compilerDir = path.resolve(__dirname, "..");
 const { transformDirectives } = require(compilerDir);
 
-const RUNTIME = "@solidjs/web/server-functions";
+const RUNTIME = "@novajs/web/server-functions";
 const ROOT = "/project";
 const FILENAME = `${ROOT}/src/module.tsx`;
 
@@ -91,7 +91,7 @@ describe("broadcast() capture rule", () => {
     it("checks a server function declared apart from the call, and nested wrappers", () => {
       const code = [
         IMPORT,
-        'import { liveQuery } from "@solidjs/router";',
+        'import { liveQuery } from "@novajs/router";',
         "async function room() {",
         '  "use server";',
         "  const user = await load();",
@@ -204,7 +204,7 @@ describe("broadcast() capture rule", () => {
       const code = (value, headers) =>
         [
           IMPORT,
-          'import { respond } from "@solidjs/web";',
+          'import { respond } from "@novajs/web";',
           'import { watch, getUser } from "./db";',
           "export const feed = broadcast(async (room) => {",
           '  "use server";',
@@ -235,7 +235,7 @@ describe("broadcast() capture rule", () => {
       const code = answer =>
         [
           IMPORT,
-          'import { getRequestEvent } from "@solidjs/web";',
+          'import { getRequestEvent } from "@novajs/web";',
           'import { watch, getUser } from "./db";',
           "export const feed = broadcast(async (room) => {",
           '  "use server";',
@@ -297,7 +297,7 @@ describe("broadcast() capture rule", () => {
     it("reads parameters, its own locals and module scope", () => {
       const code = [
         IMPORT,
-        'import { createMemo } from "solid-js";',
+        'import { createMemo } from "nova-js";',
         'import { watch, getUser } from "./db";',
         "const LIMIT = 10;",
         "export const room = broadcast(async (id, { kind } = {}) => {",

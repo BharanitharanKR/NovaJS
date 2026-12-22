@@ -1,18 +1,18 @@
 import {
   $TRACK,
-  action as createSolidAction,
+  action as createNovaAction,
   createMemo,
   onCleanup,
   onSettled,
   getOwner,
   DEV
-} from "solid-js";
-import { isResponseEnvelope, isServer, type JSX } from "@solidjs/web";
+} from "nova-js";
+import { isResponseEnvelope, isServer, type JSX } from "@novajs/web";
 import {
   createServerReference,
   decodeResponsePayload,
   parseServerFunctionActionUrl
-} from "@solidjs/web/server-functions";
+} from "@novajs/web/server-functions";
 import { setFormClaimHandler } from "../claims.js";
 import { provideFlashDecoder, useRouter } from "../routing.js";
 import { setRouterFormHandler } from "./events.js";
@@ -290,11 +290,11 @@ function installRouterIntegrations() {
     // decoder slot must still fill synchronously (a cold-start POST-redirect-
     // GET reads submissions on the very first render), so install a wrapper
     // and let the first decode pull the module: the codec is async anyway
-    // (encrypted cookie, @solidjs/web 2.0.0-rc.7+) and the seeding read
+    // (encrypted cookie, @novajs/web 2.0.0-rc.7+) and the seeding read
     // already parks on the decode promise; a failed load reads as "no flash",
     // the runtime's own malformed-cookie semantics.
     provideFlashDecoder(cookieHeader =>
-      import("@solidjs/web/server-functions/server").then(m => m.decodeFlashCookie(cookieHeader))
+      import("@novajs/web/server-functions/server").then(m => m.decodeFlashCookie(cookieHeader))
     );
   } else {
     setRouterFormHandler(handleFormAction);
@@ -416,7 +416,7 @@ function actionImpl<T extends Array<any>, U = void>(
       outcome || (outcome = { response, hooks: [...settledHooks.values()] });
       settle();
     };
-    const run = createSolidAction(async function* (context: {
+    const run = createNovaAction(async function* (context: {
       call: () => Promise<U>;
       optimistic?: () => void;
     }) {
@@ -518,7 +518,7 @@ function warnUseAction() {
   if (useActionWarned) return;
   useActionWarned = true;
   console.warn(
-    "[@solidjs/router] `useAction` is deprecated and will be removed in the next major; call the server function or a core `action` directly, and bind form actions to forms."
+    "[@novajs/router] `useAction` is deprecated and will be removed in the next major; call the server function or a core `action` directly, and bind form actions to forms."
   );
 }
 

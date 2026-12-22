@@ -4,7 +4,7 @@ globs: packages/web/**
 alwaysApply: false
 ---
 
-# Solid Web (`@solidjs/web`)
+# Nova Web (`@novajs/web`)
 
 ## Package Role
 
@@ -17,8 +17,8 @@ Re-exports everything from `client.js`: `render`, `hydrate`, `insert`, `spread`,
 Additional exports:
 - `Portal`, `Dynamic`, `dynamic`, `dynamicComponent`, `clientOnly`
 - `httpStatus`, `httpHeader` (no-ops on the client)
-- Flow controls re-exported from `solid-js`: `For`, `Show`, `Switch`, `Match`, `Errored`, `Loading`, `Repeat`, `Reveal`, `NoHydration`, `Hydration`
-- `isServer: false`, `isDev: boolean` (`_SOLID_DEV_`)
+- Flow controls re-exported from `nova-js`: `For`, `Show`, `Switch`, `Match`, `Errored`, `Loading`, `Repeat`, `Reveal`, `NoHydration`, `Hydration`
+- `isServer: false`, `isDev: boolean` (`_NOVA_DEV_`)
 
 ## Server Entry (`src/index.server.ts`)
 
@@ -34,9 +34,9 @@ Additional:
 - `Portal` throws error (not supported server-side)
 - `clientOnly` (server half: renders the fallback, emits preload hints)
 - `httpStatus`, `httpHeader` (declare status/headers on the current request event)
-- Same flow-control re-exports from `solid-js` as the client entry
-- `isServer: true`, `isDev: boolean` (`_SOLID_DEV_`; the server has a dev build too, `dist/server.dev.js`)
-- Request-event scoping (`provideRequestEvent`, `AsyncLocalStorage`-backed) lives in `@solidjs/web/storage`, not in this entry
+- Same flow-control re-exports from `nova-js` as the client entry
+- `isServer: true`, `isDev: boolean` (`_NOVA_DEV_`; the server has a dev build too, `dist/server.dev.js`)
+- Request-event scoping (`provideRequestEvent`, `AsyncLocalStorage`-backed) lives in `@novajs/web/storage`, not in this entry
 
 ## Portal Component
 
@@ -58,7 +58,7 @@ Renders components or elements dynamically based on `component` prop.
 
 ## Submodules (each with its own export path and source directory)
 
-- **`server-functions/`** (`./server-functions`, `/server`, `/client`, `/rich-args`) — the server-function runtime: request-event scoping (`provideEvent`), invocation wrapping, argument/result (de)serialization over seroval, failure sanitization on the result walk, request body caps, and the encrypted flash-cookie mechanism for no-JS form flows (AES-GCM, key derived via HKDF from the bundler-injected `globalThis.__SOLID_SECRET__`, domain-separated). The conformance matrix and pinned rulings live in `test/server/server-function-matrix/MATRIX.md` — consult it before changing semantics; add rulings there when making them.
+- **`server-functions/`** (`./server-functions`, `/server`, `/client`, `/rich-args`) — the server-function runtime: request-event scoping (`provideEvent`), invocation wrapping, argument/result (de)serialization over seroval, failure sanitization on the result walk, request body caps, and the encrypted flash-cookie mechanism for no-JS form flows (AES-GCM, key derived via HKDF from the bundler-injected `globalThis.__NOVA_SECRET__`, domain-separated). The conformance matrix and pinned rulings live in `test/server/server-function-matrix/MATRIX.md` — consult it before changing semantics; add rulings there when making them.
 - **`frames/`** (`./frames`, `/server`, `/client`) — frames transport: eager client consumer + transport with a lazily-loaded codec.
 - **`serialization/`** (`./serialization`, `./serialization/decode`) — the seroval-based streaming codec shared by server functions and frames; the decoder owns promise lifecycle (every deferred it creates must be owned/defused — see the #3235/#3267 rulings in the matrix).
 - **`storage/`** (`./storage`) — persisted storage helpers over `seroval`/`seroval-plugins`.
@@ -70,11 +70,11 @@ Browser-safe stubs that log errors if server APIs are accidentally used in brows
 ## Build Outputs
 
 - `dist/web.js` — production browser
-- `dist/web.observe.js` — observe-tier browser (`observe` export condition; `_SOLID_OBSERVE_` on, `_SOLID_DEV_` off — interaction provenance wiring kept, checks folded)
+- `dist/web.observe.js` — observe-tier browser (`observe` export condition; `_NOVA_OBSERVE_` on, `_NOVA_DEV_` off — interaction provenance wiring kept, checks folded)
 - `dist/web.dev.js` — development browser (both flags on)
 - `dist/server.js` — production server (Node/Deno/Worker)
 - `dist/server.dev.js` — development server (`development` export condition, nested under `node`/`worker`/`deno`)
 
-Every dev artifact is `<entry>.dev.js` beside its prod `<entry>.js` — the same rule for `frames/`, `server-functions/`, and the other packages. All artifacts are ESM only (no `.cjs` twins, no `require` export branch, no `types-cjs/`): the published `engines.node >= 22.12` floor `require()`s ESM natively, so a CJS host resolves the same files through the same conditions. Nothing shipped may contain a top-level `await` (`require(esm)` throws on it; the signals dist test scans for it). Observe artifacts are `<entry>.observe.js` and exist only for entries that contain wiring (here: the browser entry); entries without wiring fall through to prod under `observe`. Tier-ness is a build mode, not an entry. Gate a site on `"_SOLID_OBSERVE_"` when production observability needs it (labels, attribution hooks), on `"_SOLID_DEV_"` when only a developer at a console does. See `documentation/archive/plans/observe-tier-plan.md`.
+Every dev artifact is `<entry>.dev.js` beside its prod `<entry>.js` — the same rule for `frames/`, `server-functions/`, and the other packages. All artifacts are ESM only (no `.cjs` twins, no `require` export branch, no `types-cjs/`): the published `engines.node >= 22.12` floor `require()`s ESM natively, so a CJS host resolves the same files through the same conditions. Nothing shipped may contain a top-level `await` (`require(esm)` throws on it; the signals dist test scans for it). Observe artifacts are `<entry>.observe.js` and exist only for entries that contain wiring (here: the browser entry); entries without wiring fall through to prod under `observe`. Tier-ness is a build mode, not an entry. Gate a site on `"_NOVA_OBSERVE_"` when production observability needs it (labels, attribution hooks), on `"_NOVA_DEV_"` when only a developer at a console does. See `documentation/archive/plans/observe-tier-plan.md`.
 
 Rollup with Babel for JSX transformation, `@rollup/plugin-replace` for dev/prod flags.

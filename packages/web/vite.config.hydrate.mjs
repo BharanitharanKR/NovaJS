@@ -3,7 +3,7 @@
 import { configDefaults, defineConfig } from "vitest/config";
 // Test JSX compiles with the native Rust compiler by default;
 // `JSX_COMPILER=babel` switches to the Babel transform for A/B.
-import solidPlugin from "@solidjs/vite-plugin";
+import novaPlugin from "@novajs/vite-plugin";
 
 const compiler = process.env.JSX_COMPILER === "babel" ? "babel" : "native";
 import { resolve } from "path";
@@ -21,11 +21,11 @@ const LOWERED_SKIP =
 const rootDir = resolve(__dirname);
 
 export default defineConfig({
-  // hot: false — solid-refresh wraps top-level components (e.g. the shared
+  // hot: false — nova-refresh wraps top-level components (e.g. the shared
   // parity-harness scenarios) in HMR wrappers that add owners and break
   // hydration id parity.
   plugins: [
-    solidPlugin({ compiler, hot: false, solid: { dev: true, hydratable: true, ...lowerShow } })
+    novaPlugin({ compiler, hot: false, nova: { dev: true, hydratable: true, ...lowerShow } })
   ],
   test: {
     environment: "jsdom",
@@ -45,25 +45,25 @@ export default defineConfig({
     conditions: ["development", "browser"],
     alias: {
       // Subpaths first: aliases match by prefix in order, so the bare
-      // "@solidjs/web" entry below would otherwise swallow them. Specs that
+      // "@novajs/web" entry below would otherwise swallow them. Specs that
       // pull in frames/src/client.ts (which imports the shared server-function
       // client) need these to resolve to source, like the entry itself.
-      "@solidjs/web/server-functions/client": resolve(rootDir, "server-functions/src/client.ts"),
+      "@novajs/web/server-functions/client": resolve(rootDir, "server-functions/src/client.ts"),
       // The frames client lazy-imports the codec through the packaged
       // specifiers (external in its dist build); route them to the runtime
       // source so specs get the same single instance as the client itself.
-      "@solidjs/web/serialization/decode": resolve(
+      "@novajs/web/serialization/decode": resolve(
         rootDir,
         "serialization/src/serializer-decode.ts"
       ),
-      "@solidjs/web/serialization": resolve(rootDir, "serialization/src/serializer.ts"),
+      "@novajs/web/serialization": resolve(rootDir, "serialization/src/serializer.ts"),
       // The frames client's tiers (lazy, through the packaged specifiers) —
       // to the source, for the same single-instance reason.
-      "@solidjs/web/frames/trace": resolve(rootDir, "frames/src/trace-tier.ts"),
-      "@solidjs/web/frames/regions": resolve(rootDir, "frames/src/regions-tier.ts"),
-      "@solidjs/web/frames/assets": resolve(rootDir, "frames/src/assets-tier.ts"),
-      "@solidjs/web/frames/wire": resolve(rootDir, "frames/src/wire-tier.ts"),
-      "@solidjs/web": resolve(rootDir, "src/index.ts")
+      "@novajs/web/frames/trace": resolve(rootDir, "frames/src/trace-tier.ts"),
+      "@novajs/web/frames/regions": resolve(rootDir, "frames/src/regions-tier.ts"),
+      "@novajs/web/frames/assets": resolve(rootDir, "frames/src/assets-tier.ts"),
+      "@novajs/web/frames/wire": resolve(rootDir, "frames/src/wire-tier.ts"),
+      "@novajs/web": resolve(rootDir, "src/index.ts")
     }
   }
 });

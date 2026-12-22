@@ -1,7 +1,7 @@
-import * as solid from 'solid-js';
-import { createContext } from 'solid-js/web';
+import * as nova from 'nova-js';
+import { createContext } from 'nova-js/web';
 
-export const A = solid.createContext(0);
+export const A = nova.createContext(0);
 export const B = createContext({ deep: [1, 2] });
 function shadow() {
   const createContext = () => 1;

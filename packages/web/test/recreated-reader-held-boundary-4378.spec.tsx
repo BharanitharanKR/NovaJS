@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 // #4378 (async-app generator, pair E8): a reader recreated in the flush that
@@ -7,7 +7,7 @@
 // that was not recreated does — not an empty hole. The signals-side pin is
 // `packages/signals/tests/recreated-reader-held-boundary-4378.test.ts`.
 import { describe, expect, test } from "vitest";
-import { createMemo, createSignal, Errored, flush, latest, Loading, Show } from "solid-js";
+import { createMemo, createSignal, Errored, flush, latest, Loading, Show } from "nova-js";
 import { render } from "../src/index.js";
 import { runScenario } from "./async-gen/run.js";
 import type { Scenario } from "./async-gen/scenario.js";

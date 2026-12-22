@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
-import { action, createMemo, createOptimisticStore, For, Loading } from "solid-js";
-import { render } from "@solidjs/web";
+import { action, createMemo, createOptimisticStore, For, Loading } from "nova-js";
+import { render } from "@novajs/web";
 import {
   formAction as routerAction,
   createRouter,
@@ -11,7 +11,7 @@ import {
 
 // A router action's default revalidation must commit together with the
 // caller's optimistic overlay release. Before #621 `handleResponse` ran after
-// the inner Solid action had settled, so the overlay released when that
+// the inner Nova action had settled, so the overlay released when that
 // action's transition committed while the refetch it started was still in
 // flight: the rows re-rendered against the stale query data in between (#619).
 //

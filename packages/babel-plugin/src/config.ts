@@ -54,7 +54,7 @@ export interface PluginConfig {
    * `dev`: unset, every kind is on in dev and off otherwise; `true`/`false`
    * sets every kind; an object picks, and each kind it leaves unspecified
    * follows `dev`. Primitive names (`createSignal(0, { name: "count" })`)
-   * are not a kind here — they come from `@solidjs/compiler`'s standalone
+   * are not a kind here — they come from `@novajs/compiler`'s standalone
    * `transformSourceNames` pass, which the build tool runs on every module
    * independently of the JSX compiler. */
   sourceNames?: boolean | SourceNamesConfig;
@@ -94,7 +94,7 @@ export interface PluginConfig {
 }
 
 const config: PluginConfig = {
-  moduleName: "@solidjs/web",
+  moduleName: "@novajs/web",
   syntax: "auto",
   generate: "dom",
   hydratable: false,
@@ -133,7 +133,7 @@ const config: PluginConfig = {
 /**
  * `sourceNames` resolved to its per-kind flags. Unset, every kind is `dev`;
  * a boolean sets every kind; in the object form each kind left unspecified
- * is `dev`. `@solidjs/compiler` resolves its option the same way.
+ * is `dev`. `@novajs/compiler` resolves its option the same way.
  */
 export function sourceNames(config: PluginConfig): Required<SourceNamesConfig> {
   const value = config.sourceNames ?? config.dev;

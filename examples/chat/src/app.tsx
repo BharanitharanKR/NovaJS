@@ -1,6 +1,6 @@
 // The app's frame. The router owns navigation; each route is a conversation.
-import { Errored, Loading } from "solid-js";
-import { dynamicComponent } from "@solidjs/web";
+import { Errored, Loading } from "nova-js";
+import { dynamicComponent } from "@novajs/web";
 import { getThreads, Router } from "~/router";
 import "./app.css";
 

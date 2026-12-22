@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 // #4767: a row mounts during an update that sends an async memo into flight.
@@ -23,7 +23,7 @@ import {
   flush,
   For,
   Loading
-} from "solid-js";
+} from "nova-js";
 import { render } from "../src/index.js";
 
 const tick = async () => {

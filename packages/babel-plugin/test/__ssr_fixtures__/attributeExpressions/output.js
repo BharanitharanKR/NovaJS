@@ -527,7 +527,7 @@ var _v$40 = () =>
 const template86 = _$ssr(_tmpl$14, _v$40);
 const style = {
   background: "red",
-  border: "solid black " + count() + "px"
+  border: "nova black " + count() + "px"
 };
 var _v$41 = () => _$ssrAttribute("aria-label", _$escape(count(), true)),
   _v$44 = () => _$escape(count());

@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  *
  * C3 — hydration-done counts every hold.
@@ -8,14 +8,14 @@
  * occurrence in adopted content has claimed, or the hold deferring it is
  * counted so that done waits for it."
  *
- * Mechanism meant to carry it: solid/src/client/hydration.ts
+ * Mechanism meant to carry it: nova/src/client/hydration.ts
  * `checkHydrationComplete` / `_pendingBoundaries` (what done waits on) vs
  * frames/src/frame-client.ts `#syncSlots`' deferrals — the #2968 record
  * defer (`#recordRefresh`), the `{$ref}` wait (`#refsUnresolved`) — none of
  * which registers with the counter.
  */
 import { afterEach, describe, expect, test, vi } from "vitest";
-import { hydrate } from "@solidjs/web";
+import { hydrate } from "@novajs/web";
 import {
   bootPage,
   fillHtml,
@@ -94,7 +94,7 @@ describe("C3 — hydration-done counts every hold", () => {
   // Arm (b): a container-trace arg present at adoption. The record and its
   // trace snapshot are in the page when the boundary adopts; the fill reads
   // `props.data.n` through the revived projection. Since the traces tier
-  // (plan step C3) the materializer loads LAZILY (`@solidjs/web/frames/
+  // (plan step C3) the materializer loads LAZILY (`@novajs/web/frames/
   // trace`, through `prepareTier("trace")`), so the adopt pass finds it
   // absent and HOLDS the occurrence — S1's `prepareArgs` hold, re-based onto
   // A2's registered held set: the hold is a pending boundary (3.1), so done

@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  *
  * Document-face fallback residue (chat example, 2026-08-10): a slot fill
@@ -17,8 +17,8 @@
  * no _hk) AND the settled stats side by side.
  */
 import { afterEach, describe, expect, test, vi } from "vitest";
-import { flush, Loading } from "solid-js";
-import { hydrate } from "@solidjs/web";
+import { flush, Loading } from "nova-js";
+import { hydrate } from "@novajs/web";
 import { installServerComponents, createFrameHost } from "../../frames/src/client.js";
 import { createJSONDataTable } from "../../serialization/src/serializer.js";
 
@@ -47,11 +47,11 @@ describe("adopted slot fill whose arg settled server-side before flush", () => {
     const FID = "residue/nested";
     const container = document.createElement("div");
     container.innerHTML =
-      `<solid-frame data-fid="${FID}" style="display:contents">` +
+      `<nova-frame data-fid="${FID}" style="display:contents">` +
       "<div><!--slot:status#0:start-->" +
       `<span _hk="sc-residue/nested-status#0-2000" class="done"><!--$-->92<!--/--> tokens</span>` +
       "<!--slot:status#0:end--></div>" +
-      "</solid-frame>";
+      "</nova-frame>";
     document.body.appendChild(container);
     (globalThis as any)._$HY = { events: [], completed: new WeakSet(), r: {}, fe() {} };
     vi.stubGlobal("fetch", () => {

@@ -4,8 +4,8 @@ import {
   createRoot,
   createSignal as createSignalBase,
   flush
-} from "solid-js";
-import { render } from "@solidjs/web";
+} from "nova-js";
+import { render } from "@novajs/web";
 import { createRouter, memoryHistory, useIsRouting, useNavigate } from "../src/index.js";
 import { routingState } from "../src/pending.js";
 import { createRouterContext } from "../src/routing.js";
@@ -401,7 +401,7 @@ describe("Router should", () => {
       }));
 
     test(`not treat a burst of calls in one tick as a redirect chain`, () => {
-      // A write is pending from the flush that carries it (solid's A28), not
+      // A write is pending from the flush that carries it (nova's A28), not
       // from the call: navigations issued in one synchronous burst supersede
       // each other as separate navigations — none is a redirect of the one
       // before, so the redirect guard has nothing to count.
@@ -466,7 +466,7 @@ describe("Router should", () => {
 
   describe("have member `isRouting` which should", () => {
     test("be true while the push's transition is held", async () => {
-      // A write is pending from the flush that carries it (solid's A28), so
+      // A write is pending from the flush that carries it (nova's A28), so
       // `isRouting()` reads true once that flush has run and the navigation
       // is held — here on a parked lazy route section — and false again once
       // the section lands and the location has changed.

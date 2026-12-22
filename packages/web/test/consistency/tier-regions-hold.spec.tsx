@@ -1,11 +1,11 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  *
  * The regions tier's timing pin (frames savings pass §1, row "regions"; §3
  * row C4). The race: a `slot:` record naming a `{$frame}` ref — or a
  * `data-fid` region element inside adopted content — before
- * `@solidjs/web/frames/regions` has loaded. Lost, the fill would receive
+ * `@novajs/web/frames/regions` has loaded. Lost, the fill would receive
  * the raw `{$frame}` ref (wrong content) and an occluded region could not
  * mount from the store. The bound: ANNOUNCE + HOLD / BUFFER.
  *
@@ -33,8 +33,8 @@
  * and drops it between tests (`tierLoads`, the runtime's test seam).
  */
 import { afterEach, describe, expect, test, vi } from "vitest";
-import { createRoot, Loading } from "solid-js";
-import { dynamic, hydrate } from "@solidjs/web";
+import { createRoot, Loading } from "nova-js";
+import { dynamic, hydrate } from "@novajs/web";
 import { installServerComponents } from "../../frames/src/client.js";
 import { tierLoads } from "../../frames/src/frame-client.js";
 import { createServerReference } from "../../server-functions/src/client.js";
@@ -69,7 +69,7 @@ const resident = () => !!(tierLoads as any).regions?.r;
 
 /** A used region's element as the document carries it inside a fill's output. */
 const regionHtml = (childId: string, inner: string) =>
-  `<solid-frame data-fid="${childId}" style="display:contents">${inner}</solid-frame>`;
+  `<nova-frame data-fid="${childId}" style="display:contents">${inner}</nova-frame>`;
 /** The server render of `p => <li>{p.body}</li>` with `body` a used region. */
 const regionFillHtml = (fid: string, occurrence: string, childId: string, inner: string) =>
   `<li _hk="${fillKey(fid, occurrence)}">${regionHtml(childId, inner)}</li>`;
@@ -102,7 +102,7 @@ describe("the regions tier — document face", () => {
     expect(gate.loader).not.toHaveBeenCalled();
     const Comp = (globalThis as any)._$SC.r(fid);
     const li = page.container.querySelector("li")!;
-    const regionEl = page.container.querySelector(`solid-frame[data-fid="${childId}"]`)!;
+    const regionEl = page.container.querySelector(`nova-frame[data-fid="${childId}"]`)!;
     const em = page.container.querySelector("em")!;
     const mounted: string[] = [];
     const bodies: unknown[] = [];
@@ -134,7 +134,7 @@ describe("the regions tier — document face", () => {
     expect(resident()).toBe(false);
     expect(mounted).toEqual([]);
     expect(page.container.querySelector("li")).toBe(li);
-    expect(page.container.querySelector(`solid-frame[data-fid="${childId}"]`)).toBe(regionEl);
+    expect(page.container.querySelector(`nova-frame[data-fid="${childId}"]`)).toBe(regionEl);
     expect(page.container.querySelector("em")).toBe(em);
     expect(em.textContent).toBe("server body");
     expect(hydrationInProgress()).toBe(true);
@@ -152,7 +152,7 @@ describe("the regions tier — document face", () => {
     expect(mounted).toEqual(["first"]);
     expect(bodies).toEqual([regionEl]);
     expect(page.container.querySelector("li")).toBe(li);
-    expect(page.container.querySelector(`solid-frame[data-fid="${childId}"]`)).toBe(regionEl);
+    expect(page.container.querySelector(`nova-frame[data-fid="${childId}"]`)).toBe(regionEl);
     expect(em.textContent).toBe("server body");
     // Hydration-done came after the mount, not before; nothing warned, no
     // `TypeError` from a `{$frame}` handed to the fill raw.
@@ -168,7 +168,7 @@ describe("the regions tier — document face", () => {
       encodeFrameChunk({ type: "html", id: childId, version: 1, html: "<em>streamed body</em>" })
     );
     await quiesce();
-    expect(page.container.querySelector(`solid-frame[data-fid="${childId}"]`)).toBe(regionEl);
+    expect(page.container.querySelector(`nova-frame[data-fid="${childId}"]`)).toBe(regionEl);
     expect(regionEl.textContent).toBe("streamed body");
     expect(page.errors).toEqual([]);
   });
@@ -355,7 +355,7 @@ describe("the regions tier — stream face, a mounted occurrence", () => {
     expect(gate.loader).toHaveBeenCalledTimes(1);
     expect(resident()).toBe(false);
     expect(div.querySelector(".wrap b")!.textContent).toBe("plain");
-    expect(div.querySelector(".wrap solid-frame")).toBeNull();
+    expect(div.querySelector(".wrap nova-frame")).toBeNull();
     expect(labels).toEqual(["plain"]);
 
     // The install: the pending record applies into the LIVE binding (no
@@ -365,7 +365,7 @@ describe("the regions tier — stream face, a mounted occurrence", () => {
     expect(resident()).toBe(true);
     expect(labels).toEqual(["plain"]);
     expect(div.querySelector(".wrap b")!.textContent).toBe("with region");
-    const region = div.querySelector(".wrap solid-frame")!;
+    const region = div.querySelector(".wrap nova-frame")!;
     expect(region).not.toBeNull();
     expect(region.getAttribute("data-fid")).toBe(childId);
     expect(region.textContent).toBe("region body");

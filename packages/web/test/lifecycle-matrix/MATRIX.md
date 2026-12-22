@@ -46,7 +46,7 @@ is mount-kind-independent; enumerated once where it is richest) · **existing**
 | direct-insert position (JSX children); prop w/o server position never invoked; record w/o client fill stays empty | `call-driven-slots` › `call-driven/slot/direct-insert` | pass |
 | render-prop call, static scalar args (invoked once) | `call-driven-slots` › `call-driven/slot/static-scalar-args` | pass |
 | args changed across responses — live-props path (no re-call; state, node identity, effects) | `call-driven-slots` › `call-driven/slot/args-change-live-props` | pass |
-| args changed across responses — re-call path | `call-driven-slots` › `raw-frame/re-call-path` | pass — via a raw `createFrameElement`; unreachable through `dynamic()`: solid-web's `slotsFor` registers `ctx.onUpdate` for every invoked occurrence, so the frame never re-calls there |
+| args changed across responses — re-call path | `call-driven-slots` › `raw-frame/re-call-path` | pass — via a raw `createFrameElement`; unreachable through `dynamic()`: nova-web's `slotsFor` registers `ctx.onUpdate` for every invoked occurrence, so the frame never re-calls there |
 | `$key`ed occurrences across reorders (state follows key) | `call-driven-slots` › `call-driven/slot/keyed-reorder` | pass — live range relocates with its interior and signal state |
 | occurrence removed in a later response — DOM unmount | `call-driven-slots` › `call-driven/slot/occurrence-removed` (state reset half) | pass |
 | occurrence removed — fill's `onCleanup` runs at unmount | `call-driven-slots` › `call-driven/slot/occurrence-removed` (cleanup half) | pass — closed gap: a stream-mounted fill renders under a per-occurrence owner disposed at unmount (see closed-gap notes below) |
@@ -63,7 +63,7 @@ is mount-kind-independent; enumerated once where it is richest) · **existing**
 | `{$ref}` object args resolve via the streamed data table (rich values incl. Date) | `call-driven-args` › `call-driven/args/data-refs` | pass |
 | `{$ref}` re-sent, decodes EQUAL → adopted silently (no re-call, no props churn) | `call-driven-args` › `call-driven/args/data-refs` (same value) | pass |
 | `{$ref}` re-sent, decodes DIFFERENT → live-props update | `call-driven-args` › `call-driven/args/data-refs` (different value) | pass |
-| `{$frame}` region: streams into the wrapper; interior survives root morphs; REBINDS on wire-name change (new stream reaches the same element) | `call-driven-args` › `call-driven/args/regions` | pass — with the frames client's REGIONS TIER resident (`@solidjs/web/frames/regions`, frames savings pass §3 row C4; warmed by `prepareTier("regions")` as the production host has it after the first record naming a region). The tier's load — the adopt-time hold under frames-rulings 3.1, the stream record pending until the install, the occluded `sc:region:` html seeding the bound frame — is pinned in `test/consistency/tier-regions-hold.spec.tsx` |
+| `{$frame}` region: streams into the wrapper; interior survives root morphs; REBINDS on wire-name change (new stream reaches the same element) | `call-driven-args` › `call-driven/args/regions` | pass — with the frames client's REGIONS TIER resident (`@novajs/web/frames/regions`, frames savings pass §3 row C4; warmed by `prepareTier("regions")` as the production host has it after the first record naming a region). The tier's load — the adopt-time hold under frames-rulings 3.1, the stream record pending until the install, the occluded `sc:region:` html seeding the bound frame — is pinned in `test/consistency/tier-regions-hold.spec.tsx` |
 | promise arg: read suspends on the fill's own `<Loading>`, settles on the patch record | `call-driven-args` › `call-driven/args/async-values` (promise) | pass |
 | async-iterable arg: read updates per yield; last value holds between yields | `call-driven-args` › `call-driven/args/async-values` (iterable) | pass |
 | async-occluded region records at adoption | — | existing — `frames-occlusion-client.spec.tsx` (sync + promise-valued `sc:region:` records) |
@@ -79,10 +79,10 @@ classification must never probe a pending container's properties (they
 throw not-ready) — containers test FIRST, by WeakSet, on both faces. The
 producer and server faces are pinned in `test/server/container-traces.spec.tsx`,
 the client faces in `container-args.spec.tsx`, and the materializer's unit semantics
-in solid `test/container-trace.spec.ts`. The materializer is the store engine's one
+in nova `test/container-trace.spec.ts`. The materializer is the store engine's one
 edge into a server-component page, so the frames client carries the whole client half
-as its TRACES TIER (`@solidjs/web/frames/trace` — solid's materializer through its own
-`solid-js/internal/container-trace` entry, plus the plugin's revive walk), loaded
+as its TRACES TIER (`@novajs/web/frames/trace` — nova's materializer through its own
+`nova-js/internal/container-trace` entry, plus the plugin's revive walk), loaded
 through the tier mechanism (`prepareTier("trace")`): announced by the server where it
 serializes a trace, held on by the adopt-time sync otherwise (frames savings pass §3
 row C3). Those load paths are pinned in `test/frames-container-lazy-*.spec.tsx`,
@@ -101,7 +101,7 @@ tier resident.
 | one container, many references: every `{$ref}` to the same trace resolves to the SAME live store instance | `container-args` › `call-driven/args/containers` (two arg positions) | pass |
 | re-sent record with a container arg: same materialized instance adopts silently; a re-serialized trace is a CHANGE (live-props push, identity compare only) | `frames/src/frame-client.ts` host `isContainer` hook (see `#refArgsUnchanged`) | shared — the compare path is the data-refs machinery with the container guard ahead of the async probe |
 | t=0 adoption: a record's `{ $tr, $ta }` marker literal revives at arg-read into a live store; nested references (any depth) share it; later yields keep updating the adopted occurrence | `container-args` › `t=0/adopted-container-args` | pass |
-| array-rooted trace seeds an array; snapshot replaces the seed wholesale | — | existing — solid `test/container-trace.spec.ts` (materializer unit semantics) |
+| array-rooted trace seeds an array; snapshot replaces the seed wholesale | — | existing — nova `test/container-trace.spec.ts` (materializer unit semantics) |
 | pending containers never suspend the STREAM (classification is property-read safe; the trace ships, the markup flushes) | — | existing — `test/server/container-traces.spec.tsx` + `container-args.spec.tsx` |
 
 ## Client state survival / reset
@@ -207,7 +207,7 @@ live here.
 - **Same-version second response through the real transport**: the client
   stamps versions (one bump per response), so equal-version writes can only
   be produced host-side; pinned at that level.
-- **Re-call path through `dynamic()`**: solid-web registers live props for
+- **Re-call path through `dynamic()`**: nova-web registers live props for
   every invoked occurrence, making the frame's re-call branch unreachable
   from the public surface; pinned with a consumer-constructed raw frame.
 

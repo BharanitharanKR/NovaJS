@@ -109,7 +109,7 @@ it("should not track external reads inside untrack", () => {
   });
 });
 
-it("should work with mixed Solid and external dependencies", () => {
+it("should work with mixed Nova and external dependencies", () => {
   setupExternalSource();
 
   const e = new ExternalSource(1);
@@ -157,7 +157,7 @@ it("should trigger effect on external source change", () => {
   // Test the pattern through the memo instead.
 });
 
-it("should trigger effect with external + Solid deps", () => {
+it("should trigger effect with external + Nova deps", () => {
   setupExternalSource();
 
   const values: number[] = [];
@@ -259,7 +259,7 @@ it("should re-track external dependencies on recompute", () => {
 });
 
 it("should not affect computeds when not enabled", () => {
-  // No enableExternalSource — normal Solid behavior
+  // No enableExternalSource — normal Nova behavior
   const [$x, setX] = createSignal(1);
   const $memo = createMemo(() => $x() * 3);
 

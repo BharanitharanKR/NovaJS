@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  *
  * An optimistic guess that puts a different row object at an index, where
@@ -12,7 +12,7 @@
  *   C. a fresh keyless row with the same contents returned from the setter
  */
 import { describe, expect, test } from "vitest";
-import { action, createOptimisticStore, flush, For } from "solid-js";
+import { action, createOptimisticStore, flush, For } from "nova-js";
 import { render } from "../src/index.js";
 
 type Row = { id?: number; n: number };

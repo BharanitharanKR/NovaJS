@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  *
  * Server half of the #4242 remainder (see test/harness/async-memo-element-
  * 4242.tsx): an async memo that resolves to rendered output is refused with
@@ -16,8 +16,8 @@
  * finding and the detection's edges (what is refused, what is data).
  */
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
-import { createMemo, Errored, Loading, NoHydration, OBSERVE, type DiagnosticEvent } from "solid-js";
-import { renderToStream } from "@solidjs/web";
+import { createMemo, Errored, Loading, NoHydration, OBSERVE, type DiagnosticEvent } from "nova-js";
+import { renderToStream } from "@novajs/web";
 import {
   codeOf,
   control,

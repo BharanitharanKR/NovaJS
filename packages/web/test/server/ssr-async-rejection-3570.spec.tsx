@@ -1,11 +1,11 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  *
  * solidjs/solid#3570 — `renderToString` with an async source that rejects
  * AFTER the synchronous render returned.
  *
  * Every server async flight settles an internal deferred
- * (`createDeferredPromise` in solid-js's server signals). Under
+ * (`createDeferredPromise` in nova-js's server signals). Under
  * `renderToStream` that deferred is serialized into the stream (and guarded
  * there); under `renderToString` there is no serialization channel
  * (`ctx.async` is unset) and no reader ever awaits the `NotReadyError`'s
@@ -26,8 +26,8 @@
  * fails THIS test, red on `next` before the fix.
  */
 import { describe, expect, test } from "vitest";
-import { renderToString, renderToStream, Loading, Errored } from "@solidjs/web";
-import { NoHydration, createMemo, createProjection, createStore } from "solid-js";
+import { renderToString, renderToStream, Loading, Errored } from "@novajs/web";
+import { NoHydration, createMemo, createProjection, createStore } from "nova-js";
 
 function delay(ms: number) {
   return new Promise(r => setTimeout(r, ms));

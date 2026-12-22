@@ -5,7 +5,7 @@ import {
   handleServerFunctionRequest,
   registerServerReference,
   setServerFunctionsDev
-} from "@solidjs/web/server-functions/server";
+} from "@novajs/web/server-functions/server";
 
 const provideEvent = <T,>(_event: unknown, run: () => T): T => run();
 

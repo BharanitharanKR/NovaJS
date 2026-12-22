@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 // #3852: a watched slot arg re-ships the occurrence's record on every server
@@ -8,9 +8,9 @@
 // does not judge that memo; a user memo churning flights inside the fill
 // still warns.
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
-import { createMemo, createRoot, flush, Loading, OBSERVE } from "solid-js";
-import type { DiagnosticEvent } from "solid-js";
-import { attribution } from "solid-js/attribution";
+import { createMemo, createRoot, flush, Loading, OBSERVE } from "nova-js";
+import type { DiagnosticEvent } from "nova-js";
+import { attribution } from "nova-js/attribution";
 import { dynamic } from "../src/index.js";
 import { installServerComponents, createFrameHost } from "../frames/src/client.js";
 import { createJSONDataTable, createJSONSerializer } from "../serialization/src/serializer.js";

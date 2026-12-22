@@ -1,7 +1,7 @@
 /*@refresh skip*/
 
-import type {Component} from "solid-js";
-import type {JSX} from "@solidjs/web";
+import type {Component} from "nova-js";
+import type {JSX} from "@novajs/web";
 import {
   createMemo,
   createRoot,
@@ -10,8 +10,8 @@ import {
   runWithOwner,
   untrack,
   Show
-} from "solid-js";
-import {getRequestEvent, isServer, type RequestEvent} from "@solidjs/web";
+} from "nova-js";
+import {getRequestEvent, isServer, type RequestEvent} from "@novajs/web";
 import {
     createRouteContext,
     getIntent,
@@ -110,7 +110,7 @@ export function Routes(props: { routerState: RouterContext; branches: () => Bran
   // its counter, so the ids don't depend on whether the memo first parked on
   // a lazy subtree (the server's render can park where the client's doesn't).
   // `createRoot` hands back the same kind of owner `createOwner` would, minus
-  // the bound `dispose` the public `createOwner` pays for (solid#4444): this
+  // the bound `dispose` the public `createOwner` pays for (nova#4444): this
   // owner is only ever disposed with the component.
   const owner = createRoot(() => getOwner()!);
 

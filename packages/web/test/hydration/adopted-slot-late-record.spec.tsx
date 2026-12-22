@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  *
  * solidjs/solid#2968: an invoked occurrence's args record rides the document
@@ -21,8 +21,8 @@
  * server-rendered DOM stays in place across the wait, so it is invisible.
  */
 import { afterEach, describe, expect, test, vi } from "vitest";
-import { flush } from "solid-js";
-import { hydrate } from "@solidjs/web";
+import { flush } from "nova-js";
+import { hydrate } from "@novajs/web";
 import { installServerComponents, createFrameHost } from "../../frames/src/client.js";
 import { createJSONDataTable } from "../../serialization/src/serializer.js";
 
@@ -56,11 +56,11 @@ describe("adopted invoked slot whose record script runs after adoption", () => {
     vi.spyOn(document, "readyState", "get").mockReturnValue("loading");
     const container = document.createElement("div");
     container.innerHTML =
-      `<solid-frame data-fid="${FID}" style="display:contents">` +
+      `<nova-frame data-fid="${FID}" style="display:contents">` +
       "<section><h1>About</h1>" +
       "<!--slot:button#0:start--><button>Click me 10</button><!--slot:button#0:end-->" +
       "</section>" +
-      "</solid-frame>";
+      "</nova-frame>";
     document.body.appendChild(container);
     (globalThis as any)._$HY = { events: [], completed: new WeakSet(), r: {}, fe() {} };
     // The record, DECLARED at the marker by the shell's data script: a

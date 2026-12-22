@@ -1,10 +1,10 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 import { expect, it } from "vitest";
-import { createEffect, createMemo, createSignal, flush, Loading, Show } from "solid-js";
-import { render } from "@solidjs/web";
+import { createEffect, createMemo, createSignal, flush, Loading, Show } from "nova-js";
+import { render } from "@novajs/web";
 
 // #4556: a held mount lands at its commit as if it had mounted then (D-13,
 // D-3). A deferred effect skips its first run (#4543), but its first value is

@@ -1,8 +1,8 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  */
 import { describe, expect, test } from "vitest";
-import { renderToString, ssrElement, useHead } from "@solidjs/web";
+import { renderToString, ssrElement, useHead } from "@novajs/web";
 
 const noKeys = (html: string) => html.replace(/ _hk=[\w-]+/g, "");
 

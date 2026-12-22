@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 import { test, expect } from "vitest";
@@ -12,8 +12,8 @@ import {
   createSignal,
   flush,
   refresh
-} from "solid-js";
-import { render } from "@solidjs/web";
+} from "nova-js";
+import { render } from "@novajs/web";
 
 type Card = { id: number; title: string; total: number };
 type Item = { id: number; text: string };

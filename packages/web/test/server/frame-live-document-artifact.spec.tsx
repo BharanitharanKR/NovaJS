@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  */
 // The document face of a live server component (Stage 8 B3) — server half.
 // `dynamic(() => room("a"))` over the in-process answer: a promise of the
@@ -19,7 +19,7 @@ import {
 } from "../harness/frame-live-document.jsx";
 import { recordStream, writeArtifact } from "./artifact-recorder.js";
 
-const LIVE_SOURCE = Symbol.for("solid.LiveSource");
+const LIVE_SOURCE = Symbol.for("nova.LiveSource");
 
 const collectChunks = (code: () => any) =>
   recordStream(code, { plugins: [ServerComponentPlugin] } as any);

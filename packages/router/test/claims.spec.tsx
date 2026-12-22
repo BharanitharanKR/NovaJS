@@ -1,10 +1,10 @@
 /**
- * Compiler-claimed anchors: plain `<a>` elements compiled by Solid get
+ * Compiler-claimed anchors: plain `<a>` elements compiled by Nova get
  * `aria-current` / `data-active` / `data-pending` from the router with no
  * wrapper component. These specs compile real JSX, so they exercise the full
  * chain — compiler claim emission → runtime claim hook → router consumer.
  */
-import { claimElementTree, render } from "@solidjs/web";
+import { claimElementTree, render } from "@novajs/web";
 import {
   createRoot,
   createSignal,
@@ -13,7 +13,7 @@ import {
   getOwner,
   Loading,
   Show
-} from "solid-js";
+} from "nova-js";
 import { vi } from "vitest";
 import { setupLinkClaims } from "../src/claims.js";
 import { createRouter, memoryHistory, pendingLinks } from "../src/index.js";

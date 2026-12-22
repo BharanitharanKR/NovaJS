@@ -6,8 +6,8 @@
  * label (`_name`) and source location (`_loc`).
  */
 import { describe, expect, test } from "vitest";
-import { createRoot, createSignal, getOwner, flush, OBSERVE } from "solid-js";
-import { dynamic, effect, insert, spread } from "@solidjs/web";
+import { createRoot, createSignal, getOwner, flush, OBSERVE } from "nova-js";
+import { dynamic, effect, insert, spread } from "@novajs/web";
 
 function ownerName(): string | undefined {
   return (getOwner() as { _name?: string } | null)?._name;

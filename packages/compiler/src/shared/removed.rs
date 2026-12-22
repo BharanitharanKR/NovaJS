@@ -19,18 +19,18 @@ use crate::error::{Error, Result};
 pub(crate) fn removed_attribute_message(tag_name: &str, key: &str) -> Option<String> {
     if key == "classList" {
         return Some(format!(
-            "`classList` on <{tag_name}> was removed in Solid 2.0. \
+            "`classList` on <{tag_name}> was removed in Nova 2.0. \
              Use `class` with an object or array instead: `class={{{{ active: isActive() }}}}` \
              or `class={{[\"base\", {{ active: isActive() }}]}}`."
         ));
     }
     let (namespace, name) = key.split_once(':')?;
     let removed = format!(
-        "`{key}` on <{tag_name}> uses the `{namespace}:` namespace, which was removed in Solid 2.0."
+        "`{key}` on <{tag_name}> uses the `{namespace}:` namespace, which was removed in Nova 2.0."
     );
     match namespace {
         "on" | "oncapture" => Some(format!(
-            "{removed} Use a camelCase handler such as `onClick={{handler}}` for Solid events, \
+            "{removed} Use a camelCase handler such as `onClick={{handler}}` for Nova events, \
              or a `ref` callback that calls `addEventListener` for listener options or custom event names."
         )),
         "attr" => Some(format!(
@@ -86,7 +86,7 @@ mod tests {
         assert_eq!(
             removed_attribute_message("div", "classList").as_deref(),
             Some(
-                "`classList` on <div> was removed in Solid 2.0. Use `class` with an object or \
+                "`classList` on <div> was removed in Nova 2.0. Use `class` with an object or \
                  array instead: `class={{ active: isActive() }}` or \
                  `class={[\"base\", { active: isActive() }]}`."
             )
@@ -94,8 +94,8 @@ mod tests {
         assert_eq!(
             removed_attribute_message("button", "on:click").as_deref(),
             Some(
-                "`on:click` on <button> uses the `on:` namespace, which was removed in Solid 2.0. \
-                 Use a camelCase handler such as `onClick={handler}` for Solid events, or a `ref` \
+                "`on:click` on <button> uses the `on:` namespace, which was removed in Nova 2.0. \
+                 Use a camelCase handler such as `onClick={handler}` for Nova events, or a `ref` \
                  callback that calls `addEventListener` for listener options or custom event names."
             )
         );
@@ -107,7 +107,7 @@ mod tests {
         assert_eq!(
             removed_attribute_message("div", "attr:foo").as_deref(),
             Some(
-                "`attr:foo` on <div> uses the `attr:` namespace, which was removed in Solid 2.0. \
+                "`attr:foo` on <div> uses the `attr:` namespace, which was removed in Nova 2.0. \
                  Attributes are the default in 2.0: write `foo={value}` (or `prop:foo` to set a \
                  DOM property)."
             )
@@ -115,7 +115,7 @@ mod tests {
         assert_eq!(
             removed_attribute_message("div", "bool:hidden").as_deref(),
             Some(
-                "`bool:hidden` on <div> uses the `bool:` namespace, which was removed in Solid \
+                "`bool:hidden` on <div> uses the `bool:` namespace, which was removed in Nova \
                  2.0. Boolean values add or remove the attribute in 2.0: write \
                  `hidden={condition}`."
             )
@@ -123,7 +123,7 @@ mod tests {
         assert_eq!(
             removed_attribute_message("div", "use:tip").as_deref(),
             Some(
-                "`use:tip` on <div> uses the `use:` namespace, which was removed in Solid 2.0. \
+                "`use:tip` on <div> uses the `use:` namespace, which was removed in Nova 2.0. \
                  Use a `ref` directive factory instead: `ref={tip(options)}`, or `ref={tip}` \
                  without options; arrays compose (`ref={[a, b]}`)."
             )

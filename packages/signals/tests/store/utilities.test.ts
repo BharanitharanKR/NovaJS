@@ -51,7 +51,7 @@ const Comp2 = (props: { greeting: string; name: string; optional?: string }) => 
   type B = { id: number };
   type QueryResult = Store<A | B>;
 
-  const [state] = createStore<A | B>({ name: "solid" });
+  const [state] = createStore<A | B>({ name: "nova" });
   const result = deep(state as QueryResult);
 
   const sameType: QueryResult = result;
@@ -240,7 +240,7 @@ describe("merge", () => {
   it("writes to a merged object are no-ops; a copy is a plain object (#3384)", () => {
     // The result is a view over its sources, never a copy: assigning onto it
     // changes nothing (a consumer that needs its own object copies it first,
-    // and the copy carries no $SOURCES). @solidjs/html builds its own objects
+    // and the copy carries no $SOURCES). @novajs/html builds its own objects
     // and merges once for exactly this reason.
     const props = merge({ type: "button", label: "a" }, { disabled: false }) as Record<
       string,
@@ -917,7 +917,7 @@ describe("view descriptors", () => {
   test("classifying a $PROXY-marked source is one `$RECORD` read: a view flattens, a store or a proxy that does not know the key is a leaf", () => {
     // Our views answer `$RECORD` with their record; a store answers it
     // `undefined` on its fast path (silent above). A proxy that carries the
-    // brand but predates the key (solid-js's server memo source, a frames
+    // brand but predates the key (nova-js's server memo source, a frames
     // slot) forwards it to a target without it: still a leaf, one read.
     const log: string[] = [];
     const data = { a: 1 };

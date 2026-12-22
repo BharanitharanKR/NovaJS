@@ -1,6 +1,6 @@
 // The `"use server"` directive compiler. This wraps the native
-// `transformDirectives` pass from @solidjs/compiler (Rust/Oxc); the
-// original Babel implementation (hoisted from solid-start) lived in this
+// `transformDirectives` pass from @novajs/compiler (Rust/Oxc); the
+// original Babel implementation (hoisted from nova-start) lived in this
 // directory through vite-plugin-solid@c052963e and remains the frozen
 // reference for the native pass's fixture suite.
 
@@ -36,10 +36,10 @@ export interface CompileResult {
   valid: boolean;
   code: string;
   map: string | null;
-  functions: import('@solidjs/compiler').ServerFunctionMeta[];
+  functions: import('@novajs/compiler').ServerFunctionMeta[];
 }
 
-type NativeCompiler = typeof import('@solidjs/compiler');
+type NativeCompiler = typeof import('@novajs/compiler');
 let compilerPromise: Promise<NativeCompiler> | undefined;
 
 // Loaded lazily so importing the plugin never pays for the native binding —
@@ -47,14 +47,14 @@ let compilerPromise: Promise<NativeCompiler> | undefined;
 // compiler's opt-in loader in index.ts).
 async function loadCompiler(): Promise<NativeCompiler> {
   try {
-    return await (compilerPromise ??= import('@solidjs/compiler'));
+    return await (compilerPromise ??= import('@novajs/compiler'));
   } catch (error) {
     compilerPromise = undefined;
     const reason = error instanceof Error ? `\n\nCause: ${error.message}` : '';
     throw new Error(
-      '@solidjs/vite-plugin: failed to load @solidjs/compiler (the "use server" ' +
+      '@novajs/vite-plugin: failed to load @novajs/compiler (the "use server" ' +
         'transform). Your platform should get a prebuilt native binary or the ' +
-        '@solidjs/compiler-wasm32-wasi fallback — check that optional ' +
+        '@novajs/compiler-wasm32-wasi fallback — check that optional ' +
         'dependencies were installed.' +
         reason,
     );

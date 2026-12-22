@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  *
  * #3041 follow-up: with a real macrotask gap after a landing (human click
@@ -12,7 +12,7 @@
  * letting a dirty node's stale _value swallow an optimistic write.
  */
 import { expect, test } from "vitest";
-import { createMemo, createSignal, isPending, latest, Loading, flush } from "solid-js";
+import { createMemo, createSignal, isPending, latest, Loading, flush } from "nova-js";
 import { render } from "../src/index.js";
 
 function deferred<T>() {

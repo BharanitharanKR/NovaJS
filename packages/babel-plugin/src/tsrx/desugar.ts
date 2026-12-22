@@ -1,8 +1,8 @@
 /**
- * TSRX → Solid JSX desugaring.
+ * TSRX → Nova JSX desugaring.
  *
  * Walks the ESTree AST produced by `@tsrx/core` and lowers every TSRX
- * construct to Solid 2.0 builtIn component JSX, in place. The result is a plain ESTree TSX program that
+ * construct to Nova 2.0 builtIn component JSX, in place. The result is a plain ESTree TSX program that
  * `estree-to-babel` converts for the existing JSX pipeline. BuiltIns are
  * referenced as bare identifiers (`Show`, `For`, …) so the plugin's normal
  * `builtIns` auto-import machinery resolves them against `moduleName`.
@@ -98,15 +98,15 @@ function fail(message: string, node: EsNode | null | undefined): never {
   throw new SyntaxError(start ? `${message} (${start.line}:${start.column})` : message);
 }
 
-/** Diagnostic for a destructured `@for` item where Solid passes an accessor.
+/** Diagnostic for a destructured `@for` item where Nova passes an accessor.
  * Shared text with the Oxc frontend (`tsrx/semantic.rs`). */
 export const FOR_ACCESSOR_DESTRUCTURING_MESSAGE =
-  "A destructured `@for` item binding is not supported together with `index` or `key`: Solid passes the item as an accessor. Bind a name and read it as a call (`item().name`)";
+  "A destructured `@for` item binding is not supported together with `index` or `key`: Nova passes the item as an accessor. Bind a name and read it as a call (`item().name`)";
 
 /** Diagnostic for a destructured `@catch` error binding. Shared text with the
  * Oxc frontend (`tsrx/semantic.rs`). */
 export const CATCH_ACCESSOR_DESTRUCTURING_MESSAGE =
-  "A destructured `@catch` error binding is not supported: Solid passes the error as an accessor. Bind a name and read it as a call (`err().message`)";
+  "A destructured `@catch` error binding is not supported: Nova passes the error as an accessor. Bind a name and read it as a call (`err().message`)";
 
 // ---------------------------------------------------------------------------
 // ESTree builders (converted to Babel shapes later by estree-to-babel)
@@ -568,7 +568,7 @@ function forToJsx(node: EsNode): EsNode {
     );
   }
   if (node.await) {
-    fail("`for await` is not supported inside Solid TSRX templates", node);
+    fail("`for await` is not supported inside Nova TSRX templates", node);
   }
 
   const left = node.left as EsNode;

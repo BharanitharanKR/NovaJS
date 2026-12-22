@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 // The async-app generator's E9 pair (`latest(x)` read at the leaf vs through
@@ -26,7 +26,7 @@ import {
   flush,
   isPending,
   latest
-} from "solid-js";
+} from "nova-js";
 import { render } from "../src/index.js";
 
 const tick = async () => {

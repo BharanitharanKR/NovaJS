@@ -1,9 +1,9 @@
-//! TSRX → Solid JSX desugaring, as authored-text projection.
+//! TSRX → Nova JSX desugaring, as authored-text projection.
 //!
-//! Mirrors `@solidjs/babel-plugin`'s `src/tsrx/desugar.ts` (the frozen
+//! Mirrors `@novajs/babel-plugin`'s `src/tsrx/desugar.ts` (the frozen
 //! contract) construct-for-construct, but in the text domain: typed nodes from
-//! [`super::semantic`] identify Solid semantics and each construct extent is
-//! replaced with the desugared Solid-JSX source form. Authored bytes outside
+//! [`super::semantic`] identify Nova semantics and each construct extent is
+//! replaced with the desugared Nova-JSX source form. Authored bytes outside
 //! constructs are copied verbatim. The projected text reparses with the
 //! crate's own oxc and produces the same AST the Babel frontend hands its
 //! pipeline — generated parentheses are trivia (`preserve_parens: false`)
@@ -83,7 +83,7 @@ fn is_function(ty: &str) -> bool {
 pub fn project(
     source: &str,
     filename: &str,
-    semantic: &semantic::SolidTsrxModule<'_>,
+    semantic: &semantic::NovaTsrxModule<'_>,
     source_maps: bool,
 ) -> Result<Projection> {
     let styles = style_projection::plan(source, filename, semantic)?;
@@ -92,7 +92,7 @@ pub fn project(
 
 pub fn project_with_styles(
     source: &str,
-    semantic: &semantic::SolidTsrxModule<'_>,
+    semantic: &semantic::NovaTsrxModule<'_>,
     styles: StyleProjection<'_>,
     source_maps: bool,
 ) -> Result<Projection> {
@@ -150,7 +150,7 @@ fn collect_specials<'t>(
     node: Node<'t>,
     position: Position,
     styles: &StyleProjection<'t>,
-    semantic: &semantic::SolidTsrxModule<'t>,
+    semantic: &semantic::NovaTsrxModule<'t>,
     out: &mut Vec<Special<'t>>,
 ) {
     let ty = node.ty();
@@ -187,7 +187,7 @@ fn collect_specials<'t>(
 fn collect_children<'t>(
     node: Node<'t>,
     styles: &StyleProjection<'t>,
-    semantic: &semantic::SolidTsrxModule<'t>,
+    semantic: &semantic::NovaTsrxModule<'t>,
     out: &mut Vec<Special<'t>>,
 ) {
     let ty = node.ty();
@@ -231,7 +231,7 @@ fn collect_children<'t>(
 struct Renderer<'s, 'm, 't> {
     source: &'s str,
     out: String,
-    semantic: &'m semantic::SolidTsrxModule<'t>,
+    semantic: &'m semantic::NovaTsrxModule<'t>,
     styles: StyleProjection<'t>,
     source_map: ProjectionMap,
 }

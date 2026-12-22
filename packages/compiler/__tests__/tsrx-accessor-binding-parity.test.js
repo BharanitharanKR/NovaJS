@@ -1,7 +1,7 @@
 const { compileBabel, compileOxc, normalize } = require("./parity/harness");
 
 const options = {
-  moduleName: "@solidjs/web",
+  moduleName: "@novajs/web",
   builtIns: ["For", "Show", "Switch", "Match", "Errored", "Loading", "Dynamic"],
   generate: "dom",
   wrapConditionals: true,
@@ -26,7 +26,7 @@ function thrownMessage(compile) {
 }
 
 // #3474: `@for … index/key` items and `@catch` errors pass through to `For` /
-// `Errored` as the accessors Solid hands out. Neither frontend rewrites reads,
+// `Errored` as the accessors Nova hands out. Neither frontend rewrites reads,
 // so what the author writes is what runs — and both frontends agree byte for
 // byte, including on the diagnostic for a destructured accessor.
 describe("native TSRX accessor binding parity", () => {

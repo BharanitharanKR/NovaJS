@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  *
  * #3662 — a card disappears from a filtered keyed <For> when two optimistic
@@ -31,7 +31,7 @@ import {
   Match,
   Show,
   Switch
-} from "solid-js";
+} from "nova-js";
 import { render } from "../src/index.js";
 
 interface Card {

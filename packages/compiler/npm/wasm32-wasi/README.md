@@ -1,3 +1,3 @@
-# `@solidjs/compiler-wasm32-wasi`
+# `@novajs/compiler-wasm32-wasi`
 
-This is the **wasm32-wasip1-threads** binary for `@solidjs/compiler`
+This is the **wasm32-wasip1-threads** binary for `@novajs/compiler`

@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  *
  * #3948 as it ships: the narrowed accessor is read from a text binding, not
@@ -7,7 +7,7 @@
  * flush that selects the branch, before the condition memo commits.
  */
 import { afterEach, describe, expect, test, vi } from "vitest";
-import { createSignal, flush, latest, Loading, resetErrorHalt, Show } from "solid-js";
+import { createSignal, flush, latest, Loading, resetErrorHalt, Show } from "nova-js";
 import { render } from "../src/index.js";
 
 afterEach(() => {

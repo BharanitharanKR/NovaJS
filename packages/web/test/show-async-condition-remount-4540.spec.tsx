@@ -1,12 +1,12 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 // #4540: a non-keyed Show whose condition reads an async memo or projection
 // remounted its child on every write to the memo's source, though the
 // condition stayed true. A child that writes the source on mount looped.
 import { expect, test } from "vitest";
-import { createMemo, createProjection, createRenderEffect, createSignal, Show } from "solid-js";
+import { createMemo, createProjection, createRenderEffect, createSignal, Show } from "nova-js";
 import { render } from "../src/index.js";
 
 const wait = (ms: number) => new Promise(r => setTimeout(r, ms));

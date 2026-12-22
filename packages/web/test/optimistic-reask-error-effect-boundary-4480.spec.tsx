@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 /**
@@ -22,10 +22,10 @@ import {
   createEffect,
   flush,
   untrack
-} from "solid-js";
+} from "nova-js";
 // The primitive behind `Errored` (ReactiveScript lowers `e catch (x) => alt`
-// to it): typed for renderers through `solid-js/internal`.
-import { createErrorBoundary } from "solid-js/internal";
+// to it): typed for renderers through `nova-js/internal`.
+import { createErrorBoundary } from "nova-js/internal";
 import { render } from "../src/index.js";
 
 const tick = async () => {

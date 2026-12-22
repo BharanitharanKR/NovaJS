@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 // Lifecycle matrix — T=0 DOCUMENT ADOPTION × LIVE MARKUP HOLES (Stage 4,
@@ -19,7 +19,7 @@
 //   - a call-driven stream supersedes: after a version-1 apply, document
 //     ops (version 0) go quiet.
 import { afterAll, beforeAll, describe, expect, test, vi } from "vitest";
-import { createMemo, createRoot, Loading } from "solid-js";
+import { createMemo, createRoot, Loading } from "nova-js";
 import { dynamic } from "../../src/index.js";
 import { installServerComponents } from "../../frames/src/client.js";
 import { prepareTier } from "../../frames/src/frame-client.js";
@@ -40,7 +40,7 @@ const getArgs = createServerReference("matrix/lh/args");
 const getArgs2 = createServerReference("matrix/lh/args2");
 
 function boundaryHtml(fid: string, inner: string) {
-  return `<solid-frame data-fid="${fid}" style="display:contents"><article>${inner}</article></solid-frame>`;
+  return `<nova-frame data-fid="${fid}" style="display:contents"><article>${inner}</article></nova-frame>`;
 }
 
 let liveCtl!: ReadableStreamDefaultController<any>;

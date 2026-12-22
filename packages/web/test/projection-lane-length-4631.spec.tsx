@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 // #4631: an async memo list filtered by a `createOptimistic` set of closed
@@ -17,7 +17,7 @@ import {
   createProjection,
   createSignal,
   flush
-} from "solid-js";
+} from "nova-js";
 import { render } from "../src/index.js";
 
 type Issue = { id: number; t: string };

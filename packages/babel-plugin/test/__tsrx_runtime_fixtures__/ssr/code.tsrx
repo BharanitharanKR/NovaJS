@@ -1,4 +1,4 @@
-import { renderToString } from "@solidjs/web";
+import { renderToString } from "@novajs/web";
 
 export function Page({ items, show }) @{
   <main>

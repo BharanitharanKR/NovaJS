@@ -2,7 +2,7 @@
  * @vitest-environment jsdom
  */
 import { describe, expect, test, vi } from "vitest";
-import { createRoot, flush } from "solid-js";
+import { createRoot, flush } from "nova-js";
 import { spread, style } from "../src/client.js";
 import { ssrElement, ssrStyle } from "../src/server.js";
 

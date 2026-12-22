@@ -1,6 +1,6 @@
 import { fileURLToPath } from "node:url";
 import { defineConfig } from "vite";
-import solid from "@solidjs/vite-plugin";
+import nova from "@novajs/vite-plugin";
 import basicSsl from "@vitejs/plugin-basic-ssl";
 
 // HTTP/2 in dev. A live source holds a connection, and a browser allows six
@@ -16,7 +16,7 @@ export default defineConfig({
   server: { port: 3011, https: https ? {} : undefined },
   plugins: [
     ...(https ? [basicSsl()] : []),
-    solid({
+    nova({
       start: {},
       ssr: true,
       serverFunctions: { configure: "src/server-config.ts" }

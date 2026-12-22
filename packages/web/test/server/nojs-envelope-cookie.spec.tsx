@@ -7,20 +7,20 @@
  */
 import { AsyncLocalStorage } from "node:async_hooks";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { respond } from "@solidjs/web";
+import { respond } from "@novajs/web";
 import {
   handleServerFunctionRequest,
   registerServerFunction
-} from "@solidjs/web/server-functions/server";
+} from "@novajs/web/server-functions/server";
 
-const RequestContext = Symbol.for("solid.RequestContext");
+const RequestContext = Symbol.for("nova.RequestContext");
 beforeAll(() => {
   (globalThis as any)[RequestContext] = new AsyncLocalStorage();
-  (globalThis as any).__SOLID_SECRET__ = "nojs-envelope-cookie";
+  (globalThis as any).__NOVA_SECRET__ = "nojs-envelope-cookie";
 });
 afterAll(() => {
   delete (globalThis as any)[RequestContext];
-  delete (globalThis as any).__SOLID_SECRET__;
+  delete (globalThis as any).__NOVA_SECRET__;
 });
 
 const formPost = (id: string) =>

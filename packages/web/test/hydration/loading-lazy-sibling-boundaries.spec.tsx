@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  *
  * Two <Loading> boundaries in one insert, each waiting on its own lazy()
@@ -8,8 +8,8 @@
  * nodes must stay in the document until its own resume claims them.
  */
 import { expect, test } from "vitest";
-import { flush, lazy, Loading } from "solid-js";
-import { hydrate } from "@solidjs/web";
+import { flush, lazy, Loading } from "nova-js";
+import { hydrate } from "@novajs/web";
 const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));
 for (const first of ["B", "C"])
   test(`two lazy sibling boundaries, ${first} lands first`, async () => {

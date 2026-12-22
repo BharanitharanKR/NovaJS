@@ -1,3 +1,3 @@
-# `@solidjs/compiler-darwin-arm64`
+# `@novajs/compiler-darwin-arm64`
 
-This is the **aarch64-apple-darwin** binary for `@solidjs/compiler`
+This is the **aarch64-apple-darwin** binary for `@novajs/compiler`

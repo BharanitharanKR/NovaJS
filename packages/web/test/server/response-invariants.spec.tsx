@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  *
  * Response control-flow invariants, pinned ahead of the 2.0 freeze: a
  * thrown `Response` is intentional control flow (a redirect, a notFound),
@@ -10,19 +10,19 @@
  * Like the single-flight specs, the server-function half runs against the
  * built bundles (server-functions/dist/*, wired up in
  * vite.config.server.mjs) — dist/server.js is the PRODUCTION bundle
- * (`_SOLID_DEV_` replaced false), which is exactly the build where
+ * (`_NOVA_DEV_` replaced false), which is exactly the build where
  * sanitization is live.
  */
 import { AsyncLocalStorage } from "node:async_hooks";
 import { afterAll, beforeAll, describe, expect, test } from "vitest";
-import { Errored, renderToString } from "@solidjs/web";
+import { Errored, renderToString } from "@novajs/web";
 import {
   handleServerFunctionRequest,
   registerServerFunction,
   sanitizeServerError
-} from "@solidjs/web/server-functions/server";
+} from "@novajs/web/server-functions/server";
 
-const RequestContext = Symbol.for("solid.RequestContext");
+const RequestContext = Symbol.for("nova.RequestContext");
 
 beforeAll(() => {
   (globalThis as any)[RequestContext] = new AsyncLocalStorage();
@@ -114,7 +114,7 @@ describe("error sanitization passes thrown Responses through (production bundle)
     expect(out.headers.get("X-Server-Function-Error")).toBe("true");
     // The path never brands the Response as a "safe error" — it is not an
     // error at all, and must not leave the exchange wearing error marks.
-    expect((response as any)[Symbol.for("solid.SafeError")]).toBeUndefined();
+    expect((response as any)[Symbol.for("nova.SafeError")]).toBeUndefined();
   });
 
   test("a plain thrown error on the same path IS sanitized (the contrast)", async () => {

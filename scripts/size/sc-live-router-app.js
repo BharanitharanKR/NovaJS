@@ -1,9 +1,9 @@
 // The live server-component page under a router: sc-live-app plus the same
-// `@solidjs/router` 2.0 composition as sc-router-app (createRouter with two
+// `@novajs/router` 2.0 composition as sc-router-app (createRouter with two
 // routes — one `preload`, one lazy — the instance as the hydrated root,
 // `useNavigate` in a route component). See sc-router-app.js for why the
 // router's runtime, not just its imports, is retained.
-import { hydrate, Show, For, Loading, Errored, createComponent } from "@solidjs/web";
+import { hydrate, Show, For, Loading, Errored, createComponent } from "@novajs/web";
 import {
   createSignal,
   createMemo,
@@ -12,10 +12,10 @@ import {
   latest,
   lazy,
   dynamicComponent
-} from "solid-js";
-import { installServerComponents } from "@solidjs/web/frames";
-import { createServerReference, live, GET } from "@solidjs/web/server-functions/client";
-import { createRouter, useNavigate } from "@solidjs/router";
+} from "nova-js";
+import { installServerComponents } from "@novajs/web/frames";
+import { createServerReference, live, GET } from "@novajs/web/server-functions/client";
+import { createRouter, useNavigate } from "@novajs/router";
 
 installServerComponents();
 const getStory = live(GET(createServerReference("story", "getStory")));

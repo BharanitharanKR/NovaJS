@@ -1,11 +1,11 @@
 ---
 name: agent-loops
-description: Verify Solid 2.0 reactive code with evidence from @solidjs/diagnostics captureArtifact instead of reading it; generation, acceptance, attribution, responsiveness and server-render loops. Use when checking that generated or ported Solid code is quiet, within budget and re-runs only for the right reasons.
+description: Verify Nova 2.0 reactive code with evidence from @novajs/diagnostics captureArtifact instead of reading it; generation, acceptance, attribution, responsiveness and server-render loops. Use when checking that generated or ported Nova code is quiet, within budget and re-runs only for the right reasons.
 ---
 
-# Agent loops with @solidjs/diagnostics
+# Agent loops with @novajs/diagnostics
 
-Solid's dev builds expose two evidence channels — rule diagnostics (stable
+Nova's dev builds expose two evidence channels — rule diagnostics (stable
 codes for known anti-patterns) and attribution (per-re-run causality with
 timing and waste accounting). This package captures both into one
 serializable artifact. Use it to verify claims about reactive code instead
@@ -14,7 +14,7 @@ of inferring them from reading it.
 There are five loops. Each takes the same fixture:
 
 ```ts
-import { captureArtifact } from "@solidjs/diagnostics";
+import { captureArtifact } from "@novajs/diagnostics";
 
 const { artifact } = await captureArtifact(
   () => {
@@ -29,12 +29,12 @@ const { artifact } = await captureArtifact(
 
 After generating or porting a component, run its scenario and read
 `artifact.diagnostics`. Every event has a stable `code`; the
-`reactivity-diagnostics` skill shipped in `solid-js` maps each code to its
+`reactivity-diagnostics` skill shipped in `nova-js` maps each code to its
 repair. Fix, re-capture, repeat until zero events. Do not allowlist a code
 you have not understood — each one is a real defect or a real cost.
 
 ```ts
-import { expectNoDiagnostics } from "@solidjs/diagnostics";
+import { expectNoDiagnostics } from "@novajs/diagnostics";
 expectNoDiagnostics(artifact); // throws with the offending events as evidence
 ```
 
@@ -45,7 +45,7 @@ Budgets are machine-checkable, so "the port is granular" stops being a
 judgment call:
 
 ```ts
-import { assertBudget } from "@solidjs/diagnostics";
+import { assertBudget } from "@novajs/diagnostics";
 
 assertBudget(artifact, {
   allow: [], // tolerated diagnostic codes
@@ -61,7 +61,7 @@ them and a regression is a test failure, not a review comment. In Vitest,
 import the matchers for inline use:
 
 ```ts
-import "@solidjs/diagnostics/vitest";
+import "@novajs/diagnostics/vitest";
 
 expect(artifact).toHaveNoDiagnostics();
 expect(artifact).toStayWithinRerunBudget(2, { scope: /TodoRow/ });
@@ -87,7 +87,7 @@ artifact is the before/after evidence.
 
 ## Loop 4 — Responsiveness (the click did something, visibly)
 
-Solid holds a write that lands on async work until the data settles, so the
+Nova holds a write that lands on async work until the data settles, so the
 screen never tears. That is correct — and from the user's side the click did
 nothing until the data came back unless something on screen acknowledged the
 wait. Agents systematically skip the affordances that do this (`isPending`,
@@ -97,7 +97,7 @@ Set `maxSilentHoldMs: 0` on every scenario that is a user interaction, or
 assert directly:
 
 ```ts
-import { expectNoSilentHolds } from "@solidjs/diagnostics";
+import { expectNoSilentHolds } from "@novajs/diagnostics";
 expectNoSilentHolds(artifact); // fails with the hold: interaction, held write, blocker, duration
 ```
 
@@ -217,21 +217,21 @@ happened (or no runtime that emits it was loaded).
 4. **Dev builds only.** `captureArtifact` throws where the `DEV` export is
    stripped. Run under Vitest or a dev server.
 5. **Browser capture uses the same artifact.** For real pages, import
-   `@solidjs/diagnostics/browser` in the app's dev entry, call
+   `@novajs/diagnostics/browser` in the app's dev entry, call
    `installDiagnosticsBridge()`, and drive it with `captureBrowserArtifact`
-   from `@solidjs/diagnostics/playwright` (works with any page object that
+   from `@novajs/diagnostics/playwright` (works with any page object that
    has a Playwright-compatible `evaluate`). Every assertion and budget above
    works unchanged on browser-captured artifacts.
 6. **Live queries need no test harness at all.** With
-   `@solidjs/vite-plugin`'s `diagnostics: true` option, the dev server
-   injects the bridge automatically and serves `/__solid/diagnostics`:
+   `@novajs/vite-plugin`'s `diagnostics: true` option, the dev server
+   injects the bridge automatically and serves `/__nova/diagnostics`:
 
 ```sh
-curl -X POST localhost:3000/__solid/diagnostics -d '{"method":"begin"}'
+curl -X POST localhost:3000/__nova/diagnostics -d '{"method":"begin"}'
 # ...interact with the app in the browser...
-curl -X POST localhost:3000/__solid/diagnostics -d '{"method":"whyDidRun","params":{"name":"TodoRow"}}'
-curl -X POST localhost:3000/__solid/diagnostics -d '{"method":"costs"}'
-curl -X POST localhost:3000/__solid/diagnostics -d '{"method":"end"}'
+curl -X POST localhost:3000/__nova/diagnostics -d '{"method":"whyDidRun","params":{"name":"TodoRow"}}'
+curl -X POST localhost:3000/__nova/diagnostics -d '{"method":"costs"}'
+curl -X POST localhost:3000/__nova/diagnostics -d '{"method":"end"}'
 ```
 
 The endpoint serves `begin`, `end`, `active`, `whyDidRun` and `costs`; the

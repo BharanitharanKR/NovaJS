@@ -1,12 +1,12 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 // #4904 (fuzz seed 44, one keyed optimistic store per fetch): a card moved
 // into a list that just emptied renders as one undefined row once every
 // answer has landed, when each row reads the list's first row (`rows[0]`).
 import { test, expect } from "vitest";
-import { For, action, createSignal, createOptimisticStore, flush, refresh } from "solid-js";
+import { For, action, createSignal, createOptimisticStore, flush, refresh } from "nova-js";
 import { render } from "../src/index.js";
 
 const tick = async () => {

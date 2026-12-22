@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  *
  * #4033: on a page with server components, a DATA server function called
@@ -14,8 +14,8 @@
  * Both calls must reach the network once hydration ends.
  */
 import { afterEach, expect, test, vi } from "vitest";
-import { onHydrationEnd } from "solid-js";
-import { hydrate } from "@solidjs/web";
+import { onHydrationEnd } from "nova-js";
+import { hydrate } from "@novajs/web";
 import { createServerReference } from "../../server-functions/src/client.js";
 import { bootPage, frameHtml, freshFid, quiesce, type Page } from "../consistency/support.js";
 

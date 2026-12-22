@@ -5,8 +5,8 @@ import {
   redirect,
   renderToStream,
   renderToString
-} from "@solidjs/web";
-import { provideRequestEvent } from "@solidjs/web/storage";
+} from "@novajs/web";
+import { provideRequestEvent } from "@novajs/web/storage";
 import { query } from "../../src/data/query.js";
 import { createRouter, useNavigate } from "../../src/index.js";
 

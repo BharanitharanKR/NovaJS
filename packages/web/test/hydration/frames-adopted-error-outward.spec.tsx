@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  *
  * The adopted (document) face of frames-rulings 3.3 / A7: a frame the page
@@ -17,8 +17,8 @@
  * direct-placeholder gap, recorded under 3.3.
  */
 import { afterEach, describe, expect, test, vi } from "vitest";
-import { createRoot, Errored, Loading, resetErrorHalt } from "solid-js";
-import { dynamic, hydrate } from "@solidjs/web";
+import { createRoot, Errored, Loading, resetErrorHalt } from "nova-js";
+import { dynamic, hydrate } from "@novajs/web";
 import { createServerReference } from "../../server-functions/src/client.js";
 import { frameAddress } from "../../server-functions/src/shared.js";
 import {
@@ -74,7 +74,7 @@ describe("adopted frame: an error after the document's landing throws outward; r
       )
     );
     await quiesce();
-    const el = page.container.querySelector("solid-frame")!;
+    const el = page.container.querySelector("nova-frame")!;
     expect(el).not.toBeNull();
     expect(page.container.querySelector("h1")!.textContent).toBe("doc");
     expect(calls).toEqual([]);
@@ -102,7 +102,7 @@ describe("adopted frame: an error after the document's landing throws outward; r
     await quiesce();
     await quiesce();
     expect(page.container.querySelector("em.err")).toBeNull();
-    expect(page.container.querySelector("solid-frame")).toBe(el);
+    expect(page.container.querySelector("nova-frame")).toBe(el);
     expect(page.container.querySelector("h1")!.textContent).toBe("re-asked");
     expect((page.host.get(address) as any).error).toBeUndefined();
   });

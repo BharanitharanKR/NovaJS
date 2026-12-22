@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  *
  * Snapshot consistency across the hold. A trace is a seroval stream whose
@@ -28,9 +28,9 @@
  *    trace moved past the markup before the client booted).
  */
 import { afterEach, describe, expect, test, vi } from "vitest";
-import { createSignal, flush } from "solid-js";
-import { materializeContainerTrace } from "solid-js/internal/container-trace";
-import { hydrate } from "@solidjs/web";
+import { createSignal, flush } from "nova-js";
+import { materializeContainerTrace } from "nova-js/internal/container-trace";
+import { hydrate } from "@novajs/web";
 import { createStream } from "seroval";
 import {
   After,

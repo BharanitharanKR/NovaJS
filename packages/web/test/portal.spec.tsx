@@ -1,10 +1,10 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 import { describe, expect, test, vi } from "vitest";
-import { createSignal, flush, Show, OBSERVE } from "solid-js";
-import { render, Portal } from "@solidjs/web";
+import { createSignal, flush, Show, OBSERVE } from "nova-js";
+import { render, Portal } from "@novajs/web";
 
 describe("Testing a simple Portal", () => {
   let div = document.createElement("div"),

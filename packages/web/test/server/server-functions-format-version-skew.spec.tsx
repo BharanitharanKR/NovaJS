@@ -32,12 +32,12 @@ import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import {
   handleServerFunctionRequest,
   registerServerFunction
-} from "@solidjs/web/server-functions/server";
+} from "@novajs/web/server-functions/server";
 // @ts-ignore — no adjacent type declarations; the dev artifact's runtime
 // behavior (the refusal message DEV builds carry) is what's being asserted.
 import * as devServer from "../../server-functions/dist/server.dev.js";
 
-const RequestContext = Symbol.for("solid.RequestContext");
+const RequestContext = Symbol.for("nova.RequestContext");
 const BODY_FORMAT_HEADER = "X-Server-Function-Format";
 /** The next tag the runtime ships — this build has no case for it. */
 const FUTURE_FORMAT = "10";

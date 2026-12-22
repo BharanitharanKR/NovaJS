@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  *
  * Server half of test/hydration/errored-deferstream-rejection-4747.spec.tsx:
  * renders each fixture and writes its shell plus each later chunk.

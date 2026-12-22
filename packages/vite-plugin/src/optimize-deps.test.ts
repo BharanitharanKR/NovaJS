@@ -4,14 +4,14 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { resolveConfig } from 'vite';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import solidPlugin from './index.js';
+import novaPlugin from './index.js';
 
 describe('optimizeDeps.include under vite dev', () => {
   let root: string;
 
   beforeAll(async () => {
-    root = await mkdtemp(path.join(tmpdir(), 'solid-vite-plugin-optimize-deps-'));
-    // Resolve solid-js / @solidjs/web from this repo's install.
+    root = await mkdtemp(path.join(tmpdir(), 'nova-vite-plugin-optimize-deps-'));
+    // Resolve nova-js / @novajs/web from this repo's install.
     await symlink(
       fileURLToPath(new URL('../node_modules', import.meta.url)),
       path.join(root, 'node_modules'),
@@ -24,7 +24,7 @@ describe('optimizeDeps.include under vite dev', () => {
   });
 
   async function clientInclude(
-    solidOptions: Parameters<typeof solidPlugin>[0],
+    novaOptions: Parameters<typeof novaPlugin>[0],
     command: 'serve' | 'build' = 'serve',
   ) {
     const config = await resolveConfig(
@@ -32,25 +32,25 @@ describe('optimizeDeps.include under vite dev', () => {
         root,
         configFile: false,
         logLevel: 'silent',
-        optimizeDeps: { exclude: ['@solidjs/web'] },
-        plugins: [solidPlugin(solidOptions)],
+        optimizeDeps: { exclude: ['@novajs/web'] },
+        plugins: [novaPlugin(novaOptions)],
       },
       command,
     );
     return config.optimizeDeps.include ?? [];
   }
 
-  // #428: `@solidjs/web/frames` and `@solidjs/web/server-functions/rich-args`
-  // import the client runtime by this subpath. With `@solidjs/web` excluded
+  // #428: `@novajs/web/frames` and `@novajs/web/server-functions/rich-args`
+  // import the client runtime by this subpath. With `@novajs/web` excluded
   // it must still be pre-bundled, or they load a second copy of the
   // server-functions client.
   it('pre-bundles the server-functions client subpath with server components', async () => {
     const include = await clientInclude({ ssr: true, serverFunctions: { components: true } });
     expect(include).toEqual(
       expect.arrayContaining([
-        '@solidjs/web/frames',
-        '@solidjs/web/server-functions',
-        '@solidjs/web/server-functions/client',
+        '@novajs/web/frames',
+        '@novajs/web/server-functions',
+        '@novajs/web/server-functions/client',
       ]),
     );
   });
@@ -59,11 +59,11 @@ describe('optimizeDeps.include under vite dev', () => {
     const include = await clientInclude({ ssr: true, serverFunctions: true });
     expect(include).toEqual(
       expect.arrayContaining([
-        '@solidjs/web/server-functions',
-        '@solidjs/web/server-functions/client',
+        '@novajs/web/server-functions',
+        '@novajs/web/server-functions/client',
       ]),
     );
-    expect(include).not.toContain('@solidjs/web/frames');
+    expect(include).not.toContain('@novajs/web/frames');
   });
 
   it('leaves the subpath out for a custom client runtime', async () => {
@@ -72,7 +72,7 @@ describe('optimizeDeps.include under vite dev', () => {
       serverFunctions: { runtime: { client: 'my-runtime/client', server: 'my-runtime/server' } },
     });
     expect(include).toContain('my-runtime/client');
-    expect(include).not.toContain('@solidjs/web/server-functions/client');
+    expect(include).not.toContain('@novajs/web/server-functions/client');
   });
 
   it('leaves the subpath out for a build', async () => {
@@ -80,6 +80,6 @@ describe('optimizeDeps.include under vite dev', () => {
       { ssr: true, serverFunctions: { components: true } },
       'build',
     );
-    expect(include).not.toContain('@solidjs/web/server-functions/client');
+    expect(include).not.toContain('@novajs/web/server-functions/client');
   });
 });

@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  *
  * #4593 (F-7, F-1, D-12): a first-load `<Loading>` whose content derives from
@@ -9,7 +9,7 @@
  * never beside `s=0`. The boundary keeps its fallback until then.
  */
 import { render } from "../src/index.js";
-import { createMemo, createSignal, Errored, flush, Loading } from "solid-js";
+import { createMemo, createSignal, Errored, flush, Loading } from "nova-js";
 import { expect, it } from "vitest";
 
 const tick = async () => {

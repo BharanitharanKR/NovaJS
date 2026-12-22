@@ -1,5 +1,5 @@
 /**
- * `@solidjs/web/frames/assets` — the frames client's ASSETS tier (frames
+ * `@novajs/web/frames/assets` — the frames client's ASSETS tier (frames
  * savings pass §3 row C5): what a segment's `seg:<k>:assets` record does to
  * the document head, loaded on demand through the tier mechanism
  * (`prepareTier("assets")`, frame-client.ts).
@@ -64,7 +64,7 @@ export interface AssetsRecord {
 // Minimal, import-free mirror of the client asset registry's conventions
 // (client.js acquireAsset): data-asset ids for inline styles, attribute-
 // compared lookup instead of selector interpolation, adopt elements already
-// in the document. The Solid binding can swap in the ref-counted registry
+// in the document. The Nova binding can swap in the ref-counted registry
 // later; the gate only needs "are this segment's stylesheets loaded, and
 // call me back when they settle".
 

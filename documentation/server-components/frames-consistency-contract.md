@@ -25,7 +25,7 @@ to be sound — the first version was just get it done."_ Treat every
 **holds** below as "a pin could not break it", not as a proof.
 
 Companion inputs: `server-components-principles.md` (A1–A7/L1, DR-1…5),
-`frame-streams-rfc.md` (RFC 11), `documentation/solid-2.0/11-server-components.md`,
+`frame-streams-rfc.md` (RFC 11), `documentation/nova-2.0/11-server-components.md`,
 `12-ssr-http.md`, and the plan's §3 numbering, cited below as "§3 _n_".
 
 ## Vocabulary
@@ -128,7 +128,7 @@ When hydration reports done (`onHydrationEnd` fires, `isHydrationInProgress()`
 reads false, `_$HY.done`), every occurrence in adopted content has claimed,
 or the hold deferring it is counted so that done waits for it.
 
-- **Mechanism:** `solid/src/client/hydration.ts:checkHydrationComplete` /
+- **Mechanism:** `nova/src/client/hydration.ts:checkHydrationComplete` /
   `_pendingBoundaries` / `drainHydrationCallbacks` (what done waits on);
   `frame-client.ts:FrameImpl.#syncSlots`' deferrals (`#recordRefresh`, the
   `#refsUnresolved` skip) register with nothing.
@@ -242,7 +242,7 @@ after a hold.
 
 - **Mechanism:** `client.ts:claimRender` (keys from the producer's chain, the
   range declared as claim roots), `client.ts:slotArgsProxy` (the transparent
-  async memo, the `s`/`v` stamp fast-adopt), `solid/hydration.ts:hydratedCreateLoadingBoundary`
+  async memo, the `s`/`v` stamp fast-adopt), `nova/hydration.ts:hydratedCreateLoadingBoundary`
   (settled `_fr`/serialized refs hydrate straight through),
   `frame-container-plugin.ts:materialize` + `hydration.ts:materializeContainerTrace`
   (the synchronous `.on()` replay so a delivered snapshot reads ready in the
@@ -286,7 +286,7 @@ its oracle has the patch; the park releases after the frame's hold (3.2), so
 a settle point under another occurrence's hold can fall inside it. Every
 settle point after hydration-done is outside it.
 
-- **Mechanism:** `solid/hydration.ts:materializeContainerTrace` (sync `.on()`
+- **Mechanism:** `nova/hydration.ts:materializeContainerTrace` (sync `.on()`
   replay into a queue the projection drains; version bump per live
   emission; the backlog beyond the snapshot parked under `limit` until
   `onHydrationEnd`), `frame-container-plugin.ts:materialize` (WeakMap memo
@@ -306,7 +306,7 @@ exactly what the shell shows at that position — content for a settled
 fragment, the fallback for a pending one, the error fallback for a rejected
 one — and changes only when the document (or a stream) delivers.
 
-- **Mechanism:** `solid/hydration.ts:hydratedCreateLoadingBoundary` (`_fr`
+- **Mechanism:** `nova/hydration.ts:hydratedCreateLoadingBoundary` (`_fr`
   states: pending / settled / parked / superseded / rejected), `fragmentPolicy`
   (held swaps) with its ownership-by-rendering term (`_$HY.fa`, installed by
   `client.ts:installRevealHook` — #2978: a server-produced placeholder inside
@@ -409,7 +409,7 @@ across hydration and navigation.
 - **Pin:** `c16-reference-identity.spec.tsx` — (a)(b)(d) one document page:
   the hydration reference `_$SC.r(id, A)` adopts the SSR'd element, then a
   staged refetch of A, a switch to B, a re-call of A — every resolution's
-  `COMPONENT_BINDING.component` is `_$SC.r(id)` and the `<solid-frame>` is
+  `COMPONENT_BINDING.component` is `_$SC.r(id)` and the `<nova-frame>` is
   the same node throughout; (c) a flight reference inside a single-flight
   envelope resolves through `resolveServerComponent` to the same component
   and the site switching from the transport's answer to the envelope's
@@ -880,7 +880,7 @@ campaign). Versus `next` (61 passed, 22 expected-fail, 1 skipped):
 
 ## Recommended fix order
 
-Hydration-core (`packages/solid/src/client/hydration.ts`, `web/src/client.ts`):
+Hydration-core (`packages/nova/src/client/hydration.ts`, `web/src/client.ts`):
 
 1. **R1/C3** — count frame holds (`#recordRefresh`, `#refsUnresolved`, S1's
    `prepareArgs`) in what hydration-done waits on; this also fixes the S1
@@ -915,7 +915,7 @@ Frames-client (`packages/web/frames/src/`):
 
 Branch `test/hydration-consistency-generic` off `wip/frames-pass-integration`
 @ `00dbc8663` (#3837). The question: are the reds above frames-only, or are
-some of them plain Solid 2 hydration holes that a page with no server
+some of them plain Nova 2 hydration holes that a page with no server
 component would hit? Method: classify each invariant and red, then drive
 the generic twin of every candidate through a **frames-free** page —
 `hydrate()` over a `renderToStream` document with two sibling streamed
@@ -926,7 +926,7 @@ hand (`test/consistency/generic/*.spec.tsx`) and under a property harness
 `CONSISTENCY_FUZZ` knobs as §Harness). **Nothing here changes an engine.**
 
 **Answer: yes — six generic reds, four of them one class.** GH1–GH3 are the
-plain-Solid form of R10/C19 (a claim pass that reads a value the markup was
+plain-Nova form of R10/C19 (a claim pass that reads a value the markup was
 not rendered from and does not reconcile the text); GH4 is the plain form
 of the frames pass's "unrevealed boundary with `STATUS_PENDING` shows
 fallback"; GH5/GH6 are the plain form of R1/C3 and C14 for a hold the
@@ -938,7 +938,7 @@ two seeds, no finding outside the six).
 
 Key: **SC-only** — needs frames/slots/records to express; **generic-restated**
 — the SC case is an instance of a plain hydration rule (§3 _n_ cites
-`documentation/archive/plans/solid-web-size-audit.md` §3) that could break without
+`documentation/archive/plans/nova-web-size-audit.md` §3) that could break without
 frames; **generic-suspect** — shared mechanism, nothing in the plain suite
 pinned it before this pass. "Plain verdict" is what the generic pins and
 harness found.
@@ -1039,7 +1039,7 @@ b68a907de, which let shell nodes outside pending boundaries compute on a
 client write; before it they re-served the server value until hydration
 ended): a hydrated memo/signal adopted with its server answer still
 streaming takes that answer as its snapshot when it lands
-(`solid/hydration.ts:readSerializedOrCompute`, through
+(`nova/hydration.ts:readSerializedOrCompute`, through
 `markSnapshotScope(node, served)`) — also when a client write has already
 taken the compute over and the landing itself is dropped. The second
 boundary's claim reads `shared:/a`, then replays `shared:/b` at its

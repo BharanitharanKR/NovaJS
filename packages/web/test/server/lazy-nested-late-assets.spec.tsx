@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  */
 // Regression coverage for the cold-boot hydration halt (dead page on first
 // visit to a nested-lazy route on a fresh server process).
@@ -27,8 +27,8 @@
 // serialization sites now write a SNAPSHOT (`{ ...map }`) so every emission
 // carries the map's current contents.
 import { describe, expect, test } from "vitest";
-import { renderToStream, Loading } from "@solidjs/web";
-import { lazy } from "solid-js";
+import { renderToStream, Loading } from "@novajs/web";
+import { lazy } from "nova-js";
 
 function renderComplete(code: () => any, options: any = {}): Promise<string> {
   return new Promise(resolve => {

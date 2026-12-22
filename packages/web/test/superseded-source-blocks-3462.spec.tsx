@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 // #3462: a jsdom port of the issue's playground (delays scaled 1000ms -> 100ms).
@@ -7,8 +7,8 @@
 // flight — a flight the `setA(1)` re-ask has since superseded — published
 // `Show: true` beside `Panel: hidden`; Panel caught up seconds later.
 import { expect, test } from "vitest";
-import { createMemo, createSignal, flush } from "solid-js";
-import { render } from "@solidjs/web";
+import { createMemo, createSignal, flush } from "nova-js";
+import { render } from "@novajs/web";
 
 const delay = <T = void,>(ms: number, value?: T) => new Promise<T>(r => setTimeout(r, ms, value));
 const snap = (div: HTMLElement) =>

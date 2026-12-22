@@ -1,12 +1,12 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
-import { addEvent, dispatchAsInteraction, render } from "@solidjs/web";
-import { OBSERVE, createEffect, createSignal, flush } from "solid-js";
-import type { InteractionEvent } from "solid-js/attribution";
-import { attribution } from "solid-js/attribution";
+import { addEvent, dispatchAsInteraction, render } from "@novajs/web";
+import { OBSERVE, createEffect, createSignal, flush } from "nova-js";
+import type { InteractionEvent } from "nova-js/attribution";
+import { attribution } from "nova-js/attribution";
 
 /**
  * #3754: one interaction frame per event, not per listener. The render

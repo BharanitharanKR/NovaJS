@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  *
  * Concurrent renders × the server error hook. Each render's `onError` is
  * that request's policy: it hears the render's own failures and its return
@@ -22,19 +22,19 @@ import {
   renderToStream,
   renderToString,
   type ServerErrorContext
-} from "@solidjs/web";
-import { NotReadyError, createMemo } from "solid-js";
-import { sharedConfig } from "solid-js/internal";
+} from "@novajs/web";
+import { NotReadyError, createMemo } from "nova-js";
+import { sharedConfig } from "nova-js/internal";
 import {
   createServerReference,
   handleServerFunctionRequest,
   registerServerFunction,
   registerServerReference
-} from "@solidjs/web/server-functions/server";
-import { createServerReference as clientReference } from "@solidjs/web/server-functions/client";
-import type { JSX } from "@solidjs/web";
+} from "@novajs/web/server-functions/server";
+import { createServerReference as clientReference } from "@novajs/web/server-functions/client";
+import type { JSX } from "@novajs/web";
 
-const RequestContext = Symbol.for("solid.RequestContext");
+const RequestContext = Symbol.for("nova.RequestContext");
 const delay = (ms: number) => new Promise(r => setTimeout(r, ms));
 
 beforeAll(() => {

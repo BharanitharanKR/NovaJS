@@ -1,4 +1,4 @@
-import { createSignal, onSettled } from "solid-js";
+import { createSignal, onSettled } from "nova-js";
 
 export type Filter = "all" | "active" | "completed";
 

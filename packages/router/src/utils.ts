@@ -1,5 +1,5 @@
-import { createMemo, getOwner, runWithOwner } from "solid-js";
-import { isServer } from "@solidjs/web";
+import { createMemo, getOwner, runWithOwner } from "nova-js";
+import { isServer } from "@novajs/web";
 import type {
   StandardSchemaV1,
   MatchFilter,

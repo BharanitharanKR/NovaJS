@@ -1,10 +1,10 @@
-# Solid Tagged Template Literals
+# Nova Tagged Template Literals
 
-This sub module provides a Tagged Template Literal `html` method for Solid. This is useful to use Solid in non-compiled environments. This method can be used as replacement for JSX.
+This sub module provides a Tagged Template Literal `html` method for Nova. This is useful to use Nova in non-compiled environments. This method can be used as replacement for JSX.
 
 `html` uses `${}` to escape into JavaScript expressions. Components are closed with `<//>`.
 
-Since Solid 2.0, `html` is an AST-based tagged-template runtime in this package. Templates are parsed at runtime (no `new Function` / `eval`, so it is CSP-safe) and reactive bindings are installed against the resulting DOM.
+Since Nova 2.0, `html` is an AST-based tagged-template runtime in this package. Templates are parsed at runtime (no `new Function` / `eval`, so it is CSP-safe) and reactive bindings are installed against the resulting DOM.
 
 For editor support, the [Tagged JSX Tools VS Code extension](https://marketplace.visualstudio.com/items?itemName=DanielRKling.tagged-jsx-vscode) provides syntax highlighting, formatting, conversion commands, and TypeScript diagnostics for JSX inside tagged template literals.
 
@@ -24,9 +24,9 @@ Using `html` is slightly less efficient than JSX, requires a larger runtime that
 ## Example
 
 ```js
-import { render } from "@solidjs/web";
-import html from "@solidjs/html";
-import { createSignal } from "solid-js";
+import { render } from "@novajs/web";
+import html from "@novajs/html";
+import { createSignal } from "nova-js";
 
 function Button(props) {
   return html`<button class="btn-primary" ...${props} />`;
@@ -47,8 +47,8 @@ render(Counter, document.getElementById("app"));
 Inline expression holes (`<${Component} />`) work without any setup, but the Tagged JSX runtime also supports a named component registry. `html.define({ ... })` returns a new tag with the supplied components merged into the registry; capitalized tag names in the template are then looked up by name. The original `html` tag is unchanged.
 
 ```js
-import html from "@solidjs/html";
-import { For, Show } from "solid-js";
+import html from "@novajs/html";
+import { For, Show } from "nova-js";
 
 const tpl = html.define({ For, Show });
 
@@ -78,7 +78,7 @@ const nodes = Array.isArray(result) ? result : [result];
 
 ## Differences from JSX
 
-There are a few differences from Solid's JSX that are important to note.
+There are a few differences from Nova's JSX that are important to note.
 
 1. Reactive expression must be manually wrapped in functions to be reactive.
 
@@ -92,7 +92,7 @@ html`<div id=${() => props.id}>${() => firstName() + lastName()}</div>`
 
 2. Events on components require explicit event in the arguments
 
-Solid's Tagged Template Literals automatically wrap functions with no arguments passed to props of components in getters, so you need to declare an argument to prevent this. That covers every prop, `onXxx` handlers and `ref` included; the same applies to render props like in the `<For>` component.
+Nova's Tagged Template Literals automatically wrap functions with no arguments passed to props of components in getters, so you need to declare an argument to prevent this. That covers every prop, `onXxx` handlers and `ref` included; the same applies to render props like in the `<For>` component.
 
 ```js
 // good: passed as a function

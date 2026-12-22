@@ -6,7 +6,7 @@
 // branch's input ("Stale read from <Show>", or a TypeError from the ternary
 // `<Show>` lowers to) and halted reactivity. A node is now placed above every
 // owning computation. The `<Show>` versions are in
-// packages/solid/test/show-owner-height-4848.spec.ts.
+// packages/nova/test/show-owner-height-4848.spec.ts.
 import { test, expect } from "vitest";
 import {
   createMemo,

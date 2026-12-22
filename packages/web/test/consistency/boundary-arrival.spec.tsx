@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  *
  * G9 — one deferred answer for "the page may still deliver this boundary"
@@ -16,8 +16,8 @@
  * read as exhaustion and a waiter released on exhaustion waited forever.
  */
 import { afterEach, describe, expect, test } from "vitest";
-import { createRoot, Loading } from "solid-js";
-import { hydrate } from "@solidjs/web";
+import { createRoot, Loading } from "nova-js";
+import { hydrate } from "@novajs/web";
 import {
   bootPage,
   fillHtml,
@@ -43,7 +43,7 @@ function completeHydrationPass() {
   other.remove();
 }
 
-const frameSelector = (fid: string) => `solid-frame[data-fid="${fid}"]`;
+const frameSelector = (fid: string) => `nova-frame[data-fid="${fid}"]`;
 
 /** A placeholder mount of `fid` under a client `<Loading>` (non-hydrating). */
 function mountPlaceholder(container: Element, fid: string, log: { invocations: number }) {

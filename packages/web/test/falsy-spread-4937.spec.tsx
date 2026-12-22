@@ -1,12 +1,12 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 // #4937: a reactive spread that evaluates to a falsy value (`{...(c() && { k: 1 })}`)
 // contributes no props, as `{}` does — on a component and on an element, at
 // mount and when the condition turns false.
 import { test, expect } from "vitest";
-import { createSignal, flush, merge } from "solid-js";
+import { createSignal, flush, merge } from "nova-js";
 import { render } from "../src/index.js";
 
 function Child(props: { k?: number }) {

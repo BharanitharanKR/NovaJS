@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  *
  * #4591 (F-2, F-5, F-12, D-41): under an armed `<Loading on={s0()}>`, `a0`'s
@@ -10,7 +10,7 @@
  * answer for `s1 = 0` never shows beside `s1=2`.
  */
 import { render } from "../src/index.js";
-import { createMemo, createSignal, Errored, flush, Loading, Show } from "solid-js";
+import { createMemo, createSignal, Errored, flush, Loading, Show } from "nova-js";
 import { expect, it } from "vitest";
 
 const tick = async () => {

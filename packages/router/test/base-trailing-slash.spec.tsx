@@ -1,4 +1,4 @@
-import { render } from "@solidjs/web";
+import { render } from "@novajs/web";
 import { vi } from "vitest";
 import { createRouter, memoryHistory, useNavigate, type Navigator } from "../src/index.js";
 

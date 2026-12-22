@@ -26,7 +26,7 @@
 export const UPLOAD_ARGS_PART = "args";
 export const UPLOAD_FILE_PART = "file";
 
-const UPLOAD_TAG = "solid/server-function-upload";
+const UPLOAD_TAG = "nova/server-function-upload";
 
 /**
  * True for a file or a blob. One from another frame is an instance of that

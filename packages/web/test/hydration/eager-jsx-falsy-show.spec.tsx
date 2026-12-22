@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  *
  * #3163: JSX stored eagerly in a variable and referenced by an initially
@@ -18,8 +18,8 @@
  *   <pre _hk=6 id="after">after: <!--$-->0<!--/--></pre>
  */
 import { describe, expect, test, beforeEach, afterEach, vi } from "vitest";
-import { createSignal, flush, enableHydration, Show } from "solid-js";
-import { hydrate } from "@solidjs/web";
+import { createSignal, flush, enableHydration, Show } from "nova-js";
+import { hydrate } from "@novajs/web";
 
 enableHydration();
 

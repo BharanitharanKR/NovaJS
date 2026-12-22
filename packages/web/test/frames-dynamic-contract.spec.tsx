@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  *
  * Pins the `dynamic` async-source semantics the server-component transport
@@ -17,17 +17,17 @@ import {
   createSignal,
   flush,
   type Component,
-  type Element as SolidElement
-} from "solid-js";
+  type Element as NovaElement
+} from "nova-js";
 import { dynamic } from "../src/index.js";
-import { Loading } from "solid-js";
+import { Loading } from "nova-js";
 
 describe("dynamic async-source contract for server components", () => {
   test("source runs once per dep change; same-ref resolution keeps the instance; pending keeps stale content", async () => {
     let sourceRuns = 0;
     let mounts = 0;
     let bump!: () => void;
-    const Stable: Component<{ children?: SolidElement }> = () => {
+    const Stable: Component<{ children?: NovaElement }> = () => {
       mounts++;
       const [n, setN] = createSignal(0);
       bump = () => setN(n() + 1);

@@ -1,12 +1,12 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  *
  * The assets tier's timing pin — the FOUC guard (frames savings pass §1,
  * row "assets"; §3 row C5; §6 decision 2, ruled: tiered WITH the
  * reveal-readiness term). The race: a `reveal` for a segment whose
  * `seg:<k>:assets` record names stylesheets arrives before
- * `@solidjs/web/frames/assets` (the stylesheet gate, the head mirror) has
+ * `@novajs/web/frames/assets` (the stylesheet gate, the head mirror) has
  * loaded. Lost, the segment would reveal unstyled and the sheet land after
  * — a flash of unstyled content on every cold load of a style-gated
  * fragment. The bound: ANNOUNCE + the READINESS TERM.
@@ -40,8 +40,8 @@
  * loader) and drops it between tests (`tierLoads`, the runtime's test seam).
  */
 import { afterEach, describe, expect, test, vi } from "vitest";
-import { createRoot, Loading } from "solid-js";
-import { dynamic } from "@solidjs/web";
+import { createRoot, Loading } from "nova-js";
+import { dynamic } from "@novajs/web";
 import { applyFrameResponse, installServerComponents } from "../../frames/src/client.js";
 import { createFrame, prepareTier, tierLoads } from "../../frames/src/frame-client.js";
 import { createServerReference } from "../../server-functions/src/client.js";

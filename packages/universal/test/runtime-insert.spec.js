@@ -10,7 +10,7 @@ import {
   NotReadyError,
   onCleanup,
   Show
-} from "solid-js";
+} from "nova-js";
 
 // Static (non-function) accessors skip the effect wiring and call
 // insertExpression synchronously — exercise each branch of that path.

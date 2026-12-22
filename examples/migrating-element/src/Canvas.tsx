@@ -1,4 +1,4 @@
-import { onSettled } from "solid-js";
+import { onSettled } from "nova-js";
 import { CANVAS_H, CANVAS_W, createLogoCanvasPainter, REVEAL_MS } from "./logoCanvas";
 
 export function Canvas() {

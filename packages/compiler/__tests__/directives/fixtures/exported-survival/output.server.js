@@ -1,5 +1,5 @@
-import { createServerReference as createServerReference_1 } from "@solidjs/web/server-functions";
-import { registerServerReference as registerServerReference_1 } from "@solidjs/web/server-functions";
+import { createServerReference as createServerReference_1 } from "@novajs/web/server-functions";
+import { registerServerReference as registerServerReference_1 } from "@novajs/web/server-functions";
 import { buildConfig } from "./config";
 export const config = buildConfig();
 const serverFunction_1 = registerServerReference_1("push-d1f836b4", async (event) => {

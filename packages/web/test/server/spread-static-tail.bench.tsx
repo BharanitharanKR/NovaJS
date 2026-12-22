@@ -22,10 +22,10 @@
 // Vitest's reported mean is the full `renderToString` cycle.
 
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  */
 import { bench } from "vitest";
-import { renderToString } from "@solidjs/web";
+import { renderToString } from "@novajs/web";
 import { forms, makeRows, List } from "../harness/spread-static-tail.jsx";
 
 const ROWS = 500;

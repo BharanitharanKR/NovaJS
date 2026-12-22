@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  *
  * #2829: the reported app shape — an async memo under <Loading>, rendered via
@@ -19,7 +19,7 @@
  * appears.
  */
 import { expect, test } from "vitest";
-import { createMemo, createSignal, isPending, latest, Loading, flush } from "solid-js";
+import { createMemo, createSignal, isPending, latest, Loading, flush } from "nova-js";
 import { render } from "../src/index.js";
 
 function deferred<T>() {

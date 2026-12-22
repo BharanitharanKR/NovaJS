@@ -680,7 +680,7 @@ _$effect(
 const template86 = _el$101;
 const style = {
   background: "red",
-  border: "solid black " + count() + "px"
+  border: "nova black " + count() + "px"
 };
 var _el$102 = _tmpl$45();
 _$insert(_el$102, count);

@@ -64,14 +64,14 @@ function packageExists(packageRoot: string) {
 
 describe("Downloaded tests", () => {
   // The repositories to run the tests for
-  const testRepos: TestRepo[] = [makeTestRepo("aminya/solid-simple-table")];
+  const testRepos: TestRepo[] = [makeTestRepo("aminya/nova-simple-table")];
   const clean = true;
 
-  let packedSolidPkg: string, packedBabelSolidPkg: string, dependencies: string[];
+  let packedNovaPkg: string, packedBabelNovaPkg: string, dependencies: string[];
   beforeAll(() => {
-    // Check if solid is built
-    if (!existsSync(resolve(join(__dirname, "../../solid/dist")))) {
-      throw new Error("Solid is not built. Run `npm run build`");
+    // Check if nova is built
+    if (!existsSync(resolve(join(__dirname, "../../nova/dist")))) {
+      throw new Error("Nova is not built. Run `npm run build`");
     }
 
     // clean downloaded packages
@@ -79,10 +79,10 @@ describe("Downloaded tests", () => {
       rm("-rf", resolve(join(__dirname, "./fixtures/downloaded")));
     }
 
-    // package solid and @solidjs/babel-plugin
-    packedSolidPkg = pack(resolve(__dirname, "../../solid"));
-    packedBabelSolidPkg = pack(resolve(__dirname, "../../babel-plugin"));
-    dependencies = [packedSolidPkg, packedBabelSolidPkg];
+    // package nova and @novajs/babel-plugin
+    packedNovaPkg = pack(resolve(__dirname, "../../nova"));
+    packedBabelNovaPkg = pack(resolve(__dirname, "../../babel-plugin"));
+    dependencies = [packedNovaPkg, packedBabelNovaPkg];
   });
 
   // run the tests
@@ -94,7 +94,7 @@ describe("Downloaded tests", () => {
   }
 
   afterAll(() => {
-    rm("-rf", packedSolidPkg);
-    rm("-rf", packedBabelSolidPkg);
+    rm("-rf", packedNovaPkg);
+    rm("-rf", packedBabelNovaPkg);
   });
 });

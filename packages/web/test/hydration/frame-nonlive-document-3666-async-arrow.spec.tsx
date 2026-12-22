@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  *
  * #3666 — a NON-LIVE server component via dynamic() under a settled
  * <Loading>, where the client source is a user's `async` arrow

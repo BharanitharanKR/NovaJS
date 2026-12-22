@@ -13,7 +13,7 @@ meet at the points marked "↔ Tracks" below. Owner: Ryan._
 The observe tier ships the channel; this is the backlog of things worth
 putting on it. The shape of the list follows from one observation: a
 component-rerendering framework's failure modes are about rendering too
-much, so its tooling counts renders. Solid does not re-run components, and
+much, so its tooling counts renders. Nova does not re-run components, and
 its failure modes are about **waiting** — a write that landed behind async
 work, and whether the screen said so. Everything below is in that family,
 or is a consumer that shows the family to a developer where they already
@@ -184,7 +184,7 @@ others. `FALLBACK_FLASH_MS` is exported and shared with the feedback fold.
   the adapter guide; revisit (a) if two consumers implement the same join.
 - **Idle cost:** (b) zero.
 - **Proof:** (b) a documented snippet against the records that names the
-  boundary and the function; a test in `@solidjs/diagnostics` server
+  boundary and the function; a test in `@novajs/diagnostics` server
   scenario asserting the join.
 
 ### 6. Wasted recomputation, measured — LANDED
@@ -220,7 +220,7 @@ the reactive graph it reaches through dependencies and subscriptions (which
 is how an ownerless effect is found) — zero per-node cost, a walk at
 navigation cadence: 10k owners in 0.6ms, 50k in 3.6ms. Shipped as the
 `graph` attribution record (`GraphEvent`/`GraphSize`: `roots`, `owners`,
-`computations`, `signals`, `edges`), `graphSize()` on `solid-js/attribution`,
+`computations`, `signals`, `edges`), `graphSize()` on `nova-js/attribution`,
 and `GRAPH_GROWTH` (warn) with `graphGrowth: { visits, ratio }`, judging
 every series and naming which climbed. The count is the whole graph's, so
 the first route to complete its climb reports and names the others
@@ -372,14 +372,14 @@ These are not runtime changes; they are the places the records should
 appear, and they shape which fields the records need.
 
 - **Chrome DevTools performance tracks** — owned by the Chrome Performance
-  Tracks plan: `@solidjs/web/performance-tracks`, `enablePerformanceTracks()`,
-  a `Solid` track group (Interactions, Propagation, Effects/Memos, Async,
+  Tracks plan: `@novajs/web/performance-tracks`, `enablePerformanceTracks()`,
+  a `Nova` track group (Interactions, Propagation, Effects/Memos, Async,
   Holds, Navigations, Server) emitted with `console.timeStamp` /
   `performance.measure` the way React 19.2's tracks are, staged adapter →
   engine records (`flush`, `create`, `effect`, `flight`, `fallback`) →
   Propagation track (each drain as a wave named by its root writes, the
   runs inside labelled `node ← cause`, flow-control internals folded into
-  their tag; Solid's answer to React's component flame, since nothing
+  their tag; Nova's answer to React's component flame, since nothing
   re-renders here — the graph the write travelled is the picture) →
   compiler source names (binding effects by target, primitives by declared
   identifier) → dev enrichments (`performanceIssue`, `console.createTask`
@@ -396,7 +396,7 @@ appear, and they shape which fields the records need.
 - **Sentry (`@sentry/solid-2`).** Items 1 and 2 are what the adapter is
   waiting on to replace `after_settle` and to join its INP span to a cause;
   item 4's findings become issues without adapter changes. The reviewer
-  brief in `getsentry/sentry-javascript` (`docs/solid-2-observe.md`) points
+  brief in `getsentry/sentry-javascript` (`docs/nova-2-observe.md`) points
   here from its open questions. Item 1 landed and the adapter kept
   `after_settle`, narrowed: #3604 observes a _returned_ thenable, so
   `onClick={() => { save().then(set) }}` still settles `idle` at once and
@@ -407,8 +407,8 @@ appear, and they shape which fields the records need.
   the `pageload`/`navigation` idle spans to the matched route pattern
   (`/users/:id`, source `route`); Sentry's Performance product keys on that
   name, and the 1.x `@sentry/solid` was two files of exactly this
-  (`solidRouterBrowserTracingIntegration`, `withSentryRouterRouting`). The
-  audits asked "what can Solid observe that React cannot" and never
+  (`novaRouterBrowserTracingIntegration`, `withSentryRouterRouting`). The
+  audits asked "what can Nova observe that React cannot" and never
   "what does a Sentry framework SDK have to do", and the e2e app had one
   route and no router. The data was flowing for every navigation but the
   first — `NavigationEvent.name` is the pattern — and missing on the server

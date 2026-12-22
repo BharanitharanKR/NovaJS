@@ -10,7 +10,7 @@ const path = require("path");
 const compilerDir = path.resolve(__dirname, "..");
 const { transformDirectives } = require(compilerDir);
 
-const RUNTIME = "@solidjs/web/server-functions";
+const RUNTIME = "@novajs/web/server-functions";
 const ROOT = "/project";
 const FILENAME = `${ROOT}/src/module.ts`;
 

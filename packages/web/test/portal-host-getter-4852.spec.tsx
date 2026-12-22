@@ -1,9 +1,9 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 import { expect, test } from "vitest";
-import { flush } from "solid-js";
+import { flush } from "nova-js";
 import { render, Portal } from "../src/index.js";
 
 // #4852: the `_$host` getter on a portal's nodes was the slot's own closure.

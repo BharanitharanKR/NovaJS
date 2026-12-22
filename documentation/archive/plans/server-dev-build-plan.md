@@ -14,24 +14,24 @@ Precedes every server item in
 Give the server runtime the same dev/prod split the client has, so that
 server-side diagnostics (a) exist, (b) run where developers can see them, and
 (c) flow through the one structured channel (`DEV.diagnostics`) that the
-console, `@solidjs/diagnostics` budgets, and agents already consume. Without
+console, `@novajs/diagnostics` budgets, and agents already consume. Without
 this, every server finding in the sketch has nowhere to go, and the
 attribution work has no server foothold.
 
 ## The facts this plan turns on (verified against `next`, 2026-09-06)
 
-1. **`solid-js` has no server dev build.** `packages/solid/rollup.config.js`
-   builds `src/server/index.ts` once, with _no_ `_SOLID_DEV_` replace at all;
+1. **`nova-js` has no server dev build.** `packages/nova/rollup.config.js`
+   builds `src/server/index.ts` once, with _no_ `_NOVA_DEV_` replace at all;
    `dist/server.js` is the only artifact for the `worker`/`deno`/`node`
-   conditions. `packages/solid/src/server/` contains **zero** `"_SOLID_DEV_"`
+   conditions. `packages/nova/src/server/` contains **zero** `"_NOVA_DEV_"`
    gates. Its 8 `console.warn`/`console.error` sites fire **unconditionally in
    production**: `[SERVER_WRITE]` (`signals.ts:696`), nested `<Reveal>` in
    `renderToString` (`flow.ts:357`), lazy asset resolution failures
    (`component.ts:123/284/296/380`), and the `failRender` fallbacks
    (`hydration.ts:183/190` — those two are error containment, not
    diagnostics, and stay).
-2. **`@solidjs/web`'s server dev checks are dead in every deployment.**
-   `packages/web/src/server.ts` has **26** `"_SOLID_DEV_"` gates (head/preload
+2. **`@novajs/web`'s server dev checks are dead in every deployment.**
+   `packages/web/src/server.ts` has **26** `"_NOVA_DEV_"` gates (head/preload
    descriptor validation ×~15, `useHead` tag/attribute warnings ×~8,
    "Unrecognized value. Skipped inserting" ×2, the #2982 late-header throw).
    The only server artifact is built with `replaceDev(false)` — by design, per
@@ -39,14 +39,14 @@ attribution work has no server foothold.
    these ever run outside the test suite (which runs from source, where the
    string literal is truthy). `head.ts` and `cookies.ts` each have one more.
 3. **The pattern already exists in the same package.**
-   `@solidjs/web/server-functions` ships `server.dev.js` via
+   `@novajs/web/server-functions` ships `server.dev.js` via
    `replaceDev(true)` and nests a `development` condition **inside**
    `worker`/`deno`/`node` in its exports — the correct shape, because at the
    top level `node` precedes `development` and would win. `./frames` server
-   does not (its sink bundles `_SOLID_DEV_`-gated runtime code, all stripped).
+   does not (its sink bundles `_NOVA_DEV_`-gated runtime code, all stripped).
 4. **The server facade has no diagnostics channel.** `server/index.ts:130`:
    `export const DEV = undefined;`. It imports only `$REFRESH` from
-   `@solidjs/signals`; `emitDiagnostic`, `DiagnosticEvent`, `DEV.diagnostics`,
+   `@novajs/signals`; `emitDiagnostic`, `DiagnosticEvent`, `DEV.diagnostics`,
    `attrHooks` do not exist on the server. It does have an owner tree
    (`getOwner`, `signals.ts:246`) and a component wrapper
    (`component.ts:65`) — the two things `ownerPath` needs.
@@ -63,26 +63,26 @@ attribution work has no server foothold.
   (sketch §3, §9.4). This plan is the dev half only.
 - No new server _verdicts_ (waterfalls, boundary timing). Those need the
   server hook surface (Phase 3 below is scoping only).
-- No change to what `dist/server.js` (prod) does, except that `solid-js`'s
+- No change to what `dist/server.js` (prod) does, except that `nova-js`'s
   prod server build gains the `replaceDev(false)` it should already have.
 
 ## Phases
 
 ### P0 — Build plumbing (the actual "server dev build")
 
-**`solid-js`** (`packages/solid/rollup.config.js`, `package.json`):
+**`nova-js`** (`packages/nova/rollup.config.js`, `package.json`):
 
 - Add `dist/server.dev.js` from `src/server/index.ts` with
   `replaceDev(true)`.
 - Add `replaceDev(false)` to the existing prod server build. Today it has no
   replace because the source has no gates; the moment P1 adds one, an
   un-replaced truthy string literal would take the dev branch in prod — the
-  exact #2982 failure `@solidjs/web` already hit.
+  exact #2982 failure `@novajs/web` already hit.
 - Exports: nest `development` under `worker`, `deno`, `node` (copy the
   `./server-functions` shape). Do **not** rely on the top-level `development`
   key; `node` matches first.
 
-**`@solidjs/web`** (`packages/web/rollup.config.js`, `package.json`):
+**`@novajs/web`** (`packages/web/rollup.config.js`, `package.json`):
 
 - Add `dist/server.dev.js` from `src/index.server.ts` with
   `replaceDev(true)`; same external list as the prod server build.
@@ -97,14 +97,14 @@ attribution work has no server foothold.
   replace actually happened (a string scan cannot — folding erases the
   marker either way, as the existing comment notes).
 - A resolution test: with conditions `["node", "development", "import"]`,
-  `solid-js` and `@solidjs/web` both resolve to `*.dev.js`; with
+  `nova-js` and `@novajs/web` both resolve to `*.dev.js`; with
   `["node", "import"]` both resolve to prod. Cheap to write with
   `import.meta.resolve` or `resolve.exports`, and it catches the
   key-ordering trap permanently.
 - Size: server artifacts are not in `scripts/size/` scenarios (browser-only).
   No cap changes. Note it in the changeset anyway.
 
-**Changeset**: `solid-js` + `@solidjs/web`, patch (prerelease). Call out the
+**Changeset**: `nova-js` + `@novajs/web`, patch (prerelease). Call out the
 dev-SSR behavior change from fact 5.
 
 **P0 status (2026-09-07): done as specified**, with these notes:
@@ -115,72 +115,72 @@ dev-SSR behavior change from fact 5.
 - Resolution test spawns Node with `--conditions` and reads
   `import.meta.resolve` rather than reimplementing the exports algorithm —
   Node's resolver is the reference. It covers all five server entries
-  (`solid-js`, `@solidjs/web`, `./frames`, `./frames/server`,
+  (`nova-js`, `@novajs/web`, `./frames`, `./frames/server`,
   `./server-functions`) under `node`, `worker`, and `deno`, with and without
   `development`, and requires the `link` build step (self-symlink) to have run.
 - Not in the list above, and the first thing the dev artifacts needed to be
   _for_ anything: both server entries hard-coded their public dev flags
-  (`solid-js` `export const DEV = undefined`, `@solidjs/web`
+  (`nova-js` `export const DEV = undefined`, `@novajs/web`
   `export const isDev = false`), so a dev artifact was internally dev and
-  externally prod. Both now gate on `"_SOLID_DEV_"` like the client entries;
-  `solid-js`'s server `DEV` re-exports signals' object, which is the channel
+  externally prod. Both now gate on `"_NOVA_DEV_"` like the client entries;
+  `nova-js`'s server `DEV` re-exports signals' object, which is the channel
   P1 emits into. The export-parity test asserted the old `undefined`; it now
   asserts identity with the client's `DEV`.
-- Artifact check: `@solidjs/web` `dist/server.dev.js` is +5.5 KB over prod
+- Artifact check: `@novajs/web` `dist/server.dev.js` is +5.5 KB over prod
   (the 26 gates live; late header throws vs `console.error`s; `isDev` true).
-  `solid-js` `dist/server.dev.js` differs from prod only in `DEV` — no other
+  `nova-js` `dist/server.dev.js` differs from prod only in `DEV` — no other
   gates in `src/server/` until P1.
 - Tests: web `test/server/dist-server-dev-artifact.spec.tsx` (late header
   throws, `isDev === true`), `dist-server-artifact.spec.tsx` (+`isDev ===
-false`), `exports-server-conditions.spec.tsx`; solid
+false`), `exports-server-conditions.spec.tsx`; nova
   `test/server/dist-server-artifact.spec.ts` (`DEV` undefined in prod, is
-  signals' object in dev, same export surface). Full `@solidjs/web`
-  (712/764/165), `solid-js` (588), and type tests green.
+  signals' object in dev, same export surface). Full `@novajs/web`
+  (712/764/165), `nova-js` (588), and type tests green.
 - Naming: the server dev builds made the legacy bare `dist/dev.js` names
   ambiguous (dev of which entry?), so the three remaining ones were renamed
   to the `<entry>.dev.*` convention the rest of the repo already used —
-  `solid.dev.*`, `web.dev.*`, `universal.dev.*`. Signals keeps `dev.js` vs
+  `nova.dev.*`, `web.dev.*`, `universal.dev.*`. Signals keeps `dev.js` vs
   `prod/` (chunked dir for the mangle pass; a restructure, not a rename).
   The resolution test now pins the client pairing under `browser` too.
-- `@solidjs/signals`' `require` branch had no `development` condition
+- `@novajs/signals`' `require` branch had no `development` condition
   (`dist/node.cjs` was `__DEV__: false` only), so CJS hosts loading
   `server.dev.cjs` got signals' prod object and `DEV` came back `undefined` —
   a dev artifact lying about the one export P1 will emit through. Fixed in
   the same PR with a `dist/node.dev.cjs`; then made moot when CJS was removed
   across the board (observe-tier-plan, "CJS"): there is one module graph per
   tier now and `require()` reaches it through the same conditions `import`
-  does. The resolution test still walks the `require` hops (`@solidjs/web` →
-  `solid-js` → `@solidjs/signals`) and pins all three landing on the same
+  does. The resolution test still walks the `require` hops (`@novajs/web` →
+  `nova-js` → `@novajs/signals`) and pins all three landing on the same
   ESM files per tier, and loads the chain through a real CJS `require` to
   prove the graph is `require(esm)`-safe (no top-level `await`).
-- `solid-js#test` now depends on `solid-js#build` in `turbo.json` — it had
+- `nova-js#test` now depends on `nova-js#build` in `turbo.json` — it had
   no dist-based tests until this work, so it was the one package whose test
   task didn't wait for its own build.
 
 ### P1 — A server diagnostics channel
 
-Decision: **reuse `@solidjs/signals`'s channel, do not fork it.**
+Decision: **reuse `@novajs/signals`'s channel, do not fork it.**
 
 > **Update 2026-09-08.** `observe-tier-plan.md` PR A landed between P0 and
 > P1 and renames what the bullets below refer to: the channel is
 > `OBSERVE.diagnostics` (`OBSERVE` exists in dev and observe builds); the
 > console face is `DEV.report` (dev only; the footer is registered through an
-> internal seam `solid-js` imports, no longer a `DEV` member); the server
-> gates wiring on the `"_SOLID_OBSERVE_"` literal and checks on
-> `"_SOLID_DEV_"`; `emit` accepts an explicit `ownerPath`, so the server
+> internal seam `nova-js` imports, no longer a `DEV` member); the server
+> gates wiring on the `"_NOVA_OBSERVE_"` literal and checks on
+> `"_NOVA_DEV_"`; `emit` accepts an explicit `ownerPath`, so the server
 > labels its own owners without signals walking `SSROwner._parent`.
 > `dist/server.observe.*` already exists (exporting a live `OBSERVE`); P1
 > gives it content. Read `DEV.diagnostics` below as `OBSERVE.diagnostics`.
 
 > **Landed 2026-09-13 (P1 + P2, one PR).** Two helper modules hold the
-> gates — `packages/solid/src/server/diagnostics.ts` and
+> gates — `packages/nova/src/server/diagnostics.ts` and
 > `packages/web/src/diagnostics.ts` — with three verbs: `emitFinding`
 > (observe + dev: emit, and in dev report through `DEV.report`),
 > `recordFinding` (emit only, for a site that throws its message — the throw
 > is the console face), `devCheck` (`emitFinding` behind the dev gate, so the
 > observe artifact carries neither the call nor the text). Every call site is
-> additionally wrapped in a literal `if ("_SOLID_OBSERVE_")` / `if
-("_SOLID_DEV_")` so Rollup drops the message strings from the tiers below.
+> additionally wrapped in a literal `if ("_NOVA_OBSERVE_")` / `if
+("_NOVA_DEV_")` so Rollup drops the message strings from the tiers below.
 > `ownerPath`: `createComponent` on the server wraps the call in a
 > transparent owner labelled `_name` (`createComponentOwner` — no hydration
 > id consumed, no `ownerCreations` tick) in observe/dev, and the core's
@@ -193,7 +193,7 @@ Decision: **reuse `@solidjs/signals`'s channel, do not fork it.**
 > existing dev throw / prod log), `SERVER_ERROR_SANITIZED`
 > (`sanitizeServerError`, `data.source: "server-function"`, `data.error` the original). The server entry also
 > installs the client's repair-guide console footer (`src/console-footer.ts`,
-> shared). Specs: `packages/solid/test/server/server-diagnostics.spec.ts`,
+> shared). Specs: `packages/nova/test/server/server-diagnostics.spec.ts`,
 > `packages/web/test/server/server-diagnostics.spec.tsx`,
 > `packages/web/test/frames-marker-corruption.spec.tsx`. Docs: RFC 08
 > "Server rendering" + quick reference; the reactivity-diagnostics skill.
@@ -220,28 +220,28 @@ Decision: **reuse `@solidjs/signals`'s channel, do not fork it.**
 > reserved slot was invisible and the hole's content took fresh ids from the
 > enclosing counter (`_hk=3` where the client expects `_hk=10`). The scope
 > now swaps the nearest id-bearing owner
-> (`packages/solid/test/server/ssr-scope.spec.ts`). The web server suite
+> (`packages/nova/test/server/ssr-scope.spec.ts`). The web server suite
 > compiles with `componentNames` (`vite.config.server.mjs`), so its
 > hydration-id and diagnostics specs run against the labelled shape.
 
 - The server facade imports `DEV` (and the `emitDiagnostic` /
-  `DiagnosticEvent` types) from `@solidjs/signals`, every use behind
-  `"_SOLID_DEV_"` so the prod server build folds it out and never touches
+  `DiagnosticEvent` types) from `@novajs/signals`, every use behind
+  `"_NOVA_DEV_"` so the prod server build folds it out and never touches
   `DEV` (which is `undefined` in signals' prod build). On node in dev,
   signals resolves to `dist/dev.js` via its top-level `development` condition
   (no `node` key ahead of it in signals' exports — verified), so the channel is
   live exactly when the server dev build is.
 - Payoff: `DEV.diagnostics.subscribe/capture` and therefore
-  `@solidjs/diagnostics`'s `captureArtifact` work around `renderToStream` /
+  `@novajs/diagnostics`'s `captureArtifact` work around `renderToStream` /
   `renderToString` with **no new fixture code**. Server findings land in the
   same JSONL artifact and the same budgets as client ones. This is the
   "one mechanism, N front-ends" rule applied to the server.
 - `server/index.ts` stops exporting `DEV = undefined` and re-exports the
-  signals `DEV` under the same `_SOLID_DEV_` gate the client entry uses, so
-  `import { DEV } from "solid-js"` means the same thing on both sides.
+  signals `DEV` under the same `_NOVA_DEV_` gate the client entry uses, so
+  `import { DEV } from "nova-js"` means the same thing on both sides.
 - `ownerPath`: the server component wrapper labels owner roots `<Name>` the
   way the client wrapper does on `diagnostics-expansion`
-  (`packages/solid/src/client/core.ts:213`). Coordinate with that branch —
+  (`packages/nova/src/client/core.ts:213`). Coordinate with that branch —
   land after it, reuse its label helper rather than duplicating.
 - Server-side `reportDiagnostic` (console face): the branch introduces one in
   signals core; the server uses it as-is. Until the branch lands, emit +
@@ -251,7 +251,7 @@ Decision: **reuse `@solidjs/signals`'s channel, do not fork it.**
 
 Every server `console.warn` that is a diagnostic becomes
 `emitDiagnostic({ code, kind, severity, message, ... })` + report, behind
-`"_SOLID_DEV_"`. Proposed codes (kinds reuse the existing `DiagnosticKind`
+`"_NOVA_DEV_"`. Proposed codes (kinds reuse the existing `DiagnosticKind`
 set plus `"ssr"` and `"head"`; add both to the union):
 
 | Today                                                                      | Code                             | Severity | Notes                                                                              |
@@ -270,8 +270,8 @@ set plus `"ssr"` and `"head"`; add both to the union):
 Not converted: `hydration.ts:183/190` `failRender ?? console.error` (error
 containment; the structured face is `SSR_RENDER_ERROR_CONTAINED` above).
 
-Update `documentation/solid-2.0/08-dev-diagnostics.md` (server section) and
-`packages/solid/skills/reactivity-diagnostics/SKILL.md` with the new codes
+Update `documentation/nova-2.0/08-dev-diagnostics.md` (server section) and
+`packages/nova/skills/reactivity-diagnostics/SKILL.md` with the new codes
 and repairs. The `DiagnosticCode` union in signals `dev.ts` grows
 accordingly — the server imports the type, so the codes live in one place.
 
@@ -295,28 +295,28 @@ type/tooling reuse, with unused members no-op.
 > has no re-runs to attribute, so what an observer wants from it is not
 > engine hooks but _events_: a server-function execution settled, a render
 > failed, a boundary flushed. That surface is `OBSERVE.server` — an empty
-> `ServerObserve` interface declared in `@solidjs/signals`, re-exported by
-> `solid-js`, and populated (object at load, type by `declare module
-"solid-js"` augmentation) by `@solidjs/web`'s server entries. First channel:
+> `ServerObserve` interface declared in `@novajs/signals`, re-exported by
+> `nova-js`, and populated (object at load, type by `declare module
+"nova-js"` augmentation) by `@novajs/web`'s server entries. First channel:
 > `OBSERVE.server.invocations` (`subscribe("invocation", (event, live) =>
 …)`), emitted from both server-function legs. _(Since C3, 2026-09-14: the
 > channel is `OBSERVE.server.records`, generic over record type — the
-> `"boundary"` record from solid-js's server entry joined the `"invocation"`
-> one — and the objects and the `records`/`trace` members are solid-js's,
-> with web augmenting solid-js's `ServerRecords`/`ServerTrace`; see
+> `"boundary"` record from nova-js's server entry joined the `"invocation"`
+> one — and the objects and the `records`/`trace` members are nova-js's,
+> with web augmenting nova-js's `ServerRecords`/`ServerTrace`; see
 > `sentry-integration-plan.md` C3. Since C4's client half, 2026-09-15: the
 > channel is the core's `OBSERVE.records`, on both platforms — see C4
 > there; `OBSERVE.server` keeps only `trace`.)_ Observe-tier only: web now
 > ships `dist/server.observe.js`, `server-functions/dist/server.observe.js`
 > and `frames/dist/server.observe.js` under the `observe` condition (the P0
 > plumbing, third flavour), and every emit site folds out of prod behind
-> `"_SOLID_OBSERVE_"`. State hangs off the shared `OBSERVE` object under a
+> `"_NOVA_OBSERVE_"`. State hangs off the shared `OBSERVE` object under a
 > registered symbol because each web server bundle carries its own copy of
 > the runtime; `AttributionHooks` stays client-only. Spec:
 > `packages/web/test/server/server-observe-invocations.spec.tsx`; user docs
 > in RFC 08 (`OBSERVE.server`) and RFC 10 (observing invocations).
 
-### P4 — `@solidjs/diagnostics` server scenario
+### P4 — `@novajs/diagnostics` server scenario
 
 One test: `captureArtifact(() => renderToStream(<App/>))` on the dev server
 build asserts a seeded `HEAD_TAG_INVALID` and a seeded `SERVER_WRITE` appear
@@ -346,17 +346,17 @@ becomes the contract test for server codes.
 > it) and async under `renderToString` (a legitimate posture). Both are
 > readable off the tables if an agent wants them.
 >
-> **(c) The artifact.** `@solidjs/diagnostics` format v5 adds
+> **(c) The artifact.** `@novajs/diagnostics` format v5 adds
 > `artifact.server: { boundaries, invocations } | null`, folded from
 > `OBSERVE.server.records` when the server runtime installed its surface
 > (`null` otherwise — client captures, the browser bridge). _(v6, with C4's
 > client half: `artifact.records.{boundary, invocation, frame, call}`,
 > folded from the core's `OBSERVE.records` on both platforms and always
 > present.)_ The package's runtime
-> imports are `@solidjs/signals` alone: it reads the channel by its contract
+> imports are `@novajs/signals` alone: it reads the channel by its contract
 > (`subscribe(type, listener)`). Its record tables are typed off the
 > runtimes' own catalogue (`RecordEvent<K>` for `boundary`, `recovery`,
-> `invocation`, `frame`, `call`; `solid-js` and `@solidjs/web` are type-only
+> `invocation`, `frame`, `call`; `nova-js` and `@novajs/web` are type-only
 > peers) — the hand-mirrored `BoundaryRecord`/`InvocationRecord`/`FrameRecord`/
 > `CallRecord` this first shipped with are gone; the web server suite pins
 > the tables to the runtime types at compile time. JSONL egress adds one line per record. The contract
@@ -370,9 +370,9 @@ becomes the contract test for server codes.
 
 ## Decisions (resolved 2026-09-06)
 
-- **D1 — Server diagnostics are dev-only.** The 8 `solid-js` server warnings
+- **D1 — Server diagnostics are dev-only.** The 8 `nova-js` server warnings
   fire in prod today by accident of having no gate, not by design. All
-  diagnostics move behind `"_SOLID_DEV_"`, matching the client.
+  diagnostics move behind `"_NOVA_DEV_"`, matching the client.
   `[SERVER_WRITE]`'s "will become an error" is a deprecation notice — a dev
   concern. Error containment (`failRender ?? console.error`) is not a
   diagnostic and stays as is.
@@ -388,17 +388,17 @@ becomes the contract test for server codes.
   Vite's `ssr.resolve.conditions` include `development|production`, but
   _externalized_ SSR deps are resolved by Node, which knows nothing of
   `development` unless `ssr.resolve.externalConditions` includes it or the
-  packages are `noExternal`. `vite-plugin-solid` sets `noExternal` for the
-  solid packages (to honor the `solid` condition) — verify this in the plugin
+  packages are `noExternal`. `@novajs/vite-plugin` sets `noExternal` for the
+  nova packages (to honor the `nova` condition) — verify this in the plugin
   repo before claiming the dev build is reachable. **Canary:**
-  `@solidjs/web/server-functions` already has a dev variant; if it resolves to
+  `@novajs/web/server-functions` already has a dev variant; if it resolves to
   `server.dev.js` in a Vite dev SSR request today, the new ones will. If it
   does not, that is a pre-existing bug this plan surfaces, and the fix is in
   the plugin (externalConditions or noExternal), not here.
 - **Non-Vite servers** (plain Node, Deno, workers in dev) need
   `--conditions=development` or the runtime equivalent. Document it; it is
   the same story as any dual-build package.
-- **Mixed resolution**: `@solidjs/web` server externalizes `solid-js`; the
+- **Mixed resolution**: `@novajs/web` server externalizes `nova-js`; the
   host resolves each package independently. Both must get `development`
   together. The resolution test in P0 pins this for the two packages; the
   plugin is responsible for passing the condition.
@@ -407,7 +407,7 @@ becomes the contract test for server codes.
   and migration note.
 - **Test suite already runs dev branches** (source, truthy literal), so P0
   changes nothing about test coverage of the gates — but it also means the
-  suite never exercised the _prod_ path of `solid-js`'s server entry either.
+  suite never exercised the _prod_ path of `nova-js`'s server entry either.
   The artifact tests are the only guard; write them.
 
 ## Related

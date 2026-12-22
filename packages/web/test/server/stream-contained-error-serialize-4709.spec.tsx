@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  *
  * A failure an `<Errored>` already contained, whose error the default
  * serializer cannot encode (#4709 review). Since #4709 a value that fails to
@@ -29,9 +29,9 @@ import {
   Loading,
   renderToStream,
   type ServerErrorContext
-} from "@solidjs/web";
+} from "@novajs/web";
 import { provideRequestEvent } from "../../storage/src/index.js";
-import { createMemo } from "solid-js";
+import { createMemo } from "nova-js";
 import { settle, watchEscapes } from "./stream-settle-harness.js";
 
 const unserializable = (message = "x") => Object.assign(new Error(message), { fn() {} });

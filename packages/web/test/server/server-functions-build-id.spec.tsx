@@ -18,11 +18,11 @@ import {
   configureServerFunctionsServer,
   handleServerFunctionRequest,
   registerServerFunction
-} from "@solidjs/web/server-functions/server";
+} from "@novajs/web/server-functions/server";
 import {
   configureServerFunctionsClient,
   createServerReference
-} from "@solidjs/web/server-functions/client";
+} from "@novajs/web/server-functions/client";
 
 const BUILD_HEADER = "X-Server-Function-Build";
 const UNKNOWN_HEADER = "X-Server-Function-Unknown";
@@ -37,7 +37,7 @@ function sendBuildId(buildId: string) {
   });
 }
 
-const RequestContext = Symbol.for("solid.RequestContext");
+const RequestContext = Symbol.for("nova.RequestContext");
 
 beforeAll(() => {
   (globalThis as any)[RequestContext] = new AsyncLocalStorage();

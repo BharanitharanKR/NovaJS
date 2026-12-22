@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 /**
@@ -21,7 +21,7 @@ import {
   For,
   Loading,
   refresh
-} from "solid-js";
+} from "nova-js";
 
 const tick = async () => {
   for (let i = 0; i < 6; i++) await Promise.resolve();

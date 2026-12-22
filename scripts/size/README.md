@@ -8,7 +8,7 @@ compiled-template scenarios — a compiled floor and a JSX todo app in CSR and
 hydrating form — the frames client as a package, two server-component PAGES:
 base and live, their two compiled counterparts — the same pages as JSX with
 the templates a real page has — the same two hand-written pages under
-`@solidjs/router`, and two server-entry floors: `getRequestEvent`/`isServer` and
+`@novajs/router`, and two server-entry floors: `getRequestEvent`/`isServer` and
 `renderToString`) with hard brotli limits on the eager entry chunk. CI fails
 when a scenario exceeds its limit and grew more than a small minified
 allowance over its base (see [The gate](#the-gate)) — that means tree-shaking regressed, or a deliberate
@@ -113,9 +113,9 @@ that splits this way (its ledger note says why).
 
 Scenarios bundle for the browser unless they set `platform`/`conditions`.
 The `server:` scenarios bundle for Node (Rolldown's node conditions, no
-`development`) with `solid-js`/`@solidjs/web` aliased to their
+`development`) with `nova-js`/`@novajs/web` aliased to their
 `dist/server.js` — what the `node` export condition selects — and seroval
-bundled from `@solidjs/web`'s own dependency edge, as the page scenarios
+bundled from `@novajs/web`'s own dependency edge, as the page scenarios
 bundle it.
 
 Until 2026-09-26 the harness measured with esbuild through `size-limit`. The
@@ -126,19 +126,19 @@ the table is in the switch PR and each scenario's ledger note in
 ## The router scenarios
 
 `page: base + router` and `page: live + router` are the two page scenarios
-plus `@solidjs/router` 2.0 — the Solid 2 line (`2.0.0-next.*`), a
+plus `@novajs/router` 2.0 — the Nova 2 line (`2.0.0-next.*`), a
 devDependency of this directory pinned exactly like Rolldown (a router
 upgrade is a re-base, recorded like any other cap change). It resolves from
-this directory's `node_modules`; its `solid-js` / `@solidjs/web` imports go
+this directory's `node_modules`; its `nova-js` / `@novajs/web` imports go
 through the page alias to the built dists like everything else, and
 `.npmrc`'s `legacy-peer-deps` keeps npm from installing those peers from the
 registry for nothing. The router's own modules report as the `other`
 package. These are not floors: their caps are inline, and the two page
 floors stay the gate on the runtime alone.
 
-The router is resolved through its **`solid` export condition**
-(`solidConditions` in `scenarios.js`: `solid` ahead of Rolldown's browser
-set, the order `@solidjs/vite-plugin` gives Vite), which is `dist/index.jsx`
+The router is resolved through its **`nova` export condition**
+(`novaConditions` in `scenarios.js`: `nova` ahead of Rolldown's browser
+set, the order `@novajs/vite-plugin` gives Vite), which is `dist/index.jsx`
 plus the router's per-module output — two of those modules are JSX, compiled
 at measure time by the measured checkout's compiler like a compiled
 scenario's fixtures (the scenarios set `compile`), hydratable as an SSR'd
@@ -147,11 +147,11 @@ app compiles them. That is what a Vite application ships. The package's
 `inlineDynamicImports`, which turns the lazy server-form fallback
 (`data/events`' `import("./serverForms.js")`) into a static edge to the
 action layer, `query` and the flight consumer — eager there, a lazy chunk
-under `solid`. Until 2026-10-08 (router `2.0.0-next.35`) the scenarios
+under `nova`. Until 2026-10-08 (router `2.0.0-next.35`) the scenarios
 resolved the flat build and overstated the router by 2.7 KB brotli / 8.4 KB
-minified on the base page; the switch to `solid` landed with the
+minified on the base page; the switch to `nova` landed with the
 `2.0.0-next.37` re-base (the dated notes in `scenarios.js` separate the two).
-Under `solid` the live + router page's eager graph is two chunks (Rolldown
+Under `nova` the live + router page's eager graph is two chunks (Rolldown
 hoists the runtime the entry shares with the lazy server-form chunk into a
 statically-imported chunk), counted the way the compiled live page is.
 
@@ -165,7 +165,7 @@ helpers were never on the gate. A scenario with `compile` is JSX under
 with an element spread, `merge`/`omit`, a component spread, delegated and
 direct events, `class`/`style` objects, a keyed `<For>`, `<Show>`,
 `<Loading>` around a `lazy()` child and a store — compiled at measure time
-by the **native `@solidjs/compiler` of the checkout being measured**
+by the **native `@novajs/compiler` of the checkout being measured**
 (`packages/compiler/index.js`, so the compare job measures the base with the
 base's compiler) in client DOM mode with the production posture the Vite
 plugin uses (`dev: false`, `hydratable` from the scenario), then bundled like
@@ -215,7 +215,7 @@ exception). The ratchet may lower a frozen floor like any cap.
 
 `npm run size` (`size.mjs`) gates every scenario and prints, with each result,
 the lazy chunks and the minified bytes each package contributed (`signals`,
-`solid`, `web`, `web/frames`, `web/server-functions`, …), so a bump is
+`nova`, `web`, `web/frames`, `web/server-functions`, …), so a bump is
 attributed in the log that reports it. Minified bytes are the attributable
 unit; brotli compresses across module boundaries. `node attribute.mjs [name]
 [--min bytes]` lists the individual dist modules of matching scenarios.

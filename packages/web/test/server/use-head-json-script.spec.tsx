@@ -1,9 +1,9 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  */
 import { describe, expect, test } from "vitest";
-import { createMemo } from "solid-js";
-import { Loading, renderToStream, renderToString, useHead } from "@solidjs/web";
+import { createMemo } from "nova-js";
+import { Loading, renderToStream, renderToString, useHead } from "@novajs/web";
 // @ts-expect-error jsdom ships no types; used only to parse the rendered document
 import { JSDOM } from "jsdom";
 

@@ -22,8 +22,8 @@ byte-identical to today under every bundler.
 
 ## Decisions
 
-- **D1 — Names.** Flag `__OBSERVE__` (signals) / `"_SOLID_OBSERVE_"`
-  (solid-js, web); export condition `observe`; runtime export `OBSERVE`.
+- **D1 — Names.** Flag `__OBSERVE__` (signals) / `"_NOVA_OBSERVE_"`
+  (nova-js, web); export condition `observe`; runtime export `OBSERVE`.
 - **D2 — Invariant `__DEV__ ⇒ __OBSERVE__`.** Dev builds replace both true;
   observe builds `__DEV__: false, __OBSERVE__: true`; prod both false.
   Asserted where the flags are consumed (`dev.ts`) so a misconfigured build
@@ -35,25 +35,25 @@ byte-identical to today under every bundler.
   harness (`scripts/size/`, size-limit's esbuild preset) would therefore
   charge runtime-gated wiring on every PR, and esbuild/webpack users would
   pay it — abandoning the #2883 invariant the caps defend. So no runtime
-  gates: `"_SOLID_OBSERVE_"` is a replaced literal like `"_SOLID_DEV_"`, and
+  gates: `"_NOVA_OBSERVE_"` is a replaced literal like `"_NOVA_DEV_"`, and
   packages ship an observe flavor only for entries that contain wiring:
-  - `@solidjs/signals`: `dist/observe/` (per-module tree like `prod/`,
+  - `@novajs/signals`: `dist/observe/` (per-module tree like `prod/`,
     mangled).
-  - `solid-js`: `dist/solid.observe.js` — the component root + label
+  - `nova-js`: `dist/nova.observe.js` — the component root + label
     and the flow-control memo names (`<For>`, `<Repeat>`, `<Show>`'s
     "condition value"/"condition"/"value", `<Match>`'s, `children`); and
     `dist/server.observe.js`, which today differs from prod only in
     exporting a live `OBSERVE` — it exists so `import { OBSERVE } from
-"solid-js"` agrees with `@solidjs/signals` when both resolve under
+"nova-js"` agrees with `@novajs/signals` when both resolve under
     `observe` in one process. P1's server labels give it content.
-  - `@solidjs/web`: `dist/web.observe.js` (3 `withInteraction` sites).
-  - `@solidjs/universal`: `dist/universal.observe.js` (renderer-effect
+  - `@novajs/web`: `dist/web.observe.js` (3 `withInteraction` sites).
+  - `@novajs/universal`: `dist/universal.observe.js` (renderer-effect
     fallback names, "renderer render").
   - frames, server-functions, storage, serialization, h, html, element: no
     wiring → no flavor; under `observe` they fall through to prod (pinned by
     the exports-resolution test).
 - **D4 — `_name` is reserved from property mangling** in observe (and prod,
-  harmlessly). It is the one cross-package field: `solid-js` writes it on
+  harmlessly). It is the one cross-package field: `nova-js` writes it on
   signals' owners for component labels. Every other `_`-field stays private
   to signals. Server owners (`SSROwner`) are not signals' owners, so the
   server never relies on signals walking its `_parent`: `emit` accepts an
@@ -63,9 +63,9 @@ capture, emit }, attribution: { install, installed, withInteraction },
 records: { subscribe, observed, emit } }` (the live node travels as a
   listener's second argument, not through a lookup); `DEV` = `{ hooks, getChildren, getSignals, getParent,
 getSources, getObservers, report, setConsoleFooter }`. _(As landed, then
-  pruned: `attribution.install` is internal to `@solidjs/signals` — only
+  pruned: `attribution.install` is internal to `@novajs/signals` — only
   `installed` is public, as an opaque presence check; `setConsoleFooter` is an
-  `@internal` seam `solid-js` imports, not a `DEV` member; `OBSERVE` also
+  `@internal` seam `nova-js` imports, not a `DEV` member; `OBSERVE` also
   carries `ownerPath(subject)`, and `DEV` carries `guideUrl(code)`.)_
 - **D6 — The engine is an entry, not a member.** `OBSERVE.attribution` is the
   core's side only: the hook slot (`install(hooks)` — since made internal;
@@ -73,8 +73,8 @@ getSources, getObservers, report, setConsoleFooter }`. _(As landed, then
   interaction frame (`withInteraction`, which the web runtime calls on every
   dispatch and which is `fn()` with no engine installed). The engine —
   `enable/disable/history(type)/why/costs/feedback/markFlight/
-formatRerun/formatOrigin` — is `@solidjs/signals/attribution` (re-exported as
-  `solid-js/attribution`). Nothing reachable from the core index may import
+formatRerun/formatOrigin` — is `@novajs/signals/attribution` (re-exported as
+  `nova-js/attribution`). Nothing reachable from the core index may import
   `core/attribution.ts`. Measured 2026-09-08: with the engine referenced
   statically from `OBSERVE.attribution` the observe CSR scenario was 23.79 KB
   against prod's 12.91; as an entry it is 14.20 KB (+1.29 KB, the wiring
@@ -88,7 +88,7 @@ formatRerun/formatOrigin` — is `@solidjs/signals/attribution` (re-exported as
 
 ## PR A (this plan) — flags, split, flavors, caps, engine entry
 
-### `@solidjs/signals`
+### `@novajs/signals`
 
 Build: `globals.d.ts` declares `__OBSERVE__`. Rollup adds `dist/observe/`
 (`__DEV__: "false", __OBSERVE__: "true"`, `preserveModules`, no prettier,
@@ -127,30 +127,30 @@ calls, `devTrack*`/`devCheck*`, strict-read state, `Symbol(__DEV__ ? … : 0)`
 descriptions, `__DEV__ ? "message" : ""` error text, `verdict.ts:662`
 invariant hook install.
 
-### `solid-js`
+### `nova-js`
 
-- `client/core.ts`: `IS_OBSERVE = "_SOLID_OBSERVE_"`. Component wrapper:
+- `client/core.ts`: `IS_OBSERVE = "_NOVA_OBSERVE_"`. Component wrapper:
   under `IS_OBSERVE`, a transparent root with `owner._name = "<Name>"`
   (today's `devComponent` minus the non-function check, which stays
   `IS_DEV`). Prod path unchanged (`untrack(() => Comp(props))`).
 - `index.ts` / `server/index.ts`: `export const OBSERVE = IS_OBSERVE ?
 _OBSERVE : undefined` beside `DEV`. Server `IS_OBSERVE` exists but no
   server wiring yet (P1).
-- Rollup: `replaceDev(isDev, isObserve)`; add `dist/solid.observe.*`;
+- Rollup: `replaceDev(isDev, isObserve)`; add `dist/nova.observe.*`;
   `observe` condition nested under `browser` after `development`.
 
-### `@solidjs/web`
+### `@novajs/web`
 
 - `client.ts`: the three `withInteraction` wraps gate on `IS_OBSERVE`
-  (`"_SOLID_OBSERVE_"`) and call `OBSERVE.attribution.withInteraction`.
+  (`"_NOVA_OBSERVE_"`) and call `OBSERVE.attribution.withInteraction`.
 - Rollup: `dist/web.observe.*`; `observe` under `browser` for `.`.
 
 ### Consumers
 
-`@solidjs/diagnostics` `capture.ts`/`browser.ts` → `OBSERVE` (they only
-touch `diagnostics` and `attribution`); `@solidjs/universal` label site;
+`@novajs/diagnostics` `capture.ts`/`browser.ts` → `OBSERVE` (they only
+touch `diagnostics` and `attribution`); `@novajs/universal` label site;
 skills and README text `DEV.attribution` → `OBSERVE.attribution`;
-`solid/test/dev.spec.ts`, `universal/test/diagnostic-names.spec.js`.
+`nova/test/dev.spec.ts`, `universal/test/diagnostic-names.spec.js`.
 
 ### Tests
 
@@ -159,11 +159,11 @@ skills and README text `DEV.attribution` → `OBSERVE.attribution`;
   has no `console.` calls from `reportDiagnostic` paths (string scan is fine
   here — the function itself must be absent).
 - Exports resolution (extend `exports-server-conditions.spec.tsx`):
-  `browser+observe` → `solid.observe.js`, `web.observe.js`, signals
+  `browser+observe` → `nova.observe.js`, `web.observe.js`, signals
   `observe/index.js`; frames/server-functions fall through to prod;
   `browser+development` still wins over `observe` when both are present
   (dev ⊃ observe, so `development` must be listed first).
-- `solid-js` client under observe: component label appears in `ownerPath`
+- `nova-js` client under observe: component label appears in `ownerPath`
   of an emitted event; prod artifact has no `_name` write (string scan).
 
 ### Size and perf
@@ -171,13 +171,13 @@ skills and README text `DEV.attribution` → `OBSERVE.attribution`;
 - `scripts/size/.size-limit.js`: new "CSR, observe tier" scenario aliasing
   the three observe artifacts, own cap. Existing prod scenarios did not move
   (measured 2026-09-08: prod `web.js`/`universal.js` byte-identical;
-  `solid.js` and signals `prod/index.js` differ only by
+  `nova.js` and signals `prod/index.js` differ only by
   `const OBSERVE = undefined` + its export).
 - Measured observe cost: 14.20 KB vs prod CSR 12.91 KB (+1.29 KB — the
   wiring, labels, edge counters with their two warning texts, the channel,
-  the interaction frame, solid-js's labelled component root). A second
+  the interaction frame, nova-js's labelled component root). A second
   scenario, "observe tier + attribution engine enabled", imports
-  `solid-js/attribution` and measures 23.91 KB: the engine is 9.7 KB brotli,
+  `nova-js/attribution` and measures 23.91 KB: the engine is 9.7 KB brotli,
   opt-in. Before D6 the observe scenario alone was 23.79 KB.
 - Signals bench: `SIGNALS_TIER=observe pnpm bench` compiles the source as
   the observe tier (`__DEV__` false, `__OBSERVE__` true, hooks not
@@ -214,7 +214,7 @@ _Status (2026-09-16)._ Landed, in three pieces:
   it); since superseded — the lookup is gone, and the node arrives beside the
   record as the listener's second argument (`OBSERVE.records.subscribe("rerun",
 (event, live) => …)`, `OBSERVE.diagnostics.subscribe((event, subject) =>
-…)`). `@solidjs/diagnostics` stores re-runs verbatim (as `RerunEvent`
+…)`). `@novajs/diagnostics` stores re-runs verbatim (as `RerunEvent`
   itself — the `RerunRecord` alias it carried for a while is gone).
 - **Clocks: no per-record `ts`.** Every `at` the engine and the runtimes emit
   is on the `performance.now()` clock, consistently; a second clock per
@@ -228,7 +228,7 @@ _Status (2026-09-16)._ Landed, in three pieces:
 **Engine diet — measured, then done (2026-09-16, second PR).** The fold
 surface is named exports: `costs()`, `feedback()`, `why()`,
 `subscriptions()`, `formatRerun()`, `formatOrigin()` from
-`@solidjs/signals/attribution`; `attribution` keeps `enable`/`disable`/
+`@novajs/signals/attribution`; `attribution` keeps `enable`/`disable`/
 `subscribe`/`markFlight` and the ring buffers. Each fold module registers its
 accumulators with an internal fold seam (`registerFold`: rerun, hold,
 navigation, flightStart, flightLanded, fallback, reset) when evaluated, so
@@ -247,7 +247,7 @@ min, a third), hold/interaction/navigation tracking, and the in-process query
 and fold surfaces (`costs`, `feedback`, `why`, `history`, ~3.5 KB min /
 ~1.5 KB gz) — the last being what a production adapter that consumes records
 never calls. Shedding those needs the object split into tree-shakable named
-exports (`import { feedback } from "@solidjs/signals/attribution"`), an API
+exports (`import { feedback } from "@novajs/signals/attribution"`), an API
 change worth ~2 KB gz (17%). Deferred to a decision: it is the same shape
 freeze the record types just got, and better taken once than in pieces.
 
@@ -262,9 +262,9 @@ cap so worker-thread contention does not fail it, a real regression does).
 
 - **CJS.** _Resolved: removed, across the board._ Every entry used to ship a
   `.cjs` twin (and its dev/observe siblings) plus a `types-cjs/` mirror, for
-  one consumer: Jest with `solid-jest`. Everything Solid 2 documents or ships
+  one consumer: Jest with `nova-jest`. Everything Nova 2 documents or ships
   is Vitest/ESM; Node 20 is EOL (2026-04) and Node 22.12+ `require()`s ESM
-  natively; the ESM-native runtimes (Bun, Deno, workers, Tauri, SolidTV's
+  natively; the ESM-native runtimes (Bun, Deno, workers, Tauri, NovaTV's
   bundled output) never read the CJS files. Runtime packages now publish
   `engines.node >= 22.12` and ESM only — no `require` branch in any exports
   map, so a CJS host resolves the very same files through the very same
@@ -273,8 +273,8 @@ cap so worker-thread contention does not fail it, a real regression does).
   builds. Two guards replaced them: the signals dist test `require()`s each
   tier in a child Node and checks it is the same instance `import` yields,
   and scans every shipped module for a top-level `await` (the one thing that
-  breaks `require(esm)`). Build-time tooling (`@solidjs/babel-plugin`,
-  `@solidjs/compiler`'s napi loader) is unchanged — those are loaded by Babel
+  breaks `require(esm)`). Build-time tooling (`@novajs/babel-plugin`,
+  `@novajs/compiler`'s napi loader) is unchanged — those are loaded by Babel
   and Node tooling, not by app code, and are outside the runtime tier story.
 
 ## Out of scope here

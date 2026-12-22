@@ -199,7 +199,7 @@ export interface storePath {
  * Path-based setter helper for `createStore`. Call `storePath(...path, value)`
  * to produce a draft-mutating function suitable for passing to `setStore`.
  *
- * The canonical setter form in Solid 2.0 is the draft-mutating callback
+ * The canonical setter form in Nova 2.0 is the draft-mutating callback
  * (`setStore(s => { s.user.name = "Ada"; })`). `storePath` is a backwards-
  * compatibility helper for users porting from Solid 1.x's
  * `setStore("user", "name", "Ada")` style — it's optional and you can mix the

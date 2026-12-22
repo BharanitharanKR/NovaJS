@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  *
  * C2 — no inert server content.
@@ -24,8 +24,8 @@
  * quiescence and asserts the DOM followed.
  */
 import { afterEach, describe, expect, test } from "vitest";
-import { createSignal, flush } from "solid-js";
-import { hydrate } from "@solidjs/web";
+import { createSignal, flush } from "nova-js";
+import { hydrate } from "@novajs/web";
 import {
   bootPage,
   fillHtml,
@@ -52,7 +52,7 @@ const liveChildrenHtml = (fid: string) => fillHtml(fid, "children", "0", "b");
 /**
  * A frame whose root content is a pending server <Loading> (fragment `frag`).
  * One fragment key per test: the ledger's claim state (`_fragments` in
- * solid/src/client/hydration.ts) is module-level and keyed by fragment id,
+ * nova/src/client/hydration.ts) is module-level and keyed by fragment id,
  * and a red arm's boundary never disposes (the failing assertion throws
  * first), so a shared key would stay claimed into the next test.
  */

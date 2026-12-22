@@ -1,7 +1,7 @@
-//! Compiler-owned semantic IR for authored Solid TSRX.
+//! Compiler-owned semantic IR for authored Nova TSRX.
 //!
 //! `FlatTape` is the parser interchange format. This module is the boundary
-//! that turns its string-keyed ESTree/TSRX records into typed Solid constructs
+//! that turns its string-keyed ESTree/TSRX records into typed Nova constructs
 //! before any text projection is emitted. Ordinary JavaScript expressions and
 //! blocks remain tape [`Node`] references in this transitional slice; future
 //! backends can lower those leaves directly to their native AST.
@@ -197,7 +197,7 @@ pub struct IfChain<'t> {
 /// Runtime callback contract selected by the authored `index`/`key` clauses.
 ///
 /// The bindings pass through to `For` exactly as authored (#3474): where
-/// Solid hands the callback an accessor, the author reads it as one
+/// Nova hands the callback an accessor, the author reads it as one
 /// (`item()`, `i()`), the same as in JSX. The mode only decides what the
 /// lowering emits for `keyed=` and which item positions cannot be
 /// destructured — destructuring an accessor is rejected with a diagnostic.
@@ -223,7 +223,7 @@ impl ForCallbackMode {
         }
     }
 
-    /// Solid passes the item as an accessor in every non-default mode, so a
+    /// Nova passes the item as an accessor in every non-default mode, so a
     /// destructuring pattern in the item position has nothing to destructure.
     pub fn item_is_accessor(self) -> bool {
         self != Self::Default
@@ -234,13 +234,13 @@ impl ForCallbackMode {
     }
 }
 
-/// Diagnostic for a destructured `@for` item where Solid passes an accessor.
+/// Diagnostic for a destructured `@for` item where Nova passes an accessor.
 /// Shared text with the Babel frontend (`desugar.ts`).
-pub const FOR_ACCESSOR_DESTRUCTURING_MESSAGE: &str = "A destructured `@for` item binding is not supported together with `index` or `key`: Solid passes the item as an accessor. Bind a name and read it as a call (`item().name`)";
+pub const FOR_ACCESSOR_DESTRUCTURING_MESSAGE: &str = "A destructured `@for` item binding is not supported together with `index` or `key`: Nova passes the item as an accessor. Bind a name and read it as a call (`item().name`)";
 
 /// Diagnostic for a destructured `@catch` error binding. Shared text with the
 /// Babel frontend (`desugar.ts`).
-pub const CATCH_ACCESSOR_DESTRUCTURING_MESSAGE: &str = "A destructured `@catch` error binding is not supported: Solid passes the error as an accessor. Bind a name and read it as a call (`err().message`)";
+pub const CATCH_ACCESSOR_DESTRUCTURING_MESSAGE: &str = "A destructured `@catch` error binding is not supported: Nova passes the error as an accessor. Bind a name and read it as a call (`err().message`)";
 
 #[derive(Clone)]
 pub struct ForLoop<'t> {
@@ -299,7 +299,7 @@ impl<'t> Switch<'t> {
 #[derive(Clone)]
 pub struct TryCatch<'t> {
     pub origin: Origin<'t>,
-    /// The authored error binding name. Solid passes an `ErrorAccessor`; the
+    /// The authored error binding name. Nova passes an `ErrorAccessor`; the
     /// author reads it as `err()`. A destructuring pattern is rejected at
     /// lowering (`CATCH_ACCESSOR_DESTRUCTURING_MESSAGE`).
     pub binding: Option<&'t str>,
@@ -374,8 +374,8 @@ pub struct EmbeddedRegion {
     pub span: AuthoredSpan,
 }
 
-/// Typed semantic view of one Solid TSRX module.
-pub struct SolidTsrxModule<'t> {
+/// Typed semantic view of one Nova TSRX module.
+pub struct NovaTsrxModule<'t> {
     pub root: Node<'t>,
     pub control_flow: Vec<ControlFlow<'t>>,
     pub template_sites: Vec<TemplateSite<'t>>,
@@ -384,7 +384,7 @@ pub struct SolidTsrxModule<'t> {
     template_site_index: HashMap<RecordIndex, usize>,
 }
 
-impl<'t> SolidTsrxModule<'t> {
+impl<'t> NovaTsrxModule<'t> {
     pub fn control_for(&self, node: Node<'_>) -> Option<&ControlFlow<'t>> {
         self.control_index
             .get(&node.object())
@@ -435,19 +435,19 @@ impl SemanticError {
     }
 }
 
-/// Lower the parser-interchange root into compiler-owned Solid TSRX IR.
-pub fn lower<'t>(root: Node<'t>) -> Result<SolidTsrxModule<'t>, SemanticError> {
+/// Lower the parser-interchange root into compiler-owned Nova TSRX IR.
+pub fn lower<'t>(root: Node<'t>) -> Result<NovaTsrxModule<'t>, SemanticError> {
     lower_with_options(root, false)
 }
 
-pub fn lower_recovered<'t>(root: Node<'t>) -> Result<SolidTsrxModule<'t>, SemanticError> {
+pub fn lower_recovered<'t>(root: Node<'t>) -> Result<NovaTsrxModule<'t>, SemanticError> {
     lower_with_options(root, true)
 }
 
 fn lower_with_options<'t>(
     root: Node<'t>,
     allow_missing_render: bool,
-) -> Result<SolidTsrxModule<'t>, SemanticError> {
+) -> Result<NovaTsrxModule<'t>, SemanticError> {
     AuthoredSpan::of(root)?;
     let mut controls = Vec::new();
     let mut template_sites = Vec::new();
@@ -457,12 +457,12 @@ fn lower_with_options<'t>(
         if lowering_error.is_some() {
             return false;
         }
-        // Authored `&{}` / `&[]` is not part of the Solid target (and no
+        // Authored `&{}` / `&[]` is not part of the Nova target (and no
         // longer part of TSRX); reject it before anything else looks at the
         // pattern so the failure is one clear message.
         if is_authored_lazy_pattern(node) {
             lowering_error = Some(SemanticError::new(
-                "Solid's TSRX frontend does not support authored lazy destructuring; keep property and accessor reads explicit",
+                "Nova's TSRX frontend does not support authored lazy destructuring; keep property and accessor reads explicit",
                 node,
             ));
             return false;
@@ -577,7 +577,7 @@ fn lower_with_options<'t>(
         .map(|(index, site)| (site.origin().tape.object(), index))
         .collect();
     embedded_regions.sort_by_key(|region| region.span);
-    Ok(SolidTsrxModule {
+    Ok(NovaTsrxModule {
         root,
         control_flow,
         template_sites,
@@ -657,7 +657,7 @@ fn lower_for<'t>(node: Node<'t>) -> Result<ControlFlow<'t>, SemanticError> {
     }
     if node.bool_field("await") {
         return Err(SemanticError::new(
-            "`for await` is not supported inside Solid TSRX templates",
+            "`for await` is not supported inside Nova TSRX templates",
             node,
         ));
     }
@@ -1032,7 +1032,7 @@ mod tests {
         tape
     }
 
-    fn at<'t>(module: &'t SolidTsrxModule<'t>, source: &str, needle: &str) -> &'t ControlFlow<'t> {
+    fn at<'t>(module: &'t NovaTsrxModule<'t>, source: &str, needle: &str) -> &'t ControlFlow<'t> {
         let start = source.find(needle).expect("needle") as u32;
         module
             .control_flow

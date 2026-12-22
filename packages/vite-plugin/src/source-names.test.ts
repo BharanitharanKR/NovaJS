@@ -4,8 +4,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createServer, type ViteDevServer } from 'vite';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import * as compiler from '@solidjs/compiler';
-import solidPlugin from './index.js';
+import * as compiler from '@novajs/compiler';
+import novaPlugin from './index.js';
 import {
   detectLocationSupport,
   getJsxSourceNamesOptions,
@@ -20,7 +20,7 @@ const ALL_ON = { components: true, bindings: true, primitives: true, locations: 
 const ALL_OFF = { components: false, bindings: false, primitives: false, locations: false };
 
 /**
- * A compiler that validates like `@solidjs/compiler` 2.0.0-rc.14 — the
+ * A compiler that validates like `@novajs/compiler` 2.0.0-rc.14 — the
  * release before the `locations` kind: an unknown key throws.
  */
 function strictCompiler(known: {
@@ -222,7 +222,7 @@ describe('getPrimitiveNamesOptions', () => {
   });
 });
 
-describe('the installed @solidjs/compiler', () => {
+describe('the installed @novajs/compiler', () => {
   // Whether this compiler takes the kind decides what the assertions below
   // expect, so the suite is green on either side of the compiler release
   // that adds it and proves the plugin degrades (or delivers) accordingly.
@@ -246,7 +246,7 @@ describe('the installed @solidjs/compiler', () => {
 
   it('accepts the assembled primitives-pass options and names the signal', async () => {
     const result = await compiler.transformSourceNamesAsync(
-      'import { createSignal } from "solid-js";\nconst [count] = createSignal(0);\n',
+      'import { createSignal } from "nova-js";\nconst [count] = createSignal(0);\n',
       getPrimitiveNamesOptions(dev, target, `${ROOT}/src/store.ts`),
     );
     expect(result.code).toContain('name: "count"');
@@ -261,7 +261,7 @@ describe('the plugin under vite dev', () => {
   let server: ViteDevServer;
   const warnings: string[] = [];
 
-  async function serve(solidOptions: Parameters<typeof solidPlugin>[0]) {
+  async function serve(novaOptions: Parameters<typeof novaPlugin>[0]) {
     return createServer({
       root,
       configFile: false,
@@ -280,13 +280,13 @@ describe('the plugin under vite dev', () => {
       },
       server: { middlewareMode: true, hmr: false, watch: null },
       optimizeDeps: { noDiscovery: true, include: [] },
-      plugins: [solidPlugin(solidOptions)],
+      plugins: [novaPlugin(novaOptions)],
     });
   }
 
   beforeAll(async () => {
-    root = await mkdtemp(path.join(tmpdir(), 'solid-vite-plugin-locations-'));
-    // The app imports solid-js / @solidjs/web from this repo's install.
+    root = await mkdtemp(path.join(tmpdir(), 'nova-vite-plugin-locations-'));
+    // The app imports nova-js / @novajs/web from this repo's install.
     await symlink(
       fileURLToPath(new URL('../node_modules', import.meta.url)),
       path.join(root, 'node_modules'),
@@ -296,7 +296,7 @@ describe('the plugin under vite dev', () => {
     await writeFile(
       path.join(root, 'src/App.tsx'),
       [
-        "import { createSignal } from 'solid-js';",
+        "import { createSignal } from 'nova-js';",
         'export function Home() {',
         '  const [count, setCount] = createSignal(0);',
         '  return <button onClick={() => setCount(count() + 1)}>{count()}</button>;',
@@ -339,7 +339,7 @@ describe('the plugin under vite dev', () => {
     const result = await server.environments.client.transformRequest('/src/App.tsx');
     expect(result?.code).toContain('"Home"');
     expect(result?.code).toContain('name: "count"');
-    // @solidjs/babel-plugin takes `locations` whatever the native compiler
+    // @novajs/babel-plugin takes `locations` whatever the native compiler
     // does; the primitives pass is native, so its `loc` follows the probe.
     expect(result?.code).toContain('"Home", "src/App.tsx:6:26"');
     expect(result?.code).toContain('loc: "src/App.tsx:4:56"');
@@ -349,7 +349,7 @@ describe('the plugin under vite dev', () => {
   });
 
   it('warns once on an older compiler only when locations were asked for', async () => {
-    server = await serve({ solid: { sourceNames: { locations: true } } });
+    server = await serve({ nova: { sourceNames: { locations: true } } });
     await server.environments.client.transformRequest('/src/App.tsx');
     await server.environments.client.transformRequest('/src/Other.tsx');
     const warned = warnings.filter((message) => message.includes('`locations`'));

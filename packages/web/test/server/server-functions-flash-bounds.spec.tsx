@@ -16,14 +16,14 @@
  * Runs against the built bundles like the other server-function specs.
  */
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { decodeFlashCookie, encodeFlashCookie } from "@solidjs/web/server-functions/server";
+import { decodeFlashCookie, encodeFlashCookie } from "@novajs/web/server-functions/server";
 
 // the internal bundler contract: the secret the vite plugin injects
 beforeAll(() => {
-  (globalThis as any).__SOLID_SECRET__ = "flash-bounds-spec-key";
+  (globalThis as any).__NOVA_SECRET__ = "flash-bounds-spec-key";
 });
 afterAll(() => {
-  delete (globalThis as any).__SOLID_SECRET__;
+  delete (globalThis as any).__NOVA_SECRET__;
 });
 
 // what the browser stores: the name=value pair, before the attributes

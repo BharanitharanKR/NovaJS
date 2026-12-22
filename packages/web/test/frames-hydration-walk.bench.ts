@@ -48,7 +48,7 @@ function storyHtml() {
 
 /** A boundary element holding the fixture, in the document. */
 function boundary() {
-  const el = document.createElement("solid-frame");
+  const el = document.createElement("nova-frame");
   el.setAttribute("data-fid", FID);
   el.innerHTML = storyHtml();
   document.body.appendChild(el);

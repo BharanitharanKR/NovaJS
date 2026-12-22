@@ -4,13 +4,13 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createServer, type ViteDevServer } from 'vite';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import solidPlugin from './index.js';
+import novaPlugin from './index.js';
 
 // https://github.com/solidjs/solid-vite-plugin/issues/64
 describe('JSX codegen per transform', () => {
   let root: string;
 
-  async function serve(options: Parameters<typeof solidPlugin>[0]): Promise<ViteDevServer> {
+  async function serve(options: Parameters<typeof novaPlugin>[0]): Promise<ViteDevServer> {
     return createServer({
       root,
       configFile: false,
@@ -20,16 +20,16 @@ describe('JSX codegen per transform', () => {
       logLevel: 'silent',
       server: { middlewareMode: true, hmr: false, watch: null },
       optimizeDeps: { noDiscovery: true, include: [] },
-      plugins: [solidPlugin(options)],
+      plugins: [novaPlugin(options)],
     });
   }
 
-  async function transform(options: Parameters<typeof solidPlugin>[0]) {
+  async function transform(options: Parameters<typeof novaPlugin>[0]) {
     const server = await serve(options);
     try {
       const client = await server.environments.client.transformRequest('/src/Page.tsx');
       const ssr = await server.environments.ssr.transformRequest('/src/Page.tsx');
-      const { renderToString } = await server.ssrLoadModule('@solidjs/web');
+      const { renderToString } = await server.ssrLoadModule('@novajs/web');
       const { default: Page } = await server.ssrLoadModule('/src/Page.tsx');
       const html = renderToString(() => Page({ name: 'x' })) as string;
       return { client: client!.code, ssr: ssr!.code, html };
@@ -39,7 +39,7 @@ describe('JSX codegen per transform', () => {
   }
 
   beforeAll(async () => {
-    root = await mkdtemp(path.join(tmpdir(), 'solid-vite-plugin-ssr-codegen-'));
+    root = await mkdtemp(path.join(tmpdir(), 'nova-vite-plugin-ssr-codegen-'));
     await symlink(
       fileURLToPath(new URL('../node_modules', import.meta.url)),
       path.join(root, 'node_modules'),

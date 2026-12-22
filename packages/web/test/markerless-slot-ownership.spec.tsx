@@ -1,10 +1,10 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 import { describe, expect, test } from "vitest";
-import { createSignal, flush, Show, For, children } from "solid-js";
-import { render, insert } from "@solidjs/web";
+import { createSignal, flush, Show, For, children } from "nova-js";
+import { render, insert } from "@novajs/web";
 
 describe("slot ownership in a markerless hole", () => {
   test("resolved children moved from a sibling hole to a sole-child hole are still removed", () => {

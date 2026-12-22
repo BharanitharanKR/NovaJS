@@ -1,15 +1,15 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  *
- * Live markup holes (Stage 3) through Solid's real SSR compile + reactive
+ * Live markup holes (Stage 3) through Nova's real SSR compile + reactive
  * core: an async-iterable-fed memo read inside markup makes that hole live —
  * each yield commits, the hole's binding re-evaluates, and changed HTML
  * re-emits as a keyed `hole` chunk. This is the chat demo's shape (the
  * markdown memo), pinned at the integration layer.
  */
 import { describe, expect, it } from "vitest";
-import { createMemo } from "solid-js";
-import { Loading } from "@solidjs/web";
+import { createMemo } from "nova-js";
+import { Loading } from "@novajs/web";
 import { renderServerComponent } from "../../frames/src/frame-sink.js";
 import { content, has, values, writesSegment } from "./wire.js";
 

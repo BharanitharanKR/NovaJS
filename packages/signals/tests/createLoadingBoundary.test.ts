@@ -556,7 +556,7 @@ describe("createLoadingBoundary", () => {
     expect(result).toBe("Hello world!");
   });
 
-  describe("async memo resolves to same value as initial (solidjs#2604)", () => {
+  describe("async memo resolves to same value as initial (novajs#2604)", () => {
     it("same value resolves through boundary", async () => {
       let result: any;
 

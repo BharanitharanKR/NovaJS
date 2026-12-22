@@ -49,7 +49,7 @@ describe("TSRX @for semantics", () => {
     ]
   ])("%s rejects index-only destructuring", (_, compile) => {
     expect(compile).toThrow(
-      "A destructured `@for` item binding is not supported together with `index` or `key`: Solid passes the item as an accessor. Bind a name and read it as a call (`item().name`) (4:16)"
+      "A destructured `@for` item binding is not supported together with `index` or `key`: Nova passes the item as an accessor. Bind a name and read it as a call (`item().name`) (4:16)"
     );
   });
 });

@@ -1,11 +1,11 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 // The traces tier — document face. A t=0 record (`_$HY.r["sc:slot:<fid>:
 // <occ>"]`) carries the container as a `{ $tr, $ta }` marker literal that the
 // host revives at arg-read — but the frames client no longer installs the
-// materializer at module load (it is the `trace` tier, `@solidjs/web/frames/
+// materializer at module load (it is the `trace` tier, `@novajs/web/frames/
 // trace`), so the first such record finds the tier absent. The adopt-time
 // sync's held-set predicate (`needsTrace`: a marker in the record's args
 // while the tier is not resident) starts the load — the PRODUCTION loader,
@@ -24,7 +24,7 @@
 // the "not loaded" half is observable only before the first install (see
 // frames-container-lazy-codec.spec.tsx for the codec face).
 import { afterAll, afterEach, beforeAll, describe, expect, test, vi } from "vitest";
-import { createMemo, createRoot, flush, Loading, untrack } from "solid-js";
+import { createMemo, createRoot, flush, Loading, untrack } from "nova-js";
 import { dynamic } from "../src/index.js";
 import { getFrameHost, installServerComponents } from "../frames/src/client.js";
 import { tierLoads } from "../frames/src/frame-client.js";
@@ -67,11 +67,11 @@ beforeAll(() => {
   const marker = { $tr: producer.subscribe(), $ta: 0 };
   document.body.innerHTML =
     '<div id="page">' +
-    `<solid-frame data-fid="${adoptFid}" style="display:contents">` +
+    `<nova-frame data-fid="${adoptFid}" style="display:contents">` +
     "<article><h1>Adopt</h1><ul><!--slot:comment#c1:start-->" +
     '<li class="ssr-fill">server-rendered-fill</li>' +
     "<!--slot:comment#c1:end--></ul></article>" +
-    "</solid-frame></div>";
+    "</nova-frame></div>";
   (window as any)._$HY = {
     done: true,
     r: {

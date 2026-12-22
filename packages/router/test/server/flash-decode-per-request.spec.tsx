@@ -4,15 +4,15 @@
 // router (a document shell's `{props.children}`) the retry renders a new one.
 // A decode cached on the instance restarted with every new router, so the
 // seeding read never settled and the stream retried forever.
-import { Errored, Loading } from "solid-js";
-import { createRequestEvent, renderToStream, type JSX } from "@solidjs/web";
-import { provideRequestEvent } from "@solidjs/web/storage";
-import { decodeFlashCookie, encodeFlashCookie } from "@solidjs/web/server-functions/server";
+import { Errored, Loading } from "nova-js";
+import { createRequestEvent, renderToStream, type JSX } from "@novajs/web";
+import { provideRequestEvent } from "@novajs/web/storage";
+import { decodeFlashCookie, encodeFlashCookie } from "@novajs/web/server-functions/server";
 import { formAction, useSubmissions } from "../../src/data/action.js";
 import { provideFlashDecoder } from "../../src/routing.js";
 import { createRouter } from "../../src/index.js";
 
-(globalThis as any).__SOLID_SECRET__ = "flash-decode-per-request-spec-secret";
+(globalThis as any).__NOVA_SECRET__ = "flash-decode-per-request-spec-secret";
 
 // first provide wins: installed before any action installs the default codec
 let decodes = 0;
@@ -70,7 +70,7 @@ describe("flash decode per request", () => {
     );
 
     expect(html).toContain('class="status">Failed to save</p>');
-    // since solid 2.0.0-rc.14 (solidjs/solid#3770) the retry resumes the
+    // since nova 2.0.0-rc.14 (solidjs/solid#3770) the retry resumes the
     // accessor that suspended instead of re-reading the document's hole, so
     // the router is no longer re-created here; the next test re-creates it
     // explicitly

@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  *
  * Fixture for solidjs/solid#3574: an `ssrSource: "hybrid"` store created
  * OUTSIDE a streamed `<Loading>` whose content reads it. The server suspends
@@ -17,7 +17,7 @@
  * swaps them for gates it releases, so every step of the handoff is observed
  * deterministically rather than raced against wall-clock.
  */
-import { createStore, Loading } from "solid-js";
+import { createStore, Loading } from "nova-js";
 
 const sleep = (ms: number) => new Promise<void>(r => setTimeout(r, ms));
 

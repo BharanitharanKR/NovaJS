@@ -1,7 +1,7 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  */
-// The `@solidjs/diagnostics` server scenario (server-dev-build-plan P4): the
+// The `@novajs/diagnostics` server scenario (server-dev-build-plan P4): the
 // contract that a server render captured with `captureArtifact` yields an
 // artifact an agent can work from — the server findings with `ownerPath`,
 // and the records tables (`artifact.records`) that fold `OBSERVE.records`:
@@ -10,8 +10,8 @@
 // `boundary.id` and `frame.id` = `invocation.id`.
 //
 // The harness reads the channel by its contract and types the tables off the
-// runtimes' own catalogue (`RecordEvent<K>` — `solid-js`'s `"boundary"` /
-// `"recovery"`, `@solidjs/web`'s `"invocation"` / `"frame"` / `"call"`), so
+// runtimes' own catalogue (`RecordEvent<K>` — `nova-js`'s `"boundary"` /
+// `"recovery"`, `@novajs/web`'s `"invocation"` / `"frame"` / `"call"`), so
 // the shape pins below are against those names directly.
 //
 // Imports source (the dev tier) and compiles with `sourceNames`
@@ -19,9 +19,9 @@
 // observe artifact, as in server-observe-invocations.spec.tsx.
 import { AsyncLocalStorage } from "node:async_hooks";
 import { afterAll, beforeAll, describe, expect, test, vi } from "vitest";
-import { Loading, renderToStream, useHead } from "@solidjs/web";
-import type { CallEvent, FrameEvent, InvocationEvent, JSX } from "@solidjs/web";
-import { createMemo, createSignal, type BoundaryEvent, type RecoveryEvent } from "solid-js";
+import { Loading, renderToStream, useHead } from "@novajs/web";
+import type { CallEvent, FrameEvent, InvocationEvent, JSX } from "@novajs/web";
+import { createMemo, createSignal, type BoundaryEvent, type RecoveryEvent } from "nova-js";
 import {
   artifactToJSONL,
   captureArtifact,
@@ -29,8 +29,8 @@ import {
   expectDiagnostic,
   expectNoDiagnostics,
   type ArtifactRecords
-} from "@solidjs/diagnostics";
-import type * as prodRuntime from "@solidjs/web/server-functions/server";
+} from "@novajs/diagnostics";
+import type * as prodRuntime from "@novajs/web/server-functions/server";
 
 // --- The artifact's record tables are the runtimes' event types -----------
 // Mutual assignability pins every required member; the key sets pin the
@@ -52,7 +52,7 @@ void frameShape;
 void callShape;
 void tableKeys;
 
-const RequestContext = Symbol.for("solid.RequestContext");
+const RequestContext = Symbol.for("nova.RequestContext");
 let runtime: typeof prodRuntime;
 
 beforeAll(async () => {

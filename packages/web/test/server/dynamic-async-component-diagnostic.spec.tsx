@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  */
 // DYNAMIC_ASYNC_COMPONENT (#3666): an async dynamic() instance is an ordinary
 // async memo whose landing serializes for the client to adopt. Three landings
@@ -11,8 +11,8 @@
 // finding is recorded and the memo rejects with the message, which the
 // enclosing <Errored> / `onError` contains like any render error.
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
-import { Errored, Loading, dynamic, renderToStream } from "@solidjs/web";
-import { OBSERVE, type DiagnosticEvent } from "solid-js";
+import { Errored, Loading, dynamic, renderToStream } from "@novajs/web";
+import { OBSERVE, type DiagnosticEvent } from "nova-js";
 import { frameTransformDirectResult, ServerComponentPlugin } from "../../frames/src/frame-sink.js";
 
 let capture: ReturnType<NonNullable<typeof OBSERVE>["diagnostics"]["capture"]>;

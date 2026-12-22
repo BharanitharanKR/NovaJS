@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 // A re-ask is one request (see frames-errored-reset-refetch.spec.tsx for
@@ -14,7 +14,7 @@
 // read every re-asked flight's error as the old one and re-asked again, a
 // request per flight with no end.
 import { afterEach, describe, expect, test, vi } from "vitest";
-import { createRoot, Errored, Loading, resetErrorHalt, type Component } from "solid-js";
+import { createRoot, Errored, Loading, resetErrorHalt, type Component } from "nova-js";
 import { dynamic, dynamicComponent } from "../src/index.js";
 import { installServerComponents } from "../frames/src/client.js";
 import { createServerReference, GET } from "../server-functions/src/client.js";

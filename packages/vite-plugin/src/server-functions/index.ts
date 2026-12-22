@@ -1,8 +1,8 @@
-// Hoisted from solid-start (packages/start/src/directives/index.ts).
+// Hoisted from nova-start (packages/start/src/directives/index.ts).
 //
 // Standalone `"use server"` support for Vite. The compiler half of server
 // functions lives here; the runtime half (registration on the server, a
-// transport on the client) is @solidjs/web/server-functions by default —
+// transport on the client) is @novajs/web/server-functions by default —
 // the compiled output imports `registerServerReference` /
 // `createServerReference` from that specifier and the package's export
 // conditions resolve the right half per environment. Any runtime satisfying
@@ -47,7 +47,7 @@ export interface ServerFunctionsOptions {
    * Each must export `registerServerReference(id, fn)` (server) and
    * `createServerReference(...)` (both sides).
    *
-   * @default "@solidjs/web/server-functions" for both (the package's export
+   * @default "@novajs/web/server-functions" for both (the package's export
    * conditions resolve the client or server half per environment)
    */
   runtime?: {
@@ -62,7 +62,7 @@ export interface ServerFunctionsOptions {
   /**
    * Path the server-function transport posts to. Joined with Vite `base`.
    * Threaded to the built-in dev middleware, the
-   * `virtual:solid-server-function-handler` module, and — whenever the
+   * `virtual:nova-server-function-handler` module, and — whenever the
    * resolved path differs from the runtime default (`/_server`) — runtime
    * `configureServerFunctions{Client,Server}` calls appended to compiled
    * modules (so custom runtimes used with a custom endpoint must export
@@ -85,7 +85,7 @@ export interface ServerFunctionsOptions {
    * worker. With the middleware off, everything else keeps working —
    * compilation, the manifest and handler virtual modules — and endpoint
    * requests fall through to whatever the host serves; the host loads
-   * `virtual:solid-server-function-handler` itself and dispatches through
+   * `virtual:nova-server-function-handler` itself and dispatches through
    * its `handleServerFunctionRequest` export, exactly like production.
    * Functions referenced only by client code register on demand through
    * the middleware in dev, so a host owning dispatch should side-effect
@@ -101,7 +101,7 @@ export interface ServerFunctionsOptions {
   /**
    * Path to a server-only module (resolved relative to the Vite root, like
    * `start.document`) that the generated
-   * `virtual:solid-server-function-handler` module side-effect imports
+   * `virtual:nova-server-function-handler` module side-effect imports
    * before configuring the runtime. A guaranteed pre-dispatch home for
    * server-side registration — typically `configureServerFunctionsServer`
    * calls whose config the app graph can't reliably install first, e.g. a
@@ -109,7 +109,7 @@ export interface ServerFunctionsOptions {
    *
    * ```ts
    * // src/server-functions-setup.ts
-   * import { configureServerFunctionsServer } from '@solidjs/web/server-functions/server';
+   * import { configureServerFunctionsServer } from '@novajs/web/server-functions/server';
    * configureServerFunctionsServer({ collectFlightData: createFlightDataCollector(router) });
    * ```
    *
@@ -131,7 +131,7 @@ export interface ServerFunctionsOptions {
    * applies in place of the boundary (instead of decoding it as data).
    *
    * The plugin's dispatch surfaces — the built-in dev middleware and the
-   * `virtual:solid-server-function-handler` module — install the response
+   * `virtual:nova-server-function-handler` module — install the response
    * transform on the server runtime automatically, so this needs no
    * per-request wiring or server code.
    *
@@ -143,7 +143,7 @@ export interface ServerFunctionsOptions {
    * separate bootstrap script is involved). With SSR start mode (the main
    * plugin's `start` option with `ssr: true`) and generated entries the
    * plugin emits both. With authored entries those pieces live in your
-   * entry files — import them from `@solidjs/web/frames` (see the README).
+   * entry files — import them from `@novajs/web/frames` (see the README).
    *
    * `'external'` behaves exactly like `true`, and additionally declares
    * that a composing host (e.g. a meta-framework adapter such as Astro's or
@@ -160,13 +160,13 @@ export interface ServerFunctionsOptions {
 
 const DEFAULT_INCLUDE = 'src/**/*.{jsx,tsx,tsrx,ts,js,mjs,cjs}';
 const DEFAULT_EXCLUDE = 'node_modules/**/*.{jsx,tsx,tsrx,ts,js,mjs,cjs}';
-const MANIFEST_ID = 'virtual:solid-server-function-manifest';
+const MANIFEST_ID = 'virtual:nova-server-function-manifest';
 const DEFAULT_DIRECTIVE = 'use server';
-const DEFAULT_RUNTIME = '@solidjs/web/server-functions';
+const DEFAULT_RUNTIME = '@novajs/web/server-functions';
 // Must match the runtime's built-in default — when the resolved endpoint
 // equals it, no configure calls need to be emitted at all.
 const DEFAULT_ENDPOINT = '/_server';
-const STORAGE_SOURCE = '@solidjs/web/storage';
+const STORAGE_SOURCE = '@novajs/web/storage';
 
 /**
  * The endpoint mount as the runtime is configured with it — the option (or
@@ -181,10 +181,10 @@ export function normalizeServerFunctionsEndpoint(endpoint?: string): string {
 }
 // Server-only handler: importing it wires the endpoint in one line
 // (registrations via the manifest, request-event scoping, endpoint config).
-const HANDLER_ID = 'virtual:solid-server-function-handler';
+const HANDLER_ID = 'virtual:nova-server-function-handler';
 // The client runtime as a production client build sees it: the default
 // runtime with the build-id header installed (see BUILD_HEADER below).
-const CLIENT_RUNTIME_ID = '\0solid:server-functions-client';
+const CLIENT_RUNTIME_ID = '\0nova:server-functions-client';
 // solidjs/solid#4215. The client runtime never sends it; the build does.
 const BUILD_HEADER = 'X-Server-Function-Build';
 
@@ -203,10 +203,10 @@ const BUILD_HEADER = 'X-Server-Function-Build';
 // — for build tooling that needs that set without re-deriving it from
 // compiled output (a static-site prerenderer checking that each reachable
 // function was captured, for example). Paths are root-relative, posix.
-const PERSISTED_MANIFEST_PATH = '.vite/solid-server-functions.json';
+const PERSISTED_MANIFEST_PATH = '.vite/nova-server-functions.json';
 
 /**
- * `.vite/solid-server-functions.json` in the client build's output
+ * `.vite/nova-server-functions.json` in the client build's output
  * directory (`dist/client` in start mode), written when the client build
  * finishes. A server build in the same process then moves it into its own
  * output directory. Paths are relative to the Vite root, with `/` separators.
@@ -426,11 +426,11 @@ export function createServerFunctionsPlugins(
     devMiddleware?: boolean;
     externalDevServer?: boolean;
     ssrHandler?: string;
-    tsrxAfterSolid?: boolean;
+    tsrxAfterNova?: boolean;
     tsrxSourceMap?: boolean;
     /**
      * Other front ends' extensions (`Options.frontends`): their modules are
-     * in the default filter and, like `.tsrx`, compiled after Solid's.
+     * in the default filter and, like `.tsrx`, compiled after Nova's.
      */
     frontendExtensions?: string[];
   } = {},
@@ -438,13 +438,13 @@ export function createServerFunctionsPlugins(
   if ('configure' in options) {
     // Renamed before the stable release, without an alias.
     throw new Error(
-      '[@solidjs/vite-plugin] `serverFunctions.configure` has been renamed to `serverFunctions.serverSetup`.',
+      '[@novajs/vite-plugin] `serverFunctions.configure` has been renamed to `serverFunctions.serverSetup`.',
     );
   }
   if ('manifest' in options) {
     // Removed before the stable release, without an alias.
     throw new Error(
-      `[@solidjs/vite-plugin] \`serverFunctions.manifest\` has been removed: the module id is always \`${MANIFEST_ID}\`.`,
+      `[@novajs/vite-plugin] \`serverFunctions.manifest\` has been removed: the module id is always \`${MANIFEST_ID}\`.`,
     );
   }
   const frontendExtensions = internal.frontendExtensions ?? [];
@@ -510,7 +510,7 @@ export function createServerFunctionsPlugins(
   // AES-GCM encrypted under a key derived from a deployment-wide secret,
   // and without one the outcome is withheld entirely. This plugin provides
   // that secret with zero configuration through the internal
-  // `globalThis.__SOLID_SECRET__ ??=` contract: generated once per plugin
+  // `globalThis.__NOVA_SECRET__ ??=` contract: generated once per plugin
   // instance, so a production build bakes one value into the emitted server
   // chunk — every instance of that deployment shares it (a per-process
   // value would silently lose flashes behind a load balancer) — and a dev
@@ -520,7 +520,7 @@ export function createServerFunctionsPlugins(
   // `??=` keeps an explicit `configureServerFunctionsServer({ secret })` —
   // or a value injected by an outer harness — authoritative.
   const deploymentSecret = randomBytes(32).toString('hex');
-  const deploymentSecretSnippet = `globalThis.__SOLID_SECRET__ ??= ${JSON.stringify(deploymentSecret)};`;
+  const deploymentSecretSnippet = `globalThis.__NOVA_SECRET__ ??= ${JSON.stringify(deploymentSecret)};`;
 
   // THE BUILD ID (solidjs/solid#4215): a tab still running the previous
   // deploy's client can call a function whose id survived the deploy but
@@ -656,7 +656,7 @@ export function createServerFunctionsPlugins(
       `import { provideRequestEvent } from ${JSON.stringify(STORAGE_SOURCE)};`,
       ...(components
         ? [
-            `import { frameTransformResult, frameTransformFlightResult, frameTransformDirectResult } from '@solidjs/web/frames';`,
+            `import { frameTransformResult, frameTransformFlightResult, frameTransformDirectResult } from '@novajs/web/frames';`,
           ]
         : []),
       // `transformFlightResult` is the single-flight leg of the same wire
@@ -738,7 +738,7 @@ export function createServerFunctionsPlugins(
   }
 
   const clientRuntimePlugin: Plugin = {
-    name: 'solid:server-functions/client-runtime',
+    name: 'nova:server-functions/client-runtime',
     enforce: 'pre',
     apply: 'build',
     resolveId(source, importer, opts) {
@@ -763,7 +763,7 @@ export function createServerFunctionsPlugins(
 
   const startPlugins: Plugin[] = [
     {
-      name: 'solid:server-functions/handler',
+      name: 'nova:server-functions/handler',
       enforce: 'pre',
       resolveId(source, _importer, opts) {
         if (source === HANDLER_ID) {
@@ -790,7 +790,7 @@ export function createServerFunctionsPlugins(
 
   if (installDevMiddleware) {
     startPlugins.push({
-      name: 'solid:server-functions/dev-middleware',
+      name: 'nova:server-functions/dev-middleware',
       apply: 'serve',
       configureServer(server) {
         const ssrEnvironment = server.environments.ssr;
@@ -800,7 +800,7 @@ export function createServerFunctionsPlugins(
         // A call's address takes one of three shapes: `<endpoint>/<id>`
         // (plain HTTP), `<endpoint>/data/<id>` (the scripted transport's own
         // path, solidjs/solid#3076, #3094) or `<endpoint>/live/<id>` (a
-        // `live` loop's connection, answered as an event stream; @solidjs/web
+        // `live` loop's connection, answered as an event stream; @novajs/web
         // 2.0.0-rc.10). Bare-mount requests still reach the runtime handler
         // (it answers 404), so misdirected posts fail through the endpoint
         // rather than falling through to SSR.
@@ -950,7 +950,7 @@ export function createServerFunctionsPlugins(
   }
 
   const compilerPlugin: Plugin = {
-    name: 'solid:server-functions/compiler',
+    name: 'nova:server-functions/compiler',
     enforce: 'pre',
     transform(code, fileId, opts) {
       return transformModule(this, code, fileId, opts, false);
@@ -958,7 +958,7 @@ export function createServerFunctionsPlugins(
   };
 
   const tsrxCompilerPlugin: Plugin = {
-    name: 'solid:server-functions/tsrx-compiler',
+    name: 'nova:server-functions/tsrx-compiler',
     enforce: 'pre',
     transform(code, fileId, opts) {
       return transformModule(this, code, fileId, opts, true);
@@ -976,7 +976,7 @@ export function createServerFunctionsPlugins(
 
   const plugins: Plugin[] = [
     {
-      name: 'solid:server-functions/setup',
+      name: 'nova:server-functions/setup',
       enforce: 'pre',
       configResolved(config) {
         env = config.mode !== 'production' ? 'development' : 'production';
@@ -996,7 +996,7 @@ export function createServerFunctionsPlugins(
             : path.resolve(root, options.serverSetup);
           if (!existsSync(absolute)) {
             throw new Error(
-              `[@solidjs/vite-plugin] serverFunctions.serverSetup does not exist: ${options.serverSetup}`,
+              `[@novajs/vite-plugin] serverFunctions.serverSetup does not exist: ${options.serverSetup}`,
             );
           }
           serverSetupModulePath = absolute;
@@ -1048,7 +1048,7 @@ export function createServerFunctionsPlugins(
       },
     },
     {
-      name: 'solid:server-functions/manifest',
+      name: 'nova:server-functions/manifest',
       enforce: 'pre',
       resolveId(source) {
         if (source === MANIFEST_ID) {
@@ -1092,23 +1092,23 @@ export function createServerFunctionsPlugins(
     },
     clientRuntimePlugin,
     ...serveAndBuild(compilerPlugin),
-    ...(internal.tsrxAfterSolid ? serveAndBuild(tsrxCompilerPlugin) : []),
+    ...(internal.tsrxAfterNova ? serveAndBuild(tsrxCompilerPlugin) : []),
     ...startPlugins,
   ];
   // Hook filters (src/hook-filters.ts) for the virtual modules.
   withFilter(plugins, [
     {
-      pluginNamePattern: ['solid:server-functions/client-runtime'],
+      pluginNamePattern: ['nova:server-functions/client-runtime'],
       resolveId: { id: exactIds(...clientRuntimes.keys()) },
       load: { id: exactIds(...clientRuntimeIds) },
     },
     {
-      pluginNamePattern: ['solid:server-functions/handler'],
+      pluginNamePattern: ['nova:server-functions/handler'],
       resolveId: { id: exactIds(HANDLER_ID) },
       load: { id: exactIds(HANDLER_ID) },
     },
     {
-      pluginNamePattern: ['solid:server-functions/manifest'],
+      pluginNamePattern: ['nova:server-functions/manifest'],
       resolveId: { id: exactIds(MANIFEST_ID) },
       load: { id: exactIds(MANIFEST_ID) },
     },

@@ -1,4 +1,4 @@
-// @solidjs/web/frames — client half. Consume frame streams into live DOM
+// @novajs/web/frames — client half. Consume frame streams into live DOM
 // boundaries (resident store, policy-A morphs, client-owned slot ranges).
 //
 // EXPERIMENTAL — the frames/server-components surface ships as an
@@ -19,8 +19,8 @@
 import {
   OBSERVE,
   createMemo,
-  // @ts-expect-error `createOwner` is `@internal` in solid-js's declarations (typed in
-  // solid-js/internal); importing it from solid-js keeps it one binding in the bundle.
+  // @ts-expect-error `createOwner` is `@internal` in nova-js's declarations (typed in
+  // nova-js/internal); importing it from nova-js keeps it one binding in the bundle.
   createOwner,
   createRenderEffect,
   createSignal,
@@ -29,19 +29,19 @@ import {
   onHydrationEnd,
   runWithOwner,
   untrack
-} from "solid-js";
-import type { Element as SolidElement } from "solid-js";
-// `insert` MUST resolve to the shared @solidjs/web instance the compiled app
+} from "nova-js";
+import type { Element as NovaElement } from "nova-js";
+// `insert` MUST resolve to the shared @novajs/web instance the compiled app
 // already uses — importing it from the runtime source instead bundles a second
 // copy of `insert` and the reconcile/render machinery it drags in (~4kb the app
 // already has). Kept external in rollup.config.js for the same reason the
 // server-functions/client import below is.
 // `installServerComponentHydration` is the server-component half of
-// hydration — solid's hold, claim window, fragment ownership and ledger
+// hydration — nova's hold, claim window, fragment ownership and ledger
 // answer, and the DOM runtime's declared claim roots and frame exclusion of
 // the root sweep — installed from here (see installRevealHook) so a page
 // without server components never carries it.
-import { installServerComponentHydration, insert, trustedHTML } from "@solidjs/web";
+import { installServerComponentHydration, insert, trustedHTML } from "@novajs/web";
 import {
   createFrame,
   createFrameElement,
@@ -75,14 +75,14 @@ import {
   signalName,
   sharedConfig,
   storeName
-} from "solid-js/internal";
+} from "nova-js/internal";
 
 // The container tier (DR-2 case 3): server projections cross the border as
 // TRACES (snapshot + patch batches) and materialize back into live local
-// projections. The materializer is solid's (it owns the patch protocol) and
+// projections. The materializer is nova's (it owns the patch protocol) and
 // it is the store engine's one edge into a server-component page — so the
 // whole client half is a TIER (frames savings pass §3 row C3), the chunk
-// `@solidjs/web/frames/trace` (trace-tier.ts: solid's materializer + the
+// `@novajs/web/frames/trace` (trace-tier.ts: nova's materializer + the
 // plugin's revive walk, memo and marker test), loaded through the tier
 // mechanism: the server announces `trace` where it serializes a trace, and
 // a marker met in an adopt-time record's args while the tier is absent
@@ -95,23 +95,23 @@ import {
 // plugin itself needs no wiring — it rides the codec's default plugin set,
 // in the lazy codec chunk.
 // Server HTML is parsed through the app's Trusted Types policy
-// (`setTrustedTypesPolicy`, `@solidjs/web`) when it set one. The frame runtime
+// (`setTrustedTypesPolicy`, `@novajs/web`) when it set one. The frame runtime
 // imports nothing of the DOM runtime, so its wrap is installed from here.
 setTrustedHTML(trustedHTML);
-const TRACE_STATE = Symbol.for("solid.container-trace-state");
-tierLoaders.trace = () => import("@solidjs/web/frames/trace");
+const TRACE_STATE = Symbol.for("nova.container-trace-state");
+tierLoaders.trace = () => import("@novajs/web/frames/trace");
 // The regions tier (frames savings pass §3 row C4): nested server-content
 // regions — `{$frame}` slot args resolved to region elements with frames
-// bound over them — as the chunk `@solidjs/web/frames/regions`
+// bound over them — as the chunk `@novajs/web/frames/regions`
 // (regions-tier.ts). The server announces `regions` where it mints one; a
 // record naming a region met while the tier is absent waits for it
 // (frame-client.ts, `needsRegions`). This entry keeps the document face's
 // `sc:region:` drain (below): an occluded region's html lands in the
 // store regardless, and the frame the tier binds on install seeds from it.
-tierLoaders.regions = () => import("@solidjs/web/frames/regions");
+tierLoaders.regions = () => import("@novajs/web/frames/regions");
 // The assets tier (frames savings pass §3 row C5): the head mirror a
 // segment's `seg:<k>:assets` record drives — the stylesheet gate, module
-// and typed preloads, inline styles — as the chunk `@solidjs/web/frames/
+// and typed preloads, inline styles — as the chunk `@novajs/web/frames/
 // assets` (assets-tier.ts), loaded through the tier mechanism: the server
 // announces `assets` wherever it emits an assets chunk, and a record met
 // while the tier is absent starts the load from the readiness check. A
@@ -120,12 +120,12 @@ tierLoaders.regions = () => import("@solidjs/web/frames/regions");
 // reveal-readiness term in frame-client.ts's #segmentReady): the server's
 // fallback stays on screen, no segment reveals unstyled. The module's
 // exports are the dispatch (`gate`, `apply`); no install.
-tierLoaders.assets = () => import("@solidjs/web/frames/assets");
+tierLoaders.assets = () => import("@novajs/web/frames/assets");
 // The live wire tier (frames savings pass §3 row C2): what a `live()`
 // loop's connection needs of the frames transport — the per-address
 // connection (join / open / supersede), the SSE reader selection and the
 // connection's lifetime told to the loop, the mount's have-list ledger and
-// the resume request — as the chunk `@solidjs/web/frames/wire`
+// the resume request — as the chunk `@novajs/web/frames/wire`
 // (wire-tier.ts). Preload-at-call: `live()` fires the handler's `onLive`
 // hook at the call, before its first fetch, and the hook is
 // `prepareTier("wire")`; the handler's live arm awaits the same load before
@@ -136,15 +136,15 @@ tierLoaders.assets = () => import("@solidjs/web/frames/assets");
 // appliers and the range morph); no install. The morph makes the tier load
 // on the first refetch or navigation too: a frame starts it at the new
 // version's header and its root waits for it.
-tierLoaders.wire = () => import("@solidjs/web/frames/wire");
+tierLoaders.wire = () => import("@novajs/web/frames/wire");
 
 // Build-time literal (see diagnostics.ts): dev-only guidance folds out of prod.
-const IS_DEV = "_SOLID_DEV_" as unknown as boolean;
-const IS_OBSERVE = "_SOLID_OBSERVE_" as unknown as boolean;
+const IS_DEV = "_NOVA_DEV_" as unknown as boolean;
+const IS_OBSERVE = "_NOVA_OBSERVE_" as unknown as boolean;
 // This import must resolve to the SHARED built instance, not a bundled
 // copy: configuring the server-function client only counts if it's the same
 // module the compiled reference proxies call through
-// (`@solidjs/web/server-functions` resolves to this file in the browser).
+// (`@novajs/web/server-functions` resolves to this file in the browser).
 // A private copy breaks instance identity — and, because this entry never
 // calls that copy's readers, rollup would tree-shake the whole
 // `configureServerFunctionsClient` call out of the dist as unobservable.
@@ -152,7 +152,7 @@ const IS_OBSERVE = "_SOLID_OBSERVE_" as unknown as boolean;
 // imports are resolved to the same external entry there
 // (externalizeSharedTransport), so the codec/flight config its defaults
 // read is this instance by construction.
-import { configureServerFunctionsClient } from "@solidjs/web/server-functions/client";
+import { configureServerFunctionsClient } from "@novajs/web/server-functions/client";
 // The seroval codec is the frames client's heaviest dependency (~6 kB gz
 // with the web plugin set) and the common frames traffic never needs it:
 // HTML chunks, scalar slot args and document records (the hydration
@@ -171,7 +171,7 @@ export {
 // The shape a tier loader resolves (`InstallOptions.tiers`); type-only.
 export type { TierModule } from "./frame-client.js";
 // `FRAME_HAVE_HEADER` / `FRAME_HAVE_BUDGET` are the SERVER entry's
-// (`@solidjs/web/frames/server`): the client sends the have-list itself
+// (`@novajs/web/frames/server`): the client sends the have-list itself
 // (`resume`, through the handler) and no consumer of this entry reads the
 // header's name — an exported constant costs a consumer that keeps the whole
 // module its bytes, so the pair left this list (frames residue pass).
@@ -182,7 +182,7 @@ export {
   createServerComponentHandler
 } from "./frame-transport.js";
 // `createJSONDataTable` is NOT re-exported here: its single public home is
-// `@solidjs/web/serialization` (this entry consumes it internally for its
+// `@novajs/web/serialization` (this entry consumes it internally for its
 // per-response tables).
 // Server components are authored in universal code, so the slot type has to
 // resolve under the browser condition too. Type-only, so nothing crosses into
@@ -230,7 +230,7 @@ let codecLoading: Promise<unknown> | undefined;
 function loadCodec() {
   // The decode-only entry: the data tables never encode, and the full
   // serialization module costs the encoder too (~13 vs ~6.5 kB gz).
-  return (codecLoading ??= import("@solidjs/web/serialization/decode").then(m => {
+  return (codecLoading ??= import("@novajs/web/serialization/decode").then(m => {
     codec = m;
   }));
 }
@@ -821,7 +821,7 @@ function slotsFor(props: Record<string, any>, scope?: ClaimScope) {
           );
           const prefix = ctx && ctx.frame ? `sc-${ctx.frame}-${ctx.key}-` : "";
           // The claim: evaluate this occurrence under the SAME hydration-key
-          // owner scope the document producer used — solid's registry hands
+          // owner scope the document producer used — nova's registry hands
           // the render its server-rendered nodes by key, so the SSR'd wrapper
           // (interior included) becomes the live component's DOM. Templates
           // never ship as data; the claim IS the transfer. Adoption mounts a
@@ -950,7 +950,7 @@ function boundaryComponent(host: any, fnId: string) {
     const id = binding ? contentAddress(binding()) : fnId;
     // The frame's error, announced to the mount's content node (`landing`).
     const [failed, onApply] = failing();
-    // The boundary is a DOM element (`<solid-frame>`), not a branded value:
+    // The boundary is a DOM element (`<nova-frame>`), not a branded value:
     // `insert` places it natively in any position (array/fragment/single —
     // no #550), and the frame mounts INTO it.
     const { element, frame, dispose } = createFrameElement({
@@ -969,12 +969,12 @@ function boundaryComponent(host: any, fnId: string) {
     // flush (`landing`), the enclosing <Errored> catches its error. The
     // binding resolves at response-header time while content streams in
     // behind it — read ungated, the boundary would resolve over an empty
-    // <solid-frame> (a flash) and have LATCHED by the time the shell's
+    // <nova-frame> (a flash) and have LATCHED by the time the shell's
     // fills run, orphaning any pending async slot-arg read (with no reveal
     // seam to reconstruct, the mount's own boundary is the covering one). A
     // warm direct mount has its content before we return and IS the
     // element: the node reads it synchronously, no pending beat.
-    if (!binding) return landing(host, id, element, failed) as unknown as SolidElement;
+    if (!binding) return landing(host, id, element, failed) as unknown as NovaElement;
     // Follow the live address binding (the identity split's delivery
     // path): a `dynamic` site whose call switched arguments keeps this
     // instance and pushes the new address through the accessor — the frame
@@ -986,7 +986,7 @@ function boundaryComponent(host: any, fnId: string) {
     followAddress(host, frame, binding);
     return createMemo(() =>
       landing(host, contentAddress(binding()), element, failed)
-    ) as unknown as SolidElement;
+    ) as unknown as NovaElement;
   };
 }
 
@@ -1048,7 +1048,7 @@ function pumpLiveChannel() {
 
 // One document query indexes the SSR'd frame ELEMENTS by id; the intercept and
 // adoption paths become map lookups. Boundaries are static document output
-// carried as `<solid-frame data-fid>` elements — a single attribute query, no
+// carried as `<nova-frame data-fid>` elements — a single attribute query, no
 // per-boundary TreeWalk and no comment-pair depth-matching. Entries are
 // consumed once (claimedBoundaries), so entries never need invalidation.
 //
@@ -1206,7 +1206,7 @@ function boundaryMayArrive() {
  *   to what just arrived.
  *
  * First, the server-component half of hydration itself
- * (`installServerComponentHydration`, `@solidjs/web`): the hold and the
+ * (`installServerComponentHydration`, `@novajs/web`): the hold and the
  * claim window this client registers and claims through, the ownership term
  * the ledger asks `_$HY.fa` for, the ledger's answer — `_$HY.fr`, which the
  * hooks below subscribe to and the arrival wait reads — and the DOM
@@ -1285,7 +1285,7 @@ function documentBoundary(
               : boundaryComponent(host, id)(props, binding);
           })
       )
-    ) as unknown as SolidElement;
+    ) as unknown as NovaElement;
   }
   // No SSR'd boundary on the page (client-only boot, or already claimed):
   // mount fresh — the pending/late stream fills it exactly like the
@@ -1503,7 +1503,7 @@ function adoptBoundary(
     ownerScope: boundaryScope(owner),
     reveal: revealSeam(owner),
     onApply,
-    // Hydration-done follows non-SC Solid 2 (frames-rulings 3.1, ruled):
+    // Hydration-done follows non-SC Nova 2 (frames-rulings 3.1, ruled):
     // an adopted occurrence the frame has not claimed yet — waiting for
     // its record — is a pending boundary in everything but a resume, and
     // registers as one through the same registration a streamed
@@ -1569,7 +1569,7 @@ function adoptBoundary(
   });
   // The boundary IS the element — hand hydration the single SSR'd node so it
   // claims it in place rather than re-rendering.
-  return el as unknown as SolidElement;
+  return el as unknown as NovaElement;
 }
 
 // Deferred hydration. An adopted server component mounts none of its slot
@@ -1872,9 +1872,9 @@ export interface InstallOptions {
    * optional `install()` is called once the import resolves; every live
    * frame is then flushed so what the tier makes applicable applies (a held
    * occurrence mounts, a style-gated segment requests its sheets). A name
-   * with no loader is resident (eager); `trace` (`@solidjs/web/frames/trace`),
-   * `regions` (`@solidjs/web/frames/regions`) and `assets`
-   * (`@solidjs/web/frames/assets`) have built-in loaders that an entry here
+   * with no loader is resident (eager); `trace` (`@novajs/web/frames/trace`),
+   * `regions` (`@novajs/web/frames/regions`) and `assets`
+   * (`@novajs/web/frames/assets`) have built-in loaders that an entry here
    * replaces. See `installServerComponents`.
    */
   tiers?: Record<string, () => Promise<TierModule>>;
@@ -1903,9 +1903,9 @@ export interface InstallOptions {
  * the loads start here from the document's record — the `modulepreload`
  * the document may also carry made the fetch warm. The built-in table
  * carries `trace` (the container tier's client half,
- * `@solidjs/web/frames/trace`), `regions` (nested server-content regions,
- * `@solidjs/web/frames/regions`) and `assets` (the head mirror and the
- * stylesheet gate, `@solidjs/web/frames/assets`); a loader given here for
+ * `@novajs/web/frames/trace`), `regions` (nested server-content regions,
+ * `@novajs/web/frames/regions`) and `assets` (the head mirror and the
+ * stylesheet gate, `@novajs/web/frames/assets`); a loader given here for
  * a name replaces the built-in one (tests gate a tier's load this way).
  * @experimental
  */
@@ -1944,7 +1944,7 @@ export function installServerComponents(host: any = getFrameHost(), options?: In
   }
   g._$SC.impl = (id: string, props: any, binding?: () => string) =>
     documentBoundary(host, id, props, binding);
-  // The server-component half of hydration (solid's and the DOM runtime's —
+  // The server-component half of hydration (nova's and the DOM runtime's —
   // see installRevealHook), ahead of the page's `hydrate()` and its root
   // sweep, which this entry call precedes; and the reveal subscription, as
   // early as the page's `_$HY` allows (when this call precedes the page's

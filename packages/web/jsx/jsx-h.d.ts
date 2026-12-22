@@ -2,7 +2,7 @@ import * as csstype from "csstype";
 import type { PropKey, WidenPropValue } from "./jsx-properties.js";
 
 /**
- * Originally based on JSX types for Surplus and Inferno and adapted for Solid.
+ * Originally based on JSX types for Surplus and Inferno and adapted for Nova.
  *
  * - https://github.com/adamhaile/surplus/blob/master/index.d.ts
  * - https://github.com/infernojs/inferno/blob/master/packages/inferno/src/core/types.ts
@@ -1135,7 +1135,7 @@ export namespace JSX {
     type?: FunctionMaybe<string | RemoveAttribute>;
 
     // Client-side navigation contract. `link` is inert markup on its own —
-    // a routing integration that delegates anchor clicks (e.g. @solidjs/router)
+    // a routing integration that delegates anchor clicks (e.g. @novajs/router)
     // reads it off the element at event time.
     /** Marks the anchor as a client-navigation link when the integration requires explicit opt-in. */
     link?: FunctionMaybe<BooleanAttribute | RemoveAttribute>;
@@ -3036,17 +3036,17 @@ export namespace JSX {
     /** @non-standard */
     columnalign?: FunctionMaybe<"center" | "left" | "right" | RemoveAttribute>;
     /** @non-standard */
-    columnlines?: FunctionMaybe<"dashed" | "none" | "solid" | RemoveAttribute>;
+    columnlines?: FunctionMaybe<"dashed" | "none" | "nova" | RemoveAttribute>;
     /** @non-standard */
     columnspacing?: FunctionMaybe<string | RemoveAttribute>;
     /** @non-standard */
-    frame?: FunctionMaybe<"dashed" | "none" | "solid" | RemoveAttribute>;
+    frame?: FunctionMaybe<"dashed" | "none" | "nova" | RemoveAttribute>;
     /** @non-standard */
     framespacing?: FunctionMaybe<string | RemoveAttribute>;
     /** @non-standard */
     rowalign?: FunctionMaybe<"axis" | "baseline" | "bottom" | "center" | "top" | RemoveAttribute>;
     /** @non-standard */
-    rowlines?: FunctionMaybe<"dashed" | "none" | "solid" | RemoveAttribute>;
+    rowlines?: FunctionMaybe<"dashed" | "none" | "nova" | RemoveAttribute>;
     /** @non-standard */
     rowspacing?: FunctionMaybe<string | RemoveAttribute>;
     /** @non-standard */

@@ -1,13 +1,13 @@
 {
-  "name": "@solidjs/universal",
-  "description": "Solid's universal runtime for creating custom renderers",
+  "name": "@novajs/universal",
+  "description": "Nova's universal runtime for creating custom renderers",
   "version": "2.0.6",
-  "author": "Ryan Carniato",
+  "author": "NovaJS contributors",
   "license": "MIT",
-  "homepage": "https://solidjs.com",
+  "homepage": "https://github.com/BharanitharanKR/NovaJS/tree/main/packages/universal#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/solidjs/solid.git",
+    "url": "git+https://github.com/BharanitharanKR/NovaJS.git",
     "directory": "packages/universal"
   },
   "publishConfig": {
@@ -51,9 +51,13 @@
     "test": "vitest run"
   },
   "peerDependencies": {
-    "solid-js": "^2.0.6"
+    "nova-js": "^2.0.6"
   },
   "devDependencies": {
-    "solid-js": "workspace:*"
-  }
+    "nova-js": "workspace:*"
+  },
+  "contributors": [
+    "Ryan Carniato",
+    "SolidJS contributors"
+  ]
 }

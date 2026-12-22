@@ -1,11 +1,11 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  */
 // Dependency edges — client half: a write to a derived store (a projection)
 // carries no name: it mounts every occurrence left before it applies, as
 // deferred hydration did before edges.
 import { describe, expect, test } from "vitest";
-import { flush } from "solid-js";
+import { flush } from "nova-js";
 import { shop } from "../harness/frame-dependency-edges.jsx";
 import { ALL, bootEdges, deferredHydration } from "./frame-dependency-edges-helpers.jsx";
 

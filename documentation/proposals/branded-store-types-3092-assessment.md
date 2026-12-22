@@ -1,7 +1,7 @@
 # Assessment: Branded Store Types — deep `Store<T>` + `StorePart<T>` (#3092)
 
 **Status:** design assessment only — nothing here is implemented.
-**Scope:** [issue #3092](https://github.com/solidjs/solid/issues/3092) and its reference branch `brenelz/solid@store-brand-types` (commit `3ef6afe3`, 15 files, +207/−50).
+**Scope:** [issue #3092](https://github.com/solidjs/solid/issues/3092) and its reference branch `brenelz/nova@store-brand-types` (commit `3ef6afe3`, 15 files, +207/−50).
 **Verification:** every load-bearing type-level claim below was probed against `typescript@6.0.3` (the repo's version); the probe results are labeled **[verified]** / **[reproduced]** / **[new finding]**.
 
 ---
@@ -19,7 +19,7 @@ Everything else routes through it:
 - `createStore` (plain form): `(store: NoFn<T> | Store<NoFn<T>>, options?) => [Store<T>, StoreSetter<T>]`
 - `createStore` (derived form) / `createProjection` / `createStoreDerivedNext`: seed typed `Partial<T> | Store<NoFn<T>>`, returning `Refreshable<Store<T>>`
 - `createOptimisticStore`: `NoFn<T> | Store<NoFn<T>>` seed
-- `solid-js` server entry (`packages/solid/src/server/signals.ts`): four overload sets of its own using `T | Store<T>` / `Partial<T> | Store<T>` unions, plus `Store<T>` in the hydration wrappers
+- `nova-js` server entry (`packages/nova/src/server/signals.ts`): four overload sets of its own using `T | Store<T>` / `Partial<T> | Store<T>` unions, plus `Store<T>` in the hydration wrappers
 - `StoreSetter<T>` drafts against plain `T` (drafts are deliberately un-readonly and would stay unbranded — a good pre-existing separation the proposal preserves)
 
 Because `Readonly<T>` is a shallow homomorphic alias, the issue's complaints are accurate and easy to confirm:
@@ -29,7 +29,7 @@ Because `Readonly<T>` is a shallow homomorphic alias, the issue's complaints are
 - A store view flows silently into `(props: { todo: Todo })` — the receiving code cannot know (and tooling cannot detect) that it holds reactive state.
 - There is no anchor for type-aware tooling: alias names do not survive `Omit`/`Pick`, generic inference, or mapped types.
 
-Adjacent type machinery that any change must coexist with: `NotWrappable` (with the `SolidStore.Unwrappable` augmentation hook), `NoFn<T>`, `Refreshable<T>` (an intersection wrapper), `storePath`'s `KeyOf<T>`/`Part` types, and `merge`/`omit`'s `keyof`-driven `Override`/`OverrideSpread` types.
+Adjacent type machinery that any change must coexist with: `NotWrappable` (with the `NovaStore.Unwrappable` augmentation hook), `NoFn<T>`, `Refreshable<T>` (an intersection wrapper), `storePath`'s `KeyOf<T>`/`Part` types, and `merge`/`omit`'s `keyof`-driven `Override`/`OverrideSpread` types.
 
 ## 2. The proposed design
 
@@ -93,8 +93,8 @@ const [a] = createStore({
 ## 4. Costs and gaps
 
 - **Migration surface.** Every downstream signature accepting store-derived data with arrays in it must switch to `readonly` arrays, `Store<…>`/`StorePart<…>`, or generic inference. The branch's own diff shows the shape of this: seven of its fifteen files are tests updated to the new annotation discipline. Within a 2.0-rc window this is the cheapest it will ever be; post-stable it would be a semver-major type change.
-- **Checker cost.** Deep mapped types instantiate per distinct access path. The branch reports signals typechecking at its exact pre-existing error baseline with no slowdown claims, but no measurement on a large consumer exists. Should be measured (e.g. `tsc --extendedDiagnostics` on solid-start or a large app) before this stabilizes.
-- **Platform/class types get mapped even though the runtime serves them raw.** Runtime `isWrappable` excludes native-branded objects (`Map`, `Date`, DOM nodes) via tag checks; the type level cannot see that, so `Store<{m: Map<K,V>}>` types `m` as `StorePart<Map<K,V>>` — structurally compatible in most positions but a lying hover (the runtime serves the raw `Map`). The existing `SolidStore.Unwrappable` augmentation hook is the escape hatch and gains real significance under this proposal; the docs for `markRaw` should point at it.
+- **Checker cost.** Deep mapped types instantiate per distinct access path. The branch reports signals typechecking at its exact pre-existing error baseline with no slowdown claims, but no measurement on a large consumer exists. Should be measured (e.g. `tsc --extendedDiagnostics` on nova-start or a large app) before this stabilizes.
+- **Platform/class types get mapped even though the runtime serves them raw.** Runtime `isWrappable` excludes native-branded objects (`Map`, `Date`, DOM nodes) via tag checks; the type level cannot see that, so `Store<{m: Map<K,V>}>` types `m` as `StorePart<Map<K,V>>` — structurally compatible in most positions but a lying hover (the runtime serves the raw `Map`). The existing `NovaStore.Unwrappable` augmentation hook is the escape hatch and gains real significance under this proposal; the docs for `markRaw` should point at it.
 - **`snapshot()` (and any future unwrap) must strip the brand.** `snapshot<T>(value: T): T` handed a `Store<Todo[]>` infers `T = Store<Todo[]>` and returns a *branded* type for what is actually a plain deep copy. The branch does not address this. Needs an overload or an `Unbrand` helper:
 
   ```ts
@@ -114,7 +114,7 @@ const [a] = createStore({
 
 Amendments, in priority order:
 
-1. **Ban `X | Store<X>` unions as a hard API rule** — in this repo and in the docs. Adopt the branch's ordered-overload pattern everywhere (`packages/signals/src/store/index.ts`, `next/projection.ts`, `next/optimistic.ts`, `packages/solid/src/server/signals.ts`, hydration wrappers), and add a type-test file locking the `this`-typed-getter literal shapes (plain form, derived typed, derived untyped) so the crash shape is pinned against future signature edits.
+1. **Ban `X | Store<X>` unions as a hard API rule** — in this repo and in the docs. Adopt the branch's ordered-overload pattern everywhere (`packages/signals/src/store/index.ts`, `next/projection.ts`, `next/optimistic.ts`, `packages/nova/src/server/signals.ts`, hydration wrappers), and add a type-test file locking the `this`-typed-getter literal shapes (plain form, derived typed, derived untyped) so the crash shape is pinned against future signature edits.
 2. **File the tsc overflow upstream** with the minimal repro (deep homomorphic mapped type in a parameter union × `this`-typed getter literal). Document the userland hazard ("don't write `T | Store<T>` unions; use overloads") until it's fixed.
 3. **Unbrand at the unwrap boundary**: fix `snapshot()` typing (sketch above) in the same change.
 4. **Audit `keyof`-driven utilities once** (`merge`/`omit` `Override` types, `storePath` `KeyOf`) against branded inputs, and document the `keyof S & string` idiom.

@@ -1,9 +1,9 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 import { describe, expect, test, vi } from "vitest";
-import { render } from "@solidjs/web";
+import { render } from "@novajs/web";
 import {
   createRoot,
   createSignal,
@@ -16,7 +16,7 @@ import {
   getOwner,
   onCleanup,
   DEV
-} from "solid-js";
+} from "nova-js";
 import type { JSX } from "../src/index.js";
 
 describe("Basic element attributes", () => {

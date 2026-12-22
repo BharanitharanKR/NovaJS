@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  *
  * A fragment whose `<key>_fr` promise rejects while it still waits in the
  * pre-shell batch.
@@ -25,8 +25,8 @@
  * `unhandledRejection` listeners for its duration, so a leak fails THIS test.
  */
 import { describe, expect, test } from "vitest";
-import { renderToStream, Loading, Errored } from "@solidjs/web";
-import { createMemo } from "solid-js";
+import { renderToStream, Loading, Errored } from "@novajs/web";
+import { createMemo } from "nova-js";
 
 function delay(ms: number) {
   return new Promise(r => setTimeout(r, ms));

@@ -301,7 +301,7 @@ export function transformElement(
           "\n" +
             path
               .buildCodeFrameError(
-                `"_hk" attribute found in template, which could potentially cause hydration miss-matches. Usually happens when copying and pasting Solid SSRed code into JSX. Please remove the attribute from the JSX. \n\n${filename}\n`
+                `"_hk" attribute found in template, which could potentially cause hydration miss-matches. Usually happens when copying and pasting Nova SSRed code into JSX. Please remove the attribute from the JSX. \n\n${filename}\n`
               )
               .toString()
         );

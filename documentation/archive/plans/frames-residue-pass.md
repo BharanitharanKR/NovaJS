@@ -204,7 +204,7 @@ equality, `Boxed`); `chunkToRecords` +67 (A6's `ops` and `complete.bound`);
 `applyFrames` +58 and `.drain` +33 (B); `showing` +58; `unregister` +57
 (`shown` / `shownVersion` in the capture arm); `installServerComponents` +43
 (B). **Shrank:** `#flush` −333 (A3, C5), `claimRender` −183 (A2b's
-`hydrateWindow` in solid), `#resolveArgs` −151 (C4), `#apply` −145 (A1b's
+`hydrateWindow` in nova), `#resolveArgs` −151 (C4), `#apply` −145 (A1b's
 dedupe arm), `followAddress` −93, `#revealSegment` −89, `boundaryComponent`
 −79, `preview` −73, `installRevealHook` −72 (A5′'s G9).
 
@@ -265,7 +265,7 @@ pattern every tier in #3860 showed).
 | 8a | the nested-region marking in the dispose guard | T (A5′) | −45 / −4 | +34 | +34 | — | −4 | not worth a line |
 | 8b | the whole dispose guard (`disposedFrames`, `hy.fa`'s check) | T (A5′) | −114 / −25 | −5 | +18 | — | **not deletable** | `c14-dispose-clean` (e) red (verified by #3847) |
 | 9 | **unifying the tiers' dispatch**: one `tier(name)` helper (module or start the load), one `waitsOn(record, consumers)` predicate for both sync sites, the assets walk and the style gate through the same helper | T.glue | **+6 / −20** | −18 | −9 | — | **≈ 0** | nothing to gain: the seams' cost is the hand-offs at the sites the code left, not the helpers' shape. The indirection would cost one extra call per readiness check for no bytes |
-| 10 | the s / v fast-adopt in `slotArgsProxy` | R.error | −92 / −30 | −6 | −50 | `readHydratedValue` exported from `solid-js/internal` ≈ +10 | −20 | the frames copy lacks #2997's rejection-observe (the export fixes that too); a declared record's settled promise must still read synchronously at a t = 0 claim (C1 / C9) — the export, not a deletion |
+| 10 | the s / v fast-adopt in `slotArgsProxy` | R.error | −92 / −30 | −6 | −50 | `readHydratedValue` exported from `nova-js/internal` ≈ +10 | −20 | the frames copy lacks #2997's rejection-observe (the export fixes that too); a declared record's settled promise must still read synchronously at a t = 0 claim (C1 / C9) — the export, not a deletion |
 | 11 | the sf slice's live arm of `deserializeStream` | sf (E.a2) | −154 / −45 | −80 | −74 | — | — | **not frames'**: `shared.ts` serves `live()` for non-frame answers; C2's pass found it cannot move into a frames chunk. An sf-side lazy arm (E.b class) — the page's, not this scenario's |
 | 12 | **S-ref's pending read in the table** — the ceiling: `pendingRef`, `settleWait`, the waits in `apply`, `record.pending`'s arm | T (A1b) | **−884 / −289** → **built −505 / −174** (step 4, §7d: the ceiling re-measured on step 3's head −879 / −280; the carrier +374 / +110 over it — the row's +40 br estimate counted the count and the `.then`, not the `closeData` seam (host + integration ≈ 190 min), the transport's await for a `{$ref}`-carrying slot chunk (61 / 7) or the fan-out helper) | −200 (built) | −157 (built) | decode chunk (lazy) **+420 / +161 built** (pending-on-missing, the stamp, the callbacks, `close`) | **−174** (built) | **landed (2026-10-06)**. The table answers an undelivered key with a promise (marked `s = 0`, carrying `c`) it settles at the key's `data` chunk and rejects at `close` (L1); frames keeps `record.pending` and one `settle` per read; `FrameHostOptions.closeData` added (`@experimental`). C5 (a, b, c, e), C6 (a1), C17 (c), `frames-flight-delivery`, the `{$ref}` rows of the lifecycle matrix green unchanged; `sref-table-pending-read` added (the table's lifecycle; L1 through the shared host) |
 | 13 | **claims + `frame:applied` to the router's chunk** — the ceiling: `claimHandlers` / `claimNode` / `claimTree` / `claimedAttr` / `#claimTree` / `#claimContent`, the `claim` thread through the morph, the `CustomEvent` dispatch | F.claims + F.event | **−890 / −291** | −228 | −344 | ≈ +60 min / +20 br seam (the router installs a sweep hook the morph calls) | **≈ −270** | **public surface**: `FRAME_APPLIED_EVENT` leaves the client entry; the router contract (`CLAIM_SEAM`) becomes "the router sweeps on install and on the seam's call"; plan Phase D's own item |
@@ -580,7 +580,7 @@ the placeholder template's content once. 330 min / 79 br. It deletes under
 DR-4 (2c): the document fragment as a write into frame `""`'s store so the
 document runtime's `$dfr` / `$dfl` own both faces — "its own plan, ≈ 1.3 KB
 on whichever side goes", and A0 reverses DR-4's direction (a module `$dfr`
-in solid is ≈ +150 br on every hydrating page). **Leave it**: 79 br is not
+in nova is ≈ +150 br on every hydrating page). **Leave it**: 79 br is not
 a reason to open DR-4.
 
 ### 3.5 C1 — the holes tier (item 14)
@@ -811,7 +811,7 @@ head, the combination as one copy), then the real build. min / br.
 | the D list together (2b, 2c, 2e, 2f-seam, 2g) | 2 | **−721 / −210** | | |
 | `FRAME_HAVE_*` off the client entry | 5a | −63 / −25 (pages 0 / 0) | in | removed public surface; the server entry keeps both; no consumer in the repo or the router's dist |
 | the lean re-ask | 6b | **−260 / −99** frames; pages −230 / −30, −235 / −65 | in | the sf client's `ctx.retry` / `info.retry` thunks cost the pages ≈ +80 min and the pages still shrink — better than §3.3's +30 br estimate, which did not count the RPC-seam code the pages also shed. `createServerReference` left the RPC slot |
-| the s / v stamp | 10 | — | **skipped** | `readHydratedValue` is module-private in `solid/src/client/hydration.ts` (`(initP, refresh, options)`, with a loading-window arm); exporting it is a new `solid-js/internal` export, not a 0-B re-export. The frames copy still lacks #2997's rejection-observe for `s === 2` — a correctness note for the maintainer, not a size item |
+| the s / v stamp | 10 | — | **skipped** | `readHydratedValue` is module-private in `nova/src/client/hydration.ts` (`(initP, refresh, options)`, with a loading-window arm); exporting it is a new `nova-js/internal` export, not a 0-B re-export. The frames copy still lacks #2997's rejection-observe for `s === 2` — a correctness note for the maintainer, not a size item |
 | **everything, one edited copy** | | **−1,045 / −342** (with 2d) → ≈ −250 br without | **−757 / −247 → 35,250 / 11,654** | pages −665 / −159 and −670 / −161; non-SC 0 / 0 |
 
 **Running number: frames eager 11,654 br — 1,654 B above ≤ 10.0 KB.** §4's
@@ -824,7 +824,7 @@ sum, as §6 says it would).
 Left for later steps, from this one: the `_$SC` mirror + `documentAddress`'s
 server half (§3.7 — the mirror alone, now that `documentAddress` is gone);
 the capture arm, which needs a ruling on the away/back behaviour of an
-SSR'd boundary; the stamp, which needs a `solid-js/internal` export.
+SSR'd boundary; the stamp, which needs a `nova-js/internal` export.
 
 ## 7b. Measured, not landed — residue step 2 (2026-10-06): the `preview` pull form
 
@@ -876,7 +876,7 @@ on every row.
 | **the carrier without `#replaceRange` + the range mode, one copy** | **−988 / −301** | −268 / −247 | |
 | **built** | **−978 / −287 → 34,272 / 11,367** | **−217 / −221** → 113,443 / 36,271 and 125,315 / 39,904 | +10 min / +14 br over the copy: the no-gather flag on the fill's second claim window and the transparent binding owner (below) |
 
-**What `insert` now owns.** Every fill of the Solid binding is
+**What `insert` now owns.** Every fill of the Nova binding is
 `insert(end.parentNode, value, end, [...ctx.existing])` under the fill's
 owner (its own for a stream-mounted fill; a transparent owner minted for a
 live-render one, registered in `fillScopes` so a re-call disposes the
@@ -935,7 +935,7 @@ Element, options?)` / `createFrameElement(options)` signatures unchanged;
 the internal constructor is `FrameImpl(element, options)`.
 `SlotContext.range` is documented as absent for a range whose end marker
 is missing (that range is left as the server rendered it; dev already
-reports `FRAME_MARKER_CORRUPTED` at discovery — before, the Solid binding
+reports `FRAME_MARKER_CORRUPTED` at discovery — before, the Nova binding
 filled it at the parent's end from a snapshot).
 
 **Running number: frames eager 11,367 br — 1,367 B above ≤ 10.0 KB.**
@@ -1040,7 +1040,7 @@ re-derived; the four non-SC scenarios 0 / 0 on every row. min / br.
 | the field residue (the record fields the ledger reads) | ≈ 106 / 14 | kept: they feed the apply too |
 | **built** | **−965 / −305 → 32,802 / 10,888**; pages **−349 / −335** → 35,722 and 39,412; **`wire.js` 1,922 / 934** (lazy, reported not counted) | +0 min / +5 br over the copy |
 
-**What the tier owns** (`frames/src/wire-tier.ts` → `@solidjs/web/frames/wire`,
+**What the tier owns** (`frames/src/wire-tier.ts` → `@novajs/web/frames/wire`,
 `@internal`): `connect(response, wire, address, binding, host, bump, begin)`
 — a live response's connection: the join of a second loop onto an address
 whose connection is not done (one wire per address; the second loop reads
@@ -1117,7 +1117,7 @@ audit's §2.4 method (v8, client + hydrate suites, merged): **26/59 sites
 fully covered (91/129 paths) on the base → 57/60 (129/132)**; the three
 left are `return()` landing between a value's arrival and its read, and
 the `resume` / seed arms' stopped-while-pending elses. Web client 130 /
-1,218; hydrate + consistency 89 / 452; server 159 / 1,511; solid 42 / 833;
+1,218; hydrate + consistency 89 / 452; server 159 / 1,511; nova 42 / 833;
 `types` + `test-types` clean; harness 500 × {3289, 91501}: SC arm 0,
 generic arm (`CONSISTENCY_IGNORE=C1,C9,C19,E`) 0.
 
@@ -1126,7 +1126,7 @@ undefined` from the public `Frame` interface (the ledger is the tier's
 `haveOf(frame)`; approved class). **Moved:** `encodeHaveList` from
 `frame-transport` to the tier (`@internal`); `decodeHaveList` and the
 `FRAME_HAVE_*` constants stay in `frame-transport` (off the client entry
-since step 1). **Added:** the `@solidjs/web/frames/wire` export path (the
+since step 1). **Added:** the `@novajs/web/frames/wire` export path (the
 chunk; its exports `@internal`); `responseHandler.onLive?()` on the sf
 client's `ServerFunctionsClientConfig.responseHandler` (optional; fired at
 a `live()` call before its first fetch); `ServerComponentHandler.onLive()`.

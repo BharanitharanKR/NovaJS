@@ -16,7 +16,7 @@ import {
   OBSERVE,
   flush,
   isPending
-} from "@solidjs/signals";
+} from "@novajs/signals";
 import {
   ARTIFACT_FORMAT_VERSION,
   artifactToJSONL,

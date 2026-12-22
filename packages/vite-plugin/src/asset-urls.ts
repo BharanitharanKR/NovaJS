@@ -1,4 +1,4 @@
-// Asset URLs in JSX. Solid's compiler puts a static attribute such as
+// Asset URLs in JSX. Nova's compiler puts a static attribute such as
 // `<img src="./logo.png">` into the element's template as written, so Vite
 // never sees the asset: a module-relative URL resolves against the page at
 // runtime, and a public-directory URL misses a non-root or relative `base`
@@ -50,7 +50,7 @@ export function transformAssetUrls(
   const importName = (specifier: string) => {
     let name = imports.get(specifier);
     if (!name) {
-      do name = `__solidAsset${nextName++}`;
+      do name = `__novaAsset${nextName++}`;
       while (code.includes(name));
       imports.set(specifier, name);
     }

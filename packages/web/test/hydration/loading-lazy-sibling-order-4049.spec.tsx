@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  *
  * #4049: a settled <Loading> whose lazy() module is still loading when
@@ -13,8 +13,8 @@
  * render, a manifest answering "/assets/part.js").
  */
 import { afterEach, describe, expect, test } from "vitest";
-import { createSignal, flush, lazy, Loading } from "solid-js";
-import { hydrate } from "@solidjs/web";
+import { createSignal, flush, lazy, Loading } from "nova-js";
+import { hydrate } from "@novajs/web";
 
 const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));
 

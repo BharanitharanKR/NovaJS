@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  *
  * #4340: #4203 with a memo between the written signal and the pending memo.
@@ -10,7 +10,7 @@
  * value no render effect reaches holds nothing and reaches no boundary.
  */
 import { expect, test } from "vitest";
-import { Loading, Show, createMemo, createSignal, flush, latest } from "solid-js";
+import { Loading, Show, createMemo, createSignal, flush, latest } from "nova-js";
 import { render } from "../src/index.js";
 
 async function settle() {

@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  *
  * A sole dynamic child whose value is `0` or `NaN` is tracked as that raw
@@ -8,7 +8,7 @@
  * on later toggles (#3571).
  */
 import { describe, expect, test } from "vitest";
-import { createSignal, createRoot, flush, For } from "solid-js";
+import { createSignal, createRoot, flush, For } from "nova-js";
 
 function directText(el: HTMLElement): string[] {
   return [...el.childNodes].filter(node => node.nodeType === 3).map(node => node.nodeValue ?? "");

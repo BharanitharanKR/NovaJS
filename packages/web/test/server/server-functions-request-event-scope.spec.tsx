@@ -1,14 +1,14 @@
 import { AsyncLocalStorage } from "node:async_hooks";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { createRequestEvent, getRequestEvent } from "@solidjs/web";
+import { createRequestEvent, getRequestEvent } from "@novajs/web";
 import {
   configureServerFunctionsServer,
   createServerReference,
   handleServerFunctionRequest,
   registerServerFunction
-} from "@solidjs/web/server-functions/server";
+} from "@novajs/web/server-functions/server";
 
-const RequestContext = Symbol.for("solid.RequestContext");
+const RequestContext = Symbol.for("nova.RequestContext");
 const requestContext = new AsyncLocalStorage<any>();
 
 beforeAll(() => {

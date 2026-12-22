@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 // #4888: keyed optimistic stores derived from their answers through an error
@@ -17,8 +17,8 @@ import {
   createOptimisticStore,
   flush,
   refresh
-} from "solid-js";
-import { createErrorBoundary } from "solid-js/internal";
+} from "nova-js";
+import { createErrorBoundary } from "nova-js/internal";
 import { render } from "../src/index.js";
 const tick = async () => {
   for (let i = 0; i < 4; i++) {

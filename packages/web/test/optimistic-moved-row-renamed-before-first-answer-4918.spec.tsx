@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 // #4918 (fuzz seed 11, board app; each derive returns its answer): a row is
@@ -7,7 +7,7 @@
 // renamed there by a path guess. Both writes are accepted and every answer
 // lands: at rest the row shows its store's last answer (the new title).
 import { test, expect } from "vitest";
-import { For, action, createSignal, createOptimisticStore, flush, refresh } from "solid-js";
+import { For, action, createSignal, createOptimisticStore, flush, refresh } from "nova-js";
 import { render } from "../src/index.js";
 
 const tick = async () => {

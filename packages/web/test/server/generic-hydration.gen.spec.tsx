@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  *
  * Server half of test/consistency/generic/** (the frames-free hydration
  * consistency pins and harness): renders test/harness/generic-hydration.tsx

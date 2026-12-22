@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 // #3739: the insert's child-resolution pass tracks each row's resolved child
@@ -7,11 +7,11 @@
 // components in dev — so WIDE_SCOPE_DEPS does not judge it. HUGE_FAN_IN, the
 // always-on backstop, still does.
 import { afterEach, describe, expect, test, vi } from "vitest";
-import { render } from "@solidjs/web";
-import { createComponent, createMemo, createStore, flush, For, OBSERVE, Show } from "solid-js";
-import type { DiagnosticEvent } from "solid-js";
-import { attribution } from "solid-js/attribution";
-import { $$component, $$registry } from "solid-js/refresh";
+import { render } from "@novajs/web";
+import { createComponent, createMemo, createStore, flush, For, OBSERVE, Show } from "nova-js";
+import type { DiagnosticEvent } from "nova-js";
+import { attribution } from "nova-js/attribution";
+import { $$component, $$registry } from "nova-js/refresh";
 
 const disposers: Array<() => void> = [];
 afterEach(() => {

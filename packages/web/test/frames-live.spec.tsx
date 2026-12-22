@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 // Frames consume `live` (Stage 8, slice B2; RFC 11 §9.5 Client face 1–6).
@@ -15,12 +15,12 @@
 // an undeclared frame's death is an error; `onstatus` reports the wire.
 //
 // The live arm is the LIVE WIRE TIER's (frames savings pass §3 row C2,
-// `@solidjs/web/frames/wire`): the handler awaits its load before the body
+// `@novajs/web/frames/wire`): the handler awaits its load before the body
 // is read. Warmed here (`prepareTier("wire")`) so every cell runs resident —
 // the shape a live page is in once `live()`'s preload-at-call has landed;
 // `consistency/tier-wire-preload.spec` pins the load itself.
 import { afterEach, beforeAll, describe, expect, test, vi } from "vitest";
-import { createMemo, createRoot, createSignal, Errored, Loading } from "solid-js";
+import { createMemo, createRoot, createSignal, Errored, Loading } from "nova-js";
 import { dynamic } from "../src/index.js";
 import { installServerComponents } from "../frames/src/client.js";
 import { prepareTier } from "../frames/src/frame-client.js";
@@ -105,7 +105,7 @@ describe("frames consume live: death vs complete", () => {
     expect(m.div.querySelector("h1")!.textContent).toBe("v1");
     expect(m.div.textContent).not.toContain("shell-fallback");
     expect(status).toEqual(["connected"]);
-    const frameEl = m.div.querySelector("solid-frame")!;
+    const frameEl = m.div.querySelector("nova-frame")!;
     const h1 = m.div.querySelector("h1")!;
 
     // A heartbeat is not a chunk.
@@ -127,7 +127,7 @@ describe("frames consume live: death vs complete", () => {
     await until(() => m.div.querySelector("h1")!.textContent === "v2");
     // Same binding → same instance → the reconnect is a MORPH: the boundary
     // element and the article's nodes are the ones mounted first.
-    expect(m.div.querySelector("solid-frame")).toBe(frameEl);
+    expect(m.div.querySelector("nova-frame")).toBe(frameEl);
     expect(m.div.querySelector("h1")).toBe(h1);
     expect(mounts).toBe(1);
     expect(status).toEqual(["connected", "reconnecting", "connected"]);
@@ -192,7 +192,7 @@ describe("frames consume live: death vs complete", () => {
     expect(status).toEqual(["connected", "closed"]);
     expect((host.get("frames-live/refused") as any).error).toEqual({ message: "refused" });
     expect(m.error()).toBe("refused");
-    expect(m.div.querySelector("solid-frame")).toBeNull();
+    expect(m.div.querySelector("nova-frame")).toBeNull();
     await wait(700);
     expect(urls).toHaveLength(1);
 
@@ -431,7 +431,7 @@ describe("frames consume live: argument changes at a live site", () => {
     a.send({ type: "html", id: "srv", version: 1, html: articleHtml("room a") });
     await pump();
     expect(m.div.querySelector("h1")!.textContent).toBe("room a");
-    const frameEl = m.div.querySelector("solid-frame")!;
+    const frameEl = m.div.querySelector("nova-frame")!;
 
     setRoom("b");
     await pump();
@@ -447,7 +447,7 @@ describe("frames consume live: argument changes at a live site", () => {
     await until(() => m.div.querySelector("h1")!.textContent === "room b");
     expect(mounts).toBe(2);
     // Same function → same instance: the gate delivered the new address.
-    expect(m.div.querySelector("solid-frame")).toBe(frameEl);
+    expect(m.div.querySelector("nova-frame")).toBe(frameEl);
     // Two addresses, two stores: the new call streamed into its own.
     expect(applied.map(c => c.id)).toContain(frameAddress("frames-live/switch", ["b"]));
     expect(m.div.textContent).not.toContain("shell-fallback");
@@ -487,7 +487,7 @@ describe("frames consume live: argument changes at a live site", () => {
     };
     open("a", "room a");
     await until(() => m.div.querySelector("h1")?.textContent === "room a");
-    const frameEl = m.div.querySelector("solid-frame")!;
+    const frameEl = m.div.querySelector("nova-frame")!;
 
     setRoom("b");
     await until(() => (heldByRoom.get("b") ?? []).length === 1);
@@ -498,7 +498,7 @@ describe("frames consume live: argument changes at a live site", () => {
     await until(() => heldByRoom.get("a")!.length === 2);
     const back = open("a", "room a again");
     await until(() => m.div.querySelector("h1")!.textContent === "room a again");
-    expect(m.div.querySelector("solid-frame")).toBe(frameEl);
+    expect(m.div.querySelector("nova-frame")).toBe(frameEl);
     // ...and it is the live connection's content: a later write lands.
     back.send({ type: "html", id: "srv", version: 1, html: articleHtml("room a, later") });
     await until(() => m.div.querySelector("h1")!.textContent === "room a, later");

@@ -52,7 +52,7 @@ export function render(md: string, partial: boolean): Segment[] {
   return out;
 }
 
-// A reply that is still arriving dangles inline delimiters: `**Solid` shows
+// A reply that is still arriving dangles inline delimiters: `**Nova` shows
 // literal asterisks until the closer comes, and a half-arrived link sits raw
 // for longer. Close them for this render. Fenced code needs no help (an
 // unclosed fence is code to the end of input), and on the finished text
@@ -66,7 +66,7 @@ function closePartial(md: string): string {
   let tail = cut === -1 ? md : md.slice(cut + 2);
   // A half-arrived link or image: hide it rather than close it.
   tail = tail.replace(/!?\[[^\]]*(\]\([^)\s]*)?$/, "");
-  // Closers must hug the text (`**Solid **` is not emphasis).
+  // Closers must hug the text (`**Nova **` is not emphasis).
   tail = tail.replace(/\s+$/, "");
   // An odd backtick makes the rest of the line code: close it first, or the
   // emphasis balancing below would count asterisks inside it.

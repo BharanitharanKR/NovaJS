@@ -1,9 +1,9 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  *
  * The page the generic (frames-free) hydration consistency pins and harness
  * drive — `documentation/server-components/frames-consistency-contract.md`
- * §"Generic hydration". Plain Solid 2: a shell and two sibling streamed
+ * §"Generic hydration". Plain Nova 2: a shell and two sibling streamed
  * `<Loading>` boundaries, each reading
  *
  *  - a plain signal (`path`) created OUTSIDE any hydration root — module-level
@@ -25,8 +25,8 @@
  * (`{ shell, chunks }`); the client half replays the chunks under a schedule
  * it controls (write / dispose / tick between them).
  */
-import { createMemo, createRoot, createSignal, createStore, Loading } from "solid-js";
-import { For } from "@solidjs/web";
+import { createMemo, createRoot, createSignal, createStore, Loading } from "nova-js";
+import { For } from "@novajs/web";
 
 const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));
 

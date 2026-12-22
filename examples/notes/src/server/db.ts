@@ -23,7 +23,7 @@ const SEED: Omit<Note, "id" | "updatedAt">[] = [
   },
   {
     title: "Make a thing",
-    body: "It's very easy to make some words **bold** and other words *italic* with Markdown. You can even [link to Solid's website!](https://www.solidjs.com)."
+    body: "It's very easy to make some words **bold** and other words *italic* with Markdown. You can even [link to Nova's website!](https://www.solidjs.com)."
   },
   {
     title: "A note with a very long title because sometimes you need more words",

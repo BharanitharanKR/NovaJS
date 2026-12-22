@@ -32,7 +32,7 @@ import {
 } from "../server-functions/src/shared.js";
 import { createServerReference } from "../server-functions/src/client.js";
 import { REVALIDATE_HEADER } from "../src/response.js";
-import { action } from "solid-js";
+import { action } from "nova-js";
 
 // A mutation is a call an action makes (#4913): only one asks for the fold.
 const inAction = <T,>(call: () => Promise<T>): Promise<T> =>

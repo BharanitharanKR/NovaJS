@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  */
 // Live markup holes on the DOCUMENT face (Stage 4, producer half) against
 // the real core: a server component rendered inline at t=0 marks its thunk
@@ -18,8 +18,8 @@
 //     ENDING at all is the hold/release proof.
 import { describe, expect, test } from "vitest";
 import vm from "node:vm";
-import { renderToStream, Loading } from "@solidjs/web";
-import { createMemo } from "solid-js";
+import { renderToStream, Loading } from "@novajs/web";
+import { createMemo } from "nova-js";
 import { frameTransformDirectResult, ServerComponentPlugin } from "../../frames/src/frame-sink.js";
 
 const wait = (ms: number) => new Promise(r => setTimeout(r, ms));
@@ -139,7 +139,7 @@ describe("document face — live holes against the real core", () => {
           await wait(5);
           yield "live-3";
         })();
-        (it as any)[Symbol.for("solid.LiveSource")] = true;
+        (it as any)[Symbol.for("nova.LiveSource")] = true;
         return it as any;
       });
       return (

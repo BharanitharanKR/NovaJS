@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 // #4140: a consumer of a server component that mounts late — behind a client
@@ -9,9 +9,9 @@
 // The landing promise the mount awaits carries the request's start
 // (`OBSERVE.attribution.markFlight`) through the host's landing promise.
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
-import { createMemo, createRoot, flush, Loading, OBSERVE, Show } from "solid-js";
-import type { DiagnosticEvent } from "solid-js";
-import { attribution } from "solid-js/attribution";
+import { createMemo, createRoot, flush, Loading, OBSERVE, Show } from "nova-js";
+import type { DiagnosticEvent } from "nova-js";
+import { attribution } from "nova-js/attribution";
 import { dynamic } from "../src/index.js";
 import { installServerComponents, createFrameHost } from "../frames/src/client.js";
 import { createJSONDataTable } from "../serialization/src/serializer.js";

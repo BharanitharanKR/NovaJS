@@ -12,8 +12,8 @@ Copied trees:
 
 | From | To |
 | --- | --- |
-| `packages/babel-plugin-jsx` | `packages/babel-plugin` (`@solidjs/babel-plugin`) |
-| `packages/compiler` | `packages/compiler` (`@solidjs/compiler`) |
+| `packages/babel-plugin-jsx` | `packages/babel-plugin` (`@novajs/babel-plugin`) |
+| `packages/compiler` | `packages/compiler` (`@novajs/compiler`) |
 | `packages/runtime` | `packages/web/runtime` |
 | `packages/runtime/src/universal.js` | `packages/universal/src/universal.js` |
 | `packages/hyperscript` | `packages/h/hyperscript` |

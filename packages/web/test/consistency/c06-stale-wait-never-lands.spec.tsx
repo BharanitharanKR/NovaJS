@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  *
  * C6 — a held record never lands on content it no longer belongs to.
@@ -26,8 +26,8 @@
  * happens to coincide.
  */
 import { afterEach, describe, expect, test, vi } from "vitest";
-import { createMemo, createRoot, createSignal, Loading } from "solid-js";
-import { dynamic } from "@solidjs/web";
+import { createMemo, createRoot, createSignal, Loading } from "nova-js";
+import { dynamic } from "@novajs/web";
 import { getFrameHost, installServerComponents } from "../../frames/src/client.js";
 import { createServerReference } from "../../server-functions/src/client.js";
 import { createDataSource, freshFid, pump, stubHeldFetch, watchFrames } from "./support.js";

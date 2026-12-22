@@ -1,9 +1,9 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 import { expect, it } from "vitest";
-import { createMemo, createSignal, createTrackedEffect, flush, onSettled } from "solid-js";
+import { createMemo, createSignal, createTrackedEffect, flush, onSettled } from "nova-js";
 import { render } from "../src/index.js";
 
 async function settle() {

@@ -2,7 +2,7 @@ import { expect, it } from 'vitest';
 import { createServerFunctionsPlugins, serverFunctions } from './index.js';
 
 it('the standalone export ignores the internal wiring parameter', () => {
-  const internal = { devMiddleware: true, tsrxAfterSolid: true };
+  const internal = { devMiddleware: true, tsrxAfterNova: true };
   const names = (plugins: { name: string }[]) => plugins.map((plugin) => plugin.name);
   expect(
     names((serverFunctions as (...args: unknown[]) => { name: string }[])({}, internal)),

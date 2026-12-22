@@ -7,8 +7,8 @@
 // server-component markup as frame regions, plain values as data — folds into
 // the mutation's own response. It takes the app's router, so the routes it
 // reruns are the ones the client is showing.
-import { configureServerFunctionsServer } from "@solidjs/web/server-functions/server";
-import { createFlightDataCollector } from "@solidjs/router/server";
+import { configureServerFunctionsServer } from "@novajs/web/server-functions/server";
+import { createFlightDataCollector } from "@novajs/router/server";
 import { Router } from "./router";
 
 configureServerFunctionsServer({

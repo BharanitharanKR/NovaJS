@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  *
  * The traces tier's HOLD and hydration end — RE-PINNED under frames-rulings
@@ -9,7 +9,7 @@
  * The frame holds a trace-carrying occurrence (server interior on screen)
  * while the tier's chunk loads. The hold is one more reason in the frame's
  * registered hold (3.2 — one `initBoundaryResume` registration per frame
- * while a sync leaves an adopt-time occurrence waiting), so from solid's
+ * while a sync leaves an adopt-time occurrence waiting), so from nova's
  * point of view hydration is still in progress: the root pass is over, but
  * a pending boundary stands. `onHydrationEnd` does not fire, `_$HY.done`
  * does not latch. The load settles, the late mount CLAIMS the server markup
@@ -28,9 +28,9 @@
  * hydration end.
  */
 import { afterEach, describe, expect, test, vi } from "vitest";
-import { createSignal, flush } from "solid-js";
-import { sharedConfig } from "solid-js/internal";
-import { hydrate } from "@solidjs/web";
+import { createSignal, flush } from "nova-js";
+import { sharedConfig } from "nova-js/internal";
+import { hydrate } from "@novajs/web";
 import {
   After,
   captureWarnings,

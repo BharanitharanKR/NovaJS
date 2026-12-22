@@ -14,8 +14,8 @@ import {
 import {
   createComponent,
   createMemo,
-  // @ts-expect-error `createOwner` is `@internal` in solid-js's declarations (typed in
-  // solid-js/internal); importing it from solid-js keeps it one binding in the bundle.
+  // @ts-expect-error `createOwner` is `@internal` in nova-js's declarations (typed in
+  // nova-js/internal); importing it from nova-js keeps it one binding in the bundle.
   createOwner,
   createRoot,
   createSignal,
@@ -30,8 +30,8 @@ import {
   type Owner,
   type Setter,
   type DynamicOptions
-} from "solid-js";
-import { dynamicCore, sharedConfig } from "solid-js/internal";
+} from "nova-js";
+import { dynamicCore, sharedConfig } from "nova-js/internal";
 import type { JSX } from "../jsx/jsx.js";
 
 export * from "./client.js";
@@ -50,12 +50,12 @@ export {
   Reveal,
   NoHydration,
   Hydration
-} from "solid-js";
+} from "nova-js";
 
 /**
  * Build-time constant indicating whether code is running on the server. This
- * client entry sets it to `false`; the matching server entry (`@solidjs/web`
- * resolved through the `solid` server export condition) sets it to `true`.
+ * client entry sets it to `false`; the matching server entry (`@novajs/web`
+ * resolved through the `nova` server export condition) sets it to `true`.
  *
  * Bundlers can dead-code-eliminate branches gated on `isServer`, so guarding
  * browser-only code with `if (!isServer) {…}` keeps it out of the SSR bundle
@@ -63,7 +63,7 @@ export {
  *
  * @example
  * ```ts
- * import { isServer } from "@solidjs/web";
+ * import { isServer } from "@novajs/web";
  *
  * if (!isServer) {
  *   // Browser-only: tree-shaken out of the SSR bundle.
@@ -75,7 +75,7 @@ export const isServer: boolean = false;
 
 /**
  * Build-time constant indicating whether code is running in a dev build.
- * Replaced statically (`_SOLID_DEV_`) by the bundler integration, so guards
+ * Replaced statically (`_NOVA_DEV_`) by the bundler integration, so guards
  * like `if (isDev) {…}` are stripped from production builds.
  *
  * Use this to gate dev-only diagnostics, warnings, or expensive invariants
@@ -83,14 +83,14 @@ export const isServer: boolean = false;
  *
  * @example
  * ```ts
- * import { isDev } from "@solidjs/web";
+ * import { isDev } from "@novajs/web";
  *
  * if (isDev) {
  *   console.warn("debug-only path");
  * }
  * ```
  */
-export const isDev: boolean = "_SOLID_DEV_" as unknown as boolean;
+export const isDev: boolean = "_NOVA_DEV_" as unknown as boolean;
 
 export type IntrinsicElement = Extract<keyof JSX.IntrinsicElements, string>;
 export type ValidComponent = IntrinsicElement | Component<any> | (string & {});
@@ -256,10 +256,10 @@ function portalImpl(props: { mount?: Element | ShadowRoot; children: JSX.Element
   return treeMarker as unknown as JSX.Element;
 }
 
-// `dynamicComponent` lives in `solid-js` (renderer-agnostic). Re-exported so
-// existing `@solidjs/web` imports keep working. The tag arm stays here.
-export type { DynamicOptions } from "solid-js";
-export { dynamicComponent } from "solid-js";
+// `dynamicComponent` lives in `nova-js` (renderer-agnostic). Re-exported so
+// existing `@novajs/web` imports keep working. The tag arm stays here.
+export type { DynamicOptions } from "nova-js";
+export { dynamicComponent } from "nova-js";
 
 /**
  * Returns a stable `Component` whose identity is driven by a reactive (and
@@ -541,7 +541,7 @@ export function clientOnly<T extends Component<any>>(
  * sent long ago.
  *
  * Naming note — this is a scope-tied *declaration*, not a mutation: "while
- * this reactive scope is live, the response has this status." Solid
+ * this reactive scope is live, the response has this status." Nova
  * reserves `set*` verbs for event-time mutation; like
  * `createSignal`/`onCleanup` this is called in scope bodies and un-declares
  * on scope disposal.
@@ -564,7 +564,7 @@ export function httpStatus(_code: number, _text?: string): void {}
  * head was sent long ago.
  *
  * Naming note — this is a scope-tied *declaration*, not a mutation: "while
- * this reactive scope is live, the response has this header." Solid
+ * this reactive scope is live, the response has this header." Nova
  * reserves `set*` verbs for event-time mutation; like
  * `createSignal`/`onCleanup` this is called in scope bodies and un-declares
  * on scope disposal.

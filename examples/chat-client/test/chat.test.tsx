@@ -8,14 +8,14 @@
 // abort firing `request.signal` on the server — is the runtime's, exercised
 // by its own suites; this example only forwards the signal.
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { flush } from "solid-js";
-import { render } from "@solidjs/web";
+import { flush } from "nova-js";
+import { render } from "@novajs/web";
 import {
   captureArtifact,
   expectNoDiagnostics,
   expectNoWaste,
   expectRerunBudget
-} from "@solidjs/diagnostics";
+} from "@novajs/diagnostics";
 import Chat from "~/chat";
 import { splitBlocks } from "~/markdown";
 import { ANSWER, FAILURE_WORD, PACE, tokens } from "~/server/model";

@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  *
  * Fixture for the memo-shaped twin of solidjs/solid#3574: an
  * `ssrSource: "hybrid"` `createMemo` / function-form `createSignal` created
@@ -19,7 +19,7 @@
  * swaps them for gates it releases, so every step of the handoff is observed
  * deterministically rather than raced against wall-clock.
  */
-import { createMemo, createSignal, Loading } from "solid-js";
+import { createMemo, createSignal, Loading } from "nova-js";
 
 const sleep = (ms: number) => new Promise<void>(r => setTimeout(r, ms));
 

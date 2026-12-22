@@ -1,4 +1,4 @@
-// Start-mode serving for plain Vite apps: `solid({ start: {...} })` (or the
+// Start-mode serving for plain Vite apps: `nova({ start: {...} })` (or the
 // zero-config sugar `start: true`) adds a serving layer with conventional
 // entries so no hand-rolled wiring is needed, and the plugin's `ssr`
 // boolean picks the mode — `ssr: true` server-renders the app per request;
@@ -8,16 +8,16 @@
 //
 // SSR mode (`start` + `ssr: true`):
 // - Dev: runnable SSR environments are served by a Vite middleware. Provider-
-//   owned environments serve through `virtual:solid-ssr-handler` instead.
+//   owned environments serve through `virtual:nova-ssr-handler` instead.
 //   Both paths inject the Vite client, dev style patch, and entry CSS as
 //   `<style data-vite-dev-id>` tags before the body can paint.
 // - Prod: the plugin configures a full-app build (client + server bundles
 //   via the Vite environments/builder API — a single `vite build` builds
-//   both) whose server entry is `virtual:solid-ssr-handler`: an
+//   both) whose server entry is `virtual:nova-ssr-handler`: an
 //   adapter-agnostic named `handleRequest(Request) => Promise<Response>` plus
 //   a default Fetchable `{ fetch(request) }` export. Both scope each request
 //   with `provideRequestEvent`, stream the render, and resolve hashed client
-//   assets through `virtual:solid-manifest`.
+//   assets through `virtual:nova-manifest`.
 // - Entries are conventional with escape hatches: `src/entry-server.*` /
 //   `src/entry-client.*` are used when present (or set explicitly); when
 //   absent, default entries are generated from a single root component
@@ -32,7 +32,7 @@
 //   head lifecycle (commit at shell flush, real pre-flush redirects, the
 //   script fallback post-flush).
 // - Per-request render inputs live on the request event: middleware sets
-//   `event.nonce` (the CSP nonce, read by @solidjs/web's renderer and by the
+//   `event.nonce` (the CSP nonce, read by @novajs/web's renderer and by the
 //   tags the handler injects) and `event.renderMode` (`'stream'` flushes the
 //   shell with fallbacks and streams boundaries in behind it; `'async'`
 //   awaits the settled document — complete for no-JS clients) before
@@ -69,7 +69,7 @@ import {
   devtoolsConnectCode,
   devtoolsMountModuleCode,
 } from '../devtools/index.js';
-import { solidDevtoolsServer } from '../devtools/server.js';
+import { novaDevtoolsServer } from '../devtools/server.js';
 import { DIAGNOSTICS_CLIENT_ID, detectDiagnosticsPackage } from '../diagnostics/index.js';
 import {
   PERFORMANCE_TRACKS_CLIENT_ID,
@@ -175,7 +175,7 @@ export interface StartOptions {
   /**
    * Path to a server-only module (resolved relative to the Vite root) that
    * runs to completion before anything else in the server graph loads: the
-   * app, the middleware, `@solidjs/web`, every dependency. The seam for code
+   * app, the middleware, `@novajs/web`, every dependency. The seam for code
    * that must run first, typically instrumentation that patches the runtime
    * before the modules it patches are loaded: an APM's OpenTelemetry setup
    * (`Sentry.init()`, `NodeSDK.start()`), a profiler, a custom
@@ -304,7 +304,7 @@ export interface StartOptions {
    * Let a host integration own the server environment — build wiring and
    * HTTP serving alike. The plugin skips its start-mode server-build config and
    * stands its dev middlewares down (SSR serving and the server-function
-   * endpoint); the generated `virtual:solid-ssr-handler` self-serves
+   * endpoint); the generated `virtual:nova-ssr-handler` self-serves
    * instead, inlining dev styles through a virtual module and composing the
    * server-function endpoint. Its named `handleRequest(request)` and default
    * Fetchable exports provide the same contract in dev and production.
@@ -380,40 +380,40 @@ export interface NodeServerOptions {
 // for the main plugin to thread into the server-function dev middleware,
 // which dispatches through it when SSR start mode is active (one middleware
 // chain and one request event across both dispatch paths).
-export const SSR_HANDLER_ID = 'virtual:solid-ssr-handler';
+export const SSR_HANDLER_ID = 'virtual:nova-ssr-handler';
 const HANDLER_ID = SSR_HANDLER_ID;
 // With `start.serverSetup`, the handler id becomes a thin wrapper that awaits
 // the server setup module and only THEN imports the real handler under this
 // id — the one way ESM can run something to completion before the rest of
 // the graph is even fetched (static imports are hoisted and evaluated in
 // dependency order, so `import './server-setup'` first would still evaluate
-// AFTER `@solidjs/web` and every module it pulls in).
-const HANDLER_IMPL_ID = 'virtual:solid-ssr-handler-impl';
+// AFTER `@novajs/web` and every module it pulls in).
+const HANDLER_IMPL_ID = 'virtual:nova-ssr-handler-impl';
 // Dev-only response marker: the generated dev handler answers non-page
 // requests that fell through the whole middleware chain to the terminal
 // page dispatch with a marked 404 instead of rendering HTML at them, and
 // the dev middleware hands those back to Vite's pipeline. Production has no
 // such seam — every unhandled request renders — but production also has no
 // Vite pipeline to fall back to.
-const DEV_FALLTHROUGH_HEADER = 'x-solid-dev-fallthrough';
+const DEV_FALLTHROUGH_HEADER = 'x-nova-dev-fallthrough';
 // Private protocol between the two generated modules when `start.serverRenderSetup` is
 // async: the entry hands the handler the renderToStream result under this
 // key, because a promise resolving to the stream BARE would adopt the
 // stream's thenable (which waits for the complete render) and buffer it.
-const STREAM_BOX = '__solidServerRenderSetupStream';
-const DEV_STYLES_ID = 'virtual:solid-ssr-dev-styles';
+const STREAM_BOX = '__novaServerRenderSetupStream';
+const DEV_STYLES_ID = 'virtual:nova-ssr-dev-styles';
 const RESOLVED_DEV_STYLES_ID = '\0' + DEV_STYLES_ID;
 // Generated default entries / document shell. The `.tsx` suffix routes them
 // through the plugin's normal JSX transform (per-environment SSR/DOM
 // compile), exactly like user-authored entry files.
-const ENTRY_SERVER_ID = 'virtual:solid-ssr-entry-server.tsx';
-const ENTRY_CLIENT_ID = 'virtual:solid-ssr-entry-client.tsx';
-const DOCUMENT_ID = 'virtual:solid-ssr-document.tsx';
-const ERROR_BOUNDARY_ID = 'virtual:solid-ssr-error-boundary.tsx';
+const ENTRY_SERVER_ID = 'virtual:nova-ssr-entry-server.tsx';
+const ENTRY_CLIENT_ID = 'virtual:nova-ssr-entry-client.tsx';
+const DOCUMENT_ID = 'virtual:nova-ssr-document.tsx';
+const ERROR_BOUNDARY_ID = 'virtual:nova-ssr-error-boundary.tsx';
 
-const MANIFEST_ID = 'virtual:solid-manifest';
-const SERVER_FUNCTION_HANDLER_ID = 'virtual:solid-server-function-handler';
-const STORAGE_SOURCE = '@solidjs/web/storage';
+const MANIFEST_ID = 'virtual:nova-manifest';
+const SERVER_FUNCTION_HANDLER_ID = 'virtual:nova-server-function-handler';
+const STORAGE_SOURCE = '@novajs/web/storage';
 
 const ENTRY_EXTENSIONS = ['.tsx', '.jsx', '.ts', '.js', '.mjs', '.tsrx'];
 const APP_EXTENSIONS = ['.tsx', '.jsx', '.ts', '.js', '.tsrx'];
@@ -458,16 +458,16 @@ function nodeEntryCode(config: NodeEntryConfig, serverOutDir: string): string {
     runtime = readFileSync(NODE_ENTRY_RUNTIME, 'utf-8');
   } catch (error) {
     throw new Error(
-      `[@solidjs/vite-plugin] start.nodeServer: the Node entry runtime is missing from the plugin ` +
-        `package (expected ${fileURLToPath(NODE_ENTRY_RUNTIME)}). Reinstall @solidjs/vite-plugin; ` +
+      `[@novajs/vite-plugin] start.nodeServer: the Node entry runtime is missing from the plugin ` +
+        `package (expected ${fileURLToPath(NODE_ENTRY_RUNTIME)}). Reinstall @novajs/vite-plugin; ` +
         `if you run the plugin from a checkout, run its build first. ` +
         `Cause: ${error instanceof Error ? error.message : String(error)}`,
     );
   }
   return [
-    `// Generated by @solidjs/vite-plugin (start.nodeServer): the Node server for this build.`,
+    `// Generated by @novajs/vite-plugin (start.nodeServer): the Node server for this build.`,
     `// Run \`node ${serverOutDir}/${NODE_ENTRY_FILE}\` (env: PORT, HOST), or import { listener, createListener, serve }.`,
-    `const SOLID_NODE_CONFIG = ${JSON.stringify(config)};`,
+    `const NOVA_NODE_CONFIG = ${JSON.stringify(config)};`,
     runtime.trimEnd(),
     ``,
   ].join('\n');
@@ -476,7 +476,7 @@ function nodeEntryCode(config: NodeEntryConfig, serverOutDir: string): string {
 // With `start.serverSetup`, node.js has no static imports so node:http loads after it (#418).
 function serverSetupNodeEntryCode(serverOutDir: string): string {
   return [
-    `// Generated by @solidjs/vite-plugin (start.nodeServer): the Node server for this build.`,
+    `// Generated by @novajs/vite-plugin (start.nodeServer): the Node server for this build.`,
     `// Run \`node ${serverOutDir}/${NODE_ENTRY_FILE}\` (env: PORT, HOST), or import { listener, createListener, serve }.`,
     `await import('./${SERVER_ENTRY_FILE}');`,
     `const entry = await import('./${NODE_RUNTIME_FILE}');`,
@@ -496,11 +496,11 @@ function probe(root: string, stem: string, extensions: string[]): string | null 
 function normalizeUserPath(root: string, spec: string, option: string): string {
   const absolute = path.isAbsolute(spec) ? spec : path.resolve(root, spec);
   if (!existsSync(absolute)) {
-    throw new Error(`[@solidjs/vite-plugin] start.${option} does not exist: ${spec}`);
+    throw new Error(`[@novajs/vite-plugin] start.${option} does not exist: ${spec}`);
   }
   const relative = path.relative(root, absolute).split(path.sep).join('/');
   if (relative.startsWith('..')) {
-    throw new Error(`[@solidjs/vite-plugin] start.${option} must live inside the Vite root: ${spec}`);
+    throw new Error(`[@novajs/vite-plugin] start.${option} must live inside the Vite root: ${spec}`);
   }
   return relative;
 }
@@ -529,7 +529,7 @@ function resolveRenderMode(value: unknown): RenderMode {
   if (value === 'stream' || value === 'async') return value;
   const got = typeof value === 'string' ? JSON.stringify(value) : typeof value;
   throw new Error(
-    `[@solidjs/vite-plugin] start.renderMode must be 'stream' (the default) or 'async'; got ${got}. ` +
+    `[@novajs/vite-plugin] start.renderMode must be 'stream' (the default) or 'async'; got ${got}. ` +
       `The per-request module form was removed: decide per request in start.middleware instead, ` +
       `by setting the mode on the request event before calling next() — ` +
       `\`export default (event, next) => { if (isCrawler(event.request)) event.renderMode = 'async'; return next(); }\`.`,
@@ -580,7 +580,7 @@ function resolveEntries(root: string, options: StartOptions, clientMode: boolean
       : (probe(root, 'src/App', APP_EXTENSIONS) ?? probe(root, 'src/app', APP_EXTENSIONS));
     if (!app) {
       throw new Error(
-        `[@solidjs/vite-plugin] the \`start\` option needs an app root: add src/App.tsx ` +
+        `[@novajs/vite-plugin] the \`start\` option needs an app root: add src/App.tsx ` +
           `(or set start.app), or provide a src/entry-client.* entry.`,
       );
     }
@@ -609,7 +609,7 @@ function resolveEntries(root: string, options: StartOptions, clientMode: boolean
     const found = entryServer ? 'entry-server' : 'entry-client';
     const missing = entryServer ? 'entry-client' : 'entry-server';
     throw new Error(
-      `[@solidjs/vite-plugin] found ${found} but no ${missing}; entry files come in pairs. ` +
+      `[@novajs/vite-plugin] found ${found} but no ${missing}; entry files come in pairs. ` +
         `Provide both (src/entry-server.* and src/entry-client.*, or start.entries.server / ` +
         `start.entries.client) or neither (to generate both from start.app).`,
     );
@@ -620,7 +620,7 @@ function resolveEntries(root: string, options: StartOptions, clientMode: boolean
     : (probe(root, 'src/App', APP_EXTENSIONS) ?? probe(root, 'src/app', APP_EXTENSIONS));
   if (!app) {
     throw new Error(
-        `[@solidjs/vite-plugin] the \`start\` option needs an app root: add src/App.tsx ` +
+        `[@novajs/vite-plugin] the \`start\` option needs an app root: add src/App.tsx ` +
           `(or set start.app), or provide src/entry-server.* and src/entry-client.* entries.`,
     );
   }
@@ -650,14 +650,14 @@ export function startServe(
     serverComponents?: boolean;
     ssr?: boolean;
     styleFilter?: DevStyleFilter;
-    /** `'auto'` = enable when the app has `@solidjs/diagnostics` installed. */
+    /** `'auto'` = enable when the app has `@novajs/diagnostics` installed. */
     diagnostics?: boolean | 'auto';
     /**
      * Import the Chrome Performance panel tracks module
-     * (`virtual:solid-performance-tracks`, served by the
-     * `solid:performance-tracks` plugin) at the top of the client entry
+     * (`virtual:nova-performance-tracks`, served by the
+     * `nova:performance-tracks` plugin) at the top of the client entry
      * under dev serve. Skipped, like that plugin, when the app's
-     * `@solidjs/web` lacks the subpath.
+     * `@novajs/web` lacks the subpath.
      */
     performanceTracks?: boolean;
     /**
@@ -670,7 +670,7 @@ export function startServe(
      * Reports the client entry this plugin adds to the client build's input
      * (the virtual generated entry id, or the authored entry's absolute
      * path) back to the main plugin, which stamps it as `_entry` on
-     * `virtual:solid-manifest` so the built handler and the runtime never
+     * `virtual:nova-manifest` so the built handler and the runtime never
      * have to guess the entry among other configured inputs (#353).
      */
     onClientEntryResolved?: (entryId: string) => void;
@@ -691,7 +691,7 @@ export function startServe(
   ]) {
     if (key in options) {
       throw new Error(
-        `[@solidjs/vite-plugin] \`start.${key}\` has been renamed to \`start.${replacement}\`.`,
+        `[@novajs/vite-plugin] \`start.${key}\` has been renamed to \`start.${replacement}\`.`,
       );
     }
   }
@@ -717,7 +717,7 @@ export function startServe(
   if ('errorBoundary' in options) {
     // Renamed before the stable release, without an alias.
     throw new Error(
-      '[@solidjs/vite-plugin] `start.errorBoundary` has been renamed to ' +
+      '[@novajs/vite-plugin] `start.errorBoundary` has been renamed to ' +
         '`start.productionErrorBoundary`.',
     );
   }
@@ -781,7 +781,7 @@ export function startServe(
 
   function requireEntries(): ResolvedEntries {
     // config() always runs before resolveId/load/configureServer.
-    if (!entries) throw new Error('[@solidjs/vite-plugin] SSR entries not resolved yet');
+    if (!entries) throw new Error('[@novajs/vite-plugin] SSR entries not resolved yet');
     return entries;
   }
 
@@ -823,7 +823,7 @@ export function startServe(
     const detected = await devtoolsDetections[consumer];
     if (!detected && options.devtools === true) {
       throw new Error(
-        '[@solidjs/vite-plugin] start.devtools requires @solidjs/start-devtools. ' +
+        '[@novajs/vite-plugin] start.devtools requires @solidjs/start-devtools. ' +
           'Install it as a development dependency or set start.devtools to false.',
       );
     }
@@ -863,7 +863,7 @@ export function startServe(
   function devtoolsIncludeSpec(rootDir: string): string | null {
     if (devtoolsReachableFrom(rootDir)) return DEVTOOLS_PACKAGE;
     if (devtoolsReachableFrom(path.dirname(fileURLToPath(import.meta.url)))) {
-      return `@solidjs/vite-plugin > ${DEVTOOLS_PACKAGE}`;
+      return `@novajs/vite-plugin > ${DEVTOOLS_PACKAGE}`;
     }
     return null;
   }
@@ -958,7 +958,7 @@ export function startServe(
       // and once at build time into dist/client/index.html. The client
       // entry script is injected by the handler, exactly like SSR mode.
       return [
-        `import { renderToStream${isBuild ? '' : ', getRequestEvent'} } from '@solidjs/web';`,
+        `import { renderToStream${isBuild ? '' : ', getRequestEvent'} } from '@novajs/web';`,
         `import manifest from ${JSON.stringify(MANIFEST_ID)};`,
         `import Document from ${JSON.stringify(documentSpec())};`,
         ...errorBoundaryImport(),
@@ -981,18 +981,18 @@ export function startServe(
     }
     const { app } = requireEntries();
     // `event.nonce` was validated (and host-overridden) by the handler
-    // before the render; @solidjs/web reads the nonce from the options only,
+    // before the render; @novajs/web reads the nonce from the options only,
     // so the entry hands it over explicitly. The request's `signal` (aborted
     // by the Node bridge on client disconnect) goes the same way, so a render
     // still pending when the client leaves is disposed instead of waiting on
     // its async reads (#467).
     const streamOptions = `{ manifest, nonce: getRequestEvent()?.nonce, signal: getRequestEvent()?.request.signal${serverComponents ? ', plugins: [ServerComponentPlugin]' : ''} }`;
     return [
-      `import { renderToStream, getRequestEvent } from '@solidjs/web';`,
+      `import { renderToStream, getRequestEvent } from '@novajs/web';`,
       ...(serverComponents
         ? [
-            `import { configureServerFunctionsServer } from '@solidjs/web/server-functions';`,
-            `import { frameTransformDirectResult, ServerComponentPlugin } from '@solidjs/web/frames';`,
+            `import { configureServerFunctionsServer } from '@novajs/web/server-functions';`,
+            `import { frameTransformDirectResult, ServerComponentPlugin } from '@novajs/web/frames';`,
           ]
         : []),
       `import manifest from ${JSON.stringify(MANIFEST_ID)};`,
@@ -1005,7 +1005,7 @@ export function startServe(
       ...(serverRenderSetupPath
         ? [
             `if (typeof serverRenderSetup !== 'function') {`,
-            `  throw new Error('[@solidjs/vite-plugin] start.serverRenderSetup must default-export a function ' +`,
+            `  throw new Error('[@novajs/vite-plugin] start.serverRenderSetup must default-export a function ' +`,
             `    '((event, App) => Component | void | Promise<...>): ' + ${JSON.stringify(options.serverRenderSetup)});`,
             `}`,
             ``,
@@ -1066,7 +1066,7 @@ export function startServe(
     // it precedes the toolbar's and the app's module evaluation and the
     // render/hydration call below, which land on the timeline. (The JSX
     // compiler hoists its own runtime helper import above it; evaluating
-    // `@solidjs/web` renders nothing.) `performanceTracks` is already false
+    // `@novajs/web` renders nothing.) `performanceTracks` is already false
     // on builds (configResolved), so the import can never reach a bundle.
     const performanceTracksImport =
       performanceTracks && !isBuild
@@ -1091,7 +1091,7 @@ export function startServe(
         ...performanceTracksImport,
         ...diagnosticsImport,
         ...clientSetupImport,
-        `import { render } from '@solidjs/web';`,
+        `import { render } from '@novajs/web';`,
         ...errorBoundaryImport(),
         ...(toolbar ? [`import { DevToolbar } from ${JSON.stringify(DEVTOOLS_PACKAGE)};`] : []),
         ...(toolbar ? devtoolsConnectCode() : []),
@@ -1110,11 +1110,11 @@ export function startServe(
       ...performanceTracksImport,
       ...diagnosticsImport,
       ...clientSetupImport,
-      `import { hydrate } from '@solidjs/web';`,
+      `import { hydrate } from '@novajs/web';`,
       ...(toolbar ? [`import { DevToolbar } from ${JSON.stringify(DEVTOOLS_PACKAGE)};`] : []),
       ...(toolbar ? devtoolsConnectCode() : []),
       ...(serverComponents
-        ? [`import { installServerComponents } from '@solidjs/web/frames';`]
+        ? [`import { installServerComponents } from '@novajs/web/frames';`]
         : []),
       ...errorBoundaryImport(),
       `import Document from ${JSON.stringify(documentSpec())};`,
@@ -1143,7 +1143,7 @@ export function startServe(
   // HydrationScript is covered too: the handler strips the event-capture
   // script from the client-mode shell.)
   const documentShellCode = [
-    ...(clientMode ? [] : [`import { HydrationScript } from '@solidjs/web';`, ``]),
+    ...(clientMode ? [] : [`import { HydrationScript } from '@novajs/web';`, ``]),
     `export default function Document(props) {`,
     `  return (`,
     `    <html lang="en">`,
@@ -1159,8 +1159,8 @@ export function startServe(
   ].join('\n');
 
   const errorBoundaryCode = [
-    `import { Errored } from 'solid-js';`,
-    `import { httpStatus, isServer } from '@solidjs/web';`,
+    `import { Errored } from 'nova-js';`,
+    `import { httpStatus, isServer } from '@novajs/web';`,
     ``,
     `function ErrorFallback(props) {`,
     `  console.error(props.error());`,
@@ -1186,7 +1186,7 @@ export function startServe(
   // manifest scan) and what gets injected into <head> (Vite client + style
   // patch in dev). The response-head lifecycle is the runtime's
   // (`createRequestEvent`/`createSSRResponse`/`commitEventResponse` from
-  // @solidjs/web): every request runs under a stub-backed event,
+  // @novajs/web): every request runs under a stub-backed event,
   // `httpStatus`/`httpHeader` writes land on the wire at shell flush, a
   // pre-flush redirect becomes a real 3xx and a post-flush one the script
   // fallback, and a Response that skipped the render lifecycle (middleware
@@ -1219,7 +1219,7 @@ export function startServe(
     const composeServerFunctions = internal.serverFunctions;
 
     const lines = [
-      `import { createRequestEvent, createSSRResponse, commitEventResponse, isResponseEnvelope${isBuild ? ', reportRequestFailure' : ''} } from '@solidjs/web';`,
+      `import { createRequestEvent, createSSRResponse, commitEventResponse, isResponseEnvelope${isBuild ? ', reportRequestFailure' : ''} } from '@novajs/web';`,
       `import { provideRequestEvent } from ${JSON.stringify(STORAGE_SOURCE)};`,
       `import * as entry from ${JSON.stringify(entryServerSpec())};`,
       ...(middlewarePath
@@ -1294,10 +1294,10 @@ export function startServe(
         `const middlewares = Array.isArray(middlewareModule) ? middlewareModule : [middlewareModule];`,
         `for (const mw of middlewares) {`,
         `  if (typeof mw !== 'function') {`,
-        `    throw new Error('[@solidjs/vite-plugin] start.middleware must default-export a function or an array of functions: ' + ${JSON.stringify(middlewarePath)});`,
+        `    throw new Error('[@novajs/vite-plugin] start.middleware must default-export a function or an array of functions: ' + ${JSON.stringify(middlewarePath)});`,
         `  }`,
         `}`,
-        // The plugin's own composition (event-first, unlike @solidjs/web's
+        // The plugin's own composition (event-first, unlike @novajs/web's
         // request-first composeMiddleware): each middleware receives the
         // event, and next() takes no arguments — the request a later
         // middleware, the server-function endpoint and the render see is
@@ -1305,12 +1305,12 @@ export function startServe(
         `function runMiddleware(event, last) {`,
         `  let index = -1;`,
         `  function dispatch(i) {`,
-        `    if (i <= index) return Promise.reject(new Error('[@solidjs/vite-plugin] next() called multiple times in start.middleware'));`,
+        `    if (i <= index) return Promise.reject(new Error('[@novajs/vite-plugin] next() called multiple times in start.middleware'));`,
         `    index = i;`,
         `    if (i === middlewares.length) return Promise.resolve(last());`,
         `    return Promise.resolve(middlewares[i](event, function next() {`,
         `      if (arguments.length && arguments[0] !== undefined) {`,
-        `        return Promise.reject(new TypeError('[@solidjs/vite-plugin] start.middleware: next() takes no arguments. ' +`,
+        `        return Promise.reject(new TypeError('[@novajs/vite-plugin] start.middleware: next() takes no arguments. ' +`,
         `          'Middleware receives the request event — (event, next) — so to substitute the request, assign ' +`,
         `          'event.request = newRequest before calling next().'));`,
         `      }`,
@@ -1338,13 +1338,13 @@ export function startServe(
       ``,
       `function assertRenderMode(mode, source) {`,
       `  if (mode !== 'stream' && mode !== 'async') {`,
-      `    throw new Error('[@solidjs/vite-plugin] ' + source + " must be 'stream' or 'async', got " + JSON.stringify(mode));`,
+      `    throw new Error('[@novajs/vite-plugin] ' + source + " must be 'stream' or 'async', got " + JSON.stringify(mode));`,
       `  }`,
       `  return mode;`,
       `}`,
     );
 
-    // CSP nonce: @solidjs/web's `CSPNonce`, a string or a `{ script, style }`
+    // CSP nonce: @novajs/web's `CSPNonce`, a string or a `{ script, style }`
     // pair with both keys, each a non-empty string or `false`. An empty
     // value (undefined, null or '') means none, as in the runtime. Anything
     // else is rejected: projected as is, a typo'd key or a number would
@@ -1364,7 +1364,7 @@ export function startServe(
       `    return nonce;`,
       `  }`,
       `  const got = Array.isArray(nonce) ? 'an array' : prototype ? 'an object with keys ' + JSON.stringify(Object.keys(nonce)) : typeof nonce;`,
-      `  throw new Error('[@solidjs/vite-plugin] ' + source + ' must be a string, a { script, style } object (each a non-empty string or false), or undefined; got ' + got);`,
+      `  throw new Error('[@novajs/vite-plugin] ' + source + ' must be a string, a { script, style } object (each a non-empty string or false), or undefined; got ' + got);`,
       `}`,
       ``,
       `function assertHostOptions(options) {`,
@@ -1392,7 +1392,7 @@ export function startServe(
       ``,
       // One destination of a `CSPNonce` (a string, or a `{ script, style }`
       // pair with `false` for an un-nonced destination). Kept local: the
-      // matching @solidjs/web helpers are internal.
+      // matching @novajs/web helpers are internal.
       `function destinationNonce(nonce, destination) {`,
       `  const value = typeof nonce === 'string' ? nonce : nonce && nonce[destination];`,
       `  return typeof value === 'string' && value ? value : undefined;`,
@@ -1463,7 +1463,7 @@ export function startServe(
     lines.push(`      chunk = chunk.replace('</head>', ${headParts.join(' + ')} + '</head>');`);
     lines.push(`    }`);
     if (clientMode) {
-      // The shell-end marker (@solidjs/web 2.0.0-rc.15, solidjs/solid#4002)
+      // The shell-end marker (@novajs/web 2.0.0-rc.15, solidjs/solid#4002)
       // closes every shell that rendered `<HydrationScript />`. It writes to
       // `_$HY` without a guard, so it goes with the bootstrap stripped above;
       // left alone it throws `_$HY is not defined`. It follows the shell's
@@ -1503,7 +1503,7 @@ export function startServe(
       lines.push(
         // A call's address is `<endpoint>/<id>`, `<endpoint>/data/<id>` or
         // `<endpoint>/live/<id>` (solidjs/solid#3076, #3094; the live shape
-        // since @solidjs/web 2.0.0-rc.10); the prefix gate covers all three,
+        // since @novajs/web 2.0.0-rc.10); the prefix gate covers all three,
         // and the bare mount still routes so a misaddressed request 404s
         // through the runtime handler instead of rendering a page at it.
         `  const requestPath = new URL(request.url).pathname;`,
@@ -1556,7 +1556,7 @@ export function startServe(
             // no nonce at all, so the shell renders without one (the
             // generated entry renders without one either way).
             `  if (assertNonce(event.nonce, 'event.nonce') !== undefined) {`,
-            `    console.warn('[@solidjs/vite-plugin] event.nonce is ignored for the client-mode shell: it is ' +`,
+            `    console.warn('[@novajs/vite-plugin] event.nonce is ignored for the client-mode shell: it is ' +`,
             `      'prerendered once into dist/client/index.html, so a per-request nonce cannot reach it. Allow ' +`,
             `      "the shell's inline scripts by hash ('sha256-...') instead, or set ssr: true.");`,
             `    event.nonce = undefined;`,
@@ -1607,7 +1607,7 @@ export function startServe(
       // pre-flush Location as a real redirect, post-flush Location as the
       // script fallback; the transform injects the doctype/head pieces.
       // The redirect fallback is a single script, so a `{ script, style }`
-      // nonce contributes its script value, as with @solidjs/web's other
+      // nonce contributes its script value, as with @novajs/web's other
       // single-script surfaces.
       `  return createSSRResponse(result, event, {`,
       `    responseInit: options.responseInit,`,
@@ -1634,7 +1634,7 @@ export function startServe(
     // failure, an invalid event.renderMode or event.nonce, a render that
     // throws before renderToStream returns) must not leave handleRequest: each host would
     // answer it its own way and the configured error policy would never see
-    // it. It is reported through @solidjs/web's `reportRequestFailure`
+    // it. It is reported through @novajs/web's `reportRequestFailure`
     // (`{ kind: 'request', handling: 'failed' }` with the event, and to
     // console.error when no `configureServerErrors` hook is registered).
     // The runtime hears a request failure only for an error object it has
@@ -1708,7 +1708,7 @@ export function startServe(
             `  if (consumed.rendered) {`,
             `    for (const key of ['nonce', 'renderMode']) {`,
             `      if (event[key] !== consumed[key]) {`,
-            `        console.warn('[@solidjs/vite-plugin] event.' + key + ' changed after the page render read it, ' +`,
+            `        console.warn('[@novajs/vite-plugin] event.' + key + ' changed after the page render read it, ' +`,
             `          'so the change had no effect on this response. The render runs inside next(): set event.' + key +`,
             `          ' in middleware before calling next(), not after awaiting it.');`,
             `      }`,
@@ -1728,7 +1728,7 @@ export function startServe(
       `  fetch(request) {`,
       // Hosts may pass environment/context arguments after the request.
       // Do not alias fetch directly to handleRequest: its second argument is
-      // the Solid handler options bag, not a provider binding object.
+      // the Nova handler options bag, not a provider binding object.
       `    return handleRequest(request);`,
       `  },`,
       `};`,
@@ -1739,7 +1739,7 @@ export function startServe(
 
   const plugins: Plugin[] = [
     {
-      name: 'solid:ssr/setup',
+      name: 'nova:ssr/setup',
       enforce: 'pre',
       config(userConfig, env) {
         root = path.resolve(userConfig.root || process.cwd());
@@ -1765,7 +1765,7 @@ export function startServe(
           // An authored entry-server owns its render function — the seam the
           // hook needs does not exist there.
           throw new Error(
-            '[@solidjs/vite-plugin] start.serverRenderSetup only applies to generated entries: your ' +
+            '[@novajs/vite-plugin] start.serverRenderSetup only applies to generated entries: your ' +
               'entry-server owns render() already, so call your setup step there instead ' +
               `(remove start.serverRenderSetup or the authored entry): ${options.serverRenderSetup}`,
           );
@@ -1778,7 +1778,7 @@ export function startServe(
         if (clientSetupPath && entries.entryClient !== ENTRY_CLIENT_ID) {
           // An authored entry-client runs its own code before hydrate().
           throw new Error(
-            '[@solidjs/vite-plugin] start.clientSetup only applies to a generated client entry: ' +
+            '[@novajs/vite-plugin] start.clientSetup only applies to a generated client entry: ' +
               'your entry-client runs before hydrate() already, so import your setup module ' +
               `there instead (remove start.clientSetup or the authored entry): ${options.clientSetup}`,
           );
@@ -1920,7 +1920,7 @@ export function startServe(
                   // so pre-bundle it and the server-functions runtime up front.
                   ...(() => {
                     const spec = devtoolsEnabled ? devtoolsIncludeSpec(root) : null;
-                    return spec ? { include: [spec, '@solidjs/web/server-functions'] } : {};
+                    return spec ? { include: [spec, '@novajs/web/server-functions'] } : {};
                   })(),
                 },
               }),
@@ -1947,7 +1947,7 @@ export function startServe(
         if (internal.diagnostics === 'auto' && !isBuild && config.mode !== 'test') {
           diagnostics = detectDiagnosticsPackage(root);
         }
-        // Same gates as the `solid:performance-tracks` plugin's `apply` +
+        // Same gates as the `nova:performance-tracks` plugin's `apply` +
         // subpath guard (which owns the warning when the guard fails), so
         // the entry only imports a module that plugin serves. Preview needs
         // no gate here: it serves the built artifact — neither the entry
@@ -1970,13 +1970,13 @@ export function startServe(
         if (isBuild && nodeEntry) {
           if (externalServer) {
             config.logger.warn(
-              '[@solidjs/vite-plugin] start.nodeServer is ignored with start.externalServer: the host owns the ' +
+              '[@novajs/vite-plugin] start.nodeServer is ignored with start.externalServer: the host owns the ' +
                 'server build, so there is no server.js for the Node entry to wrap. Drop one of the ' +
                 'two options.',
             );
           } else if (clientMode && !internal.serverFunctions) {
             config.logger.warn(
-              '[@solidjs/vite-plugin] start.nodeServer has nothing to emit in client start mode without ' +
+              '[@novajs/vite-plugin] start.nodeServer has nothing to emit in client start mode without ' +
                 '`serverFunctions`: the build is purely static (dist/client, no server bundle). ' +
                 'Serve dist/client from any static host, or enable `serverFunctions` (or `ssr: true`) ' +
                 'to get dist/server/node.js.',
@@ -2009,7 +2009,7 @@ export function startServe(
           const serverChunk = bundle[SERVER_ENTRY_FILE];
           if (!serverChunk || serverChunk.type !== 'chunk') {
             this.warn(
-              `[@solidjs/vite-plugin] start.nodeServer: the ssr build did not emit ${SERVER_ENTRY_FILE} ` +
+              `[@novajs/vite-plugin] start.nodeServer: the ssr build did not emit ${SERVER_ENTRY_FILE} ` +
                 `(got ${Object.keys(bundle).join(', ') || 'nothing'}), so ${NODE_ENTRY_FILE} was ` +
                 'not emitted — the Node entry wraps that bundle.',
             );
@@ -2086,7 +2086,7 @@ export function startServe(
           // chunks are re-emitted under new names and the hash moves on, and
           // a frozen id would keep the entry on the previous pass — its lazy
           // chunks answer 504 (Outdated Optimize Dep) and the stale bundle
-          // brings a second solid-js instance into the page.
+          // brings a second nova-js instance into the page.
           const from = devtoolsImporters[getEnvironmentConsumer(this.environment, opts)];
           if (!from) return null;
           const id = await resolveDevtoolsId(
@@ -2309,7 +2309,7 @@ export function startServe(
     {
       // Dev only: injects the dev surfaces into an authored client entry.
       // Its own serve plugin, so builds never call it for every module.
-      name: 'solid:ssr/entry-client',
+      name: 'nova:ssr/entry-client',
       enforce: 'pre',
       apply: 'serve',
       async transform(code, id, opts) {
@@ -2348,7 +2348,7 @@ export function startServe(
     ...(clientMode
       ? [
           {
-            name: 'solid:start/prerender',
+            name: 'nova:start/prerender',
             apply: 'build',
             config: {
               order: 'post',
@@ -2394,7 +2394,7 @@ export function startServe(
                 // shell was actually written.
                 if (!response.ok) {
                   throw new Error(
-                    `[@solidjs/vite-plugin] prerendering the client-mode shell failed: the handler answered ${response.status}`,
+                    `[@novajs/vite-plugin] prerendering the client-mode shell failed: the handler answered ${response.status}`,
                   );
                 }
                 const shellFile = path.join(clientOutDir!, 'index.html');
@@ -2408,7 +2408,7 @@ export function startServe(
                   configBuildApp ||
                   builder.config.plugins.some(
                     (plugin: Plugin) =>
-                      plugin.name !== 'solid:start/prerender' &&
+                      plugin.name !== 'nova:start/prerender' &&
                       !!plugin.buildApp &&
                       (typeof plugin.buildApp !== 'object' || plugin.buildApp.order !== 'pre'),
                   );
@@ -2421,7 +2421,7 @@ export function startServe(
                     rmSync(serverDir, { recursive: true, force: true });
                   } else {
                     builder.config.logger.warn(
-                      '[@solidjs/vite-plugin] Preserving SSR output at ' +
+                      '[@novajs/vite-plugin] Preserving SSR output at ' +
                         serverDir +
                         ': automatic cleanup requires a directory inside the project root that does not contain client output.',
                     );
@@ -2435,7 +2435,7 @@ export function startServe(
   ];
   // Hook filters (src/hook-filters.ts) for the generated and virtual modules.
   withFilter(plugins, {
-    pluginNamePattern: ['solid:ssr/setup'],
+    pluginNamePattern: ['nova:ssr/setup'],
     resolveId: {
       id: exactIds(
         HANDLER_ID,
@@ -2463,6 +2463,6 @@ export function startServe(
     },
   });
   // The dev server side of the toolbar: server errors, versions, open in editor.
-  if (options.devtools !== false) plugins.push(solidDevtoolsServer());
+  if (options.devtools !== false) plugins.push(novaDevtoolsServer());
   return plugins;
 }

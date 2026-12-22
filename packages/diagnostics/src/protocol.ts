@@ -11,11 +11,11 @@ import type { BridgeBeginOptions, BridgePayload } from "./browser.js";
 import type { AttributionCostTables, RerunEvent } from "./types.js";
 
 /** Vite custom-event names carrying requests into the page and back. */
-export const DIAGNOSTICS_REQUEST_EVENT = "solid:diagnostics:request";
-export const DIAGNOSTICS_RESPONSE_EVENT = "solid:diagnostics:response";
+export const DIAGNOSTICS_REQUEST_EVENT = "nova:diagnostics:request";
+export const DIAGNOSTICS_RESPONSE_EVENT = "nova:diagnostics:response";
 
 /** Dev-server HTTP endpoint fronting the WS round-trip. */
-export const DIAGNOSTICS_ENDPOINT = "/__solid/diagnostics";
+export const DIAGNOSTICS_ENDPOINT = "/__nova/diagnostics";
 
 export interface DiagnosticsMethods {
   /** Open a capture session (diagnostics + attribution). */

@@ -1,6 +1,6 @@
-import { Loading } from "solid-js";
-import { renderToString } from "@solidjs/web";
-import manifest from "virtual:solid-manifest";
+import { Loading } from "nova-js";
+import { renderToString } from "@novajs/web";
+import manifest from "virtual:nova-manifest";
 import Shell from "../shared/src/components/Shell";
 import App from "../shared/src/components/App";
 

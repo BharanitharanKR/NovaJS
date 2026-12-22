@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  *
  * The wire policy on SSR render failures (#3468). A plain error caught by
  * `<Errored>` during SSR was serialized to the client verbatim — `message`,
@@ -11,7 +11,7 @@
  * the stream, a `<Loading>` fragment's `_fr` rejection, a frame stream's
  * error chunks (the fragment's, a live hole's, the root's).
  *
- * One policy, `ssrSanitizeError` in `solid-js`'s server entry, applied where
+ * One policy, `ssrSanitizeError` in `nova-js`'s server entry, applied where
  * a value is about to be rendered or serialized FOR the client:
  *
  *  - the boundary sanitizes BEFORE rendering its fallback, and serializes the
@@ -32,7 +32,7 @@
  * The dev/prod line is the build variant (`IS_DEV`): `server.dev.js` keeps
  * fidelity, the prod and observe artifacts sanitize. That is a property of
  * the ARTIFACTS, so every scenario runs in a child Node against the built
- * ones — the workspace `solid-js`, the self-linked `@solidjs/web` (the `link`
+ * ones — the workspace `nova-js`, the self-linked `@novajs/web` (the `link`
  * build step) — under Node's real resolver: default conditions, `observe`,
  * `development`. The scenarios themselves are in
  * ssr-error-sanitization.fixture.mjs. Requires a prior `pnpm build`.

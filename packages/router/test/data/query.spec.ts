@@ -1,10 +1,10 @@
-import { DEV, createRoot } from "solid-js";
+import { DEV, createRoot } from "nova-js";
 import { vi } from "vitest";
 import {
   GET,
   createServerReference,
   getServerFunctionMetadata
-} from "@solidjs/web/server-functions";
+} from "@novajs/web/server-functions";
 import {
   query,
   revalidate,
@@ -135,7 +135,7 @@ describe("query", () => {
       // itself is the right transport, detected by metadata, not by the
       // legacy `.GET` property (which no longer exists)
       const declared = () => Promise.resolve("GET result");
-      (declared as any)[Symbol.for("solid.ServerFunctionMetadata")] = { method: "GET" };
+      (declared as any)[Symbol.for("nova.ServerFunctionMetadata")] = { method: "GET" };
       // a leftover legacy-style property must not be consulted
       (declared as any).GET = () => Promise.resolve("wrong transport");
 
@@ -156,7 +156,7 @@ describe("query", () => {
         bodyCalled = true;
         return Promise.resolve("wrong transport");
       }) as any;
-      serverFn[Symbol.for("solid.ServerFunctionMetadata")] = {};
+      serverFn[Symbol.for("nova.ServerFunctionMetadata")] = {};
       serverFn.id = "auto-get-0";
       // The GET wrap reaches query() through the late-bound RPC seam, which
       // the transport fills when a reference is CREATED (compiled 'use
@@ -199,7 +199,7 @@ describe("query", () => {
   test("passes explicitly GET-declared references through (idempotent)", async () => {
     return createRoot(async () => {
       const ref = (() => Promise.resolve("unused")) as any;
-      ref[Symbol.for("solid.ServerFunctionMetadata")] = {};
+      ref[Symbol.for("nova.ServerFunctionMetadata")] = {};
       ref.id = "explicit-get-0";
       const declared = GET(ref);
       expect(getServerFunctionMetadata(declared)?.method).toBe("GET");

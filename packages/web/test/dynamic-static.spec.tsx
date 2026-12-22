@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 import { describe, expect, test } from "vitest";
@@ -12,7 +12,7 @@ import {
   omit,
   type Component,
   type Owner
-} from "solid-js";
+} from "nova-js";
 import { dynamic, type JSX } from "../src/index.js";
 
 const SVG = "http://www.w3.org/2000/svg";

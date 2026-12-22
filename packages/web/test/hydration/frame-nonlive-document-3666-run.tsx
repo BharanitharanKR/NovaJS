@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  *
  * #3666 follow-up — client half. Replays the artifacts
  * test/server/frame-nonlive-document-3666.spec.tsx wrote and hydrates with
@@ -14,8 +14,8 @@
  * without a request — `computes === 1`, `urls` empty.
  */
 import { expect, vi } from "vitest";
-import { flush } from "solid-js";
-import { hydrate } from "@solidjs/web";
+import { flush } from "nova-js";
+import { hydrate } from "@novajs/web";
 import { installServerComponents } from "../../frames/src/client.js";
 import { createServerReference } from "../../server-functions/src/client.js";
 import { makeHost } from "../lifecycle-matrix/harness.js";
@@ -34,7 +34,7 @@ function loadArtifact(name: string): { shell: string; rest: string } {
 
 // `wrap`: the client source hands the intercept's synchronous answer back
 // inside a promise — what any async wrapper around the server reference does:
-// `"resolve"` models @solidjs/router's `query()` (its `handleResponse` is an
+// `"resolve"` models @novajs/router's `query()` (its `handleResponse` is an
 // `async` function, so `query(fn)()` is always a promise), `"async"` a user's
 // `async () => await getNote(id)` arrow. Since #3666 the instance's memo
 // adopts the server's record, so the wrapper is irrelevant to hydration: no
@@ -87,7 +87,7 @@ export async function runNonLive(
   observe();
 
   const before = {
-    frame: container.querySelector(`solid-frame[data-fid="${FID}"]`),
+    frame: container.querySelector(`nova-frame[data-fid="${FID}"]`),
     article: container.querySelector("#content"),
     h1: container.querySelector("h1"),
     button: container.querySelector("#counter")
@@ -114,7 +114,7 @@ export async function runNonLive(
     observe();
     await drain();
     observe();
-    before.frame = container.querySelector(`solid-frame[data-fid="${FID}"]`);
+    before.frame = container.querySelector(`nova-frame[data-fid="${FID}"]`);
     before.article = container.querySelector("#content");
     before.h1 = container.querySelector("h1");
     before.button = container.querySelector("#counter");
@@ -123,7 +123,7 @@ export async function runNonLive(
   await drain();
   observe();
 
-  const frameEl = container.querySelector(`solid-frame[data-fid="${FID}"]`);
+  const frameEl = container.querySelector(`nova-frame[data-fid="${FID}"]`);
   const article = container.querySelector("#content");
   const h1 = container.querySelector("h1");
   const button = container.querySelector<HTMLButtonElement>("#counter");

@@ -1,4 +1,4 @@
-# Chrome Performance Tracks — Solid's records on the Performance panel
+# Chrome Performance Tracks — Nova's records on the Performance panel
 
 _Drafted 2026-09-18 as a Cursor plan; landed in the repo 2026-09-21 with the
 work. Status: SHIPPED through Stage 4 (#3580); Stage 5 (server spans over
@@ -13,11 +13,11 @@ The human's role is shifting from writer to verifier, and humans do not
 verify by reading JSONL artifacts; they verify on a timeline they already
 trust. When an agent says "your click's write sat in a silent hold for 400ms
 behind `getUser`" and the developer opens the Performance panel and sees the
-same named span, same duration, same origin on a Solid track between
+same named span, same duration, same origin on a Nova track between
 Chrome's main-thread and network tracks, the loop closes. Same records, two
 renderings: the artifact for the agent, the track for the human, consistent
 because they are one stream. Everyone else's track shows what rendered;
-Solid's shows why.
+Nova's shows why.
 
 Design constraint that follows: every label, tooltip and property on a
 track comes from the shared formatters (`formatOrigin`, `formatRerun`) and
@@ -26,9 +26,9 @@ adapter-local strings, so the two renderings cannot drift.
 
 ## What shipped
 
-`@solidjs/web/performance-tracks` — `enablePerformanceTracks(options?)`,
+`@novajs/web/performance-tracks` — `enablePerformanceTracks(options?)`,
 dev and observe tiers, a no-op in prod (the module folds to `() => noop`).
-User documentation: `documentation/solid-2.0/08-dev-diagnostics.md`, "Chrome
+User documentation: `documentation/nova-2.0/08-dev-diagnostics.md`, "Chrome
 Performance panel". Emission mirrors React's: `console.timeStamp(label,
 start, end, track, group, color)` on the cheap path, `performance.measure`
 with `detail.devtools` (+ batched `clearMeasures`) in rich mode (dev
@@ -50,7 +50,7 @@ at t=0.003 in a fixed order.
 
 Stages, as landed (one commit each on the branch):
 
-- **Stage 0 — shared foundation** (`@solidjs/signals`, `@solidjs/web`):
+- **Stage 0 — shared foundation** (`@novajs/signals`, `@novajs/web`):
   `attribution.enable()` as a hold returning its release (live state
   survives until the last hold; options combine per key by the most
   demanding request — a hold adds to what the engine does, never takes away
@@ -63,11 +63,11 @@ Stages, as landed (one commit each on the branch):
   `dispatchAsInteraction` passes `at: e.timeStamp` and the record carries
   `inputDelayMs`; the INP join recipe documented (`entry.startTime ===
 interaction.at`).
-- **Stage 1 — adapter over existing data** (`@solidjs/web`): the subpackage,
+- **Stage 1 — adapter over existing data** (`@novajs/web`): the subpackage,
   rollup dev/observe/prod entries, export conditions, `Interactions` /
   `Effects` / `Memos` / `Holds` / `Navigations` / `Server`, `minMs`, `rich`,
   `scrub`, `group`; vitest specs; verified in Chrome with a scratch page.
-- **Stage 2 — engine records for parity** (`@solidjs/signals`): `flush`,
+- **Stage 2 — engine records for parity** (`@novajs/signals`): `flush`,
   `create`, `effect`, `flight`, `fallback` (below); `effectRunStart/End`
   moved from `__DEV__` to `__OBSERVE__`; a 27% regression on the enabled
   observe path (a `WeakMap.set` per effect callback in `pushFrame`) found
@@ -79,15 +79,15 @@ interaction.at`).
   min-of-5 medians of 200 flushes — every cell within ±6% of `next`, signs
   both ways (parity; the machine's noise band).
 - **Stage 3 — Propagation track** (replaced the planned component record).
-  Solid does not re-render components, so a per-component track answers the
+  Nova does not re-render components, so a per-component track answers the
   wrong question; what a developer wants to see is the graph the write
   travelled. `ChangeRecord.nodeId` on derived records links a run's causes
   to the memo runs that produced them; the adapter folds each drain into a
   wave and labels every run by its cause. Internal flow-control nodes were
   named (`conditions`, `children`, `boundary`, `value`, `reveal order`) so
   the adapter can fold them into their tag.
-- **Stage 3.5 — compiler source names** (`@solidjs/compiler`,
-  `@solidjs/babel-plugin`, `@solidjs/web`, `@solidjs/signals`): the option
+- **Stage 3.5 — compiler source names** (`@novajs/compiler`,
+  `@novajs/babel-plugin`, `@novajs/web`, `@novajs/signals`): the option
   `componentNames` became `sourceNames: boolean | { components, bindings }`;
   `bindings` names every compiled binding effect by what it writes
   (`span.textContent`, `div.class:active`, `div.children`, `div.spread`);
@@ -97,11 +97,11 @@ interaction.at`).
   (`createCounter.value`), on `.ts`/`.js` modules too; stores honour
   `options.name` (`todos.title`, not `store.title`). Without this the
   Propagation track read `signal → computed → effect`.
-- **Stage 4 — dev enrichments** (`@solidjs/web`, `solid-js`): diagnostics
+- **Stage 4 — dev enrichments** (`@novajs/web`, `nova-js`): diagnostics
   as Timings markers with `performanceIssue` at `warn`+ (`learnMoreUrl` =
   the repair guide's section for the code — since landed as
   `DEV.guideUrl(code)` (dev tier; the link is omitted in observe builds), the
-  `diagnosticGuideUrl` export from `solid-js` it began as is gone; `info` stays a plain marker; under the scrub only code, kind
+  `diagnosticGuideUrl` export from `nova-js` it began as is gone; `info` stays a plain marker; under the scrub only code, kind
   and owner travel); `console.createTask(label)` on the dev component
   record (`_component.task`) and every span/marker emitted inside the
   nearest component's task so its stack in the panel is the JSX site;
@@ -157,7 +157,7 @@ transition)`. Shape: `{ ownerPath?, at, shownMs, interaction? }` (item 4's
 - Explicit opt-in; Start enables it in dev by default (Start repo, out of
   scope here). Package name `performance-tracks` on purpose: Chrome's
   feature is "custom performance tracks", React's is "React Performance
-  Tracks"; the subpath stays on `@solidjs/web` because the adapter paints
+  Tracks"; the subpath stays on `@novajs/web` because the adapter paints
   web records (`call`, `frame`) and inherits the dev/observe/prod tiering.
 - Imports only `attribution`, `formatRerun`, `formatOrigin`, the hold
   verdicts (and reads `OBSERVE.ownerPath` / `DEV.guideUrl` off the runtime
@@ -184,7 +184,7 @@ transition)`. Shape: `{ ownerPath?, at, shownMs, interaction? }` (item 4's
   many `Effects`/`Memos` spans are zero-width. Never dropped; the wall-clock
   tracks carry the meaning.
 - The component record (original Stage 3) was cancelled, not deferred. A
-  mount-only flame was React's shape, not Solid's; creation runs on
+  mount-only flame was React's shape, not Nova's; creation runs on
   `Effects`/`Memos` plus the Propagation wave describe a mount storm better
   (`InteractionEvent.created` counts it).
 - Third-party composed primitives keep the labels their package chose: the
@@ -203,11 +203,11 @@ transition)`. Shape: `{ ownerPath?, at, shownMs, interaction? }` (item 4's
   still the responsiveness plan's to decide; the adapter is D1-agnostic (the
   settle span is `at → at + settledMs`). Cheaper to settle before Sentry
   resumes than after.
-- **`@solidjs/vite-plugin`** (`source-names` branch): `componentNames` →
+- **`@novajs/vite-plugin`** (`source-names` branch): `componentNames` →
   `sourceNames`, the primitives pass ahead of the JSX transform and alone on
-  `.ts`/`.js` ids, `solid.sourceNames` per-kind overrides. Lockstep with the
+  `.ts`/`.js` ids, `nova.sourceNames` per-kind overrides. Lockstep with the
   compiler release carrying `sourceNames` — the compiler rejects unknown
-  options, so the plugin's `@solidjs/compiler` range must move with it.
+  options, so the plugin's `@novajs/compiler` range must move with it.
 
 ## Stage 5: server spans in the browser panel
 
@@ -218,7 +218,7 @@ render waited on which `<Loading>` boundary before the head could leave —
 is the server's `invocation` and `boundary` records, which never reach the
 browser. Stage 5 carries the durations over and paints them under the
 matching client span. React 19.2's server tracks do the equivalent for
-Flight only, dev-only; this works on any Solid response, in observe too.
+Flight only, dev-only; this works on any Nova response, in observe too.
 
 **Carrier: `Server-Timing`, the header the trace already rides.** One
 metric per timed thing, standard `dur` and `desc` params, appended at head
@@ -240,9 +240,9 @@ chunk the client already applies; that is a new carrier and a new decision.
 
 | Metric             | On                             | `dur`                                                   | `desc`                                                        |
 | ------------------ | ------------------------------ | ------------------------------------------------------- | ------------------------------------------------------------- |
-| `solid-invocation` | the response the call produced | the execution (`InvocationEvent.durationMs`)            | the function `id` (a direct SSR-time call: on the document)   |
-| `solid-shell`      | the document                   | render start → head commit (`renderToString`: complete) | —                                                             |
-| `solid-boundary`   | the document                   | discovery → settle, boundaries settled before the head  | the boundary's nearest component label, else its hydration id |
+| `nova-invocation` | the response the call produced | the execution (`InvocationEvent.durationMs`)            | the function `id` (a direct SSR-time call: on the document)   |
+| `nova-shell`      | the document                   | render start → head commit (`renderToString`: complete) | —                                                             |
+| `nova-boundary`   | the document                   | discovery → settle, boundaries settled before the head  | the boundary's nearest component label, else its hydration id |
 
 **Gate — when the header changes.** The trace precedent holds: an app with
 no observer sees zero wire change in the observe build. Metrics ride the
@@ -261,7 +261,7 @@ gets the trace advertised.
 _As landed (public-API consolidation, PR 3):_ each metric is a projection
 of one record object, read at head commit (`appendTraceServerTiming` over
 `TraceRecord.timing` / `TraceRecord.render`), not a second push beside the
-record. `solid-shell` got its own record — `"render"` (`RenderEvent`: `mode`,
+record. `nova-shell` got its own record — `"render"` (`RenderEvent`: `mode`,
 `at`, `shellMs`, `durationMs`, `boundaries`, `outcome`; live `event`,
 `trace`) — and its own gate, `observed("render") || IS_DEV`, instead of
 riding the boundary listener; `shellMs` is stamped where the shell actually
@@ -284,8 +284,8 @@ resource entry (no `PerformanceObserver`, a `responseStart` of `0` under a
 missing `Timing-Allow-Origin`) the server span is placed centred in the
 call span and its tooltip says so. Pending calls with no entry are dropped
 after thirty seconds. For the document, at enable, the navigation entry's
-`serverTiming` paints `solid-shell` ending at its `responseStart` and each
-`solid-boundary` inside it, ending where the shell ends (their settle is at
+`serverTiming` paints `nova-shell` ending at its `responseStart` and each
+`nova-boundary` inside it, ending where the shell ends (their settle is at
 or before the flush; the exact offset is not carried — the last one to
 settle is what releases the shell, the others are earlier by an unknown
 margin, stated in the tooltip). Server spans are `tertiary` on the `Server`
@@ -296,7 +296,7 @@ between them.
 Server waterfall / N+1 per request stays a consumer-side join over
 `invocation`/`boundary` records (responsiveness item 5b).
 
-## Where Solid beats React
+## Where Nova beats React
 
 - Runs in production observe builds, not only dev/profiling.
 - Every span answers "why": the cause chain to the root write, deps

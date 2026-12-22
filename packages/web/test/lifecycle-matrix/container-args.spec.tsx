@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 // Lifecycle matrix — ARG TIER: the CONTAINER tier (DR-2 case 3, Stage 5).
@@ -18,16 +18,16 @@
 //
 // The producer halves (classification, envelope, wire shape) and real-core
 // server faces are pinned in `test/server/container-traces.spec.tsx`; the
-// materializer's unit semantics in solid `test/container-trace.spec.ts`; the
+// materializer's unit semantics in nova `test/container-trace.spec.ts`; the
 // LOAD of the materializer — the frames client's traces tier
-// (`@solidjs/web/frames/trace`), fetched through `prepareTier("trace")`
+// (`@novajs/web/frames/trace`), fetched through `prepareTier("trace")`
 // behind the server's announcement or the first adopt-time record whose
 // args carry a trace — in `test/frames-container-lazy-*.spec.tsx` and the
 // `test/hydration/container-trace-hold-*` specs. These cells run with it
 // RESIDENT (warmed below, as the production host has it after that first
 // load) and pin what the two faces do with it. See MATRIX.md.
 import { afterAll, afterEach, beforeAll, describe, expect, test, vi } from "vitest";
-import { createMemo, createRoot, flush, Loading } from "solid-js";
+import { createMemo, createRoot, flush, Loading } from "nova-js";
 import { dynamic } from "../../src/index.js";
 import { installServerComponents } from "../../frames/src/client.js";
 import { prepareTier } from "../../frames/src/frame-client.js";
@@ -48,7 +48,7 @@ const slotArticle =
   "<article><h1>T</h1><ul><!--slot:comment#0:start--><!--slot:comment#0:end--></ul></article>";
 
 // The server half of the seam, harness-side: the sink envelopes any value the
-// resolver claims. Registering fakes here mirrors what solid-web/server wires
+// resolver claims. Registering fakes here mirrors what nova-web/server wires
 // to getProjectionTrace — the matrix pins the border, not the reactive core.
 const traces = new WeakMap<object, any>();
 setContainerTraceResolver((v: unknown) =>
@@ -127,11 +127,11 @@ beforeAll(() => {
   const marker = { $tr: adoptProducer.trace.subscribe(), $ta: 0 };
   document.body.innerHTML =
     '<div id="page">' +
-    `<solid-frame data-fid="${adoptFid}" style="display:contents">` +
+    `<nova-frame data-fid="${adoptFid}" style="display:contents">` +
     "<article><h1>Adopt</h1><ul><!--slot:comment#c1:start-->" +
     '<li class="ssr-fill">server-rendered-fill</li>' +
     "<!--slot:comment#c1:end--></ul></article>" +
-    "</solid-frame></div>";
+    "</nova-frame></div>";
   // done: the simulated page is fully parsed with no outstanding fragments —
   // otherwise boundaryMayArrive() holds every call-driven mount below
   // waiting for a document reveal that never comes.

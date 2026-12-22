@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  *
  * Projections pump in frame scope (Stage 8 B5). A `createStore` /
  * `createProjection` over an async iterable read inside a server-owned frame
@@ -11,8 +11,8 @@
  * and the document completes.
  */
 import { describe, expect, it } from "vitest";
-import { createMemo, createProjection, createStore } from "solid-js";
-import { Loading, renderToStream } from "@solidjs/web";
+import { createMemo, createProjection, createStore } from "nova-js";
+import { Loading, renderToStream } from "@novajs/web";
 import {
   frameTransformDirectResult,
   renderServerComponent,
@@ -20,7 +20,7 @@ import {
 } from "../../frames/src/frame-sink.js";
 import { content, has, values, writesSegment } from "./wire.js";
 
-const LIVE_SOURCE = Symbol.for("solid.LiveSource");
+const LIVE_SOURCE = Symbol.for("nova.LiveSource");
 const tick = (ms = 5) => new Promise(r => setTimeout(r, ms));
 
 function consume(stream: any) {

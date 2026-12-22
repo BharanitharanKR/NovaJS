@@ -1,10 +1,10 @@
-import { lazy, lazyModule } from "solid-js";
-const Page = lazy(() => import("./Page"), void 0, "__SOLID_LAZY_MODULE__:./Page");
-const admin = lazyModule(() => import("./admin/routes"), "__SOLID_LAZY_MODULE__:./admin/routes");
+import { lazy, lazyModule } from "nova-js";
+const Page = lazy(() => import("./Page"), void 0, "__NOVA_LAZY_MODULE__:./Page");
+const admin = lazyModule(() => import("./admin/routes"), "__NOVA_LAZY_MODULE__:./admin/routes");
 export function load(path) {
 	const nested = lazyModule(() => {
 		return import("./nested");
-	}, "__SOLID_LAZY_MODULE__:./nested");
+	}, "__NOVA_LAZY_MODULE__:./nested");
 	// Computed specifier: the pass cannot see it.
 	const dynamic = lazyModule(() => import(path));
 	// Already annotated: left untouched.

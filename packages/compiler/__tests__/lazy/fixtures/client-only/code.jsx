@@ -1,4 +1,4 @@
-import { clientOnly } from '@solidjs/web';
+import { clientOnly } from '@novajs/web';
 
 // Bare form: the options slot is padded with `void 0` so the placeholder
 // always lands in the third argument.

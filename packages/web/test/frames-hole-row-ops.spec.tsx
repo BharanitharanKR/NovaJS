@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 // solidjs/solid#4064: a live `For` hole's sweep sends only the rows that
@@ -9,8 +9,8 @@
 // were taken against resyncs the live connection, whose resume sends the
 // hole whole.
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
-import { flush, Loading } from "solid-js";
-import { dynamic, render } from "@solidjs/web";
+import { flush, Loading } from "nova-js";
+import { dynamic, render } from "@novajs/web";
 import { installServerComponents, createFrameHost } from "../frames/src/client.js";
 import { prepareTier, tierLoads } from "../frames/src/frame-client.js";
 import { createJSONDataTable } from "../serialization/src/serializer.js";

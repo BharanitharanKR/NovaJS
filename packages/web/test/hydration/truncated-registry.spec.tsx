@@ -1,10 +1,10 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  *
  * Truncation must handle EVERY pending registry ref, not just `_fr` boundary
  * declarations. The registry also carries plain serialized promises —
- * owner-id computation values and library-keyed data refs (@solidjs/router's
+ * owner-id computation values and library-keyed data refs (@novajs/router's
  * query channel serializes under `name + hashKey(args)`). A stream that dies
  * mid-flight leaves those forever-pending. The settle scripts execute during
  * parse, so at DOMContentLoaded every still-pending seroval resolver
@@ -27,8 +27,8 @@ import { describe, expect, test, vi } from "vitest";
 import { existsSync, readFileSync } from "node:fs";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { flush } from "solid-js";
-import { hydrate } from "@solidjs/web";
+import { flush } from "nova-js";
+import { hydrate } from "@novajs/web";
 import { scenarios } from "../harness/scenarios.jsx";
 
 const artifactsDir = resolve(dirname(fileURLToPath(import.meta.url)), "../harness/__artifacts__");

@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  *
  * Fixture for the DOCUMENT face of a live server component (Stage 8 B3):
  * `dynamic(() => room("a"))` where `room` is `live(...)` and answers with a
@@ -10,8 +10,8 @@
  * the SOURCE differs — the server's in-process answer (a promise of the
  * branded component) and the client's live reference.
  */
-import { createMemo, createSignal, Loading } from "solid-js";
-import { dynamic } from "@solidjs/web";
+import { createMemo, createSignal, Loading } from "nova-js";
+import { dynamic } from "@novajs/web";
 
 // One function id per replay mode: a document boundary is claimable exactly
 // once per page (module state in the frames client), and the hydration spec

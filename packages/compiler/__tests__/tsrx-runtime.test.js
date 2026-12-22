@@ -33,7 +33,7 @@ function readRuntimeFixture(mode) {
 
 function compileRuntime(source, compiler, generate) {
   const options = {
-    moduleName: "@solidjs/web",
+    moduleName: "@novajs/web",
     builtIns,
     generate,
     wrapConditionals: true,
@@ -46,22 +46,22 @@ function compileRuntime(source, compiler, generate) {
 }
 
 // The runtime bundle is prod: `__DEV__` / `__OBSERVE__` (signals) are
-// `define`s below, but solid-js / @solidjs/web gate dev code and observe
-// wiring on the `"_SOLID_DEV_"` / `"_SOLID_OBSERVE_"` string literals that
+// `define`s below, but nova-js / @novajs/web gate dev code and observe
+// wiring on the `"_NOVA_DEV_"` / `"_NOVA_OBSERVE_"` string literals that
 // rollup's replace plugin rewrites at build time — esbuild `define` can't
 // reach a string literal, so a source-text replace mirrors the build here.
 // Without it the bundle is half dev (web's dev event wrapper runs) and half
 // prod (signals' `DEV` export is undefined) and the first click throws. Every
 // flag the runtime packages gate on must be listed in BOTH places: a flag the
 // define misses is a ReferenceError at first use.
-const workspaceSourceRoots = ["solid", "web", "signals", "universal"].map(
+const workspaceSourceRoots = ["nova", "web", "signals", "universal"].map(
   name => path.join(repoRoot, "packages", name, "src") + path.sep
 );
 
 async function loadRuntimeModule(code, generate) {
   const aliases = new Map([
     [
-      "@solidjs/web",
+      "@novajs/web",
       generate === "universal"
         ? path.join(repoRoot, "packages/universal/test/custom.js")
         : path.join(
@@ -70,10 +70,10 @@ async function loadRuntimeModule(code, generate) {
             generate === "ssr" ? "index.server.ts" : "index.ts"
           )
     ],
-    ["solid-js", path.join(repoRoot, "packages/solid/src/index.ts")],
-    // The web runtime reaches solid-js's seams through this subpath (#3470).
-    ["solid-js/internal", path.join(repoRoot, "packages/solid/src/internal.ts")],
-    ["@solidjs/signals", path.join(repoRoot, "packages/signals/src/index.ts")]
+    ["nova-js", path.join(repoRoot, "packages/nova/src/index.ts")],
+    // The web runtime reaches nova-js's seams through this subpath (#3470).
+    ["nova-js/internal", path.join(repoRoot, "packages/nova/src/internal.ts")],
+    ["@novajs/signals", path.join(repoRoot, "packages/signals/src/index.ts")]
   ]);
   const result = await build({
     stdin: {
@@ -100,13 +100,13 @@ async function loadRuntimeModule(code, generate) {
         name: "workspace-runtime-sources",
         setup(esbuild) {
           esbuild.onResolve(
-            { filter: /^(?:@solidjs\/web|solid-js(?:\/internal)?|@solidjs\/signals)$/ },
+            { filter: /^(?:@novajs\/web|nova-js(?:\/internal)?|@novajs\/signals)$/ },
             args => ({
               path: aliases.get(args.path)
             })
           );
           esbuild.onLoad({ filter: /[\\/]universal[\\/]test[\\/]custom\.js$/ }, args => ({
-            contents: fs.readFileSync(args.path, "utf8") + '\nexport * from "solid-js";',
+            contents: fs.readFileSync(args.path, "utf8") + '\nexport * from "nova-js";',
             loader: "js",
             resolveDir: path.dirname(args.path)
           }));
@@ -115,8 +115,8 @@ async function loadRuntimeModule(code, generate) {
             return {
               contents: fs
                 .readFileSync(args.path, "utf8")
-                .replaceAll('"_SOLID_DEV_"', "false")
-                .replaceAll('"_SOLID_OBSERVE_"', "false"),
+                .replaceAll('"_NOVA_DEV_"', "false")
+                .replaceAll('"_NOVA_OBSERVE_"', "false"),
               loader: "ts"
             };
           });
@@ -133,7 +133,7 @@ async function loadRuntimeModule(code, generate) {
   // are annotations esbuild keeps, not flags.
   const unreplaced = [
     ...new Set(
-      [...bundle.matchAll(/\b__[A-Z]+__\b|"_SOLID_[A-Z]+_"/g)]
+      [...bundle.matchAll(/\b__[A-Z]+__\b|"_NOVA_[A-Z]+_"/g)]
         .map(m => m[0])
         .filter(flag => flag !== "__PURE__" && flag !== "__NO_SIDE_EFFECTS__")
     )
@@ -148,7 +148,7 @@ async function loadRuntimeModule(code, generate) {
   // Each generated module bundles an isolated runtime copy. Reset the dev
   // duplicate-instance sentinel so running Babel and Oxc side by side does
   // not produce a false warning.
-  delete globalThis.Solid$$;
+  delete globalThis.Nova$$;
   const runtimeModule = { exports: {} };
   new Function("require", "module", "exports", bundle)(
     require,
@@ -160,7 +160,7 @@ async function loadRuntimeModule(code, generate) {
 
 afterEach(() => {
   document.body.textContent = "";
-  delete globalThis.Solid$$;
+  delete globalThis.Nova$$;
 });
 
 afterAll(() => {
@@ -170,7 +170,7 @@ afterAll(() => {
 describe.each(["babel", "oxc"])("%s TSRX runtime behavior", compiler => {
   test.each(["dom", "ssr"])("executes semicolonless setup once in %s", async generate => {
     const source = `
-      import { ${generate === "dom" ? "render" : "renderToString"} } from "@solidjs/web";
+      import { ${generate === "dom" ? "render" : "renderToString"} } from "@novajs/web";
       export let calls = 0;
       function View() @{
         const label = "café 🚀"
@@ -197,7 +197,7 @@ describe.each(["babel", "oxc"])("%s TSRX runtime behavior", compiler => {
 
   test("executes statement containers in expression positions", async () => {
     const source = `
-      import { render } from "@solidjs/web";
+      import { render } from "@novajs/web";
 
       export function View({ name }) @{
         const title = @{
@@ -231,11 +231,11 @@ describe.each(["babel", "oxc"])("%s TSRX runtime behavior", compiler => {
       [" row.id", "(row.id)", "(/* key */ ((row.id)))"].map(key => [mode, key])
     )
   )("passes For and Errored accessor bindings through in %s with key%s", async (mode, key) => {
-    // #3474: the bindings are the accessors Solid hands out. `row()` and `i()`
+    // #3474: the bindings are the accessors Nova hands out. `row()` and `i()`
     // read live under a custom key, `err()` is the ErrorAccessor.
     const source = `
-      import { createSignal, flush } from "solid-js";
-      import { render } from "@solidjs/web";
+      import { createSignal, flush } from "nova-js";
+      import { render } from "@novajs/web";
 
       const [rows, setRows] = createSignal([
         { id: 1, label: "one", extra: "first" },
@@ -302,8 +302,8 @@ describe.each(["babel", "oxc"])("%s TSRX runtime behavior", compiler => {
     )
   )("renders a statement-position annotated loop in %s with %s", async (mode, annotation) => {
     const source = `
-      import { createSignal, flush } from "solid-js";
-      import { ${mode === "ssr" ? "renderToString" : "render"} } from "@solidjs/web";
+      import { createSignal, flush } from "nova-js";
+      import { ${mode === "ssr" ? "renderToString" : "render"} } from "@novajs/web";
       const [items, setItems] = createSignal([
         { id: 1, label: "one" }, { id: 2, label: "two" }
       ]);
@@ -344,11 +344,11 @@ describe.each(["babel", "oxc"])("%s TSRX runtime behavior", compiler => {
     dispose();
   });
 
-  test("rejects destructuring where Solid passes an accessor", () => {
+  test("rejects destructuring where Nova passes an accessor", () => {
     const cases = [
       [
         `export function App({ rows }) @{ <ul>@for (const { id } of rows; index i) { <li>{id}</li> }</ul> }`,
-        "A destructured `@for` item binding is not supported together with `index` or `key`: Solid passes the item as an accessor. Bind a name and read it as a call (`item().name`)"
+        "A destructured `@for` item binding is not supported together with `index` or `key`: Nova passes the item as an accessor. Bind a name and read it as a call (`item().name`)"
       ],
       [
         `export function App({ rows }) @{ <ul>@for (const [first] of rows; key first) { <li>{first}</li> }</ul> }`,
@@ -356,7 +356,7 @@ describe.each(["babel", "oxc"])("%s TSRX runtime behavior", compiler => {
       ],
       [
         `export function App() @{ @try { <p /> } @catch ({ message }) { <p>{message}</p> } }`,
-        "A destructured `@catch` error binding is not supported: Solid passes the error as an accessor. Bind a name and read it as a call (`err().message`)"
+        "A destructured `@catch` error binding is not supported: Nova passes the error as an accessor. Bind a name and read it as a call (`err().message`)"
       ]
     ];
     for (const [source, message] of cases) {

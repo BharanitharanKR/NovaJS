@@ -19,26 +19,26 @@ const { compileBabel, compileOxc } = require("./parity/harness");
 
 const compilerDir = path.resolve(__dirname, "..");
 const repoRoot = path.resolve(compilerDir, "../..");
-const workspaceSourceRoots = ["solid", "web", "signals"].map(
+const workspaceSourceRoots = ["nova", "web", "signals"].map(
   name => path.join(repoRoot, "packages", name, "src") + path.sep
 );
 const aliases = server =>
   new Map([
     [
-      "@solidjs/web",
+      "@novajs/web",
       path.join(repoRoot, "packages/web/src", server ? "index.server.ts" : "index.ts")
     ],
     [
-      "solid-js",
-      path.join(repoRoot, "packages/solid/src", server ? "server/index.ts" : "index.ts")
+      "nova-js",
+      path.join(repoRoot, "packages/nova/src", server ? "server/index.ts" : "index.ts")
     ],
-    ["solid-js/internal", path.join(repoRoot, "packages/solid/src/internal.ts")],
-    ["@solidjs/signals", path.join(repoRoot, "packages/signals/src/index.ts")]
+    ["nova-js/internal", path.join(repoRoot, "packages/nova/src/internal.ts")],
+    ["@novajs/signals", path.join(repoRoot, "packages/signals/src/index.ts")]
   ]);
 
 const source = `
-import { render } from "@solidjs/web";
-import { createSignal, flush } from "solid-js";
+import { render } from "@novajs/web";
+import { createSignal, flush } from "nova-js";
 export { flush };
 
 const [value, setValue] = createSignal("x");
@@ -66,7 +66,7 @@ export function mount(root, view) {
 `;
 
 const hydrationViews = `
-import { createSignal, flush } from "solid-js";
+import { createSignal, flush } from "nova-js";
 export { flush };
 
 const [value, setValue] = createSignal("x");
@@ -93,7 +93,7 @@ async function loadModule(code, server = false) {
         name: "workspace-runtime-sources",
         setup(esbuild) {
           esbuild.onResolve(
-            { filter: /^(?:@solidjs\/web|solid-js(?:\/internal)?|@solidjs\/signals)$/ },
+            { filter: /^(?:@novajs\/web|nova-js(?:\/internal)?|@novajs\/signals)$/ },
             args => ({ path: aliases(server).get(args.path) })
           );
           esbuild.onLoad({ filter: /\.ts$/ }, args => {
@@ -101,8 +101,8 @@ async function loadModule(code, server = false) {
             return {
               contents: fs
                 .readFileSync(args.path, "utf8")
-                .replaceAll('"_SOLID_DEV_"', "false")
-                .replaceAll('"_SOLID_OBSERVE_"', "false"),
+                .replaceAll('"_NOVA_DEV_"', "false")
+                .replaceAll('"_NOVA_OBSERVE_"', "false"),
               loader: "ts"
             };
           });
@@ -110,7 +110,7 @@ async function loadModule(code, server = false) {
       }
     ]
   });
-  delete globalThis.Solid$$;
+  delete globalThis.Nova$$;
   const mod = { exports: {} };
   new Function("require", "module", "exports", result.outputFiles[0].text)(
     require,
@@ -121,7 +121,7 @@ async function loadModule(code, server = false) {
 }
 
 function compile(compiler, hydratable, code = source, generate = "dom") {
-  const options = { moduleName: "@solidjs/web", generate, hydratable };
+  const options = { moduleName: "@novajs/web", generate, hydratable };
   return compiler === "babel"
     ? compileBabel(code, options, "pre-leading-line-break.jsx")
     : compileOxc(code, "pre-leading-line-break", options);
@@ -129,7 +129,7 @@ function compile(compiler, hydratable, code = source, generate = "dom") {
 
 afterEach(() => {
   document.body.textContent = "";
-  delete globalThis.Solid$$;
+  delete globalThis.Nova$$;
   delete globalThis._$HY;
 });
 
@@ -226,13 +226,13 @@ describe.each(["babel", "oxc"])("%s hydration", compiler => {
       compile(
         compiler,
         true,
-        `export { renderToString } from "@solidjs/web";${hydrationViews}`,
+        `export { renderToString } from "@novajs/web";${hydrationViews}`,
         "ssr"
       ),
       true
     );
     const client = await loadModule(
-      compile(compiler, true, `export { hydrate } from "@solidjs/web";${hydrationViews}`)
+      compile(compiler, true, `export { hydrate } from "@novajs/web";${hydrationViews}`)
     );
     const root = document.createElement("div");
     document.body.appendChild(root);

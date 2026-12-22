@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  */
 // The `"frame"` record on `OBSERVE.records`, server side (sentry-integration-plan
 // C4, server half): one record per frame stream produced — a server component
@@ -22,9 +22,9 @@
 //
 // This suite imports source (the dev tier).
 import { afterEach, describe, expect, test, vi } from "vitest";
-import { OBSERVE, createMemo } from "solid-js";
-import { Loading } from "@solidjs/web";
-import type { FrameEvent, FrameLive, InvocationEvent } from "@solidjs/web";
+import { OBSERVE, createMemo } from "nova-js";
+import { Loading } from "@novajs/web";
+import type { FrameEvent, FrameLive, InvocationEvent } from "@novajs/web";
 import {
   frameTransformResult,
   renderServerComponent,

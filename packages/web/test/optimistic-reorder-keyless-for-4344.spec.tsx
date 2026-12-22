@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  *
  * #4344 — an optimistic reorder inside an action, on rows without an `id`:
@@ -10,7 +10,7 @@
  * Direct reads and `<For>` must agree, at the guess and after the settle.
  */
 import { describe, expect, test } from "vitest";
-import { action, createOptimisticStore, flush, For } from "solid-js";
+import { action, createOptimisticStore, flush, For } from "nova-js";
 import { render } from "../src/index.js";
 
 const tick = () => new Promise(r => setTimeout(r, 0));

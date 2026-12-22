@@ -22,7 +22,7 @@ import type {
 // `createJSONDataTable`) lives in serializer-decode.js so lazy client
 // consumers can load it without this module's encode machinery; re-exported
 // here so this remains the FULL serialization surface (the public
-// `@solidjs/web/serialization` entry and every existing import are
+// `@novajs/web/serialization` entry and every existing import are
 // unchanged).
 export {
   DEFAULT_WEB_PLUGINS,
@@ -154,7 +154,7 @@ const HYDRATION_GLOBAL = "_$HY.r";
 // plugin from the author's own seroval dependency edge would not fail the
 // build — it would emit nodes the peer can't interpret, and an
 // `OpaqueReference` from another copy fails seroval's instanceof check and
-// silently serializes as a plain value (solid-start #1474 is the case study).
+// silently serializes as a plain value (nova-start #1474 is the case study).
 export const createPlugin = createPluginImpl as <Value, Info extends PluginInfo>(
   plugin: SerializerPlugin<Value, Info>
 ) => SerializerPlugin<Value, Info>;

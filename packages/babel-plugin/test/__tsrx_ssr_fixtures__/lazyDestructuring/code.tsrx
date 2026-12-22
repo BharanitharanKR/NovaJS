@@ -1,4 +1,4 @@
-import { createSignal } from "solid-js";
+import { createSignal } from "nova-js";
 
 export function UserCard(&{ name, age }) @{
   <div>

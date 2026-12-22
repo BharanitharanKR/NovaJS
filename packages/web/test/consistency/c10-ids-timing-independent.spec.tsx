@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  *
  * C10 — hydration ids are timing-independent.
@@ -21,7 +21,7 @@
  * dev key-miss warning; node identity.
  */
 import { afterEach, describe, expect, test, vi } from "vitest";
-import { hydrate } from "@solidjs/web";
+import { hydrate } from "@novajs/web";
 import {
   bootPage,
   fillHtml,

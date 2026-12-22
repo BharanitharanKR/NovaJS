@@ -1,5 +1,5 @@
 /**
- * When Solid's `onSettled` fires relative to `isPending`/`latest` of the
+ * When Nova's `onSettled` fires relative to `isPending`/`latest` of the
  * written signal — the core semantics the router's navigation-pending state
  * leans on (#655). The router registers its settle hook unowned
  * (`runWithOwner(null, …)`) right after the location write, so that is the
@@ -22,7 +22,7 @@ import {
   onSettled,
   runWithOwner,
   untrack
-} from "solid-js";
+} from "nova-js";
 
 const tick = () => new Promise<void>(resolve => setTimeout(resolve, 0));
 
@@ -80,7 +80,7 @@ function setup(extra?: (loc: () => string, log: string[]) => void) {
   };
 }
 
-describe("onSettled vs isPending (solid 2.0 rc.14)", () => {
+describe("onSettled vs isPending (nova 2.0 rc.14)", () => {
   test("no async: settle at the end of the carrying flush; the verdict reader never reads it as pending", () => {
     const t = setup();
     t.write("/a");
@@ -265,7 +265,7 @@ describe("onSettled vs isPending (solid 2.0 rc.14)", () => {
  * concept"), so a write beside the location is the navigation's write, held
  * with it.
  */
-describe("a router-owned pending marker (solid 2.0 rc.14)", () => {
+describe("a router-owned pending marker (nova 2.0 rc.14)", () => {
   function withMarker() {
     let setMarker!: (v: string | undefined) => void;
     const t = setup((_loc, log) => {
@@ -427,7 +427,7 @@ describe("a router-owned pending marker (solid 2.0 rc.14)", () => {
   });
 });
 
-describe("onSettled ownership (solid 2.0 rc.14)", () => {
+describe("onSettled ownership (nova 2.0 rc.14)", () => {
   test("owned onSettled is a tracked effect: it waits for its owner's first settle, not a write", async () => {
     const log: string[] = [];
     const d = deferred<string>();

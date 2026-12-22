@@ -1,13 +1,13 @@
 {
-  "name": "@solidjs/signals",
+  "name": "@novajs/signals",
   "version": "2.0.6",
-  "description": "Solid's reactive primitives: signals, memos, effects, stores, and async-aware computations.",
-  "author": "Ryan Carniato",
+  "description": "Nova's reactive primitives: signals, memos, effects, stores, and async-aware computations.",
+  "author": "NovaJS contributors",
   "license": "MIT",
-  "homepage": "https://solidjs.com",
+  "homepage": "https://github.com/BharanitharanKR/NovaJS/tree/main/packages/signals#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/solidjs/solid.git",
+    "url": "git+https://github.com/BharanitharanKR/NovaJS.git",
     "directory": "packages/signals"
   },
   "publishConfig": {
@@ -70,5 +70,9 @@
     "typescript": "^6.0.3",
     "vite": "^7.3.7",
     "vitest": "^4.1.6"
-  }
+  },
+  "contributors": [
+    "Ryan Carniato",
+    "SolidJS contributors"
+  ]
 }

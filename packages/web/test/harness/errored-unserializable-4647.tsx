@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  *
  * Fixtures for #4647 (maintainer ruling, 2026-11-03): an async memo whose
  * server value cannot be serialized, settling after the first flush (inside a
@@ -9,8 +9,8 @@
  * test/hydration/errored-unserializable-hydration-4647.spec.tsx. The same
  * components run on both sides: `env.client` picks what `ask` answers.
  */
-import { createMemo, createSignal, Loading } from "solid-js";
-import { Errored } from "@solidjs/web";
+import { createMemo, createSignal, Loading } from "nova-js";
+import { Errored } from "@novajs/web";
 
 export class Unserializable {}
 

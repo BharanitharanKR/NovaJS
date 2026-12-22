@@ -37,8 +37,8 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      # The workspace resolves @solidjs/compiler locally, so everything that
-      # loads it through @solidjs/vite-plugin (the examples built by
+      # The workspace resolves @novajs/compiler locally, so everything that
+      # loads it through @novajs/vite-plugin (the examples built by
       # release.mjs's `pnpm run build` included) needs the binding built —
       # the root build script skips the Rust build.
       - uses: dtolnay/rust-toolchain@stable
@@ -47,7 +47,7 @@ jobs:
           workspaces: packages/compiler
 
       - name: Build compiler binding
-        run: pnpm --filter @solidjs/compiler run build
+        run: pnpm --filter @novajs/compiler run build
 
       - name: Create version pull request or publish
         id: changesets

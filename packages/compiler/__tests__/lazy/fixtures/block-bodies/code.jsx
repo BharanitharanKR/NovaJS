@@ -1,4 +1,4 @@
-import { lazy } from 'solid-js';
+import { lazy } from 'nova-js';
 
 const A = lazy(function () {
   return import('./A');

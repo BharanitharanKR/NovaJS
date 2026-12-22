@@ -3,9 +3,9 @@
 // index signature carries those metadata strings, so a read by key is an
 // entry only once narrowed. Compile-only — runs under `test-types`
 // (tsconfig.test.json). Both the source declaration and the published
-// `@solidjs/web` one (the client entry's server mock) are checked.
+// `@novajs/web` one (the client entry's server mock) are checked.
 import type { AssetManifest } from "../src/server.js";
-import type { AssetManifest as PublishedAssetManifest } from "@solidjs/web";
+import type { AssetManifest as PublishedAssetManifest } from "@novajs/web";
 import { renderToStream } from "../src/server.js";
 
 // The issue's literal.
@@ -19,7 +19,7 @@ const published: PublishedAssetManifest = {
 };
 
 // Other `_`-prefixed metadata strings ride the same index signature: the vite
-// plugin's `virtual:solid-manifest` stamps `_entry` with the client entry key.
+// plugin's `virtual:nova-manifest` stamps `_entry` with the client entry key.
 const stamped: AssetManifest = {
   _base: "/assets/",
   _entry: "src/entry-client.tsx",
@@ -37,7 +37,7 @@ renderToStream(() => null, { manifest });
 renderToStream(() => null, { manifest: published });
 renderToStream(() => null, { manifest: stamped });
 
-// `@solidjs/vite-plugin`'s `ViteManifest` (structural copy, 3.0.0-next.50)
+// `@novajs/vite-plugin`'s `ViteManifest` (structural copy, 3.0.0-next.50)
 // stays assignable to the renderer option, and so does the shape it can
 // move to once this lands (an index signature carrying `_entry`).
 type PluginEntry = {

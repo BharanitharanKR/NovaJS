@@ -270,7 +270,7 @@ export const styles = <style ref={ignored}>.foo { color:red }</style>;`,
     const skipped = transform(source, {
       ...options,
       filename,
-      requireImportSource: "solid-js",
+      requireImportSource: "nova-js",
       sourceMap: true
     });
     expect(skipped.code).toBe(source);

@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 // Lifecycle matrix — mount kind: REMOUNT AFTER UNMOUNT (away/back), in three
@@ -8,7 +8,7 @@
 // LATEST call's address — the turnkey regression), and an adopted document
 // boundary whose interior was captured at last-unmount.
 import { afterAll, afterEach, beforeAll, describe, expect, test, vi } from "vitest";
-import { createRoot, createSignal, flush, Loading } from "solid-js";
+import { createRoot, createSignal, flush, Loading } from "nova-js";
 import { dynamic } from "../../src/index.js";
 import { installServerComponents } from "../../frames/src/client.js";
 import { createServerReference } from "../../server-functions/src/client.js";
@@ -36,9 +36,9 @@ beforeAll(() => {
   // The adopted-boundary cell's SSR'd markup must be in the document before
   // the FIRST boundary lookup of this module (once-per-boot index).
   document.body.innerHTML =
-    '<div id="page"><solid-frame data-fid="matrix/rm/adopted" style="display:contents">' +
+    '<div id="page"><nova-frame data-fid="matrix/rm/adopted" style="display:contents">' +
     "<article><h1>Adopted</h1></article>" +
-    "</solid-frame></div>";
+    "</nova-frame></div>";
 });
 
 afterAll(() => {

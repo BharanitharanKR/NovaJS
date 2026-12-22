@@ -1,13 +1,13 @@
 {
-  "name": "@solidjs/web",
-  "description": "Solid's web runtime: client rendering, hydration, SSR, and DOM-specific control flow (Portal, Dynamic).",
+  "name": "@novajs/web",
+  "description": "Nova's web runtime: client rendering, hydration, SSR, and DOM-specific control flow (Portal, Dynamic).",
   "version": "2.0.6",
-  "author": "Ryan Carniato",
+  "author": "NovaJS contributors",
   "license": "MIT",
-  "homepage": "https://solidjs.com",
+  "homepage": "https://github.com/BharanitharanKR/NovaJS/tree/main/packages/web#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/solidjs/solid.git",
+    "url": "git+https://github.com/BharanitharanKR/NovaJS.git",
     "directory": "packages/web"
   },
   "publishConfig": {
@@ -355,10 +355,10 @@
     "build": "npm-run-all -nl build:clean types:copy-jsx build:js",
     "build:clean": "rimraf dist/",
     "build:js": "rollup -c",
-    "link": "symlink-dir . node_modules/@solidjs/web",
+    "link": "symlink-dir . node_modules/@novajs/web",
     "types": "npm-run-all -nl types:clean types:copy-jsx types:web types:copy-web types:web-storage types:web-performance-tracks",
     "types:clean": "rimraf types/ storage/types/ serialization/types/ frames/types/ performance-tracks/types/ .types-build/",
-    "jsx-sync": "node ./scripts/jsx-sync.mjs --compile --element \"SolidElement | Node | ArrayElement\" --import \"import type { Element as SolidElement } from \\\"solid-js\\\";\"",
+    "jsx-sync": "node ./scripts/jsx-sync.mjs --compile --element \"NovaElement | Node | ArrayElement\" --import \"import type { Element as NovaElement } from \\\"nova-js\\\";\"",
     "types:copy-jsx": "pnpm run jsx-sync",
     "types:web": "tsc --project ./tsconfig.build.json",
     "types:copy-web": "node ./scripts/copy-types.mjs",
@@ -380,21 +380,25 @@
     "seroval-plugins": "^1.8.0"
   },
   "peerDependencies": {
-    "solid-js": "^2.0.6"
+    "nova-js": "^2.0.6"
   },
   "devDependencies": {
     "@codspeed/vitest-plugin": "^5.4.0",
-    "@solidjs/signals": "workspace:*",
+    "@novajs/signals": "workspace:*",
     "fast-check": "3.23.2",
-    "solid-js": "workspace:*",
+    "nova-js": "workspace:*",
     "vitest": "^4.1.6"
   },
   "keywords": [
-    "solid",
-    "solidjs",
+    "nova",
+    "novajs",
     "dom",
     "ssr",
     "hydration",
     "tanstack-intent"
+  ],
+  "contributors": [
+    "Ryan Carniato",
+    "SolidJS contributors"
   ]
 }

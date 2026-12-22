@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  */
 // Dependency edges — server half. Each document frame ships which slot
 // occurrences read which plain signals they did not create, as a per-frame

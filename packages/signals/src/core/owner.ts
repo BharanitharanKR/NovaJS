@@ -375,7 +375,7 @@ export function getOwner(): Owner | null {
 
 /**
  * Low-level: registers `fn` as a disposal callback on the current owner.
- * Most code should use `onCleanup()` from `solid-js`, which adds dev-mode
+ * Most code should use `onCleanup()` from `nova-js`, which adds dev-mode
  * checks. `cleanup()` is the unchecked primitive used by internals; `owner`
  * (internal) targets a specific owner's disposal list instead of the ambient
  * one.
@@ -526,7 +526,7 @@ export function createOwner(options?: { id?: string; transparent?: boolean }) {
  *
  * Use this to host long-lived reactive scopes outside of a component (custom
  * controllers, app bootstrapping, tests). Inside a component, prefer
- * letting Solid's component lifecycle own things.
+ * letting Nova's component lifecycle own things.
  *
  * @example
  * ```ts

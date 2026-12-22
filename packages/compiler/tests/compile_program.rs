@@ -11,7 +11,7 @@ use oxc_ast::ast::Program;
 use oxc_ast_visit::{VisitMut, walk_mut};
 use oxc_parser::Parser;
 use oxc_span::{SPAN, SourceType, Span};
-use solidjs_compiler::{CompileOptions, Generate, compile_program};
+use novajs_compiler::{CompileOptions, Generate, compile_program};
 
 /// The authored module: not JavaScript, so it cannot go through `compile`.
 const AUTHORED: &str = "view greeting {\n  <p class=\"hi\">{user.name}</p>\n}\n";

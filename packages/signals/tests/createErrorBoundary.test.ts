@@ -634,7 +634,7 @@ it("should not infinite loop when errored async memo is heap-queued and then re-
  *      reader (so `isPending` re-evaluates to not-pending) instead of forwarding
  *      the error, which would otherwise escape the fallback (a boundary cannot
  *      catch an error from its own fallback) as an unhandled rejection. The
- *      end-to-end rejection assertion lives in the matching solid-web test.
+ *      end-to-end rejection assertion lives in the matching nova-web test.
  *
  *   2. `isPending` probe observation: `read`'s errored-retry is gated behind
  *      `!pendingCheckActive`. The real #2790 read is owned/tracked, so this is the
@@ -663,7 +663,7 @@ it("isPending inside Loading > Errored fallback does not loop when the source re
     return { promise, resolve, reject };
   }
 
-  // Mirror solid-js `<Show when={isPending(data)}>` exactly: a `condition value`
+  // Mirror nova-js `<Show when={isPending(data)}>` exactly: a `condition value`
   // memo running the `when` expression, a `sync: true` `condition` memo, then the
   // value memo that consumes `condition()`. The intermediate links are normal
   // (untagged); only `data -> condition value` is the pending-observer link.

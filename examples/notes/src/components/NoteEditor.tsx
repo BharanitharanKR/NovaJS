@@ -16,9 +16,9 @@
 // the regions that actually show. The live preview reuses the same
 // NotePreview the note's server component renders — the shared-module half of
 // the demo.
-import { formAction } from "@solidjs/router";
-import { createSignal, untrack } from "solid-js";
-import { redirect } from "@solidjs/web";
+import { formAction } from "@novajs/router";
+import { createSignal, untrack } from "nova-js";
+import { redirect } from "@novajs/web";
 import * as db from "~/server/db";
 import NotePreview from "./NotePreview";
 

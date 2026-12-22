@@ -1,5 +1,5 @@
 {
-  "name": "@solidjs/compiler-linux-arm64-gnu",
+  "name": "@novajs/compiler-linux-arm64-gnu",
   "version": "2.0.5",
   "cpu": [
     "arm64"
@@ -8,18 +8,22 @@
   "files": [
     "compiler.linux-arm64-gnu.node"
   ],
-  "description": "Solid native Oxc JSX compiler (linux-arm64-gnu)",
-  "author": "Ryan Carniato",
+  "description": "Nova native Oxc JSX compiler (linux-arm64-gnu)",
+  "author": "NovaJS contributors",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/solidjs/solid.git",
-    "directory": "packages/compiler"
+    "url": "git+https://github.com/BharanitharanKR/NovaJS.git",
+    "directory": "packages/compiler/npm/linux-arm64-gnu"
   },
   "os": [
     "linux"
   ],
   "libc": [
     "glibc"
+  ],
+  "contributors": [
+    "Ryan Carniato",
+    "SolidJS contributors"
   ]
 }

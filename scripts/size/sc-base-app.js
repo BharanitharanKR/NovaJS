@@ -3,14 +3,14 @@
 // through `dynamicComponent()` over a server-function reference — the
 // documented mount (2026-10-07; `dynamic()` would also carry the element
 // runtime for its tag arm). This is the whole eager graph such a page ships
-// — signals floor, solid-js hydration, the web runtime, the frames client
+// — signals floor, nova-js hydration, the web runtime, the frames client
 // and the server-function transport — with the seroval codec left lazy as
 // it is in production. Unlike the "frames: eager client consumer" scenario,
 // nothing is external here: this measures the page, not the package.
-import { hydrate, Show, For, Loading, Errored } from "@solidjs/web";
-import { createSignal, createMemo, lazy, dynamicComponent } from "solid-js";
-import { installServerComponents } from "@solidjs/web/frames";
-import { createServerReference } from "@solidjs/web/server-functions/client";
+import { hydrate, Show, For, Loading, Errored } from "@novajs/web";
+import { createSignal, createMemo, lazy, dynamicComponent } from "nova-js";
+import { installServerComponents } from "@novajs/web/frames";
+import { createServerReference } from "@novajs/web/server-functions/client";
 
 installServerComponents();
 const getStory = createServerReference("story", "getStory");

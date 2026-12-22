@@ -10,7 +10,7 @@
 // metadata (X-Revalidate, a redirect) still reaches the consumers wherever the
 // call was made, and a GET never asks.
 import { afterEach, describe, expect, test } from "vitest";
-import { action, createEffect, createMemo, createRoot, flush, refresh } from "solid-js";
+import { action, createEffect, createMemo, createRoot, flush, refresh } from "nova-js";
 import { GET, createServerReference } from "../server-functions/src/client.js";
 import {
   BODY_FORMAT_HEADER,

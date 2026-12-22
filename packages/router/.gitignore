@@ -2,7 +2,7 @@ node_modules/
 dist/
 .vscode/
 coverage/
-solid-router-*.tgz
+nova-router-*.tgz
 .DS_Store
 .pnpm-store/
 

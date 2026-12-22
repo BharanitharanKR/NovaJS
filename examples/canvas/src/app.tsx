@@ -1,6 +1,6 @@
 // The app root. One screen and nowhere to navigate, so there is no router:
 // the canvas under this tab's identity.
-import { Errored, onCleanup } from "solid-js";
+import { Errored, onCleanup } from "nova-js";
 import { IdentityProvider } from "~/identity";
 import CanvasScreen from "~/canvas";
 import "./app.css";

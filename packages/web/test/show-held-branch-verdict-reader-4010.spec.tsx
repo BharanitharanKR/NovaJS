@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 // #4010: a non-keyed <Show> branch that a held write mounts reads the value
@@ -8,7 +8,7 @@
 // was served the committed screen, where the condition is still null, and
 // threw into <Errored>; after #3977 an unchanged landing left the error up.
 import { expect, test } from "vitest";
-import { Errored, Loading, Show, createSignal, createStore, flush, isPending } from "solid-js";
+import { Errored, Loading, Show, createSignal, createStore, flush, isPending } from "nova-js";
 import { render } from "../src/index.js";
 
 for (const count of [0, 1])

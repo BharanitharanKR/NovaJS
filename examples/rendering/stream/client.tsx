@@ -1,4 +1,4 @@
-import { hydrate } from "@solidjs/web";
+import { hydrate } from "@novajs/web";
 import Shell from "../shared/src/components/Shell";
 import App from "../shared/src/components/App";
 

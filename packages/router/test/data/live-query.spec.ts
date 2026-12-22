@@ -1,10 +1,10 @@
 import { vi } from "vitest";
-import { DEV, createRoot, flush } from "solid-js";
+import { DEV, createRoot, flush } from "nova-js";
 import {
   createServerReference,
   getServerFunctionMetadata,
   live
-} from "@solidjs/web/server-functions";
+} from "@novajs/web/server-functions";
 import { liveQuery } from "../../src/data/liveQuery.js";
 import { deliverFlightData, revalidate } from "../../src/data/query.js";
 
@@ -117,7 +117,7 @@ describe("liveQuery", () => {
   test("the returned iterable is live-branded for SSR/hydration policy", () => {
     const producer = makeProducer();
     const lq = liveQuery(producer.fn, uniqueName());
-    expect((lq(1) as any)[Symbol.for("solid.LiveSource")]).toBe(true);
+    expect((lq(1) as any)[Symbol.for("nova.LiveSource")]).toBe(true);
   });
 
   test("consumers of one key share a single connection", async () => {
@@ -514,9 +514,9 @@ describe("liveQuery", () => {
   }, 10000);
 });
 
-describe("liveQuery through solid's reactive consumption", () => {
+describe("liveQuery through nova's reactive consumption", () => {
   test("a memo consumes the channel: successive yields become memo values", async () => {
-    const { createMemo, createRoot, createSignal: solidSignal, flush } = await import("solid-js");
+    const { createMemo, createRoot, createSignal: novaSignal, flush } = await import("nova-js");
     const producer = makeProducer();
     const lq = liveQuery(producer.fn, uniqueName());
     await createRoot(async dispose => {
@@ -539,11 +539,11 @@ describe("liveQuery through solid's reactive consumption", () => {
   });
 
   test("two memos share one connection; key switch moves channels", async () => {
-    const { createMemo, createRoot, createSignal: solidSignal, flush } = await import("solid-js");
+    const { createMemo, createRoot, createSignal: novaSignal, flush } = await import("nova-js");
     const producer = makeProducer();
     const lq = liveQuery(producer.fn, uniqueName());
     await createRoot(async dispose => {
-      const [room, setRoom] = solidSignal("a");
+      const [room, setRoom] = novaSignal("a");
       const one = createMemo(() => lq(room()) as any);
       const two = createMemo(() => lq(room()) as any);
       flush();
@@ -618,7 +618,7 @@ describe("liveQuery over a server function", () => {
 });
 
 describe("hydration takeover resume", () => {
-  const RESUME = Symbol.for("solid.LiveResumeFrom");
+  const RESUME = Symbol.for("nova.LiveResumeFrom");
 
   test("the hydrated value is forwarded onto the first connection's iterable", async () => {
     const stamped: any[] = [];
@@ -640,7 +640,7 @@ describe("hydration takeover resume", () => {
     };
     const lq = liveQuery(fn, uniqueName());
     const iterable: any = lq();
-    // what solid's takeover run does to the iterable its compute returned
+    // what nova's takeover run does to the iterable its compute returned
     iterable[RESUME] = "served";
     const it = iterable[Symbol.asyncIterator]();
     expect((await it.next()).value).toBe("fresh");

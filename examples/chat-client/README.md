@@ -95,7 +95,7 @@ The explicit form is `invoke`, for when the caller owns the wire — a
 deadline, say:
 
 ```ts
-import { invoke } from "@solidjs/web/server-functions";
+import { invoke } from "@novajs/web/server-functions";
 
 const control = new AbortController();
 try {
@@ -122,7 +122,7 @@ contract an app wants is a product decision: this example is the
 
 [test/chat.test.tsx](./test/chat.test.tsx) drives the screen against the
 fake model, with the server function running in-process (vitest, jsdom,
-fake timers), and captures the run with `@solidjs/diagnostics`:
+fake timers), and captures the run with `@novajs/diagnostics`:
 
 - `expectNoDiagnostics` — the run tripped no rule;
 - `expectRerunBudget(artifact, CHUNKS, { scope: /\.children$/ })` — across

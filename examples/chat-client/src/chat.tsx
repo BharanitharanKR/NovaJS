@@ -21,7 +21,7 @@ import {
   snapshot,
   Switch,
   untrack
-} from "solid-js";
+} from "nova-js";
 import { reply } from "~/server/reply";
 import { append, unfence, type Block } from "~/markdown";
 import type { Turn } from "~/types";

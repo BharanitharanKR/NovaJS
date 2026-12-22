@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  *
  * S-58 (D-25): a display-ahead gate is the same mainline mount with any
@@ -14,7 +14,7 @@
  * action counted as waiting.
  */
 import { expect, test } from "vitest";
-import { Errored, Show, action, createMemo, createSignal, flush, latest } from "solid-js";
+import { Errored, Show, action, createMemo, createSignal, flush, latest } from "nova-js";
 import { render } from "../src/index.js";
 const tick = async () => {
   for (let i = 0; i < 8; i++) await Promise.resolve();

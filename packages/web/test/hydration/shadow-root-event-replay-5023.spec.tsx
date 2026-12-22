@@ -1,10 +1,10 @@
 /**
- * @jsxImportSource @solidjs/web
+ * @jsxImportSource @novajs/web
  * @vitest-environment jsdom
  */
 import { afterEach, expect, test, vi } from "vitest";
-import { createSignal } from "solid-js";
-import { hydrate } from "@solidjs/web";
+import { createSignal } from "nova-js";
+import { hydrate } from "@novajs/web";
 import { generateHydrationScript } from "../../src/server.js";
 
 const tick = () => new Promise(resolve => setTimeout(resolve, 0));

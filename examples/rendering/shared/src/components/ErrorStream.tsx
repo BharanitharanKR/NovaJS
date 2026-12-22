@@ -1,4 +1,4 @@
-import { createMemo, createSignal, Errored, Loading } from "solid-js";
+import { createMemo, createSignal, Errored, Loading } from "nova-js";
 
 interface Item {
   title: string;

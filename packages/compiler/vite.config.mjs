@@ -9,6 +9,6 @@ export default defineConfig({
     globals: true,
     include: ["__tests__/**/*.test.js"],
     exclude: ["**/node_modules/**"],
-    setupFiles: process.env.SOLID_COMPILER_TEST_WASI ? ["./__tests__/force-wasi.js"] : []
+    setupFiles: process.env.NOVA_COMPILER_TEST_WASI ? ["./__tests__/force-wasi.js"] : []
   }
 });

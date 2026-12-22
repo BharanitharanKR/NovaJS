@@ -1,13 +1,13 @@
 import { afterAll, bench } from "vitest";
 import { createEffect, createRoot, createStore, deep, flush, reconcile } from "../../src/index.js";
 
-// Tier-1 store-lane bench. Listened-paths category — the Solid 2.0
+// Tier-1 store-lane bench. Listened-paths category — the Nova 2.0
 // `applyState` walks `Object.keys(nodes)` (keys with subscribers)
 // instead of `Object.keys(next)` (every key in the new value), so
 // `setStore(reconcile(...))` cost should scale with the number of
 // *listened* paths rather than the size of the incoming tree.
 //
-// This is the unique-to-Solid-2.0 store optimization. It is invisible
+// This is the unique-to-Nova-2.0 store optimization. It is invisible
 // in JFB and UIBench because both subscribe to every field per row,
 // so every key is "listened" and the optimization can't show up.
 // The three benches below subject the same deeply-nested tree to the

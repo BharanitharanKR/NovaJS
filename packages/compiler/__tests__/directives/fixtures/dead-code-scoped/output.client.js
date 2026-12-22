@@ -1,4 +1,4 @@
-import { createServerReference as createServerReference_1 } from "@solidjs/web/server-functions";
+import { createServerReference as createServerReference_1 } from "@novajs/web/server-functions";
 import { startTimer } from "./metrics";
 // Pre-existing dead code: written for its side effect, never referenced.
 const t = startTimer();

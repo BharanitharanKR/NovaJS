@@ -1,4 +1,4 @@
-import { createMemo, lazy } from "solid-js";
+import { createMemo, lazy } from "nova-js";
 import type { User } from "./Profile";
 
 const Profile = lazy(() => import("./Profile"));

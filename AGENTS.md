@@ -1,48 +1,51 @@
-# Agent guide — solidjs/solid
+# Agent guide — NovaJS
 
-This file is the one agent instruction file for the repo (Codex, Cursor, Copilot, Gemini CLI and Claude Code all read a root `AGENTS.md`). Package guides with more detail are in `.cursor/rules/`: read `signals.mdc`, `solid-core.mdc`, `web.mdc` or `testing-patterns.mdc` before changing that package or its tests.
+This file is the one agent instruction file for the repo (Codex, Cursor, Copilot, Gemini CLI and Claude Code all read a root `AGENTS.md`). Package guides with more detail are in `.cursor/rules/`: read `signals.mdc`, `nova-core.mdc`, `web.mdc` or `testing-patterns.mdc` before changing that package or its tests.
 
-`main` is Solid 2.0. Solid 1.x lives on the `1.x` branch. The `next` branch no longer exists; older docs that say "on `next`" mean what is now `main`.
+`main` is Nova 2.0, forked from SolidJS 2.0.6 (see `NOTICE.md`). Docs inherited from upstream that say "on `next`" mean what is now `main`; "Solid 1.x" means the upstream 1.x line.
 
 ## Which docs are current
 
 - **Async, pending, optimistic and store semantics:** `packages/signals/docs/RULES-FUNDAMENTALS.md` (`F-<n>`) beats `RULES-DERIVED.md` (`D-<n>`), which beats `SCENARIOS.md` (`S-<n>`). Unresolved disagreements are in `OPEN-QUESTIONS.md`. Before deciding which behavior is right, find the governing rule and cite it. A case that seems to need a new rule goes to the maintainer, not into a quiet amendment.
 - **Cite only F-, D- and S- ids** in new code comments, tests, PRs and reviews. `SPEC-ASYNC-SEMANTICS.md` (A/B/C/V ids) is a frozen archive; its banner maps each A-id to the rule that replaced it. `RULES-INDEX.md` is generated (`node packages/signals/scripts/rules-index.mjs`) and resolves every id still cited.
-- **User-facing behavior and API:** the docs site (https://docs.solidjs.com), `packages/solid/CHEATSHEET.md` and `documentation/solid-2.0/MIGRATION.md`.
-- **Historical, not current behavior:** `documentation/solid-2.0/01`–`12` (the 2.0 RFCs, frozen at the 2.0.0 release), everything under `documentation/archive/` and `packages/signals/docs/archive/`, and `documentation/proposals/` (ideas, none built). Read them only for history or when asked; they name code that has since changed or been removed.
-- `documentation/solid-2.0/08-dev-diagnostics.md` is also the source table for `scripts/generate-diagnostics-json.mjs`; keep its table in step with the diagnostic codes.
+- **User-facing behavior and API:** the docs site (https://docs.solidjs.com), `packages/nova/CHEATSHEET.md` and `documentation/nova-2.0/MIGRATION.md`.
+- **Historical, not current behavior:** `documentation/nova-2.0/01`–`12` (the 2.0 RFCs, frozen at the 2.0.0 release), everything under `documentation/archive/` and `packages/signals/docs/archive/`, and `documentation/proposals/` (ideas, none built). Read them only for history or when asked; they name code that has since changed or been removed.
+- `documentation/nova-2.0/08-dev-diagnostics.md` is also the source table for `scripts/generate-diagnostics-json.mjs`; keep its table in step with the diagnostic codes.
 
 ## Architecture
 
-SolidJS core monorepo — a declarative JavaScript UI library that compiles templates to real DOM nodes with fine-grained reactivity. Version 2.0.
+NovaJS core monorepo — a declarative JavaScript UI library that compiles templates to real DOM nodes with fine-grained reactivity. Version 2.0.
 
 ### Monorepo Structure
 
-PNPM workspaces + Turborepo. Changesets versioning: the core runtime (`solid-js`, `@solidjs/signals`, `@solidjs/web`, `@solidjs/universal`, `@solidjs/diagnostics`) is one fixed group and always shares a version; `@solidjs/compiler` and `@solidjs/babel-plugin` are linked (they share a version when both release); `@solidjs/h`, `@solidjs/html` and `@solidjs/element` version on their own.
+PNPM workspaces + Turborepo. Changesets versioning: the core runtime (`nova-js`, `@novajs/signals`, `@novajs/web`, `@novajs/universal`, `@novajs/diagnostics`) is one fixed group and always shares a version; `@novajs/compiler` and `@novajs/babel-plugin` are linked (they share a version when both release); `@novajs/h`, `@novajs/html` and `@novajs/element` version on their own.
 
-- **`@solidjs/signals`** (`packages/signals/`): The reactive engine — signals, memos, effects, async, stores, optimistic lanes, scheduler. Internal to this repo; everything else builds on it (see `.cursor/rules/signals.mdc`).
-- **`solid-js`** (`packages/solid/`): Core runtime — component model, flow controls, context, hydration. Wraps `@solidjs/signals` with a UI layer.
-- **`@solidjs/web`** (`packages/web/`): Web platform runtime — `render`, `hydrate`, SSR methods, `Portal`, `Dynamic`, and the DOM operation runtime. Also hosts the server-function runtime (`server-functions/`), the frames transport (`frames/`), the seroval streaming codec (`serialization/`), and storage helpers (`storage/`), each behind its own export path.
-- **`@solidjs/h`** (`packages/h/`): Hyperscript/JSX factory — less-optimal JSX alternative.
-- **`@solidjs/element`** (`packages/element/`): Web Components wrapper.
-- **`@solidjs/html`** (`packages/html/`): Build-less tagged template literals.
-- **`@solidjs/universal`** (`packages/universal/`): Universal runtime for custom renderers.
-- **`@solidjs/babel-plugin`** (`packages/babel-plugin/`): Babel plugin for JSX compilation.
-- **`@solidjs/compiler`** (`packages/compiler/`): Native (Oxc) JSX compiler.
+- **`@novajs/signals`** (`packages/signals/`): The reactive engine — signals, memos, effects, async, stores, optimistic lanes, scheduler. Internal to this repo; everything else builds on it (see `.cursor/rules/signals.mdc`).
+- **`nova-js`** (`packages/nova/`): Core runtime — component model, flow controls, context, hydration. Wraps `@novajs/signals` with a UI layer.
+- **`@novajs/web`** (`packages/web/`): Web platform runtime — `render`, `hydrate`, SSR methods, `Portal`, `Dynamic`, and the DOM operation runtime. Also hosts the server-function runtime (`server-functions/`), the frames transport (`frames/`), the seroval streaming codec (`serialization/`), and storage helpers (`storage/`), each behind its own export path.
+- **`@novajs/h`** (`packages/h/`): Hyperscript/JSX factory — less-optimal JSX alternative.
+- **`@novajs/element`** (`packages/element/`): Web Components wrapper.
+- **`@novajs/html`** (`packages/html/`): Build-less tagged template literals.
+- **`@novajs/universal`** (`packages/universal/`): Universal runtime for custom renderers.
+- **`@novajs/babel-plugin`** (`packages/babel-plugin/`): Babel plugin for JSX compilation.
+- **`@novajs/compiler`** (`packages/compiler/`): Native (Oxc) JSX compiler.
+- **`@novajs/vite-plugin`** (`packages/vite-plugin/`): Vite integration — JSX compile through `@novajs/compiler`, HMR, SSR, server functions, the `start` framework layer. Forked from solid-vite-plugin.
+- **`@novajs/router`** (`packages/router/`): Universal router. Forked from solid-router.
+- **`create-novajs`** (`packages/create-novajs/`): Project generator (`npm create novajs`) and its templates.
 - **`test-integration`** (`packages/test-integration/`): Integration tests against external repos.
 
 ### Dependency Chain
 
 ```
-@solidjs/signals  (reactive primitives)
+@novajs/signals  (reactive primitives)
        ↓
-   solid-js       (component model, flow controls, context, hydration)
+   nova-js       (component model, flow controls, context, hydration)
        ↓
-  @solidjs/web    (DOM rendering, SSR, Portal, Dynamic, DOM ops)
-  @solidjs/universal / @solidjs/h / @solidjs/html
+  @novajs/web    (DOM rendering, SSR, Portal, Dynamic, DOM ops)
+  @novajs/universal / @novajs/h / @novajs/html
 ```
 
-`solid-js` re-exports all reactivity primitives from `@solidjs/signals` and adds the component/JSX layer on top. `@solidjs/web` provides the platform-specific runtime, including the DOM operation runtime. Compilers live in `@solidjs/compiler` (native) and `@solidjs/babel-plugin`; their validators and codegen must stay in parity (shared test expectations).
+`nova-js` re-exports all reactivity primitives from `@novajs/signals` and adds the component/JSX layer on top. `@novajs/web` provides the platform-specific runtime, including the DOM operation runtime. Compilers live in `@novajs/compiler` (native) and `@novajs/babel-plugin`; their validators and codegen must stay in parity (shared test expectations).
 
 ### Component Model
 
@@ -56,7 +59,7 @@ Component types enforce children constraints:
 
 ### Reactivity Integration
 
-All reactivity comes from `@solidjs/signals`:
+All reactivity comes from `@novajs/signals`:
 - `createSignal()` → `[getter, setter]`
 - `createMemo()` → derived computation
 - `createEffect(compute, effect)` — separate compute and effect phases
@@ -71,12 +74,13 @@ All support `keyed` mode (identity comparison) vs non-keyed (truthiness). Functi
 
 ### Build-time Constants
 
-`_SOLID_DEV_` is replaced at build time (see rollup configs). Use it for dev-only code to enable tree-shaking in production.
+`_NOVA_DEV_` is replaced at build time (see rollup configs). Use it for dev-only code to enable tree-shaking in production.
 
 ### Commands
 
-- `pnpm install` — install dependencies (pnpm 9.15+ required)
-- `pnpm build` — Turborepo build (all packages)
+- `pnpm install` — install dependencies (pnpm 11+ required)
+- `pnpm build:compiler` — build the native compiler (needs a Rust toolchain); the Vite plugin, the web/element test suites and the examples load it
+- `pnpm build` — Turborepo build (all JS packages and examples)
 - `pnpm types` — generate TypeScript declarations
 - `pnpm test` — run all tests + type tests
 - `pnpm coverage` — coverage reports
@@ -155,14 +159,14 @@ Since `pnpm changeset` is interactive and cannot be used from the agent, create 
 ```markdown
 // .changeset/<descriptive-name>.md
 ---
-"@solidjs/signals": patch
+"@novajs/signals": patch
 ---
 
 Short summary of the change
 ```
 
 - **Changesets follow semver:** `patch` for fixes, `minor` for features, `major` for breaking changes. (During the 2.0 prereleases every changeset was `patch`; that ended with 2.0.0.)
-- List the package(s) that actually changed, by directory. Source under `packages/solid/src/` → `solid-js`; `packages/signals/src/` → `@solidjs/signals`; `packages/web/src/` → `@solidjs/web`; etc. If a single change touches multiple package sources, list each one. (The core runtime packages are one `fixed` group, so a changeset for any of them bumps all five; the compilers are linked; h, html and element bump only when a changeset names them. See `.changeset/config.json`.)
+- List the package(s) that actually changed, by directory. Source under `packages/nova/src/` → `nova-js`; `packages/signals/src/` → `@novajs/signals`; `packages/web/src/` → `@novajs/web`; etc. If a single change touches multiple package sources, list each one. (The core runtime packages are one `fixed` group, so a changeset for any of them bumps all five; the compilers are linked; h, html and element bump only when a changeset names them. See `.changeset/config.json`.)
 - If a commit only touches examples, tests, or tooling config (not source under `packages/`), no changeset is needed.
 - The changeset file name should be descriptive (e.g., `fix-ssr-async-error-handling.md`), not random words.
 
@@ -171,31 +175,3 @@ Short summary of the change
 - Be direct about what you don't know or don't understand.
 - Never let the user discover a mistake you could have caught — if something seems off, raise it proactively.
 - When debugging, reproduce the issue in a test before attempting fixes. Don't spin in circles with speculative changes.
-
-## Agent Voice on GitHub
-
-All conversational RESPONSES an agent posts to GitHub on the maintainer's behalf — comments on existing issues and PRs, review bodies, discussion replies, close/reopen comments — MUST be wrapped in markdown blockquotes (`> ` prefixing every line, including blank lines within the quoted body). This is the maintainer's established convention (used on Discord as well) so readers can tell agent-authored responses from his own, and so responsibility for agent actions (closes, merges, verdicts) is auditable.
-
-Bodies of NEW issues and PRs the agent opens are exempt — authorship is already clearly credited there. This policy is about responses in conversation.
-
-Every blockquoted response MUST end with an attribution line as the last line of the quote, after a blank quoted line:
-
-```markdown
-❌ BAD
-Confirmed and fixed in fc7e626f — thanks for the reproduction.
-
-✅ GOOD
-> Confirmed and fixed in fc7e626f — thanks for the reproduction.
->
-> Root cause: derived stores fold drafts on the clone path...
->
-> — *Claude via Cursor*
-```
-
-Rules of thumb:
-
-- Code blocks inside the comment stay inside the blockquote (prefix the fences too: `> ```ts`).
-- The attribution names the actual agent — model and/or product, e.g. `— *Claude via Cursor*` — the same way agents credit themselves on commits and PRs. Keep the `— *<agent>*` shape consistent so readers learn to recognize it.
-- Applies to `gh issue comment`, `gh pr comment`, `gh pr review --body`, close/merge `--comment` bodies, and API-posted comment bodies.
-- Does NOT apply to commit messages, changesets, PR/issue titles, labels, or code — only conversational bodies.
-- If quoting someone else inside an agent comment, use a nested quote (`> >`).
