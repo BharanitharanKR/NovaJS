@@ -1,0 +1,27 @@
+{
+  "valid": true,
+  "functions": [
+    {
+      "id": "getUser-d0bb28bc",
+      "name": "getUser",
+      "exports": [
+        "getUser",
+        "default"
+      ]
+    },
+    {
+      "id": "deleteUser-d0bb28bc",
+      "name": "deleteUser",
+      "exports": [
+        "deleteUser"
+      ]
+    },
+    {
+      "id": "impl-d0bb28bc",
+      "name": "impl",
+      "exports": [
+        "runQuery"
+      ]
+    }
+  ]
+}

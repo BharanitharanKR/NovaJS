@@ -1,0 +1,15 @@
+{
+  "valid": true,
+  "functions": [
+    {
+      "id": "handlers.save.saveRecord-32e00052",
+      "name": "handlers.save.saveRecord",
+      "exports": []
+    },
+    {
+      "id": "handlers.drop-32e00052",
+      "name": "handlers.drop",
+      "exports": []
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "valid": true,
+  "functions": [
+    {
+      "id": "ping-964a320c",
+      "name": "ping",
+      "exports": [
+        "ping"
+      ]
+    }
+  ]
+}

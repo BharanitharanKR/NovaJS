@@ -1,0 +1,19 @@
+{
+  "valid": true,
+  "functions": [
+    {
+      "id": "findUser-1db3b5f2",
+      "name": "findUser",
+      "exports": [
+        "findUser"
+      ]
+    },
+    {
+      "id": "touch-1db3b5f2",
+      "name": "touch",
+      "exports": [
+        "touch"
+      ]
+    }
+  ]
+}

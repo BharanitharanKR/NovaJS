@@ -1,0 +1,10 @@
+{
+  "valid": true,
+  "functions": [
+    {
+      "id": "sendMessage-2f561cbf",
+      "name": "sendMessage",
+      "exports": []
+    }
+  ]
+}

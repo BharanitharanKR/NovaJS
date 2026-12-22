@@ -1,0 +1,25 @@
+{
+  "name": "todos-server-example",
+  "description": "TodoMVC as a Solid Server Component — the list is server markup whose every control is a form that works without JavaScript; with it, a submission's aria-busy mark shows the intent through CSS and typed errors come back through useSubmissions",
+  "version": "0.0.1-rc.11",
+  "private": true,
+  "author": "Ryan Carniato",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "start": "node server.js",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@solidjs/router": "2.0.0-next.42",
+    "@solidjs/web": "workspace:*",
+    "solid-js": "workspace:*",
+    "unstorage": "^1.17.5"
+  },
+  "devDependencies": {
+    "@solidjs/vite-plugin": "3.0.0-next.50",
+    "vite": "^8.0.0"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "valid": true,
+  "functions": [
+    {
+      "id": "makePublishSaver.submit-f3b916ee",
+      "name": "makePublishSaver.submit",
+      "exports": []
+    },
+    {
+      "id": "makeDraftSaver.submit-f3b916ee",
+      "name": "makeDraftSaver.submit",
+      "exports": []
+    }
+  ]
+}

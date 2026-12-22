@@ -1,0 +1,18 @@
+{
+  "name": "@solidjs/size-scenarios",
+  "private": true,
+  "description": "Tree-shaken import-cost tracking for #2883, bundled with Rolldown (what Vite ships). Deliberately OUTSIDE the pnpm workspace with its own npm lockfile: adding these dev tools to the workspace graph re-keys pnpm peer instances (vitest/@codspeed/vitest-plugin), which relocates the benchmark harness and produces phantom CodSpeed regressions. Rolldown is pinned exactly: its minifier decides the numbers, so an upgrade is a re-base, recorded like any other cap change.",
+  "scripts": {
+    "size": "node size.mjs",
+    "attribute": "node attribute.mjs",
+    "check-floor-caps": "node check-floor-caps.mjs",
+    "gate": "node gate.mjs",
+    "ratchet": "node ratchet.mjs",
+    "test": "node --test gate.test.mjs",
+    "build": "cd ../.. && pnpm install --frozen-lockfile && pnpm build"
+  },
+  "devDependencies": {
+    "@solidjs/router": "2.0.0-next.37",
+    "rolldown": "1.2.11"
+  }
+}

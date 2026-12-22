@@ -1,0 +1,10 @@
+{
+  "extends": "../../tsconfig.test.json",
+  "compilerOptions": {
+    "baseUrl": "",
+    "paths": {
+      "solid-js": ["./src"]
+    }
+  },
+  "include": ["./test"]
+}

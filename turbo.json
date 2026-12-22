@@ -1,0 +1,130 @@
+{
+  "$schema": "https://turborepo.org/schema.json",
+  "globalEnv": ["JSX_COMPILER"],
+  "tasks": {
+    "build": {
+      "dependsOn": ["^build", "^types"],
+      "outputLogs": "new-only"
+    },
+    "@solidjs/signals#build": {
+      // The pinned mangled-prop map is written back by the build when a field
+      // is added or removed (scripts/mangle-props.mjs).
+      "outputs": ["dist/**", "scripts/mangle-props.json"]
+    },
+    "@solidjs/signals#types": {
+      "outputs": ["dist/types/**"]
+    },
+    "@solidjs/diagnostics#build": {
+      // Runtime imports are `@solidjs/signals` only; the record tables are
+      // typed off `solid-js`'s and `@solidjs/web`'s catalogue augmentations,
+      // so their generated declarations must exist first.
+      "dependsOn": [
+        "@solidjs/signals#build",
+        "@solidjs/signals#types",
+        "solid-js#types",
+        "@solidjs/web#types"
+      ],
+      "outputs": ["dist/**"]
+    },
+    "solid-js#build": {
+      "dependsOn": ["@solidjs/signals#build", "@solidjs/signals#types"],
+      "outputs": ["dist/**", "**/dist/**", "skills/solid-2.0-cheatsheet/**"]
+    },
+    "solid-js#types": {
+      "dependsOn": ["@solidjs/signals#types"],
+      "outputs": ["types/**", "**/types/**"]
+    },
+    "@solidjs/web#link": {
+      "dependsOn": ["solid-js#build"],
+      "outputs": []
+    },
+    "@solidjs/web#build": {
+      "dependsOn": ["solid-js#types", "@solidjs/web#link", "@solidjs/web#types"],
+      "outputs": ["dist/**", "**/dist/**"]
+    },
+    "@solidjs/h#link": {
+      "dependsOn": ["@solidjs/web#build"],
+      "outputs": []
+    },
+    "@solidjs/h#build": {
+      "dependsOn": ["@solidjs/web#types", "@solidjs/h#link"],
+      "outputs": ["dist/**", "**/dist/**"]
+    },
+    "@solidjs/element#build": {
+      "dependsOn": ["solid-js#types", "@solidjs/web#types"]
+    },
+    "types": {
+      "dependsOn": ["^types"],
+      "outputs": ["types/**", "**/types/**"]
+    },
+    "@solidjs/web#types": {
+      "dependsOn": ["^types"],
+      "outputs": ["types/**", "**/types/**", "jsx/jsx.d.ts", "jsx/jsx-properties.d.ts"]
+    },
+    "coverage": {
+      "outputs": ["coverage/**"]
+    },
+    "typecheck": {
+      "dependsOn": ["^types"],
+      "outputs": []
+    },
+    "test": {
+      "outputs": []
+    },
+    "@solidjs/signals#test": {
+      "dependsOn": ["@solidjs/signals#build"],
+      "outputs": []
+    },
+    "solid-js#test": {
+      // `solid-js#types`: internal-surface.spec.ts reads the GENERATED
+      // declarations — what `stripInternal` did or did not keep is the thing
+      // under test (see src/internal.ts).
+      "dependsOn": ["@solidjs/signals#build", "solid-js#build", "solid-js#types"],
+      "outputs": []
+    },
+    "@solidjs/web#test": {
+      "dependsOn": ["solid-js#build", "@solidjs/web#build"],
+      "outputs": []
+    },
+    "@solidjs/h#test": {
+      "dependsOn": ["@solidjs/web#build", "@solidjs/h#build"],
+      "outputs": []
+    },
+    "@solidjs/html#test": {
+      "dependsOn": ["@solidjs/web#build", "@solidjs/html#build"],
+      "outputs": []
+    },
+    "@solidjs/universal#test": {
+      "dependsOn": ["solid-js#build", "@solidjs/universal#build"],
+      "outputs": []
+    },
+    "@solidjs/babel-plugin#build": {
+      "outputs": ["index.js"]
+    },
+    "@solidjs/babel-plugin#test": {
+      "dependsOn": ["@solidjs/babel-plugin#build"],
+      "outputs": []
+    },
+    "@solidjs/compiler#test": {
+      "cache": false
+    },
+    "test-integration#test": {
+      "dependsOn": [
+        "@solidjs/signals#build",
+        "solid-js#build",
+        "@solidjs/web#build",
+        "@solidjs/h#build",
+        "@solidjs/html#build",
+        "@solidjs/universal#build"
+      ]
+    },
+    "solid-js#test-types": {
+      "outputs": [],
+      "dependsOn": ["types"]
+    },
+    "@solidjs/web#test-types": {
+      "outputs": [],
+      "dependsOn": ["types"]
+    }
+  }
+}
