@@ -1297,8 +1297,8 @@ class ServerSpans {
     const end = nav.responseStart;
     const rich = this.emit.rich;
     for (const metric of nav.serverTiming) {
-      if (!NOVA_METRIC.test(metric.name)) continue;
-      const kind = metric.name.slice(6);
+      const kind = NOVA_METRIC.exec(metric.name)?.[1];
+      if (kind === undefined) continue;
       // The boundary's `desc` is its owner path — ASCII ` > ` on the wire —
       // shown the way the Async track's `fallback` spans label the same
       // boundary on the client: from its nearest component, the full path
