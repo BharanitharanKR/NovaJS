@@ -4,7 +4,7 @@ import nova from "@novajs/vite-plugin";
 
 // The same setup as ../notes: `serverFunctions.components` streams a
 // server component's markup over the server-function endpoint, and
-// `serverFunctions.configure` registers the router's single-flight collector
+// `serverFunctions.serverSetup` registers the router's single-flight collector
 // in the handler graph, so a mutation's response carries the list's fresh
 // markup.
 export default defineConfig({
@@ -19,7 +19,7 @@ export default defineConfig({
       // it in behind a fallback that only a script can swap out.
       start: { renderMode: "async" },
       ssr: true,
-      serverFunctions: { components: true, configure: "src/server-config.ts" }
+      serverFunctions: { components: true, serverSetup: "src/server-config.ts" }
     })
   ]
 });

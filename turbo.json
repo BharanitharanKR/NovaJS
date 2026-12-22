@@ -112,6 +112,20 @@
     "@novajs/babel-plugin#build": {
       "outputs": ["index.js"]
     },
+    // These suites load the packages' built output, so they must not run
+    // while a dependency's build is rewriting its dist/.
+    "@novajs/vite-plugin#test": {
+      "dependsOn": ["@novajs/vite-plugin#build", "nova-js#build", "@novajs/web#build"],
+      "outputs": []
+    },
+    "@novajs/router#test": {
+      "dependsOn": ["@novajs/vite-plugin#build", "nova-js#build", "@novajs/web#build"],
+      "outputs": []
+    },
+    "chat-client-example#test": {
+      "dependsOn": ["@novajs/vite-plugin#build", "nova-js#build", "@novajs/web#build", "@novajs/diagnostics#build"],
+      "outputs": []
+    },
     "@novajs/babel-plugin#test": {
       "dependsOn": ["@novajs/babel-plugin#build"],
       "outputs": []

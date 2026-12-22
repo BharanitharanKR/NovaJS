@@ -10,7 +10,7 @@ import basicSsl from "@vitejs/plugin-basic-ssl";
 const https = process.env.HTTPS !== "0";
 
 // `serverFunctions.components` lets a `"use server"` function answer with a
-// component; `configure` names the module that registers the router's flight
+// component; `serverSetup` names the module that registers the router's flight
 // collector (src/server-config.ts).
 export default defineConfig({
   resolve: {
@@ -22,7 +22,7 @@ export default defineConfig({
     nova({
       start: {},
       ssr: true,
-      serverFunctions: { components: true, configure: "src/server-config.ts" }
+      serverFunctions: { components: true, serverSetup: "src/server-config.ts" }
     })
   ]
 });

@@ -20,7 +20,7 @@ export default defineConfig({
     nova({
       start: {},
       ssr: true,
-      serverFunctions: { configure: "src/server-config.ts" }
+      serverFunctions: { serverSetup: "src/server-config.ts" }
     })
   ]
 });
