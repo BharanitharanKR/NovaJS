@@ -38,7 +38,7 @@ describe("repair-guide footer (server entry)", () => {
         "https://docs.solidjs.com/reference/solid-js/diagnostics/reveal-in-render-to-string\n" +
         "[REVEAL_IN_RENDER_TO_STRING] agent repair guide: " +
         "node_modules/nova-js/skills/reactivity-diagnostics/SKILL.md#reveal_in_render_to_string — " +
-        "https://github.com/solidjs/solid/blob/next/packages/solid/skills/reactivity-diagnostics/SKILL.md#reveal_in_render_to_string"
+        "https://github.com/BharanitharanKR/NovaJS/blob/main/packages/nova/skills/reactivity-diagnostics/SKILL.md#reveal_in_render_to_string"
     );
     // Not a perf/graph/responsiveness code: no attribution pointer.
     expect(first).not.toContain("deeper evidence");

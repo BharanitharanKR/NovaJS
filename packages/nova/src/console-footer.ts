@@ -28,7 +28,7 @@
 // else has a footer to register.
 import { DEV, setConsoleFooter } from "@novajs/signals";
 
-const SKILLS_URL = "https://github.com/solidjs/solid/blob/next/packages";
+const SKILLS_URL = "https://github.com/BharanitharanKR/NovaJS/blob/main/packages";
 const SKILL_PATH = "nova-js/skills/reactivity-diagnostics/SKILL.md";
 
 /** Dev-only; the callers gate on their build's dev literal, where `DEV` is defined. */
