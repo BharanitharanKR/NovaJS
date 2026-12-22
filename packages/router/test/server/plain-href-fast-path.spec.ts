@@ -12,22 +12,27 @@ function rand(seed: number) {
   return () => (s = (s * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff;
 }
 
+// `expect` costs more than the code under test; call it only on a mismatch
+const agree = (actual: string, expected: string, input: string) => {
+  if (actual !== expected) expect(actual, input).toBe(expected);
+};
+
 describe("plain path fast path", () => {
-  test("agrees with URL for random paths and hrefs", () => {
+  test("agrees with URL for random paths and hrefs", { timeout: 30_000 }, () => {
     const r = rand(1);
     let hits = 0;
     for (let i = 0; i < 50000; i++) {
       const len = Math.floor(r() * 12);
       let s = r() < 0.8 ? "/" : "";
       for (let j = 0; j < len; j++) s += alphabet[Math.floor(r() * alphabet.length)];
-      expect(comparablePath(s), s).toBe(viaUrl(s));
+      agree(comparablePath(s), viaUrl(s), s);
       const plain = plainHref(s);
       if (!plain) continue;
       hits++;
       const url = new URL(s, "http://sr/page/here?x=1");
-      expect(plain.pathname, s).toBe(url.pathname);
-      expect(plain.search, s).toBe(url.search);
-      expect(plain.comparable, s).toBe(viaUrl(url.pathname));
+      agree(plain.pathname, url.pathname, s);
+      agree(plain.search, url.search, s);
+      agree(plain.comparable, viaUrl(url.pathname), s);
     }
     expect(hits).toBeGreaterThan(1000);
   });

@@ -1096,7 +1096,11 @@ describe("link state parity: claimed anchors and useLinkState", () => {
           current: state.current()
         }).toEqual(expected("useLinkState"));
         if (link.end) continue;
-        const a = div.querySelector(`[data-key="${key(link)}"]`)!;
+        // matched by value: jsdom's selector engine (nwsapi 2.2.23)
+        // percent-decodes attribute selectors, so `/a%2Fb` would find `/a/b`
+        const a = [...div.querySelectorAll("a[data-key]")].find(
+          el => el.getAttribute("data-key") === key(link)
+        )!;
         expect({
           via: `anchor ${key(link)} on ${scenario.location}`,
           active: a.hasAttribute("data-active"),

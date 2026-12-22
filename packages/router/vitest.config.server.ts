@@ -21,6 +21,9 @@ export default defineConfig({
   test: {
     environment: "node",
     globals: true,
-    include: ["test/server/**/*.spec.{ts,tsx}"]
+    include: ["test/server/**/*.spec.{ts,tsx}"],
+    // Workspace runtime builds resolve outside node_modules, so Vitest would
+    // inline them and `vi.resetModules()` would fork their module state.
+    server: { deps: { external: [/\/packages\/(nova|web|signals)\/dist\//] } }
   }
 });
