@@ -10,6 +10,7 @@
 // never imported, so no server code joins the client bundle.
 
 import { isTsrxCssModule } from '../tsrx.js';
+import { STYLE_CRAWL_RESOLVE, markStyleCrawlModule } from '../boundary-modules.js';
 
 const cssFileRegExp = /\.(css|less|sass|scss|styl|stylus|pcss|postcss|sss)$/;
 // The importer controls a queried stylesheet; it is not an ambient style.
@@ -54,6 +55,11 @@ export async function serverModuleStyles(ctx: any, id: string, code: string): Pr
       return;
     }
     let info;
+    // Loading resolves the module's imports in the client environment; the
+    // boundary guard checks a `server-only` marker found there against the
+    // written bundle rather than failing the build for code the client
+    // compile already cut (see boundary-modules.ts).
+    markStyleCrawlModule(ctx.environment, resolved);
     try {
       info = await ctx.load({ id: resolved });
     } catch {
@@ -63,7 +69,9 @@ export async function serverModuleStyles(ctx: any, id: string, code: string): Pr
     for (const next of info?.importedIds ?? []) await visit(next);
   };
   for (const source of importSources(ctx, code)) {
-    const resolved = await ctx.resolve(source, id).catch(() => null);
+    const resolved = await ctx
+      .resolve(source, id, { custom: { [STYLE_CRAWL_RESOLVE]: true } })
+      .catch(() => null);
     if (resolved && !resolved.external) await visit(resolved.id);
   }
   let out = '';
