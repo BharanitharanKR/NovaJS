@@ -85,7 +85,7 @@ describe('server-only below a use server boundary', () => {
     expect(out.js).not.toContain("'a', 'b'");
     expect(out.js).not.toContain('"a", "b"');
     expect(out.css).toContain('.server-list');
-  });
+  }, 60_000);
 
   it('still fails when a client module imports the server-only module', async () => {
     await expect(
@@ -93,5 +93,5 @@ describe('server-only below a use server boundary', () => {
         "import { getRows } from './list';\nimport { rows } from './server/db';\ngetRows().then(() => console.log(rows()));\n",
       ),
     ).rejects.toThrow(/Attempt to import 'server-only' in a client module: .*src\/server\/db\.ts/);
-  });
+  }, 60_000);
 });

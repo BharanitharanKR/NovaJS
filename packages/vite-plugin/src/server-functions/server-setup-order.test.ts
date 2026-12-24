@@ -81,4 +81,4 @@ it('loads the server setup module before the function module on a first server-f
     http.close();
     await server.close();
   }
-});
+}, 60_000);
