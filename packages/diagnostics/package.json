@@ -65,9 +65,9 @@
     }
   },
   "devDependencies": {
-    "@nova_js/web": "^2.0.6",
+    "@nova_js/web": "workspace:*",
     "@types/node": "^25.0.8",
-    "nova-js": "^2.0.6",
+    "nova-js": "workspace:*",
     "rimraf": "^5.0.1",
     "typescript": "^6.0.3",
     "vite": "^7.3.7",

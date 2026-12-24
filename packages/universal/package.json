@@ -54,7 +54,7 @@
     "nova-js": "^2.0.6"
   },
   "devDependencies": {
-    "nova-js": "^2.0.6"
+    "nova-js": "workspace:*"
   },
   "contributors": [
     "Ryan Carniato",

@@ -34,8 +34,8 @@
     "@nova_js/web": "^2.0.6"
   },
   "devDependencies": {
-    "nova-js": "^2.0.6",
-    "@nova_js/web": "^2.0.6"
+    "nova-js": "workspace:*",
+    "@nova_js/web": "workspace:*"
   },
   "contributors": [
     "Ryan Carniato",

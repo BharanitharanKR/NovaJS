@@ -384,9 +384,9 @@
   },
   "devDependencies": {
     "@codspeed/vitest-plugin": "^5.4.0",
-    "@nova_js/signals": "^2.0.6",
+    "@nova_js/signals": "workspace:*",
     "fast-check": "3.23.2",
-    "nova-js": "^2.0.6",
+    "nova-js": "workspace:*",
     "vitest": "^4.1.6"
   },
   "keywords": [
