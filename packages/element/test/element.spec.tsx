@@ -1,11 +1,11 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  */
 import { afterEach, describe, expect, test, vi } from "vitest";
 import { createContext, createSignal, flush, getOwner, onCleanup, useContext } from "nova-js";
 import { customElement } from "../src/index.js";
-import { render } from "@novajs/web";
+import { render } from "@nova_js/web";
 
 const nextTag = (name: string) => `${name}-${crypto.randomUUID()}`;
 

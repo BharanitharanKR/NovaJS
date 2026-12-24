@@ -1,4 +1,4 @@
-import { claimElement, setAttribute } from "@novajs/web";
+import { claimElement, setAttribute } from "@nova_js/web";
 import { createRoot, createSignal } from "nova-js";
 import { vi } from "vitest";
 import { setRouterFormHandler, setupNativeEvents } from "../../src/data/events.js";

@@ -8,13 +8,13 @@ alwaysApply: false
 
 ## Package Role
 
-Wraps `@novajs/signals` with a UI component layer. Re-exports reactivity primitives and adds: components, context, flow controls, hydration, and JSX types.
+Wraps `@nova_js/signals` with a UI component layer. Re-exports reactivity primitives and adds: components, context, flow controls, hydration, and JSX types.
 
 ## Dual Runtime
 
 Two parallel runtimes selected by conditional exports — keep them in sync when touching either:
 
-- **`src/client/`** — browser runtime. `src/index.ts` re-exports signals primitives from `@novajs/signals`, component utilities (`export *` from `client/component.js` and `client/flow.js`), context/children from `client/core.js`, hydration facades from `client/hydration.js`, plus no-op SSR stubs (`ssrHandleError`, `ssrScope`, `runInServerComponentScope`) and the dev-only `DEV` object.
+- **`src/client/`** — browser runtime. `src/index.ts` re-exports signals primitives from `@nova_js/signals`, component utilities (`export *` from `client/component.js` and `client/flow.js`), context/children from `client/core.js`, hydration facades from `client/hydration.js`, plus no-op SSR stubs (`ssrHandleError`, `ssrScope`, `runInServerComponentScope`) and the dev-only `DEV` object.
 - **`src/server/`** — full server mirror (`component.ts`, `core.ts`, `flow.ts`, `hydration.ts`, `signals.ts`, `shared.ts`): mock signals facades and server implementations of the same surface. NOT empty — server-side store/signal typing changes must be applied here too (e.g. `server/signals.ts` carries the store facade types).
 
 ## Component Creation
@@ -27,7 +27,7 @@ Two parallel runtimes selected by conditional exports — keep them in sync when
 
 ## Context System
 
-`createContext(defaultValue)` creates a context with a Symbol ID. Storage uses `setContext`/`getContext` from `@novajs/signals` (owner-based, not global). `children(fn)` resolves via `createMemo` + `flatten()`, returns accessor with `.toArray()`.
+`createContext(defaultValue)` creates a context with a Symbol ID. Storage uses `setContext`/`getContext` from `@nova_js/signals` (owner-based, not global). `children(fn)` resolves via `createMemo` + `flatten()`, returns accessor with `.toArray()`.
 
 ## Flow Controls (`client/flow.ts`)
 

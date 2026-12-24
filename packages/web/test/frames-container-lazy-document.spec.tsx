@@ -1,11 +1,11 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  */
 // The traces tier — document face. A t=0 record (`_$HY.r["sc:slot:<fid>:
 // <occ>"]`) carries the container as a `{ $tr, $ta }` marker literal that the
 // host revives at arg-read — but the frames client no longer installs the
-// materializer at module load (it is the `trace` tier, `@novajs/web/frames/
+// materializer at module load (it is the `trace` tier, `@nova_js/web/frames/
 // trace`), so the first such record finds the tier absent. The adopt-time
 // sync's held-set predicate (`needsTrace`: a marker in the record's args
 // while the tier is not resident) starts the load — the PRODUCTION loader,

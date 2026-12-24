@@ -300,7 +300,7 @@ fn projects_dynamic_tags_and_scoped_styles() {
         "{}",
         output.code
     );
-    assert!(output.code.contains("from \"@novajs/web\""));
+    assert!(output.code.contains("from \"@nova_js/web\""));
     assert!(!output.code.contains("<style>"));
     let hash = output.css_hash.as_deref().expect("scope hash");
     assert!(output.code.contains(hash));

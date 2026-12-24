@@ -170,11 +170,11 @@ describe("transformSourceNames", () => {
   });
 
   describe("the import binding", () => {
-    it("follows an alias and a namespace import, from nova-js or @novajs/signals", () => {
+    it("follows an alias and a namespace import, from nova-js or @nova_js/signals", () => {
       const out = transformSourceNames(
         [
           'import { createSignal as sig } from "nova-js";',
-          'import * as S from "@novajs/signals";',
+          'import * as S from "@nova_js/signals";',
           "const [a] = sig(0);",
           "const [b] = S.createMemo(() => 1);",
           "const [c] = S.notAPrimitive(0);"

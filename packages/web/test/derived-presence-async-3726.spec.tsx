@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  */
 // #3726 — the report's two playgrounds, verbatim in shape. The signals-side

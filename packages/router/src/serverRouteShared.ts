@@ -5,7 +5,7 @@
 // that builds the branded component) lives in serverRouteComponent.ts and only
 // enters a bundle when an app calls `serverRouteComponent()`.
 import type { Accessor } from "nova-js";
-import type { JSX } from "@novajs/web";
+import type { JSX } from "@nova_js/web";
 import type {
   Params,
   RouteDefinition,

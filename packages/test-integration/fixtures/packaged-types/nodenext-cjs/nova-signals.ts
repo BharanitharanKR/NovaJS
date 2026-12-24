@@ -1,1 +1,1 @@
-import {} from "@novajs/signals";
+import {} from "@nova_js/signals";

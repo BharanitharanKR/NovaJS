@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  *
  * #3666 follow-up: the document face of a NON-LIVE server component —
  * `dynamic(() => note("a"))` where `note` is a plain (non-live) server
@@ -16,7 +16,7 @@
  * artifacts) and test/hydration/frame-nonlive-document-3666.spec.tsx.
  */
 import { createSignal, Loading } from "nova-js";
-import { dynamic } from "@novajs/web";
+import { dynamic } from "@nova_js/web";
 
 export const VARIANTS = ["inline", "streamed"] as const;
 export type Variant = (typeof VARIANTS)[number];

@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  */
 // Lifecycle matrix — mount kind: PLACEHOLDER MOUNT. A `self._$SC.r(id)`

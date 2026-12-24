@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  */
 // #4631: an async memo list filtered by a `createOptimistic` set of closed

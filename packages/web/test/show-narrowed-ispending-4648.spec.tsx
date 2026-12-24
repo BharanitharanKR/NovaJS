@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  */
 /**
@@ -9,7 +9,7 @@
  * is on screen, so the accessor is not stale there, and the reads after it
  * link so the verdict flips while `q`'s update is held (D-23, F-9).
  */
-import { render } from "@novajs/web";
+import { render } from "@nova_js/web";
 import { createMemo, createSignal, flush, isPending, Loading, Match, Show, Switch } from "nova-js";
 import { expect, it } from "vitest";
 

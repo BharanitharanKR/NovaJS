@@ -6,7 +6,7 @@
 // source is a gate the test settles by hand, so the claim "the shell waited
 // for X" is "no shell before X was settled, shell after", with no clock in
 // it.
-import { renderToStream } from "@novajs/web";
+import { renderToStream } from "@nova_js/web";
 
 export interface Gate<T> {
   promise: Promise<T>;

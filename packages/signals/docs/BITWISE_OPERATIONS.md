@@ -1,7 +1,7 @@
 # Bitwise Operations in the Reactive System
 
 ## Overview
-`@novajs/signals` uses bitmasks in a few different places:
+`@nova_js/signals` uses bitmasks in a few different places:
 
 - reactive node dirtiness and lifecycle flags
 - async/error status flags

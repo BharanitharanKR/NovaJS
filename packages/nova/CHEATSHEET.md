@@ -1,6 +1,6 @@
 # Nova 2.0 — Cheatsheet
 
-One-page reference for Nova 2.0. Every API exists in `nova-js` unless noted. DOM APIs are in `@novajs/web`.
+One-page reference for Nova 2.0. Every API exists in `nova-js` unless noted. DOM APIs are in `@nova_js/web`.
 
 > **AI codegen warning.** Nova is **not React**, and 2.0 is **not 1.x**. Both priors are dominant bug sources here — distrust pattern-matching from either. The bottom of this file lists 2.0-specific corrections; read them before generating code.
 
@@ -48,14 +48,14 @@ import {
   createUniqueId
 } from "nova-js";
 
-import { render, hydrate, Portal, dynamic, Dynamic } from "@novajs/web";
+import { render, hydrate, Portal, dynamic, Dynamic } from "@nova_js/web";
 ```
 
-Web projects should configure TypeScript with `"jsxImportSource": "@novajs/web"`.
+Web projects should configure TypeScript with `"jsxImportSource": "@nova_js/web"`.
 `nova-js` no longer provides `nova-js/jsx-runtime`; renderer packages own JSX types.
 
 Old subpaths are gone:
-`nova-js/web` → `@novajs/web`. `nova-js/store` → `nova-js`. `nova-js/h` → `@novajs/h`. `nova-js/html` → `@novajs/html`. `nova-js/universal` → `@novajs/universal`.
+`nova-js/web` → `@nova_js/web`. `nova-js/store` → `nova-js`. `nova-js/h` → `@nova_js/h`. `nova-js/html` → `@nova_js/html`. `nova-js/universal` → `@nova_js/universal`.
 
 ---
 
@@ -366,14 +366,14 @@ Optimistic writes revert when the transition completes. Division of labor: optim
 
 // Dynamic component — factory form (canonical). Stable Component identity;
 // composes with lazy(), routing, polymorphic patterns.
-import { dynamic } from "@novajs/web";
+import { dynamic } from "@nova_js/web";
 
 const Active = dynamic(() => isEditing() ? Editor : Viewer);
 return <Active value={value()} />;
 
 // JSX-wrapper convenience form. Use when the source is inline and you don't
 // need to capture the component identity.
-import { Dynamic } from "@novajs/web";
+import { Dynamic } from "@nova_js/web";
 <Dynamic component={isEditing() ? Editor : Viewer} value={value()} />
 ```
 
@@ -465,7 +465,7 @@ type Flow = FlowComponent<P, C>; // requires children of type C
 ## DOM rendering
 
 ```ts
-import { render, hydrate, Portal } from "@novajs/web";
+import { render, hydrate, Portal } from "@nova_js/web";
 
 const dispose = render(() => <App />, document.getElementById("root")!);
 hydrate(() => <App />, document.getElementById("root")!);
@@ -583,7 +583,7 @@ return <li class={cls} />;
 ## SSR (server entry)
 
 ```ts
-import { renderToString, renderToStream, isServer, isDev } from "@novajs/web";
+import { renderToString, renderToStream, isServer, isDev } from "@nova_js/web";
 ```
 
 Hydration adopts each async read the server answered (value or error) and never asks again; a hydrated `<Errored>` keeps the server's fallback until an input changes or `reset()`. Adopted computes still run once to track reads, with the global `Promise` and `fetch` faked (never settle): don't cache promises or `import()`s created in a compute.
@@ -594,7 +594,7 @@ Hydration adopts each async read the server answered (value or error) and never 
 
 ## Server functions
 
-Place `"use server"` at the start of a function body in an app configured for Nova server functions. Import the declaration helpers from `@novajs/web/server-functions`.
+Place `"use server"` at the start of a function body in an app configured for Nova server functions. Import the declaration helpers from `@nova_js/web/server-functions`.
 
 - `GET(fn)` allows HTTP GET for a safe read.
 - `live(fn)` declares a read that yields successive values of the same query and reconnects after a dropped connection.
@@ -704,10 +704,10 @@ If your training data is 1.x, these are the corrections. **Read this before gene
 
 ### Imports moved
 
-- `nova-js/web` → `@novajs/web`
+- `nova-js/web` → `@nova_js/web`
 - `nova-js/store` → `nova-js` (store APIs moved into core)
-- `nova-js/h` / `nova-js/html` / `nova-js/universal` → `@novajs/h` / `@novajs/html` / `@novajs/universal`
-- `jsxImportSource: "nova-js"` → `"@novajs/web"` for web JSX (`@novajs/h` for hyperscript JSX)
+- `nova-js/h` / `nova-js/html` / `nova-js/universal` → `@nova_js/h` / `@nova_js/html` / `@nova_js/universal`
+- `jsxImportSource: "nova-js"` → `"@nova_js/web"` for web JSX (`@nova_js/h` for hyperscript JSX)
 
 ### Renames
 

@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  *
  * #4316 follow-up: a `<Loading>` fragment failing while parked in an
  * enclosing fragment still pending, with a nested `<Loading>` that settled

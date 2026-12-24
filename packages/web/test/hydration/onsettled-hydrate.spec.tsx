@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  *
  * Repro: `onSettled` in a component body must fire after hydration's first
@@ -9,7 +9,7 @@
  */
 import { describe, expect, test, beforeEach, afterEach } from "vitest";
 import { flush, onSettled, createSignal, createMemo, Loading } from "nova-js";
-import { hydrate, render } from "@novajs/web";
+import { hydrate, render } from "@nova_js/web";
 import type * as WebServer from "../../types/server.js";
 
 function setupHydration() {

@@ -1,6 +1,6 @@
-import { OBSERVE, flush } from "@novajs/signals";
+import { OBSERVE, flush } from "@nova_js/signals";
 // The folds are named exports: importing them is what turns their accounting on.
-import { attribution as engine, costs, feedback } from "@novajs/signals/attribution";
+import { attribution as engine, costs, feedback } from "@nova_js/signals/attribution";
 import { ARTIFACT_FORMAT_VERSION } from "./artifact.js";
 import { captureRecords } from "./records.js";
 import type { AttributionOptions, DiagnosticsArtifact } from "./types.js";
@@ -12,7 +12,7 @@ export interface CaptureOptions {
    * Attribution posture for this capture. `true` (default) enables it with
    * console logging off; `false` captures diagnostics only; an options
    * object is passed through to the engine's `enable()`
-   * (`@novajs/signals/attribution`).
+   * (`@nova_js/signals/attribution`).
    */
   attribution?: boolean | AttributionOptions;
   /**
@@ -39,7 +39,7 @@ export async function captureArtifact<T>(
 ): Promise<CaptureResult<T>> {
   if (!OBSERVE) {
     throw new Error(
-      "@novajs/diagnostics requires a development or observe build of @novajs/signals: " +
+      "@nova_js/diagnostics requires a development or observe build of @nova_js/signals: " +
         "the OBSERVE export is undefined in production builds, so there are no " +
         "diagnostic or attribution channels to capture."
     );

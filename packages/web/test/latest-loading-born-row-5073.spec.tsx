@@ -1,9 +1,9 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  */
 import { test, expect } from "vitest";
-import { render } from "@novajs/web";
+import { render } from "@nova_js/web";
 import { createMemo, latest, For, Show } from "nova-js";
 
 const wait = <T,>(value: T) => new Promise<T>(resolve => setTimeout(() => resolve(value), 5));

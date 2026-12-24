@@ -1,5 +1,5 @@
 import { defineConfig, Plugin } from "vitest/config";
-import novaPlugin from "@novajs/vite-plugin";
+import novaPlugin from "@nova_js/vite-plugin";
 
 export default defineConfig({
   plugins: [novaPlugin() as Plugin],

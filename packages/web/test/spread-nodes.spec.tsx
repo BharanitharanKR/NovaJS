@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  *
  * spread() creates at most two reactive nodes per element (#3388): the
@@ -12,7 +12,7 @@
  * inline (no memo, no hydration id) and honors a `skip` predicate.
  */
 import { describe, expect, test, vi } from "vitest";
-import { render, spread } from "@novajs/web";
+import { render, spread } from "@nova_js/web";
 import { createRoot, createSignal, createStore, flush, getOwner, merge, omit } from "nova-js";
 
 const mount = (el: () => any) => {

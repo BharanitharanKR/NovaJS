@@ -1,12 +1,12 @@
-// Server-mode test config: node resolve conditions so @novajs/web and
+// Server-mode test config: node resolve conditions so @nova_js/web and
 // nova-js resolve to their server builds (isServer true, real request-event
-// scoping via @novajs/web/storage). Exercises the server integration in
+// scoping via @nova_js/web/storage). Exercises the server integration in
 // src/server.ts, which the jsdom suite cannot reach. The nova plugin runs
 // in ssr mode so specs can hand JSX <Route> trees to the collector, and
 // compiles hydratable, as apps do: the hydratable server output is what
 // shapes where an async render retries from.
 import { defineConfig, Plugin } from "vitest/config";
-import novaPlugin from "@novajs/vite-plugin";
+import novaPlugin from "@nova_js/vite-plugin";
 
 export default defineConfig({
   plugins: [novaPlugin({ ssr: true, nova: { hydratable: true } }) as Plugin],

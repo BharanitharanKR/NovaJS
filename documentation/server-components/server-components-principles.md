@@ -3,7 +3,7 @@
 **Status:** Accepted design basis for the post-`0.50.0-next.35` architecture pass.
 **Audience:** anyone changing `frame-client.js`, `frame-transport.js`, `frame-sink.js`, the
 document inline scripts in `server.js`, or Nova's frames integration
-(`@novajs/web/frames`, `nova-js` hydration).
+(`@nova_js/web/frames`, `nova-js` hydration).
 **Relationship to other docs:** [`server-components.md`](server-components.md) is the
 usage-first spec, [`frame-streams-rfc.md`](frame-streams-rfc.md) is the wire format.
 This document sits underneath both: it states the axioms the system is derived from,
@@ -719,7 +719,7 @@ exists to undo another mechanism's consequences; deletes with its cause.
 | 16 | `#refArgsUnchanged` value-compare | A5 | **Done (Stage 2):** the #547 `$frame`-addition leniency deleted with unified records; the plain value-compare stays (it is the dedupe, not the patch). |
 | 17 | `$ref`/`$frame` arg resolution + per-stream tables | A1/A3 | Derived; table scoping revisited under per-address stores (§5.2). |
 | 18 | Region discovery from markup (`#discoverRegions`) | A5 | **Done (Stage 2, first half):** with A5, used regions have records on every transport; discovery remains only as claim wiring — and membership is now structural (outermost dotted id in this interior), not producer-prefix-matched, so address-keyed mounts adopt fn-id-prefixed markup. |
-| 19 | Region bind/rebind/`renameRegion` (wire-id renames) | A3 | Compensatory: regions become store substructure keyed `(parent address, occurrence, arg)` (§5.3); wire-relative renames delete **with that normalization — not before it.** Frames savings pass C4 (2026-10-06) found the rename LIVE, not dead: a single-flight response renders a shown boundary's regions under the call's address while a direct response and the document render them under the function id, so a flight refresh renames every region of the boundary (`preview`'s region check anticipates it; `lifecycle-matrix/call-driven-args` › regions and `frames-optimistic-hold` pin the rebind). C4 moved bind / rename into the regions tier chunk (`@novajs/web/frames/regions`: `bind`, `rename`, the rename arm of `resolve`) — 0 eager bytes — and left the deletion to S7's store-boundary normalization. |
+| 19 | Region bind/rebind/`renameRegion` (wire-id renames) | A3 | Compensatory: regions become store substructure keyed `(parent address, occurrence, arg)` (§5.3); wire-relative renames delete **with that normalization — not before it.** Frames savings pass C4 (2026-10-06) found the rename LIVE, not dead: a single-flight response renders a shown boundary's regions under the call's address while a direct response and the document render them under the function id, so a flight refresh renames every region of the boundary (`preview`'s region check anticipates it; `lifecycle-matrix/call-driven-args` › regions and `frames-optimistic-hold` pin the rebind). C4 moved bind / rename into the regions tier chunk (`@nova_js/web/frames/regions`: `bind`, `rename`, the rename arm of `resolve`) — 0 eager bytes — and left the deletion to S7's store-boundary normalization. |
 | 20 | `hy.r` occlusion absorption (adopt-time fake chunks) | A5/A6 | Compensatory. Deletes: occluded content is ordinary records in the one buffer, drained by the one consumer (DR-4). |
 | 21 | Segment reveal + placeholder discovery (`#revealSegment`) | A6 | Derived — and becomes the only implementation (DR-4). |
 | 22 | Stylesheet gating + modulepreload | A6/L1 | Derived — unchanged, one instance instead of two. |
@@ -947,7 +947,7 @@ is compensatory by definition — fix the cause instead.
    - #2968 (records resolvable before adopt sync): the *symptom* fix is interim;
      A5 removes the timing skew that causes it.
 2. **Stage 2 — DR-1 + A5** (identity split + record shape) in dom-expressions and
-   `@novajs/web/frames`. Wire changes acceptable; the feature is experimental.
+   `@nova_js/web/frames`. Wire changes acceptable; the feature is experimental.
    **Done:** A5 producer (t=0 records stream-identical, every region as a
    `$frame` ref) + consumer patch deletions; resident-store host (buffer/
    retention/sibling-seeding subsumed); identity split (per-function
@@ -1156,7 +1156,7 @@ retired as a pole and survives only as potential authoring sugar.
    `"use server"` calls) is scoped separately and comes first.
    **Design drafted 2026-09-22 (§9.5); pulled ahead of Stage 7.** The
    data-API prerequisite has landed (`live()` in
-   `@novajs/web/server-functions`, with its reconnect loop), and a
+   `@nova_js/web/server-functions`, with its reconnect loop), and a
    frame render already stays connected to any unbounded source it
    reads — what is missing is the warranty. The design revises the
    seed on one line: liveness is declared, by `live` at the export,
@@ -1485,7 +1485,7 @@ post-processed content that needs *materialization-time* behavior
 unsupported.
 
 **RC-freeze compatibility (2026-08-13, still binding).** The claim
-trio is frozen public API — `@novajs/web`'s client entry wholesale
+trio is frozen public API — `@nova_js/web`'s client entry wholesale
 re-exports the runtime client, so `registerElementClaim`/
 `claimElement`/`claimElementTree` and their semantics (handlers
 observe the navigation-relevant set: `a[href]`, `form[action]`) are
@@ -2519,7 +2519,7 @@ record; at t = 0 run the fill and serialize its output), the claim
 engine (a scope per marked element receiving reactive args), client
 `spread` (unchanged), the morph (skip client-owned keys on matched
 elements — the same class of exception as foreign ranges). The optimistic engine is
-`@novajs/signals`' existing `createOptimistic`/`createOptimisticStore`,
+`@nova_js/signals`' existing `createOptimistic`/`createOptimisticStore`,
 imported by the app that uses them.
 
 **Consequences for the roadmap.** Stage 7 is "attribute slots," not
@@ -2618,7 +2618,7 @@ element and every owned value across a server class change and an
 args re-emission; a dropped row disposes its fills; both event
 delivery and `checked`/`hidden` property-reflected attributes behave.
 The test harness surfaced one thing worth knowing: the frames client
-binds through the packaged `@novajs/web` instance (`spread`,
+binds through the packaged `@nova_js/web` instance (`spread`,
 `insert`, `delegateEvents`), so a jsdom spec that renders through
 `../src` has two delegation registries and fill-returned handlers
 never fire — render through the packaged entry (the spec does). Not
@@ -2660,7 +2660,7 @@ against the dev server, document SSR and hydration included:
   as the SPA would show; noted, not a slots matter.
 
 Two runtime bugs fell out, both fixed on the branch:
-`@novajs/compiler`'s spread path passed `$key` through unrenamed
+`@nova_js/compiler`'s spread path passed `$key` through unrenamed
 (server markup carried a literal `$key`, so keyed morphs lost row
 identity; the template path and Babel were right), and `dynamic`'s
 kept-resolution delivery — a signal write — ran inside its own
@@ -3086,7 +3086,7 @@ option and host `delegate` plumbing that served `_bnd` resolution,
 and the direct `onX={props.onX}` / `ref={props.x}` spelling on
 server intrinsics (a function-valued prop read at a position is now
 a dev error naming the attribute-slot spelling). Added: `AttributeSlot<P, J>`
-(`@novajs/web/frames`, both faces); the `_s:*` marker family; one
+(`@nova_js/web/frames`, both faces); the `_s:*` marker family; one
 diagnostic code, `ATTRIBUTE_SLOT_POSITION` (dev: a server-local function
 or a spread where a slot value belongs, a slot value stringified
 outside a bindable position, a reserved key in a fill's output);
@@ -3180,7 +3180,7 @@ the text above, the build is right and the text is amended here:
   hint): the message says the server has no value to decide with
   and the decision belongs in the fill. Truthiness has no hook — a
   stand-in is an object — which is why the rule above is stated as
-  one sentence, and why `@novajs/web` ships it as a skill
+  one sentence, and why `@nova_js/web` ships it as a skill
   (`skills/server-components/SKILL.md`, in the package's `files`)
   where an agent writing a server component will read it.
 - *Marker grammar as built.* `_s:<attribute>="<occurrence>:<key>"`;
@@ -3552,7 +3552,7 @@ and the `<!--_s:t=…-->` text pairs, the server stand-ins
 (`slotValue`, `SLOT_VALUE`), the compiled `ssrClaim` hole and the
 claims arming behind it, what the `serverComponents` compiler option
 compiled (Babel and native still accept the option, and ignore it),
-the lazy bind tier (`@novajs/web/frames/bind`) and its `"bind"` tier
+the lazy bind tier (`@nova_js/web/frames/bind`) and its `"bind"` tier
 announcement, and the `BINDING_SLOT_POSITION` diagnostic. A slot is
 one thing again: a client component the client places at a position
 in the server's markup (`<props.x />`), with its `slot:<id>:start/end`

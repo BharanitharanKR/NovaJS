@@ -10,7 +10,7 @@
 // fresh markup in one round trip. A failed save answers `{ error }` rather
 // than throwing, so the failure is typed where the client reads it; the
 // server words it, because only the server knows the todo's title.
-import { formAction } from "@novajs/router";
+import { formAction } from "@nova_js/router";
 import * as db from "~/server/db";
 
 /** The `completed` a toggle form submitted: the button's value. */

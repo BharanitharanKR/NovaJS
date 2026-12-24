@@ -26,7 +26,7 @@ adapter-local strings, so the two renderings cannot drift.
 
 ## What shipped
 
-`@novajs/web/performance-tracks` — `enablePerformanceTracks(options?)`,
+`@nova_js/web/performance-tracks` — `enablePerformanceTracks(options?)`,
 dev and observe tiers, a no-op in prod (the module folds to `() => noop`).
 User documentation: `documentation/nova-2.0/08-dev-diagnostics.md`, "Chrome
 Performance panel". Emission mirrors React's: `console.timeStamp(label,
@@ -50,7 +50,7 @@ at t=0.003 in a fixed order.
 
 Stages, as landed (one commit each on the branch):
 
-- **Stage 0 — shared foundation** (`@novajs/signals`, `@novajs/web`):
+- **Stage 0 — shared foundation** (`@nova_js/signals`, `@nova_js/web`):
   `attribution.enable()` as a hold returning its release (live state
   survives until the last hold; options combine per key by the most
   demanding request — a hold adds to what the engine does, never takes away
@@ -63,11 +63,11 @@ Stages, as landed (one commit each on the branch):
   `dispatchAsInteraction` passes `at: e.timeStamp` and the record carries
   `inputDelayMs`; the INP join recipe documented (`entry.startTime ===
 interaction.at`).
-- **Stage 1 — adapter over existing data** (`@novajs/web`): the subpackage,
+- **Stage 1 — adapter over existing data** (`@nova_js/web`): the subpackage,
   rollup dev/observe/prod entries, export conditions, `Interactions` /
   `Effects` / `Memos` / `Holds` / `Navigations` / `Server`, `minMs`, `rich`,
   `scrub`, `group`; vitest specs; verified in Chrome with a scratch page.
-- **Stage 2 — engine records for parity** (`@novajs/signals`): `flush`,
+- **Stage 2 — engine records for parity** (`@nova_js/signals`): `flush`,
   `create`, `effect`, `flight`, `fallback` (below); `effectRunStart/End`
   moved from `__DEV__` to `__OBSERVE__`; a 27% regression on the enabled
   observe path (a `WeakMap.set` per effect callback in `pushFrame`) found
@@ -86,8 +86,8 @@ interaction.at`).
   wave and labels every run by its cause. Internal flow-control nodes were
   named (`conditions`, `children`, `boundary`, `value`, `reveal order`) so
   the adapter can fold them into their tag.
-- **Stage 3.5 — compiler source names** (`@novajs/compiler`,
-  `@novajs/babel-plugin`, `@novajs/web`, `@novajs/signals`): the option
+- **Stage 3.5 — compiler source names** (`@nova_js/compiler`,
+  `@nova_js/babel-plugin`, `@nova_js/web`, `@nova_js/signals`): the option
   `componentNames` became `sourceNames: boolean | { components, bindings }`;
   `bindings` names every compiled binding effect by what it writes
   (`span.textContent`, `div.class:active`, `div.children`, `div.spread`);
@@ -97,7 +97,7 @@ interaction.at`).
   (`createCounter.value`), on `.ts`/`.js` modules too; stores honour
   `options.name` (`todos.title`, not `store.title`). Without this the
   Propagation track read `signal → computed → effect`.
-- **Stage 4 — dev enrichments** (`@novajs/web`, `nova-js`): diagnostics
+- **Stage 4 — dev enrichments** (`@nova_js/web`, `nova-js`): diagnostics
   as Timings markers with `performanceIssue` at `warn`+ (`learnMoreUrl` =
   the repair guide's section for the code — since landed as
   `DEV.guideUrl(code)` (dev tier; the link is omitted in observe builds), the
@@ -157,7 +157,7 @@ transition)`. Shape: `{ ownerPath?, at, shownMs, interaction? }` (item 4's
 - Explicit opt-in; Start enables it in dev by default (Start repo, out of
   scope here). Package name `performance-tracks` on purpose: Chrome's
   feature is "custom performance tracks", React's is "React Performance
-  Tracks"; the subpath stays on `@novajs/web` because the adapter paints
+  Tracks"; the subpath stays on `@nova_js/web` because the adapter paints
   web records (`call`, `frame`) and inherits the dev/observe/prod tiering.
 - Imports only `attribution`, `formatRerun`, `formatOrigin`, the hold
   verdicts (and reads `OBSERVE.ownerPath` / `DEV.guideUrl` off the runtime
@@ -203,11 +203,11 @@ transition)`. Shape: `{ ownerPath?, at, shownMs, interaction? }` (item 4's
   still the responsiveness plan's to decide; the adapter is D1-agnostic (the
   settle span is `at → at + settledMs`). Cheaper to settle before Sentry
   resumes than after.
-- **`@novajs/vite-plugin`** (`source-names` branch): `componentNames` →
+- **`@nova_js/vite-plugin`** (`source-names` branch): `componentNames` →
   `sourceNames`, the primitives pass ahead of the JSX transform and alone on
   `.ts`/`.js` ids, `nova.sourceNames` per-kind overrides. Lockstep with the
   compiler release carrying `sourceNames` — the compiler rejects unknown
-  options, so the plugin's `@novajs/compiler` range must move with it.
+  options, so the plugin's `@nova_js/compiler` range must move with it.
 
 ## Stage 5: server spans in the browser panel
 

@@ -1,4 +1,4 @@
-import { untrack, createMemo, runAsNovaCopy } from "@novajs/signals";
+import { untrack, createMemo, runAsNovaCopy } from "@nova_js/signals";
 import {
   IS_DEV,
   IS_OBSERVE,
@@ -60,7 +60,7 @@ export type ValidComponent = Component<any>;
  * Takes the props of the passed component and returns its type
  *
  * Intrinsic element prop extraction is renderer-specific and lives in renderer
- * packages such as `@novajs/web`.
+ * packages such as `@nova_js/web`.
  */
 export type ComponentProps<T extends ValidComponent> = T extends Component<infer P> ? P : never;
 

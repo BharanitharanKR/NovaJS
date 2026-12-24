@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  *
  * A serialized source that rejects while its stub still waits in the pre-shell
  * batch.
@@ -19,7 +19,7 @@
  * THIS test instead of surfacing as a run-level error.
  */
 import { describe, expect, test } from "vitest";
-import { renderToStream, Loading, Errored } from "@novajs/web";
+import { renderToStream, Loading, Errored } from "@nova_js/web";
 import { createMemo } from "nova-js";
 import { sharedConfig } from "nova-js/internal";
 

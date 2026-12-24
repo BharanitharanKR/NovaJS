@@ -5,8 +5,8 @@ import {
   handleServerFunctionRequest,
   registerServerFunction,
   registerServerReference
-} from "@novajs/web/server-functions/server";
-import type { ServerFunctionCSRFOptions } from "@novajs/web/server-functions/server";
+} from "@nova_js/web/server-functions/server";
+import type { ServerFunctionCSRFOptions } from "@nova_js/web/server-functions/server";
 
 const provideEvent = <T,>(_event: unknown, run: () => T): T => run();
 

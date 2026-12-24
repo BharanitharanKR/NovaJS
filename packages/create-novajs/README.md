@@ -24,9 +24,9 @@ Without a directory or template, the CLI asks for them in an interactive termina
 ## Templates
 
 - **basic** — signals and memos, a store-backed todo list with `<For>`, and async data with `<Loading>` and `isPending`.
-- **router** — a multi-page SPA with `@novajs/router`: lazy pages, typed params, plain `<a>` links and per-route async data.
+- **router** — a multi-page SPA with `@nova_js/router`: lazy pages, typed params, plain `<a>` links and per-route async data.
 
-Both use Vite, TypeScript and `@novajs/vite-plugin`.
+Both use Vite, TypeScript and `@nova_js/vite-plugin`.
 
 ## Trying unreleased NovaJS
 

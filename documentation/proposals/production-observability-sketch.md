@@ -3,7 +3,7 @@
 Status: SKETCH ONLY. Nothing here is implemented. Drafted 2026-09-06 to give a
 concrete shape to the "observability-vendor consumption" track that
 `documentation/archive/plans/agent-diagnostics-plan.md` deliberately keeps separate
-from `@novajs/diagnostics`. The intended first external consumer is Sentry;
+from `@nova_js/diagnostics`. The intended first external consumer is Sentry;
 the design must not depend on that.
 
 Related work this builds on (all dev-only today):
@@ -48,7 +48,7 @@ causality off structure rather than inferring it:
   text that names the fix.
 
 The narrative: **observability that explains, not measures.** One vocabulary
-from the dev console, to CI budgets (`@novajs/diagnostics`), to a production
+from the dev console, to CI budgets (`@nova_js/diagnostics`), to a production
 issue — the same code, the same repair text.
 
 This doc is about the third leg: what it takes to get these facts out of a
@@ -65,7 +65,7 @@ whether they need dev checks or ride the observe wiring.
 1. **Everything is dev-gated.** `DEV` is `undefined` in `dist/prod`
    (`packages/signals/src/core/dev.ts`); `attrHooks` call sites sit behind
    `__DEV__` and fold out of prod, verified byte-identical by the size
-   scenarios (`scripts/size/.size-limit.js`). `@novajs/web`'s interaction
+   scenarios (`scripts/size/.size-limit.js`). `@nova_js/web`'s interaction
    wrapping at the two dispatch sites is behind `"_NOVA_DEV_"`.
    `captureArtifact` throws on a prod build by design.
 2. **Bundle size is budgeted and ratcheted.** Any prod-resident byte needs an
@@ -85,7 +85,7 @@ whether they need dev checks or ride the observe wiring.
    vendor SDK is one more subscriber to the event feeds (`OBSERVE.records`,
    `OBSERVE.diagnostics`), never a fork of the engine — and not an
    implementer of the engine's hook table, which is internal to
-   `@novajs/signals`.
+   `@nova_js/signals`.
 
 ---
 
@@ -99,7 +99,7 @@ installs an engine, and every core site is the same one-liner,
 observability share **100% of the hook surface**; the only question is whether
 the sites survive the build. The surface is small and well-delineated:
 
-- **Core hook sites (`@novajs/signals`)**: 16 on `next` (`core.ts` 8,
+- **Core hook sites (`@nova_js/signals`)**: 16 on `next` (`core.ts` 8,
   `async.ts` 6, `store.ts` 2); **29 on `diagnostics-expansion`** (adds
   `scheduler.ts` 6 — holds/settle/merge, `action.ts` 4 — step start/end,
   `effect.ts` 3 — effect run start/end). All outside `try` per the #2883 rule.
@@ -110,7 +110,7 @@ the sites survive the build. The surface is small and well-delineated:
   counter) — the always-on graph-size warnings and the engine's lower-threshold `HUGE_FAN_OUT` read those.
   (An earlier draft kept live `_subCount`/`_depCount` fields per node; they
   forked node shapes and were removed.)
-- **Web runtime (`@novajs/web`)**: 3 `withInteraction` wrap sites
+- **Web runtime (`@nova_js/web`)**: 3 `withInteraction` wrap sites
   (`attachDelegatedEvent`, and the two `addEvent` branches) behind
   `"_NOVA_DEV_"`.
 - **Component labels (`nova-js`)**: 1 site (`client/core.ts` sets
@@ -179,7 +179,7 @@ A third build flavor alongside `dist/dev` and `dist/prod`: `dist/profiling`
   counters (needed by the engine's `HUGE_FAN_OUT` threshold), the `_name` field, and `emitDiagnostic`
   with `DiagnosticEvent` typing. The engine itself (`attribution.ts`) stays
   pay-for-use: not loaded unless a consumer calls `enable()`.
-- `@novajs/web` mirrors it: the `withInteraction` wrappers at
+- `@nova_js/web` mirrors it: the `withInteraction` wrappers at
   `attachDelegatedEvent` and `addEvent` gate on `__OBSERVE__ || _NOVA_DEV_`.
 - Resolved by an export condition (`"profiling"` / `"observe"`), the same
   mechanism that already selects `development` vs `default`. Vite/Vinxi
@@ -290,7 +290,7 @@ build.
 
 Serialized as-is: since observe-tier-plan PR B the event carries `nodeId`
 instead of the live `node` (in-process consumers get the node as the
-listener's second argument, `live`), so `@novajs/diagnostics` stores `RerunEvent` itself. Attached to the interaction
+listener's second argument, `live`), so `@nova_js/diagnostics` stores `RerunEvent` itself. Attached to the interaction
 span only above thresholds (4.1); otherwise folded into the span's aggregates.
 
 ### 4.5 Cause chain (from `ChangeRecord`)
@@ -395,18 +395,18 @@ Nova (this repo):
 0. **Server dev build first** — `documentation/archive/plans/server-dev-build-plan.md`.
    There is no server dev build today: `nova-js`'s server entry has no
    `_NOVA_DEV_` replace and fires its warnings unconditionally in prod;
-   `@novajs/web`'s server entry has 26 dev gates that are stripped in the
+   `@nova_js/web`'s server entry has 26 dev gates that are stripped in the
    only artifact that ships. Every server item below needs a dev channel to
    exist before a prod one can.
-1. Observe build flavor + export condition for `@novajs/signals`, `nova-js`,
-   `@novajs/web` (§3A). Size scenario and cap for it.
+1. Observe build flavor + export condition for `@nova_js/signals`, `nova-js`,
+   `@nova_js/web` (§3A). Size scenario and cap for it.
 2. `subscribeHolds` on the engine; confirm every feed is subscribable, not
    poll-only. (Done: every engine record, `hold` included, is a type on
    `OBSERVE.records`.)
 3. Component-root labeling in the observe build; compiler `name` emission for
    user primitives (already a plan item).
 4. Serializable projections as exported types (`RerunEvent` is already
-   serializable and is what `@novajs/diagnostics` stores; the finding/hold/interaction projections should
+   serializable and is what `@nova_js/diagnostics` stores; the finding/hold/interaction projections should
    live next to it — the plan already says protocol types publish from
    there).
 5. An enabled-engine overhead benchmark.
@@ -466,7 +466,7 @@ Vendor (e.g. `@sentry/solid`):
 
 Verified against `next` (file:line as of 2026-09-06):
 
-- **Request context**: `provideRequestEvent` (`@novajs/web/storage`,
+- **Request context**: `provideRequestEvent` (`@nova_js/web/storage`,
   `storage/src/index.ts:34`) on `AsyncLocalStorage`; `getRequestEvent()` /
   `peekRequestEvent()` (`server.ts:4510–4537`); augmentable
   `RequestEventLocals` (`server.ts:257`) — the natural carrier for a trace id.
@@ -531,7 +531,7 @@ Ordered by leverage:
 
 1. **Trace id on the request event.** Read `traceparent` (W3C) and, if
    present, `sentry-trace`/`baggage` in `provideRequestEvent` or a tiny
-   `@novajs/web/storage` helper; stash on `event.locals`; expose
+   `@nova_js/web/storage` helper; stash on `event.locals`; expose
    `getTraceContext()`. Emit it out via `Server-Timing:
 traceparent;desc="00-…"` at head commit (`commitResponseStub` /
    `createSSRResponse`) — the header, not a `<meta>` tag, because frames and
@@ -696,7 +696,7 @@ observe track:
   `component.ts:123/284–298/380` about lazy modules missing from the asset
   map / missing `$$moduleUrl` are three message texts for one condition.
 - Frames/server `console.warn` sites generally: every one should route
-  through `emitDiagnostic` so `@novajs/diagnostics` budgets can see them.
+  through `emitDiagnostic` so `@nova_js/diagnostics` budgets can see them.
   `emitDiagnostic` does not exist on the server side today (§9.2); the
   server facade needs the same `DiagnosticEvent` channel, dev-gated the same
   way.
@@ -741,7 +741,7 @@ observe track:
   coupling; the alternative is `provideRequestEvent` accepting a
   `traceContext` the host adapter extracted. Leaning: W3C in the runtime,
   vendor headers in the adapter.
-- Whether the reference adapter (§8.6) lives in `@novajs/diagnostics` or a
+- Whether the reference adapter (§8.6) lives in `@nova_js/diagnostics` or a
   new `@solidjs/observe`. Leaning diagnostics until a second consumer exists,
   mirroring the plan's extraction triggers.
 - Which of the §10 codes are worth doing _before_ the observe build exists,

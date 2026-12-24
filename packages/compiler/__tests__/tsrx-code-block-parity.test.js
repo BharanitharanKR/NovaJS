@@ -1,7 +1,7 @@
 const { compileBabel, compileOxc, normalize } = require("./parity/harness");
 
 const options = {
-  moduleName: "@novajs/web",
+  moduleName: "@nova_js/web",
   builtIns: ["For", "Show", "Switch", "Match", "Errored", "Loading", "Dynamic"],
   generate: "dom",
   wrapConditionals: true,

@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  *
  * C12 (c), the server half (frames-rulings 3.3; A0 corollary 4 inward): a
  * server `<Loading>` inside a SERVER COMPONENT that rejects after the first
@@ -26,7 +26,7 @@
 import { describe, expect, it } from "vitest";
 import vm from "node:vm";
 import { createMemo } from "nova-js";
-import { Errored, Loading, renderToStream } from "@novajs/web";
+import { Errored, Loading, renderToStream } from "@nova_js/web";
 import {
   frameTransformDirectResult,
   renderServerComponent,

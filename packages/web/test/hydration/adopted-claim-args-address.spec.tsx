@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  *
  * Adopted claims derive their prefix from the WIRE id, not the call address.
@@ -22,7 +22,7 @@
  */
 import { afterEach, describe, expect, test, vi } from "vitest";
 import { flush } from "nova-js";
-import { hydrate } from "@novajs/web";
+import { hydrate } from "@nova_js/web";
 import { installServerComponents, createFrameHost } from "../../frames/src/client.js";
 import { createJSONDataTable } from "../../serialization/src/serializer.js";
 

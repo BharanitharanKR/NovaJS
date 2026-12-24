@@ -1,9 +1,9 @@
-/** @jsxImportSource @novajs/web */
+/** @jsxImportSource @nova_js/web */
 // #3972: an async memo's retry (its source settled) runs under its own
 // render's context, not whichever concurrent render set it last — or the
 // slot content it creates takes the other render's ids. Repro by ibniss.
 import { expect, test } from "vitest";
-import { renderToStream, type JSX } from "@novajs/web";
+import { renderToStream, type JSX } from "@nova_js/web";
 import {
   children,
   createMemo,

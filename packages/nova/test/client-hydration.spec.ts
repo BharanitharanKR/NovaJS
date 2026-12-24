@@ -10,7 +10,7 @@ import {
   NotReadyError,
   createSignal as coreSignal,
   createMemo as coreMemo
-} from "@novajs/signals";
+} from "@nova_js/signals";
 import {
   enableHydration,
   sharedConfig,

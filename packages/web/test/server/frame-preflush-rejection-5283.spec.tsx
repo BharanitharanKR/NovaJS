@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  *
  * #5283: a server component whose async read rejects before the first flush,
  * with no server `<Errored>` around it, answered `:complete` with no `:error`
@@ -16,7 +16,7 @@
  */
 import { expect, it } from "vitest";
 import { createMemo } from "nova-js";
-import { Loading } from "@novajs/web";
+import { Loading } from "@nova_js/web";
 import { renderServerComponent, serverComponentResponse } from "../../frames/src/frame-sink.js";
 import { ChunkReader } from "../../server-functions/src/shared.js";
 import { record } from "./wire.js";

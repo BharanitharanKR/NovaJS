@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  *
  * Fixture for solidjs/solid#3574: an `ssrSource: "hybrid"` store created
  * OUTSIDE a streamed `<Loading>` whose content reads it. The server suspends

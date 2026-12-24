@@ -5,7 +5,7 @@
  * client entry.
  */
 import { describe, expect, test, afterEach } from "vitest";
-import { createRoot, flush, onSettled, untrack, createMemo as coreMemo } from "@novajs/signals";
+import { createRoot, flush, onSettled, untrack, createMemo as coreMemo } from "@nova_js/signals";
 import {
   enableHydration,
   sharedConfig,

@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  *
  * Fixtures for #4747: a memo that rejects on the server inside an
  * `<Errored>`, read with and without `deferStream`. Rendered by
@@ -8,7 +8,7 @@
  * components run on both sides: `env.client` picks what `ask` answers.
  */
 import { createMemo } from "nova-js";
-import { Errored } from "@novajs/web";
+import { Errored } from "@nova_js/web";
 
 export const env: {
   client: boolean;

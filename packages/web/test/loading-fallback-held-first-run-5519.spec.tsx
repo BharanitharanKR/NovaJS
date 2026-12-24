@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  */
 import { test, expect } from "vitest";
@@ -13,7 +13,7 @@ import {
   flush,
   refresh
 } from "nova-js";
-import { render } from "@novajs/web";
+import { render } from "@nova_js/web";
 
 type Card = { id: number; title: string };
 const tick = async () => {

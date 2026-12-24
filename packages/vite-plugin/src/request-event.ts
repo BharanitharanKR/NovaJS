@@ -1,11 +1,11 @@
-// Start mode's per-request render inputs, declared on @novajs/web's request
+// Start mode's per-request render inputs, declared on @nova_js/web's request
 // event. The generated handler reads both after the middleware chain ran
 // down to the page render; the generated entries pass the nonce to
 // renderToStream.
-import type { CSPNonce, RequestEvent, ResponseStub } from '@novajs/web';
+import type { CSPNonce, RequestEvent, ResponseStub } from '@nova_js/web';
 import type { Component } from 'nova-js';
 
-declare module '@novajs/web' {
+declare module '@nova_js/web' {
   interface RequestEvent {
     /**
      * Start mode: the CSP nonce for this request's page render. It reaches
@@ -38,7 +38,7 @@ declare module '@novajs/web' {
  * `Response`. `nativeEvent` is the platform's raw request object when the
  * server entry passed one (the plugin's dev and preview middlewares and the
  * emitted `node.js` pass the Node `IncomingMessage`), so narrow it before use.
- * `@novajs/web` types `getRequestEvent()` as the base `RequestEvent`, which
+ * `@nova_js/web` types `getRequestEvent()` as the base `RequestEvent`, which
  * has neither field; cast its result to this type in start-mode code.
  */
 export type StartRequestEvent = RequestEvent & {

@@ -1,11 +1,11 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  */
 // The surfaces that emit one script (HydrationScript, generateHydrationScript,
 // createSSRResponse) take the same `CSPNonce` as the render options and use its
 // script half, so an app passes `event.nonce` everywhere without projecting it.
 import { describe, expect, test } from "vitest";
-import { generateHydrationScript, HydrationScript, renderToString } from "@novajs/web";
+import { generateHydrationScript, HydrationScript, renderToString } from "@nova_js/web";
 
 const split = { script: "s-1", style: "t-1" };
 

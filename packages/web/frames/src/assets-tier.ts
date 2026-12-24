@@ -1,5 +1,5 @@
 /**
- * `@novajs/web/frames/assets` — the frames client's ASSETS tier (frames
+ * `@nova_js/web/frames/assets` — the frames client's ASSETS tier (frames
  * savings pass §3 row C5): what a segment's `seg:<k>:assets` record does to
  * the document head, loaded on demand through the tier mechanism
  * (`prepareTier("assets")`, frame-client.ts).

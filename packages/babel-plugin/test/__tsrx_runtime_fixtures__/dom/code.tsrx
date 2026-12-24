@@ -1,5 +1,5 @@
 import { createSignal, flush } from "nova-js";
-import { render } from "@novajs/web";
+import { render } from "@nova_js/web";
 
 const [rows, setRows] = createSignal([
   { id: 1, label: "one" },

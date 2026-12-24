@@ -19,7 +19,7 @@ writeFileSync(
 );
 
 // client build: isServer folds to false, rest of the web runtime stays external
-const SHIMMED = ["@novajs/web", "@novajs/web/server-functions"];
+const SHIMMED = ["@nova_js/web", "@nova_js/web/server-functions"];
 const EXT = "\0ext:";
 const webShim = {
   name: "web-shim",

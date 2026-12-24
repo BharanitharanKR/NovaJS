@@ -9,7 +9,7 @@
 // read, forward or back) sees the miss and fetches fresh. A plain
 // revalidation with no navigation still sweeps everything.
 import { createMemo, getOwner, runWithOwner, Loading, type ParentProps } from "nova-js";
-import { render } from "@novajs/web";
+import { render } from "@nova_js/web";
 import {
   createRouter,
   memoryHistory,

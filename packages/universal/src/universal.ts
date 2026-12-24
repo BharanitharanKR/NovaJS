@@ -94,7 +94,7 @@ export interface Renderer<NodeType> {
 const transparentOptions = { transparent: true, sync: true };
 const syncOptions = { sync: true };
 
-// Copied from @novajs/web's render.js — same compiled-output contract.
+// Copied from @nova_js/web's render.js — same compiled-output contract.
 // `scope: true` makes the render effect non-transparent so the hole gets
 // its own id scope. memo is NOT transparent (#3033).
 const effect = (fn, effectFn, options) =>
@@ -112,9 +112,7 @@ const memo = fn => (getOwner() ? createMemo(() => fn(), syncOptions) : fn);
 // Observe-tier wiring: `"_NOVA_OBSERVE_"` is replaced at build time (true in
 // dev and observe builds), so production folds this back to `options`.
 const named = (options, fallback) =>
-  "_NOVA_OBSERVE_" && (!options || options.name == null)
-    ? { ...options, name: fallback }
-    : options;
+  "_NOVA_OBSERVE_" && (!options || options.name == null) ? { ...options, name: fallback } : options;
 
 const INNER_OWNED = {};
 export function createRenderer<NodeType>(options: RendererOptions<NodeType>): Renderer<NodeType>;
@@ -379,7 +377,7 @@ export function createRenderer({
     }
   }
 
-  // Same contract as @novajs/web's spread (#3388, #3419), minus the DOM
+  // Same contract as @nova_js/web's spread (#3388, #3419), minus the DOM
   // specifics: at most TWO reactive nodes per element, one when nothing
   // flows through `children`.
   //
@@ -474,7 +472,7 @@ export function createRenderer({
         // A merge() proxy is read through its sources and an omit() proxy
         // through its view record, never through their traps; a view over
         // plain objects through its resolved table, one read per key on
-        // every rerun (see @novajs/web).
+        // every rerun (see @nova_js/web).
         const table = resolvedTable(s);
         if (table !== undefined) {
           for (const [prop, leaf] of table) {
@@ -529,7 +527,7 @@ export function createRenderer({
     return out;
   }
 
-  // One source into the resolved entry lists (see @novajs/web).
+  // One source into the resolved entry lists (see @nova_js/web).
   function pushEntry(resolved, kinds, s, kind) {
     if (kind !== SOURCE_MEMO) {
       resolved.push(s);
@@ -576,7 +574,7 @@ export function createRenderer({
 
   function ref(fn, element) {
     const resolved = untrack(fn);
-    // Always through `runRefCallback` (#4761, #4767): see `@novajs/web` `ref`.
+    // Always through `runRefCallback` (#4761, #4767): see `@nova_js/web` `ref`.
     runRefCallback(() => applyRef(resolved, element));
   }
 
@@ -604,7 +602,7 @@ export function createRenderer({
         // Drain the queued mount so the no-async path is attached by return.
         // Uncaught top-level async holds the initial commit on the active
         // transition and attaches atomically once it settles — same as
-        // `@novajs/web`'s `render`.
+        // `@nova_js/web`'s `render`.
         flush();
       } catch (err) {
         if (disposer) disposer();

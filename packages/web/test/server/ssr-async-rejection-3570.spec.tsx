@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  *
  * solidjs/solid#3570 — `renderToString` with an async source that rejects
  * AFTER the synchronous render returned.
@@ -26,7 +26,7 @@
  * fails THIS test, red on `next` before the fix.
  */
 import { describe, expect, test } from "vitest";
-import { renderToString, renderToStream, Loading, Errored } from "@novajs/web";
+import { renderToString, renderToStream, Loading, Errored } from "@nova_js/web";
 import { NoHydration, createMemo, createProjection, createStore } from "nova-js";
 
 function delay(ms: number) {

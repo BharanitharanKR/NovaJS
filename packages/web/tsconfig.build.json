@@ -9,14 +9,14 @@
     "strictPropertyInitialization": false,
     "types": ["node"],
     "paths": {
-      "@novajs/web": ["./src/index.ts"],
-      "@novajs/web/server-functions/client": ["./server-functions/src/client.ts"],
-      "@novajs/web/serialization": ["./serialization/src/serializer.ts"],
-      "@novajs/web/serialization/decode": ["./serialization/src/serializer-decode.ts"],
-      "@novajs/web/frames/trace": ["./frames/src/trace-tier.ts"],
-      "@novajs/web/frames/regions": ["./frames/src/regions-tier.ts"],
-      "@novajs/web/frames/assets": ["./frames/src/assets-tier.ts"],
-      "@novajs/web/frames/wire": ["./frames/src/wire-tier.ts"]
+      "@nova_js/web": ["./src/index.ts"],
+      "@nova_js/web/server-functions/client": ["./server-functions/src/client.ts"],
+      "@nova_js/web/serialization": ["./serialization/src/serializer.ts"],
+      "@nova_js/web/serialization/decode": ["./serialization/src/serializer-decode.ts"],
+      "@nova_js/web/frames/trace": ["./frames/src/trace-tier.ts"],
+      "@nova_js/web/frames/regions": ["./frames/src/regions-tier.ts"],
+      "@nova_js/web/frames/assets": ["./frames/src/assets-tier.ts"],
+      "@nova_js/web/frames/wire": ["./frames/src/wire-tier.ts"]
     }
   },
   "include": [

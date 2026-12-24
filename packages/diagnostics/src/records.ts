@@ -3,7 +3,7 @@
  * either platform — the in-process capture and the browser bridge open the
  * same subscriptions.
  */
-import { OBSERVE } from "@novajs/signals";
+import { OBSERVE } from "@nova_js/signals";
 import type { RecordEvent } from "nova-js";
 import type { ArtifactRecordType, ArtifactRecords } from "./types.js";
 

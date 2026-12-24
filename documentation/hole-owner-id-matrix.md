@@ -95,7 +95,7 @@ sibling ids because a hole's counter is its own.
 ## Risks / follow-ups
 
 - Runtime-internal `insert` callers outside the compiler (Portal, Dynamic,
-  `@novajs/h`, `nova-html`) receive no marker → stay transparent, matching
+  `@nova_js/h`, `nova-html`) receive no marker → stay transparent, matching
   their unwrapped server counterparts.
 - Property reads of any name are scoped (#3567): the earlier `props.children`-only
   rule missed every slot prop, object of slots and context getter.

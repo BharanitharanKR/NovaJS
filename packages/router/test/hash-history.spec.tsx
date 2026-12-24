@@ -1,5 +1,5 @@
 import { flush } from "nova-js";
-import { render, redirect, isHref } from "@novajs/web";
+import { render, redirect, isHref } from "@nova_js/web";
 import { beforeEach, describe, expect, it } from "vitest";
 import { createRouter, hashHistory, useNavigate, useLocation } from "../src/index.js";
 
@@ -89,7 +89,7 @@ describe("hashHistory navigation (#582)", () => {
 
   it("round-trips a redirect(paths node) Location header", async () => {
     // the brand keeps redirect() from throwing; whatever form the Location
-    // header carries (display today, logical once @novajs/web unwraps the
+    // header carries (display today, logical once @nova_js/web unwraps the
     // brand) must route — this is the client leg of an action redirect
     expect(isHref(paths.page1)).toBe(true);
     const res = redirect<Response>(paths.page1);

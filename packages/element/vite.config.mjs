@@ -3,7 +3,7 @@
 import { defineConfig } from "vitest/config";
 // Test JSX compiles with the native Rust compiler by default;
 // `JSX_COMPILER=babel` switches to the Babel transform for A/B.
-import novaPlugin from "@novajs/vite-plugin";
+import novaPlugin from "@nova_js/vite-plugin";
 
 const compiler = process.env.JSX_COMPILER === "babel" ? "babel" : "native";
 import { resolve } from "path";
@@ -26,9 +26,9 @@ export default defineConfig({
   resolve: {
     conditions: ["development", "browser"],
     alias: {
-      "@novajs/signals": [resolve(rootDir, "../signals/src")],
+      "@nova_js/signals": [resolve(rootDir, "../signals/src")],
       "nova-js": [resolve(rootDir, "../nova/src")],
-      "@novajs/web": [resolve(rootDir, "../web/src")]
+      "@nova_js/web": [resolve(rootDir, "../web/src")]
     }
   }
 });

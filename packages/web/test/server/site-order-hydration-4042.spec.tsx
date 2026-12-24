@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  *
  * Server half of #4042. The preview's site sits behind async setup, so the
  * server mints its site id after the docs site's. Writes the artifact the
@@ -7,7 +7,7 @@
  */
 import { describe, expect, test } from "vitest";
 import { Loading } from "nova-js";
-import { dynamic } from "@novajs/web";
+import { dynamic } from "@nova_js/web";
 import { frameTransformDirectResult, ServerComponentPlugin } from "../../frames/src/frame-sink.js";
 import { frameAddress } from "../../server-functions/src/shared.js";
 import { ARTIFACT, FID, makeApp } from "../harness/site-order-hydration-4042.jsx";

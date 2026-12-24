@@ -22,15 +22,15 @@ const tscBin = path.join(
   path.dirname(createRequire(import.meta.url).resolve('typescript/package.json')),
   'bin/tsc',
 );
-const BABEL = ['@babel/core', '@novajs/babel-plugin'];
+const BABEL = ['@babel/core', '@nova_js/babel-plugin'];
 const JSX_ERROR =
-  '`compiler: "babel"` needs `@babel/core` and `@novajs/babel-plugin`: install them in the project, then restart the Vite process.';
+  '`compiler: "babel"` needs `@babel/core` and `@nova_js/babel-plugin`: install them in the project, then restart the Vite process.';
 const OPTION_ERROR =
   'the `babel` option needs `@babel/core`: install it in the project, then restart the Vite process.';
 
 // Outside the repo, so the plugin's imports cannot reach the repo's node_modules.
 const root = mkdtempSync(path.join(tmpdir(), 'nova-optional-babel-'));
-const pluginDir = path.join(root, 'node_modules/@novajs/vite-plugin');
+const pluginDir = path.join(root, 'node_modules/@nova_js/vite-plugin');
 afterAll(() => rmSync(root, { recursive: true, force: true }));
 
 function link(pkg: string) {
@@ -48,7 +48,7 @@ function compile(options: string) {
   writeFileSync(
     path.join(root, 'scenario.mjs'),
     `import { createServer } from 'vite';
-import nova from '@novajs/vite-plugin';
+import nova from '@nova_js/vite-plugin';
 const server = await createServer({
   root: ${JSON.stringify(root)},
   configFile: false,
@@ -94,7 +94,7 @@ beforeAll(async () => {
   for (const pkg of Object.keys(manifest.dependencies)) link(pkg);
   link('vite');
   link('nova-js');
-  link('@novajs/web');
+  link('@nova_js/web');
 
   writeFileSync(path.join(root, 'package.json'), '{"type":"module"}');
   mkdirSync(path.join(root, 'src'));

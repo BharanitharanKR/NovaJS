@@ -31,15 +31,17 @@ Pick a template with `--template basic` (signals, stores, async) or `--template 
 
 ### Add NovaJS to an existing Vite project
 
+The core package is `nova-js` (hyphen); everything else is under the `@nova_js/` scope (underscore).
+
 ```sh
-npm i nova-js @novajs/web
-npm i -D vite @novajs/vite-plugin
+npm i nova-js @nova_js/web
+npm i -D vite @nova_js/vite-plugin
 ```
 
 ```ts
 // vite.config.ts
 import { defineConfig } from "vite";
-import nova from "@novajs/vite-plugin";
+import nova from "@nova_js/vite-plugin";
 
 export default defineConfig({
   plugins: [nova()]
@@ -51,7 +53,7 @@ export default defineConfig({
 {
   "compilerOptions": {
     "jsx": "preserve",
-    "jsxImportSource": "@novajs/web"
+    "jsxImportSource": "@nova_js/web"
   }
 }
 ```
@@ -60,7 +62,7 @@ export default defineConfig({
 
 ```tsx
 import { createSignal } from "nova-js";
-import { render } from "@novajs/web";
+import { render } from "@nova_js/web";
 
 function Counter() {
   const [count, setCount] = createSignal(0);
@@ -79,7 +81,7 @@ render(() => <Counter />, document.getElementById("app")!);
 The component runs once on mount; reactivity is per expression, not per render. `{doubled()}` compiles to a tracked insert that touches only that one DOM position when `count()` changes.
 
 ```js
-import { template, delegateEvents, insert } from "@novajs/web";
+import { template, delegateEvents, insert } from "@nova_js/web";
 import { createSignal } from "nova-js";
 
 const _tmpl$ = /*#__PURE__*/ template(`<button>`);
@@ -112,7 +114,7 @@ Reads update on the next microtask (or call `flush()` for synchronous interop). 
 - Streaming SSR, progressive hydration, and server functions through the Vite plugin.
 - Native Oxc-based JSX compiler written in Rust, with a Babel fallback.
 - Router with config-object routes, typed params, lazy routes and preloading.
-- Custom renderers through `@novajs/universal`; Web Components through `@novajs/element`.
+- Custom renderers through `@nova_js/universal`; Web Components through `@nova_js/element`.
 - TypeScript-first, JSX-first.
 
 ## Learn
@@ -123,25 +125,25 @@ Reads update on the next microtask (or call `flush()` for synchronous interop). 
 - [`packages/router/README.md`](packages/router/README.md) and [`packages/vite-plugin/README.md`](packages/vite-plugin/README.md).
 - [`examples/`](examples/) — todos, hackernews (SPA and server components), chat, notes, canvas, and more.
 
-The API matches SolidJS 2.0, so the [SolidJS docs](https://docs.solidjs.com) also apply: read `solid-js` as `nova-js` and `@solidjs/*` as `@novajs/*`.
+The API matches SolidJS 2.0, so the [SolidJS docs](https://docs.solidjs.com) also apply: read `solid-js` as `nova-js` and `@solidjs/*` as `@nova_js/*`.
 
 ## Packages
 
-| Package                | Path                     | Purpose                                                               |
-| ---------------------- | ------------------------ | --------------------------------------------------------------------- |
-| `nova-js`              | `packages/nova`          | Core runtime — components, flow controls, context, hydration.         |
-| `@novajs/signals`      | `packages/signals`       | Reactive primitives — signals, memos, effects, stores.                |
-| `@novajs/web`          | `packages/web`           | Web platform runtime — `render`, `hydrate`, SSR, `Portal`, `dynamic`. |
-| `@novajs/router`       | `packages/router`        | Universal router.                                                     |
-| `@novajs/vite-plugin`  | `packages/vite-plugin`   | Vite integration — JSX compile, HMR, SSR, server functions.           |
-| `@novajs/compiler`     | `packages/compiler`      | Native (Rust/Oxc) JSX compiler.                                       |
-| `@novajs/babel-plugin` | `packages/babel-plugin`  | Babel JSX compiler.                                                   |
-| `@novajs/h`            | `packages/h`             | Hyperscript / JSX factory.                                            |
-| `@novajs/html`         | `packages/html`          | Build-less tagged template literals.                                  |
-| `@novajs/universal`    | `packages/universal`     | Runtime for custom renderers.                                         |
-| `@novajs/element`      | `packages/element`       | Web Components wrapper.                                               |
-| `@novajs/diagnostics`  | `packages/diagnostics`   | Dev-only diagnostics harness for tests and agents.                    |
-| `create-novajs`        | `packages/create-novajs` | Project generator (`npm create novajs`).                              |
+| Package                 | Path                     | Purpose                                                               |
+| ----------------------- | ------------------------ | --------------------------------------------------------------------- |
+| `nova-js`               | `packages/nova`          | Core runtime — components, flow controls, context, hydration.         |
+| `@nova_js/signals`      | `packages/signals`       | Reactive primitives — signals, memos, effects, stores.                |
+| `@nova_js/web`          | `packages/web`           | Web platform runtime — `render`, `hydrate`, SSR, `Portal`, `dynamic`. |
+| `@nova_js/router`       | `packages/router`        | Universal router.                                                     |
+| `@nova_js/vite-plugin`  | `packages/vite-plugin`   | Vite integration — JSX compile, HMR, SSR, server functions.           |
+| `@nova_js/compiler`     | `packages/compiler`      | Native (Rust/Oxc) JSX compiler.                                       |
+| `@nova_js/babel-plugin` | `packages/babel-plugin`  | Babel JSX compiler.                                                   |
+| `@nova_js/h`            | `packages/h`             | Hyperscript / JSX factory.                                            |
+| `@nova_js/html`         | `packages/html`          | Build-less tagged template literals.                                  |
+| `@nova_js/universal`    | `packages/universal`     | Runtime for custom renderers.                                         |
+| `@nova_js/element`      | `packages/element`       | Web Components wrapper.                                               |
+| `@nova_js/diagnostics`  | `packages/diagnostics`   | Dev-only diagnostics harness for tests and agents.                    |
+| `create-novajs`         | `packages/create-novajs` | Project generator (`npm create novajs`).                              |
 
 ## Developing NovaJS
 
@@ -156,7 +158,7 @@ pnpm test             # unit, type and typecheck suites
 
 Run an example with `pnpm --filter todos-example dev`.
 
-The core runtime (`nova-js`, `@novajs/signals`, `@novajs/web`, `@novajs/universal`, `@novajs/diagnostics`) always shares one version; release with [changesets](.changeset/README.md) (`pnpm bump`, then `pnpm version-packages`).
+The core runtime (`nova-js`, `@nova_js/signals`, `@nova_js/web`, `@nova_js/universal`, `@nova_js/diagnostics`) always shares one version; release with [changesets](.changeset/README.md) (`pnpm bump`, then `pnpm version-packages`).
 
 ## Browser support
 

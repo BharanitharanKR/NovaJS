@@ -1,10 +1,10 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  */
 import { expect, test } from "vitest";
 import { createDeferred, createMemo, createSignal, flush, Loading } from "nova-js";
-import { render } from "@novajs/web";
+import { render } from "@nova_js/web";
 
 /**
  * mizulu's report on #3710 — exact port of the playground

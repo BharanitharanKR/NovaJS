@@ -12,9 +12,9 @@
 // composer, a client component in a slot at the foot of the thread, and each
 // code block's Copy button, a client component in a slot in that block.
 import { createMemo, For, Loading, onCleanup } from "nova-js";
-import { dynamicComponent, getRequestEvent, redirect } from "@novajs/web";
-import type { Slot } from "@novajs/web/frames";
-import { formAction, liveQuery, type RouteSectionProps } from "@novajs/router";
+import { dynamicComponent, getRequestEvent, redirect } from "@nova_js/web";
+import type { Slot } from "@nova_js/web/frames";
+import { formAction, liveQuery, type RouteSectionProps } from "@nova_js/router";
 import Composer from "~/components/composer";
 import CopyCode from "~/components/copy-code";
 import * as db from "~/server/db";

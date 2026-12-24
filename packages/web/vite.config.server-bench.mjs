@@ -7,7 +7,7 @@
 import { defineConfig } from "vitest/config";
 // Test JSX compiles with the native Rust compiler by default;
 // `JSX_COMPILER=babel` switches to the Babel transform for A/B.
-import novaPlugin from "@novajs/vite-plugin";
+import novaPlugin from "@nova_js/vite-plugin";
 
 const compiler = process.env.JSX_COMPILER === "babel" ? "babel" : "native";
 import codspeedPlugin from "@codspeed/vitest-plugin";
@@ -43,11 +43,11 @@ export default defineConfig({
     conditions: ["node"],
     alias: {
       // as in vite.config.server.mjs: the server-function runtime and the
-      // codec subpaths it imports, ahead of the bare "@novajs/web" alias
-      "@novajs/web/server-functions/server": resolve(rootDir, "server-functions/dist/server.js"),
-      "@novajs/web/serialization/decode": resolve(rootDir, "serialization/dist/decode.js"),
-      "@novajs/web/serialization": resolve(rootDir, "serialization/dist/serialization.js"),
-      "@novajs/web": resolve(rootDir, "src/index.server.ts"),
+      // codec subpaths it imports, ahead of the bare "@nova_js/web" alias
+      "@nova_js/web/server-functions/server": resolve(rootDir, "server-functions/dist/server.js"),
+      "@nova_js/web/serialization/decode": resolve(rootDir, "serialization/dist/decode.js"),
+      "@nova_js/web/serialization": resolve(rootDir, "serialization/dist/serialization.js"),
+      "@nova_js/web": resolve(rootDir, "src/index.server.ts"),
       // Before "nova-js": a string alias prefix-matches its subpaths.
       "nova-js/internal": resolve(rootDir, "../nova/src/internal.ts"),
       "nova-js": resolve(rootDir, "../nova/src/server/index.ts")

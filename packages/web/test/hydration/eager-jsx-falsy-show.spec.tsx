@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  *
  * #3163: JSX stored eagerly in a variable and referenced by an initially
@@ -19,7 +19,7 @@
  */
 import { describe, expect, test, beforeEach, afterEach, vi } from "vitest";
 import { createSignal, flush, enableHydration, Show } from "nova-js";
-import { hydrate } from "@novajs/web";
+import { hydrate } from "@nova_js/web";
 
 enableHydration();
 

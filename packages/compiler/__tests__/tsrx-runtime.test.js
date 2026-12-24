@@ -33,7 +33,7 @@ function readRuntimeFixture(mode) {
 
 function compileRuntime(source, compiler, generate) {
   const options = {
-    moduleName: "@novajs/web",
+    moduleName: "@nova_js/web",
     builtIns,
     generate,
     wrapConditionals: true,
@@ -46,7 +46,7 @@ function compileRuntime(source, compiler, generate) {
 }
 
 // The runtime bundle is prod: `__DEV__` / `__OBSERVE__` (signals) are
-// `define`s below, but nova-js / @novajs/web gate dev code and observe
+// `define`s below, but nova-js / @nova_js/web gate dev code and observe
 // wiring on the `"_NOVA_DEV_"` / `"_NOVA_OBSERVE_"` string literals that
 // rollup's replace plugin rewrites at build time — esbuild `define` can't
 // reach a string literal, so a source-text replace mirrors the build here.
@@ -61,7 +61,7 @@ const workspaceSourceRoots = ["nova", "web", "signals", "universal"].map(
 async function loadRuntimeModule(code, generate) {
   const aliases = new Map([
     [
-      "@novajs/web",
+      "@nova_js/web",
       generate === "universal"
         ? path.join(repoRoot, "packages/universal/test/custom.js")
         : path.join(
@@ -73,7 +73,7 @@ async function loadRuntimeModule(code, generate) {
     ["nova-js", path.join(repoRoot, "packages/nova/src/index.ts")],
     // The web runtime reaches nova-js's seams through this subpath (#3470).
     ["nova-js/internal", path.join(repoRoot, "packages/nova/src/internal.ts")],
-    ["@novajs/signals", path.join(repoRoot, "packages/signals/src/index.ts")]
+    ["@nova_js/signals", path.join(repoRoot, "packages/signals/src/index.ts")]
   ]);
   const result = await build({
     stdin: {
@@ -100,7 +100,7 @@ async function loadRuntimeModule(code, generate) {
         name: "workspace-runtime-sources",
         setup(esbuild) {
           esbuild.onResolve(
-            { filter: /^(?:@novajs\/web|nova-js(?:\/internal)?|@novajs\/signals)$/ },
+            { filter: /^(?:@nova_js\/web|nova-js(?:\/internal)?|@nova_js\/signals)$/ },
             args => ({
               path: aliases.get(args.path)
             })
@@ -170,7 +170,7 @@ afterAll(() => {
 describe.each(["babel", "oxc"])("%s TSRX runtime behavior", compiler => {
   test.each(["dom", "ssr"])("executes semicolonless setup once in %s", async generate => {
     const source = `
-      import { ${generate === "dom" ? "render" : "renderToString"} } from "@novajs/web";
+      import { ${generate === "dom" ? "render" : "renderToString"} } from "@nova_js/web";
       export let calls = 0;
       function View() @{
         const label = "café 🚀"
@@ -197,7 +197,7 @@ describe.each(["babel", "oxc"])("%s TSRX runtime behavior", compiler => {
 
   test("executes statement containers in expression positions", async () => {
     const source = `
-      import { render } from "@novajs/web";
+      import { render } from "@nova_js/web";
 
       export function View({ name }) @{
         const title = @{
@@ -235,7 +235,7 @@ describe.each(["babel", "oxc"])("%s TSRX runtime behavior", compiler => {
     // read live under a custom key, `err()` is the ErrorAccessor.
     const source = `
       import { createSignal, flush } from "nova-js";
-      import { render } from "@novajs/web";
+      import { render } from "@nova_js/web";
 
       const [rows, setRows] = createSignal([
         { id: 1, label: "one", extra: "first" },
@@ -303,7 +303,7 @@ describe.each(["babel", "oxc"])("%s TSRX runtime behavior", compiler => {
   )("renders a statement-position annotated loop in %s with %s", async (mode, annotation) => {
     const source = `
       import { createSignal, flush } from "nova-js";
-      import { ${mode === "ssr" ? "renderToString" : "render"} } from "@novajs/web";
+      import { ${mode === "ssr" ? "renderToString" : "render"} } from "@nova_js/web";
       const [items, setItems] = createSignal([
         { id: 1, label: "one" }, { id: 2, label: "two" }
       ]);

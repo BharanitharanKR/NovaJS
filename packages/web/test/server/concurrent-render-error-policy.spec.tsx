@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  *
  * Concurrent renders × the server error hook. Each render's `onError` is
  * that request's policy: it hears the render's own failures and its return
@@ -22,7 +22,7 @@ import {
   renderToStream,
   renderToString,
   type ServerErrorContext
-} from "@novajs/web";
+} from "@nova_js/web";
 import { NotReadyError, createMemo } from "nova-js";
 import { sharedConfig } from "nova-js/internal";
 import {
@@ -30,9 +30,9 @@ import {
   handleServerFunctionRequest,
   registerServerFunction,
   registerServerReference
-} from "@novajs/web/server-functions/server";
-import { createServerReference as clientReference } from "@novajs/web/server-functions/client";
-import type { JSX } from "@novajs/web";
+} from "@nova_js/web/server-functions/server";
+import { createServerReference as clientReference } from "@nova_js/web/server-functions/client";
+import type { JSX } from "@nova_js/web";
 
 const RequestContext = Symbol.for("nova.RequestContext");
 const delay = (ms: number) => new Promise(r => setTimeout(r, ms));

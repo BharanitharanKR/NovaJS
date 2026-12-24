@@ -1287,7 +1287,7 @@ dom-expressions SSR/frame streams share one substrate, without Start owning a
 separate serialization stack.
 
 > **Coordination note.** This is a multi-repo change:
-> `dom-expressions` → `@novajs/web` → SolidStart (whose
+> `dom-expressions` → `@nova_js/web` → SolidStart (whose
 > `packages/start/src/fns/serialization.ts` is the duplicate to reconcile). The
 > migration is coupled across repos and should be tracked as its own dependency,
 > not assumed local.

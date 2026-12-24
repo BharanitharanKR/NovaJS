@@ -1,7 +1,7 @@
 import { getOwner, getNextChildId, getContext, devPeekNextChildId } from "./signals.js";
 import type { Context, ShellContainer } from "./signals.js";
 import type { BoundaryEvent } from "./observe.js";
-import type { NavigationRef, Observe } from "@novajs/signals";
+import type { NavigationRef, Observe } from "@nova_js/signals";
 
 export type SSRTemplateObject =
   | { t: string[]; h: Function[]; p: Promise<any>[] }
@@ -69,25 +69,25 @@ export type HydrationContext = {
   registerModule?: (moduleUrl: string, entryUrl: string) => void;
   /**
    * Resolve a module's client assets from the asset manifest. Set by
-   * the @novajs/web server renderer. Resolver manifests (dev servers answering from a live
+   * the @nova_js/web server renderer. Resolver manifests (dev servers answering from a live
    * module graph) may return a promise and may resolve css entries to
    * inline-style descriptors instead of URLs.
    */
   resolveAssets?: (moduleUrl: string) => ResolvedAssets | null | Promise<ResolvedAssets | null>;
   /**
-   * Synchronous resolution fast path. Set by @novajs/web for object
+   * Synchronous resolution fast path. Set by @nova_js/web for object
    * manifests (sync by nature) and for resolver manifests providing
    * `resolveSync`; used by sync consumers like lazy's moduleUrl getter.
    */
   resolveAssetsSync?: (moduleUrl: string) => ResolvedAssets | null | undefined;
   /** Retrieve the moduleUrl-to-entryUrl map for a boundary. */
   getBoundaryModules?: (id: string) => Record<string, string> | null;
-  /** @internal Tracks which Loading boundary is currently rendering. Set by @novajs/web via applyAssetTracking(). */
+  /** @internal Tracks which Loading boundary is currently rendering. Set by @nova_js/web via applyAssetTracking(). */
   _currentBoundaryId?: string | null;
   /**
    * @internal The seam a `<Loading>` boundary files its `"boundary"` record
    * through for the response's `Server-Timing` (`nova-boundary` is a
-   * projection of the record). Set by @novajs/web at render start in
+   * projection of the record). Set by @nova_js/web at render start in
    * observe builds; `ssrLoadingBoundary` calls it with the record of each
    * boundary that waited and settled before the shell — the ones whose wait
    * the head can still account for — under its own gate (dev, or a
@@ -97,7 +97,7 @@ export type HydrationContext = {
   /**
    * @internal The seam a router's initial-route declaration reaches the
    * render's `"render"` record through (`RenderEvent.route`). Set by
-   * @novajs/web at render start in observe builds while a `"render"`
+   * @nova_js/web at render start in observe builds while a `"render"`
    * listener exists; the server entry's `OBSERVE.attribution.withOrigin`
    * calls it with an `initial` ref (there is no engine on the server — the
    * declaration is the whole of what the call does here). The ref is kept
@@ -108,14 +108,14 @@ export type HydrationContext = {
   /**
    * @internal Containment channel for errors surfacing in async resume loops
    * (boundary retries, flush passes), where nothing is on the stack to catch
-   * a throw. Set by @novajs/web's renderToStream: reports through the
+   * a throw. Set by @nova_js/web's renderToStream: reports through the
    * render's onError and winds the render down — the request fails, the
    * process survives.
    */
   failRender?: (err: any) => void;
   /**
    * @internal The per-request server error hook (`renderToStream`'s
-   * `onError`), set by @novajs/web. The boundaries read it off the context
+   * `onError`), set by @nova_js/web. The boundaries read it off the context
    * they were created under and hand it to `reportServerError`, ahead of the
    * ambient registration — never off the module global, which may be
    * another request's context by the time an async failure lands.
@@ -124,26 +124,26 @@ export type HydrationContext = {
   /**
    * @internal The scope the server error hook's once-per-error ledger keys
    * on for this render (see `reportServerError`): the request event it
-   * started under, else an object of its own. Set by @novajs/web.
+   * started under, else an object of its own. Set by @nova_js/web.
    */
   _errorScope?: object;
   /**
    * @internal Tells the renderer that an `<Errored>` contained `error` and
    * sends `wire` in its place. A rejection the renderer cannot encode does
    * not fail the render when its reason is one of the two. Set by
-   * @novajs/web's renderToStream.
+   * @nova_js/web's renderToStream.
    */
   contained?: (error: unknown, wire: unknown) => void;
   /**
    * @internal Whether the shell has flushed — a fragment that fails now
    * rejects to the client (`handling: "client"`) rather than failing the
-   * request or inlining into a parent's fallback. Set by @novajs/web's
+   * request or inlining into a parent's fallback. Set by @nova_js/web's
    * renderToStream.
    */
   flushed?: () => boolean;
   /**
    * @internal The shell while the renderer still holds it (see
-   * `ShellContainer`). Set by @novajs/web's renderToStream.
+   * `ShellContainer`). Set by @nova_js/web's renderToStream.
    */
   shell?: ShellContainer;
   /**
@@ -158,7 +158,7 @@ export type HydrationContext = {
    * @internal True during a Loading discovery pass — the only render phase
    * with a retryable NotReady catch. Set/restored by
    * `runWithBoundaryErrorContext` when a boundaryId is passed; read by
-   * @novajs/web's head registry to escalate pending head-tag props into a
+   * @nova_js/web's head registry to escalate pending head-tag props into a
    * boundary suspension instead of a flush-time warn-and-drop.
    */
   _loadingPhase?: boolean;
@@ -184,11 +184,11 @@ export type HydrationContext = {
    * knowable end that isn't a fragment or a serialized promise — a
    * server-consumed async iterable feeding live bindings (a bounded async
    * trace) — keeps the response open until it completes. Set by
-   * @novajs/web's render core; holds gate only the end of the response.
+   * @nova_js/web's render core; holds gate only the end of the response.
    */
   hold?: () => () => void;
   /**
-   * Document renders only (set alongside `commit` by @novajs/web's
+   * Document renders only (set alongside `commit` by @nova_js/web's
    * document live-hole arming): told when the render serves something a
    * later commit in this response will replace — a server-owned async
    * iterable classified to pump, a loading value or seed served ahead of
@@ -238,11 +238,11 @@ if (IS_DEV) sharedConfig.devPeekNextContextId = devPeekNextChildId;
 // The render a call made outside a render pass belongs to (`preload()`, the
 // `moduleUrl` getter — a router warming a route, a route data function, code
 // after an `await`): the caller's own, found by walking its owner to the root
-// its renderer claimed. `@novajs/web` files each render's root owner → its
+// its renderer claimed. `@nova_js/web` files each render's root owner → its
 // context in a process-wide WeakMap under this registered symbol, releasing
 // it on the root's disposal. The module-global `sharedConfig.context` is
 // whichever render started or finished last — possibly another request's.
-const RENDER_ROOTS = Symbol.for("@novajs/web/render-roots");
+const RENDER_ROOTS = Symbol.for("@nova_js/web/render-roots");
 
 export function callerRenderContext(): HydrationContext | undefined {
   const roots = (globalThis as any)[RENDER_ROOTS] as WeakMap<object, HydrationContext> | undefined;
@@ -263,7 +263,7 @@ export function callerRenderContext(): HydrationContext | undefined {
  * context under a render is the fact the server has nowhere else to learn
  * — the route a request resolved to, for the request's `"render"` record
  * (`RenderEvent.route`). Filed through the render context's `_declareRoute`
- * seam, which @novajs/web installs while a `"render"` listener exists; a
+ * seam, which @nova_js/web installs while a `"render"` listener exists; a
  * non-initial ref (nothing writes a location on the server) and a call
  * outside a render are `fn()` as before. A host that bundles the runtime
  * twice (two copies of this entry over one core) wraps twice, each copy

@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  *
  * Fixture for the DOCUMENT face of a live server component (Stage 8 B3):
  * `dynamic(() => room("a"))` where `room` is `live(...)` and answers with a
@@ -11,7 +11,7 @@
  * branded component) and the client's live reference.
  */
 import { createMemo, createSignal, Loading } from "nova-js";
-import { dynamic } from "@novajs/web";
+import { dynamic } from "@nova_js/web";
 
 // One function id per replay mode: a document boundary is claimable exactly
 // once per page (module state in the frames client), and the hydration spec

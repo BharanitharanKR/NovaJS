@@ -13,8 +13,8 @@
 // asked. Every server function runs through `wrapInvocation`, so this one
 // place marks those as safe to send (anything else crosses as a generic
 // error) and answers 409: the request was fine, the room's state said no.
-import { markSafeError, respond } from "@novajs/web";
-import { configureServerFunctionsServer } from "@novajs/web/server-functions/server";
+import { markSafeError, respond } from "@nova_js/web";
+import { configureServerFunctionsServer } from "@nova_js/web/server-functions/server";
 import { Rejected } from "~/server/room";
 
 const refuse = (err: unknown): never => {

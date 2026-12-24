@@ -147,4 +147,4 @@ for the toggle's label; `todos-server`'s count wants it.
    occurrence's computation, the morph skip.
 4. Docs in the same PR: §9.2.3 (text joins the position kinds; the finding
    list and the open item, and the raw-text rule), the frames skill,
-   `08-dev-diagnostics.md`; changeset for `@novajs/web`.
+   `08-dev-diagnostics.md`; changeset for `@nova_js/web`.

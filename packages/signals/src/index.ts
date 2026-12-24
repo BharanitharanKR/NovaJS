@@ -38,9 +38,9 @@ export {
  * outside dev builds.
  */
 export { setConsoleFooter } from "./core/index.js";
-/** @internal Ref callbacks run like a render effect callback at creation (#4761): `@novajs/web`/`@novajs/universal` `ref()`. */
+/** @internal Ref callbacks run like a render effect callback at creation (#4761): `@nova_js/web`/`@nova_js/universal` `ref()`. */
 export { runRefCallback } from "./core/index.js";
-/** @internal Dev event handler reads (#1742): compiled dev DOM output reads a handler expression in a strict window that keeps tracking — `@novajs/web`'s `strictHandler`. Calls `fn` outside dev builds. */
+/** @internal Dev event handler reads (#1742): compiled dev DOM output reads a handler expression in a strict window that keeps tracking — `@nova_js/web`'s `strictHandler`. Calls `fn` outside dev builds. */
 export { strictReadTracked } from "./core/index.js";
 /** @internal The verdict windows' read (core.ts): non-null while a `latest()` or `isPending()` window is open — nova-js's narrowed accessors (#4648). */
 export { verdict } from "./core/index.js";
@@ -53,7 +53,7 @@ export { forgetThrownRead } from "./core/dev.js";
 /** @internal The pre-write hook (`setWriteHook` in core/core.ts); the server-components client's deferred hydration. */
 /** @internal Plain-signal identities and the dev read watch (dependency edges; the server-components client). */
 export { setWriteHook, setSignalIdentities, setReadWatch, signalName } from "./core/index.js";
-/** @internal Boundary swaps and off-screen nodes (F-3): `@novajs/web`'s head registry withdraws the tags of content behind a fallback (#4873). */
+/** @internal Boundary swaps and off-screen nodes (F-3): `@nova_js/web`'s head registry withdraws the tags of content behind a fallback (#4873). */
 export { setSwapHook, isHidden, heldRead, actionDepth } from "./core/index.js";
 /** @internal Store dependency edges: the name a store proxy's writes go by (the server-components client). */
 export { storeName } from "./store/edges.js";
@@ -61,7 +61,7 @@ import { DEV as _DEV, OBSERVE as _OBSERVE, type Dev, type Observe } from "./core
 /**
  * Observe tier (diagnostics channel, attribution hook slot + interaction
  * frame): dev and observe builds. The attribution engine itself is the
- * `@novajs/signals/attribution` entry.
+ * `@nova_js/signals/attribution` entry.
  */
 export const OBSERVE: Observe | undefined = __OBSERVE__ ? _OBSERVE : undefined;
 /** Dev tier (devtools hooks, graph traversal, console reporting): dev builds only. */

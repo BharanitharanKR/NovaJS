@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  *
  * `onHydrationEnd` as public API (`nova-js`, `@experimental`, #4000): the
@@ -13,7 +13,7 @@
  */
 import { afterEach, describe, expect, test, vi } from "vitest";
 import { flush, onHydrationEnd } from "nova-js";
-import { hydrate } from "@novajs/web";
+import { hydrate } from "@nova_js/web";
 
 const macrotask = () => new Promise(r => setTimeout(r, 0));
 const microtask = () => Promise.resolve();

@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  *
  * G9 — one deferred answer for "the page may still deliver this boundary"
@@ -17,7 +17,7 @@
  */
 import { afterEach, describe, expect, test } from "vitest";
 import { createRoot, Loading } from "nova-js";
-import { hydrate } from "@novajs/web";
+import { hydrate } from "@nova_js/web";
 import {
   bootPage,
   fillHtml,

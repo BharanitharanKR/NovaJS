@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  */
 // Context through nested slot fills — client half (adoption-time mounting).
 // Hydrates the document test/server/frame-nested-fill-context.spec.tsx

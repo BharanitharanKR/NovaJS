@@ -1,6 +1,6 @@
-import { serverRouteComponent, type RouteParams, type ServerRouteArgs } from "@novajs/router";
-import { respond } from "@novajs/web";
-import { GET } from "@novajs/web/server-functions";
+import { serverRouteComponent, type RouteParams, type ServerRouteArgs } from "@nova_js/router";
+import { respond } from "@nova_js/web";
+import { GET } from "@nova_js/web/server-functions";
 import { cacheable } from "~/server/cache";
 import * as hn from "~/server/hn";
 

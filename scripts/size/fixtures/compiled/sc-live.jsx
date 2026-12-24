@@ -8,11 +8,11 @@
 // splits this page's eager graph in two (the shared runtime in a chunk the
 // entry imports statically — the scenario's ledger note in scenarios.js);
 // bundle.mjs counts both.
-import { hydrate } from "@novajs/web";
+import { hydrate } from "@nova_js/web";
 import { dynamicComponent } from "nova-js";
 import { action, createSignal, isPending, latest } from "nova-js";
-import { installServerComponents } from "@novajs/web/frames";
-import { createServerReference, live, GET } from "@novajs/web/server-functions/client";
+import { installServerComponents } from "@nova_js/web/frames";
+import { createServerReference, live, GET } from "@nova_js/web/server-functions/client";
 import Shell from "./sc-shell.jsx";
 
 installServerComponents();

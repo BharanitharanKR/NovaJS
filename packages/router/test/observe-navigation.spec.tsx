@@ -5,7 +5,7 @@
 // the hold names the exact route it landed on. Nothing here exists in the
 // production build: `OBSERVE` is undefined there and the declaration folds out.
 import { createMemo, createSignal } from "nova-js";
-import { render } from "@novajs/web";
+import { render } from "@nova_js/web";
 import { attribution, feedback } from "nova-js/attribution";
 import { vi } from "vitest";
 import {

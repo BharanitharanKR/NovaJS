@@ -55,7 +55,7 @@ Explore the official [documentation](https://docs.solidjs.com/solid-router) for 
 
 ```bash
 # use preferred package manager
-npm add @novajs/router
+npm add @nova_js/router
 ```
 
 Define your routes as config objects and create the router outside JSX. The instance is the provider component, and `paths` is a typed URL builder inferred from the tree:
@@ -63,7 +63,7 @@ Define your routes as config objects and create the router outside JSX. The inst
 ```tsx
 // app/router.ts
 import { lazy } from "nova-js";
-import { createRouter } from "@novajs/router";
+import { createRouter } from "@nova_js/router";
 
 export const Router = createRouter({
   routes: [
@@ -110,7 +110,7 @@ Mount it by rendering the instance. The render-prop child is your root layout �
 
 ```tsx
 // app/index.tsx
-import { render } from "@novajs/web";
+import { render } from "@nova_js/web";
 import { Router } from "./router";
 
 render(
@@ -207,7 +207,7 @@ Params are decoded: on `/users/%E7%8C%AB` (`/users/猫`), `id` is `"猫"`, and `
 By default `params` is an open record — every key is `string | undefined`, even when the pattern guarantees it. Wrap a route in `defineRoute` and its `component` and `preload` are typed from the route's own `path`:
 
 ```tsx
-import { defineRoute } from "@novajs/router";
+import { defineRoute } from "@nova_js/router";
 
 const story = defineRoute({
   path: "/stories/:id/:tab?",
@@ -226,7 +226,7 @@ const story = defineRoute({
 For components declared away from their route, `RouteProps` takes a path witness — the same `paths` node you navigate with (`import type` keeps the instance out of the runtime graph, so no cycle) — plus an optional data type:
 
 ```tsx
-import type { RouteComponent, RouteProps } from "@novajs/router";
+import type { RouteComponent, RouteProps } from "@nova_js/router";
 import type { Router } from "./app/router";
 
 function Story(props: RouteProps<typeof Router.paths.stories, StoryData>) {
@@ -249,7 +249,7 @@ When no instance is in scope at the definition site — most notably [file-syste
 Each parameter can be validated with a `MatchFilter` — an enum array, a regex, or a predicate. If validation fails, the route doesn't match:
 
 ```tsx
-import { int, type MatchFilters } from "@novajs/router";
+import { int, type MatchFilters } from "@nova_js/router";
 
 const filters: MatchFilters = {
   parent: ["mom", "dad"], // enum values
@@ -378,7 +378,7 @@ Nova's experimental [server components](https://github.com/solidjs/solid/blob/ma
 
 ```tsx
 // story.tsx — the source owns its key
-import { query, type ServerRouteArgs } from "@novajs/router";
+import { query, type ServerRouteArgs } from "@nova_js/router";
 
 export const getStory = query(async ({ params }: ServerRouteArgs<{ id: string }>) => {
   "use server";
@@ -432,11 +432,11 @@ render(() => <Router routes={routes} />, document.body);
 
 ### File-System Routes
 
-The `@novajs/router/fs` adapter turns a `file-routes` manifest into route definitions — the app imports the virtual module, the adapter maps it:
+The `@nova_js/router/fs` adapter turns a `file-routes` manifest into route definitions — the app imports the virtual module, the adapter maps it:
 
 ```tsx
 import { pageRoutes } from "virtual:file-routes";
-import { fileRoutes } from "@novajs/router/fs";
+import { fileRoutes } from "@nova_js/router/fs";
 
 export const Router = createRouter({ routes: fileRoutes(pageRoutes) });
 ```
@@ -445,8 +445,8 @@ Route files export their component as `default` and everything else as a `route`
 
 ```tsx
 // routes/blog/[id].tsx
-import { int } from "@novajs/router";
-import { defineFileRoute } from "@novajs/router/fs";
+import { int } from "@nova_js/router";
+import { defineFileRoute } from "@nova_js/router/fs";
 
 export const route = defineFileRoute("/blog/:id", {
   matchFilters: { id: int },
@@ -467,8 +467,8 @@ A route file's page can be a [server component](#server-component-routes-experim
 
 ```tsx
 // routes/stories/[id].tsx
-import { defineFileRoute } from "@novajs/router/fs";
-import type { ServerRouteArgs } from "@novajs/router";
+import { defineFileRoute } from "@nova_js/router/fs";
+import type { ServerRouteArgs } from "@nova_js/router";
 
 export const route = defineFileRoute("/stories/:id", { search: storySearch });
 
@@ -537,7 +537,7 @@ a[data-pending] {
 `data-pending` is opt-in, so an app that never shows pending link state doesn't ship the code that computes it. Pass the `pendingLinks` plugin to the router:
 
 ```tsx
-import { createRouter, pendingLinks } from "@novajs/router";
+import { createRouter, pendingLinks } from "@nova_js/router";
 
 const Router = createRouter({ routes, links: pendingLinks });
 ```
@@ -554,7 +554,7 @@ An `aria-current` you write yourself (`aria-current="step"` in a stepper, say) i
 For component-library links that need reactive state beyond CSS, `useLinkState` is the programmatic counterpart of the attribute vocabulary:
 
 ```tsx
-import { useLinkState } from "@novajs/router";
+import { useLinkState } from "@nova_js/router";
 
 function TabLink(props: { href: string; children: JSX.Element }) {
   const link = useLinkState(() => props.href);
@@ -571,7 +571,7 @@ function TabLink(props: { href: string; children: JSX.Element }) {
 The router can warm a link's route before it is clicked: preloading **code** loads the matched routes' `lazy()` components (and any [lazy subtree](#lazy-route-subtrees) on the way), and preloading **data** also runs their [preload functions](#preload-functions) with `intent: "preload"`. Nothing is preloaded unless you opt in. Earlier versions preloaded on hover, focus, and touch by default; that built-in is gone. A boolean `preloadLinks` is a type error and, in development, a warning — it preloads nothing.
 
 ```tsx
-import { createRouter, intentPreload } from "@novajs/router";
+import { createRouter, intentPreload } from "@nova_js/router";
 
 const Router = createRouter({ routes, preloadLinks: intentPreload() });
 ```
@@ -672,7 +672,7 @@ getUser.keyFor(5); // "users[5]"
 
 Revalidate with the `revalidate` export or by setting `revalidate` keys on action responses — the whole key invalidates every entry for the query, `keyFor` invalidates one.
 
-A query may also redirect: a guard read that throws or returns `redirect()` (from `@novajs/web`) navigates instead of resolving. A path starting with a single `/` is a full path, as everywhere in the router: the `base` is never added, so `redirect(paths.login)` and `redirect("/app/login")` both land on `/app/login` under `base: "/app"`. Same-origin targets navigate softly with `replace` only within the router's base, when the history integration can represent their URL; otherwise they navigate the document. On the client, a `Location` header only navigates for redirect statuses (301, 302, 303, 307, 308). For example, returning `respond({ id: 1 }, { status: 201, headers: { Location: "/items/1" } })` delivers `{ id: 1 }` without navigating. Any `revalidate` keys on a redirect response invalidate first, and the client read stays pending so nothing renders the redirect as data. This holds for `"use server"` queries too, where the transport carries the redirect to the client rather than letting `fetch` follow it. The carrier takes precedence over `Location`.
+A query may also redirect: a guard read that throws or returns `redirect()` (from `@nova_js/web`) navigates instead of resolving. A path starting with a single `/` is a full path, as everywhere in the router: the `base` is never added, so `redirect(paths.login)` and `redirect("/app/login")` both land on `/app/login` under `base: "/app"`. Same-origin targets navigate softly with `replace` only within the router's base, when the history integration can represent their URL; otherwise they navigate the document. On the client, a `Location` header only navigates for redirect statuses (301, 302, 303, 307, 308). For example, returning `respond({ id: 1 }, { status: 201, headers: { Location: "/items/1" } })` delivers `{ id: 1 }` without navigating. Any `revalidate` keys on a redirect response invalidate first, and the client read stays pending so nothing renders the redirect as data. This holds for `"use server"` queries too, where the transport carries the redirect to the client rather than letting `fetch` follow it. The carrier takes precedence over `Location`.
 
 ### `liveQuery`
 
@@ -708,11 +708,11 @@ The callable carries the `query` conventions (`key`, `keyFor`) plus a reactive `
 
 ### `formAction`
 
-A form action is _an action with a URL_ — Nova's `action` primitive plus a form binding: URL addressability, submission tracking, `aria-busy`, and no-JS posts. Data helpers come from the router; response helpers (`redirect`, `reload`) come from `@novajs/web` — they're protocol-level and work without the router:
+A form action is _an action with a URL_ — Nova's `action` primitive plus a form binding: URL addressability, submission tracking, `aria-busy`, and no-JS posts. Data helpers come from the router; response helpers (`redirect`, `reload`) come from `@nova_js/web` — they're protocol-level and work without the router:
 
 ```tsx
-import { formAction } from "@novajs/router";
-import { redirect } from "@novajs/web";
+import { formAction } from "@nova_js/router";
+import { redirect } from "@nova_js/web";
 import { paths } from "./router";
 
 const updateUser = formAction(async (form: FormData) => {
@@ -753,7 +753,7 @@ For optimistic UI, attach owner-scoped hooks to the action and use Nova's optimi
 
 ```tsx
 import { createOptimisticStore } from "nova-js";
-import { formAction, query } from "@novajs/router";
+import { formAction, query } from "@nova_js/router";
 
 const getTodos = query(async () => fetchTodos(), "todos");
 const [todos, setTodos] = createOptimisticStore(() => getTodos(), []);
@@ -966,7 +966,7 @@ const breadcrumbs = createMemo(() => matches().map(m => m.route.info?.breadcrumb
 `info` is freeform by default; augment `RouteInfo` to type it app-wide — declared keys are checked at route definitions and typed on reads:
 
 ```ts
-declare module "@novajs/router" {
+declare module "@nova_js/router" {
   interface RouteInfo {
     breadcrumb?: string;
   }
@@ -1025,7 +1025,7 @@ useBeforeLeave((e: BeforeLeaveEventArgs) => {
 History adapters are plain imports, so unused ones never enter your bundle:
 
 ```tsx
-import { createRouter, hashHistory, memoryHistory } from "@novajs/router";
+import { createRouter, hashHistory, memoryHistory } from "@nova_js/router";
 
 // hash mode
 const Router = createRouter({ routes, history: hashHistory() });
@@ -1064,10 +1064,10 @@ Router.match("/users/2/settings?tab=x");
 
 ## Server Integration
 
-Framework handler wiring lives in `@novajs/router/server`. The integration accepts the router instance directly — its routes, base, and preload are the single source of truth:
+Framework handler wiring lives in `@nova_js/router/server`. The integration accepts the router instance directly — its routes, base, and preload are the single source of truth:
 
 ```tsx
-import { createFlightDataCollector } from "@novajs/router/server";
+import { createFlightDataCollector } from "@nova_js/router/server";
 import { Router } from "./app/router";
 
 const collectFlightData = createFlightDataCollector(Router);
@@ -1075,7 +1075,7 @@ const collectFlightData = createFlightDataCollector(Router);
 
 `createFlightDataCollector` produces the single-flight hook: after a mutation it reruns the route data the mutation invalidated for the page the client is on (or is redirected to), folding fresh data into the same response. This policy previously lived inside SolidStart; the router now owns it, so custom server setups get single-flight mutations without a framework.
 
-The no-JS form convention needs no wiring at all: the server function runtime answers form posts made without the client runtime by redirecting back with the outcome in a one-shot flash cookie, and the router's SSR reads it into submission state. To configure it (e.g. a base path), pass `createNoJSHandler(options)` from `@novajs/web/server-functions/server` as the handler's `handleNoJS`.
+The no-JS form convention needs no wiring at all: the server function runtime answers form posts made without the client runtime by redirecting back with the outcome in a one-shot flash cookie, and the router's SSR reads it into submission state. To configure it (e.g. a base path), pass `createNoJSHandler(options)` from `@nova_js/web/server-functions/server` as the handler's `handleNoJS`.
 
 ## Migration from 0.x
 
@@ -1124,8 +1124,8 @@ Route props map 1:1 onto definition keys (`path`, `component`, `preload`, `match
 
 - `<Navigate>` → call `useNavigate()` during component setup, or redirect from a preload
 - `useCurrentMatches` → `useRouteMatches` (same behavior)
-- `redirect` / `reload` → import from `@novajs/web`; they're protocol-level and work without the router
-- `json(data, init)` → `respond(data, init)` from `@novajs/web`
+- `redirect` / `reload` → import from `@nova_js/web`; they're protocol-level and work without the router
+- `json(data, init)` → `respond(data, init)` from `@nova_js/web`
 - `cache` (deprecated alias) → `query`
 - `action` → `formAction` (`Action` → `FormAction`); the old names remain as deprecated aliases with a dev warning. `action` is nova-js's own primitive.
 - `useAction` → deprecated with no replacement; call the server function or a core `action` directly

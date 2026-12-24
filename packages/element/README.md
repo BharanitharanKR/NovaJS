@@ -13,7 +13,7 @@ This library extends [Nova](https://github.com/solidjs/solid) by adding Custom W
 ## Installation
 
 ```sh
-npm i nova-element nova-js @novajs/babel-plugin
+npm i nova-element nova-js @nova_js/babel-plugin
 ```
 
 ## Custom Elements

@@ -11,7 +11,7 @@
  */
 import { action, createMemo, createRoot, createSignal, For, Loading, Show } from "nova-js";
 import { vi } from "vitest";
-import { claimElementTree, redirect, render } from "@novajs/web";
+import { claimElementTree, redirect, render } from "@nova_js/web";
 import {
   formAction as routerAction,
   createRouter,

@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  *
  * #4042: the server minted the preview's site id after the docs site's
@@ -11,7 +11,7 @@
  */
 import { expect, test, vi } from "vitest";
 import { enableHydration, flush } from "nova-js";
-import { hydrate } from "@novajs/web";
+import { hydrate } from "@nova_js/web";
 import { installServerComponents } from "../../frames/src/client.js";
 import { createServerReference } from "../../server-functions/src/client.js";
 import { makeHost } from "../lifecycle-matrix/harness.js";

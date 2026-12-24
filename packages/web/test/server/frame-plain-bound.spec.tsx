@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  *
  * The plain-response streaming bound (frames savings pass §6 decision 4,
  * ruled 2026-10-06; frames-rulings §"The server half" (ii)). A plain
@@ -14,7 +14,7 @@
  */
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { createMemo } from "nova-js";
-import { Loading } from "@novajs/web";
+import { Loading } from "@nova_js/web";
 import { renderServerComponent, serverComponentResponse } from "../../frames/src/frame-sink.js";
 import { ChunkReader } from "../../server-functions/src/shared.js";
 import { completion, has, records, values, writesSegment } from "./wire.js";

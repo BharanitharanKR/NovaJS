@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  *
  * Two <Loading> boundaries in one insert, each waiting on its own lazy()
@@ -9,7 +9,7 @@
  */
 import { expect, test } from "vitest";
 import { flush, lazy, Loading } from "nova-js";
-import { hydrate } from "@novajs/web";
+import { hydrate } from "@nova_js/web";
 const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));
 for (const first of ["B", "C"])
   test(`two lazy sibling boundaries, ${first} lands first`, async () => {

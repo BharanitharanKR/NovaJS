@@ -5,7 +5,7 @@ import {
   createSignal as createSignalBase,
   flush
 } from "nova-js";
-import { render } from "@novajs/web";
+import { render } from "@nova_js/web";
 import { createRouter, memoryHistory, useIsRouting, useNavigate } from "../src/index.js";
 import { routingState } from "../src/pending.js";
 import { createRouterContext } from "../src/routing.js";

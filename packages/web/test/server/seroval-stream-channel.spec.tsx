@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  *
  * A seroval stream written through the render's `serialize` funnel crosses
  * the channel guard as the codec's own value, whichever shape the installed
@@ -8,7 +8,7 @@
  */
 import { describe, expect, test } from "vitest";
 import { createStream } from "seroval";
-import { renderToStream } from "@novajs/web";
+import { renderToStream } from "@nova_js/web";
 import { sharedConfig } from "nova-js/internal";
 
 describe("renderToStream: a seroval stream on a channel", () => {

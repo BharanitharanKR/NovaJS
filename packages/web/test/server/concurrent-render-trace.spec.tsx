@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  *
  * `getTraceContext()` × concurrent renders outside any request scope (a bare
  * `renderToString`/`renderToStream`, no framework, no
@@ -9,8 +9,8 @@
  * caller's own render, found through its owner, or not at all.
  */
 import { afterEach, beforeEach, describe, expect, test } from "vitest";
-import { renderToStream, renderToString, getTraceContext } from "@novajs/web";
-import type { RenderLive, TraceContext } from "@novajs/web";
+import { renderToStream, renderToString, getTraceContext } from "@nova_js/web";
+import type { RenderLive, TraceContext } from "@nova_js/web";
 import { OBSERVE, createMemo, getOwner, runWithOwner, type Owner } from "nova-js";
 
 const RequestContext = Symbol.for("nova.RequestContext");

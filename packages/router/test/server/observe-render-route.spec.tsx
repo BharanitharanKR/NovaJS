@@ -7,9 +7,9 @@
 // is the whole of what the call does there.
 import { vi } from "vitest";
 import { OBSERVE } from "nova-js";
-import { renderToStream, renderToString } from "@novajs/web";
-import type { RenderEvent } from "@novajs/web";
-import { provideRequestEvent } from "@novajs/web/storage";
+import { renderToStream, renderToString } from "@nova_js/web";
+import type { RenderEvent } from "@nova_js/web";
+import { provideRequestEvent } from "@nova_js/web/storage";
 import { createRouter, defineRoutes, useParams } from "../../src/index.js";
 
 const unsubscribes: Array<() => void> = [];

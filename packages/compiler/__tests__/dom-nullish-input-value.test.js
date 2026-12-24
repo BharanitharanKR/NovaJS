@@ -32,14 +32,14 @@ const workspaceSourceRoots = ["nova", "web", "signals"].map(
   name => path.join(repoRoot, "packages", name, "src") + path.sep
 );
 const aliases = new Map([
-  ["@novajs/web", path.join(repoRoot, "packages/web/src/index.ts")],
+  ["@nova_js/web", path.join(repoRoot, "packages/web/src/index.ts")],
   ["nova-js", path.join(repoRoot, "packages/nova/src/index.ts")],
   ["nova-js/internal", path.join(repoRoot, "packages/nova/src/internal.ts")],
-  ["@novajs/signals", path.join(repoRoot, "packages/signals/src/index.ts")]
+  ["@nova_js/signals", path.join(repoRoot, "packages/signals/src/index.ts")]
 ]);
 
 const source = `
-import { render } from "@novajs/web";
+import { render } from "@nova_js/web";
 import { createSignal, flush } from "nova-js";
 export { flush };
 
@@ -93,7 +93,7 @@ async function loadModule(code) {
         name: "workspace-runtime-sources",
         setup(esbuild) {
           esbuild.onResolve(
-            { filter: /^(?:@novajs\/web|nova-js(?:\/internal)?|@novajs\/signals)$/ },
+            { filter: /^(?:@nova_js\/web|nova-js(?:\/internal)?|@nova_js\/signals)$/ },
             args => ({ path: aliases.get(args.path) })
           );
           esbuild.onLoad({ filter: /\.ts$/ }, args => {
@@ -121,7 +121,7 @@ async function loadModule(code) {
 }
 
 function compile(compiler, hydratable) {
-  const options = { moduleName: "@novajs/web", generate: "dom", hydratable };
+  const options = { moduleName: "@nova_js/web", generate: "dom", hydratable };
   return compiler === "babel"
     ? compileBabel(source, options, "nullish-input-value.jsx")
     : compileOxc(source, "nullish-input-value", options);

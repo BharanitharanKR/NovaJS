@@ -1,5 +1,5 @@
 //! `"use server"` directive pass, ported from the Babel implementation in
-//! @novajs/vite-plugin (`src/server-functions/plugin.ts`, hoisted from
+//! @nova_js/vite-plugin (`src/server-functions/plugin.ts`, hoisted from
 //! nova-start). Two forms are supported:
 //!
 //! - Function-level `"use server"` (first statement of a function body): the

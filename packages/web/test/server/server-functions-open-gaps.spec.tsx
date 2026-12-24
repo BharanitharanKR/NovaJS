@@ -19,9 +19,9 @@ import {
   registerServerFunction,
   registerServerReference,
   GET as serverGET
-} from "@novajs/web/server-functions/server";
-import { createServerReference } from "@novajs/web/server-functions/client";
-import { createRequestEvent } from "@novajs/web";
+} from "@nova_js/web/server-functions/server";
+import { createServerReference } from "@nova_js/web/server-functions/client";
+import { createRequestEvent } from "@nova_js/web";
 
 const RequestContext = Symbol.for("nova.RequestContext");
 const BODY_FORMAT_HEADER = "X-Server-Function-Format";
@@ -495,7 +495,7 @@ describe("composed header bounds at the transport edge (#3158)", () => {
     // The helper's own refusal (the authoring-time TypeError) rides the
     // ordinary error road — same terminal shape, better message, and the
     // transport check never fires for it.
-    const { redirect } = await import("@novajs/web");
+    const { redirect } = await import("@nova_js/web");
     registerServerFunction("gap-bigloc-helper", async () => redirect("/" + "x".repeat(1e6)));
     const helper = await handleServerFunctionRequest(scriptedPost("gap-bigloc-helper"));
     expect(helper.status).toBe(500);
@@ -688,7 +688,7 @@ describe("navigation targets carry an http(s) scheme floor (#3175)", () => {
   // target" for any integration that navigates to the decoded value.
   test("a javascript: redirect target is refused at the transport", async () => {
     registerServerFunction("target-scheme-js", async () => {
-      const { redirect } = await import("@novajs/web");
+      const { redirect } = await import("@nova_js/web");
       throw redirect("javascript:alert(document.cookie)" as string);
     });
     const response = await handleServerFunctionRequest(scriptedPost("target-scheme-js"));
@@ -698,7 +698,7 @@ describe("navigation targets carry an http(s) scheme floor (#3175)", () => {
   });
 
   test("controls: relative and cross-origin http(s) targets still flow", async () => {
-    const { redirect } = await import("@novajs/web");
+    const { redirect } = await import("@nova_js/web");
     registerServerFunction("target-scheme-relative", async () => {
       throw redirect("/dashboard");
     });
@@ -718,7 +718,7 @@ describe("navigation targets carry an http(s) scheme floor (#3175)", () => {
   // The decoder enforces the contract it documents — a hostile peer cannot
   // re-open the class against `location.href = decoded.url` integrations.
   test("decodeRedirectHeaderValue refuses what the contract never promised", async () => {
-    const { decodeRedirectHeaderValue } = await import("@novajs/web/server-functions/server");
+    const { decodeRedirectHeaderValue } = await import("@nova_js/web/server-functions/server");
     // frenzzy's table from the report, plus the well-formed control
     expect(decodeRedirectHeaderValue("302 javascript:alert(document.cookie)")).toBeUndefined();
     expect(decodeRedirectHeaderValue("302 not-even-a-url")).toBeUndefined();
@@ -872,7 +872,7 @@ describe("decoded arguments carry no own __proto__ key (#3168)", () => {
       return "ok";
     });
     const { serializeString, deserializeStream } =
-      await import("@novajs/web/server-functions/client");
+      await import("@nova_js/web/server-functions/client");
     const body = await serializeString([hostile()]);
     // the codec must have round-tripped the own key for this test to mean
     // anything — pin that the vehicle still carries the payload
@@ -914,7 +914,7 @@ describe("decoded arguments carry no own __proto__ key (#3168)", () => {
 });
 
 describe("prepareRequest's return is validated (#3174)", () => {
-  const clientModule = () => import("@novajs/web/server-functions/client");
+  const clientModule = () => import("@nova_js/web/server-functions/client");
 
   test("a hook returning a fresh object drops the payload and method and is refused at the call site", async () => {
     let ran = 0;

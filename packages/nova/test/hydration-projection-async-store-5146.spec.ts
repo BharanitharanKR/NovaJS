@@ -7,7 +7,7 @@
 // hydration to adopt a static snapshot instead of running fn against the
 // hydrated source, so later writes to the source never reached the projection.
 import { describe, expect, test, afterEach } from "vitest";
-import { createRoot as clientRoot, flush } from "@novajs/signals";
+import { createRoot as clientRoot, flush } from "@nova_js/signals";
 import {
   enableHydration,
   sharedConfig as clientSharedConfig,

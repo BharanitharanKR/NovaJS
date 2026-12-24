@@ -1,4 +1,4 @@
-import type { JSX } from "@novajs/web";
+import type { JSX } from "@nova_js/web";
 import {
   createRouter,
   defineRoute,

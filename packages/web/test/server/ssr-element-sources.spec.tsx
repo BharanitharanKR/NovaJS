@@ -1,8 +1,8 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  */
 import { describe, expect, test } from "vitest";
-import { renderToString, ssrElement } from "@novajs/web";
+import { renderToString, ssrElement } from "@nova_js/web";
 import { $PROXY, createStore, merge, omit } from "nova-js";
 
 // `ssrElement(tag, [a, b, c], ...)` serializes straight from several prop

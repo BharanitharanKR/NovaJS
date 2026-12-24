@@ -14,7 +14,7 @@ Precedes every server item in
 Give the server runtime the same dev/prod split the client has, so that
 server-side diagnostics (a) exist, (b) run where developers can see them, and
 (c) flow through the one structured channel (`DEV.diagnostics`) that the
-console, `@novajs/diagnostics` budgets, and agents already consume. Without
+console, `@nova_js/diagnostics` budgets, and agents already consume. Without
 this, every server finding in the sketch has nowhere to go, and the
 attribution work has no server foothold.
 
@@ -30,7 +30,7 @@ attribution work has no server foothold.
    (`component.ts:123/284/296/380`), and the `failRender` fallbacks
    (`hydration.ts:183/190` — those two are error containment, not
    diagnostics, and stay).
-2. **`@novajs/web`'s server dev checks are dead in every deployment.**
+2. **`@nova_js/web`'s server dev checks are dead in every deployment.**
    `packages/web/src/server.ts` has **26** `"_NOVA_DEV_"` gates (head/preload
    descriptor validation ×~15, `useHead` tag/attribute warnings ×~8,
    "Unrecognized value. Skipped inserting" ×2, the #2982 late-header throw).
@@ -39,14 +39,14 @@ attribution work has no server foothold.
    these ever run outside the test suite (which runs from source, where the
    string literal is truthy). `head.ts` and `cookies.ts` each have one more.
 3. **The pattern already exists in the same package.**
-   `@novajs/web/server-functions` ships `server.dev.js` via
+   `@nova_js/web/server-functions` ships `server.dev.js` via
    `replaceDev(true)` and nests a `development` condition **inside**
    `worker`/`deno`/`node` in its exports — the correct shape, because at the
    top level `node` precedes `development` and would win. `./frames` server
    does not (its sink bundles `_NOVA_DEV_`-gated runtime code, all stripped).
 4. **The server facade has no diagnostics channel.** `server/index.ts:130`:
    `export const DEV = undefined;`. It imports only `$REFRESH` from
-   `@novajs/signals`; `emitDiagnostic`, `DiagnosticEvent`, `DEV.diagnostics`,
+   `@nova_js/signals`; `emitDiagnostic`, `DiagnosticEvent`, `DEV.diagnostics`,
    `attrHooks` do not exist on the server. It does have an owner tree
    (`getOwner`, `signals.ts:246`) and a component wrapper
    (`component.ts:65`) — the two things `ownerPath` needs.
@@ -77,12 +77,12 @@ attribution work has no server foothold.
 - Add `replaceDev(false)` to the existing prod server build. Today it has no
   replace because the source has no gates; the moment P1 adds one, an
   un-replaced truthy string literal would take the dev branch in prod — the
-  exact #2982 failure `@novajs/web` already hit.
+  exact #2982 failure `@nova_js/web` already hit.
 - Exports: nest `development` under `worker`, `deno`, `node` (copy the
   `./server-functions` shape). Do **not** rely on the top-level `development`
   key; `node` matches first.
 
-**`@novajs/web`** (`packages/web/rollup.config.js`, `package.json`):
+**`@nova_js/web`** (`packages/web/rollup.config.js`, `package.json`):
 
 - Add `dist/server.dev.js` from `src/index.server.ts` with
   `replaceDev(true)`; same external list as the prod server build.
@@ -97,14 +97,14 @@ attribution work has no server foothold.
   replace actually happened (a string scan cannot — folding erases the
   marker either way, as the existing comment notes).
 - A resolution test: with conditions `["node", "development", "import"]`,
-  `nova-js` and `@novajs/web` both resolve to `*.dev.js`; with
+  `nova-js` and `@nova_js/web` both resolve to `*.dev.js`; with
   `["node", "import"]` both resolve to prod. Cheap to write with
   `import.meta.resolve` or `resolve.exports`, and it catches the
   key-ordering trap permanently.
 - Size: server artifacts are not in `scripts/size/` scenarios (browser-only).
   No cap changes. Note it in the changeset anyway.
 
-**Changeset**: `nova-js` + `@novajs/web`, patch (prerelease). Call out the
+**Changeset**: `nova-js` + `@nova_js/web`, patch (prerelease). Call out the
 dev-SSR behavior change from fact 5.
 
 **P0 status (2026-09-07): done as specified**, with these notes:
@@ -115,18 +115,18 @@ dev-SSR behavior change from fact 5.
 - Resolution test spawns Node with `--conditions` and reads
   `import.meta.resolve` rather than reimplementing the exports algorithm —
   Node's resolver is the reference. It covers all five server entries
-  (`nova-js`, `@novajs/web`, `./frames`, `./frames/server`,
+  (`nova-js`, `@nova_js/web`, `./frames`, `./frames/server`,
   `./server-functions`) under `node`, `worker`, and `deno`, with and without
   `development`, and requires the `link` build step (self-symlink) to have run.
 - Not in the list above, and the first thing the dev artifacts needed to be
   _for_ anything: both server entries hard-coded their public dev flags
-  (`nova-js` `export const DEV = undefined`, `@novajs/web`
+  (`nova-js` `export const DEV = undefined`, `@nova_js/web`
   `export const isDev = false`), so a dev artifact was internally dev and
   externally prod. Both now gate on `"_NOVA_DEV_"` like the client entries;
   `nova-js`'s server `DEV` re-exports signals' object, which is the channel
   P1 emits into. The export-parity test asserted the old `undefined`; it now
   asserts identity with the client's `DEV`.
-- Artifact check: `@novajs/web` `dist/server.dev.js` is +5.5 KB over prod
+- Artifact check: `@nova_js/web` `dist/server.dev.js` is +5.5 KB over prod
   (the 26 gates live; late header throws vs `console.error`s; `isDev` true).
   `nova-js` `dist/server.dev.js` differs from prod only in `DEV` — no other
   gates in `src/server/` until P1.
@@ -134,7 +134,7 @@ dev-SSR behavior change from fact 5.
   throws, `isDev === true`), `dist-server-artifact.spec.tsx` (+`isDev ===
 false`), `exports-server-conditions.spec.tsx`; nova
   `test/server/dist-server-artifact.spec.ts` (`DEV` undefined in prod, is
-  signals' object in dev, same export surface). Full `@novajs/web`
+  signals' object in dev, same export surface). Full `@nova_js/web`
   (712/764/165), `nova-js` (588), and type tests green.
 - Naming: the server dev builds made the legacy bare `dist/dev.js` names
   ambiguous (dev of which entry?), so the three remaining ones were renamed
@@ -142,15 +142,15 @@ false`), `exports-server-conditions.spec.tsx`; nova
   `nova.dev.*`, `web.dev.*`, `universal.dev.*`. Signals keeps `dev.js` vs
   `prod/` (chunked dir for the mangle pass; a restructure, not a rename).
   The resolution test now pins the client pairing under `browser` too.
-- `@novajs/signals`' `require` branch had no `development` condition
+- `@nova_js/signals`' `require` branch had no `development` condition
   (`dist/node.cjs` was `__DEV__: false` only), so CJS hosts loading
   `server.dev.cjs` got signals' prod object and `DEV` came back `undefined` —
   a dev artifact lying about the one export P1 will emit through. Fixed in
   the same PR with a `dist/node.dev.cjs`; then made moot when CJS was removed
   across the board (observe-tier-plan, "CJS"): there is one module graph per
   tier now and `require()` reaches it through the same conditions `import`
-  does. The resolution test still walks the `require` hops (`@novajs/web` →
-  `nova-js` → `@novajs/signals`) and pins all three landing on the same
+  does. The resolution test still walks the `require` hops (`@nova_js/web` →
+  `nova-js` → `@nova_js/signals`) and pins all three landing on the same
   ESM files per tier, and loads the chain through a real CJS `require` to
   prove the graph is `require(esm)`-safe (no top-level `await`).
 - `nova-js#test` now depends on `nova-js#build` in `turbo.json` — it had
@@ -159,7 +159,7 @@ false`), `exports-server-conditions.spec.tsx`; nova
 
 ### P1 — A server diagnostics channel
 
-Decision: **reuse `@novajs/signals`'s channel, do not fork it.**
+Decision: **reuse `@nova_js/signals`'s channel, do not fork it.**
 
 > **Update 2026-09-08.** `observe-tier-plan.md` PR A landed between P0 and
 > P1 and renames what the bullets below refer to: the channel is
@@ -225,14 +225,14 @@ Decision: **reuse `@novajs/signals`'s channel, do not fork it.**
 > hydration-id and diagnostics specs run against the labelled shape.
 
 - The server facade imports `DEV` (and the `emitDiagnostic` /
-  `DiagnosticEvent` types) from `@novajs/signals`, every use behind
+  `DiagnosticEvent` types) from `@nova_js/signals`, every use behind
   `"_NOVA_DEV_"` so the prod server build folds it out and never touches
   `DEV` (which is `undefined` in signals' prod build). On node in dev,
   signals resolves to `dist/dev.js` via its top-level `development` condition
   (no `node` key ahead of it in signals' exports — verified), so the channel is
   live exactly when the server dev build is.
 - Payoff: `DEV.diagnostics.subscribe/capture` and therefore
-  `@novajs/diagnostics`'s `captureArtifact` work around `renderToStream` /
+  `@nova_js/diagnostics`'s `captureArtifact` work around `renderToStream` /
   `renderToString` with **no new fixture code**. Server findings land in the
   same JSONL artifact and the same budgets as client ones. This is the
   "one mechanism, N front-ends" rule applied to the server.
@@ -295,9 +295,9 @@ type/tooling reuse, with unused members no-op.
 > has no re-runs to attribute, so what an observer wants from it is not
 > engine hooks but _events_: a server-function execution settled, a render
 > failed, a boundary flushed. That surface is `OBSERVE.server` — an empty
-> `ServerObserve` interface declared in `@novajs/signals`, re-exported by
+> `ServerObserve` interface declared in `@nova_js/signals`, re-exported by
 > `nova-js`, and populated (object at load, type by `declare module
-"nova-js"` augmentation) by `@novajs/web`'s server entries. First channel:
+"nova-js"` augmentation) by `@nova_js/web`'s server entries. First channel:
 > `OBSERVE.server.invocations` (`subscribe("invocation", (event, live) =>
 …)`), emitted from both server-function legs. _(Since C3, 2026-09-14: the
 > channel is `OBSERVE.server.records`, generic over record type — the
@@ -316,7 +316,7 @@ type/tooling reuse, with unused members no-op.
 > `packages/web/test/server/server-observe-invocations.spec.tsx`; user docs
 > in RFC 08 (`OBSERVE.server`) and RFC 10 (observing invocations).
 
-### P4 — `@novajs/diagnostics` server scenario
+### P4 — `@nova_js/diagnostics` server scenario
 
 One test: `captureArtifact(() => renderToStream(<App/>))` on the dev server
 build asserts a seeded `HEAD_TAG_INVALID` and a seeded `SERVER_WRITE` appear
@@ -346,17 +346,17 @@ becomes the contract test for server codes.
 > it) and async under `renderToString` (a legitimate posture). Both are
 > readable off the tables if an agent wants them.
 >
-> **(c) The artifact.** `@novajs/diagnostics` format v5 adds
+> **(c) The artifact.** `@nova_js/diagnostics` format v5 adds
 > `artifact.server: { boundaries, invocations } | null`, folded from
 > `OBSERVE.server.records` when the server runtime installed its surface
 > (`null` otherwise — client captures, the browser bridge). _(v6, with C4's
 > client half: `artifact.records.{boundary, invocation, frame, call}`,
 > folded from the core's `OBSERVE.records` on both platforms and always
 > present.)_ The package's runtime
-> imports are `@novajs/signals` alone: it reads the channel by its contract
+> imports are `@nova_js/signals` alone: it reads the channel by its contract
 > (`subscribe(type, listener)`). Its record tables are typed off the
 > runtimes' own catalogue (`RecordEvent<K>` for `boundary`, `recovery`,
-> `invocation`, `frame`, `call`; `nova-js` and `@novajs/web` are type-only
+> `invocation`, `frame`, `call`; `nova-js` and `@nova_js/web` are type-only
 > peers) — the hand-mirrored `BoundaryRecord`/`InvocationRecord`/`FrameRecord`/
 > `CallRecord` this first shipped with are gone; the web server suite pins
 > the tables to the runtime types at compile time. JSONL egress adds one line per record. The contract
@@ -388,17 +388,17 @@ becomes the contract test for server codes.
   Vite's `ssr.resolve.conditions` include `development|production`, but
   _externalized_ SSR deps are resolved by Node, which knows nothing of
   `development` unless `ssr.resolve.externalConditions` includes it or the
-  packages are `noExternal`. `@novajs/vite-plugin` sets `noExternal` for the
+  packages are `noExternal`. `@nova_js/vite-plugin` sets `noExternal` for the
   nova packages (to honor the `nova` condition) — verify this in the plugin
   repo before claiming the dev build is reachable. **Canary:**
-  `@novajs/web/server-functions` already has a dev variant; if it resolves to
+  `@nova_js/web/server-functions` already has a dev variant; if it resolves to
   `server.dev.js` in a Vite dev SSR request today, the new ones will. If it
   does not, that is a pre-existing bug this plan surfaces, and the fix is in
   the plugin (externalConditions or noExternal), not here.
 - **Non-Vite servers** (plain Node, Deno, workers in dev) need
   `--conditions=development` or the runtime equivalent. Document it; it is
   the same story as any dual-build package.
-- **Mixed resolution**: `@novajs/web` server externalizes `nova-js`; the
+- **Mixed resolution**: `@nova_js/web` server externalizes `nova-js`; the
   host resolves each package independently. Both must get `development`
   together. The resolution test in P0 pins this for the two packages; the
   plugin is responsible for passing the condition.

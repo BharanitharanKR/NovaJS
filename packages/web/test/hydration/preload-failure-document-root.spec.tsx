@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  *
  * #3338: when a root module preload fails, hydrate() falls back to a fresh
@@ -13,7 +13,7 @@
  */
 import { afterEach, describe, expect, test, vi } from "vitest";
 import { flush } from "nova-js";
-import { hydrate } from "@novajs/web";
+import { hydrate } from "@nova_js/web";
 
 const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));
 

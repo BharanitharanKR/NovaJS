@@ -403,7 +403,7 @@ export function serverFunctionUrl(fn, ...args) {
  *
  * Not where the reference's own call goes — for that (preloading, a fetch by
  * hand) see `serverFunctionUrl`. The server entry exports the same function
- * so isomorphic `@novajs/web/server-functions` imports resolve.
+ * so isomorphic `@nova_js/web/server-functions` imports resolve.
  */
 export function serverFunctionActionUrl(
   fn: ServerFunction | string,
@@ -436,7 +436,7 @@ function serializeArguments(args) {
     throw new Error(
       "Server function arguments are sent as JSON by default and these " +
         "arguments are not JSON-serializable. Call enableRichArguments() " +
-        '(from "@novajs/web/server-functions/rich-args") once at startup ' +
+        '(from "@nova_js/web/server-functions/rich-args") once at startup ' +
         "to send Dates, Maps, Sets, typed arrays, files, etc. through the codec — " +
         "or pass a single Blob/FormData/File argument, which has a native " +
         "HTTP encoding."

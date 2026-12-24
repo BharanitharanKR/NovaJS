@@ -4,8 +4,8 @@
 // so captures have something to record.
 //
 // Usage: node --conditions=development scripts/fake-page.mjs [ws://localhost:3002]
-import { installDiagnosticsBridge } from "@novajs/diagnostics/browser";
-import { createEffect, createMemo, createRoot, createSignal, flush } from "@novajs/signals";
+import { installDiagnosticsBridge } from "@nova_js/diagnostics/browser";
+import { createEffect, createMemo, createRoot, createSignal, flush } from "@nova_js/signals";
 
 const target = process.argv[2] ?? "ws://localhost:3002";
 const bridge = installDiagnosticsBridge();

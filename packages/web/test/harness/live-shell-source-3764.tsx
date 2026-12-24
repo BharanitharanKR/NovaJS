@@ -1,11 +1,11 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  *
  * #3764: a live source created in the shell and read only inside a streamed
  * <Loading> boundary.
  */
 import { createMemo, createOptimisticStore, Errored, For, Loading, Show } from "nova-js";
-import { isServer } from "@novajs/web";
+import { isServer } from "@nova_js/web";
 
 const LIVE = Symbol.for("nova.LiveSource");
 const ROWS = [{ id: 1 }, { id: 2 }];

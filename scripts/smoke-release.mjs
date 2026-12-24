@@ -34,7 +34,7 @@ async function withRetries(label, attempts, action) {
 
 // Registry propagation lags the publish: npm now answers `publish` with "being
 // processed and may take a few minutes to become available". rc.6 became
-// visible on the 5th of 5 attempts (~80s); on rc.7 @novajs/babel-plugin took
+// visible on the 5th of 5 attempts (~80s); on rc.7 @nova_js/babel-plugin took
 // 5m11s and the old 80s window ran out, failing the job on a good release.
 // 30 × 20s = 10 minutes, well past anything observed.
 await withRetries("dist-tag check", 30, () => {
@@ -62,8 +62,8 @@ await withRetries("install", 6, () => {
       "--no-audit",
       "--no-fund",
       `nova-js@${versionOf("nova-js")}`,
-      `@novajs/web@${versionOf("@novajs/web")}`,
-      `@novajs/compiler@${versionOf("@novajs/compiler")}`
+      `@nova_js/web@${versionOf("@nova_js/web")}`,
+      `@nova_js/compiler@${versionOf("@nova_js/compiler")}`
     ],
     { cwd: project, stdio: ["ignore", "inherit", "inherit"] }
   );
@@ -73,9 +73,9 @@ fs.writeFileSync(
   path.join(project, "smoke.mjs"),
   `
 import assert from "node:assert/strict";
-import { transform } from "@novajs/compiler";
+import { transform } from "@nova_js/compiler";
 import { createSignal, createMemo, flush } from "nova-js";
-import { renderToString } from "@novajs/web";
+import { renderToString } from "@nova_js/web";
 
 // The native binary loads and compiles JSX.
 const { code } = transform("const App = () => <div>{name()}</div>;", { filename: "App.jsx" });

@@ -1,6 +1,6 @@
 import { fileURLToPath } from "node:url";
 import { defineConfig } from "vite";
-import nova from "@novajs/vite-plugin";
+import nova from "@nova_js/vite-plugin";
 import basicSsl from "@vitejs/plugin-basic-ssl";
 
 // HTTP/2 in dev. The dashboard holds a connection open, and a browser allows

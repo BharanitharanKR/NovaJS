@@ -1,5 +1,5 @@
 /**
- * `@novajs/web/performance-tracks` — Nova's records on the Chrome
+ * `@nova_js/web/performance-tracks` — Nova's records on the Chrome
  * Performance panel.
  *
  * The attribution engine (`nova-js/attribution`) already knows why every
@@ -8,7 +8,7 @@
  * navigation was; the web runtime knows every server-function call the
  * browser made — and all of it arrives on one channel, `OBSERVE.records`.
  * This module is a second RENDERING of those same
- * records: where `@novajs/diagnostics` writes them into an artifact an
+ * records: where `@nova_js/diagnostics` writes them into an artifact an
  * agent reads, this paints them as custom tracks (group `Nova`) beside
  * Chrome's own main-thread and network tracks, using the panel's
  * extensibility API (`console.timeStamp` with a track, `performance.measure`
@@ -24,7 +24,7 @@
  *
  * @example
  * ```ts
- * import { enablePerformanceTracks } from "@novajs/web/performance-tracks";
+ * import { enablePerformanceTracks } from "@nova_js/web/performance-tracks";
  *
  * const disable = enablePerformanceTracks();
  * // …record a trace in the Performance panel; the `Nova` group appears…
@@ -33,7 +33,7 @@
  */
 import { DEV, OBSERVE } from "nova-js";
 import type { ChangeOrigin, DiagnosticEvent, DiagnosticSubject } from "nova-js";
-import type { CallEvent, CallLive, FrameEvent } from "@novajs/web";
+import type { CallEvent, CallLive, FrameEvent } from "@nova_js/web";
 import {
   attribution,
   formatOrigin,

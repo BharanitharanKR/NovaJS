@@ -2,7 +2,7 @@
 // compiled hydratable — what the client half of an SSR build ships. The
 // delta against the CSR scenario is hydration's cost on a compiled app:
 // the runtime's walk helpers plus the compiled output's own growth.
-import { hydrate } from "@novajs/web";
+import { hydrate } from "@nova_js/web";
 import App from "./app.jsx";
 
 hydrate(() => <App />, document.getElementById("app"));

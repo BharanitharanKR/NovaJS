@@ -1,13 +1,13 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  *
- * Pins how the server entry points of `nova-js` and `@novajs/web` resolve
+ * Pins how the server entry points of `nova-js` and `@nova_js/web` resolve
  * under Node's real exports algorithm, with and without the `development`
  * condition. Two invariants:
  *
  * 1. Pairing — every server entry flips to its `.dev` artifact together. The
  *    web server bundle externalizes `nova-js`, so the host resolves each
- *    package independently; a dev `@novajs/web` over a prod `nova-js` (or
+ *    package independently; a dev `@nova_js/web` over a prod `nova-js` (or
  *    the reverse) is a mixed build nobody tested.
  * 2. Ordering — `development` must be NESTED under `node`/`worker`/`deno`.
  *    Exports conditions match in key order, and every server condition
@@ -19,17 +19,17 @@
  * reimplementing the exports algorithm in-test: a host runtime is what does
  * this for real, and Node's resolver is the reference. Runs from
  * packages/web, where `node_modules/nova-js` and the self-link
- * `node_modules/@novajs/web` (the `link` build step) both exist.
+ * `node_modules/@nova_js/web` (the `link` build step) both exist.
  */
 import { execFileSync } from "node:child_process";
 import { describe, expect, test } from "vitest";
 
 const SPECIFIERS = [
   "nova-js",
-  "@novajs/web",
-  "@novajs/web/frames",
-  "@novajs/web/frames/server",
-  "@novajs/web/server-functions"
+  "@nova_js/web",
+  "@nova_js/web/frames",
+  "@nova_js/web/frames/server",
+  "@nova_js/web/server-functions"
 ] as const;
 
 function resolveAll(conditions: string[]): Record<string, string> {
@@ -49,20 +49,20 @@ describe("export conditions: dev/prod artifact pairing", () => {
   test("default node resolution reaches the production server artifacts", () => {
     expect(resolveAll([])).toEqual({
       "nova-js": "nova/dist/server.js",
-      "@novajs/web": "web/dist/server.js",
-      "@novajs/web/frames": "web/frames/dist/server.js",
-      "@novajs/web/frames/server": "web/frames/dist/server.js",
-      "@novajs/web/server-functions": "web/server-functions/dist/server.js"
+      "@nova_js/web": "web/dist/server.js",
+      "@nova_js/web/frames": "web/frames/dist/server.js",
+      "@nova_js/web/frames/server": "web/frames/dist/server.js",
+      "@nova_js/web/server-functions": "web/server-functions/dist/server.js"
     });
   });
 
   test("`development` flips every server entry to its dev artifact together", () => {
     expect(resolveAll(["development"])).toEqual({
       "nova-js": "nova/dist/server.dev.js",
-      "@novajs/web": "web/dist/server.dev.js",
-      "@novajs/web/frames": "web/frames/dist/server.dev.js",
-      "@novajs/web/frames/server": "web/frames/dist/server.dev.js",
-      "@novajs/web/server-functions": "web/server-functions/dist/server.dev.js"
+      "@nova_js/web": "web/dist/server.dev.js",
+      "@nova_js/web/frames": "web/frames/dist/server.dev.js",
+      "@nova_js/web/frames/server": "web/frames/dist/server.dev.js",
+      "@nova_js/web/server-functions": "web/server-functions/dist/server.dev.js"
     });
   });
 
@@ -72,20 +72,20 @@ describe("export conditions: dev/prod artifact pairing", () => {
     // bundler targeting the browser must never be handed a server bundle.
     expect(resolveAll(["browser"])).toEqual({
       "nova-js": "nova/dist/nova.js",
-      "@novajs/web": "web/dist/web.js",
-      "@novajs/web/frames": "web/frames/dist/client.js",
-      "@novajs/web/frames/server": "web/frames/dist/server.js",
-      "@novajs/web/server-functions": "web/server-functions/dist/client.js"
+      "@nova_js/web": "web/dist/web.js",
+      "@nova_js/web/frames": "web/frames/dist/client.js",
+      "@nova_js/web/frames/server": "web/frames/dist/server.js",
+      "@nova_js/web/server-functions": "web/server-functions/dist/client.js"
     });
     expect(resolveAll(["browser", "development"])).toEqual({
       "nova-js": "nova/dist/nova.dev.js",
-      "@novajs/web": "web/dist/web.dev.js",
-      "@novajs/web/frames": "web/frames/dist/client.dev.js",
+      "@nova_js/web": "web/dist/web.dev.js",
+      "@nova_js/web/frames": "web/frames/dist/client.dev.js",
       // `./frames/server` is server-only by name; it has no client half.
-      "@novajs/web/frames/server": "web/frames/dist/server.dev.js",
+      "@nova_js/web/frames/server": "web/frames/dist/server.dev.js",
       // The server-functions client's dev artifact: the cookies dev check
       // and the `"call"` record's emitter (an observe feature dev keeps).
-      "@novajs/web/server-functions": "web/server-functions/dist/client.dev.js"
+      "@nova_js/web/server-functions": "web/server-functions/dist/client.dev.js"
     });
   });
 
@@ -94,16 +94,16 @@ describe("export conditions: dev/prod artifact pairing", () => {
   // Node >= 22.12 loading ESM through `require()`. So the `require` walk must
   // land on exactly the files `import` lands on, hop by hop — the web server
   // bundle externalizes nova-js, and nova-js's server bundle externalizes
-  // @novajs/signals, so the host resolves each in turn and a tier mismatch
+  // @nova_js/signals, so the host resolves each in turn and a tier mismatch
   // at any hop is a mixed build (a dev nova-js whose `DEV` export is signals'
   // prod `undefined`, say).
   function requireHops(conditions: string[]): string[] {
     const script =
       `const { createRequire } = require("node:module"); ` +
       `const r = createRequire(process.cwd() + "/"); ` +
-      `const web = r.resolve("@novajs/web"); ` +
+      `const web = r.resolve("@nova_js/web"); ` +
       `const nova = r.resolve("nova-js"); ` +
-      `const signals = createRequire(nova).resolve("@novajs/signals"); ` +
+      `const signals = createRequire(nova).resolve("@nova_js/signals"); ` +
       `process.stdout.write(JSON.stringify([web, nova, signals].map(p => p.replace(/^.*\\/packages\\//, ""))));`;
     return JSON.parse(
       execFileSync(process.execPath, [...conditions.map(c => `--conditions=${c}`), "-e", script], {
@@ -140,7 +140,7 @@ describe("export conditions: dev/prod artifact pairing", () => {
     // instance is shared with `import` — the same signals object on both
     // sides, or a CJS host with one ESM dependency would run two cores.
     const script =
-      `const web = require("@novajs/web"); ` +
+      `const web = require("@nova_js/web"); ` +
       `const nova = require("nova-js"); ` +
       `import("nova-js").then(esm => { ` +
       `  process.stdout.write(JSON.stringify({ ` +
@@ -164,19 +164,19 @@ describe("export conditions: dev/prod artifact pairing", () => {
   test("`observe` selects the observe artifacts where wiring exists and falls through to prod elsewhere", () => {
     // The observe tier is a build flavor only for entries that contain
     // wiring (labels, attribution hook sites, record emitters): nova-js
-    // (client and server), @novajs/web's client and every @novajs/web
+    // (client and server), @nova_js/web's client and every @nova_js/web
     // SERVER entry, the frames and server-functions CLIENT halves (the
     // `"frame"` and `"call"` records on `OBSERVE.records`),
-    // @novajs/universal, and @novajs/signals. An entry with no wiring
+    // @nova_js/universal, and @nova_js/signals. An entry with no wiring
     // (storage) falls through to prod — never dev (dev would re-enable the
     // checks).
     expect(resolveAll(["browser", "observe"])).toEqual({
       "nova-js": "nova/dist/nova.observe.js",
-      "@novajs/web": "web/dist/web.observe.js",
-      "@novajs/web/frames": "web/frames/dist/client.observe.js",
+      "@nova_js/web": "web/dist/web.observe.js",
+      "@nova_js/web/frames": "web/frames/dist/client.observe.js",
       // `./frames/server` is server-only by name; the server tier applies.
-      "@novajs/web/frames/server": "web/frames/dist/server.observe.js",
-      "@novajs/web/server-functions": "web/server-functions/dist/client.observe.js"
+      "@nova_js/web/frames/server": "web/frames/dist/server.observe.js",
+      "@nova_js/web/server-functions": "web/server-functions/dist/client.observe.js"
     });
     expect(resolveAll(["observe"])).toEqual({
       // Every server entry flips together: each server bundle carries its
@@ -185,10 +185,10 @@ describe("export conditions: dev/prod artifact pairing", () => {
       // prod artifact in the mix would be a bundle that silently never
       // reports.
       "nova-js": "nova/dist/server.observe.js",
-      "@novajs/web": "web/dist/server.observe.js",
-      "@novajs/web/frames": "web/frames/dist/server.observe.js",
-      "@novajs/web/frames/server": "web/frames/dist/server.observe.js",
-      "@novajs/web/server-functions": "web/server-functions/dist/server.observe.js"
+      "@nova_js/web": "web/dist/server.observe.js",
+      "@nova_js/web/frames": "web/frames/dist/server.observe.js",
+      "@nova_js/web/frames/server": "web/frames/dist/server.observe.js",
+      "@nova_js/web/server-functions": "web/server-functions/dist/server.observe.js"
     });
   });
 
@@ -202,7 +202,7 @@ describe("export conditions: dev/prod artifact pairing", () => {
     expect(resolveAll(["observe", "development"])).toEqual(resolveAll(["development"]));
   });
 
-  test("`nova-js/attribution` hands the engine tier to `@novajs/signals/attribution`", () => {
+  test("`nova-js/attribution` hands the engine tier to `@nova_js/signals/attribution`", () => {
     // nova-js's entry is one tier-less re-export; the engine it reaches is
     // decided at the signals hop by the SAME conditions that picked the
     // nova-js runtime, so an observe runtime always meets the real engine
@@ -210,7 +210,7 @@ describe("export conditions: dev/prod artifact pairing", () => {
     const script =
       `const nova = import.meta.resolve("nova-js/attribution"); ` +
       `const { createRequire } = await import("node:module"); ` +
-      `const signals = createRequire(nova).resolve("@novajs/signals/attribution"); ` +
+      `const signals = createRequire(nova).resolve("@nova_js/signals/attribution"); ` +
       `process.stdout.write(JSON.stringify([nova, signals].map(p => p.replace(/^.*\\/packages\\//, ""))));`;
     const run = (conditions: string[]) =>
       JSON.parse(

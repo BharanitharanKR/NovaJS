@@ -13,7 +13,7 @@ import { gzipSync } from "node:zlib";
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, "..");
 
-const SHIMMED = ["@novajs/web", "@novajs/web/server-functions"];
+const SHIMMED = ["@nova_js/web", "@nova_js/web/server-functions"];
 const EXT = "\0ext:";
 const webShim = {
   name: "web-shim",

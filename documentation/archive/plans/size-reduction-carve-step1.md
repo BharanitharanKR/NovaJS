@@ -294,7 +294,7 @@ smaller").
   `/tmp/carve/`: `step1..4.patch`, `s*-posture.md`, `s*-oracle.md`,
   `s*-tests.json`, `bench-*`, `fuzz-*`, `octane/`).
 - Base for A/B: detached worktree of 309b08730 with its own `node_modules`
-  so `@novajs/signals` resolves to the base dist; compiler and babel-plugin
+  so `@nova_js/signals` resolves to the base dist; compiler and babel-plugin
   are byte-identical between the two and shared.
 - Octane: the fork's `link:` overrides pointed at each build in turn with
   `pnpm install --no-frozen-lockfile`; the override/lockfile edits are not
@@ -5215,14 +5215,14 @@ store item if the +20% is not acceptable.
 
 **jfb (signal / shallow / deep) and the reorder matrix.** First run
 blocked: the fixtures compiled with
-`@dom-expressions/babel-plugin-jsx@0.50.0-next.42` (`@novajs/vite-plugin
+`@dom-expressions/babel-plugin-jsx@0.50.0-next.42` (`@nova_js/vite-plugin
 3.0.0-next.5`), which emits `el.$$click = …`, while the web runtime on
 both arms reads `EVENT_KEY = "_$$"` — every delegated click inert
 (listener on `#main` attached and firing, handler never reached;
 `btn.$$click()` directly rendered 1000 rows). Fixed in the harness
 (10:15 PM): the three `iso-jfb-*` fixtures now build with
-`@novajs/vite-plugin@3.0.0-next.35` (`compiler: 'babel'` →
-`@novajs/babel-plugin@2.0.0-rc.13`, the same version as both arms'
+`@nova_js/vite-plugin@3.0.0-next.35` (`compiler: 'babel'` →
+`@nova_js/babel-plugin@2.0.0-rc.13`, the same version as both arms'
 workspace package); the `iso-dbmon-*` fixtures (no events) were left on
 the old plugin. The sequential `battery.mjs` run then showed `reverse`
 1.6–1.7× and `prepend/append/insert` +27–38% on every fixture, the pure
@@ -6228,7 +6228,7 @@ state.
 
 All three perf gates were run A/B on this machine, base = `next` 309b08730
 built from a detached worktree (`/tmp/carve/wt-base`, own `node_modules`
-so `@novajs/signals` resolves to the base dist), carve = this worktree.
+so `@nova_js/signals` resolves to the base dist), carve = this worktree.
 Compiler and babel-plugin are byte-identical between the two (the carve
 touches `packages/signals/src` only) and were shared.
 

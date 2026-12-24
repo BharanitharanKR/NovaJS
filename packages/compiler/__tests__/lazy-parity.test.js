@@ -3,7 +3,7 @@
 // Every fixture is compiled with the native `transformLazy` and the
 // normalized output must match the committed `expected.js` byte-for-byte.
 // Those files were generated one final time from the Babel reference
-// implementation (@novajs/vite-plugin `src/lazy-module-url.ts` at commit
+// implementation (@nova_js/vite-plugin `src/lazy-module-url.ts` at commit
 // 380d2f0) and are now the spec — see lazy/fixtures/README.md for how to
 // update them deliberately.
 

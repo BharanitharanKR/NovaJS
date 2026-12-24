@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  *
  * Stage 8 B1 — teardown on disconnect. A frame render lives as long as
  * someone reads its response: the body's `cancel()` (the client left) and the

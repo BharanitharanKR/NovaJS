@@ -20,8 +20,8 @@
  * second instance is that bundle evaluated again after `vi.resetModules`.
  */
 import { expect, it, vi } from "vitest";
-import { getServerFunctionRPC } from "@novajs/web";
-import * as booted from "@novajs/web/server-functions/server";
+import { getServerFunctionRPC } from "@nova_js/web";
+import * as booted from "@nova_js/web/server-functions/server";
 
 const provideEvent = <T,>(_event: unknown, run: () => T): T => run();
 
@@ -52,7 +52,7 @@ it("a re-evaluated runtime shares the registry the seam's GET writes to (#3346)"
 
   // program reload: the runtime is evaluated again, the seam is not
   vi.resetModules();
-  const reloaded: typeof booted = await import("@novajs/web/server-functions/server");
+  const reloaded: typeof booted = await import("@nova_js/web/server-functions/server");
   expect(reloaded.handleServerFunctionRequest).not.toBe(booted.handleServerFunctionRequest);
   expect(getServerFunctionRPC()!.GET).toBe(booted.GET);
 

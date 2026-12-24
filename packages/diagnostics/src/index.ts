@@ -20,11 +20,11 @@ export type {
   HoldBudgetOptions
 } from "./assertions.js";
 // The artifact's own shapes, and the runtimes' types it is built from, by
-// their own names: the engine's from `@novajs/signals/attribution`, the
-// findings' from `@novajs/signals`. The record tables (`ArtifactRecords`)
+// their own names: the engine's from `@nova_js/signals/attribution`, the
+// findings' from `@nova_js/signals`. The record tables (`ArtifactRecords`)
 // are typed straight off the channel's catalogue — `BoundaryEvent` is
 // `nova-js`'s, `InvocationEvent`/`CallEvent`/`FrameEvent` are
-// `@novajs/web`'s — so those are imported from their packages, not here.
+// `@nova_js/web`'s — so those are imported from their packages, not here.
 export type {
   Attribution,
   AttributionOptions,

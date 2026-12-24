@@ -14,12 +14,12 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@novajs/web": "workspace:*",
+    "@nova_js/web": "workspace:*",
     "nova-js": "workspace:*"
   },
   "devDependencies": {
-    "@novajs/diagnostics": "workspace:*",
-    "@novajs/vite-plugin": "workspace:*",
+    "@nova_js/diagnostics": "workspace:*",
+    "@nova_js/vite-plugin": "workspace:*",
     "jsdom": "^25.0.1",
     "vite": "^8.0.0",
     "vitest": "^4.1.6"

@@ -16,8 +16,8 @@
     "effect": "^3.22.0"
   },
   "devDependencies": {
-    "@novajs/vite-plugin": "workspace:*",
-    "@novajs/web": "workspace:*",
+    "@nova_js/vite-plugin": "workspace:*",
+    "@nova_js/web": "workspace:*",
     "@types/node": "^25.6.0",
     "nova-js": "workspace:*",
     "typescript": "^6.0.2",

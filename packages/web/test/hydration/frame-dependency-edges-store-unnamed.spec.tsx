@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  */
 // Dependency edges — client half: a write to a store with no name (created
 // outside any owner) is one the records cannot vouch for: it mounts every

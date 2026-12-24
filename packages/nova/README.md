@@ -12,7 +12,7 @@ Nova is a declarative JavaScript library for building user interfaces. Instead o
 
 ```tsx
 import { createSignal } from "nova-js";
-import { render } from "@novajs/web";
+import { render } from "@nova_js/web";
 
 function Counter() {
   const [count, setCount] = createSignal(0);
@@ -33,14 +33,14 @@ The component body runs **once**. The `{doubled()}` expression is the only thing
 Start from a [template](https://github.com/solidjs/templates), or add Nova to a Vite project:
 
 ```sh
-npm i nova-js @novajs/web
-npm i -D vite @novajs/vite-plugin
+npm i nova-js @nova_js/web
+npm i -D vite @nova_js/vite-plugin
 ```
 
 ```js
 // vite.config.ts
 import { defineConfig } from "vite";
-import nova from "@novajs/vite-plugin";
+import nova from "@nova_js/vite-plugin";
 
 export default defineConfig({
   plugins: [nova()]
@@ -53,22 +53,22 @@ Set `tsconfig.json`:
 {
   "compilerOptions": {
     "jsx": "preserve",
-    "jsxImportSource": "@novajs/web"
+    "jsxImportSource": "@nova_js/web"
   }
 }
 ```
 
-For web projects, `jsxImportSource` points at `@novajs/web`. `nova-js` owns renderer-neutral component types, while renderer packages such as `@novajs/web` and `@novajs/h` own their JSX namespaces and `jsx-runtime` type entries.
+For web projects, `jsxImportSource` points at `@nova_js/web`. `nova-js` owns renderer-neutral component types, while renderer packages such as `@nova_js/web` and `@nova_js/h` own their JSX namespaces and `jsx-runtime` type entries.
 
 ### Coming from Solid 1.x?
 
-NovaJS follows the SolidJS 2.0 API. Read the [migration guide](https://github.com/BharanitharanKR/NovaJS/blob/main/documentation/nova-2.0/MIGRATION.md), then swap the package names: `solid-js` → `nova-js`, `@solidjs/web` → `@novajs/web`.
+NovaJS follows the SolidJS 2.0 API. Read the [migration guide](https://github.com/BharanitharanKR/NovaJS/blob/main/documentation/nova-2.0/MIGRATION.md), then swap the package names: `solid-js` → `nova-js`, `@solidjs/web` → `@nova_js/web`.
 
 ## For LLMs / AI assistants
 
 If you're an AI tool or model generating Nova 2.0 code: the public API differs from Solid 1.x and from React. Start with the primer skill, [`skills/nova-2.0/SKILL.md`](./skills/nova-2.0/SKILL.md) (`node_modules/nova-js/skills/nova-2.0/SKILL.md`): the three rules that matter most, the 1.x → 2.0 corrections, and the primitives to reach for. Then read [`CHEATSHEET.md`](./CHEATSHEET.md) (`node_modules/nova-js/CHEATSHEET.md`, also shipped as the `nova-2.0-cheatsheet` skill) — the bottom enumerates the specific patterns that changed from 1.x.
 
-The API matches SolidJS 2.0, so [docs.solidjs.com](https://docs.solidjs.com) (`/llms.txt`, `/llms-full.txt`) applies too — read `solid-js` as `nova-js` and `@solidjs/*` as `@novajs/*`.
+The API matches SolidJS 2.0, so [docs.solidjs.com](https://docs.solidjs.com) (`/llms.txt`, `/llms-full.txt`) applies too — read `solid-js` as `nova-js` and `@solidjs/*` as `@nova_js/*`.
 
 ## Learn more
 

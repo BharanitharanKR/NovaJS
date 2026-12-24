@@ -1,6 +1,6 @@
 import { Loading } from "nova-js";
 import { sharedConfig } from "nova-js/internal";
-import { isServer } from "@novajs/web";
+import { isServer } from "@nova_js/web";
 import { createRouter, useIsRouting } from "../../src/index.js";
 import type { RouteDefinition } from "../../src/types.js";
 

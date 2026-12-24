@@ -1,6 +1,6 @@
 // The router's server-side integration with the server function runtime
-// (@novajs/web/server-functions). Server-only entry (`@novajs/router/server`):
-// it reaches for node async context via @novajs/web/storage — keep it out of
+// (@nova_js/web/server-functions). Server-only entry (`@nova_js/router/server`):
+// it reaches for node async context via @nova_js/web/storage — keep it out of
 // client bundles.
 //
 // One policy lives here — the vocabulary (query keys, route trees, preloads)
@@ -18,15 +18,15 @@
 // The no-JS form convention used to live here too; the runtime now owns it
 // outright — it applies to browser form posts by default (redirect back with
 // the outcome in a one-shot flash cookie), and `createNoJSHandler` is
-// configured through @novajs/web/server-functions/server. The router keeps
+// configured through @nova_js/web/server-functions/server. The router keeps
 // only its read side: SSR initialization seeds the decoded cookie into
 // submission state (routing.ts).
-import { provideRequestEvent } from "@novajs/web/storage";
-import type { JSX, RequestEvent } from "@novajs/web";
+import { provideRequestEvent } from "@nova_js/web/storage";
+import type { JSX, RequestEvent } from "@nova_js/web";
 import type {
   CollectFlightDataHook,
   ServerFunctionOutcome
-} from "@novajs/web/server-functions/server";
+} from "@nova_js/web/server-functions/server";
 import {
   createBranches,
   getRouteMatches,

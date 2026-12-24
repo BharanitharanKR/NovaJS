@@ -1,7 +1,7 @@
 // Acceptance test for the `OBSERVE.records` type layering: the core declares
 // the channel (`Records`) generic over a catalogue split in two — it
 // declares `RecordTypes` (which nova-js augments, once, through
-// `@novajs/signals`, with its `"boundary"` record) extending
+// `@nova_js/signals`, with its `"boundary"` record) extending
 // `HostRecordTypes` (which this package augments, once, through `nova-js`,
 // with `"invocation"`, `"call"`, `"request"` and `"frame"`). Beside it,
 // `OBSERVE.server`:
@@ -43,8 +43,8 @@ import type {
   RequestEvent,
   TraceContext,
   TraceProvider
-} from "@novajs/web";
-import { getTraceContext } from "@novajs/web";
+} from "@nova_js/web";
+import { getTraceContext } from "@nova_js/web";
 
 declare const observe: NonNullable<typeof OBSERVE>;
 

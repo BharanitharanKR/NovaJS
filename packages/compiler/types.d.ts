@@ -20,10 +20,10 @@ export interface TransformOptions {
    * Defaults to the working directory.
    */
   root?: string;
-  /** Default `"@novajs/web"`. */
+  /** Default `"@nova_js/web"`. */
   moduleName?: string;
   /**
-   * Source syntax frontend, matching `@novajs/babel-plugin`: `"auto"`
+   * Source syntax frontend, matching `@nova_js/babel-plugin`: `"auto"`
    * (default) routes `.tsrx` filenames through the TSRX frontend and
    * everything else through standard JSX; `"tsrx"` and `"jsx"` force a
    * frontend regardless of filename. TSRX support is experimental.
@@ -212,7 +212,7 @@ export function transformDirectivesAsync(
 
 /**
  * Options for the experimental `lazy()` module-URL pass (ported from
- * @novajs/vite-plugin's `lazy-module-url` Babel plugin).
+ * @nova_js/vite-plugin's `lazy-module-url` Babel plugin).
  */
 export interface TransformLazyOptions {
   /**
@@ -249,7 +249,7 @@ export interface TransformRefreshOptions {
   bundler?: "vite" | "standard";
   /**
    * Wrap top-level `render()`/`hydrate()` calls (imported from
-   * `@novajs/web`) with `hot.dispose` cleanup.
+   * `@nova_js/web`) with `hot.dispose` cleanup.
    * @default true
    */
   fixRender?: boolean;
@@ -260,7 +260,7 @@ export interface TransformRefreshOptions {
   granular?: boolean;
   /**
    * The Babel plugin's JSX-granularity mode is not ported; only `false` is
-   * accepted (what @novajs/vite-plugin passes).
+   * accepted (what @nova_js/vite-plugin passes).
    */
   jsx?: false;
   /**
@@ -288,12 +288,12 @@ export function transformRefreshAsync(
  * createSignal(0)` becomes `createSignal(0, { name: "count" })`; inside a
  * non-component function the name is prefixed with that function's
  * (`createCounter.count`). Only calls resolving to imports from `nova-js` /
- * `@novajs/signals` are named, and an explicit `name` is never overridden.
+ * `@nova_js/signals` are named, and an explicit `name` is never overridden.
  * Plain JavaScript in and out, so it applies to `.ts`/`.js` modules too.
  * This standalone pass is the single owner of primitive naming: the build
- * tool (`@novajs/vite-plugin`) runs it on every module — `.ts`, `.js` and
+ * tool (`@nova_js/vite-plugin`) runs it on every module — `.ts`, `.js` and
  * JSX files alike — independently of which JSX compiler (this one or
- * `@novajs/babel-plugin`) handles the file's JSX. `transform()`'s
+ * `@nova_js/babel-plugin`) handles the file's JSX. `transform()`'s
  * `sourceNames` option covers only the JSX-level kinds.
  */
 export interface TransformSourceNamesOptions {

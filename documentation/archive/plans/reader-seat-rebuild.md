@@ -217,10 +217,10 @@ flushTransaction`. Failure names row B2.
 
 ### 3.4 Running the shadow outside the signals suite
 
-`nova` and `web` tests, and the generator, consume `@novajs/signals`
+`nova` and `web` tests, and the generator, consume `@nova_js/signals`
 through the package `exports` `"test"` condition → `dist/dev.js`, where
 `__TEST__` is `false`. `rollup.config.js` gains an environment switch:
-`SIGNALS_TEST_DEFINE=true pnpm --filter @novajs/signals build` emits a dev
+`SIGNALS_TEST_DEFINE=true pnpm --filter @nova_js/signals build` emits a dev
 dist with `__TEST__: "true"`; the default build is unchanged (verified §5.1).
 The differential across nova/web/generator runs against that build and the
 dist is rebuilt plain afterwards (`pnpm build`) before measuring.
@@ -229,12 +229,12 @@ dist is rebuilt plain afterwards (`pnpm build`) before measuring.
 
 Order, each on the `SIGNALS_TEST_DEFINE` build where needed:
 
-1. `pnpm --filter @novajs/signals test` (vitest, `__TEST__` true natively).
+1. `pnpm --filter @nova_js/signals test` (vitest, `__TEST__` true natively).
 2. Visibility oracle: `VISIBILITY_POSTURE_REPORT=/tmp/posture.md
 VISIBILITY_ORACLE_REPORT=/tmp/oracle.md pnpm exec vitest run
 tests/visibility-oracle-posture.test.ts tests/visibility-oracle.test.ts
 tests/visibility-oracle-store.test.ts` in `packages/signals`.
-3. `pnpm --filter nova-js test`, `pnpm --filter @novajs/web test`.
+3. `pnpm --filter nova-js test`, `pnpm --filter @nova_js/web test`.
 4. Generator (`packages/web/test/async-gen`): `ASYNC_GEN=1
 ASYNC_GEN_SEED={3289,91501,7} ASYNC_GEN_CASES=2000 ASYNC_GEN_PAIRS=all
 ASYNC_GEN_MODE=survey`, owned and unowned; then `ASYNC_GEN_CASES=50000`.
@@ -285,7 +285,7 @@ a rule, so no issue was filed.
 | generator 50,000 × {3289, 91501, 7}, every pair² — before the two 50k fixes | 67,328,944 | 43,755,988 |     220 |     8,821 |
 | generator 50,000 × {3289, 91501, 7}, every pair² — table as committed       | 67,328,944 | 43,755,988 |     209 |     8,706 |
 
-¹ The worktree has no `@novajs/compiler` binary, so the 153 `.spec.tsx`
+¹ The worktree has no `@nova_js/compiler` binary, so the 153 `.spec.tsx`
 files fail to load on `next` too; CI runs them.
 ² All three seeds abort on `next` before 50,000 cases with `Potential
 Infinite Loop Detected. Kept alive by scheduled work`, and at the same

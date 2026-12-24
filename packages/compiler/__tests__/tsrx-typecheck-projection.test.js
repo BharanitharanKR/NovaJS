@@ -16,13 +16,13 @@ function typecheck(code) {
   const options = {
     baseUrl: repository,
     jsx: ts.JsxEmit.Preserve,
-    jsxImportSource: "@novajs/web",
+    jsxImportSource: "@nova_js/web",
     module: ts.ModuleKind.ESNext,
     moduleResolution: ts.ModuleResolutionKind.Bundler,
     paths: {
       "nova-js": ["packages/nova/src/index.ts"],
-      "@novajs/web": ["packages/web/src/index.ts"],
-      "@novajs/web/jsx-runtime": ["packages/web/jsx/jsx.d.ts"]
+      "@nova_js/web": ["packages/web/src/index.ts"],
+      "@nova_js/web/jsx-runtime": ["packages/web/jsx/jsx.d.ts"]
     },
     target: ts.ScriptTarget.ESNext,
     strict: true,
@@ -50,13 +50,13 @@ function createLanguageService(code) {
   const options = {
     baseUrl: repository,
     jsx: ts.JsxEmit.Preserve,
-    jsxImportSource: "@novajs/web",
+    jsxImportSource: "@nova_js/web",
     module: ts.ModuleKind.ESNext,
     moduleResolution: ts.ModuleResolutionKind.Bundler,
     paths: {
       "nova-js": ["packages/nova/src/index.ts"],
-      "@novajs/web": ["packages/web/src/index.ts"],
-      "@novajs/web/jsx-runtime": ["packages/web/jsx/jsx.d.ts"]
+      "@nova_js/web": ["packages/web/src/index.ts"],
+      "@nova_js/web/jsx-runtime": ["packages/web/jsx/jsx.d.ts"]
     },
     target: ts.ScriptTarget.ESNext,
     strict: true,

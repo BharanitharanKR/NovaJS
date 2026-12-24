@@ -28,9 +28,9 @@ import {
   until,
   useContext
 } from "nova-js";
-import type { JSX } from "@novajs/web";
-import { getRequestEvent, isServer } from "@novajs/web";
-import { live } from "@novajs/web/server-functions";
+import type { JSX } from "@nova_js/web";
+import { getRequestEvent, isServer } from "@nova_js/web";
+import { live } from "@nova_js/web/server-functions";
 import { createDrag, type Over } from "~/drag";
 import { createFlip } from "~/flip";
 import { IdentityContext, mintId } from "~/identity";

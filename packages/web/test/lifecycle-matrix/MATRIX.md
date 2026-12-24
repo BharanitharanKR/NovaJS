@@ -63,7 +63,7 @@ is mount-kind-independent; enumerated once where it is richest) · **existing**
 | `{$ref}` object args resolve via the streamed data table (rich values incl. Date) | `call-driven-args` › `call-driven/args/data-refs` | pass |
 | `{$ref}` re-sent, decodes EQUAL → adopted silently (no re-call, no props churn) | `call-driven-args` › `call-driven/args/data-refs` (same value) | pass |
 | `{$ref}` re-sent, decodes DIFFERENT → live-props update | `call-driven-args` › `call-driven/args/data-refs` (different value) | pass |
-| `{$frame}` region: streams into the wrapper; interior survives root morphs; REBINDS on wire-name change (new stream reaches the same element) | `call-driven-args` › `call-driven/args/regions` | pass — with the frames client's REGIONS TIER resident (`@novajs/web/frames/regions`, frames savings pass §3 row C4; warmed by `prepareTier("regions")` as the production host has it after the first record naming a region). The tier's load — the adopt-time hold under frames-rulings 3.1, the stream record pending until the install, the occluded `sc:region:` html seeding the bound frame — is pinned in `test/consistency/tier-regions-hold.spec.tsx` |
+| `{$frame}` region: streams into the wrapper; interior survives root morphs; REBINDS on wire-name change (new stream reaches the same element) | `call-driven-args` › `call-driven/args/regions` | pass — with the frames client's REGIONS TIER resident (`@nova_js/web/frames/regions`, frames savings pass §3 row C4; warmed by `prepareTier("regions")` as the production host has it after the first record naming a region). The tier's load — the adopt-time hold under frames-rulings 3.1, the stream record pending until the install, the occluded `sc:region:` html seeding the bound frame — is pinned in `test/consistency/tier-regions-hold.spec.tsx` |
 | promise arg: read suspends on the fill's own `<Loading>`, settles on the patch record | `call-driven-args` › `call-driven/args/async-values` (promise) | pass |
 | async-iterable arg: read updates per yield; last value holds between yields | `call-driven-args` › `call-driven/args/async-values` (iterable) | pass |
 | async-occluded region records at adoption | — | existing — `frames-occlusion-client.spec.tsx` (sync + promise-valued `sc:region:` records) |
@@ -81,7 +81,7 @@ producer and server faces are pinned in `test/server/container-traces.spec.tsx`,
 the client faces in `container-args.spec.tsx`, and the materializer's unit semantics
 in nova `test/container-trace.spec.ts`. The materializer is the store engine's one
 edge into a server-component page, so the frames client carries the whole client half
-as its TRACES TIER (`@novajs/web/frames/trace` — nova's materializer through its own
+as its TRACES TIER (`@nova_js/web/frames/trace` — nova's materializer through its own
 `nova-js/internal/container-trace` entry, plus the plugin's revive walk), loaded
 through the tier mechanism (`prepareTier("trace")`): announced by the server where it
 serializes a trace, held on by the adopt-time sync otherwise (frames savings pass §3

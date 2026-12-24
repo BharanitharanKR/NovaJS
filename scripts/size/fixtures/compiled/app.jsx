@@ -1,7 +1,7 @@
 // The realistic small app behind the `app: compiled …` scenarios: a todo
-// list written as JSX and compiled by @novajs/compiler at measure time
+// list written as JSX and compiled by @nova_js/compiler at measure time
 // (bundle.mjs), so the gate sees what the compiler emits and what
-// @novajs/web retains for it — none of which the hand-written `app:`
+// @nova_js/web retains for it — none of which the hand-written `app:`
 // fixtures reach (they call the runtime directly and never compile a
 // template). Each construct is here because a real app has it:
 //

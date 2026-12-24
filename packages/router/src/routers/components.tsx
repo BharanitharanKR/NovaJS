@@ -1,34 +1,26 @@
 /*@refresh skip*/
 
-import type {Component} from "nova-js";
-import type {JSX} from "@novajs/web";
+import type { Component } from "nova-js";
+import type { JSX } from "@nova_js/web";
+import { createMemo, createRoot, getOwner, onCleanup, runWithOwner, untrack, Show } from "nova-js";
+import { getRequestEvent, isServer, type RequestEvent } from "@nova_js/web";
 import {
-  createMemo,
-  createRoot,
-  getOwner,
-  onCleanup,
-  runWithOwner,
-  untrack,
-  Show
-} from "nova-js";
-import {getRequestEvent, isServer, type RequestEvent} from "@novajs/web";
-import {
-    createRouteContext,
-    getIntent,
-    getRouteMatches,
-    resolveLazySubtree,
-    RouteContextObj,
-    setInPreloadFn,
-    unresolvedLazyMatches
+  createRouteContext,
+  getIntent,
+  getRouteMatches,
+  resolveLazySubtree,
+  RouteContextObj,
+  setInPreloadFn,
+  unresolvedLazyMatches
 } from "../routing.js";
 import { serverRouteArgs, serverRouteOf } from "../serverRouteShared.js";
 import type {
-    Branch,
-    RouteContext,
-    RouteMatch,
-    RoutePreloadFunc,
-    RouterContext,
-    RouteSectionProps
+  Branch,
+  RouteContext,
+  RouteMatch,
+  RoutePreloadFunc,
+  RouterContext,
+  RouteSectionProps
 } from "../types.js";
 
 export function Root(props: {
@@ -82,7 +74,7 @@ export function Routes(props: { routerState: RouterContext; branches: () => Bran
       // A lazy getter rather than a snapshot: unresolved lazy subtrees mean
       // the match chain can still improve while the render streams, and
       // frameworks read this after the render settles.
-      Object.defineProperty((e.router || (e.router = {})), "matches", {
+      Object.defineProperty(e.router || (e.router = {}), "matches", {
         configurable: true,
         enumerable: true,
         get: () =>
@@ -115,57 +107,57 @@ export function Routes(props: { routerState: RouterContext; branches: () => Bran
   const owner = createRoot(() => getOwner()!);
 
   const routeStates = createMemo((prev: RouteContext[] | undefined) => {
-      // While a lazy subtree resolves, `matches()` is not ready and this
-      // computation parks with it — no route contexts are created against
-      // placeholder matches.
-      const nextMatches = props.routerState.matches();
-      const previousMatches = prevMatches;
-      let equal = previousMatches && nextMatches.length === previousMatches.length;
-      const next: RouteContext[] = [];
-      for (let i = 0, len = nextMatches.length; i < len; i++) {
-        const prevMatch = previousMatches && previousMatches[i];
-        const nextMatch = nextMatches[i];
+    // While a lazy subtree resolves, `matches()` is not ready and this
+    // computation parks with it — no route contexts are created against
+    // placeholder matches.
+    const nextMatches = props.routerState.matches();
+    const previousMatches = prevMatches;
+    let equal = previousMatches && nextMatches.length === previousMatches.length;
+    const next: RouteContext[] = [];
+    for (let i = 0, len = nextMatches.length; i < len; i++) {
+      const prevMatch = previousMatches && previousMatches[i];
+      const nextMatch = nextMatches[i];
 
-        if (prev && prevMatch && nextMatch.route.key === prevMatch.route.key) {
-          next[i] = prev[i];
-        } else {
-          equal = false;
-          disposers[i]?.();
+      if (prev && prevMatch && nextMatch.route.key === prevMatch.route.key) {
+        next[i] = prev[i];
+      } else {
+        equal = false;
+        disposers[i]?.();
 
-          runWithOwner(owner, () =>
-            createRoot(dispose => {
-              disposers[i] = dispose;
-              const routeKey = nextMatch.route.key;
-              // Retain the last matches in which this route participated so
-              // that its components and preloads never observe another
-              // route's params/path while this route is being torn down.
-              const matchesAtLevel = createMemo((prev?: RouteMatch[]) => {
-                const routeMatches = props.routerState.matches();
-                const m = routeMatches[i];
-                return m && m.route.key === routeKey ? routeMatches : prev || nextMatches;
-              });
-              next[i] = createRouteContext(
-                props.routerState,
-                next[i - 1] || props.routerState.base,
-                createOutlet(() => routeStates()?.[i + 1]),
-                () => matchesAtLevel()[i],
-                matchesAtLevel
-              );
-            })
-          );
-        }
+        runWithOwner(owner, () =>
+          createRoot(dispose => {
+            disposers[i] = dispose;
+            const routeKey = nextMatch.route.key;
+            // Retain the last matches in which this route participated so
+            // that its components and preloads never observe another
+            // route's params/path while this route is being torn down.
+            const matchesAtLevel = createMemo((prev?: RouteMatch[]) => {
+              const routeMatches = props.routerState.matches();
+              const m = routeMatches[i];
+              return m && m.route.key === routeKey ? routeMatches : prev || nextMatches;
+            });
+            next[i] = createRouteContext(
+              props.routerState,
+              next[i - 1] || props.routerState.base,
+              createOutlet(() => routeStates()?.[i + 1]),
+              () => matchesAtLevel()[i],
+              matchesAtLevel
+            );
+          })
+        );
       }
+    }
 
-      disposers.splice(nextMatches.length).forEach(dispose => dispose());
+    disposers.splice(nextMatches.length).forEach(dispose => dispose());
 
-      if (prev && equal) {
-        prevMatches = nextMatches;
-        return prev;
-      }
-      root = next[0];
+    if (prev && equal) {
       prevMatches = nextMatches;
-      return next;
-    });
+      return prev;
+    }
+    root = next[0];
+    prevMatches = nextMatches;
+    return next;
+  });
   const outlet = createOutlet(() => routeStates() && root);
   return <>{outlet()}</>;
 }

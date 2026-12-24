@@ -447,7 +447,7 @@ client 17,261, the retained sf slice 3,765 (unchanged — `ChunkReader`,
 
 It still imports `getOwner, onCleanup, createMemo, runWithOwner,
 createSignal, createRenderEffect, createOwner, untrack` from `nova-js`,
-`insert` from `@novajs/web`, `createLoadingBoundary, sharedConfig` from
+`insert` from `@nova_js/web`, `createLoadingBoundary, sharedConfig` from
 `nova-js/internal`, and ten names from the sf client; it exports
 `FRAME_STREAM_HEADER, applyFrameResponse, asyncArg, createFrame,
 createFrameElement, createFrameHost, createServerComponentHandler,

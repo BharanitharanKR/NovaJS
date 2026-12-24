@@ -35,7 +35,7 @@ import {
   configureServerFunctionsServer,
   createServerReference as createServerSideReference,
   registerServerReference
-} from "@novajs/web/server-functions/server";
+} from "@nova_js/web/server-functions/server";
 
 const RequestContext = Symbol.for("nova.RequestContext");
 

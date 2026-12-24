@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  *
  * A `clientOnly` widget beside a streamed boundary the client removes before
  * its fragment arrives. Compiled with both generates: the server spec
@@ -7,7 +7,7 @@
  * spec (test/hydration/client-only-dismiss.spec.tsx) replays.
  */
 import { createMemo, createSignal, Loading, Show } from "nova-js";
-import { clientOnly } from "@novajs/web";
+import { clientOnly } from "@nova_js/web";
 
 const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));
 

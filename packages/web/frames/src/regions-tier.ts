@@ -1,5 +1,5 @@
 /**
- * `@novajs/web/frames/regions` — the frames client's REGIONS tier (frames
+ * `@nova_js/web/frames/regions` — the frames client's REGIONS tier (frames
  * savings pass §3 row C4): nested server-content regions, loaded on demand
  * through the tier mechanism (`prepareTier("regions")`, frame-client.ts).
  *
@@ -57,7 +57,7 @@
  */
 // The eager frames client — the SHARED instance the app runs (external in the
 // dist build: rollup.config.js's externalizeFramesClient resolves this to
-// `@novajs/web/frames`; a bundled copy would mint frames nobody routes to).
+// `@nova_js/web/frames`; a bundled copy would mint frames nobody routes to).
 // `createFrame` is how the tier binds a frame over a region element: the
 // runtime's own class, registered with the parent's host.
 import { createFrame } from "./client.js";

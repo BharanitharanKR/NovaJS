@@ -7,7 +7,7 @@ const native = requireBinding();
 
 function transform(code, options) {
   if (typeof code !== "string") {
-    throw new TypeError("@novajs/compiler transform() expects source code as a string");
+    throw new TypeError("@nova_js/compiler transform() expects source code as a string");
   }
 
   const nativeOptions = hostRoot(validateOptions(code, options));
@@ -33,7 +33,7 @@ function transformAsync(code, options) {
 function projectTsrxForTypecheck(code, options) {
   if (typeof code !== "string") {
     throw new TypeError(
-      "@novajs/compiler projectTsrxForTypecheck() expects source code as a string"
+      "@nova_js/compiler projectTsrxForTypecheck() expects source code as a string"
     );
   }
   const nativeOptions = validateTypecheckProjectionOptions(options);
@@ -52,23 +52,23 @@ function validateTypecheckProjectionOptions(options) {
   if (options == null) return options;
   if (typeof options !== "object" || Array.isArray(options)) {
     throw new TypeError(
-      "@novajs/compiler projectTsrxForTypecheck() expects options to be an object"
+      "@nova_js/compiler projectTsrxForTypecheck() expects options to be an object"
     );
   }
   for (const key of Object.keys(options)) {
     if (key !== "filename") {
-      throw new Error(`@novajs/compiler received unknown option \`${key}\``);
+      throw new Error(`@nova_js/compiler received unknown option \`${key}\``);
     }
   }
   if (options.filename !== undefined && typeof options.filename !== "string") {
-    throw new TypeError("@novajs/compiler `filename` option must be a string");
+    throw new TypeError("@nova_js/compiler `filename` option must be a string");
   }
   return options;
 }
 
 function transformDirectives(code, options) {
   if (typeof code !== "string") {
-    throw new TypeError("@novajs/compiler transformDirectives() expects source code as a string");
+    throw new TypeError("@nova_js/compiler transformDirectives() expects source code as a string");
   }
 
   const nativeOptions = hostRoot(validateDirectivesOptions(options));
@@ -87,7 +87,7 @@ function transformDirectivesAsync(code, options) {
 
 function transformLazy(code, options) {
   if (typeof code !== "string") {
-    throw new TypeError("@novajs/compiler transformLazy() expects source code as a string");
+    throw new TypeError("@nova_js/compiler transformLazy() expects source code as a string");
   }
 
   const nativeOptions = validateLazyOptions(options);
@@ -104,7 +104,7 @@ function transformLazyAsync(code, options) {
 
 function transformRefresh(code, options) {
   if (typeof code !== "string") {
-    throw new TypeError("@novajs/compiler transformRefresh() expects source code as a string");
+    throw new TypeError("@nova_js/compiler transformRefresh() expects source code as a string");
   }
 
   const nativeOptions = validateRefreshOptions(options);
@@ -121,7 +121,7 @@ function transformRefreshAsync(code, options) {
 
 function transformSourceNames(code, options) {
   if (typeof code !== "string") {
-    throw new TypeError("@novajs/compiler transformSourceNames() expects source code as a string");
+    throw new TypeError("@nova_js/compiler transformSourceNames() expects source code as a string");
   }
 
   const nativeOptions = hostRoot(validateSourceNamesOptions(options));
@@ -141,19 +141,19 @@ const sourceNamesOptionKeys = new Set(["filename", "locations", "root", "sourceM
 function validateSourceNamesOptions(options) {
   if (options == null) return options;
   if (typeof options !== "object" || Array.isArray(options)) {
-    throw new TypeError("@novajs/compiler transformSourceNames() expects options to be an object");
+    throw new TypeError("@nova_js/compiler transformSourceNames() expects options to be an object");
   }
 
   const nativeOptions = {};
   for (const [key, value] of Object.entries(options)) {
     if (!sourceNamesOptionKeys.has(key)) {
-      throw new Error(`@novajs/compiler received unknown option \`${key}\``);
+      throw new Error(`@nova_js/compiler received unknown option \`${key}\``);
     }
     if ((key === "filename" || key === "root") && typeof value !== "string") {
-      throw new TypeError(`@novajs/compiler \`${key}\` option must be a string`);
+      throw new TypeError(`@nova_js/compiler \`${key}\` option must be a string`);
     }
     if ((key === "sourceMap" || key === "locations") && typeof value !== "boolean") {
-      throw new TypeError(`@novajs/compiler \`${key}\` option must be boolean`);
+      throw new TypeError(`@nova_js/compiler \`${key}\` option must be boolean`);
     }
     nativeOptions[key] = value;
   }
@@ -165,19 +165,19 @@ const lazyOptionKeys = new Set(["filename", "sourceMap"]);
 function validateLazyOptions(options) {
   if (options == null) return options;
   if (typeof options !== "object" || Array.isArray(options)) {
-    throw new TypeError("@novajs/compiler transformLazy() expects options to be an object");
+    throw new TypeError("@nova_js/compiler transformLazy() expects options to be an object");
   }
 
   const nativeOptions = {};
   for (const [key, value] of Object.entries(options)) {
     if (!lazyOptionKeys.has(key)) {
-      throw new Error(`@novajs/compiler received unknown option \`${key}\``);
+      throw new Error(`@nova_js/compiler received unknown option \`${key}\``);
     }
     if (key === "filename" && typeof value !== "string") {
-      throw new TypeError("@novajs/compiler `filename` option must be a string");
+      throw new TypeError("@nova_js/compiler `filename` option must be a string");
     }
     if (key === "sourceMap" && typeof value !== "boolean") {
-      throw new TypeError("@novajs/compiler `sourceMap` option must be boolean");
+      throw new TypeError("@nova_js/compiler `sourceMap` option must be boolean");
     }
     nativeOptions[key] = value;
   }
@@ -200,32 +200,32 @@ const refreshBundlers = new Set(["vite", "standard"]);
 function validateRefreshOptions(options) {
   if (options == null) return options;
   if (typeof options !== "object" || Array.isArray(options)) {
-    throw new TypeError("@novajs/compiler transformRefresh() expects options to be an object");
+    throw new TypeError("@nova_js/compiler transformRefresh() expects options to be an object");
   }
 
   const nativeOptions = {};
   for (const [key, value] of Object.entries(options)) {
     if (!refreshOptionKeys.has(key)) {
-      throw new Error(`@novajs/compiler received unknown option \`${key}\``);
+      throw new Error(`@nova_js/compiler received unknown option \`${key}\``);
     }
     if ((key === "filename" || key === "importSource") && typeof value !== "string") {
-      throw new TypeError(`@novajs/compiler \`${key}\` option must be a string`);
+      throw new TypeError(`@nova_js/compiler \`${key}\` option must be a string`);
     }
     if (
       (key === "fixRender" || key === "granular" || key === "sourceMap") &&
       typeof value !== "boolean"
     ) {
-      throw new TypeError(`@novajs/compiler \`${key}\` option must be boolean`);
+      throw new TypeError(`@nova_js/compiler \`${key}\` option must be boolean`);
     }
     if (key === "bundler" && !refreshBundlers.has(value)) {
-      throw new TypeError('@novajs/compiler `bundler` option must be "vite" or "standard"');
+      throw new TypeError('@nova_js/compiler `bundler` option must be "vite" or "standard"');
     }
     if (key === "jsx") {
       // The Babel plugin's JSX-granularity mode (its default!) is not
-      // ported; only the @novajs/vite-plugin configuration (`jsx: false`) is.
+      // ported; only the @nova_js/vite-plugin configuration (`jsx: false`) is.
       if (value !== false) {
         throw new Error(
-          "@novajs/compiler transformRefresh() does not support `jsx: true` yet; pass `jsx: false`"
+          "@nova_js/compiler transformRefresh() does not support `jsx: true` yet; pass `jsx: false`"
         );
       }
       nativeOptions.jsx = false;
@@ -249,22 +249,22 @@ const directivesOptionKeys = new Set([
 
 function validateDirectivesOptions(options) {
   if (options == null || typeof options !== "object" || Array.isArray(options)) {
-    throw new TypeError("@novajs/compiler transformDirectives() expects options to be an object");
+    throw new TypeError("@nova_js/compiler transformDirectives() expects options to be an object");
   }
 
   const nativeOptions = {};
   for (const [key, value] of Object.entries(options)) {
     if (!directivesOptionKeys.has(key)) {
-      throw new Error(`@novajs/compiler received unknown option \`${key}\``);
+      throw new Error(`@nova_js/compiler received unknown option \`${key}\``);
     }
     if (key === "mode") {
       if (value !== "server" && value !== "client") {
-        throw new TypeError('@novajs/compiler `mode` option must be "server" or "client"');
+        throw new TypeError('@nova_js/compiler `mode` option must be "server" or "client"');
       }
     }
     if (key === "env") {
       if (value !== "production" && value !== "development") {
-        throw new TypeError('@novajs/compiler `env` option must be "production" or "development"');
+        throw new TypeError('@nova_js/compiler `env` option must be "production" or "development"');
       }
     }
     if (key === "register" || key === "create") {
@@ -273,25 +273,25 @@ function validateDirectivesOptions(options) {
     nativeOptions[key] = value;
   }
   if (typeof nativeOptions.filename !== "string") {
-    throw new TypeError("@novajs/compiler transformDirectives() requires `filename`");
+    throw new TypeError("@nova_js/compiler transformDirectives() requires `filename`");
   }
   return nativeOptions;
 }
 
 function validateImportDefinition(key, value) {
   if (typeof value !== "object" || value == null || Array.isArray(value)) {
-    throw new TypeError(`@novajs/compiler \`${key}\` option must be an object`);
+    throw new TypeError(`@nova_js/compiler \`${key}\` option must be an object`);
   }
   for (const nested of Object.keys(value)) {
     if (nested !== "kind" && nested !== "name" && nested !== "source") {
-      throw new Error(`@novajs/compiler received unknown \`${key}\` option \`${nested}\``);
+      throw new Error(`@nova_js/compiler received unknown \`${key}\` option \`${nested}\``);
     }
   }
   if (typeof value.source !== "string") {
-    throw new TypeError(`@novajs/compiler \`${key}.source\` must be a string`);
+    throw new TypeError(`@nova_js/compiler \`${key}.source\` must be a string`);
   }
   if (value.kind != null && value.kind !== "named" && value.kind !== "default") {
-    throw new TypeError(`@novajs/compiler \`${key}.kind\` must be "named" or "default"`);
+    throw new TypeError(`@nova_js/compiler \`${key}.kind\` must be "named" or "default"`);
   }
 }
 
@@ -327,7 +327,7 @@ const nativeOptionKeys = new Set([
 function validateOptions(code, options) {
   if (options == null) return options;
   if (typeof options !== "object" || Array.isArray(options)) {
-    throw new TypeError("@novajs/compiler transform() expects options to be an object");
+    throw new TypeError("@nova_js/compiler transform() expects options to be an object");
   }
 
   const nativeOptions = {};
@@ -335,7 +335,7 @@ function validateOptions(code, options) {
     if (key === "effectWrapper" || key === "memoWrapper") {
       if (typeof value !== "string" && typeof value !== "boolean") {
         throw new TypeError(
-          `@novajs/compiler \`${key}\` option must be a string import name or false`
+          `@nova_js/compiler \`${key}\` option must be a string import name or false`
         );
       }
       nativeOptions[key] = value;
@@ -344,7 +344,7 @@ function validateOptions(code, options) {
     if (key === "requireImportSource") {
       if (value !== false && typeof value !== "string") {
         throw new TypeError(
-          "@novajs/compiler `requireImportSource` option must be false or a string"
+          "@nova_js/compiler `requireImportSource` option must be false or a string"
         );
       }
       if (value !== false) nativeOptions.requireImportSource = value;
@@ -352,21 +352,21 @@ function validateOptions(code, options) {
     }
     if (key === "wrapConditionals") {
       if (typeof value !== "boolean") {
-        throw new TypeError("@novajs/compiler `wrapConditionals` option must be boolean");
+        throw new TypeError("@nova_js/compiler `wrapConditionals` option must be boolean");
       }
       nativeOptions.wrapConditionals = value;
       continue;
     }
     if (key === "lowerShow") {
       if (typeof value !== "boolean") {
-        throw new TypeError("@novajs/compiler `lowerShow` option must be boolean");
+        throw new TypeError("@nova_js/compiler `lowerShow` option must be boolean");
       }
       nativeOptions.lowerShow = value;
       continue;
     }
     if (key === "validate") {
       if (typeof value !== "boolean") {
-        throw new TypeError("@novajs/compiler `validate` option must be boolean");
+        throw new TypeError("@nova_js/compiler `validate` option must be boolean");
       }
       nativeOptions.validate = value;
       continue;
@@ -377,11 +377,11 @@ function validateOptions(code, options) {
       continue;
     }
     // Removed with binding slots (2026-10-16). Still accepted, and ignored,
-    // because @novajs/vite-plugin passes it for server-component builds.
+    // because @nova_js/vite-plugin passes it for server-component builds.
     if (key === "serverComponents") continue;
     if (key === "root") {
       if (typeof value !== "string") {
-        throw new TypeError("@novajs/compiler `root` option must be a string");
+        throw new TypeError("@nova_js/compiler `root` option must be a string");
       }
       nativeOptions.root = value;
       continue;
@@ -391,7 +391,7 @@ function validateOptions(code, options) {
       nativeOptions[key] = value;
       continue;
     }
-    throw new Error(`@novajs/compiler received unknown option \`${key}\``);
+    throw new Error(`@nova_js/compiler received unknown option \`${key}\``);
   }
   return nativeOptions;
 }
@@ -401,14 +401,14 @@ const sourceNameKinds = new Set(["components", "bindings", "locations"]);
 function validateSourceNames(value) {
   if (typeof value === "boolean") return;
   if (typeof value !== "object" || value == null || Array.isArray(value)) {
-    throw new TypeError("@novajs/compiler `sourceNames` option must be boolean or an object");
+    throw new TypeError("@nova_js/compiler `sourceNames` option must be boolean or an object");
   }
   for (const [kind, enabled] of Object.entries(value)) {
     if (!sourceNameKinds.has(kind)) {
-      throw new Error(`@novajs/compiler received unknown \`sourceNames\` kind \`${kind}\``);
+      throw new Error(`@nova_js/compiler received unknown \`sourceNames\` kind \`${kind}\``);
     }
     if (typeof enabled !== "boolean") {
-      throw new TypeError(`@novajs/compiler \`sourceNames.${kind}\` must be boolean`);
+      throw new TypeError(`@nova_js/compiler \`sourceNames.${kind}\` must be boolean`);
     }
   }
 }
@@ -416,21 +416,21 @@ function validateSourceNames(value) {
 function validateRenderers(renderers) {
   if (renderers == null) return;
   if (!Array.isArray(renderers)) {
-    throw new TypeError("@novajs/compiler `renderers` option must be an array");
+    throw new TypeError("@nova_js/compiler `renderers` option must be an array");
   }
 
   for (const renderer of renderers) {
     if (typeof renderer !== "object" || renderer == null || Array.isArray(renderer)) {
-      throw new TypeError("@novajs/compiler renderer entries must be objects");
+      throw new TypeError("@nova_js/compiler renderer entries must be objects");
     }
     for (const key of Object.keys(renderer)) {
       if (key !== "name" && key !== "moduleName" && key !== "elements") {
-        throw new Error(`@novajs/compiler received unknown renderer option \`${key}\``);
+        throw new Error(`@nova_js/compiler received unknown renderer option \`${key}\``);
       }
     }
     if (renderer.name !== "dom") {
       throw new Error(
-        "@novajs/compiler dynamic renderers only support the `dom` renderer override"
+        "@nova_js/compiler dynamic renderers only support the `dom` renderer override"
       );
     }
   }
@@ -501,14 +501,14 @@ function requireBinding() {
       } catch (error) {
         // A present-but-unloadable dev build is an error, not a fallback:
         // degrading to the published binary would silently test stale code.
-        error.message += `\nA local development build (${file}) exists but could not be loaded. Rebuild with \`pnpm run build:debug\` or delete it to use the installed @novajs/compiler-* package.`;
+        error.message += `\nA local development build (${file}) exists but could not be loaded. Rebuild with \`pnpm run build:debug\` or delete it to use the installed @nova_js/compiler-* package.`;
         throw error;
       }
     }
   }
 
   if (suffix) {
-    const next = tryPackage(`@novajs/compiler-${suffix}`);
+    const next = tryPackage(`@nova_js/compiler-${suffix}`);
     if (next.binding) return next.binding;
     if (next.error) nativeError = next.error;
   }
@@ -519,21 +519,21 @@ function requireBinding() {
   if (nativeError) {
     nativeError.message +=
       "\nThe native binding could not be loaded and the optional " +
-      "@novajs/compiler-wasm32-wasi fallback is not installed.";
+      "@nova_js/compiler-wasm32-wasi fallback is not installed.";
     throw nativeError;
   }
 
   throw new Error(
-    `Could not find an @novajs/compiler binding for ${process.platform}-${process.arch}` +
+    `Could not find an @nova_js/compiler binding for ${process.platform}-${process.arch}` +
       (suffix
-        ? ` (expected @novajs/compiler-${suffix}, @novajs/compiler-wasm32-wasi, or a local build)`
+        ? ` (expected @nova_js/compiler-${suffix}, @nova_js/compiler-wasm32-wasi, or a local build)`
         : " (no prebuilt binary is published for this platform)") +
       ". Install with WASM support or run `pnpm run build` in packages/compiler."
   );
 }
 
 function requireWasi() {
-  const next = tryPackage("@novajs/compiler-wasm32-wasi");
+  const next = tryPackage("@nova_js/compiler-wasm32-wasi");
   if (next.binding) return next.binding;
   if (next.error) throw next.error;
 

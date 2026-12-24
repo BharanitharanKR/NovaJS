@@ -32,7 +32,7 @@ function diagnostics(source: string): string[] {
         module: 'esnext',
         moduleResolution: 'bundler',
         types: ['node'],
-        paths: { '@novajs/vite-plugin': [path.join(root, 'src/index.ts')] },
+        paths: { '@nova_js/vite-plugin': [path.join(root, 'src/index.ts')] },
       },
       files: ['consumer.ts', path.join(root, 'virtual-modules.d.ts')],
     }),
@@ -53,8 +53,8 @@ it('types virtual:nova-manifest as the build manifest or the dev resolver', () =
   expect(
     diagnostics(`
       import manifest from 'virtual:nova-manifest';
-      import type { DevAssetResolver, ViteManifest } from '@novajs/vite-plugin';
-      import type { renderToStream } from '@novajs/web';
+      import type { DevAssetResolver, ViteManifest } from '@nova_js/vite-plugin';
+      import type { renderToStream } from '@nova_js/web';
 
       const options: NonNullable<Parameters<typeof renderToStream>[1]> = { manifest };
       if (manifest.resolve) {
@@ -73,7 +73,7 @@ it('types virtual:nova-manifest as the build manifest or the dev resolver', () =
 it('does not let the union pass as a build manifest without narrowing', () => {
   const errors = diagnostics(`
     import manifest from 'virtual:nova-manifest';
-    import type { ViteManifest } from '@novajs/vite-plugin';
+    import type { ViteManifest } from '@nova_js/vite-plugin';
     export const built: ViteManifest = manifest;
   `);
   expect(errors.join('\n')).toContain("is not assignable to type 'ViteManifest'");
@@ -99,7 +99,7 @@ it('types the server-function handler options, so a typo fails', () => {
 it('accepts Babel options and rejects a wrong plugins type', () => {
   const errors = diagnostics(`
     import type { TransformOptions } from '@babel/core';
-    import type { BabelOptions } from '@novajs/vite-plugin';
+    import type { BabelOptions } from '@nova_js/vite-plugin';
     declare const babel: TransformOptions;
     export const typed: BabelOptions = babel;
     export const literal: BabelOptions = { plugins: [['x', {}]], sourceMaps: true };

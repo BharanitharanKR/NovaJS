@@ -28,7 +28,7 @@ import {
   registerServerReference,
   serverFunctionActionUrl as serverFunctionActionUrlServer,
   serverFunctionUrl as serverFunctionUrlServer
-} from "@novajs/web/server-functions/server";
+} from "@nova_js/web/server-functions/server";
 import {
   GET,
   configureServerFunctionsClient,
@@ -37,7 +37,7 @@ import {
   serverFunctionActionUrl,
   serverFunctionUrl,
   subscribeFlightData
-} from "@novajs/web/server-functions/client";
+} from "@nova_js/web/server-functions/client";
 
 const RequestContext = Symbol.for("nova.RequestContext");
 

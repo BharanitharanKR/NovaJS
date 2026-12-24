@@ -1,5 +1,5 @@
 /**
- * Single-flight protocol through the @novajs/web/server-functions bridge.
+ * Single-flight protocol through the @nova_js/web/server-functions bridge.
  *
  * These specs run against the built bundles (server-functions/dist/*, wired
  * up in vite.config.server.mjs) — the same artifacts the package publishes —
@@ -20,11 +20,11 @@ import {
   registerServerFunction,
   registerServerReference,
   subscribeFlightData
-} from "@novajs/web/server-functions/server";
+} from "@nova_js/web/server-functions/server";
 import type {
   CollectFlightDataHook,
   SingleFlightPayload
-} from "@novajs/web/server-functions/server";
+} from "@nova_js/web/server-functions/server";
 import {
   GET,
   REDIRECT_HEADER,
@@ -33,12 +33,12 @@ import {
   createServerReference,
   decodeRedirectHeaderValue,
   subscribeFlightData as subscribeFlightDataClient
-} from "@novajs/web/server-functions/client";
-import type { FlightDataConsumer } from "@novajs/web/server-functions/client";
-import { redirect, reload, respond } from "@novajs/web";
+} from "@nova_js/web/server-functions/client";
+import type { FlightDataConsumer } from "@nova_js/web/server-functions/client";
+import { redirect, reload, respond } from "@nova_js/web";
 
 // The event-scope fallback the handler uses is the AsyncLocalStorage that
-// @novajs/web/storage's provideRequestEvent parks on the global under the
+// @nova_js/web/storage's provideRequestEvent parks on the global under the
 // registered RequestContext symbol — park a real one there.
 const RequestContext = Symbol.for("nova.RequestContext");
 

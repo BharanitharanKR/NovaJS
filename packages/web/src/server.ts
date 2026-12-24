@@ -268,7 +268,7 @@ export type HeadTag = {
  * (e.g. JSX response components) writes to it during render, and the
  * handler reads it when the head goes out. Core does not declare the
  * `response` property on `RequestEvent` itself: integrations that provide
- * one declare it through module augmentation (as `@novajs/router` does),
+ * one declare it through module augmentation (as `@nova_js/router` does),
  * and this type names the shape they agree on. Core's server-function
  * handler folds it onto the outgoing response when present — its
  * `Set-Cookie` values (cookies appended during the call via
@@ -299,7 +299,7 @@ export interface ResponseStub {
  * identity flows through the re-export chain):
  *
  * ```ts
- * declare module "@novajs/web" {
+ * declare module "@nova_js/web" {
  *   interface RequestEventLocals {
  *     user: User;
  *   }
@@ -6723,7 +6723,7 @@ export function reportRequestFailure(error, event) {
 
 /**
  * The current request event, when called on the server inside a request
- * scope (established by `provideRequestEvent` from `@novajs/web/storage`
+ * scope (established by `provideRequestEvent` from `@nova_js/web/storage`
  * or by the framework). Undefined on the client and outside a request.
  * Read it above `await` boundaries in partially-polyfilled environments.
  */
@@ -6755,7 +6755,7 @@ export function getRequestEvent() {
 // Parked on the global under a registered symbol, like `RequestContext`:
 // the server-functions entry bundles its own copy of `getRequestEvent`
 // (a direct call's event) and must see the roots this copy's renders claim.
-const RENDER_ROOTS = Symbol.for("@novajs/web/render-roots");
+const RENDER_ROOTS = Symbol.for("@nova_js/web/render-roots");
 
 function renderRoots(): WeakMap<object, any> {
   const g = globalThis as any;

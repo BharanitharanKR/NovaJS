@@ -179,7 +179,7 @@ export function installBoundaryHooks(
   boundarySeamHook = seam;
   heldRunHook = heldRun;
 }
-/** `@novajs/web`'s head registry: told when a boundary swaps between its
+/** `@nova_js/web`'s head registry: told when a boundary swaps between its
  * fallback and its content, and asks whether a registration's node is
  * behind a fallback — content there is not on screen (F-3), nor are its
  * head tags (#4873). Never set without the registry. */
@@ -877,7 +877,7 @@ export function setTrackedQueueCallback(value: boolean) {
 /** @internal Action bodies on the stack (action.ts): `flush()` is refused
  * inside one — the body's writes are its transaction's and commit when it
  * settles; a drain mid-step cannot reveal them, and dev says so. Read live
- * by `@novajs/web`'s server function transport: a call made while it is
+ * by `@nova_js/web`'s server function transport: a call made while it is
  * nonzero is the action's mutation (#4913). */
 export let actionDepth = 0;
 export function enterAction(): void {

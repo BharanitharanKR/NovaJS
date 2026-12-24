@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  *
  * One source (`path`) read in the shell (a sync and an async memo) and
  * inside two slow streamed boundaries: `<Side>` reads it through a sync

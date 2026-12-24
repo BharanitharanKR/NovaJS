@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  *
  * A stream cut before its fragments settle (#2958), where each boundary's
@@ -23,7 +23,7 @@ import { readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { flush } from "nova-js";
-import { hydrate } from "@novajs/web";
+import { hydrate } from "@nova_js/web";
 import { createTruncatedFragmentApp } from "../harness/truncated-fragment-fresh-render.jsx";
 import { bootstrapHydrationGlobal } from "../harness/hydration-bootstrap.js";
 

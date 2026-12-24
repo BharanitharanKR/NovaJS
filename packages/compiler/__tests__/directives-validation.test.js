@@ -10,7 +10,7 @@ const path = require("path");
 const compilerDir = path.resolve(__dirname, "..");
 const { transformDirectives } = require(compilerDir);
 
-const RUNTIME = "@novajs/web/server-functions";
+const RUNTIME = "@nova_js/web/server-functions";
 const ROOT = "/project";
 const FILENAME = `${ROOT}/src/module.ts`;
 
@@ -593,7 +593,7 @@ describe('module-level "use server" export-value registration', () => {
     // is swapped; the wrapper composes in shared code around each side's
     // reference.
     const code = [
-      'import { GET } from "@novajs/web";',
+      'import { GET } from "@nova_js/web";',
       "export const getUser = GET(async id => {",
       '  "use server";',
       "  return { id };",

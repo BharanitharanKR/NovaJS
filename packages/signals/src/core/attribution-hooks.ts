@@ -12,7 +12,7 @@ export type Transition = Transaction;
  *
  * Core's obligation is to call these with true facts at the moments they
  * happen; ALL attribution semantics (stamps, cause chains, timings, warnings)
- * live in the engine that installs them — `@novajs/signals/attribution`, a
+ * live in the engine that installs them — `@nova_js/signals/attribution`, a
  * separate entry so an observe build that never enables it never ships it
  * (same pattern as the GlobalQueue._* feature slots). `attrHooks` is null
  * unless an engine is installed, so the disabled cost is one null check per
@@ -211,7 +211,7 @@ export interface AttributionHooks {
    * callback, an action step, a navigation), the interaction the handler
    * runs under, or, inside a recompute, the origin of the change that caused
    * it — or `undefined` when none applies (external). For a runtime that
-   * records a fact of its own beside the engine's records — `@novajs/web`'s
+   * records a fact of its own beside the engine's records — `@nova_js/web`'s
    * `"call"` record stamps the server-function call it is about to make —
    * so the fact joins the engine's interaction and navigation records by the
    * identity of the object returned, not by time.
@@ -327,12 +327,12 @@ export let attrHooks: AttributionHooks | null = null;
 /**
  * The installed engine, registered on `globalThis` as well (the records
  * channel's reason, see `Records`): a wire layer bundled without a framework
- * import — `@novajs/web`'s server-function client — stamps the records it
+ * import — `@nova_js/web`'s server-function client — stamps the records it
  * emits through the engine's `currentOrigin`, and this is its reach. The
  * module binding stays the core's own read (one null check per hook site);
  * the registration mirrors it.
  */
-const INSTALLED = Symbol.for("@novajs/signals/observe/attribution");
+const INSTALLED = Symbol.for("@nova_js/signals/observe/attribution");
 
 export function setAttributionHooks(hooks: AttributionHooks | null): void {
   attrHooks = hooks;

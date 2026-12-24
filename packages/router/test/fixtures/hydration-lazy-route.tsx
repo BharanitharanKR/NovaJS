@@ -1,6 +1,6 @@
 import { createMemo, lazy, Loading } from "nova-js";
 import { sharedConfig } from "nova-js/internal";
-import { isServer } from "@novajs/web";
+import { isServer } from "@nova_js/web";
 import { createRouter, query, useIsRouting } from "../../src/index.js";
 
 // Route components are lazy with a moduleUrl, as the Vite plugin's file routes

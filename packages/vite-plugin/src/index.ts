@@ -1,5 +1,5 @@
 import type * as babel from '@babel/core';
-import type { TransformOptions as JsxCompilerOptions } from '@novajs/compiler';
+import type { TransformOptions as JsxCompilerOptions } from '@nova_js/compiler';
 import remapping from '@ampproject/remapping';
 import { existsSync, readFileSync, realpathSync } from 'fs';
 import { mergeAndConcat } from 'merge-anything';
@@ -98,7 +98,7 @@ import { crawlFrameworkPkgs } from 'vitefu';
  * second string-literal argument of the form
  * `"__NOVA_LAZY_MODULE__:" + spec`, which `resolveLazyModuleUrls` swaps for
  * the project-relative resolved module path. The prefix and shape are FROZEN
- * — the emitting side lives in @novajs/compiler and must match.
+ * — the emitting side lives in @nova_js/compiler and must match.
  */
 const LAZY_PLACEHOLDER_PREFIX = '__NOVA_LAZY_MODULE__:';
 
@@ -114,7 +114,7 @@ function optionalPeers<T>(load: () => Promise<T>, packages: string[], feature: s
       if (!missing) throw error;
       const named = packages.map((pkg) => `\`${pkg}\``).join(' and ');
       throw new Error(
-        `[@novajs/vite-plugin] ${feature} needs ${named}: install ${packages.length > 1 ? 'them' : 'it'} in the project, then restart the Vite process.`,
+        `[@nova_js/vite-plugin] ${feature} needs ${named}: install ${packages.length > 1 ? 'them' : 'it'} in the project, then restart the Vite process.`,
         { cause: error },
       );
     }));
@@ -129,11 +129,11 @@ const loadBabelJsx = optionalPeers(
   async () => {
     const [core, plugin] = await Promise.all([
       import('@babel/core'),
-      import('@novajs/babel-plugin'),
+      import('@nova_js/babel-plugin'),
     ]);
     return { transformAsync: core.transformAsync, nova: plugin.default as babel.PluginItem };
   },
-  ['@babel/core', '@novajs/babel-plugin'],
+  ['@babel/core', '@nova_js/babel-plugin'],
   '`compiler: "babel"`',
 );
 
@@ -285,7 +285,7 @@ async function fetchAssets(key) {
     response = await fetch(url);
   } catch (error) {
     console.error(
-      '[@novajs/vite-plugin] Dev manifest bridge request failed for module key "' + key +
+      '[@nova_js/vite-plugin] Dev manifest bridge request failed for module key "' + key +
         '" (' + url.href + '): ' + ((error && error.message) || error) +
         ". SSR will render without this module's client assets, so its hydration preload entry will be missing.",
     );
@@ -296,7 +296,7 @@ async function fetchAssets(key) {
     // SSR'd hydration asset map and hydration fails much later with a
     // cryptic client-side error — report the miss where it happens.
     console.error(
-      '[@novajs/vite-plugin] Dev manifest bridge request failed with status ' + response.status +
+      '[@nova_js/vite-plugin] Dev manifest bridge request failed with status ' + response.status +
         ' for module key "' + key + '" (' + url.href +
         "). SSR will render without this module's client assets, so its hydration preload entry will be missing.",
     );
@@ -317,7 +317,7 @@ export type { SourceNamesOptions };
 
 /**
  * Another front end for Nova (see `Options.frontends`): a language whose
- * modules it compiles itself, to what `@novajs/compiler` emits for a JSX
+ * modules it compiles itself, to what `@nova_js/compiler` emits for a JSX
  * module — Nova's output, no JSX left. The plugin then treats the module
  * the way it treats lowered `.tsrx`: primitive names, `lazy()` module URLs,
  * the HMR refresh pass, server functions, and the stylesheet as a CSS module.
@@ -366,7 +366,7 @@ export interface FrontendContext {
   /** Vite's resolved project root. */
   root: string;
   /**
-   * The options this plugin would hand `@novajs/compiler` for a JSX module
+   * The options this plugin would hand `@nova_js/compiler` for a JSX module
    * in this environment (`generate`, `hydratable`, `moduleName`, `dev`, …),
    * so a front end that ends in Nova's compiler compiles alike.
    */
@@ -407,10 +407,10 @@ export type NovaOptions = Omit<
    */
   sourceNames?: boolean | SourceNamesOptions;
 };
-type NativeCompiler = typeof import('@novajs/compiler');
+type NativeCompiler = typeof import('@nova_js/compiler');
 let nativeCompilerPromise: Promise<NativeCompiler> | undefined;
 /**
- * Whether the loaded `@novajs/compiler` takes `sourceNames.locations` and
+ * Whether the loaded `@nova_js/compiler` takes `sourceNames.locations` and
  * `root` (see `detectLocationSupport`). Probed once, when the compiler
  * loads, so it is only meaningful after `loadNativeCompiler()` resolved —
  * every caller that builds native options awaits the compiler first.
@@ -419,7 +419,7 @@ let nativeLocations = false;
 
 async function loadNativeCompiler() {
   try {
-    return await (nativeCompilerPromise ??= import('@novajs/compiler').then((compiler) => {
+    return await (nativeCompilerPromise ??= import('@nova_js/compiler').then((compiler) => {
       nativeLocations = detectLocationSupport(compiler);
       return compiler;
     }));
@@ -427,10 +427,10 @@ async function loadNativeCompiler() {
     nativeCompilerPromise = undefined;
     const reason = error instanceof Error ? `\n\nCause: ${error.message}` : '';
     throw new Error(
-      '@novajs/vite-plugin: failed to load @novajs/compiler, which is required ' +
+      '@nova_js/vite-plugin: failed to load @nova_js/compiler, which is required ' +
         'in every mode (it drives the lazy, refresh, and server-function transforms; ' +
         'compiler: "babel" only switches the JSX transform). Your platform should get ' +
-        'a prebuilt native binary or the @novajs/compiler-wasm32-wasi fallback ' +
+        'a prebuilt native binary or the @nova_js/compiler-wasm32-wasi fallback ' +
         '— check that optional dependencies were installed.' +
         reason,
     );
@@ -444,7 +444,7 @@ export interface BabelOptions {
   [option: string]: any;
 }
 
-/** Configuration options for @novajs/vite-plugin. */
+/** Configuration options for @nova_js/vite-plugin. */
 export interface Options {
   /**
    * A [picomatch](https://github.com/micromatch/picomatch) pattern, or array of patterns, which specifies the files
@@ -460,7 +460,7 @@ export interface Options {
   exclude?: FilterPattern;
   /**
    * Use Nova's development builds: the `development` export condition of
-   * `nova-js` and `@novajs/web`, which carry the extra checks, warnings
+   * `nova-js` and `@nova_js/web`, which carry the extra checks, warnings
    * and diagnostics, plus the compiler's dev output.
    *
    * Left unset, they are used under `vite dev` (and vitest) only. `true`
@@ -490,13 +490,13 @@ export interface Options {
    * Dev-serve only: expose Nova's diagnostic and attribution channels to
    * out-of-process consumers (agents, tests, curl). Injects a client module
    * that installs the in-page bridge from the app's own
-   * `@novajs/diagnostics`, and serves a `/__nova/diagnostics` endpoint on
+   * `@nova_js/diagnostics`, and serves a `/__nova/diagnostics` endpoint on
    * the dev server that forwards capture control (`begin`/`end`),
    * `whyDidRun`, and cost queries to the page over the Vite WebSocket. No
    * effect on builds or preview.
    *
    * Omitted (the default), the surface auto-enables when the app declares
-   * `@novajs/diagnostics` in its package.json — adding the dev dependency
+   * `@nova_js/diagnostics` in its package.json — adding the dev dependency
    * is the whole setup. `true` forces it on (erroring if the package is
    * missing); `false` opts out entirely. Never active in test mode
    * (vitest) or on builds/preview.
@@ -507,7 +507,7 @@ export interface Options {
   /**
    * Dev-serve only: paint Nova's records — re-runs, interactions, holds,
    * async flights, navigations, server-function calls — as custom tracks
-   * in the Chrome Performance panel (`@novajs/web/performance-tracks`),
+   * in the Chrome Performance panel (`@nova_js/web/performance-tracks`),
    * without the app calling `enablePerformanceTracks()` itself. Injects a
    * client module that enables the tracks ahead of the app's entry (a
    * `<head>` script for index.html apps, an import at the top of the
@@ -517,7 +517,7 @@ export interface Options {
    *
    * Omitted or `true` enables under `vite dev` with the adapter's defaults;
    * an object enables with those options passed through
-   * (`PerformanceTracksOptions` from `@novajs/web/performance-tracks`:
+   * (`PerformanceTracksOptions` from `@nova_js/web/performance-tracks`:
    * `minMs`, `rich`, `attribution` — plain data, serialized into the
    * injected module); `false` opts out. Never active on `vite build` —
    * not for `dev: true` or `observe` builds (an observe app enables its
@@ -652,11 +652,11 @@ export interface Options {
 
   /**
    * JSX compiler backend to use. The default `"native"` compiles through
-   * `@novajs/compiler`; `"babel"` is the escape hatch running
-   * `@novajs/babel-plugin` instead — if native output ever differs from your
+   * `@nova_js/compiler`; `"babel"` is the escape hatch running
+   * `@nova_js/babel-plugin` instead — if native output ever differs from your
    * expectations, set `compiler: "babel"` and file an issue (the behavioral
    * diff between the modes is the bug report; it needs `@babel/core` and
-   * `@novajs/babel-plugin` installed in the project). Platforms without a prebuilt
+   * `@nova_js/babel-plugin` installed in the project). Platforms without a prebuilt
    * native binary (e.g. StackBlitz WebContainers) automatically use the wasm
    * fallback; the compiler package itself is required in every mode.
    *
@@ -666,7 +666,7 @@ export interface Options {
 
   /**
    * This registers additional extensions that should be processed by
-   * @novajs/vite-plugin. Experimental `.tsrx` is always registered as
+   * @nova_js/vite-plugin. Experimental `.tsrx` is always registered as
    * TypeScript TSRX and does not need to be listed here.
    *
    * @default undefined
@@ -702,7 +702,7 @@ export interface Options {
     | ((source: string, id: string, ssr: boolean) => Promise<BabelOptions>);
   /**
    * Nova JSX compiler options, for whichever compiler runs:
-   * `@novajs/compiler` by default, `@novajs/babel-plugin` with
+   * `@nova_js/compiler` by default, `@nova_js/babel-plugin` with
    * `compiler: "babel"`. They are merged with the plugin's Nova defaults.
    *
    * @default {}
@@ -711,7 +711,7 @@ export interface Options {
 
   /**
    * Enable `"use server"` server function compilation (experimental). Pass
-   * `true` for the defaults (runtime from @novajs/web/server-functions) or
+   * `true` for the defaults (runtime from @nova_js/web/server-functions) or
    * an options object to customize. The directive transform sub-plugins are
    * emitted ahead of the JSX transform in the returned plugin array.
    *
@@ -787,21 +787,16 @@ function getTransformPath(id: string, isHandled: (path: string) => boolean): str
 // The packages whose dev/production server builds are selected by the
 // `development` export condition. A dependency on either means the package
 // consumes the runtime and must resolve it through Vite in dev.
-const NOVA_RUNTIME_PKGS = ['nova-js', '@novajs/web'];
+const NOVA_RUNTIME_PKGS = ['nova-js', '@nova_js/web'];
 
 // Tooling that declares nova-js as a peer but never runs inside the SSR
 // module runner. Kept out of the crawl entirely: classifying them as
 // semi-framework would also crawl THEIR dependencies, which vitefu deep-
-// includes in the client optimizer (`@novajs/vite-plugin > @babel/core`
+// includes in the client optimizer (`@nova_js/vite-plugin > @babel/core`
 // pre-bundled for the browser — ~2.6 MB of dead weight per cold start).
 // Mirrors vite-plugin-svelte's isCommonDepWithoutSvelteField list.
-const NON_RUNTIME_NOVA_PKGS = ['@novajs/vite-plugin', 'vite', 'vitest', 'eslint-plugin-solid'];
-const NON_RUNTIME_NOVA_PREFIXES = [
-  'vite-plugin-',
-  'eslint-plugin-',
-  'prettier-plugin-',
-  '@types/',
-];
+const NON_RUNTIME_NOVA_PKGS = ['@nova_js/vite-plugin', 'vite', 'vitest', 'eslint-plugin-solid'];
+const NON_RUNTIME_NOVA_PREFIXES = ['vite-plugin-', 'eslint-plugin-', 'prettier-plugin-', '@types/'];
 function isNonRuntimeNovaPkg(name: string): boolean {
   const bare = name.slice(name.lastIndexOf('/') + 1);
   return (
@@ -946,9 +941,9 @@ function getNovaOptions(
   const serverComponents =
     typeof options.serverFunctions === 'object' && !!options.serverFunctions.components;
 
-  // Nova-specific defaults (moduleName "@novajs/web", the control-flow
+  // Nova-specific defaults (moduleName "@nova_js/web", the control-flow
   // builtIns, contextToCustomElements, wrapConditionals) are baked into both
-  // backends — @novajs/compiler and @novajs/babel-plugin — so only the
+  // backends — @nova_js/compiler and @nova_js/babel-plugin — so only the
   // posture this plugin actually decides is passed.
   // Source names: the dev and observe runtimes label each component's owner
   // (`<Home>`) and each compiled binding effect (`span.textContent`) for
@@ -1006,7 +1001,7 @@ const mayCallLazy = (code: string) => code.includes('lazy') && code.includes('no
  * resolve to imports from these modules, so source without either string
  * cannot change.
  */
-const PRIMITIVE_SOURCES = ['nova-js', '@novajs/signals'];
+const PRIMITIVE_SOURCES = ['nova-js', '@nova_js/signals'];
 
 let warnedMissingSourceNamesPass = false;
 let warnedMissingLocations = false;
@@ -1022,9 +1017,9 @@ function warnMissingLocations(ctx: { warn(message: string): void }, options: Par
   if (!requestedLocations(options.nova?.sourceNames)) return;
   warnedMissingLocations = true;
   ctx.warn(
-    '@novajs/vite-plugin: the installed @novajs/compiler does not take the `locations` ' +
+    '@nova_js/vite-plugin: the installed @nova_js/compiler does not take the `locations` ' +
       'source-names kind, so `nova.sourceNames.locations` is ignored and diagnostics ' +
-      'carry no file:line:col. Update @novajs/compiler.',
+      'carry no file:line:col. Update @nova_js/compiler.',
   );
 }
 
@@ -1048,9 +1043,9 @@ async function transformPrimitiveNames(
     if (!warnedMissingSourceNamesPass) {
       warnedMissingSourceNamesPass = true;
       ctx.warn(
-        '@novajs/vite-plugin: the installed @novajs/compiler has no transformSourceNames ' +
+        '@nova_js/vite-plugin: the installed @nova_js/compiler has no transformSourceNames ' +
           'pass, so primitives keep their generic labels (`signal`, `computed`) in ' +
-          'diagnostics. Update @novajs/compiler, or set `nova.sourceNames.primitives: false`.',
+          'diagnostics. Update @nova_js/compiler, or set `nova.sourceNames.primitives: false`.',
       );
     }
     return null;
@@ -1205,9 +1200,9 @@ interface NormalizeLazyEntriesOptions {
  * Being a dynamic-import target alone does not make a chunk a lazy facade,
  * though: the real client entry becomes one whenever it absorbs a module
  * that is also dynamically imported somewhere else. Nova 2 produces that
- * shape on its own — `@novajs/web/frames/client` lazily imports the
+ * shape on its own — `@nova_js/web/frames/client` lazily imports the
  * serialization decoder (`loadCodec()`), so a static import of
- * `@novajs/web/serialization/decode` anywhere in the client graph merges
+ * `@nova_js/web/serialization/decode` anywhere in the client graph merges
  * the decoder into the entry chunk, and the entry then lists itself (or is
  * listed by another lazy chunk) under `dynamicImports`. Stripping `isEntry`
  * there leaves the bundle with no entry at all ("No entry file found"
@@ -1247,11 +1242,11 @@ function normalizeEmittedLazyEntries(
       entry.isDynamicEntry = true;
       if (warn && !knownLazyKeys?.has(key)) {
         warn(
-          `[@novajs/vite-plugin] Reclassified the entry chunk "${key}" as a dynamic entry ` +
+          `[@nova_js/vite-plugin] Reclassified the entry chunk "${key}" as a dynamic entry ` +
             `because "${importer}" dynamically imports it and it does not match a configured ` +
             `build input. If "${key}" is the application entry, its chunk absorbed a module ` +
             'that is also imported dynamically elsewhere (for example a static import of ' +
-            '"@novajs/web/serialization/decode" alongside Nova\'s own lazy import of it); ' +
+            '"@nova_js/web/serialization/decode" alongside Nova\'s own lazy import of it); ' +
             'list the entry in `build.rollupOptions.input` so the plugin can recognize it.',
         );
       }
@@ -1312,7 +1307,7 @@ function resolveClientEntryKey(
  * explicit: `_entry` names its key (the generated handler reads it before
  * falling back to scanning for `isEntry`), and its record is moved to the
  * front. The ordering matters for consumers that still identify the entry
- * by the first `isEntry` record — `@novajs/web`'s `registerEntryAssets`,
+ * by the first `isEntry` record — `@nova_js/web`'s `registerEntryAssets`,
  * which links the entry graph's stylesheets and modulepreloads into
  * `<head>`, and hand-rolled server entries — so they and `_entry` agree on
  * the same chunk. Other configured inputs keep `isEntry`; they are genuine
@@ -1400,7 +1395,7 @@ function lazyFrontend(pkg: string, extension: string): Frontend {
           entry = createRequire(path.join(context.root, 'package.json')).resolve(`${pkg}/vite`);
         } catch {
           throw new Error(
-            `[@novajs/vite-plugin] compiling ${extension} needs the \`${pkg}\` package: install it in the project.`,
+            `[@nova_js/vite-plugin] compiling ${extension} needs the \`${pkg}\` package: install it in the project.`,
           );
         }
         const mod = await import(pathToFileURL(entry).href);
@@ -1424,7 +1419,7 @@ function lazyFrontend(pkg: string, extension: string): Frontend {
 export default function novaPlugin(options: Partial<Options> = {}): Plugin[] {
   if (typeof options.ssr === 'object') {
     throw new Error(
-      '[@novajs/vite-plugin] `ssr` now only accepts a boolean ("is the app server-rendered"); ' +
+      '[@nova_js/vite-plugin] `ssr` now only accepts a boolean ("is the app server-rendered"); ' +
         'move start-mode options to `start: {}` and set `ssr: true`. Example: ' +
         '`nova({ ssr: { document: … } })` becomes `nova({ start: { document: … }, ssr: true })`.',
     );
@@ -1433,17 +1428,16 @@ export default function novaPlugin(options: Partial<Options> = {}): Plugin[] {
   // replacement instead of silently ignoring the old key.
   if ('hot' in options) {
     throw new Error(
-      '[@novajs/vite-plugin] `hot` has been removed. HMR is on by default; ' +
+      '[@nova_js/vite-plugin] `hot` has been removed. HMR is on by default; ' +
         'disable it with `refresh: false`.',
     );
   }
   if (options.refresh && typeof options.refresh === 'object' && 'disabled' in options.refresh) {
     throw new Error(
-      '[@novajs/vite-plugin] `refresh.disabled` has been replaced by `refresh: false`.',
+      '[@nova_js/vite-plugin] `refresh.disabled` has been replaced by `refresh: false`.',
     );
   }
-  const refreshOptions: RefreshOptions =
-    typeof options.refresh === 'object' ? options.refresh : {};
+  const refreshOptions: RefreshOptions = typeof options.refresh === 'object' ? options.refresh : {};
   // Recreated in configResolved: relative include/exclude patterns must
   // resolve against the Vite root, not process.cwd() — running `vite` from
   // outside the project would otherwise change what the filter matches.
@@ -1454,7 +1448,7 @@ export default function novaPlugin(options: Partial<Options> = {}): Plugin[] {
   }).map(([extension, frontend]) => {
     if (!/^\.[\w.-]+$/.test(extension) || /^\.(?:[mc]?[jt]sx?|tsrx)$/i.test(extension)) {
       throw new Error(
-        `[@novajs/vite-plugin] \`frontends\` takes file extensions other than Nova's own, such as ".rx"; got ${JSON.stringify(extension)}.`,
+        `[@nova_js/vite-plugin] \`frontends\` takes file extensions other than Nova's own, such as ".rx"; got ${JSON.stringify(extension)}.`,
       );
     }
     return [extension.toLowerCase(), frontend] as const;
@@ -1492,7 +1486,7 @@ export default function novaPlugin(options: Partial<Options> = {}): Plugin[] {
   const serverFunctionsClientRuntime = options.serverFunctions
     ? typeof options.serverFunctions === 'object' && options.serverFunctions.runtime
       ? options.serverFunctions.runtime.client
-      : '@novajs/web/server-functions'
+      : '@nova_js/web/server-functions'
     : undefined;
   const serverFunctionsClientDep =
     serverFunctionsClientRuntime && isPackageSpecifier(serverFunctionsClientRuntime)
@@ -1504,12 +1498,11 @@ export default function novaPlugin(options: Partial<Options> = {}): Plugin[] {
   // The diagnostics channels exist only in Nova's dev and observe builds.
   const diagnosticsEnabled =
     options.diagnostics !== false && (options.dev !== false || options.observe === true);
-  const startOptions: StartOptions | null =
-    options.start === true ? {} : options.start || null;
+  const startOptions: StartOptions | null = options.start === true ? {} : options.start || null;
   if (startOptions && 'css' in startOptions) {
     // Moved before the stable release, without an alias.
     throw new Error(
-      '[@novajs/vite-plugin] `start.css` has moved to the top-level `css` option. ' +
+      '[@nova_js/vite-plugin] `start.css` has moved to the top-level `css` option. ' +
         'Example: `nova({ start: { css: { devInline } } })` becomes ' +
         '`nova({ start: true, css: { devInline } })`.',
     );
@@ -1517,30 +1510,28 @@ export default function novaPlugin(options: Partial<Options> = {}): Plugin[] {
   if (startOptions && 'external' in startOptions) {
     // Renamed before the stable release, without an alias.
     throw new Error(
-      '[@novajs/vite-plugin] `start.external` has been renamed to `start.externalServer`.',
+      '[@nova_js/vite-plugin] `start.external` has been renamed to `start.externalServer`.',
     );
   }
   if (startOptions && 'setup' in startOptions) {
     // Renamed before the stable release, without an alias.
     throw new Error(
-      '[@novajs/vite-plugin] `start.setup` has been renamed to `start.serverRenderSetup`.',
+      '[@nova_js/vite-plugin] `start.setup` has been renamed to `start.serverRenderSetup`.',
     );
   }
   if (startOptions && 'instrument' in startOptions) {
     // Renamed before the stable release, without an alias.
     throw new Error(
-      '[@novajs/vite-plugin] `start.instrument` has been renamed to `start.serverSetup`.',
+      '[@nova_js/vite-plugin] `start.instrument` has been renamed to `start.serverSetup`.',
     );
   }
   if (startOptions && 'node' in startOptions) {
     // Renamed before the stable release, without an alias.
-    throw new Error(
-      '[@novajs/vite-plugin] `start.node` has been renamed to `start.nodeServer`.',
-    );
+    throw new Error('[@nova_js/vite-plugin] `start.node` has been renamed to `start.nodeServer`.');
   }
   if (options.css && 'filter' in options.css) {
     // Renamed before the stable release, without an alias.
-    throw new Error('[@novajs/vite-plugin] `css.filter` has been renamed to `css.devInline`.');
+    throw new Error('[@nova_js/vite-plugin] `css.filter` has been renamed to `css.devInline`.');
   }
   const styleFilterOptions = options.css?.devInline;
   // The CSS crawl walks the module graph from the app's own entries, so a
@@ -1650,7 +1641,7 @@ export default function novaPlugin(options: Partial<Options> = {}): Plugin[] {
   let renderBuiltUrl = false;
   let logger: Logger | null = null;
   // Set in configResolved when a worker-targeted server build would carry
-  // the plugin's `@novajs/web/storage` import; emitted once from buildStart.
+  // the plugin's `@nova_js/web/storage` import; emitted once from buildStart.
   let workerTargetWarning = false;
   // The client environment's resolved build options, for the configured
   // entry input. Read off the resolved config so the SSR half of a
@@ -2018,9 +2009,9 @@ export default function novaPlugin(options: Partial<Options> = {}): Plugin[] {
       }
 
       // fix for bundling dev in production
-      const nestedDeps = replaceDev ? ['nova-js', '@novajs/web'] : [];
-      // `@novajs/signals` is the reactive core `nova-js` depends on.
-      // `@novajs/diagnostics/browser` and `nova-js/attribution` import it
+      const nestedDeps = replaceDev ? ['nova-js', '@nova_js/web'] : [];
+      // `@nova_js/signals` is the reactive core `nova-js` depends on.
+      // `@nova_js/diagnostics/browser` and `nova-js/attribution` import it
       // directly, so a nested/duplicated install (npm nesting a second copy
       // under a package that lists it as a dependency) yields a second
       // engine beside the one `nova-js` loads — the same two-engines
@@ -2031,22 +2022,22 @@ export default function novaPlugin(options: Partial<Options> = {}): Plugin[] {
       // externalized SSR imports, and the externalize decision itself) has
       // no importer fallback when that misses. Under pnpm's isolated layout
       // signals exists only as `nova-js`'s transitive dependency, so with
-      // the entry always on, `import "@novajs/signals"` from the inlined
+      // the entry always on, `import "@nova_js/signals"` from the inlined
       // `nova-js` fails with ERR_MODULE_NOT_FOUND as soon as anything
       // externalizes it (vitefu does, once a semi-framework package such as
-      // `@novajs/diagnostics` lists it under `dependencies`). With no root
+      // `@nova_js/diagnostics` lists it under `dependencies`). With no root
       // copy there is nothing to dedupe TO, so the gate loses nothing.
       //
       // Dedupe applies to builds as well as dev. A dependency that ships its
       // own nested copy of `nova-js` would otherwise put a second runtime
       // in the production bundle, with its own owner tree and contexts. #112
       // Each package is only listed when the root can resolve it, for the
-      // reason given above for `@novajs/signals`.
+      // reason given above for `@nova_js/signals`.
       const dedupeRoot = path.resolve(projectRoot || process.cwd());
-      const dedupe = ['nova-js', '@novajs/web', '@novajs/signals'].filter((name) =>
+      const dedupe = ['nova-js', '@nova_js/web', '@nova_js/signals'].filter((name) =>
         findPackageDir(name, dedupeRoot),
       );
-      const rootSignals = dedupe.includes('@novajs/signals');
+      const rootSignals = dedupe.includes('@nova_js/signals');
 
       const userTest = (userConfig as any).test ?? {};
       const test = {} as any;
@@ -2080,7 +2071,7 @@ export default function novaPlugin(options: Partial<Options> = {}): Plugin[] {
           // THIS project's (server) conditions instead: one server-build
           // instance end to end (request-event storage included).
           if (!userTest.server?.deps?.inline) {
-            test.server = { deps: { inline: [/nova-js/, /@novajs[+/]web/] } };
+            test.server = { deps: { inline: [/nova-js/, /@nova_js[+/]web/] } };
           }
         } else if (
           // `inline: true` inlines everything already (and Vite's config
@@ -2098,7 +2089,7 @@ export default function novaPlugin(options: Partial<Options> = {}): Plugin[] {
           // does not apply them in worker threads. It resolves `deno`/`node`
           // and lands on the server build (`isServer` true inside
           // `@solidjs/testing-library`'s `render`, #369). Inline the runtime and the packages that consume it, so
-          // every import of `nova-js` and `@novajs/web` goes through Vite's
+          // every import of `nova-js` and `@nova_js/web` goes through Vite's
           // `browser` condition and loads one client-build instance. A
           // consumer left external would load a second, native copy, so the
           // consumers found by the crawl are inlined with the runtime.
@@ -2108,7 +2099,7 @@ export default function novaPlugin(options: Partial<Options> = {}): Plugin[] {
             deps: {
               inline: [
                 /[\\/]node_modules[\\/]nova-js[\\/]/,
-                /[\\/]node_modules[\\/]@novajs[\\/]web[\\/]/,
+                /[\\/]node_modules[\\/]@nova_js[\\/]web[\\/]/,
                 ...testRuntimeConsumers,
               ],
             },
@@ -2161,9 +2152,7 @@ export default function novaPlugin(options: Partial<Options> = {}): Plugin[] {
             // Dev refresh wrappers import the nova-js/refresh runtime in
             // every mode; pre-bundle it up front so its discovery doesn't
             // trigger a re-optimize + full reload on first use.
-            ...(command === 'serve' &&
-            options.dev !== false &&
-            options.refresh !== false
+            ...(command === 'serve' && options.dev !== false && options.refresh !== false
               ? [REFRESH_RUNTIME_SOURCE]
               : []),
             // The server-components client runtime is imported by the
@@ -2173,31 +2162,31 @@ export default function novaPlugin(options: Partial<Options> = {}): Plugin[] {
             // can't trigger a re-optimize + full reload, and both entries
             // share one instance of the transport config module (the
             // server-components runtime installs its response policy there).
-            // `@novajs/web/frames` imports that runtime as
-            // `@novajs/web/server-functions/client`, so list that subpath
-            // too: when the app excludes `@novajs/web`, the frames bundle
+            // `@nova_js/web/frames` imports that runtime as
+            // `@nova_js/web/server-functions/client`, so list that subpath
+            // too: when the app excludes `@nova_js/web`, the frames bundle
             // would otherwise load it raw from node_modules, a second
             // instance the response policy never reaches.
             ...(command === 'serve' && serverComponents
               ? [
-                  '@novajs/web/frames',
-                  '@novajs/web/server-functions',
-                  '@novajs/web/server-functions/client',
+                  '@nova_js/web/frames',
+                  '@nova_js/web/server-functions',
+                  '@nova_js/web/server-functions/client',
                 ]
               : []),
             // Plain `serverFunctions` needs the runtime too: the scanner never
             // runs the transform that adds its import, so the first "use server"
             // module forces the same re-optimize + full reload (in Vitest
             // browser mode, "Vite unexpectedly reloaded a test").
-            // `@novajs/web/server-functions/rich-args`, which the app imports
+            // `@nova_js/web/server-functions/rich-args`, which the app imports
             // itself, also reaches the default runtime by the `/client`
             // subpath, so that is listed as well for the same reason as
             // frames above.
             ...(command === 'serve' &&
             serverFunctionsClientDep &&
-            !(serverComponents && serverFunctionsClientDep === '@novajs/web/server-functions')
-              ? serverFunctionsClientDep === '@novajs/web/server-functions'
-                ? [serverFunctionsClientDep, '@novajs/web/server-functions/client']
+            !(serverComponents && serverFunctionsClientDep === '@nova_js/web/server-functions')
+              ? serverFunctionsClientDep === '@nova_js/web/server-functions'
+                ? [serverFunctionsClientDep, '@nova_js/web/server-functions/client']
                 : [serverFunctionsClientDep]
               : []),
             // The attribution engine and the Chrome performance-tracks
@@ -2205,22 +2194,22 @@ export default function novaPlugin(options: Partial<Options> = {}): Plugin[] {
             // graph imports them; a consumer it never crawls (a linked
             // package, a `nova`-condition package vitefu excluded from the
             // scan) importing one mid-session would discover it late →
-            // re-optimize → a second `@novajs/signals` core beside the one
+            // re-optimize → a second `@nova_js/signals` core beside the one
             // `nova-js` was bundled with. Pre-bundle both in the first pass
             // so they share that core. Both subpaths exist for every version
             // in the peer range (^2.0.0-rc.10: `nova-js/attribution` since
-            // rc.8, `@novajs/web/performance-tracks` since rc.10).
+            // rc.8, `@nova_js/web/performance-tracks` since rc.10).
             ...(command === 'serve'
-              ? ['nova-js/attribution', '@novajs/web/performance-tracks']
+              ? ['nova-js/attribution', '@nova_js/web/performance-tracks']
               : []),
-            // An app that depends on `@novajs/signals` directly can import
+            // An app that depends on `@nova_js/signals` directly can import
             // it from a module the scanner never reaches (a test file in
             // Vitest browser mode, a non-literal dynamic import). The first
             // pass bundled signals inside `nova-js`, so that import is a
             // late discovery: re-optimize, full reload. Only when it resolves
             // from the root: otherwise the app can't import it by name, and
             // an include entry that doesn't resolve warns on every start.
-            ...(command === 'serve' && rootSignals ? ['@novajs/signals'] : []),
+            ...(command === 'serve' && rootSignals ? ['@nova_js/signals'] : []),
             ...novaPkgsConfig.optimizeDeps.include,
           ],
           exclude: novaPkgsConfig.optimizeDeps.exclude,
@@ -2258,7 +2247,7 @@ export default function novaPlugin(options: Partial<Options> = {}): Plugin[] {
         'nova',
         // A server build with `ssr.target: 'webworker'` starts from Vite's
         // client conditions, which select the browser builds of `nova-js`
-        // and `@novajs/web`. Their `worker` export points at the server
+        // and `@nova_js/web`. Their `worker` export points at the server
         // build, so add it for that environment. #153
         ...(opts.isSsrTargetWebworker ? ['worker'] : []),
         ...(replaceDev ? ['development'] : []),
@@ -2322,7 +2311,7 @@ export default function novaPlugin(options: Partial<Options> = {}): Plugin[] {
       // `resolve.externalConditions` (default `['node', 'module-sync']`) and
       // handed to the module runner as concrete file paths — without
       // `development` there, packages that select their dev build through
-      // the `development` export condition (@novajs/web's server-functions
+      // the `development` export condition (@nova_js/web's server-functions
       // runtime among them) run their PRODUCTION copy under `vite dev`:
       // server errors reach the client sanitized to "Internal Server Error"
       // instead of carrying the real message, dev-only diagnostics vanish.
@@ -2339,10 +2328,10 @@ export default function novaPlugin(options: Partial<Options> = {}): Plugin[] {
         // `externalConditions` only reaches the imports the module runner
         // resolves itself. An externalized package's OWN imports are resolved
         // by Node, with Node's conditions — never `development`. Since
-        // nova 2.0.0-rc.7 both `nova-js` and `@novajs/web` ship a
+        // nova 2.0.0-rc.7 both `nova-js` and `@nova_js/web` ship a
         // `dist/server.dev.*` behind that condition, so leaving them external
         // splits the framework in two under `vite dev`: the app's `nova-js`
-        // is the runner's dev copy while `@novajs/web`'s `import "nova-js"`
+        // is the runner's dev copy while `@nova_js/web`'s `import "nova-js"`
         // lands on Node's prod copy. `renderToStream` then installs the asset
         // resolver on one `sharedConfig` and `lazy()` reads the other ("no
         // asset manifest is set"), with every other module-level singleton
@@ -2356,10 +2345,10 @@ export default function novaPlugin(options: Partial<Options> = {}): Plugin[] {
         // set `noExternal: true` (everything is inlined already).
         //
         // `seroval` and `seroval-plugins` split the same way: both ship a
-        // `dist/dev` build behind `development`, and `@novajs/web` imports
+        // `dist/dev` build behind `development`, and `@nova_js/web` imports
         // both. Left external, `seroval-plugins` loads through Node and its
         // own `import "seroval"` lands on the prod copy, while the inlined
-        // `@novajs/web` gets the runner's dev copy. Seroval tells a stream
+        // `@nova_js/web` gets the runner's dev copy. Seroval tells a stream
         // apart with `instanceof Stream`, so the `Stream` that
         // `ReadableStreamPlugin` builds from one copy is rejected by the
         // other's serializer ("cannot be parsed/serialized"). A server
@@ -2370,7 +2359,7 @@ export default function novaPlugin(options: Partial<Options> = {}): Plugin[] {
           config.resolve.noExternal = [
             ...(Array.isArray(noExternal) ? noExternal : noExternal ? [noExternal] : []),
             'nova-js',
-            '@novajs/web',
+            '@nova_js/web',
             'seroval',
             'seroval-plugins',
           ];
@@ -2394,8 +2383,8 @@ export default function novaPlugin(options: Partial<Options> = {}): Plugin[] {
           // vitefu externalizes the non-framework deps of every framework
           // package in dev, and Vite gives `external` precedence over
           // `noExternal`. A framework package that lists nova-js or
-          // @novajs/web under `dependencies` (not peer — e.g.
-          // @tanstack/solid-router 2.0.0-rc.7 → @novajs/web) would therefore
+          // @nova_js/web under `dependencies` (not peer — e.g.
+          // @tanstack/solid-router 2.0.0-rc.7 → @nova_js/web) would therefore
           // re-externalize a core inlined above and split the runtime again.
           // Nothing inlined may appear in `external`.
           //
@@ -2444,7 +2433,7 @@ export default function novaPlugin(options: Partial<Options> = {}): Plugin[] {
         !(options.start && options.ssr)
       ) {
         config.logger.warn(
-          '[@novajs/vite-plugin] serverFunctions.components is set without SSR start mode (the `start` ' +
+          '[@nova_js/vite-plugin] serverFunctions.components is set without SSR start mode (the `start` ' +
             'option with `ssr: true`), so the plugin only installs the endpoint response transform ' +
             '(server functions returning components stream correctly). The document wiring — the ' +
             'render plugin (with the direct-call transform) and the client-side ' +
@@ -2455,7 +2444,7 @@ export default function novaPlugin(options: Partial<Options> = {}): Plugin[] {
         );
       }
       // The generated server code — the start-mode handler and the
-      // server-function handler module — imports `@novajs/web/storage`,
+      // server-function handler module — imports `@nova_js/web/storage`,
       // the one Nova module that needs `node:async_hooks`
       // (AsyncLocalStorage keeps the request event live across `await`s;
       // there is no sync-scope fallback, solidjs/solid#3597). A worker-
@@ -2533,7 +2522,7 @@ export default function novaPlugin(options: Partial<Options> = {}): Plugin[] {
       // --ssr`-less client-only build.
       if (!workerTargetWarning || this.environment?.name !== 'ssr') return;
       logger!.warn(
-        '[@novajs/vite-plugin] The server build targets a worker runtime (ssr.target = "webworker"). ' +
+        '[@nova_js/vite-plugin] The server build targets a worker runtime (ssr.target = "webworker"). ' +
           "Nova's server runtime requires Node's async context (node:async_hooks / AsyncLocalStorage). " +
           'On Cloudflare Workers and compatible runtimes (e.g. Shopify Oxygen) set a compatibility_date ' +
           'of 2026-08-04 or later (nodejs_compat is on by default from that date), or enable the ' +
@@ -2555,7 +2544,9 @@ export default function novaPlugin(options: Partial<Options> = {}): Plugin[] {
             if (picked) modules = picked;
           } catch (error) {
             // Vite's own list still updates the page, as it would without the hook
-            logger?.warn(`[@novajs/vite-plugin] ${file}: the front end's hotUpdate failed: ${error}`);
+            logger?.warn(
+              `[@nova_js/vite-plugin] ${file}: the front end's hotUpdate failed: ${error}`,
+            );
           }
         }
         updateTsrxCss(tsrxCss, file, await compileLoweredCss(await read(), file));
@@ -2847,12 +2838,14 @@ export default manifest;`;
       const sourceNames = getSourceNames(options.nova?.sourceNames, replaceDev, observe);
       const namePrimitives = !inNodeModules && sourceNames.primitives;
 
-      if (!(
-        /\.[mc]?[tj]sx$/i.test(id) ||
-        isTsrx ||
-        frontend ||
-        allExtensions.includes(currentFileExtension)
-      )) {
+      if (
+        !(
+          /\.[mc]?[tj]sx$/i.test(id) ||
+          isTsrx ||
+          frontend ||
+          allExtensions.includes(currentFileExtension)
+        )
+      ) {
         // Not a JSX module. Primitive naming stays gated as before
         // (`createSignal` lives in `.ts`/`.js` as much as in components).
         // The lazy module-URL pipeline also runs, and it is not gated on
@@ -3253,7 +3246,7 @@ export default manifest;`;
       }
 
       // Babel JSX backend: one babel.transformAsync hosting the user's
-      // options plus @novajs/babel-plugin. Appended to `plugins` (was the
+      // options plus @nova_js/babel-plugin. Appended to `plugins` (was the
       // sole preset pre-rename): user plugins still run before it, user
       // presets still run after — babel runs plugins before presets and
       // presets in reverse order, so the pass order is unchanged.
@@ -3334,7 +3327,7 @@ export default manifest;`;
   if (startOptions && 'env' in startOptions) {
     // Moved before the stable release, without an alias.
     throw new Error(
-      '[@novajs/vite-plugin] `start.env` has moved to the top-level `env` option. ' +
+      '[@nova_js/vite-plugin] `start.env` has moved to the top-level `env` option. ' +
         'Example: `nova({ start: { env: true } })` becomes `nova({ start: true, env: true })`.',
     );
   }
@@ -3379,7 +3372,7 @@ export default manifest;`;
   // Agent diagnostics endpoint + injected bridge (dev serve only — the
   // plugin no-ops itself for builds and preview via `apply`, and in the
   // default auto mode additionally disables itself unless the app has
-  // `@novajs/diagnostics` installed).
+  // `@nova_js/diagnostics` installed).
   if (diagnosticsEnabled) {
     plugins.push(novaDiagnostics(options.diagnostics === true ? true : 'auto'));
   }

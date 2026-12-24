@@ -22,9 +22,9 @@ export class TransientNetworkError extends Data.TaggedError("TransientNetwork")<
 
 const REGISTRY: Package[] = [
   { name: "nova-js", description: "Fine-grained reactive UI library", downloads: 1_450_000 },
-  { name: "@novajs/web", description: "Nova web platform runtime", downloads: 1_310_000 },
-  { name: "@novajs/signals", description: "Standalone reactive primitives", downloads: 890_000 },
-  { name: "@novajs/router", description: "Universal router for Nova", downloads: 640_000 },
+  { name: "@nova_js/web", description: "Nova web platform runtime", downloads: 1_310_000 },
+  { name: "@nova_js/signals", description: "Standalone reactive primitives", downloads: 890_000 },
+  { name: "@nova_js/router", description: "Universal router for Nova", downloads: 640_000 },
   { name: "@solidjs/start", description: "Fullstack Nova meta-framework", downloads: 410_000 },
   { name: "@solidjs/meta", description: "Document head management", downloads: 350_000 },
   { name: "solid-devtools", description: "Reactivity graph devtools", downloads: 120_000 },

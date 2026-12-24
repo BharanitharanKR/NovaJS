@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  *
  * #4287 follow-up: an `<Errored>` whose content is more than the `<Loading>`
  * that fails, the failure landing before the shell is handed to the sink.
@@ -9,7 +9,7 @@
  * are in hydration-harness.spec.tsx; these are the paths around them.
  */
 import { describe, expect, test } from "vitest";
-import { renderToStream, useHead } from "@novajs/web";
+import { renderToStream, useHead } from "@nova_js/web";
 import { createMemo, Errored, Loading } from "nova-js";
 import { recordStream } from "./artifact-recorder.js";
 import { hydrationRecordKeys } from "../harness/hydration-records.js";

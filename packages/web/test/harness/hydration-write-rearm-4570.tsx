@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  *
  * #4570: a `<Loading on={s0()}>` nested in a streamed `<Loading>`. The
  * server streams the outer fallback and holds the stream open while `a1`
@@ -15,7 +15,7 @@
  * writes the chunks test/hydration/hydration-write-rearm-4570.spec.tsx replays.
  */
 import { createMemo, createSignal, Errored, latest, Loading } from "nova-js";
-import { isServer } from "@novajs/web";
+import { isServer } from "@nova_js/web";
 
 const RealPromise = Promise;
 

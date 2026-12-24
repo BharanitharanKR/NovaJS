@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  *
  * Stage 8 B2 — a frame stream answered at the live address (RFC 10 `live(fn)`
  * → Framing; RFC 11 §9.5 Wire). `frameTransformResult` frames the server

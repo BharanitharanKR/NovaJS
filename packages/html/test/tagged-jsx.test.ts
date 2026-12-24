@@ -1,7 +1,7 @@
 import { createRoot, createSignal, flush, createMemo, Loading } from "nova-js";
 import htmlTag from "../src/tagged-jsx.js";
 import { expect, it, describe, beforeEach, vi } from "vitest";
-import { insert, render, registerElementClaim, setTrustedTypesPolicy } from "@novajs/web";
+import { insert, render, registerElementClaim, setTrustedTypesPolicy } from "@nova_js/web";
 
 const For = (props: any) => {
   return createMemo(() => props.each.map((v: any) => props.children(v))) as any;

@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  */
 // `RenderEvent.route`: the route a server render resolved to, as the router
 // declared it. A router calls `OBSERVE.attribution.withOrigin` with an
@@ -23,9 +23,9 @@
 //  - with no `"render"` listener the seam is not installed: the call is
 //    `fn()` and nothing is kept.
 import { afterEach, describe, expect, test } from "vitest";
-import { renderToStream, renderToString } from "@novajs/web";
+import { renderToStream, renderToString } from "@nova_js/web";
 import { OBSERVE, type NavigationRef } from "nova-js";
-import type { RenderEvent, RenderLive } from "@novajs/web";
+import type { RenderEvent, RenderLive } from "@nova_js/web";
 
 type Record = { event: RenderEvent; live: RenderLive };
 

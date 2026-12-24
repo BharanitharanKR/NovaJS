@@ -3,9 +3,9 @@
  * effects that append to a render log (standing in for the DOM).
  *
  * Exercised by tests/acceptance.test.ts, which captures a scripted session
- * with @novajs/diagnostics and enforces behavior + a reactive budget.
+ * with @nova_js/diagnostics and enforces behavior + a reactive budget.
  */
-import { createEffect, createMemo, createRoot, createSignal, untrack } from "@novajs/signals";
+import { createEffect, createMemo, createRoot, createSignal, untrack } from "@nova_js/signals";
 
 export interface Todo {
   id: number;

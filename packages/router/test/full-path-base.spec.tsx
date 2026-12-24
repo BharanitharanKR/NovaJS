@@ -1,4 +1,4 @@
-import { render, redirect } from "@novajs/web";
+import { render, redirect } from "@nova_js/web";
 import { vi } from "vitest";
 import {
   createRouter,

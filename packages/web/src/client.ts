@@ -2676,7 +2676,7 @@ export function hydrate(code, element, options = {}) {
         console.warn(
           `hydrate() found server-rendered elements but no hydration keys, so nothing was ` +
             `claimed and the page did not hydrate. Compile the server build with hydratable ` +
-            `output (\`nova({ ssr: true })\` with @novajs/vite-plugin).`
+            `output (\`nova({ ssr: true })\` with @nova_js/vite-plugin).`
         );
       if (sharedConfig.registry && sharedConfig.registry.size) {
         const orphaned = [...sharedConfig.registry.values()].filter(node => node.isConnected);
@@ -3017,7 +3017,7 @@ function isHydrating(node) {
 }
 
 // The server-component half of hydration, installed by the integration that
-// owns server markup wholesale (`@novajs/web/frames`'
+// owns server markup wholesale (`@nova_js/web/frames`'
 // `installServerComponents`) and reached by nothing else: a hydrating page
 // without server components carries neither the claim-roots walk nor the
 // frame-region exclusion of the root sweep below, nor nova's half

@@ -7,7 +7,7 @@
  */
 import { describe, expect, test } from "vitest";
 import { createRoot, createSignal, getOwner, flush, OBSERVE } from "nova-js";
-import { dynamic, effect, insert, spread } from "@novajs/web";
+import { dynamic, effect, insert, spread } from "@nova_js/web";
 
 function ownerName(): string | undefined {
   return (getOwner() as { _name?: string } | null)?._name;

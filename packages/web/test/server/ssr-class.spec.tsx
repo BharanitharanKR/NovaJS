@@ -1,8 +1,8 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  */
 import { describe, expect, test } from "vitest";
-import { renderToString } from "@novajs/web";
+import { renderToString } from "@nova_js/web";
 import { createSignal } from "nova-js";
 
 describe("SSR class primitive values (#3189)", () => {

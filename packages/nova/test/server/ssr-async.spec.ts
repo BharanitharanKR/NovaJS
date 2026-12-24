@@ -24,7 +24,7 @@ import { inClaimedRender } from "./render-root.js";
 // ============================================================================
 //
 // These functions replicate the core template resolution logic from
-// @novajs/web/src/server.ts. At runtime, @novajs/web provides them
+// @nova_js/web/src/server.ts. At runtime, @nova_js/web provides them
 // as ctx.resolve, ctx.ssr, and ctx.escape on sharedConfig.context. For
 // isolated unit testing of Loading's async behavior, we inline minimal
 // but faithful copies here.
@@ -1519,7 +1519,7 @@ describe("Loading SSR Async", () => {
 // ============================================================================
 //
 // New architecture: processResult does NOT call ctx.block(). Blocking is handled
-// structurally by @novajs/web's server renderer:
+// structurally by @nova_js/web's server renderer:
 //   - Root-level async: res.p added to blockingPromises in root render
 //   - deferStream: serialize() auto-blocks when deferStream=true
 //   - Loading: never interacts with blockingPromises (no block/unblock)
@@ -1555,7 +1555,7 @@ describe("Stream Blocking / deferStream", () => {
   // 1. processResult does NOT block async computations
   // --------------------------------------------------------------------------
 
-  test("async createMemo does not call block (handled by @novajs/web root)", () => {
+  test("async createMemo does not call block (handled by @nova_js/web root)", () => {
     const { context, blocked } = createBlockTrackingContext();
     sharedConfig.context = context;
 
@@ -1568,7 +1568,7 @@ describe("Stream Blocking / deferStream", () => {
       { id: "t" }
     );
 
-    // processResult no longer calls ctx.block — blocking is structural in @novajs/web
+    // processResult no longer calls ctx.block — blocking is structural in @nova_js/web
     expect(blocked.size).toBe(0);
   });
 
@@ -1664,9 +1664,9 @@ describe("Stream Blocking / deferStream", () => {
       { id: "t" }
     );
 
-    // processResult does not block — deferStream blocking happens in @novajs/web's serialize
+    // processResult does not block — deferStream blocking happens in @nova_js/web's serialize
     expect(blocked.size).toBe(0);
-    // But deferStream IS passed through to serialize for @novajs/web to handle
+    // But deferStream IS passed through to serialize for @nova_js/web to handle
     expect(serializeLog.some(e => e.deferStream === true)).toBe(true);
   });
 
@@ -1785,7 +1785,7 @@ describe("Stream Blocking / deferStream", () => {
       { id: "t" }
     );
 
-    // processResult no longer blocks — serialize handles deferStream blocking in @novajs/web
+    // processResult no longer blocks — serialize handles deferStream blocking in @nova_js/web
     expect(blocked.size).toBe(0);
     expect(serializeLog.length).toBe(1);
     expect(serializeLog[0].deferStream).toBe(true);
@@ -6195,7 +6195,7 @@ describe("Promise-of-AsyncIterable flattening", () => {
   // one source) would split its values between them, so every iterable read
   // the runtime makes goes through a seat on a shared multicast: one pump,
   // the whole sequence for every seat, the last seat out closes the source.
-  // The border walk in @novajs/web hands the serializer its seat
+  // The border walk in @nova_js/web hands the serializer its seat
   // (`toBorderForm`); these tests cover the runtime half.
 
   describe("shared sources", () => {

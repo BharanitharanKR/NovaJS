@@ -1,9 +1,9 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  */
 import { describe, expect, test } from "vitest";
 import { createComponent, Errored, Loading } from "nova-js";
-import { renderToString } from "@novajs/web";
+import { renderToString } from "@nova_js/web";
 
 // A boundary's content never passes a compiled `escape` hole: the boundary
 // resolves it itself. <Loading> escaped it; <Errored> wrote a string child as

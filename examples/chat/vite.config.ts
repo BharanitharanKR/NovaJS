@@ -1,6 +1,6 @@
 import { fileURLToPath } from "node:url";
 import { defineConfig } from "vite";
-import nova from "@novajs/vite-plugin";
+import nova from "@nova_js/vite-plugin";
 import basicSsl from "@vitejs/plugin-basic-ssl";
 
 // HTTP/2 in dev. An open thread holds a connection, and a browser allows six

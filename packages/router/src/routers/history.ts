@@ -1,4 +1,4 @@
-import { isServer } from "@novajs/web";
+import { isServer } from "@nova_js/web";
 import type { BeforeLeaveSlot, LocationChange, RouterUtils } from "../types.js";
 
 export function bindEvent(target: EventTarget, type: string, handler: EventListener) {

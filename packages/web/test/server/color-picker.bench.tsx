@@ -17,10 +17,10 @@
 // is enough to gate the AI loop without bouncing to the external repo.
 
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  */
 import { bench } from "vitest";
-import { renderToString } from "@novajs/web";
+import { renderToString } from "@nova_js/web";
 import { createSignal, For } from "nova-js";
 
 interface Color {

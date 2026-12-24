@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  *
  * #4591 (F-2, F-5, F-12, D-41): under an armed `<Loading on={s0()}>`, `a0`'s

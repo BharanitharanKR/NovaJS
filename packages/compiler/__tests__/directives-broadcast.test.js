@@ -11,7 +11,7 @@ const path = require("path");
 const compilerDir = path.resolve(__dirname, "..");
 const { transformDirectives } = require(compilerDir);
 
-const RUNTIME = "@novajs/web/server-functions";
+const RUNTIME = "@nova_js/web/server-functions";
 const ROOT = "/project";
 const FILENAME = `${ROOT}/src/module.tsx`;
 
@@ -91,7 +91,7 @@ describe("broadcast() capture rule", () => {
     it("checks a server function declared apart from the call, and nested wrappers", () => {
       const code = [
         IMPORT,
-        'import { liveQuery } from "@novajs/router";',
+        'import { liveQuery } from "@nova_js/router";',
         "async function room() {",
         '  "use server";',
         "  const user = await load();",
@@ -204,7 +204,7 @@ describe("broadcast() capture rule", () => {
       const code = (value, headers) =>
         [
           IMPORT,
-          'import { respond } from "@novajs/web";',
+          'import { respond } from "@nova_js/web";',
           'import { watch, getUser } from "./db";',
           "export const feed = broadcast(async (room) => {",
           '  "use server";',
@@ -235,7 +235,7 @@ describe("broadcast() capture rule", () => {
       const code = answer =>
         [
           IMPORT,
-          'import { getRequestEvent } from "@novajs/web";',
+          'import { getRequestEvent } from "@nova_js/web";',
           'import { watch, getUser } from "./db";',
           "export const feed = broadcast(async (room) => {",
           '  "use server";',

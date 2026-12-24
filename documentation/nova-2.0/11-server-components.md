@@ -4,7 +4,7 @@
 
 **Start here:** If you’re migrating an app, read the migration guide first: [MIGRATION.md](MIGRATION.md). This RFC builds directly on [10 — Server functions](10-server-functions.md).
 
-> **Status note:** Shipped as an **experimental preview** in the 2.0 prerelease line (`nova-js`/`@novajs/web` ≥ 2.0.0-beta.24). Server components ride the Nova 2.0 release but are **excluded from 2.0’s stability guarantees**: the API surface and the wire format may change between prereleases, and stabilization will be announced separately. The runtime and wire live in `@novajs/web` (frames, transport, document SSR). This document is the Nova-facing surface and its decision record.
+> **Status note:** Shipped as an **experimental preview** in the 2.0 prerelease line (`nova-js`/`@nova_js/web` ≥ 2.0.0-beta.24). Server components ride the Nova 2.0 release but are **excluded from 2.0’s stability guarantees**: the API surface and the wire format may change between prereleases, and stabilization will be announced separately. The runtime and wire live in `@nova_js/web` (frames, transport, document SSR). This document is the Nova-facing surface and its decision record.
 
 ## Summary
 
@@ -14,17 +14,17 @@ The governing invariant is **single-copy**: server content travels as HTML, valu
 
 ## Enabling server components
 
-In a Vite app this is now one line: `serverFunctions: { components: true }` on `@novajs/vite-plugin` (any release; the option shipped in `@novajs/vite-plugin` ≥ 3.0.0-next.16 before the package was renamed) (experimental, same caveats as this RFC). The option installs the server result transforms and serves component responses through the same dev middleware and production handler as server functions. When the plugin generates your entries, the document wiring rides along automatically — the render plugin, the placeholder bootstrap, and the client `installServerComponents()` call. When you author your own entries, the plugin still owns the server side; the client install and the document-SSR pieces below stay app-side. The three touch points are documented because they ARE the integration surface — the complete recipe for other bundlers and meta-frameworks (the `examples/hackernews` app uses them directly, with no Vite at all). All additive to the server-functions setup from RFC 10; the compiler contract is unchanged — the same `"use server"` directive pass, nothing new to recognize.
+In a Vite app this is now one line: `serverFunctions: { components: true }` on `@nova_js/vite-plugin` (any release; the option shipped in `@nova_js/vite-plugin` ≥ 3.0.0-next.16 before the package was renamed) (experimental, same caveats as this RFC). The option installs the server result transforms and serves component responses through the same dev middleware and production handler as server functions. When the plugin generates your entries, the document wiring rides along automatically — the render plugin, the placeholder bootstrap, and the client `installServerComponents()` call. When you author your own entries, the plugin still owns the server side; the client install and the document-SSR pieces below stay app-side. The three touch points are documented because they ARE the integration surface — the complete recipe for other bundlers and meta-frameworks (the `examples/hackernews` app uses them directly, with no Vite at all). All additive to the server-functions setup from RFC 10; the compiler contract is unchanged — the same `"use server"` directive pass, nothing new to recognize.
 
-**1. Server — install the two result transforms** (from `@novajs/web/frames/server`):
+**1. Server — install the two result transforms** (from `@nova_js/web/frames/server`):
 
 ```ts
-import { configureServerFunctionsServer } from "@novajs/web/server-functions/server";
+import { configureServerFunctionsServer } from "@nova_js/web/server-functions/server";
 import {
   frameTransformResult,
   frameTransformDirectResult,
   frameTransformFlightResult
-} from "@novajs/web/frames/server";
+} from "@nova_js/web/frames/server";
 
 configureServerFunctionsServer({
   transformResult: frameTransformResult, // HTTP: function results stream as frames
@@ -35,10 +35,10 @@ configureServerFunctionsServer({
 
 All are configurable server-wide (per-request `handleServerFunctionRequest` options still override), so this works through any generic dispatcher — including dev middlewares that call `handleServerFunctionRequest(request)` with no options. A server function returning _data_ behaves exactly as before; only function-returning results engage the frames path. The third transform matters only with single-flight (RFC 10): when part of what a mutation invalidates is a server component, it answers with one frame-stream response carrying each invalidated call’s markup as a region plus the ordinary `{ value, data }` envelope. Data-only payloads keep the byte-identical plain envelope; install all three together whenever components are enabled.
 
-**2. Client — install the transport policy once** (from `@novajs/web/frames`):
+**2. Client — install the transport policy once** (from `@nova_js/web/frames`):
 
 ```ts
-import { installServerComponents } from "@novajs/web/frames";
+import { installServerComponents } from "@nova_js/web/frames";
 
 installServerComponents();
 hydrate(() => <App />, root);
@@ -49,8 +49,8 @@ An explicit call, not a bare import — the package is `sideEffects: false` and 
 **3. Document SSR (optional but recommended) — the t = 0 page**: add the serializer plugin and the placeholder bootstrap to your document render:
 
 ```ts
-import { generateHydrationScript, renderToStream } from "@novajs/web";
-import { ServerComponentPlugin, SERVER_COMPONENT_BOOTSTRAP } from "@novajs/web/frames/server";
+import { generateHydrationScript, renderToStream } from "@nova_js/web";
+import { ServerComponentPlugin, SERVER_COMPONENT_BOOTSTRAP } from "@nova_js/web/frames/server";
 
 const DOCUMENT_BOOTSTRAP = generateHydrationScript() + `<script>${SERVER_COMPONENT_BOOTSTRAP}</script>`;
 // in the shell’s <head> or before the app root, then:
@@ -123,7 +123,7 @@ A server component that keeps rendering is declared at its definition: `live(fn)
 
 ### What routers get
 
-Server-component anchors and forms participate in the **element-claim contract** (the same one compiled JSX uses), so a router’s link-state layer sees server-rendered `a[href]`/`form[action]` with cleanup scoped to the boundary’s owner — active-link state works on server content unchanged, morph-precise. The `frame:applied` document event exists for coarser affordances (scroll restoration) without a MutationObserver. Every frame stream is a `"frame"` record on `OBSERVE.records` (observe and dev builds), from both ends — produced on the server, applied on the client (`side`): timing to shell and to complete, the chunk census, the outcome, the client's remapped `address`; the two halves join by `id` and `version`, and the server-function `"call"`/`"invocation"` records by `id` (see [RFC 08](08-dev-diagnostics.md#observerecords--the-runtimes-records-channel)). Boundary identity (the per-call address), versioning, and retention semantics live in `@novajs/web` frames; a router integration is deliberately thin — wrapping the section functions in `query` gives the same calls cache identity and preload participation, and a back/forward cache hit re-materializes the boundary from retained state with no request.
+Server-component anchors and forms participate in the **element-claim contract** (the same one compiled JSX uses), so a router’s link-state layer sees server-rendered `a[href]`/`form[action]` with cleanup scoped to the boundary’s owner — active-link state works on server content unchanged, morph-precise. The `frame:applied` document event exists for coarser affordances (scroll restoration) without a MutationObserver. Every frame stream is a `"frame"` record on `OBSERVE.records` (observe and dev builds), from both ends — produced on the server, applied on the client (`side`): timing to shell and to complete, the chunk census, the outcome, the client's remapped `address`; the two halves join by `id` and `version`, and the server-function `"call"`/`"invocation"` records by `id` (see [RFC 08](08-dev-diagnostics.md#observerecords--the-runtimes-records-channel)). Boundary identity (the per-call address), versioning, and retention semantics live in `@nova_js/web` frames; a router integration is deliberately thin — wrapping the section functions in `query` gives the same calls cache identity and preload participation, and a back/forward cache hit re-materializes the boundary from retained state with no request.
 
 ### The one hard rule
 
@@ -137,7 +137,7 @@ Measured, min+gzip: the whole client machinery — store, streaming, slot model,
 
 | Layer                       | Owns                                                                                                                                                                                                                                                                                  |
 | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **`@novajs/web` (frames)** | Wire format (frame chunks, `slot:` markers), frame client (store/morph/host), producer/sink, transport policy, document-SSR inlining, element-claim sweeps, `installServerComponents`, hydration-claim re-entry, call-address boundary identity, `getFrameHost`, the packaged subpath |
+| **`@nova_js/web` (frames)** | Wire format (frame chunks, `slot:` markers), frame client (store/morph/host), producer/sink, transport policy, document-SSR inlining, element-claim sweeps, `installServerComponents`, hydration-claim re-entry, call-address boundary identity, `getFrameHost`, the packaged subpath |
 | **Router (future)**         | Outlet ids, URL→call translation, back/forward re-fetch, link state via element claims, query/preload/single-flight composition                                                                                                                                                       |
 | **Start (future)**          | Configuration only, as with server functions                                                                                                                                                                                                                                          |
 

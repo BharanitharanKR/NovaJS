@@ -2,7 +2,7 @@
   <img src="https://raw.githubusercontent.com/BharanitharanKR/NovaJS/main/assets/logo.svg" alt="NovaJS" width="96" height="96" />
 </p>
 
-# ⚡ @novajs/vite-plugin
+# ⚡ @nova_js/vite-plugin
 
 The [Vite](https://github.com/vitejs/vite) integration for [NovaJS](https://github.com/BharanitharanKR/NovaJS):
 JSX compilation (native Rust compiler by default), HMR, SSR, server functions and a production server.
@@ -44,26 +44,26 @@ $ npm run dev # starts the dev server with hot module replacement
 $ npm run build # builds to /dist
 ```
 
-`--template basic` is the single-page starting point, and `--template router` adds `@novajs/router`.
+`--template basic` is the single-page starting point, and `--template router` adds `@nova_js/router`.
 
 ## Installation
 
-Install `vite` and `@novajs/vite-plugin` as dev dependencies, and Nova's runtime, `nova-js`
-and `@novajs/web`, as dependencies. Both runtime packages are peer dependencies of the plugin,
+Install `vite` and `@nova_js/vite-plugin` as dev dependencies, and Nova's runtime, `nova-js`
+and `@nova_js/web`, as dependencies. Both runtime packages are peer dependencies of the plugin,
 so you control which Nova version your code is compiled against.
 
 ```bash
 # with npm
-$ npm install -D vite @novajs/vite-plugin
-$ npm install nova-js @novajs/web
+$ npm install -D vite @nova_js/vite-plugin
+$ npm install nova-js @nova_js/web
 
 # with pnpm
-$ pnpm add -D vite @novajs/vite-plugin
-$ pnpm add nova-js @novajs/web
+$ pnpm add -D vite @nova_js/vite-plugin
+$ pnpm add nova-js @nova_js/web
 
 # with yarn
-$ yarn add -D vite @novajs/vite-plugin
-$ yarn add nova-js @novajs/web
+$ yarn add -D vite @nova_js/vite-plugin
+$ yarn add nova-js @nova_js/web
 ```
 
 Add it as plugin to `vite.config.js`
@@ -71,7 +71,7 @@ Add it as plugin to `vite.config.js`
 ```js
 // vite.config.ts
 import { defineConfig } from 'vite';
-import novaPlugin from '@novajs/vite-plugin';
+import novaPlugin from '@nova_js/vite-plugin';
 
 export default defineConfig({
   plugins: [novaPlugin()],
@@ -118,7 +118,7 @@ A [picomatch](https://github.com/micromatch/picomatch) pattern, or array of patt
 - Default: undefined (development builds under `vite dev`, production builds otherwise)
 
 Use Nova's development builds: the `development` export condition of `nova-js` and
-`@novajs/web`, which carry the extra checks, warnings and diagnostics, plus the compiler's
+`@nova_js/web`, which carry the extra checks, warnings and diagnostics, plus the compiler's
 dev output. Left unset, they are used under `vite dev` (and vitest) only. `true` forces them in
 `vite build` too, for example to debug a production bundle with the dev warnings on. `false`
 serves the production builds under `vite dev` as well; HMR then falls back to full reloads,
@@ -139,16 +139,16 @@ still wins.
 #### options.diagnostics
 
 - Type: Boolean
-- Default: undefined (on when the app declares `@novajs/diagnostics`)
+- Default: undefined (on when the app declares `@nova_js/diagnostics`)
 
 Dev-serve only: expose Nova's diagnostic and attribution channels to out-of-process
 consumers (agents, tests, `curl`). The plugin injects a client module that installs the
-in-page bridge from the app's own `@novajs/diagnostics`, and serves a `/__nova/diagnostics`
+in-page bridge from the app's own `@nova_js/diagnostics`, and serves a `/__nova/diagnostics`
 endpoint on the dev server: `GET` reports status, and `POST { method, params }` forwards
 capture control (`begin`/`end`), `whyDidRun` and cost queries to the page over the Vite
 WebSocket. The dev server prints the endpoint at startup.
 
-Left unset, it turns on when the nearest `package.json` declares `@novajs/diagnostics`, so
+Left unset, it turns on when the nearest `package.json` declares `@nova_js/diagnostics`, so
 adding the dev dependency is the whole setup. `true` forces it on (and errors if the package
 is missing), `false` opts out. Never active on `vite build`, preview or in test mode, and off
 with `dev: false` unless `observe` is on, since the channels only exist in the dev and
@@ -156,7 +156,7 @@ observe builds.
 
 #### options.performanceTracks
 
-- Type: `boolean | PerformanceTracksOptions` (from `@novajs/web/performance-tracks`)
+- Type: `boolean | PerformanceTracksOptions` (from `@nova_js/web/performance-tracks`)
 - Default: true
 
 Dev-serve only: paint Nova's records — effect and memo re-runs, interactions, holds, async
@@ -188,7 +188,7 @@ level). All plain data: the options are serialized into the injected module. Nev
 `vite build` — not for `dev: true` or `observe` builds; an observe app that wants tracks in
 production calls `enablePerformanceTracks()` itself — and never in test mode or preview.
 With `dev: false` (and no `observe`) the production runtime is served under `vite dev` and
-the adapter is a no-op. Requires the installed `@novajs/web` to export `./performance-tracks` (every version
+the adapter is a no-op. Requires the installed `@nova_js/web` to export `./performance-tracks` (every version
 in the peer range does); an older install warns once at startup and skips the injection.
 
 #### options.refresh
@@ -234,7 +234,7 @@ zero-config spelling; add `ssr: true` for streaming SSR:
 ```ts
 // vite.config.ts
 import { defineConfig } from 'vite';
-import novaPlugin from '@novajs/vite-plugin';
+import novaPlugin from '@nova_js/vite-plugin';
 
 export default defineConfig({
   plugins: [novaPlugin({ start: true, ssr: true })],
@@ -431,7 +431,7 @@ createServer(async (req, res) => {
 
 ```js
 // anywhere inside the request scope (middleware, serverRenderSetup, app code)
-import { getRequestEvent } from '@novajs/web';
+import { getRequestEvent } from '@nova_js/web';
 const event = getRequestEvent();
 event.nativeEvent; // the Node IncomingMessage the entry passed
 ```
@@ -456,13 +456,13 @@ works during the render; hashed client assets (entry script, CSS) are
 resolved through the build manifest and injected into `<head>`.
 
 Every dispatch runs under a stub-backed request event
-(`createRequestEvent` from `@novajs/web`), and page responses go through
+(`createRequestEvent` from `@nova_js/web`), and page responses go through
 the runtime's response-head lifecycle (`createSSRResponse`):
 `httpStatus()` / `httpHeader()` writes made during the render land on the
 wire at shell flush, a `Location` header set before the flush becomes a
 real 3xx redirect, and one set after it (streamed responses) falls back to
 a `<script>window.location=...</script>` tail. That stub is
-`event.response`, which `@novajs/web`'s base `RequestEvent` type does not
+`event.response`, which `@nova_js/web`'s base `RequestEvent` type does not
 declare: type start-mode events as `StartRequestEvent` (exported from the
 plugin, and what `StartMiddleware` receives), or cast a `getRequestEvent()`
 result to it.
@@ -524,7 +524,7 @@ Whatever escapes the chain is settled at the handler edge. A thrown
 counts as a failure. In a production build any other failure (a middleware
 throw, a `serverRenderSetup` failure, or an invalid `event.renderMode` / `event.nonce`) is contained by the
 handler instead of rejecting to the host. It is reported once to the hook
-registered with `configureServerErrors` from `@novajs/web` (through its
+registered with `configureServerErrors` from `@nova_js/web` (through its
 `reportRequestFailure`: `{ kind: 'request', handling: 'failed' }` and the
 request `event`; an error the runtime already reported is not heard
 again), or logged with `console.error` when no hook is
@@ -550,7 +550,7 @@ request, `await router.load()`, then render):
 nova({ start: { serverRenderSetup: './src/server-render-setup.tsx' }, ssr: true });
 
 // src/server-render-setup.tsx
-import type { StartServerRenderSetup } from '@novajs/vite-plugin';
+import type { StartServerRenderSetup } from '@nova_js/vite-plugin';
 
 const serverRenderSetup: StartServerRenderSetup = async (event, App) => {
   const router = createRouter({ url: event.request.url });
@@ -582,7 +582,7 @@ naturally.
 
 **`serverSetup`** points at a server-only module that runs to
 completion before anything else in the server graph loads: the app, the
-middleware, `@novajs/web`, every dependency. It is the seam for code that
+middleware, `@nova_js/web`, every dependency. It is the seam for code that
 must run first, typically instrumentation that patches the runtime before
 the modules it patches are loaded (an APM's OpenTelemetry setup, a
 profiler, a `module.register` hook):
@@ -770,7 +770,7 @@ the seam for frameworks and routers that do their own asset gating —
 deciding which scripts and styles a response carries, as the TanStack Start
 integration does — without re-reading the manifest from disk or re-deriving
 `base`. Ambient types ship with the plugin
-(`/// <reference types="@novajs/vite-plugin/virtual-modules" />`, which
+(`/// <reference types="@nova_js/vite-plugin/virtual-modules" />`, which
 also covers the plugin's other virtual modules): the default export is
 typed `ViteManifest | DevAssetResolver` (both exported
 from the plugin). Either one can be passed to `renderToStream`'s `manifest`
@@ -927,7 +927,7 @@ Standard Schema as the only contract (and runtime-read server values).
 - Default: undefined
 
 Enables `"use server"` server function compilation (experimental). Pass
-`true` for the defaults (runtime from `@novajs/web/server-functions`,
+`true` for the defaults (runtime from `@nova_js/web/server-functions`,
 endpoint `/_server`) or an options object (`runtime`, `endpoint`, `filter`,
 `directive`, `devMiddleware`, `serverSetup`) to customize.
 
@@ -976,7 +976,7 @@ single-flight collector:
 
 ```ts
 // src/server-functions-setup.ts
-import { configureServerFunctionsServer } from '@novajs/web/server-functions/server';
+import { configureServerFunctionsServer } from '@nova_js/web/server-functions/server';
 configureServerFunctionsServer({ collectFlightData: createFlightDataCollector(router) });
 ```
 
@@ -987,11 +987,11 @@ production handler alike), and edits to the module hot-invalidate the
 handler in dev. Config calls merge per key, so it composes with the
 plugin's own runtime configuration.
 
-Server-function requests are same-origin protected by `@novajs/web`. To
+Server-function requests are same-origin protected by `@nova_js/web`. To
 allow another trusted origin, configure it in the same server-only module:
 
 ```ts
-import { configureServerFunctionsServer } from '@novajs/web/server-functions/server';
+import { configureServerFunctionsServer } from '@nova_js/web/server-functions/server';
 
 configureServerFunctionsServer({
   csrf: { origin: ['https://app.example.com'] },
@@ -1007,16 +1007,16 @@ server codec in the `serverSetup` module and the client codec in
 
 ```ts
 // src/serialization.ts
-import type { JSONCodecOptions } from '@novajs/web/serialization';
+import type { JSONCodecOptions } from '@nova_js/web/serialization';
 export default { plugins: [MoneyPlugin] } satisfies JSONCodecOptions;
 
 // src/server-functions-setup.ts (serverFunctions.serverSetup)
-import { configureServerFunctionsServer } from '@novajs/web/server-functions/server';
+import { configureServerFunctionsServer } from '@nova_js/web/server-functions/server';
 import codec from './serialization';
 configureServerFunctionsServer({ codec });
 
 // src/client-setup.ts (start.clientSetup)
-import { configureServerFunctionsClient } from '@novajs/web/server-functions/client';
+import { configureServerFunctionsClient } from '@nova_js/web/server-functions/client';
 import codec from './serialization';
 configureServerFunctionsClient({ codec });
 ```
@@ -1041,7 +1041,7 @@ document wiring is emitted too: server components render inline in the
 SSR'd document and are adopted
 at boot with zero endpoint requests. With authored entries, the app-side
 pieces (the render plugin and the client's `installServerComponents()`
-call, both from `@novajs/web/frames`) live in your entry files instead.
+call, both from `@nova_js/web/frames`) live in your entry files instead.
 See `examples/start-ssr` for a complete page.
 
 Composing hosts (e.g. the Astro adapter or TanStack Start's Nova
@@ -1090,8 +1090,8 @@ assets.
 - Default: `"native"`
 
 Choose the JSX compiler backend. The default `"native"` compiles JSX through
-the native compiler from `@novajs/compiler`. `"babel"` runs
-`@novajs/babel-plugin` instead and only switches the JSX transform — every
+the native compiler from `@nova_js/compiler`. `"babel"` runs
+`@nova_js/babel-plugin` instead and only switches the JSX transform — every
 other pass (the `lazy()` module-URL transform and the HMR refresh
 transform) is native in both modes.
 
@@ -1101,17 +1101,17 @@ between the two modes is the bug report. Babel is not installed with the
 plugin, so add its packages first:
 
 ```bash
-$ npm install -D @babel/core @novajs/babel-plugin
+$ npm install -D @babel/core @nova_js/babel-plugin
 ```
 
 Platforms without a prebuilt native
 binary (for example StackBlitz WebContainers) automatically fall back to the
-`@novajs/compiler-wasm32-wasi` build, so no configuration is needed
+`@nova_js/compiler-wasm32-wasi` build, so no configuration is needed
 there.
 
 ```ts
 import { defineConfig } from 'vite';
-import novaPlugin from '@novajs/vite-plugin';
+import novaPlugin from '@nova_js/vite-plugin';
 
 export default defineConfig({
   plugins: [novaPlugin({ compiler: 'babel' })],
@@ -1157,11 +1157,11 @@ With the native compiler these options normally run before JSX lowering; for
 
 #### options.nova
 
-- Type: [@novajs/compiler](https://github.com/solidjs/solid/tree/main/packages/compiler) / [@novajs/babel-plugin](https://github.com/solidjs/solid/tree/main/packages/babel-plugin)
+- Type: [@nova_js/compiler](https://github.com/solidjs/solid/tree/main/packages/compiler) / [@nova_js/babel-plugin](https://github.com/solidjs/solid/tree/main/packages/babel-plugin)
 - Default: {}
 
 Pass additional Nova JSX compiler options. Both backends carry the Nova
-defaults (`moduleName: "@novajs/web"`, the control-flow built-ins,
+defaults (`moduleName: "@nova_js/web"`, the control-flow built-ins,
 custom-element context, and conditional wrapping) internally; anything set
 here is merged over them and applied to whichever backend is selected.
 
@@ -1193,7 +1193,7 @@ owner paths, and the Chrome performance tracks. Three kinds:
 
 The kinds come from two different places. `components` and `bindings` are the JSX compiler's
 own `sourceNames` option, passed through to whichever backend compiles your JSX
-(`@novajs/compiler` or `@novajs/babel-plugin`). `primitives` is the native compiler's
+(`@nova_js/compiler` or `@nova_js/babel-plugin`). `primitives` is the native compiler's
 standalone `transformSourceNames` pass — plain JavaScript in and out — which the plugin runs
 on every module it sees, `.ts`/`.js` files included, never inside `node_modules`. The plugin
 always runs its non-JSX work through the native compiler, so babel apps get primitive names
@@ -1216,7 +1216,7 @@ the primitives pass; `{ locations: true }` ships locations in an observe build.
 | `false`                | all off                | all off                      | all off                     |
 | `{ kind: true/false }` | as given; the rest on  | as given; the rest as unset  | as given; the rest off      |
 
-`locations` needs a compiler release that takes the option; on an older `@novajs/compiler`
+`locations` needs a compiler release that takes the option; on an older `@nova_js/compiler`
 the names keep coming without locations, with a one-time warning when it was asked for
 explicitly.
 
@@ -1249,14 +1249,14 @@ interface Frontend {
       moduleId: string; // its full id, query included (`./x.rx?dep`)
       ssr: boolean; // compiled for a server environment
       root: string; // Vite's resolved root
-      nova: NovaOptions; // what this plugin would pass @novajs/compiler for a JSX module here
+      nova: NovaOptions; // what this plugin would pass @nova_js/compiler for a JSX module here
       addWatchFile(file: string): void; // recompile this module when `file` changes
     },
   ): { code: string; map?: string | object | null; css?: string } | null;
 }
 ```
 
-A front end usually ends in `@novajs/compiler` with `context.nova`, so its
+A front end usually ends in `@nova_js/compiler` with `context.nova`, so its
 output matches this environment's `generate`, `hydratable` and `moduleName`.
 From there the module takes the route a lowered `.tsrx` module takes: the
 lazy and HMR refresh passes, server functions (IDs from the module's own
@@ -1357,17 +1357,17 @@ For TypeScript, the ambient declarations ship with the plugin (TypeScript 6
 and later reject the bare import without them). Add to an `env.d.ts`:
 
 ```ts
-/// <reference types="@novajs/vite-plugin/boundary-modules" />
+/// <reference types="@nova_js/vite-plugin/boundary-modules" />
 ```
 
 Note: these markers shadow React's `server-only` / `client-only` npm
 packages if they happen to be installed; the semantics are the same, and the
-plugin's errors are prefixed `[@novajs/vite-plugin]`.
+plugin's errors are prefixed `[@nova_js/vite-plugin]`.
 
 ## Note on HMR
 
 HMR works out of the box under `vite dev`. The refresh transform is compiled
-natively by `@novajs/compiler` and drives the dev-only `nova-js/refresh`
+natively by `@nova_js/compiler` and drives the dev-only `nova-js/refresh`
 runtime entry that ships with Nova (the standalone
 [nova-refresh](https://github.com/solidjs/solid-refresh) package is no
 longer used). A few things to keep in mind:
@@ -1397,7 +1397,7 @@ This plugin adds `nova` to Vite's `resolve.conditions`. It also scans your depen
 
 ### package.json
 
-Put `nova` before `import` so Vite picks it first. Keep `import` for tools that do not know the `nova` condition. List `nova-js` and `@novajs/web` as peer dependencies, so the app and the library share one copy.
+Put `nova` before `import` so Vite picks it first. Keep `import` for tools that do not know the `nova` condition. List `nova-js` and `@nova_js/web` as peer dependencies, so the app and the library share one copy.
 
 ```json
 {
@@ -1416,7 +1416,7 @@ Put `nova` before `import` so Vite picks it first. Keep `import` for tools that 
     "build": "vite build && tsc -p tsconfig.build.json && cp src/*.css dist/source/"
   },
   "peerDependencies": {
-    "@novajs/web": "^2.0.0",
+    "@nova_js/web": "^2.0.0",
     "nova-js": "^2.0.0"
   }
 }
@@ -1436,7 +1436,7 @@ TypeScript can write the JSX source and the type declarations in one step. Set `
     "module": "ESNext",
     "moduleResolution": "bundler",
     "jsx": "preserve",
-    "jsxImportSource": "@novajs/web",
+    "jsxImportSource": "@nova_js/web",
     "declaration": true,
     "outDir": "dist/source",
     "rootDir": "src",
@@ -1451,18 +1451,18 @@ TypeScript can write the JSX source and the type declarations in one step. Set `
 
 ### Compiled output
 
-Vite's [library mode](https://vite.dev/guide/build.html#library-mode) builds the `import` entry. Mark `nova-js` and `@novajs/web` as external so they are not bundled into the library.
+Vite's [library mode](https://vite.dev/guide/build.html#library-mode) builds the `import` entry. Mark `nova-js` and `@nova_js/web` as external so they are not bundled into the library.
 
 ```js
 // vite.config.js
 import { defineConfig } from 'vite';
-import nova from '@novajs/vite-plugin';
+import nova from '@nova_js/vite-plugin';
 
 export default defineConfig({
   plugins: [nova()],
   build: {
     lib: { entry: 'src/index.tsx', formats: ['es'], fileName: 'index' },
-    rolldownOptions: { external: [/^nova-js(\/|$)/, /^@novajs\/web(\/|$)/] },
+    rolldownOptions: { external: [/^nova-js(\/|$)/, /^@nova_js\/web(\/|$)/] },
   },
 });
 ```
@@ -1487,25 +1487,25 @@ The options are the same. Swap the packages and the import, and rename the `soli
 
 ```bash
 $ npm uninstall @solidjs/vite-plugin vite-plugin-solid solid-js @solidjs/web
-$ npm install nova-js @novajs/web
-$ npm install -D @novajs/vite-plugin
+$ npm install nova-js @nova_js/web
+$ npm install -D @nova_js/vite-plugin
 ```
 
 ```ts
 // vite.config.ts
-import nova from '@novajs/vite-plugin'; // was '@solidjs/vite-plugin'
+import nova from '@nova_js/vite-plugin'; // was '@solidjs/vite-plugin'
 
 export default defineConfig({ plugins: [nova({ nova: { /* was `solid: {}` */ } })] });
 ```
 
-Then replace `solid-js` with `nova-js` and `@solidjs/*` with `@novajs/*` in your imports and in
+Then replace `solid-js` with `nova-js` and `@solidjs/*` with `@nova_js/*` in your imports and in
 `jsxImportSource`. The plugin requires Vite 8 or 9 and Node.js `>=22.12.0`.
 
 ## Testing
 
 If you are using [vitest](https://vitest.dev/), this plugin already injects the necessary configuration for you. It even automatically detects if you have `@testing-library/jest-dom` installed in your project and automatically adds it to the `setupFiles`. All you need to add (if you want) is `globals`, `coverage`, and other testing configuration of your choice. If you can live without those, enjoy using vitest without the need to configure it yourself.
 
-Tests default to the client posture, regardless of the app's `ssr` flag: DOM codegen, non-hydratable (nothing hydrates in a test), and browser export conditions. The plugin does not set `test.environment`: set `environment: 'jsdom'` (or `'happy-dom'`) for DOM component tests, as Vitest's own default is `node`. `nova-js`, `@novajs/web` and the packages that import them (such as `@solidjs/testing-library`) are inlined, so their imports resolve the browser build through Vite on any host runtime, Deno included. A server-rendered app needs no `ssr: mode !== 'test'` workaround — DOM component tests just work.
+Tests default to the client posture, regardless of the app's `ssr` flag: DOM codegen, non-hydratable (nothing hydrates in a test), and browser export conditions. The plugin does not set `test.environment`: set `environment: 'jsdom'` (or `'happy-dom'`) for DOM component tests, as Vitest's own default is `node`. `nova-js`, `@nova_js/web` and the packages that import them (such as `@solidjs/testing-library`) are inlined, so their imports resolve the browser build through Vite on any host runtime, Deno included. A server-rendered app needs no `ssr: mode !== 'test'` workaround — DOM component tests just work.
 
 Server-runtime unit tests (server functions, sessions, `renderToString` — anything that needs `isServer` to be `true` and the real server build of the framework) opt out per [vitest project](https://vitest.dev/guide/projects) by setting `test.environment: 'node'` (or `'edge-runtime'`) explicitly. That project gets the server posture end to end: server export conditions, ssr codegen, and the framework inlined so the whole graph — request-event storage included — resolves into one server-build instance. No inline/alias configuration needed. Both postures coexist in one workspace:
 

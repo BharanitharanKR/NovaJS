@@ -9,10 +9,10 @@
 // These specs run without a transport: a "server function" here is a plain
 // async function carrying the registered-symbol brand `isServerFunction`
 // detects, resolving to a component. Frame-stream morphing is the transport's
-// business (@novajs/web frames) — what the router owns is WHICH call is made,
+// business (@nova_js/web frames) — what the router owns is WHICH call is made,
 // WHEN it is re-made, and where the outlet lands.
 import { Loading } from "nova-js";
-import { render } from "@novajs/web";
+import { render } from "@nova_js/web";
 import { vi } from "vitest";
 import {
   createRouter,

@@ -2,7 +2,7 @@
 //
 // Standalone `"use server"` support for Vite. The compiler half of server
 // functions lives here; the runtime half (registration on the server, a
-// transport on the client) is @novajs/web/server-functions by default —
+// transport on the client) is @nova_js/web/server-functions by default —
 // the compiled output imports `registerServerReference` /
 // `createServerReference` from that specifier and the package's export
 // conditions resolve the right half per environment. Any runtime satisfying
@@ -47,7 +47,7 @@ export interface ServerFunctionsOptions {
    * Each must export `registerServerReference(id, fn)` (server) and
    * `createServerReference(...)` (both sides).
    *
-   * @default "@novajs/web/server-functions" for both (the package's export
+   * @default "@nova_js/web/server-functions" for both (the package's export
    * conditions resolve the client or server half per environment)
    */
   runtime?: {
@@ -109,7 +109,7 @@ export interface ServerFunctionsOptions {
    *
    * ```ts
    * // src/server-functions-setup.ts
-   * import { configureServerFunctionsServer } from '@novajs/web/server-functions/server';
+   * import { configureServerFunctionsServer } from '@nova_js/web/server-functions/server';
    * configureServerFunctionsServer({ collectFlightData: createFlightDataCollector(router) });
    * ```
    *
@@ -143,7 +143,7 @@ export interface ServerFunctionsOptions {
    * separate bootstrap script is involved). With SSR start mode (the main
    * plugin's `start` option with `ssr: true`) and generated entries the
    * plugin emits both. With authored entries those pieces live in your
-   * entry files — import them from `@novajs/web/frames` (see the README).
+   * entry files — import them from `@nova_js/web/frames` (see the README).
    *
    * `'external'` behaves exactly like `true`, and additionally declares
    * that a composing host (e.g. a meta-framework adapter such as Astro's or
@@ -162,11 +162,11 @@ const DEFAULT_INCLUDE = 'src/**/*.{jsx,tsx,tsrx,ts,js,mjs,cjs}';
 const DEFAULT_EXCLUDE = 'node_modules/**/*.{jsx,tsx,tsrx,ts,js,mjs,cjs}';
 const MANIFEST_ID = 'virtual:nova-server-function-manifest';
 const DEFAULT_DIRECTIVE = 'use server';
-const DEFAULT_RUNTIME = '@novajs/web/server-functions';
+const DEFAULT_RUNTIME = '@nova_js/web/server-functions';
 // Must match the runtime's built-in default — when the resolved endpoint
 // equals it, no configure calls need to be emitted at all.
 const DEFAULT_ENDPOINT = '/_server';
-const STORAGE_SOURCE = '@novajs/web/storage';
+const STORAGE_SOURCE = '@nova_js/web/storage';
 
 /**
  * The endpoint mount as the runtime is configured with it — the option (or
@@ -438,13 +438,13 @@ export function createServerFunctionsPlugins(
   if ('configure' in options) {
     // Renamed before the stable release, without an alias.
     throw new Error(
-      '[@novajs/vite-plugin] `serverFunctions.configure` has been renamed to `serverFunctions.serverSetup`.',
+      '[@nova_js/vite-plugin] `serverFunctions.configure` has been renamed to `serverFunctions.serverSetup`.',
     );
   }
   if ('manifest' in options) {
     // Removed before the stable release, without an alias.
     throw new Error(
-      `[@novajs/vite-plugin] \`serverFunctions.manifest\` has been removed: the module id is always \`${MANIFEST_ID}\`.`,
+      `[@nova_js/vite-plugin] \`serverFunctions.manifest\` has been removed: the module id is always \`${MANIFEST_ID}\`.`,
     );
   }
   const frontendExtensions = internal.frontendExtensions ?? [];
@@ -656,7 +656,7 @@ export function createServerFunctionsPlugins(
       `import { provideRequestEvent } from ${JSON.stringify(STORAGE_SOURCE)};`,
       ...(components
         ? [
-            `import { frameTransformResult, frameTransformFlightResult, frameTransformDirectResult } from '@novajs/web/frames';`,
+            `import { frameTransformResult, frameTransformFlightResult, frameTransformDirectResult } from '@nova_js/web/frames';`,
           ]
         : []),
       // `transformFlightResult` is the single-flight leg of the same wire
@@ -800,7 +800,7 @@ export function createServerFunctionsPlugins(
         // A call's address takes one of three shapes: `<endpoint>/<id>`
         // (plain HTTP), `<endpoint>/data/<id>` (the scripted transport's own
         // path, solidjs/solid#3076, #3094) or `<endpoint>/live/<id>` (a
-        // `live` loop's connection, answered as an event stream; @novajs/web
+        // `live` loop's connection, answered as an event stream; @nova_js/web
         // 2.0.0-rc.10). Bare-mount requests still reach the runtime handler
         // (it answers 404), so misdirected posts fail through the endpoint
         // rather than falling through to SSR.
@@ -996,7 +996,7 @@ export function createServerFunctionsPlugins(
             : path.resolve(root, options.serverSetup);
           if (!existsSync(absolute)) {
             throw new Error(
-              `[@novajs/vite-plugin] serverFunctions.serverSetup does not exist: ${options.serverSetup}`,
+              `[@nova_js/vite-plugin] serverFunctions.serverSetup does not exist: ${options.serverSetup}`,
             );
           }
           serverSetupModulePath = absolute;

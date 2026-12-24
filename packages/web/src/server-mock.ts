@@ -165,7 +165,7 @@ export type CSPNonce = string | { script: string | false; style: string | false 
  *
  * @example
  * ```tsx
- * import { renderToString } from "@novajs/web";
+ * import { renderToString } from "@nova_js/web";
  *
  * const html = renderToString(() => <App />);
  * res.send(`<!doctype html><html><body><div id="root">${html}</div></body></html>`);
@@ -218,7 +218,7 @@ export function renderToString<T>(
  *
  * @example
  * ```tsx
- * import { renderToStream } from "@novajs/web";
+ * import { renderToStream } from "@nova_js/web";
  *
  * // Node:
  * renderToStream(() => <App />).pipe(res);

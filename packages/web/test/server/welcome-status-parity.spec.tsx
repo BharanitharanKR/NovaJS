@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  *
  * Server half of the document-face slot-fill hydration parity pair (the chat
  * example's `welcome`/`Status` shape — see test/harness/frames-welcome.tsx).

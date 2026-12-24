@@ -1,4 +1,4 @@
-import { createServerReference as createServerReference_1 } from "@novajs/web/server-functions";
+import { createServerReference as createServerReference_1 } from "@nova_js/web/server-functions";
 const todoActions = function todoActions() {
   return saveTodo;
 };

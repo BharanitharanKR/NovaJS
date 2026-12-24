@@ -5,11 +5,11 @@
  * the same channels `captureArtifact` uses in-process.
  *
  * This module must be bundled WITH the app — it needs the app's own
- * `@novajs/signals` instance. Import it from your dev entry (or let the
+ * `@nova_js/signals` instance. Import it from your dev entry (or let the
  * vite plugin inject it) and call `installDiagnosticsBridge()`.
  */
-import { OBSERVE, flush } from "@novajs/signals";
-import { attribution as engine, costs, feedback, why } from "@novajs/signals/attribution";
+import { OBSERVE, flush } from "@nova_js/signals";
+import { attribution as engine, costs, feedback, why } from "@nova_js/signals/attribution";
 import { captureRecords, type RecordsCapture } from "./records.js";
 import type {
   AttributionCostTables,
@@ -78,7 +78,7 @@ export function installDiagnosticsBridge(
 ): DiagnosticsBridge {
   if (!OBSERVE) {
     throw new Error(
-      "@novajs/diagnostics/browser requires a development or observe build of @novajs/signals: " +
+      "@nova_js/diagnostics/browser requires a development or observe build of @nova_js/signals: " +
         "the OBSERVE export is undefined in production builds."
     );
   }

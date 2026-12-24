@@ -1,6 +1,6 @@
 // Compile-only guard for the serialization subpath's plugin-authoring
 // surface: `createPlugin` and `OpaqueReference` must be importable from
-// `@novajs/web/serialization` — the version-pinned re-export (a plugin
+// `@nova_js/web/serialization` — the version-pinned re-export (a plugin
 // built against the author's own seroval dependency edge emits nodes the
 // runtime's copy can't interpret; nova-start #1474) — and the authored
 // plugin must be usable with every `plugins`/codec option the entry
@@ -14,7 +14,7 @@ import {
   serializeJSON,
   type SerializerPlugin,
   type SerovalNode
-} from "@novajs/web/serialization";
+} from "@nova_js/web/serialization";
 
 class Money {
   constructor(readonly cents: number) {}

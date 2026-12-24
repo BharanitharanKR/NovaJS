@@ -1,7 +1,7 @@
 // #3151: document-shell modules decline (full reload) instead of
 // registering hot-swappable components. The sibling component shows the
 // decline is module-level: nothing in the file registers.
-import { HydrationScript } from '@novajs/web';
+import { HydrationScript } from '@nova_js/web';
 
 export function Header(props) {
   return <header>{props.title}</header>;

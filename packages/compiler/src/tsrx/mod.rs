@@ -6,7 +6,7 @@
 //! Nova TSRX semantic IR, and lowers that IR directly to the crate's Oxc
 //! AST. Bindings pass through as authored — nothing is rewritten after the
 //! lowering. The desugaring contract is frozen by
-//! `@novajs/babel-plugin/src/tsrx/desugar.ts` and its fixture corpus; both
+//! `@nova_js/babel-plugin/src/tsrx/desugar.ts` and its fixture corpus; both
 //! frontends must lower identically.
 
 mod leaf;

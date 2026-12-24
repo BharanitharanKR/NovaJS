@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  *
  * Client half of the document-face slot-fill hydration parity pair (the chat
  * example's `welcome`/`Status` shape — see test/harness/frames-welcome.tsx).
@@ -18,7 +18,7 @@
  * as a hydration key miss and a re-rendered (or blank) range.
  *
  * The `usage` arg is a container trace, and the frames client loads the
- * materializer as its TRACES TIER (`@novajs/web/frames/trace`, through
+ * materializer as its TRACES TIER (`@nova_js/web/frames/trace`, through
  * `prepareTier("trace")` — plan step C3). Two configurations, one per spec
  * file:
  *   - resident (default): the tier is installed before `hydrate()`, as the
@@ -40,7 +40,7 @@ import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { flush } from "nova-js";
 import { sharedConfig } from "nova-js/internal";
-import { hydrate } from "@novajs/web";
+import { hydrate } from "@nova_js/web";
 import { installServerComponents, createFrameHost } from "../../frames/src/client.js";
 import { prepareTier, tierLoads } from "../../frames/src/frame-client.js";
 import { createJSONDataTable } from "../../serialization/src/serializer.js";

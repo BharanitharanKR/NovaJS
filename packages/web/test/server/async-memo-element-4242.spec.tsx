@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  *
  * Server half of the #4242 remainder (see test/harness/async-memo-element-
  * 4242.tsx): an async memo that resolves to rendered output is refused with
@@ -17,7 +17,7 @@
  */
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { createMemo, Errored, Loading, NoHydration, OBSERVE, type DiagnosticEvent } from "nova-js";
-import { renderToStream } from "@novajs/web";
+import { renderToStream } from "@nova_js/web";
 import {
   codeOf,
   control,

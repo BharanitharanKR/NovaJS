@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  *
  * The chat welcome's markup shape, shared by the document live-channel
  * parity pair (test/server/document-live-channel-artifact.spec.tsx writes

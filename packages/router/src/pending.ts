@@ -70,7 +70,7 @@ export function linkPending(
  *
  * @example
  * ```ts
- * import { createRouter, pendingLinks } from "@novajs/router";
+ * import { createRouter, pendingLinks } from "@nova_js/router";
  *
  * const Router = createRouter({ routes, links: pendingLinks });
  * // CSS: a[data-pending] { opacity: .6 }

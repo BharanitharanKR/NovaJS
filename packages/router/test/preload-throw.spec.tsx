@@ -1,5 +1,5 @@
 import { Errored, createMemo, Loading, type ParentProps } from "nova-js";
-import { render } from "@novajs/web";
+import { render } from "@nova_js/web";
 import { vi } from "vitest";
 import { createRouter, memoryHistory, query, useNavigate, usePreloadRoute } from "../src/index.js";
 import { getInPreloadFn, setInPreloadFn } from "../src/routing.js";

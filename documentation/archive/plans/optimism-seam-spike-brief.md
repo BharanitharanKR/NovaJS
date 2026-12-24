@@ -113,10 +113,10 @@ ruling, not a spike target: a mismatch there is a finding.
 
 | suite / measure                                   | result                                                                                        |
 | ------------------------------------------------- | --------------------------------------------------------------------------------------------- |
-| `@novajs/signals` full                           | 481 files, 6,744 passed, 14 expected fail, 2 skipped                                          |
+| `@nova_js/signals` full                           | 481 files, 6,744 passed, 14 expected fail, 2 skipped                                          |
 | scalar pin set (275 files)                        | 3,834 passed, 12 expected fail, 7 skipped                                                     |
 | `nova-js`                                        | 55 files, 926 passed                                                                          |
-| `@novajs/web`                                    | 2,006 passed, 3 expected fail; one failure on the first run that did not reproduce (see §4.1) |
+| `@nova_js/web`                                    | 2,006 passed, 3 expected fail; one failure on the first run that did not reproduce (see §4.1) |
 | seat shadow, scalar pins                          | 80 mismatch classes; top: Vp1 C→P ×66/×38/×36, V2 C→P ×29, V6 ×28, D6 C→P ×26                 |
 | generator 2k × {3289, 91501, 7}                   | 0 findings; recordings `/tmp/gen-<seed>-2k.json`                                              |
 | generator 50k × 3, pairs E1,E2,E2e,E3,E6,E7,E8,E9 | recording (`/tmp/gen-<seed>-50k.json`)                                                        |
@@ -139,7 +139,7 @@ above base", measured, not "under cap".
 ### 4.1 Environment notes
 
 `dist-artifacts.test.ts` needs `pnpm build` first. The compiled size
-scenarios need the compiler's native build (`pnpm --filter @novajs/compiler
+scenarios need the compiler's native build (`pnpm --filter @nova_js/compiler
 run build`, Rust toolchain). The generator's pairs flag is a comma list of
 `PAIR_DEFS` keys, not `all`. The web suite's single first-run failure did not
 reproduce on the second run; it is treated as flaky until it recurs, and the

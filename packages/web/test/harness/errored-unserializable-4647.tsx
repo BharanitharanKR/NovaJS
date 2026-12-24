@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  *
  * Fixtures for #4647 (maintainer ruling, 2026-11-03): an async memo whose
  * server value cannot be serialized, settling after the first flush (inside a
@@ -10,7 +10,7 @@
  * components run on both sides: `env.client` picks what `ask` answers.
  */
 import { createMemo, createSignal, Loading } from "nova-js";
-import { Errored } from "@novajs/web";
+import { Errored } from "@nova_js/web";
 
 export class Unserializable {}
 

@@ -1,5 +1,5 @@
 {
-  "name": "@novajs/h",
+  "name": "@nova_js/h",
   "description": "Hyperscript / h() factory for Nova — write components without compiled JSX.",
   "version": "2.0.3",
   "author": "NovaJS contributors",
@@ -54,18 +54,18 @@
     "types:copy": "ncp ../web/jsx/jsx-properties.d.ts ./jsx-runtime/src/jsx-properties.d.ts && node ../web/scripts/jsx-sync.mjs --input ../web/jsx/jsx-h.d.ts --output ./jsx-runtime/src/jsx.d.ts --element \"NovaElement | Node | FunctionElement | ArrayElement\" --import \"import type { Element as NovaElement } from \\\"nova-js\\\";\"",
     "types:h": "tsc --project ./tsconfig.json",
     "types:jsx": "rimraf ./jsx-runtime/types && tsc --project ./jsx-runtime/tsconfig.json && ncp ../web/jsx/jsx-properties.d.ts ./jsx-runtime/types/jsx-properties.d.ts && node ../web/scripts/jsx-sync.mjs --input ../web/jsx/jsx-h.d.ts --output ./jsx-runtime/types/jsx.d.ts --element \"NovaElement | Node | FunctionElement | ArrayElement\" --import \"import type { Element as NovaElement } from \\\"nova-js\\\";\"",
-    "link": "symlink-dir . node_modules/@novajs/h",
+    "link": "symlink-dir . node_modules/@nova_js/h",
     "test": "vitest run"
   },
   "dependencies": {
     "csstype": "^3.1.0"
   },
   "peerDependencies": {
-    "@novajs/web": "^2.0.6"
+    "@nova_js/web": "^2.0.6"
   },
   "devDependencies": {
-    "@novajs/web": "workspace:*",
-    "nova-js": "workspace:*"
+    "@nova_js/web": "^2.0.6",
+    "nova-js": "^2.0.6"
   },
   "contributors": [
     "Ryan Carniato",

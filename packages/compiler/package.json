@@ -1,5 +1,5 @@
 {
-  "name": "@novajs/compiler",
+  "name": "@nova_js/compiler",
   "description": "Nova's native Oxc JSX compiler",
   "version": "2.0.5",
   "author": "NovaJS contributors",
@@ -62,12 +62,12 @@
     "emnapi": "^1.11.3"
   },
   "optionalDependencies": {
-    "@novajs/compiler-darwin-x64": "2.0.5",
-    "@novajs/compiler-darwin-arm64": "2.0.5",
-    "@novajs/compiler-linux-x64-gnu": "2.0.5",
-    "@novajs/compiler-linux-arm64-gnu": "2.0.5",
-    "@novajs/compiler-win32-x64-msvc": "2.0.5",
-    "@novajs/compiler-wasm32-wasi": "2.0.5"
+    "@nova_js/compiler-darwin-x64": "2.0.5",
+    "@nova_js/compiler-darwin-arm64": "2.0.5",
+    "@nova_js/compiler-linux-x64-gnu": "2.0.5",
+    "@nova_js/compiler-linux-arm64-gnu": "2.0.5",
+    "@nova_js/compiler-win32-x64-msvc": "2.0.5",
+    "@nova_js/compiler-wasm32-wasi": "2.0.5"
   },
   "contributors": [
     "Ryan Carniato",

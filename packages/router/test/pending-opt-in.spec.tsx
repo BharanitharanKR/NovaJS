@@ -4,7 +4,7 @@
  * use, and an app that wants the in-flight destination reads it with
  * `latest()` on the location.
  */
-import { render } from "@novajs/web";
+import { render } from "@nova_js/web";
 import {
   createMemo,
   createRenderEffect,

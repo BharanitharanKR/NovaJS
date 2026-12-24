@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  */
 // #3659: a derived ASYNC computation whose compute reads a bare
 // `ssrSource: "client"` source inside `<Loading>` must classify FINAL and
@@ -12,7 +12,7 @@
 // Pinned against the real renderer: each shape's stream must END. A hang
 // here is the test's timeout — the assertion is completion, not a duration.
 import { describe, expect, test } from "vitest";
-import { Loading, dynamic, renderToStream } from "@novajs/web";
+import { Loading, dynamic, renderToStream } from "@nova_js/web";
 import { createMemo, createProjection, OBSERVE, type BoundaryEvent } from "nova-js";
 
 /** Streams through a sink like a response does; resolves with everything written. */

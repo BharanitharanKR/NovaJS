@@ -32,7 +32,7 @@ import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import {
   handleServerFunctionRequest,
   registerServerFunction
-} from "@novajs/web/server-functions/server";
+} from "@nova_js/web/server-functions/server";
 // @ts-ignore — no adjacent type declarations; the dev artifact's runtime
 // behavior (the refusal message DEV builds carry) is what's being asserted.
 import * as devServer from "../../server-functions/dist/server.dev.js";

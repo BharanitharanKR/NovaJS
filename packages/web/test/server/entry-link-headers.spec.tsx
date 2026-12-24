@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  */
 import { AsyncLocalStorage } from "node:async_hooks";
 import { afterAll, beforeAll, describe, expect, test } from "vitest";
@@ -8,8 +8,8 @@ import {
   renderToString,
   createRequestEvent,
   createSSRResponse
-} from "@novajs/web";
-import type { RequestEvent, ResponseStub } from "@novajs/web";
+} from "@nova_js/web";
+import type { RequestEvent, ResponseStub } from "@nova_js/web";
 
 type HttpEvent = RequestEvent & { response: ResponseStub };
 

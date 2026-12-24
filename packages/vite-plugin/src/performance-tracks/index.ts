@@ -1,7 +1,7 @@
 /**
  * Chrome Performance panel tracks, on by default under `vite dev`.
  *
- * `@novajs/web/performance-tracks` paints Nova's records — re-runs,
+ * `@nova_js/web/performance-tracks` paints Nova's records — re-runs,
  * interactions, holds, async flights, navigations, server-function calls —
  * as custom tracks in the Performance panel. It has to be enabled before
  * the app renders or hydrates for the first paint and the first
@@ -25,22 +25,22 @@
  *
  * The server needs nothing from this plugin: the dev server runtime writes
  * the request's timed work as `Server-Timing` metrics on its own
- * (`nova-shell`, `nova-boundary`, `nova-invocation` — `@novajs/web`'s
+ * (`nova-shell`, `nova-boundary`, `nova-invocation` — `@nova_js/web`'s
  * `server.ts`, the trace context appended before the head freezes), and the
  * adapter in the page reads them back onto the `Server` track.
  *
- * `@novajs/web` is the app's peer: the runtime import always resolves to
+ * `@nova_js/web` is the app's peer: the runtime import always resolves to
  * the app's own copy (the resolveId assist below), so the tracks share the
- * `@novajs/signals` core the app renders with.
+ * `@nova_js/signals` core the app renders with.
  */
 import fs from 'fs';
 import path from 'path';
 import { type Plugin, withFilter } from 'vite';
 import { exactIds } from '../hook-filters.js';
-import type { PerformanceTracksOptions } from '@novajs/web/performance-tracks';
+import type { PerformanceTracksOptions } from '@nova_js/web/performance-tracks';
 import { joinBase } from '../http.js';
 
-export const PERFORMANCE_TRACKS_PACKAGE = '@novajs/web/performance-tracks';
+export const PERFORMANCE_TRACKS_PACKAGE = '@nova_js/web/performance-tracks';
 export const PERFORMANCE_TRACKS_CLIENT_ID = 'virtual:nova-performance-tracks';
 
 /** The plugin option: `true`/omitted enables with defaults, an object passes options through, `false` opts out. */
@@ -59,21 +59,21 @@ export function resolvePerformanceTracksOptions(
 }
 
 /**
- * Whether the app's `@novajs/web` exports the `./performance-tracks`
+ * Whether the app's `@nova_js/web` exports the `./performance-tracks`
  * subpath. The peer range (^2.0.0-rc.10) always has it, so this should be
  * unreachable — but an app pinned outside the range would otherwise get a
  * broken page (an unresolvable import in the entry) instead of a warning.
- * Located the way Vite resolves a bare package — `node_modules/@novajs/web`
+ * Located the way Vite resolves a bare package — `node_modules/@nova_js/web`
  * walking up from the root — and read off the manifest's `exports` map
  * directly, so no resolver condition (`node`, `browser`, `development`)
  * colours the answer. A package that can't be found at all is reported as
- * present: `@novajs/web` is the runtime the app renders with, and its
+ * present: `@nova_js/web` is the runtime the app renders with, and its
  * absence is Vite's clear error to give, not this plugin's to guess at.
  */
 export function detectPerformanceTracksSubpath(root: string): boolean {
   let dir = path.resolve(root);
   while (true) {
-    const manifestPath = path.join(dir, 'node_modules', '@novajs', 'web', 'package.json');
+    const manifestPath = path.join(dir, 'node_modules', '@nova_js', 'web', 'package.json');
     if (fs.existsSync(manifestPath)) {
       try {
         const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8')) as {
@@ -112,7 +112,7 @@ export function performanceTracksClientModuleCode(options: PerformanceTracksOpti
 export function novaPerformanceTracks(options: PerformanceTracksOptions): Plugin {
   let root = process.cwd();
   let base = '/';
-  // Resolved at configResolved: the installed `@novajs/web` must export
+  // Resolved at configResolved: the installed `@nova_js/web` must export
   // the subpath the injected module imports.
   let enabled = false;
 
@@ -132,25 +132,25 @@ export function novaPerformanceTracks(options: PerformanceTracksOptions): Plugin
       enabled = detectPerformanceTracksSubpath(root);
       if (!enabled) {
         config.logger.warn(
-          `[@novajs/vite-plugin] the installed @novajs/web does not export ${PERFORMANCE_TRACKS_PACKAGE} ` +
+          `[@nova_js/vite-plugin] the installed @nova_js/web does not export ${PERFORMANCE_TRACKS_PACKAGE} ` +
             '(added in 2.0.0-rc.10); the Chrome Performance panel tracks are not enabled. ' +
-            'Update @novajs/web, or set `performanceTracks: false` to silence this warning.',
+            'Update @nova_js/web, or set `performanceTracks: false` to silence this warning.',
         );
       }
     },
 
-    // `@novajs/web/performance-tracks` is already in `optimizeDeps.include`
+    // `@nova_js/web/performance-tracks` is already in `optimizeDeps.include`
     // under serve (the main plugin adds it alongside `nova-js/attribution`,
     // whether or not this module imports it), so the virtual module's import
     // — which reaches the page behind the scanner's back — is pre-bundled
-    // in the first optimizer pass and shares the app's `@novajs/signals`
+    // in the first optimizer pass and shares the app's `@nova_js/signals`
     // core.
     async resolveId(source, importer) {
       if (source === PERFORMANCE_TRACKS_CLIENT_ID) {
         return { id: PERFORMANCE_TRACKS_CLIENT_ID, moduleSideEffects: true };
       }
       // The virtual module has no directory to resolve bare imports from;
-      // resolve the app's `@novajs/web` from the project root.
+      // resolve the app's `@nova_js/web` from the project root.
       if (importer === PERFORMANCE_TRACKS_CLIENT_ID && source === PERFORMANCE_TRACKS_PACKAGE) {
         return this.resolve(source, path.resolve(root, 'index.html'), { skipSelf: true });
       }

@@ -75,7 +75,7 @@ enum CalleeType {
 /// Import registrations the plugin recognizes, per source module.
 fn definitions_for_source(source: &str) -> &'static [(&'static str, CalleeType)] {
     match source {
-        "@novajs/web" => &[
+        "@nova_js/web" => &[
             ("render", CalleeType::Render),
             ("hydrate", CalleeType::Render),
         ],

@@ -20,7 +20,7 @@ describe("Export parity: server mirrors client", () => {
       if (key === "DEV" || key === "OBSERVE") {
         // Both entries gate on the `"_NOVA_DEV_"`/`"_NOVA_OBSERVE_"`
         // literals (truthy here — source, not dist) and re-export
-        // @novajs/signals' objects, so the server's diagnostics channel IS
+        // @nova_js/signals' objects, so the server's diagnostics channel IS
         // the client's. dist/server.js exports `undefined` for both; the dist
         // artifact specs pin that per tier.
         expect(value).toBeDefined();

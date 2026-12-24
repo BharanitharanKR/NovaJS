@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  *
  * S-ref — the pending read is the decode table's (frames residue step 4).
@@ -24,7 +24,7 @@
  */
 import { afterEach, describe, expect, test, vi } from "vitest";
 import { createMemo, createRoot, Errored, Loading } from "nova-js";
-import { dynamic } from "@novajs/web";
+import { dynamic } from "@nova_js/web";
 import { getFrameHost, installServerComponents } from "../../frames/src/client.js";
 import { createJSONDataTable } from "../../serialization/src/serializer.js";
 import { createServerReference } from "../../server-functions/src/client.js";

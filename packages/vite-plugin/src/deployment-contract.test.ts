@@ -26,7 +26,7 @@ beforeAll(async () => {
   await writeFile(
     path.join(root, 'src/App.tsx'),
     [
-      "import { getRequestEvent } from '@novajs/web';",
+      "import { getRequestEvent } from '@nova_js/web';",
       'export default function App() {',
       '  const event = getRequestEvent() as { nativeEvent?: { marker?: string } } | undefined;',
       "  return <h1>native event: {event?.nativeEvent?.marker ?? 'none'}</h1>;",

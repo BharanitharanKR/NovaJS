@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  */
 // #4863: a page remounted while an action that writes its source is out.
@@ -21,7 +21,7 @@ import {
   createOptimistic,
   flush
 } from "nova-js";
-import { render } from "@novajs/web";
+import { render } from "@nova_js/web";
 
 const tick = async () => {
   for (let i = 0; i < 4; i++) {

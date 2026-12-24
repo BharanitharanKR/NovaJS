@@ -5,8 +5,8 @@ import {
   getServerFunctionMetadata,
   isServer,
   isServerFunction
-} from "@novajs/web";
-import { live } from "@novajs/web/server-functions";
+} from "@nova_js/web";
+import { live } from "@nova_js/web/server-functions";
 import { getIntent } from "../routing.js";
 import { hashKey, matchKey, registerFlightDataHook, registerRevalidateHook } from "./query.js";
 

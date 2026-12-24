@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  *
  * #4033: on a page with server components, a DATA server function called
@@ -15,7 +15,7 @@
  */
 import { afterEach, expect, test, vi } from "vitest";
 import { onHydrationEnd } from "nova-js";
-import { hydrate } from "@novajs/web";
+import { hydrate } from "@nova_js/web";
 import { createServerReference } from "../../server-functions/src/client.js";
 import { bootPage, frameHtml, freshFid, quiesce, type Page } from "../consistency/support.js";
 

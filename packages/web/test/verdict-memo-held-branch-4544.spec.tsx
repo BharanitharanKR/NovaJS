@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  */
 // #4544 through `Show` + `Loading`. `chrome` owns the probe of an unrelated
@@ -11,7 +11,7 @@
 // it reads the screen, signed out; the signed-out fetch the branch then asks
 // for holds nothing, the hold lands and `params` re-derives (A15).
 import { expect, test } from "vitest";
-import { render } from "@novajs/web";
+import { render } from "@nova_js/web";
 import { createMemo, createSignal, flush, isPending, latest, Loading, Show } from "nova-js";
 
 const tick = async () => {

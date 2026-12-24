@@ -1,7 +1,13 @@
-import { render } from "@novajs/web";
+import { render } from "@nova_js/web";
 import { createMemo } from "nova-js";
 import { vi } from "vitest";
-import { createRouter, memoryHistory, useSearchParams, useNavigate, useLocation } from "../src/index.js";
+import {
+  createRouter,
+  memoryHistory,
+  useSearchParams,
+  useNavigate,
+  useLocation
+} from "../src/index.js";
 import type { Location, Navigator } from "../src/index.js";
 import { awaitPromise } from "./helpers.js";
 

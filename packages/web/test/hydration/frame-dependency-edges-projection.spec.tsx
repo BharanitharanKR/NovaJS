@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  */
 // Dependency edges — client half: a write to a derived store (a projection)
 // carries no name: it mounts every occurrence left before it applies, as

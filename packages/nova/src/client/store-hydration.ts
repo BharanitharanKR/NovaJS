@@ -36,7 +36,7 @@ import {
   peekNextChildId,
   setSnapshotCapture,
   createSignal as coreSignal
-} from "@novajs/signals";
+} from "@nova_js/signals";
 import * as h from "./hydration.js";
 
 function createShadowDraft(realDraft: any, shallow?: boolean) {

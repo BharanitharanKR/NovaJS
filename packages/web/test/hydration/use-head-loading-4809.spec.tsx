@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  *
  * Hydrate half of #4809 (see test/harness/use-head-loading-4809.tsx): replays
@@ -12,7 +12,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { flush } from "nova-js";
-import { hydrate } from "@novajs/web";
+import { hydrate } from "@nova_js/web";
 import { app, expected, variants, type Variant } from "../harness/use-head-loading-4809.jsx";
 import { bootstrapHydrationGlobal } from "../harness/hydration-bootstrap.js";
 

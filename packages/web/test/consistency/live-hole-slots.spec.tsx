@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  *
  * A live hole's patch over slot occurrences. The hole morph resolves slot
@@ -16,7 +16,7 @@
  */
 import { afterAll, afterEach, beforeAll, describe, expect, test, vi } from "vitest";
 import { createRoot, createSignal, flush, Loading, onCleanup, untrack } from "nova-js";
-import { dynamic, hydrate } from "@novajs/web";
+import { dynamic, hydrate } from "@nova_js/web";
 import { installServerComponents, setDeferredHydration } from "../../frames/src/client.js";
 import { prepareTier } from "../../frames/src/frame-client.js";
 import { createServerReference } from "../../server-functions/src/client.js";

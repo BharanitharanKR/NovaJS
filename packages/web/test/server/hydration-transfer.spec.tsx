@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  *
  * The keyed server-to-client channel (`getHydrationWriter` /
  * `takeHydrationValue`) and the positional `isHydratable()` — what data
@@ -9,7 +9,7 @@
 import vm from "node:vm";
 import { AsyncLocalStorage } from "node:async_hooks";
 import { afterEach, describe, expect, test } from "vitest";
-import { renderToStream, renderToString, getHydrationWriter, Loading } from "@novajs/web";
+import { renderToStream, renderToString, getHydrationWriter, Loading } from "@nova_js/web";
 import {
   createMemo,
   getOwner,

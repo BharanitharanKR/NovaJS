@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  *
  * A router-shaped page for "navigate while an SSR-streamed
  * boundary is still pending". Compiled with both generates: the server
@@ -15,7 +15,7 @@
  *  - `<RouteB>`: the navigation target, rendered fresh.
  */
 import { createMemo, createSignal, Loading, onSettled, Show } from "nova-js";
-import { getHydrationWriter, isServer, takeHydrationValue } from "@novajs/web";
+import { getHydrationWriter, isServer, takeHydrationValue } from "@nova_js/web";
 
 const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));
 

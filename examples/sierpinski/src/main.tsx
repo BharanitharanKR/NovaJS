@@ -1,5 +1,5 @@
 import { createSignal, onCleanup, createMemo, Loading } from "nova-js";
-import { render } from "@novajs/web";
+import { render } from "@nova_js/web";
 
 type TriangleProps = {
   x: number;

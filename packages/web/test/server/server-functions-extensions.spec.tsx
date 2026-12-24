@@ -1,5 +1,5 @@
 /**
- * The server-function extension surface through the @novajs/web bridge:
+ * The server-function extension surface through the @nova_js/web bridge:
  * `GET`, the metadata channel (`withMeta`, `getServerFunctionMetadata`,
  * `isServerFunction`), the `prepareRequest` client hook, and method
  * enforcement.
@@ -22,8 +22,8 @@ import {
   registerServerFunction,
   registerServerReference,
   withMeta as withMetaServer
-} from "@novajs/web/server-functions/server";
-import type { ServerFunctionInvocation } from "@novajs/web/server-functions/server";
+} from "@nova_js/web/server-functions/server";
+import type { ServerFunctionInvocation } from "@nova_js/web/server-functions/server";
 import {
   GET,
   configureServerFunctionsClient,
@@ -31,8 +31,8 @@ import {
   getServerFunctionMetadata,
   isServerFunction,
   withMeta
-} from "@novajs/web/server-functions/client";
-import type { PrepareRequestHook } from "@novajs/web/server-functions/client";
+} from "@nova_js/web/server-functions/client";
+import type { PrepareRequestHook } from "@nova_js/web/server-functions/client";
 
 const RequestContext = Symbol.for("nova.RequestContext");
 

@@ -1,4 +1,4 @@
-import { HydrationScript } from "@novajs/web";
+import { HydrationScript } from "@nova_js/web";
 export function Header(props) {
   return <header>{props.title}</header>;
 }

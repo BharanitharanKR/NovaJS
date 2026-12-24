@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  *
  * #5302: when a hydrated tree has no delegated events, runHydrationEvents()
@@ -10,7 +10,7 @@
 import { afterEach, describe, expect, test } from "vitest";
 import { enableHydration, flush } from "nova-js";
 import { sharedConfig } from "nova-js/internal";
-import { hydrate, render, runHydrationEvents } from "@novajs/web";
+import { hydrate, render, runHydrationEvents } from "@nova_js/web";
 
 enableHydration();
 

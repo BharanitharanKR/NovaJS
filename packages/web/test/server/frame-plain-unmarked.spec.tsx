@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  *
  * Frame-face marking off the live address: a frame's live-hole markers are
  * read only by ops in the same response, so a hole that resolved from final

@@ -1,9 +1,9 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  */
 import { describe, expect, test, vi } from "vitest";
-import { render } from "@novajs/web";
+import { render } from "@nova_js/web";
 import {
   createRoot,
   createSignal,

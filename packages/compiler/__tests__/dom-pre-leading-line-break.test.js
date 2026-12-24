@@ -25,19 +25,16 @@ const workspaceSourceRoots = ["nova", "web", "signals"].map(
 const aliases = server =>
   new Map([
     [
-      "@novajs/web",
+      "@nova_js/web",
       path.join(repoRoot, "packages/web/src", server ? "index.server.ts" : "index.ts")
     ],
-    [
-      "nova-js",
-      path.join(repoRoot, "packages/nova/src", server ? "server/index.ts" : "index.ts")
-    ],
+    ["nova-js", path.join(repoRoot, "packages/nova/src", server ? "server/index.ts" : "index.ts")],
     ["nova-js/internal", path.join(repoRoot, "packages/nova/src/internal.ts")],
-    ["@novajs/signals", path.join(repoRoot, "packages/signals/src/index.ts")]
+    ["@nova_js/signals", path.join(repoRoot, "packages/signals/src/index.ts")]
   ]);
 
 const source = `
-import { render } from "@novajs/web";
+import { render } from "@nova_js/web";
 import { createSignal, flush } from "nova-js";
 export { flush };
 
@@ -93,7 +90,7 @@ async function loadModule(code, server = false) {
         name: "workspace-runtime-sources",
         setup(esbuild) {
           esbuild.onResolve(
-            { filter: /^(?:@novajs\/web|nova-js(?:\/internal)?|@novajs\/signals)$/ },
+            { filter: /^(?:@nova_js\/web|nova-js(?:\/internal)?|@nova_js\/signals)$/ },
             args => ({ path: aliases(server).get(args.path) })
           );
           esbuild.onLoad({ filter: /\.ts$/ }, args => {
@@ -121,7 +118,7 @@ async function loadModule(code, server = false) {
 }
 
 function compile(compiler, hydratable, code = source, generate = "dom") {
-  const options = { moduleName: "@novajs/web", generate, hydratable };
+  const options = { moduleName: "@nova_js/web", generate, hydratable };
   return compiler === "babel"
     ? compileBabel(code, options, "pre-leading-line-break.jsx")
     : compileOxc(code, "pre-leading-line-break", options);
@@ -226,13 +223,13 @@ describe.each(["babel", "oxc"])("%s hydration", compiler => {
       compile(
         compiler,
         true,
-        `export { renderToString } from "@novajs/web";${hydrationViews}`,
+        `export { renderToString } from "@nova_js/web";${hydrationViews}`,
         "ssr"
       ),
       true
     );
     const client = await loadModule(
-      compile(compiler, true, `export { hydrate } from "@novajs/web";${hydrationViews}`)
+      compile(compiler, true, `export { hydrate } from "@nova_js/web";${hydrationViews}`)
     );
     const root = document.createElement("div");
     document.body.appendChild(root);

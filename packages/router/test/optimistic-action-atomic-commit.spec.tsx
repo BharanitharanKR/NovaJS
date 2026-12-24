@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { action, createMemo, createOptimisticStore, For, Loading } from "nova-js";
-import { render } from "@novajs/web";
+import { render } from "@nova_js/web";
 import {
   formAction as routerAction,
   createRouter,

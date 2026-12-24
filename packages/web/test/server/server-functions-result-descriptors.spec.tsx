@@ -27,8 +27,8 @@ import { afterAll, beforeAll, describe, expect, test } from "vitest";
 import {
   handleServerFunctionRequest,
   registerServerFunction
-} from "@novajs/web/server-functions/server";
-import { createRequestEvent } from "@novajs/web";
+} from "@nova_js/web/server-functions/server";
+import { createRequestEvent } from "@nova_js/web";
 
 const RequestContext = Symbol.for("nova.RequestContext");
 
@@ -56,7 +56,7 @@ function scriptedPost(id: string) {
 /** Decodes a result response on whichever road it took. */
 async function decode(response: Response) {
   if (response.headers.get("X-Server-Function-Format") === "8") return response.json();
-  const { deserializeStream } = await import("@novajs/web/server-functions/client");
+  const { deserializeStream } = await import("@nova_js/web/server-functions/client");
   return deserializeStream(response);
 }
 

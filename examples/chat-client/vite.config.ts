@@ -1,6 +1,6 @@
 import { fileURLToPath } from "node:url";
 import { defineConfig } from "vite";
-import nova from "@novajs/vite-plugin";
+import nova from "@nova_js/vite-plugin";
 
 // Turnkey SSR: `start: {}` (with `ssr: true`) generates the entries and the
 // serving layer around src/app.tsx; `serverFunctions` serves the `/_server`

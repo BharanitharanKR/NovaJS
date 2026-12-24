@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  *
  * A server component wrapped in `respond(View, { headers })` contributes
  * those headers to the frame response. The component renders while the
@@ -13,7 +13,7 @@
  */
 import { AsyncLocalStorage } from "node:async_hooks";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { respond } from "@novajs/web";
+import { respond } from "@nova_js/web";
 import { frameTransformResult } from "../../frames/src/frame-sink.js";
 import {
   GET,

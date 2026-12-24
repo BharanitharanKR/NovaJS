@@ -19,7 +19,7 @@
  * - `| <checkpoint> …` — a step boundary, with the state an event handler
  *   reads at that moment (outside the graph, untracked)
  */
-import { render } from "@novajs/web";
+import { render } from "@nova_js/web";
 import {
   createEffect,
   createMemo,

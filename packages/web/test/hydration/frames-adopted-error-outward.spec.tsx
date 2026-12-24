@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  *
  * The adopted (document) face of frames-rulings 3.3 / A7: a frame the page
@@ -18,7 +18,7 @@
  */
 import { afterEach, describe, expect, test, vi } from "vitest";
 import { createRoot, Errored, Loading, resetErrorHalt } from "nova-js";
-import { dynamic, hydrate } from "@novajs/web";
+import { dynamic, hydrate } from "@nova_js/web";
 import { createServerReference } from "../../server-functions/src/client.js";
 import { frameAddress } from "../../server-functions/src/shared.js";
 import {

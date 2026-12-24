@@ -1,5 +1,5 @@
 import { DEV, lazy } from "nova-js";
-import { isServerFunction } from "@novajs/web";
+import { isServerFunction } from "@nova_js/web";
 import { serverRoutes } from "filesystem-routing/flags";
 
 import * as server from "./fsServer.js";
@@ -27,7 +27,7 @@ import type {
  *
  * ```ts
  * import { pageRoutes } from "virtual:file-routes";
- * import { fileRoutes } from "@novajs/router/fs";
+ * import { fileRoutes } from "@nova_js/router/fs";
  *
  * const router = createRouter({ routes: fileRoutes(pageRoutes) });
  * ```

@@ -1,4 +1,4 @@
-import { render } from "@novajs/web";
+import { render } from "@nova_js/web";
 import { vi } from "vitest";
 import { createRouter, useIsRouting } from "../src/index.js";
 import type { RouteDefinition } from "../src/types.js";

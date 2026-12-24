@@ -1,5 +1,5 @@
 {
-  "name": "@novajs/element",
+  "name": "@nova_js/element",
   "description": "Webcomponents wrapper for Nova",
   "author": "NovaJS contributors",
   "license": "MIT",
@@ -31,11 +31,11 @@
   },
   "peerDependencies": {
     "nova-js": "^2.0.6",
-    "@novajs/web": "^2.0.6"
+    "@nova_js/web": "^2.0.6"
   },
   "devDependencies": {
-    "nova-js": "workspace:*",
-    "@novajs/web": "workspace:*"
+    "nova-js": "^2.0.6",
+    "@nova_js/web": "^2.0.6"
   },
   "contributors": [
     "Ryan Carniato",

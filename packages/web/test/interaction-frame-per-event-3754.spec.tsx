@@ -1,9 +1,9 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  */
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
-import { addEvent, dispatchAsInteraction, render } from "@novajs/web";
+import { addEvent, dispatchAsInteraction, render } from "@nova_js/web";
 import { OBSERVE, createEffect, createSignal, flush } from "nova-js";
 import type { InteractionEvent } from "nova-js/attribution";
 import { attribution } from "nova-js/attribution";

@@ -26,8 +26,8 @@ for (const template of ["basic", "router"]) {
     const pkg = JSON.parse(readFileSync(join(app, "package.json"), "utf8"));
     assert.equal(pkg.name, "my-app");
     assert.match(pkg.dependencies["nova-js"], /^\^\d+\.\d+\.\d+/);
-    assert.match(pkg.devDependencies["@novajs/vite-plugin"], /^\^\d+\.\d+\.\d+/);
-    if (template === "router") assert.match(pkg.dependencies["@novajs/router"], /^\^\d/);
+    assert.match(pkg.devDependencies["@nova_js/vite-plugin"], /^\^\d+\.\d+\.\d+/);
+    if (template === "router") assert.match(pkg.dependencies["@nova_js/router"], /^\^\d/);
   });
 }
 

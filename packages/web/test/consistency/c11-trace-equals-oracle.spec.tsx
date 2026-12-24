@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  *
  * C11 — a trace materializes to one value, equal to its oracle.
@@ -21,7 +21,7 @@
  * The oracle is `applyPatches` reproduced here over a plain value: the wire
  * shape is a tuple per patch — `[path, value]` sets, `[path]` deletes
  * (`splice(i, 1)` on arrays), `[path, value, 1]` inserts (`splice(i, 0, v)`).
- * The materializer is the frames client's traces tier (`@novajs/web/frames/
+ * The materializer is the frames client's traces tier (`@nova_js/web/frames/
  * trace`, loaded through `prepareTier("trace")` — plan step C3); these cells
  * run with it RESIDENT (`readyMaterializer` warms it as the production host
  * has it once that load has settled). The load itself, and the hold while
@@ -30,7 +30,7 @@
  */
 import { afterEach, describe, expect, test } from "vitest";
 import { createRoot, flush, NotReadyError } from "nova-js";
-import { hydrate } from "@novajs/web";
+import { hydrate } from "@nova_js/web";
 import { installServerComponents } from "../../frames/src/client.js";
 import { prepareTier } from "../../frames/src/frame-client.js";
 import {

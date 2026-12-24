@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  *
  * The server-announced tier mechanism, client half (frames savings pass
@@ -30,7 +30,7 @@
  */
 import { afterEach, describe, expect, test, vi } from "vitest";
 import { createRoot, Loading } from "nova-js";
-import { dynamic } from "@novajs/web";
+import { dynamic } from "@nova_js/web";
 import { prepareTier, tierLoaders, type TierModule } from "../../frames/src/frame-client.js";
 import { applyFrameResponse, installServerComponents } from "../../frames/src/client.js";
 import { createServerReference } from "../../server-functions/src/client.js";
@@ -77,7 +77,7 @@ afterEach(async () => {
 
 describe("the stream path — regions (announced on the head; the record buffers until the install)", () => {
   // The ONE test for `regions` while it is not resident. `regions` is a REAL
-  // tier since C4 (`@novajs/web/frames/regions`): the mount the install
+  // tier since C4 (`@nova_js/web/frames/regions`): the mount the install
   // flushes resolves its `{$frame}` through the module's appliers, so the
   // deferred loader settles with the real module (the install hook is the
   // test's own, counted the same way).

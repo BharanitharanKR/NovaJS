@@ -1,5 +1,5 @@
 import type { ParentProps } from "nova-js";
-import { HydrationScript } from "@novajs/web";
+import { HydrationScript } from "@nova_js/web";
 
 /**
  * SSR-only shell. Wraps the shared `<App />` content in an `<html>` document

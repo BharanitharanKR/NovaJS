@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  *
  * Interruptions DURING the hold. The frame holds a trace-carrying occurrence
@@ -23,7 +23,7 @@
  */
 import { afterEach, describe, expect, test, vi } from "vitest";
 import { createSignal, flush } from "nova-js";
-import { hydrate } from "@novajs/web";
+import { hydrate } from "@nova_js/web";
 import { createStream } from "seroval";
 import {
   After,

@@ -14,7 +14,7 @@ import { expect, test } from "vitest";
 // `exports` as a consumer would, and require the declarations to check clean.
 // Real path: the compiler reports resolved files by it.
 const packageDir = realpathSync(resolve(import.meta.dirname, ".."));
-const signalsDir = realpathSync(resolve(packageDir, "node_modules/@novajs/signals"));
+const signalsDir = realpathSync(resolve(packageDir, "node_modules/@nova_js/signals"));
 const webDir = realpathSync(resolve(packageDir, "../web"));
 const TYPE_DIRS = [resolve(packageDir, "types"), resolve(signalsDir, "dist/types")];
 const ENTRIES: Record<string, string> = {
@@ -22,13 +22,13 @@ const ENTRIES: Record<string, string> = {
   "nova-js/internal": resolve(packageDir, "types/internal.d.ts"),
   "nova-js/refresh": resolve(packageDir, "types/refresh/index.d.ts"),
   "nova-js/attribution": resolve(packageDir, "types/attribution.d.ts"),
-  "@novajs/signals": resolve(signalsDir, "dist/types/index.d.ts"),
-  "@novajs/signals/attribution": resolve(signalsDir, "dist/types/attribution.d.ts")
+  "@nova_js/signals": resolve(signalsDir, "dist/types/index.d.ts"),
+  "@nova_js/signals/attribution": resolve(signalsDir, "dist/types/attribution.d.ts")
 };
-// `@novajs/web` is not a dependency of this package: mapped onto its
+// `@nova_js/web` is not a dependency of this package: mapped onto its
 // generated declarations, for the hydration API downstream libraries use in
 // place of `sharedConfig`. Its declarations need the DOM lib.
-const WEB_ENTRY = { "@novajs/web": resolve(webDir, "types/index.d.ts") };
+const WEB_ENTRY = { "@nova_js/web": resolve(webDir, "types/index.d.ts") };
 
 // The public hydration API, typed as the published declarations must type it.
 const HYDRATION_API = `
@@ -41,8 +41,8 @@ onHydrationEnd((_: string) => {});
 void hydrating, hydratable, ended;
 `;
 const WEB_HYDRATION_API = `
-import { getHydrationWriter, takeHydrationValue } from "@novajs/web";
-import type { HydrationWriter, HydrationValue } from "@novajs/web";
+import { getHydrationWriter, takeHydrationValue } from "@nova_js/web";
+import type { HydrationWriter, HydrationValue } from "@nova_js/web";
 const writer: HydrationWriter | undefined = getHydrationWriter();
 if (writer) {
   const async: boolean = writer.async;
@@ -80,7 +80,7 @@ const packageDir = ${JSON.stringify(packageDir)};
 const packagesDir = resolve(packageDir, "..");
 const typeDirs = ${JSON.stringify(typeDirs)};
 const entries = ${JSON.stringify(entries)};
-const web = ${JSON.stringify(WEB_ENTRY["@novajs/web"])};
+const web = ${JSON.stringify(WEB_ENTRY["@nova_js/web"])};
 const probe = resolve(packageDir, "test/__declarations-probe__.ts");
 const source =
   Object.keys(entries)
@@ -95,7 +95,7 @@ const options = {
   target: ts.ScriptTarget.ES2022,
   lib: ${JSON.stringify(lib)},
   types: [],
-  paths: "@novajs/web" in entries ? { "@novajs/web": [web] } : undefined
+  paths: "@nova_js/web" in entries ? { "@nova_js/web": [web] } : undefined
 };
 const host = ts.createCompilerHost(options);
 const { getSourceFile, fileExists, readFile } = host;

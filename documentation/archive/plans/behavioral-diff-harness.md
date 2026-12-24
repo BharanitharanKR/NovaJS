@@ -51,7 +51,7 @@ half of the acceptance gate).
 - Snapshot digest granularity: full serialized subtree vs structural hash
   with on-demand expansion (leaning: store full normalized subtree, hash for
   quick compare).
-- Where it lives: with the port project, not in `@novajs/diagnostics` —
+- Where it lives: with the port project, not in `@nova_js/diagnostics` —
   it is framework-comparative tooling, not a Nova channel. Revisit if a
   second consumer appears.
 - Whether the interaction script format should just be Playwright code with

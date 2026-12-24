@@ -1,8 +1,8 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  */
 import { describe, expect, test } from "vitest";
-import { renderToString, ssrElement, dynamic } from "@novajs/web";
+import { renderToString, ssrElement, dynamic } from "@nova_js/web";
 
 // Regression (#3382): ssrElement checked `style` and `class` before the
 // nullish early-out, so a spread whose style/class resolved to undefined

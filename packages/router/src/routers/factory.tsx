@@ -15,8 +15,8 @@ import {
 // `DEV &&` diagnostics and the `OBSERVE &&` attribution out of shipped bundles
 import { DEV, OBSERVE } from "nova-js";
 import type { NavigationRef } from "nova-js";
-import { getRequestEvent, isServer } from "@novajs/web";
-import type { JSX } from "@novajs/web";
+import { getRequestEvent, isServer } from "@nova_js/web";
+import type { JSX } from "@nova_js/web";
 import { setupLinkClaims, setupServerLinkClaims } from "../claims.js";
 import { setupNativeEvents } from "../data/events.js";
 import { setupFlightDataConsumer } from "../data/query.js";
@@ -185,7 +185,7 @@ export interface RouterConfig<R extends readonly RouteDefinition[] = RouteDefini
    *
    * @example
    * ```ts
-   * import { createRouter, pendingLinks } from "@novajs/router";
+   * import { createRouter, pendingLinks } from "@nova_js/router";
    *
    * const Router = createRouter({ routes, links: pendingLinks });
    * ```
@@ -197,7 +197,7 @@ export interface RouterConfig<R extends readonly RouteDefinition[] = RouteDefini
    *
    * @example
    * ```ts
-   * import { createRouter, intentPreload } from "@novajs/router";
+   * import { createRouter, intentPreload } from "@nova_js/router";
    *
    * const Router = createRouter({ routes, preloadLinks: intentPreload() });
    * ```

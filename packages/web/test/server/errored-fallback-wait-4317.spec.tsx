@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  *
  * #4317: a post-flush `<Loading>` failure waits for the enclosing
  * `<Errored>`'s fallback to finish before it streams the outcome (#4306).
@@ -15,7 +15,7 @@
  */
 import { describe, expect, test } from "vitest";
 import { Errored, Loading, NotReadyError, createMemo } from "nova-js";
-import { renderToStream } from "@novajs/web";
+import { renderToStream } from "@nova_js/web";
 
 const sleep = (ms: number) => new Promise<void>(r => setTimeout(r, ms));
 const MAX_RESUME_PASSES = 10000;

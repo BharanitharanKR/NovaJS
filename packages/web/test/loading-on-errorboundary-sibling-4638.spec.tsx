@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  *
  * #4638 (F-4, F-5, D-14, D-15): two sibling `<Loading on={sel()}>`

@@ -46,7 +46,7 @@ export interface SourceNamesOptions {
    * (`{ locations: true }`), unlike the names, which `observe` turns on.
    * `sourceNames: true` turns it on with every other kind. Requires a
    * compiler release that accepts the option; on an older
-   * `@novajs/compiler` the names keep coming without locations (a one-time
+   * `@nova_js/compiler` the names keep coming without locations (a one-time
    * warning when it was asked for explicitly).
    */
   locations?: boolean;
@@ -101,14 +101,14 @@ export function requestedLocations(user: boolean | SourceNamesOptions | undefine
   return user === true || (typeof user === 'object' && user.locations === true);
 }
 
-/** The slice of `@novajs/compiler` the location probe exercises. */
+/** The slice of `@nova_js/compiler` the location probe exercises. */
 export interface LocationProbeCompiler {
   transform(code: string, options?: object | null): unknown;
   transformSourceNames?(code: string, options?: object | null): unknown;
 }
 
 /**
- * Whether the installed `@novajs/compiler` takes the `locations` kind and
+ * Whether the installed `@nova_js/compiler` takes the `locations` kind and
  * the `root` option — on `transform` (`sourceNames.locations`) and on
  * `transformSourceNames` (`locations`), which ship together. The compiler
  * validates its options in JavaScript ahead of the native call and throws
@@ -132,7 +132,7 @@ export function detectLocationSupport(compiler: LocationProbeCompiler): boolean 
 export interface LocationTarget {
   /**
    * The compiler accepts `locations` and `root`. The native compiler is
-   * probed (`detectLocationSupport`); `@novajs/babel-plugin` ignores keys
+   * probed (`detectLocationSupport`); `@nova_js/babel-plugin` ignores keys
    * it does not know, so it always takes them.
    */
   supportsLocations: boolean;
@@ -153,7 +153,7 @@ export interface JsxSourceNamesOptions {
  * always passed and the plugin's table, not the compiler default, decides)
  * and, on a compiler that takes it, `locations` resolved the same way, with
  * `root` whenever a location is going to be written. On an older compiler
- * neither key is present: `@novajs/compiler` throws on an unknown option.
+ * neither key is present: `@nova_js/compiler` throws on an unknown option.
  */
 export function getJsxSourceNamesOptions(
   names: ResolvedSourceNames,

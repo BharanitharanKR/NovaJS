@@ -33,14 +33,14 @@ import {
   redirect,
   reload,
   respond
-} from "@novajs/web";
+} from "@nova_js/web";
 import {
   SINGLE_FLIGHT_HEADER,
   foldSetCookies,
   handleServerFunctionRequest,
   registerServerFunction
-} from "@novajs/web/server-functions/server";
-import type { ServerFunctionOutcome } from "@novajs/web/server-functions/server";
+} from "@nova_js/web/server-functions/server";
+import type { ServerFunctionOutcome } from "@nova_js/web/server-functions/server";
 
 const RequestContext = Symbol.for("nova.RequestContext");
 

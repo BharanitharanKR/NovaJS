@@ -6,7 +6,7 @@
 // level's params, and search as the declared schema's output — or the raw
 // string when the route declares none.
 import { vi } from "vitest";
-import { render } from "@novajs/web";
+import { render } from "@nova_js/web";
 import {
   createRouter,
   defineRoute,

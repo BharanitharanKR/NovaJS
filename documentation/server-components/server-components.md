@@ -255,8 +255,8 @@ Server components ride the ordinary server-function transport — one handler,
 one hook:
 
 ```ts
-import { handleServerFunctionRequest } from "@novajs/web/server-functions/server";
-import { frameTransformResult } from "@novajs/web/frames/server";
+import { handleServerFunctionRequest } from "@nova_js/web/server-functions/server";
+import { frameTransformResult } from "@nova_js/web/frames/server";
 
 export function handler(request) {
   return handleServerFunctionRequest(request, {

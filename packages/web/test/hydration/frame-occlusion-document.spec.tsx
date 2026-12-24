@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  */
 // Occlusion — client half. Hydrates the document
 // test/server/frame-occlusion-document.spec.tsx rendered: item `a`'s excerpt
@@ -9,7 +9,7 @@
 // the browser, and each excerpt is on screen exactly once.
 import { describe, expect, test, vi } from "vitest";
 import { flush } from "nova-js";
-import { hydrate } from "@novajs/web";
+import { hydrate } from "@nova_js/web";
 import { installServerComponents } from "../../frames/src/client.js";
 import { prepareTier } from "../../frames/src/frame-client.js";
 import { createServerReference } from "../../server-functions/src/client.js";

@@ -1,6 +1,6 @@
 import { createMemo, Loading } from "nova-js";
 import { sharedConfig } from "nova-js/internal";
-import { isServer } from "@novajs/web";
+import { isServer } from "@nova_js/web";
 import { createRouter, query, useIsRouting } from "../../src/index.js";
 
 export function createApp(options: { scrollRestoration?: boolean } = {}) {

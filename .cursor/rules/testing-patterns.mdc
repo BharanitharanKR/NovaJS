@@ -14,7 +14,7 @@ JSX files use the `@jsxImportSource nova-js` directive.
 
 ## Flush After Writes
 
-Updates are batched via `@novajs/signals`. Signal writes do NOT take effect until `flush()`:
+Updates are batched via `@nova_js/signals`. Signal writes do NOT take effect until `flush()`:
 
 ```typescript
 const [count, setCount] = createSignal(0);
@@ -101,7 +101,7 @@ test("dispose", () => disposer());
 import { createSignal, createMemo, createEffect, createRoot, flush } from "nova-js";
 
 // DOM utilities
-import { render, insert, clearDelegatedEvents } from "@novajs/web";
+import { render, insert, clearDelegatedEvents } from "@nova_js/web";
 
 // Flow controls
 import { For, Show, Switch, Match } from "nova-js";

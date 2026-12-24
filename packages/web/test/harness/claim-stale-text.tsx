@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  *
  * A shell source written on the client while a streamed `<Loading>` that
  * reads it is still pending. The source is one of: a shell signal read

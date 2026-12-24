@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  *
  * Client half of the async-gen hydration campaign: replays what
@@ -29,8 +29,8 @@ import { readFileSync, existsSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { expect, test } from "vitest";
 import { action, flush, getOwner, resetErrorHalt } from "nova-js";
-import { peekNextChildId } from "@novajs/signals";
-import { hydrate, render } from "@novajs/web";
+import { peekNextChildId } from "@nova_js/signals";
+import { hydrate, render } from "@nova_js/web";
 import { sharedConfig } from "nova-js/internal";
 import type { AppContext } from "../../async-gen/emit.js";
 import type { Scenario } from "../../async-gen/scenario.js";

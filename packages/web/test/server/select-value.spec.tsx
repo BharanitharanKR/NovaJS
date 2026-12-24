@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  *
  * SSR <select value> resolution (#3013). HTML has no `value` attribute on
  * <select>; the server marks the matching option `selected` as it renders it
@@ -7,7 +7,7 @@
  * the right option.
  */
 import { describe, expect, test } from "vitest";
-import { renderToString, renderToStream, Loading } from "@novajs/web";
+import { renderToString, renderToStream, Loading } from "@nova_js/web";
 import { createMemo, createSignal } from "nova-js";
 
 function asyncValue<T>(value: T, ms = 10): Promise<T> {

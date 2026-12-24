@@ -1,9 +1,9 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  */
 import { describe, expect, test } from "vitest";
-import { Loading, renderToStream, type ServerErrorContext } from "@novajs/web";
-import { createHydrationSerializer } from "@novajs/web/serialization";
+import { Loading, renderToStream, type ServerErrorContext } from "@nova_js/web";
+import { createHydrationSerializer } from "@nova_js/web/serialization";
 import { NotReadyError, createMemo, createProjection } from "nova-js";
 
 const TICK = 10;

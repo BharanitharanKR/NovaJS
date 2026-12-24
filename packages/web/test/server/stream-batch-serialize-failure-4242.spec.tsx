@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  *
  * solidjs/solid#4242: pending promises handed over before the shell batch
  * into one serializer write (the `$B` stub batch). Since seroval 1.7 a value
@@ -12,7 +12,7 @@
  */
 import vm from "node:vm";
 import { describe, expect, test } from "vitest";
-import { getHydrationWriter, renderToStream } from "@novajs/web";
+import { getHydrationWriter, renderToStream } from "@nova_js/web";
 import { createComponent, createMemo, Loading } from "nova-js";
 import { pipeSettle, watchEscapes } from "./stream-settle-harness.js";
 

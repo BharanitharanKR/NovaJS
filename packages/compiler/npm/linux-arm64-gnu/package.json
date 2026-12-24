@@ -1,5 +1,5 @@
 {
-  "name": "@novajs/compiler-linux-arm64-gnu",
+  "name": "@nova_js/compiler-linux-arm64-gnu",
   "version": "2.0.5",
   "cpu": [
     "arm64"

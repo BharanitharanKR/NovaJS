@@ -51,7 +51,7 @@ hydrate+Show/For/Suspense/ErrorBoundary/lazy/Dynamic **9.2**. Nova 2 is 3–4.5�
 root and flush together add 2 KB min. **The floor is not "features you imported"; it is the
 model.**
 
-## 2. Trajectory (published `@novajs/signals`, same floor import)
+## 2. Trajectory (published `@nova_js/signals`, same floor import)
 
 | version       | date       | signal only |     floor | floor + store |
 | ------------- | ---------- | ----------: | --------: | ------------: |
@@ -176,7 +176,7 @@ Same on `sc-live` without client stores: 46.5 → **39.5 KB** with the materiali
 
 Causes, each an "install everything on enable" pattern:
 
-- `@novajs/web/frames` client: `setContainerTraceMaterializer(materializeContainerTrace)` at
+- `@nova_js/web/frames` client: `setContainerTraceMaterializer(materializeContainerTrace)` at
   module load; the materializer calls nova's hydration-aware `createProjection`, i.e. the whole
   store engine, for a container trace most pages never receive. The previous audit found the
   document face needs the materializer _synchronously_ during the claim walk when a trace is
@@ -200,7 +200,7 @@ Causes, each an "install everything on enable" pattern:
   expressible, and that is an API change. The hydrating no-store app does not pay for the
   store _engine_ (nothing from `signals/store/*` is retained); the 0.8 KB adapter is the only
   dead-by-construction piece, and it stays.
-- `nova-js` and `@novajs/web` are flat single-file dists; route-level splitting through them
+- `nova-js` and `@nova_js/web` are flat single-file dists; route-level splitting through them
   fails (a lazy route's `createStore` colors the engine into the main chunk). `preserveModules`
   for both, as signals already does. This does not move the single-entry harness numbers
   (brotli layout shifts a little) but fixes real apps' route splits; the previous audit measured
@@ -208,7 +208,7 @@ Causes, each an "install everything on enable" pattern:
   not fix it.** Chunk assignment is per _module_ in both esbuild and Rollup, and each package is
   effectively one module: a per-module build of `nova-js` yields `client/hydration.js` at
   114 KB unminified carrying the signal, store, boundary and root wrappers together
-  (`flow.js` 14K, `component.js` 6K, `core.js` 6K, `index.js` 4K are the rest); `@novajs/web`
+  (`flow.js` 14K, `component.js` 6K, `core.js` 6K, `index.js` 4K are the rest); `@nova_js/web`
   yields `client.js` at 104 KB (the entire DOM/attribute runtime) plus `index.js` 32K. A
   synthetic entry + lazy route that uses `createStore`, split with esbuild: flat dists put
   the store engine in the shared chunk (main route 21,795 B br); the per-module tree does the
@@ -311,7 +311,7 @@ every real baseline; a signals-free frames client is out.
 
 ### C. Module layout (no semantics)
 
-`nova-js` and `@novajs/web` built `preserveModules` like signals. Single-entry numbers barely
+`nova-js` and `@nova_js/web` built `preserveModules` like signals. Single-entry numbers barely
 move; route-level splitting through both packages starts working (prior audit: ~9–10 KB on the
 room example's `/`), and it is a **prerequisite for B.2 and B.3** — the materializer and
 `staticElement` are welded into flat files today, so a lazy import would lazy-load a facade and
@@ -368,7 +368,7 @@ on the base SC page), measured:
 
 1. The stage-3 perf trade — hot paths inlined/specialized for CodSpeed (~15% of rc growth);
    re-measure which still pay, un-inline the rest.
-2. Property mangling headroom in `nova-js` and `@novajs/web` (signals mangles `_` props with a
+2. Property mangling headroom in `nova-js` and `@nova_js/web` (signals mangles `_` props with a
    shared name cache; the other two do not).
 3. The frames client and sf transport as implementations — duplicated helpers, generality with
    no consumer, prod-retained diagnostics. The largest unaudited surface on the page.

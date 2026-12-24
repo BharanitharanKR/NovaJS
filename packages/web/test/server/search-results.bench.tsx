@@ -16,10 +16,10 @@
 // Vitest's reported mean is the full `renderToString` cycle.
 
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  */
 import { bench } from "vitest";
-import { renderToString } from "@novajs/web";
+import { renderToString } from "@nova_js/web";
 import { createSignal, For } from "nova-js";
 
 interface SearchItem {

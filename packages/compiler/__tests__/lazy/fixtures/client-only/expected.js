@@ -1,4 +1,4 @@
-import { clientOnly } from "@novajs/web";
+import { clientOnly } from "@nova_js/web";
 const Chart = clientOnly(() => import("./Chart"), void 0, "__NOVA_LAZY_MODULE__:./Chart");
 const Map = clientOnly(() => import("./Map"), {
   lazy: true

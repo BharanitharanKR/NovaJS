@@ -21,8 +21,8 @@ Useful filters:
 
 ```sh
 pnpm --filter nova-js test
-pnpm --filter @novajs/web test
-pnpm --filter @novajs/router test
+pnpm --filter @nova_js/web test
+pnpm --filter @nova_js/router test
 pnpm --filter todos-example dev
 ```
 

@@ -1,4 +1,4 @@
-# @novajs/signals
+# @nova_js/signals
 
 The reactive core that powers [NovaJS 2.0](https://github.com/solidjs/solid). It is developed in the Nova monorepo and includes first-class support for async, transitions, optimistic updates, and deeply reactive stores that go beyond what general-purpose signals libraries offer.
 
@@ -7,17 +7,17 @@ The reactive core that powers [NovaJS 2.0](https://github.com/solidjs/solid). It
 ## Installation
 
 ```bash
-npm install @novajs/signals
+npm install @nova_js/signals
 # or
-pnpm add @novajs/signals
+pnpm add @nova_js/signals
 ```
 
 ## Overview
 
-`@novajs/signals` is a push-pull hybrid reactive system. Signals hold values, computeds derive from them, and effects run side effects — all connected through an automatic dependency graph. Updates are **batched** and flushed asynchronously via microtask, giving you consistent state without glitches.
+`@nova_js/signals` is a push-pull hybrid reactive system. Signals hold values, computeds derive from them, and effects run side effects — all connected through an automatic dependency graph. Updates are **batched** and flushed asynchronously via microtask, giving you consistent state without glitches.
 
 ```typescript
-import { createEffect, createMemo, createRoot, createSignal, flush } from "@novajs/signals";
+import { createEffect, createMemo, createRoot, createSignal, flush } from "@nova_js/signals";
 
 createRoot(() => {
   const [count, setCount] = createSignal(0);
@@ -142,7 +142,7 @@ Also available for stores via `createOptimisticStore()`.
 Proxy-based deeply reactive objects with per-property tracking:
 
 ```typescript
-import { createStore, reconcile } from "@novajs/signals";
+import { createStore, reconcile } from "@nova_js/signals";
 
 const [store, setStore] = createStore({ todos: [], filter: "all" });
 
@@ -168,7 +168,7 @@ setStore(s => {
 Derived stores that transform data reactively:
 
 ```typescript
-import { createProjection } from "@novajs/signals";
+import { createProjection } from "@nova_js/signals";
 
 const filtered = createProjection(
   draft => {
@@ -183,7 +183,7 @@ const filtered = createProjection(
 Intercept async loading and error states in the reactive graph:
 
 ```typescript
-import { createErrorBoundary, createLoadingBoundary } from "@novajs/signals";
+import { createErrorBoundary, createLoadingBoundary } from "@nova_js/signals";
 
 createErrorBoundary(
   () => riskyComputation(),
@@ -201,7 +201,7 @@ createLoadingBoundary(
 All reactive nodes exist within an **owner** tree that handles disposal and context propagation:
 
 ```typescript
-import { createContext, createRoot, getContext, onCleanup, setContext } from "@novajs/signals";
+import { createContext, createRoot, getContext, onCleanup, setContext } from "@nova_js/signals";
 
 const ThemeContext = createContext("light");
 
@@ -248,11 +248,11 @@ From the monorepo root:
 
 ```bash
 pnpm install
-pnpm --filter @novajs/signals build
-pnpm --filter @novajs/signals test
-pnpm --filter @novajs/signals test:watch
-pnpm --filter @novajs/signals test:gc
-pnpm --filter @novajs/signals bench
+pnpm --filter @nova_js/signals build
+pnpm --filter @nova_js/signals test
+pnpm --filter @nova_js/signals test:watch
+pnpm --filter @nova_js/signals test:gc
+pnpm --filter @nova_js/signals bench
 ```
 
 ## License

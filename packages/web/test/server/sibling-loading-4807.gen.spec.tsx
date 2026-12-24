@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  *
  * Server half of test/hydration/sibling-loading-4807.spec.tsx.
  */

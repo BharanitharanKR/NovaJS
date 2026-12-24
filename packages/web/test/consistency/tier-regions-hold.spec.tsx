@@ -1,11 +1,11 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  *
  * The regions tier's timing pin (frames savings pass §1, row "regions"; §3
  * row C4). The race: a `slot:` record naming a `{$frame}` ref — or a
  * `data-fid` region element inside adopted content — before
- * `@novajs/web/frames/regions` has loaded. Lost, the fill would receive
+ * `@nova_js/web/frames/regions` has loaded. Lost, the fill would receive
  * the raw `{$frame}` ref (wrong content) and an occluded region could not
  * mount from the store. The bound: ANNOUNCE + HOLD / BUFFER.
  *
@@ -34,7 +34,7 @@
  */
 import { afterEach, describe, expect, test, vi } from "vitest";
 import { createRoot, Loading } from "nova-js";
-import { dynamic, hydrate } from "@novajs/web";
+import { dynamic, hydrate } from "@nova_js/web";
 import { installServerComponents } from "../../frames/src/client.js";
 import { tierLoads } from "../../frames/src/frame-client.js";
 import { createServerReference } from "../../server-functions/src/client.js";

@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  *
  * Shared by the frame-nested-fill-context*.spec.tsx hydrate specs: boots the
  * document test/server/frame-nested-fill-context.spec.tsx rendered and
@@ -8,7 +8,7 @@
  */
 import { expect, vi } from "vitest";
 import { flush } from "nova-js";
-import { hydrate } from "@novajs/web";
+import { hydrate } from "@nova_js/web";
 import { installServerComponents } from "../../frames/src/client.js";
 import { prepareTier } from "../../frames/src/frame-client.js";
 import { createServerReference } from "../../server-functions/src/client.js";

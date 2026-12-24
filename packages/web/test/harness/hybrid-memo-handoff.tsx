@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  *
  * Fixture for the memo-shaped twin of solidjs/solid#3574: an
  * `ssrSource: "hybrid"` `createMemo` / function-form `createSignal` created

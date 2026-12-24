@@ -42,7 +42,7 @@ describe("liveQuery on the server", () => {
   });
 
   test("request scope: every consumer of a key observes the same first value", async () => {
-    const { provideRequestEvent } = await import("@novajs/web/storage");
+    const { provideRequestEvent } = await import("@nova_js/web/storage");
     let invocations = 0;
     const lq = liveQuery(async function* () {
       invocations++;
@@ -71,7 +71,7 @@ describe("liveQuery on the server", () => {
   });
 
   test("separate requests do not share channels", async () => {
-    const { provideRequestEvent } = await import("@novajs/web/storage");
+    const { provideRequestEvent } = await import("@nova_js/web/storage");
     let invocations = 0;
     const lq = liveQuery(async function* () {
       invocations++;

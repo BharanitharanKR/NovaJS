@@ -4,26 +4,26 @@
 
 **Start here:** If you’re migrating an app, read the migration guide first: [MIGRATION.md](MIGRATION.md)
 
-> **Status note:** Everything here is **shipped** in the 2.0 prerelease line. This document collects the server-rendering entry points and the HTTP exchange surface of `@novajs/web` — pieces that previously lived in SolidStart or in scattered subpath lore. The per-primitive hydration policy (`ssrSource` / `deferStream`) is documented with async data in [RFC 05](05-async-data.md); `clientOnly` with control flow in [RFC 03](03-control-flow.md); server functions and server components in [RFC 10](10-server-functions.md) / [RFC 11](11-server-components.md).
+> **Status note:** Everything here is **shipped** in the 2.0 prerelease line. This document collects the server-rendering entry points and the HTTP exchange surface of `@nova_js/web` — pieces that previously lived in SolidStart or in scattered subpath lore. The per-primitive hydration policy (`ssrSource` / `deferStream`) is documented with async data in [RFC 05](05-async-data.md); `clientOnly` with control flow in [RFC 03](03-control-flow.md); server functions and server components in [RFC 10](10-server-functions.md) / [RFC 11](11-server-components.md).
 
 ## Summary
 
-`@novajs/web` owns both halves of server rendering: the render entry points (`renderToString` and `renderToStream` on the server; `render`, `hydrate` on the client) and the HTTP exchange they run inside (the request event, the response head, the render tree’s authority over it via `httpStatus`/`httpHeader`, and the cookie codec `parseCookieHeader`/`serializeCookie` over native `Headers`). Any Vite app — with or without a metaframework — can server-render, stream, and shape its HTTP responses from core alone.
+`@nova_js/web` owns both halves of server rendering: the render entry points (`renderToString` and `renderToStream` on the server; `render`, `hydrate` on the client) and the HTTP exchange they run inside (the request event, the response head, the render tree’s authority over it via `httpStatus`/`httpHeader`, and the cookie codec `parseCookieHeader`/`serializeCookie` over native `Headers`). Any Vite app — with or without a metaframework — can server-render, stream, and shape its HTTP responses from core alone.
 
 ## Motivation
 
-Peer ecosystems park Request/Response handling in a metaframework (React→Next/Remix, Vue→Nuxt, Svelte→SvelteKit). Nova 2.0 collapses that layer: the exchange vocabulary lives in core, per the decision record in [RFC 10 — What belongs in `@novajs/web`](10-server-functions.md#what-belongs-in-novajsweb-decision-record). The boundary rule is **own the exchange, not the application semantics above it** — status, headers, redirects, and streaming commitment are core’s; caching policy, routing, sessions, and data layers belong to the layer above.
+Peer ecosystems park Request/Response handling in a metaframework (React→Next/Remix, Vue→Nuxt, Svelte→SvelteKit). Nova 2.0 collapses that layer: the exchange vocabulary lives in core, per the decision record in [RFC 10 — What belongs in `@nova_js/web`](10-server-functions.md#what-belongs-in-novajsweb-decision-record). The boundary rule is **own the exchange, not the application semantics above it** — status, headers, redirects, and streaming commitment are core’s; caching policy, routing, sessions, and data layers belong to the layer above.
 
 ## Detailed design
 
 ### Render entry points
 
-Client (`@novajs/web` in the browser):
+Client (`@nova_js/web` in the browser):
 
 - `render(() => <App />, element)` — mount fresh; returns a dispose function.
 - `hydrate(() => <App />, element)` — claim server-rendered DOM. Hydration happens once, at t = 0 (see RFC 11’s hard rule); the document must have been rendered with the hydration script in place (below).
 
-Server (`@novajs/web` under the `node`/`deno`/`worker` conditions):
+Server (`@nova_js/web` under the `node`/`deno`/`worker` conditions):
 
 - `renderToString(() => <App />)` — synchronous; async boundaries render their fallbacks.
 - `renderToStream(() => <App />, options?)` — the streaming renderer: the shell flushes first, and each async boundary streams its resolved fragment plus the activation script that swaps it in. A primitive marked `deferStream: true` (RFC 05) holds the shell flush until its first value resolves instead of letting the enclosing `<Loading>` fallback into the HTML. The returned stream is also a thenable: `await renderToStream(...)` resolves once the tree settles with the fully-resolved HTML string — the settled-string form of the render (what `renderToStringAsync` was before its removal). Render errors go to `onError` and the promise still resolves with whatever HTML the render produced; the one rejection is the `signal` option aborting, which rejects the awaited form with `signal.reason` ([#4646](https://github.com/solidjs/solid/issues/4646)).
@@ -40,7 +40,7 @@ It exists for test tooling and markers: an end-to-end test that must wait until 
 
 ```tsx
 import { onHydrationEnd } from "nova-js";
-import { hydrate } from "@novajs/web";
+import { hydrate } from "@nova_js/web";
 
 hydrate(() => <App />, document);
 // after hydrate(): see below
@@ -69,7 +69,7 @@ What the callback does and does not tell you:
 - `readable` — a getter that builds a web `ReadableStream` internally and hands it back. The stream yields `Uint8Array` bytes, `Response`-body ready:
 
 ```tsx
-import { renderToStream } from "@novajs/web";
+import { renderToStream } from "@nova_js/web";
 
 export function handler(request: Request): Response {
   const stream = renderToStream(() => <App />);
@@ -98,10 +98,10 @@ export interface RequestEvent {
 }
 ```
 
-`RequestEventLocals` is the typing seam for `locals`: a plain exported interface applications **module-augment** — no ambient `App.*` namespace (Start's `App.RequestEventLocals` pattern is retired with it). The blessed augmentation target is `@novajs/web`, and the merge flows to `getRequestEvent()!.locals` everywhere the event surfaces (the main entry, `createRequestEvent`, the server-functions event):
+`RequestEventLocals` is the typing seam for `locals`: a plain exported interface applications **module-augment** — no ambient `App.*` namespace (Start's `App.RequestEventLocals` pattern is retired with it). The blessed augmentation target is `@nova_js/web`, and the merge flows to `getRequestEvent()!.locals` everywhere the event surfaces (the main entry, `createRequestEvent`, the server-functions event):
 
 ```ts
-declare module "@novajs/web" {
+declare module "@nova_js/web" {
   interface RequestEventLocals {
     user: User;
   }
@@ -114,17 +114,17 @@ The index signature keeps un-augmented usage permissive — `event.locals.whatev
 
 Two TypeScript sharp edges around the augmentation, both of which manifest as "the augmentation doesn't apply":
 
-- **The augmenting file must be a module.** A `.ts` file with any top-level import/export qualifies; a standalone `.d.ts` needs an explicit `export {}`. In a global _script_ file, `declare module "@novajs/web"` is an ambient module **declaration**, not an augmentation — TypeScript replaces the package's types with the block wholesale, so ordinary imports start failing with `has no exported member` and every augmentation of the module anywhere in the project stops applying.
+- **The augmenting file must be a module.** A `.ts` file with any top-level import/export qualifies; a standalone `.d.ts` needs an explicit `export {}`. In a global _script_ file, `declare module "@nova_js/web"` is an ambient module **declaration**, not an augmentation — TypeScript replaces the package's types with the block wholesale, so ordinary imports start failing with `has no exported member` and every augmentation of the module anywhere in the project stops applying.
 - **Don't give the declaration file a sibling `.ts` file's basename.** A `foo.d.ts` next to a `foo.ts` is treated as that file's compiled _output_ and silently dropped from the program — no error, the augmentation just never applies.
 
 (The published types carry `RequestEventLocals` to the entry through a real — non-type-only — re-export, so the merge does not depend on TypeScript's `export type` alias handling across compiler versions; acceptance type tests cover augmentation from a `.ts` module that imports nothing from the package and from a module-form `.d.ts`.)
 
-- `getRequestEvent()` (from `@novajs/web`) reads the current event anywhere under a request scope — component bodies during SSR, server function bodies, loaders. Returns `undefined` outside one.
-- `provideRequestEvent(event, cb)` (from `@novajs/web/storage`) establishes the scope, backed by an `AsyncLocalStorage` instance parked on the global under a registered symbol — separately bundled copies of the runtime find the same one. Integrations call it around the render; it throws on the client, where there is no request to scope.
+- `getRequestEvent()` (from `@nova_js/web`) reads the current event anywhere under a request scope — component bodies during SSR, server function bodies, loaders. Returns `undefined` outside one.
+- `provideRequestEvent(event, cb)` (from `@nova_js/web/storage`) establishes the scope, backed by an `AsyncLocalStorage` instance parked on the global under a registered symbol — separately bundled copies of the runtime find the same one. Integrations call it around the render; it throws on the client, where there is no request to scope.
 
 ```tsx
-import { provideRequestEvent } from "@novajs/web/storage";
-import { renderToStream } from "@novajs/web";
+import { provideRequestEvent } from "@nova_js/web/storage";
+import { renderToStream } from "@nova_js/web";
 
 async function handleRequest(request: Request) {
   return provideRequestEvent({ request, locals: {} }, () => renderToStream(() => <App />));
@@ -149,7 +149,7 @@ export interface ResponseStub {
 ### The response head from the render tree: `httpStatus` / `httpHeader`
 
 ```tsx
-import { httpStatus, httpHeader } from "@novajs/web";
+import { httpStatus, httpHeader } from "@nova_js/web";
 
 function NotFound() {
   httpStatus(404);
@@ -183,7 +183,7 @@ The dev/prod line is the build variant: the `development` export condition's ser
 Everything above is what the runtime does on its own. What it _handles_ — a fallback rendered, a fragment rejected and re-rendered by the client, a server-function throw sanitized — was, until this hook, invisible outside the app: the observe tier records it, a prod build has no `OBSERVE`, and `renderToStream`'s `onError` heard only the failure that fails the request. The server error hook is the one seam for both **reporting** and **mapping**, and `onError` is that hook — on `renderToStream`/`renderToString`, on `handleServerFunctionRequest`, and ambiently:
 
 ```ts
-import { configureServerErrors } from "@novajs/web";
+import { configureServerErrors } from "@nova_js/web";
 
 configureServerErrors({
   onError(error, { kind, handling, boundary, boundaryPath, functionId, direct, ownerPath, event }) {
@@ -211,7 +211,7 @@ handleServerFunctionRequest(request, { onError });
 A distributed trace follows one user action across every service it touches; each hop needs the trace's id and the id of the span that called it, carried across HTTP by the W3C Trace Context header `traceparent` (`00-<traceId>-<parentId>-<flags>`, with `tracestate` and `baggage` beside it). The runtime reads that half of the exchange once per request and exposes it:
 
 ```ts
-import { getTraceContext } from "@novajs/web";
+import { getTraceContext } from "@nova_js/web";
 
 // in a server function: forward the trace to the service it calls
 const trace = getTraceContext();
@@ -245,7 +245,7 @@ The same header carries the request's **timed work** for the Performance panel (
 ### Cookies: the codec + native `Headers`
 
 ```ts
-import { parseCookieHeader, serializeCookie, getRequestEvent } from "@novajs/web";
+import { parseCookieHeader, serializeCookie, getRequestEvent } from "@nova_js/web";
 
 // inside a server function, loader, or handler:
 const event = getRequestEvent()!; // `response` is the integration-augmented stub (see above)
@@ -286,7 +286,7 @@ Sessions are deliberately **app-layer**, and this is the final ruling, held unde
 The recommended composition is [`@remix-run/cookie`](https://www.npmjs.com/package/@remix-run/cookie) from the remix-the-web utility line (MIT; WebCrypto only, so node/deno/bun/workerd all work; one small dependency): signed, tamper-evident cookie values with built-in secret rotation. It carries its own RFC 6265 parse/serialize, so the whole session helper is the package plus the request event:
 
 ```ts
-import { getRequestEvent } from "@novajs/web";
+import { getRequestEvent } from "@nova_js/web";
 import { createCookie } from "@remix-run/cookie";
 
 export interface SessionData {
@@ -344,8 +344,8 @@ The storage-backed variant is the same shape with the payload swapped for a poin
 The stub only means something if a handler actually runs the lifecycle: build the stub-backed event, run inside its scope, and derive the outgoing `Response` head at the moment it freezes on the wire. That choreography is core protocol, not integration policy — every handler that reimplements it drifts on the same edges (when exactly `committed` flips, what a redirect set before vs. after the shell flush should do, which stub headers may fold onto a non-page response) — so core ships it. A handler's response leaves through one of exactly **two exits**: page results through `createSSRResponse`, any other `Response` — a middleware early return, an API result — through `commitEventResponse`.
 
 ```tsx
-import { renderToStream, createRequestEvent, createSSRResponse } from "@novajs/web";
-import { provideRequestEvent } from "@novajs/web/storage";
+import { renderToStream, createRequestEvent, createSSRResponse } from "@nova_js/web";
+import { provideRequestEvent } from "@nova_js/web/storage";
 
 export function handleRequest(request: Request): Promise<Response> {
   const event = createRequestEvent(request);
@@ -373,7 +373,7 @@ export function handleRequest(request: Request): Promise<Response> {
 Handlers compose request middleware with the same web-standard shape everything else uses — `(request, next) => Response | Promise<Response>`:
 
 ```ts
-import { composeMiddleware, getRequestEvent } from "@novajs/web";
+import { composeMiddleware, getRequestEvent } from "@nova_js/web";
 
 const run = composeMiddleware([
   async (request, next) => {
@@ -396,16 +396,16 @@ What core deliberately does not ship: routing of middleware (per-path matching),
 
 | Old (1.x / SolidStart)                                                                   | New                                                                                                                                                                                                                                                   |
 | ---------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `import { renderToStream } from "nova-js/web"`                                          | `import { renderToStream } from "@novajs/web"`                                                                                                                                                                                                       |
-| `import { getRequestEvent } from "nova-js/web"`                                         | `import { getRequestEvent } from "@novajs/web"`                                                                                                                                                                                                      |
-| Start’s `<HttpStatusCode code={404} />` / `<HttpHeader />` components (`@solidjs/start`) | `httpStatus(404)` / `httpHeader(...)` primitives from `@novajs/web` — core ships functions only                                                                                                                                                      |
+| `import { renderToStream } from "nova-js/web"`                                          | `import { renderToStream } from "@nova_js/web"`                                                                                                                                                                                                       |
+| `import { getRequestEvent } from "nova-js/web"`                                         | `import { getRequestEvent } from "@nova_js/web"`                                                                                                                                                                                                      |
+| Start’s `<HttpStatusCode code={404} />` / `<HttpHeader />` components (`@solidjs/start`) | `httpStatus(404)` / `httpHeader(...)` primitives from `@nova_js/web` — core ships functions only                                                                                                                                                      |
 | Hand-rolled `TransformStream` around `pipeTo` for `Response` bodies                      | `renderToStream(...).readable`                                                                                                                                                                                                                        |
 | Start’s `createMiddleware` (h3 `Middleware` shapes)                                      | `composeMiddleware` over web-standard `(request, next) => Response` functions                                                                                                                                                                         |
 | Hand-rolled head merging / redirect handling in server handlers                          | `createRequestEvent` + `createSSRResponse` (commit at shell flush, redirect protocol, post-flush script fallback)                                                                                                                                     |
-| Start’s `getCookie`/`setCookie` (vinxi/h3 re-exports)                                    | `parseCookieHeader`/`serializeCookie` from `@novajs/web` over `event.request.headers` / `event.response.headers` — the codec + native `Headers`; jars and sessions are app-layer by ruling (see the sessions recipe)                                 |
+| Start’s `getCookie`/`setCookie` (vinxi/h3 re-exports)                                    | `parseCookieHeader`/`serializeCookie` from `@nova_js/web` over `event.request.headers` / `event.response.headers` — the codec + native `Headers`; jars and sessions are app-layer by ruling (see the sessions recipe)                                 |
 | Start’s `useSession` (vinxi/h3 sealed cookies)                                           | app-layer composition — `@remix-run/cookie` (signed, rotating) + the request event, per the sessions recipe; sealed 1.x cookies cannot be verified by a signed helper, so sessions reset (re-login) at the migration boundary                         |
-| Start’s ambient `App.RequestEventLocals` namespace (`@solidjs/start/env`)                | module-augmented `RequestEventLocals` from `@novajs/web`: `declare module "@novajs/web" { interface RequestEventLocals { user: User } }` — a plain exported interface, no global `App.*` namespace; flows to `getRequestEvent()!.locals` everywhere |
-| Hand-folding stub cookies/headers onto middleware or API responses                       | `commitEventResponse(response, event?)` from `@novajs/web` at the handler edge — committed stubs pass through untouched                                                                                                                              |
+| Start’s ambient `App.RequestEventLocals` namespace (`@solidjs/start/env`)                | module-augmented `RequestEventLocals` from `@nova_js/web`: `declare module "@nova_js/web" { interface RequestEventLocals { user: User } }` — a plain exported interface, no global `App.*` namespace; flows to `getRequestEvent()!.locals` everywhere |
+| Hand-folding stub cookies/headers onto middleware or API responses                       | `commitEventResponse(response, event?)` from `@nova_js/web` at the handler edge — committed stubs pass through untouched                                                                                                                              |
 
 ## Removals
 
@@ -416,5 +416,5 @@ What core deliberately does not ship: routing of middleware (per-path matching),
 - **Leaving the exchange to metaframeworks** — rejected; see the decision record in [RFC 10](10-server-functions.md#what-belongs-in-novajsweb-decision-record).
 - **`set`-verb naming (`setHttpStatus`)** — rejected: the primitives declare for a scope’s lifetime and retract on disposal; `set*` is reserved for event-time mutation that owns no scope.
 - **Ambient cookie conveniences (`getCookie`/`setCookie`/`deleteCookie`)** — the final ruling, after the position moved twice. Originally declined as sugar over `httpHeader`; then briefly **added** during the C6 round (ambient helpers riding `getRequestEvent()`, committed-aware writes) on the correctness argument; then **cut before release** with the line redrawn where it stays: cookies are not core API — core owns the exchange and the codec, nothing ambient. The parts of C6 with a correctness story core alone can tell survive it (the codec’s round-trip grammar, the committed-stub loudness, the multi-`Set-Cookie` merge guarantee); the ambient _reading and writing_ did not — it is convenience, and convenience over the exchange is middleware’s job. This matches the Remix/React Router precedent: the codec lives in core, ambience ships as router middleware.
-- **A first-party session primitive (`@novajs/web/session`)** — designed, built to working code, and retired before shipping. The build: a `createSessionCookie(options)` factory over an HMAC-SHA256 WebCrypto codec with a version-prefixed wire format (`v1.<base64url JSON payload>.<base64url MAC>`, MAC covering the version tag), server-side expiry in the payload, and Remix-style `secrets`-array rotation — unit-tested for round-trip, tamper, expiry, and rotation. Retired on the standards-vs-opinion line: `parseCookieHeader`/`serializeCookie` transcribe RFC 6265 (a standard core may own), but a signed-session wire format is an _invented_ protocol serving one architecture choice — exactly the opinion tier the RFC 10 decision record says to decline. The survey that settled it: h3 v2 chose to vendor-and-harden the iron algorithm rather than depend on `iron-webcrypto` (whose defaults leave password entropy as the entire security boundary); Remix ships sessions as standalone packages rather than in router core; and `@remix-run/cookie` already provides signed-with-rotation on pure WebCrypto — there is no gap a core primitive would fill that an app-layer dependency does not. The sessions recipe above is that composition.
+- **A first-party session primitive (`@nova_js/web/session`)** — designed, built to working code, and retired before shipping. The build: a `createSessionCookie(options)` factory over an HMAC-SHA256 WebCrypto codec with a version-prefixed wire format (`v1.<base64url JSON payload>.<base64url MAC>`, MAC covering the version tag), server-side expiry in the payload, and Remix-style `secrets`-array rotation — unit-tested for round-trip, tamper, expiry, and rotation. Retired on the standards-vs-opinion line: `parseCookieHeader`/`serializeCookie` transcribe RFC 6265 (a standard core may own), but a signed-session wire format is an _invented_ protocol serving one architecture choice — exactly the opinion tier the RFC 10 decision record says to decline. The survey that settled it: h3 v2 chose to vendor-and-harden the iron algorithm rather than depend on `iron-webcrypto` (whose defaults leave password entropy as the entire security boundary); Remix ships sessions as standalone packages rather than in router core; and `@remix-run/cookie` already provides signed-with-rotation on pure WebCrypto — there is no gap a core primitive would fill that an app-layer dependency does not. The sessions recipe above is that composition.
 - **Throw-through-boundaries for response control flow** — rejected: letting redirects/`notFound` be thrown during render and caught by `<Loading>`/`<Errored>` boundaries as the way to answer them. After the shell flush the status is frozen and a boundary may already have streamed fallback HTML, so a boundary-caught response throw has no coherent post-commit meaning — there is nothing left it could truthfully do to the exchange. The stub + data-layer model answers every case explicitly instead: pre-flush `Location` becomes a real redirect, post-flush `Location` becomes the client-side script fallback, and server functions carry thrown `Response`s to the client transport whole. A thrown `Response` is control flow for the _integration_, never an error for a boundary to swallow.

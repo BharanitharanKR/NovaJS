@@ -37,7 +37,7 @@ function loadTsrxCore(): TsrxCore {
   if (core) return core;
   if (typeof require !== "function") {
     throw new Error(
-      "@novajs/babel-plugin: TSRX support requires a CommonJS environment with `require` available."
+      "@nova_js/babel-plugin: TSRX support requires a CommonJS environment with `require` available."
     );
   }
   try {
@@ -46,12 +46,12 @@ function loadTsrxCore(): TsrxCore {
     const err = error as { code?: string; message?: string };
     if (err.code === "MODULE_NOT_FOUND") {
       throw new Error(
-        "@novajs/babel-plugin: compiling .tsrx sources requires the optional peer dependency `@tsrx/core`. Install it with your package manager (e.g. `pnpm add -D @tsrx/core`)."
+        "@nova_js/babel-plugin: compiling .tsrx sources requires the optional peer dependency `@tsrx/core`. Install it with your package manager (e.g. `pnpm add -D @tsrx/core`)."
       );
     }
     if (err.code === "ERR_REQUIRE_ESM" || err.code === "ERR_REQUIRE_ASYNC_MODULE") {
       throw new Error(
-        "@novajs/babel-plugin: loading `@tsrx/core` synchronously requires Node.js >= 22.12 (require(esm) support)."
+        "@nova_js/babel-plugin: loading `@tsrx/core` synchronously requires Node.js >= 22.12 (require(esm) support)."
       );
     }
     throw error;

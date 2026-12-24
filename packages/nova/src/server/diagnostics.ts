@@ -9,7 +9,7 @@
 // server, a nested Reveal) — emitted AND reported. Prod folds both out: the
 // literals are replaced per build, and the prod server artifact neither
 // imports `OBSERVE` nor pays for a message string.
-import { DEV, OBSERVE, type DiagnosticEvent, type DiagnosticSubject } from "@novajs/signals";
+import { DEV, OBSERVE, type DiagnosticEvent, type DiagnosticSubject } from "@nova_js/signals";
 import { getOwner } from "./signals.js";
 
 export const IS_DEV = "_NOVA_DEV_" as string | boolean;

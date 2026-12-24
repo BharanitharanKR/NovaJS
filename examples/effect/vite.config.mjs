@@ -1,5 +1,5 @@
 import { defineConfig } from "vite";
-import nova from "@novajs/vite-plugin";
+import nova from "@nova_js/vite-plugin";
 
 export default defineConfig({
   plugins: [nova()],

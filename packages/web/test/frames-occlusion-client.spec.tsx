@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  */
 // Case 3, client half: a document arrives with an OCCLUDED region — content
@@ -18,7 +18,7 @@ import { createServerReference } from "../server-functions/src/client.js";
 
 const settle = () => new Promise(r => setTimeout(r));
 
-// Occluded regions are the REGIONS TIER's (`@novajs/web/frames/regions`,
+// Occluded regions are the REGIONS TIER's (`@nova_js/web/frames/regions`,
 // loaded through `prepareTier("regions")` at the first record naming one;
 // the document pages here announce nothing). Warmed, so these cells pin the
 // occlusion records with the tier resident; the load itself — the hold,

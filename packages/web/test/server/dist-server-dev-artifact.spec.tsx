@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  *
  * Direct coverage of the built DEV server artifact (dist/server.dev.js) — the
  * twin of dist-server-artifact.spec.tsx. Until this artifact existed, SSR had
@@ -14,7 +14,7 @@
  * Requires a prior `pnpm build`.
  */
 import { describe, expect, test, vi } from "vitest";
-// Relative import on purpose: bypasses the `@novajs/web` → source alias in
+// Relative import on purpose: bypasses the `@nova_js/web` → source alias in
 // vite.config.server.mjs so the built artifact itself is under test.
 // @ts-ignore — the dist file has no adjacent type declarations.
 import { commitEventResponse, createRequestEvent, isDev } from "../../dist/server.dev.js";

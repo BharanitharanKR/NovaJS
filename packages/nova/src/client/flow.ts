@@ -6,9 +6,9 @@ import {
   repeat,
   createRevealOrder,
   verdict
-} from "@novajs/signals";
+} from "@nova_js/signals";
 import { createErrorBoundary, createLoadingBoundary } from "./hydration.js";
-import type { Accessor, RevealOrder } from "@novajs/signals";
+import type { Accessor, RevealOrder } from "@nova_js/signals";
 export type { RevealOrder };
 import type { Element as NovaElement } from "../types.js";
 

@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  *
  * `broadcast(fn)`: a live server component whose answer is the same for
  * every viewer. At the live address, callers with the same arguments share

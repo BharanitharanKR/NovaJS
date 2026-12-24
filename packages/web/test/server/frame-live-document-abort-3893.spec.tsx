@@ -1,12 +1,12 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  */
 // #3893: an aborted document cancels its serialized `sc:live` channel; the
 // render's own end (`live.end()`, from the flush once the live source's hold
 // releases) must not close it again. A second close throws from a microtask,
 // which under plain Node is a process-level crash.
 import { afterEach, describe, expect, test } from "vitest";
-import { renderToStream } from "@novajs/web";
+import { renderToStream } from "@nova_js/web";
 import { createMemo } from "nova-js";
 import { frameTransformDirectResult } from "../../frames/src/frame-sink.js";
 

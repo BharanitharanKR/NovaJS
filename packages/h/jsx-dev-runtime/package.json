@@ -1,5 +1,5 @@
 {
-  "name": "@novajs/h/jsx-dev-runtime",
+  "name": "@nova_js/h/jsx-dev-runtime",
   "main": "../jsx-runtime/dist/jsx.js",
   "module": "../jsx-runtime/dist/jsx.js",
   "types": "../jsx-runtime/types/index.d.ts",

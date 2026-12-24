@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  *
  * Fixture for solidjs/solid#3666: an async `dynamic()` source inside a
  * `<Loading>` boundary. Two variants:
@@ -18,7 +18,7 @@
  * .spec.tsx (dom generate, replays them).
  */
 import { createSignal, Loading } from "nova-js";
-import { dynamic } from "@novajs/web";
+import { dynamic } from "@nova_js/web";
 
 const sleep = (ms: number) => new Promise<void>(r => setTimeout(r, ms));
 

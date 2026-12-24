@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  */
 // The HN slice, client half: the collapse UX. Two acceptance behaviors:
@@ -25,7 +25,7 @@ const settle = () => new Promise(r => setTimeout(r));
 
 // The hand-framed responses below announce no tier; the story comments are
 // `{$frame}` regions, so the frames client's REGIONS TIER
-// (`@novajs/web/frames/regions`, loaded through `prepareTier("regions")` at
+// (`@nova_js/web/frames/regions`, loaded through `prepareTier("regions")` at
 // the first record naming one) is warmed here — these cells pin the slice's
 // UX with the tier resident, as the production host has it after that
 // first load; the load itself is pinned in

@@ -1,4 +1,4 @@
-import { createServerReference as createServerReference_1 } from "@novajs/web/server-functions";
+import { createServerReference as createServerReference_1 } from "@nova_js/web/server-functions";
 export const handlers = {
 	save: createServerReference_1("handlers.save.saveRecord-32e00052"),
 	drop: createServerReference_1("handlers.drop-32e00052")

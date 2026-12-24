@@ -12,7 +12,7 @@ index 1d0dc6d..591db21 100644
 -  sharedConfig,
    untrack,
  } from 'nova-js'
- import { isServer } from '@novajs/web'
+ import { isServer } from '@nova_js/web'
 @@ -30,8 +30,8 @@ export default function clientOnly<T extends Component<any>>(
      let Comp: T | undefined
      let m: boolean
@@ -30,11 +30,11 @@ index 8e1797a..676fb52 100644
 +++ b/packages/solid-query/src/QueryClientProvider.tsx
 @@ -1,5 +1,5 @@
 -import { createContext, onCleanup, sharedConfig, useContext } from 'nova-js'
--import { REVALIDATE_HEADER } from '@novajs/web'
+-import { REVALIDATE_HEADER } from '@nova_js/web'
 +import { createContext, isHydratable, onCleanup, useContext } from 'nova-js'
-+import { REVALIDATE_HEADER, getHydrationWriter } from '@novajs/web'
++import { REVALIDATE_HEADER, getHydrationWriter } from '@nova_js/web'
  import { hydrate } from '@tanstack/query-core'
- import { subscribeFlightData } from '@novajs/web/server-functions'
+ import { subscribeFlightData } from '@nova_js/web/server-functions'
  import type { DehydratedState, Query } from '@tanstack/query-core'
 @@ -148,16 +148,8 @@ export type QueryClientProviderProps = {
   * serialize, so seroval's cross-reference dedupe emits it once.
@@ -110,7 +110,7 @@ index f469a27..7486950 100644
 -  sharedConfig,
    untrack,
  } from 'nova-js'
-+import { takeHydrationValue } from '@novajs/web'
++import { takeHydrationValue } from '@nova_js/web'
  import { HYDRATION_KEY_PREFIX, useQueryClient } from './QueryClientProvider'
  import { useIsRestoring } from './isRestoring'
  import type { UseBaseQueryOptions, UseBaseQueryResult } from './types'

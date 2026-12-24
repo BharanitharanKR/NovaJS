@@ -9,7 +9,7 @@ import {
   spread,
   SVGElements,
   untrack
-} from "@novajs/web";
+} from "@nova_js/web";
 
 type ExpandableNode = Node & { [key: string]: any };
 type Props = { [key: string]: any };

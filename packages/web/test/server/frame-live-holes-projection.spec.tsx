@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  *
  * Projections pump in frame scope (Stage 8 B5). A `createStore` /
  * `createProjection` over an async iterable read inside a server-owned frame
@@ -12,7 +12,7 @@
  */
 import { describe, expect, it } from "vitest";
 import { createMemo, createProjection, createStore } from "nova-js";
-import { Loading, renderToStream } from "@novajs/web";
+import { Loading, renderToStream } from "@nova_js/web";
 import {
   frameTransformDirectResult,
   renderServerComponent,

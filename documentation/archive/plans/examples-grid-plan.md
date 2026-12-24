@@ -101,7 +101,7 @@ confirms with its build: passing with the `server-only` markers in place
 _Confirmed by `hackernews`' build (2026-09-29): both hold, the references
 are named from their bindings (`getStory-<hash>`, the same in both twins),
 and a module with the marker needs
-`/// <reference types="@novajs/vite-plugin/boundary-modules" />` in
+`/// <reference types="@nova_js/vite-plugin/boundary-modules" />` in
 `vite-env.d.ts`, since TypeScript 6 rejects an undeclared side-effect
 import (TS2882)._
 
@@ -416,7 +416,7 @@ Off-grid on purpose. `rendering` is the one kitchen sink.
 ## Verification items (gate the reshapes)
 
 _2026-10-01, from the `todos-server` build: V1–V4 hold on
-`@novajs/router` 2.0.0-next.34. V3 needed a router fix — a server-rendered
+`@nova_js/router` 2.0.0-next.34. V3 needed a router fix — a server-rendered
 `.with()` url missed the client's action registry, so the hooks never ran
 (solid-router#646, which also makes a chained `.with()` carry every bound
 argument). The build also surfaced a hang: rendering the document with a
@@ -424,7 +424,7 @@ flash cookie present never finished the stream render, because a server
 `Errored` retry re-created the router and every router restarted the flash
 decode (solid-router#647 decodes once per request). Framework follow-ups —
 `Errored` re-creating ancestors on retry, and no guard for a retry that
-never converges — are open. Examples moved to `@novajs/vite-plugin` 3.0.0-next.47,
+never converges — are open. Examples moved to `@nova_js/vite-plugin` 3.0.0-next.47,
 the first to inject the flash-cookie secret, so the no-JS path is live._
 
 - **V1 — Flight collector carries a result plus regions.** `notes` exercises

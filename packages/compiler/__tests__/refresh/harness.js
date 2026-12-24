@@ -21,7 +21,7 @@ const { transformRefresh } = require(compilerDir);
 const babelPkgDir = path.resolve(compilerDir, "../babel-plugin");
 const babel = createRequire(path.join(babelPkgDir, "package.json"))("@babel/core");
 
-// How @novajs/vite-plugin invokes the plugin; fixtures override via
+// How @nova_js/vite-plugin invokes the plugin; fixtures override via
 // options.json (bundler / fixRender / granular — the surface the Babel
 // plugin exposes).
 const DEFAULT_OPTIONS = { bundler: "vite", fixRender: true, jsx: false };

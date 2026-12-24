@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  *
  * C3 — hydration-done counts every hold.
@@ -15,7 +15,7 @@
  * which registers with the counter.
  */
 import { afterEach, describe, expect, test, vi } from "vitest";
-import { hydrate } from "@novajs/web";
+import { hydrate } from "@nova_js/web";
 import {
   bootPage,
   fillHtml,
@@ -94,7 +94,7 @@ describe("C3 — hydration-done counts every hold", () => {
   // Arm (b): a container-trace arg present at adoption. The record and its
   // trace snapshot are in the page when the boundary adopts; the fill reads
   // `props.data.n` through the revived projection. Since the traces tier
-  // (plan step C3) the materializer loads LAZILY (`@novajs/web/frames/
+  // (plan step C3) the materializer loads LAZILY (`@nova_js/web/frames/
   // trace`, through `prepareTier("trace")`), so the adopt pass finds it
   // absent and HOLDS the occurrence — S1's `prepareArgs` hold, re-based onto
   // A2's registered held set: the hold is a pending boundary (3.1), so done

@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  *
  * The server error hook (sentry-integration-plan C6, #3468 part 3): the
  * prod-tier seam through which a server `init()` hears every failure the
@@ -52,17 +52,17 @@ import {
   reportRequestFailure,
   respond,
   type ServerErrorContext
-} from "@novajs/web";
+} from "@nova_js/web";
 import { NotReadyError, createMemo } from "nova-js";
 import {
   createServerReference,
   handleServerFunctionRequest,
   registerServerFunction,
   registerServerReference
-} from "@novajs/web/server-functions/server";
-import { createServerReference as clientReference } from "@novajs/web/server-functions/client";
+} from "@nova_js/web/server-functions/server";
+import { createServerReference as clientReference } from "@nova_js/web/server-functions/client";
 import { renderToFrameStream } from "../../frames/src/frame-sink.js";
-import type { JSX } from "@novajs/web";
+import type { JSX } from "@nova_js/web";
 
 const RequestContext = Symbol.for("nova.RequestContext");
 const delay = (ms: number) => new Promise(r => setTimeout(r, ms));

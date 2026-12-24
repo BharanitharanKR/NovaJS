@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  *
  * #2917 follow-up: per-root registry/gather isolation.
@@ -24,7 +24,7 @@
  */
 import { describe, expect, test, vi, beforeEach, afterEach } from "vitest";
 import { createMemo, createSignal, flush, Loading } from "nova-js";
-import { hydrate } from "@novajs/web";
+import { hydrate } from "@nova_js/web";
 import { A_SHELL, A_REST, B_SHELL, B_REST } from "./multi-root-registry.chunks.js";
 
 const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));

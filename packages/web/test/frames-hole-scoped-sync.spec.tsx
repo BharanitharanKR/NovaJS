@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  */
 // A write that morphs only live holes (a sweep's `ops` unit: the bulk of a
@@ -9,7 +9,7 @@
 // drops it, and the occurrences outside the hole untouched.
 import { afterEach, beforeAll, beforeEach, describe, expect, test, vi } from "vitest";
 import { flush, Loading, onCleanup } from "nova-js";
-import { dynamic, render } from "@novajs/web";
+import { dynamic, render } from "@nova_js/web";
 import { installServerComponents, createFrameHost } from "../frames/src/client.js";
 import { prepareTier } from "../frames/src/frame-client.js";
 import { createJSONDataTable } from "../serialization/src/serializer.js";

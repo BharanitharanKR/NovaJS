@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  *
  * Embedded renders (`onHead`: the host owns the document) deliver the
  * resolved `useHead` title as a literal `<title>` tag, so the served HTML
@@ -8,7 +8,7 @@
  * title through `useHead` too.
  */
 import { describe, expect, test } from "vitest";
-import { renderToStream, renderToString, useHead } from "@novajs/web";
+import { renderToStream, renderToString, useHead } from "@nova_js/web";
 
 function Page() {
   useHead({ tag: "title", props: { children: "Fallback" } });

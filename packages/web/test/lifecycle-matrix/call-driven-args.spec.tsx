@@ -1,12 +1,12 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  */
 // Lifecycle matrix — mount kind: FRESH CALL-DRIVEN MOUNT, crossed with the
 // ARG TIER dimension: scalars ride the chunk, `{$ref}` args resolve against
 // the response's streamed data table (async values settle through patch
 // records), `{$frame}` args are nested server regions — the frames client's
-// REGIONS TIER (`@novajs/web/frames/regions`, frames savings pass §3 row
+// REGIONS TIER (`@nova_js/web/frames/regions`, frames savings pass §3 row
 // C4), fetched through `prepareTier("regions")` behind the server's
 // announcement or the first record naming a region. The region cell runs
 // with it RESIDENT (warmed below, as the production host has it after that

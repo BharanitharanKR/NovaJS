@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  *
  * C16 — one component identity per function.
@@ -27,7 +27,7 @@
  */
 import { afterEach, describe, expect, test, vi } from "vitest";
 import { createMemo, createRoot, createSignal, Loading, type Component } from "nova-js";
-import { dynamic, dynamicComponent, hydrate } from "@novajs/web";
+import { dynamic, dynamicComponent, hydrate } from "@nova_js/web";
 import { installServerComponents } from "../../frames/src/client.js";
 import {
   COMPONENT_BINDING,

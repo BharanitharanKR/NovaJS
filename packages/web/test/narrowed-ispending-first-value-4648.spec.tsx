@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  */
 /**
@@ -10,7 +10,7 @@
  * plain read does (D-23 exc. 1, F-9): it sees the landed value — it read the
  * empty committed slot (`undefined`) and `j().id` threw.
  */
-import { render } from "@novajs/web";
+import { render } from "@nova_js/web";
 import { createMemo, flush, isPending, Loading, Match, Show, Switch } from "nova-js";
 import { expect, it } from "vitest";
 

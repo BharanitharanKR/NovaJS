@@ -13,7 +13,7 @@
 //!
 //! Rules:
 //! - Only calls whose callee resolves to an import from `nova-js` or
-//!   `@novajs/signals` are named — a named import (aliased or not) or a
+//!   `@nova_js/signals` are named — a named import (aliased or not) or a
 //!   namespace member (`Nova.createSignal`). A user's own `createCounter()`
 //!   wrapper is not a primitive; the signal inside it is, and gets its own
 //!   local name.
@@ -57,7 +57,7 @@ use crate::shared::ast::object_property;
 use crate::shared::ast_builder::AstBuilder;
 
 /// The modules whose primitives the pass names.
-const PRIMITIVE_SOURCES: &[&str] = &["nova-js", "@novajs/signals"];
+const PRIMITIVE_SOURCES: &[&str] = &["nova-js", "@nova_js/signals"];
 
 #[cfg_attr(feature = "node", napi(object))]
 #[derive(Default)]

@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  *
  * #4965: after hydration, a write made in `onSettled` lands. The page reads a
@@ -15,7 +15,7 @@ import { readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { flush } from "nova-js";
-import { hydrate } from "@novajs/web";
+import { hydrate } from "@nova_js/web";
 import { App } from "../harness/onsettled-inherited-posture-4965.jsx";
 import { bootstrapHydrationGlobal } from "../harness/hydration-bootstrap.js";
 

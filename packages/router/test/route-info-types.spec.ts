@@ -3,7 +3,7 @@ import { defineRoute, useRouteMatches } from "../src/index.js";
 /*
  * `RouteInfo` is declared in the package entry precisely so this augmentation
  * merges — the same declaration an app would write against
- * "@novajs/router". Note the merge applies to this whole test project.
+ * "@nova_js/router". Note the merge applies to this whole test project.
  */
 declare module "../src/index.js" {
   interface RouteInfo {

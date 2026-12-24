@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  */
 /**
  * #3815 — a retry pass re-creates a component under the same owner ids while
@@ -9,7 +9,7 @@
  * promise in microtasks forever and no timer ever fires again.
  */
 import { describe, expect, test } from "vitest";
-import { renderToStream } from "@novajs/web";
+import { renderToStream } from "@nova_js/web";
 import {
   createComponent as h,
   createContext,

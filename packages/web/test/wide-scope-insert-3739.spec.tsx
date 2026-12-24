@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  */
 // #3739: the insert's child-resolution pass tracks each row's resolved child
@@ -7,7 +7,7 @@
 // components in dev — so WIDE_SCOPE_DEPS does not judge it. HUGE_FAN_IN, the
 // always-on backstop, still does.
 import { afterEach, describe, expect, test, vi } from "vitest";
-import { render } from "@novajs/web";
+import { render } from "@nova_js/web";
 import { createComponent, createMemo, createStore, flush, For, OBSERVE, Show } from "nova-js";
 import type { DiagnosticEvent } from "nova-js";
 import { attribution } from "nova-js/attribution";

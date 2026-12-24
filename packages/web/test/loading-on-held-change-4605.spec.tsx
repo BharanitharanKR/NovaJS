@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  *
  * #4605 (F-5, D-15; D-34/#4336): a keyed list store asked by `filter()`,

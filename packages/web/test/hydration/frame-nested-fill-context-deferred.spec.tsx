@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  */
 // Context through nested slot fills — client half, deferred hydration. An
 // event inside the nested occurrence mounts the occurrences enclosing it,

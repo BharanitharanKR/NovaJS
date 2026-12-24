@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  */
 // Regression coverage for the beta.33 dev-streaming livelock (router-free
 // minimal repro of the fullstack template's param-route-under-layout hang).
@@ -32,8 +32,8 @@
 // a give-up branch so the PRE-fix behavior is a clean assertion failure
 // (sentinel content + runaway creation count) instead of a suite hang.
 import { describe, expect, test } from "vitest";
-import { renderToStream, Loading } from "@novajs/web";
-import type { JSX } from "@novajs/web";
+import { renderToStream, Loading } from "@nova_js/web";
+import type { JSX } from "@nova_js/web";
 import { lazy } from "nova-js";
 
 function renderComplete(code: () => any, options: any = {}): Promise<string> {

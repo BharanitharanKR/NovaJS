@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  */
 // #4937: a reactive spread that evaluates to a falsy value (`{...(c() && { k: 1 })}`)

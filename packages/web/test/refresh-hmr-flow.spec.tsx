@@ -1,10 +1,10 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  */
 
 // Faithful multi-module simulation of Vite's HMR client driving the
-// nova-js/refresh runtime plus @novajs/web `render`, modeled on
+// nova-js/refresh runtime plus @nova_js/web `render`, modeled on
 // vite/src/shared/hmr.ts semantics:
 //
 // - dataMap persists per module path across executions

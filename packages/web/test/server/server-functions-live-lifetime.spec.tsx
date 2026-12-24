@@ -22,13 +22,13 @@ import {
   setServerFunctionsDev,
   registerServerFunction,
   registerServerReference
-} from "@novajs/web/server-functions/server";
+} from "@nova_js/web/server-functions/server";
 import {
   createServerReference,
   invoke,
   live,
   positionDigest
-} from "@novajs/web/server-functions/client";
+} from "@nova_js/web/server-functions/client";
 
 const RequestContext = Symbol.for("nova.RequestContext");
 

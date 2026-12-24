@@ -1,5 +1,5 @@
 // This runtime's records on `OBSERVE.records` (see `Records` in
-// @novajs/signals): the TYPES of every record `@novajs/web` emits, on
+// @nova_js/signals): the TYPES of every record `@nova_js/web` emits, on
 // either platform, and the emitters for the client's — the `"request"` and
 // `"call"` records (a server-function call made from the browser: the
 // request left; the call settled) and the client half of the `"frame"`
@@ -27,8 +27,8 @@ import type { TraceContext } from "./trace.js";
 // gates below read as booleans (cookies.ts uses the same shape).
 const IS_OBSERVE = "_NOVA_OBSERVE_" as unknown as boolean;
 
-const RECORDS = Symbol.for("@novajs/signals/observe/records");
-const ATTRIBUTION = Symbol.for("@novajs/signals/observe/attribution");
+const RECORDS = Symbol.for("@nova_js/signals/observe/records");
+const ATTRIBUTION = Symbol.for("@nova_js/signals/observe/attribution");
 
 /**
  * The one method this runtime calls on the engine registered under
@@ -525,7 +525,7 @@ export type FrameListener = (event: FrameEvent, live: FrameLive) => void;
 // The catalogue: this runtime's records, onto the core's `HostRecordTypes`
 // through `nova-js` — the peer every consumer of this package resolves,
 // which re-exports the interface (the merge follows the alias to the core's
-// declaration; pinned by the type tests). Not through `@novajs/signals`:
+// declaration; pinned by the type tests). Not through `@nova_js/signals`:
 // that is a transitive dependency a strict package layout does not expose
 // from here — and the core's `RecordTypes` has exactly one augmenter
 // (nova-js) for a reason it documents.

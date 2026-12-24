@@ -1,12 +1,12 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  */
 import { afterEach, describe, expect, test, vi } from "vitest";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { createSignal, flush } from "nova-js";
-import { render } from "@novajs/web";
+import { render } from "@nova_js/web";
 
 // #4186: a stateful property binding (`value`, `checked`, ...) lives in its
 // template's grouped effect, so any re-run re-writes the bound value — with

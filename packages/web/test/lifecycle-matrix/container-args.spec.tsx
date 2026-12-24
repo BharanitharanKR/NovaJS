@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  */
 // Lifecycle matrix — ARG TIER: the CONTAINER tier (DR-2 case 3, Stage 5).
@@ -20,7 +20,7 @@
 // server faces are pinned in `test/server/container-traces.spec.tsx`; the
 // materializer's unit semantics in nova `test/container-trace.spec.ts`; the
 // LOAD of the materializer — the frames client's traces tier
-// (`@novajs/web/frames/trace`), fetched through `prepareTier("trace")`
+// (`@nova_js/web/frames/trace`), fetched through `prepareTier("trace")`
 // behind the server's announcement or the first adopt-time record whose
 // args carry a trace — in `test/frames-container-lazy-*.spec.tsx` and the
 // `test/hydration/container-trace-hold-*` specs. These cells run with it

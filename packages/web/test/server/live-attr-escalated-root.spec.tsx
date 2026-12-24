@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  */
 // An in-tag hole whose value is still pending at the top of a live frame
 // render (no <Loading> around it) escalates to a retry fn, which resolves
@@ -12,7 +12,7 @@
 // registers when the tag's retries resolve, so later values ride `attr` ops.
 import { describe, expect, test } from "vitest";
 import { createMemo } from "nova-js";
-import { Loading } from "@novajs/web";
+import { Loading } from "@nova_js/web";
 import { renderServerComponent } from "../../frames/src/frame-sink.js";
 
 const wait = (ms: number) => new Promise(r => setTimeout(r, ms));

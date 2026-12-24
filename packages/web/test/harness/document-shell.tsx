@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  *
  * Shared source for the document-shell hydration pattern tests (#3000).
  *
@@ -16,7 +16,7 @@
  * against that same markup) — so the constant can't drift from either side.
  */
 import { createSignal, createMemo, Loading, NoHydration, Hydration, Show } from "nova-js";
-import { useHead, type JSX } from "@novajs/web";
+import { useHead, type JSX } from "@nova_js/web";
 
 export function App() {
   const [count, setCount] = createSignal(0);

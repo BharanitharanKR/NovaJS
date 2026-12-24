@@ -7,8 +7,8 @@ import {
   redirect,
   renderToStream,
   respond
-} from "@novajs/web";
-import { provideRequestEvent } from "@novajs/web/storage";
+} from "@nova_js/web";
+import { provideRequestEvent } from "@nova_js/web/storage";
 import { query } from "../../src/data/query.js";
 import { createRouter } from "../../src/index.js";
 

@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  */
 // #5097: on the server, a projection whose fn returns a pending async store
 // (`createProjection(() => rows, …)`, and `createOptimisticStore(() => rows,
@@ -7,7 +7,7 @@
 // retry, so the pending proxy's read escaped the component body. It now
 // waits for the store like a derive that read it, as on the client.
 import { describe, expect, test } from "vitest";
-import { renderToStream } from "@novajs/web";
+import { renderToStream } from "@nova_js/web";
 import { createOptimisticStore, createProjection, createStore, Loading } from "nova-js";
 
 const render = (App: () => any) =>

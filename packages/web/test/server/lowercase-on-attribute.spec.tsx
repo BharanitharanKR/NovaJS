@@ -1,8 +1,8 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  */
 import { describe, expect, test } from "vitest";
-import { renderToString, ssrElement, useHead } from "@novajs/web";
+import { renderToString, ssrElement, useHead } from "@nova_js/web";
 
 const noKeys = (html: string) => html.replace(/ _hk=[\w-]+/g, "");
 

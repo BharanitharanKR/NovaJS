@@ -1,16 +1,16 @@
 import { createRoot, getOwner } from "../../src/server/index.js";
 
 /**
- * Runs `fn` in a root claimed for `context` the way `@novajs/web`'s
+ * Runs `fn` in a root claimed for `context` the way `@nova_js/web`'s
  * renderers claim theirs: the root owner → the render's context in the
- * process-wide table under `Symbol.for("@novajs/web/render-roots")`. Calls
+ * process-wide table under `Symbol.for("@nova_js/web/render-roots")`. Calls
  * made outside a render pass — `lazy()`'s `preload()` and `moduleUrl` —
  * resolve their render through it from the caller's owner, never from the
  * global `sharedConfig.context`.
  */
 export function inClaimedRender<T>(context: object, fn: () => T): T {
   const g = globalThis as any;
-  const key = Symbol.for("@novajs/web/render-roots");
+  const key = Symbol.for("@nova_js/web/render-roots");
   const roots: WeakMap<object, object> = g[key] || (g[key] = new WeakMap());
   return createRoot(dispose => {
     const owner = getOwner()!;

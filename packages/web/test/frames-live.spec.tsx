@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  */
 // Frames consume `live` (Stage 8, slice B2; RFC 11 §9.5 Client face 1–6).
@@ -15,7 +15,7 @@
 // an undeclared frame's death is an error; `onstatus` reports the wire.
 //
 // The live arm is the LIVE WIRE TIER's (frames savings pass §3 row C2,
-// `@novajs/web/frames/wire`): the handler awaits its load before the body
+// `@nova_js/web/frames/wire`): the handler awaits its load before the body
 // is read. Warmed here (`prepareTier("wire")`) so every cell runs resident —
 // the shape a live page is in once `live()`'s preload-at-call has landed;
 // `consistency/tier-wire-preload.spec` pins the load itself.

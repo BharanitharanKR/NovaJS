@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  *
  * Server half of the document live-channel parity pair (see
  * test/harness/document-live-channel.tsx). Renders the streaming component

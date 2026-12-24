@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  *
  * #3182: direct `value`/`checked` bindings must adopt the live DOM state
@@ -10,7 +10,7 @@
  */
 import { describe, expect, test, beforeEach, afterEach } from "vitest";
 import { createSignal, flush, enableHydration } from "nova-js";
-import { For, hydrate } from "@novajs/web";
+import { For, hydrate } from "@nova_js/web";
 
 enableHydration();
 

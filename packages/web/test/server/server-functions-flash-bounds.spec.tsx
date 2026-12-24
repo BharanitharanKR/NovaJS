@@ -16,7 +16,7 @@
  * Runs against the built bundles like the other server-function specs.
  */
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { decodeFlashCookie, encodeFlashCookie } from "@novajs/web/server-functions/server";
+import { decodeFlashCookie, encodeFlashCookie } from "@nova_js/web/server-functions/server";
 
 // the internal bundler contract: the secret the vite plugin injects
 beforeAll(() => {

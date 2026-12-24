@@ -1,5 +1,5 @@
-import { createRequestEvent, createSSRResponse, respond } from "@novajs/web";
-import { provideRequestEvent } from "@novajs/web/storage";
+import { createRequestEvent, createSSRResponse, respond } from "@nova_js/web";
+import { provideRequestEvent } from "@nova_js/web/storage";
 import { vi } from "vitest";
 import { query } from "../../src/data/query.js";
 

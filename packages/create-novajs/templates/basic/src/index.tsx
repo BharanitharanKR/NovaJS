@@ -1,4 +1,4 @@
-import { render } from "@novajs/web";
+import { render } from "@nova_js/web";
 import App from "./App";
 import "./index.css";
 

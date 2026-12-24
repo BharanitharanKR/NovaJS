@@ -1,4 +1,4 @@
-import { createServerReference as createServerReference_1 } from "@novajs/web/server-functions";
+import { createServerReference as createServerReference_1 } from "@nova_js/web/server-functions";
 import { loadConfig } from "./config";
 const { site } = loadConfig();
 export const remove = createServerReference_1("remove-2bfb27d5");

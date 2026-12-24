@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  *
  * spread() reads a merge() proxy DIRECTLY through its sources (later sources
@@ -10,7 +10,7 @@
  * symbol keys ignored, omit() still opaque.
  */
 import { describe, expect, test } from "vitest";
-import { render, spread } from "@novajs/web";
+import { render, spread } from "@nova_js/web";
 import { createSignal, createStore, flush, merge, omit } from "nova-js";
 
 const mount = (el: () => any) => {

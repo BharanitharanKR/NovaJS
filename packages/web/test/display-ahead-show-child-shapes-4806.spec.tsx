@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  */
 // #4806: S-46 case 1 / S-58 case 1: a mount a display-ahead gate opens is born

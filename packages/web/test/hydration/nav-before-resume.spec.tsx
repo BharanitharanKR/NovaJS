@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  *
  * Navigate (a location write) while boundaries streamed by the initial SSR
@@ -16,7 +16,7 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { flush } from "nova-js";
 import { sharedConfig } from "nova-js/internal";
-import { hydrate } from "@novajs/web";
+import { hydrate } from "@nova_js/web";
 import { createNavApp } from "../harness/nav-before-resume.jsx";
 
 const artifact = JSON.parse(

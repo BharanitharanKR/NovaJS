@@ -18,11 +18,11 @@ import {
   configureServerFunctionsServer,
   handleServerFunctionRequest,
   registerServerFunction
-} from "@novajs/web/server-functions/server";
+} from "@nova_js/web/server-functions/server";
 import {
   configureServerFunctionsClient,
   createServerReference
-} from "@novajs/web/server-functions/client";
+} from "@nova_js/web/server-functions/client";
 
 const BUILD_HEADER = "X-Server-Function-Build";
 const UNKNOWN_HEADER = "X-Server-Function-Unknown";

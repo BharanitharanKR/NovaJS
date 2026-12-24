@@ -2,7 +2,7 @@
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 import { build, createServer, type Plugin, type ViteDevServer } from "vite";
-import novaPlugin from "@novajs/vite-plugin";
+import novaPlugin from "@nova_js/vite-plugin";
 import { vi } from "vitest";
 
 const { JSDOM, VirtualConsole } = createRequire(import.meta.url)("jsdom");
@@ -26,7 +26,7 @@ for (const fixture of fixtures) {
   sources.set(
     clientEntry(fixture),
     `
-      import { hydrate } from "@novajs/web";
+      import { hydrate } from "@nova_js/web";
       import { createApp } from "./${fixture}";
       const app = createApp(globalThis.hydrationOptions);
       app.preload?.(globalThis._$HY);
@@ -37,8 +37,8 @@ for (const fixture of fixtures) {
   sources.set(
     serverEntry(fixture),
     `
-      import { createRequestEvent, generateHydrationScript, renderToStream } from "@novajs/web";
-      import { provideRequestEvent } from "@novajs/web/storage";
+      import { createRequestEvent, generateHydrationScript, renderToStream } from "@nova_js/web";
+      import { provideRequestEvent } from "@nova_js/web/storage";
       import { createApp } from "./${fixture}";
       export function start() {
         const event = createRequestEvent(new Request("http://localhost/"));
@@ -197,7 +197,8 @@ describe("navigation during hydration", () => {
           // Counts the requests the page makes itself: inside a hydration
           // tracking run core swaps `fetch` for a stub that never settles.
           fetch: (url: string) => (
-            fetches.push(String(url)), Promise.resolve(new Response("User ready"))
+            fetches.push(String(url)),
+            Promise.resolve(new Response("User ready"))
           ),
           Request,
           Response,

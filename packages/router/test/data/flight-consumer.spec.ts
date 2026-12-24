@@ -1,5 +1,5 @@
 import { vi } from "vitest";
-import type { FlightDataConsumer } from "@novajs/web/server-functions";
+import type { FlightDataConsumer } from "@nova_js/web/server-functions";
 import type { RouterContext } from "../../src/types.js";
 import { createMockRouter } from "../helpers.js";
 
@@ -13,7 +13,7 @@ const carrier = (target: string, status = 302) => ({
   "X-Server-Function-Redirect": `${status} ${new URL(target, window.location.href).href}`
 });
 
-vi.mock("@novajs/web/server-functions", () => ({
+vi.mock("@nova_js/web/server-functions", () => ({
   decodeResponse: vi.fn(),
   decodeResponsePayload: vi.fn(),
   // the redirect carrier, mirrored from the runtime (wire format:

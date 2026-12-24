@@ -1,5 +1,5 @@
 {
-  "name": "@novajs/compiler-win32-x64-msvc",
+  "name": "@nova_js/compiler-win32-x64-msvc",
   "version": "2.0.5",
   "cpu": [
     "x64"

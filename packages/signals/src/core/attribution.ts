@@ -38,7 +38,7 @@ import type { Computed, Owner, Signal } from "./types.js";
 
 /**
  * "Why did this run" attribution — the engine behind
- * `@novajs/signals/attribution`.
+ * `@nova_js/signals/attribution`.
  *
  * The runtime already knows the full dependency set of every scope; this
  * module surfaces it. Every value commit stamps its node with a ChangeRecord
@@ -1690,7 +1690,7 @@ function logRerun(event: RerunEvent): void {
  * the runtimes' records arrive, so a consumer has one subscribe. The folds
  * over those records — `costs()`, `feedback()` — and the point queries —
  * `why()`, `subscriptions()` — and the formatters — `formatRerun()`,
- * `formatOrigin()` — are named exports of `@novajs/signals/attribution`
+ * `formatOrigin()` — are named exports of `@nova_js/signals/attribution`
  * rather than methods here, so a consumer that only wants records (a
  * production adapter) does not ship the tables a console or an agent reads;
  * importing a fold is what turns its accounting on.
@@ -2691,7 +2691,7 @@ function checkWaterfall(el: Computed<any>, chain: FlightLink[], ms: number): voi
     `dependency is intrinsic, preload the dependent data or join the requests ` +
     `server-side. If this work WAS already started elsewhere (a preloader or request ` +
     `cache), have that layer stamp its promises with attribution.markFlight() ` +
-    `from "@novajs/signals/attribution".`;
+    `from "@nova_js/signals/attribution".`;
   // Depth 2 is advisory-only (structured consumers see it; the console does
   // not): a 2-chain can be an intrinsic data dependency or an unmarked
   // preload. A 3+ chain that survived the origin test is near-certainly

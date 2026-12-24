@@ -9,7 +9,7 @@ import {
 export { hot, getCurrentElement, noShadowDOM } from "component-register";
 export type ComponentType<T> = mComponentType<T>;
 import { createRoot, createSignal, runWithOwner } from "nova-js";
-import { insert, registerDelegatedRoot, unregisterDelegatedRoot } from "@novajs/web";
+import { insert, registerDelegatedRoot, unregisterDelegatedRoot } from "@nova_js/web";
 
 function createProps<T extends object>(raw: T) {
   const keys = Object.keys(raw) as (keyof T)[];

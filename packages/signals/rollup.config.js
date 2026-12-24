@@ -28,7 +28,7 @@ import prettier from "rollup-plugin-prettier";
 // access. `_name` and `_parent` are reserved (the cross-package owner fields).
 //
 // Two entries per build: `index` (the core) and `attribution` (the engine
-// behind `@novajs/signals/attribution`). The engine reads the core's live
+// behind `@nova_js/signals/attribution`). The engine reads the core's live
 // state, so both MUST share one module instance per tier — never two flat
 // bundles that each carry their own copy of core. The trees get that for
 // free (preserveModules); the flat dev build is code-split instead: the two

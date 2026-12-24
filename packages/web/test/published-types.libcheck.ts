@@ -3,19 +3,19 @@
 // `nova-js` strips from its own (`@internal` + `stripInternal`) fails here:
 // rc.22's client.d.ts imported `heldRead` from "nova-js". A runtime seam
 // comes from `nova-js/internal`, which declares it.
-import "@novajs/web";
-import "@novajs/web/storage";
-import "@novajs/web/performance-tracks";
-import "@novajs/web/serialization";
-import "@novajs/web/serialization/decode";
-import "@novajs/web/server-functions";
-import "@novajs/web/server-functions/server";
-import "@novajs/web/server-functions/client";
-import "@novajs/web/server-functions/rich-args";
-import "@novajs/web/frames";
-import "@novajs/web/frames/server";
-import "@novajs/web/frames/client";
-import "@novajs/web/frames/trace";
-import "@novajs/web/frames/regions";
-import "@novajs/web/frames/assets";
-import "@novajs/web/frames/wire";
+import "@nova_js/web";
+import "@nova_js/web/storage";
+import "@nova_js/web/performance-tracks";
+import "@nova_js/web/serialization";
+import "@nova_js/web/serialization/decode";
+import "@nova_js/web/server-functions";
+import "@nova_js/web/server-functions/server";
+import "@nova_js/web/server-functions/client";
+import "@nova_js/web/server-functions/rich-args";
+import "@nova_js/web/frames";
+import "@nova_js/web/frames/server";
+import "@nova_js/web/frames/client";
+import "@nova_js/web/frames/trace";
+import "@nova_js/web/frames/regions";
+import "@nova_js/web/frames/assets";
+import "@nova_js/web/frames/wire";

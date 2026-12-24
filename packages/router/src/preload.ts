@@ -1,4 +1,4 @@
-import { registerElementClaim } from "@novajs/web";
+import { registerElementClaim } from "@nova_js/web";
 import { getOwner, onCleanup } from "nova-js";
 import { setLinkPreloader } from "./data/events.js";
 import { preloadRoute } from "./preloadRoute.js";

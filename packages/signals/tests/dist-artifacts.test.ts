@@ -41,7 +41,7 @@ function expectObserveLive(mod: Tier) {
   expect(typeof observe.records.subscribe).toBe("function");
   expect(typeof observe.records.observed).toBe("function");
   expect(typeof observe.records.emit).toBe("function");
-  expect((globalThis as any)[Symbol.for("@novajs/signals/observe/records")]).toBe(observe.records);
+  expect((globalThis as any)[Symbol.for("@nova_js/signals/observe/records")]).toBe(observe.records);
   // The core's side of attribution is the slot's `installed` and the two
   // declared frames only: the engine installs itself (no public `install`).
   expect(observe.attribution.install).toBeUndefined();
@@ -162,7 +162,7 @@ const TIERS = {
   dev: ["dev.js", "dev.attribution.js"]
 } as const;
 
-describe("@novajs/signals artifacts", () => {
+describe("@nova_js/signals artifacts", () => {
   test("dist/prod/index.js exports DEV and OBSERVE as undefined", async () => {
     const prod = (await import("../dist/prod/index.js")) as Tier;
     expect(prod.DEV).toBeUndefined();
@@ -200,7 +200,7 @@ describe("@novajs/signals artifacts", () => {
   });
 });
 
-describe("@novajs/signals cleanup order per tier", () => {
+describe("@nova_js/signals cleanup order per tier", () => {
   // #3572: cleanup order is unwind — children before the owner's own list,
   // and within one owner later registrations before earlier ones. The tiers
   // differ only in wiring and checks; the disposal walk is the same code,
@@ -232,7 +232,7 @@ describe("@novajs/signals cleanup order per tier", () => {
   }
 });
 
-describe("@novajs/signals context read with no owner per tier", () => {
+describe("@nova_js/signals context read with no owner per tier", () => {
   // Dev and observe `createComponent` (nova-js) run every component in a
   // root, so a component created with no owner (module-scope JSX, a timer,
   // after an `await`) reads its context default there. Prod `createComponent`
@@ -296,7 +296,7 @@ describe("@novajs/signals context read with no owner per tier", () => {
   }
 });
 
-describe("@novajs/signals bundled under `sideEffects: false`", () => {
+describe("@nova_js/signals bundled under `sideEffects: false`", () => {
   // #3891: the store half of `affects()` was installed by a bare
   // `import "./affects.js"`, which a bundler honouring `sideEffects: false`
   // drops — `affects(store)` then crashed in prod and observe. `affects()`
@@ -327,12 +327,12 @@ describe("@novajs/signals bundled under `sideEffects: false`", () => {
     execFileSync(process.execPath, ["--input-type=module", "-e", code], { encoding: "utf8" });
   const REPORT = `.then(() => process.stdout.write("ok"), e => process.stdout.write(String(e)))`;
   const STORE_APP = `
-    import { action, affects, createStore } from "@novajs/signals";
+    import { action, affects, createStore } from "@nova_js/signals";
     const [store] = createStore({ n: 1, row: { m: 2 } });
     action(function* () { affects(store, "n"); affects(store.row); })()${REPORT};
   `;
   const AFFECTS_APP = `
-    import { action, affects, createEffect, createRoot, createSignal } from "@novajs/signals";
+    import { action, affects, createEffect, createRoot, createSignal } from "@nova_js/signals";
     const n = createRoot(() => {
       const [n] = createSignal(1);
       createEffect(n, () => {});
@@ -341,7 +341,7 @@ describe("@novajs/signals bundled under `sideEffects: false`", () => {
     action(function* () { affects(n); })()${REPORT};
   `;
   const SIGNALS_APP = `
-    import { createEffect, createRoot, createSignal } from "@novajs/signals";
+    import { createEffect, createRoot, createSignal } from "@nova_js/signals";
     createRoot(() => {
       const [n] = createSignal(1);
       createEffect(n, v => { console.log(v); });
@@ -366,7 +366,7 @@ describe("@novajs/signals bundled under `sideEffects: false`", () => {
         `dist/${tier}/store/affects.js`
       );
       // A store app that never declares a mark carries none of it.
-      const plain = `import { createStore } from "@novajs/signals"; console.log(createStore({ n: 1 }));`;
+      const plain = `import { createStore } from "@nova_js/signals"; console.log(createStore({ n: 1 }));`;
       expect((await bundle(plain, [...BUILDS[tier]])).retained).not.toContain(
         `dist/${tier}/store/affects.js`
       );
@@ -379,7 +379,7 @@ describe("@novajs/signals bundled under `sideEffects: false`", () => {
   }
 });
 
-describe("@novajs/signals awaited refresh per tier", () => {
+describe("@nova_js/signals awaited refresh per tier", () => {
   // #3888: the waiter `refresh()` returns is the same node in every tier, but
   // prod once built it without a root, and an unowned waiter was released by
   // the settle walk instead of re-running — the promise never settled. Only
@@ -436,7 +436,7 @@ describe("@novajs/signals awaited refresh per tier", () => {
   }
 });
 
-describe("@novajs/signals node literals per tier", () => {
+describe("@nova_js/signals node literals per tier", () => {
   // Each node factory has two object literals — prod, and observe = prod plus
   // its diagnostic slots (`_name`, `_loc`; `_owner` on signals) — selected at build
   // time. The slots MUST be in the literal: written after construction they
@@ -532,7 +532,7 @@ describe("@novajs/signals node literals per tier", () => {
   });
 });
 
-describe("@novajs/signals artifacts under require()", () => {
+describe("@nova_js/signals artifacts under require()", () => {
   // Node >= 22.12 loads ESM through `require()` synchronously. That is what
   // lets the package ship ESM only: a CJS host follows the same export
   // conditions to the same files. Two things must hold for it to work, and
@@ -646,7 +646,7 @@ describe("@novajs/signals artifacts under require()", () => {
   });
 });
 
-describe("@novajs/signals engine per tier", () => {
+describe("@nova_js/signals engine per tier", () => {
   test("./attribution: prod/attribution.js is the inert engine and imports nothing", async () => {
     expectEngineInert((await import("../dist/prod/attribution.js")) as Engine);
     const src = readFileSync(new URL("../dist/prod/attribution.js", import.meta.url), "utf8");

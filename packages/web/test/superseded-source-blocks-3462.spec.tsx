@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  */
 // #3462: a jsdom port of the issue's playground (delays scaled 1000ms -> 100ms).
@@ -8,7 +8,7 @@
 // `Show: true` beside `Panel: hidden`; Panel caught up seconds later.
 import { expect, test } from "vitest";
 import { createMemo, createSignal, flush } from "nova-js";
-import { render } from "@novajs/web";
+import { render } from "@nova_js/web";
 
 const delay = <T = void,>(ms: number, value?: T) => new Promise<T>(r => setTimeout(r, ms, value));
 const snap = (div: HTMLElement) =>

@@ -1,10 +1,10 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  *
  * #3666 — a NON-LIVE server component via dynamic() under a settled
  * <Loading>, where the client source hands the intercept's synchronous
  * answer back inside a promise: `Promise.resolve(hit)` is what
- * @novajs/router's `query()` does around every read (its response handler
+ * @nova_js/router's `query()` does around every read (its response handler
  * is an `async` function), the idiomatic `dynamic(() => getNote(id))` with
  * `getNote = query(noteView, "note")`. The instance memo adopts the
  * server's record, so the wrapper never puts the boundary through a pending

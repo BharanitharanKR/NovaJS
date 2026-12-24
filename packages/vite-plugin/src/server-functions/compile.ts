@@ -1,5 +1,5 @@
 // The `"use server"` directive compiler. This wraps the native
-// `transformDirectives` pass from @novajs/compiler (Rust/Oxc); the
+// `transformDirectives` pass from @nova_js/compiler (Rust/Oxc); the
 // original Babel implementation (hoisted from nova-start) lived in this
 // directory through vite-plugin-solid@c052963e and remains the frozen
 // reference for the native pass's fixture suite.
@@ -36,10 +36,10 @@ export interface CompileResult {
   valid: boolean;
   code: string;
   map: string | null;
-  functions: import('@novajs/compiler').ServerFunctionMeta[];
+  functions: import('@nova_js/compiler').ServerFunctionMeta[];
 }
 
-type NativeCompiler = typeof import('@novajs/compiler');
+type NativeCompiler = typeof import('@nova_js/compiler');
 let compilerPromise: Promise<NativeCompiler> | undefined;
 
 // Loaded lazily so importing the plugin never pays for the native binding —
@@ -47,14 +47,14 @@ let compilerPromise: Promise<NativeCompiler> | undefined;
 // compiler's opt-in loader in index.ts).
 async function loadCompiler(): Promise<NativeCompiler> {
   try {
-    return await (compilerPromise ??= import('@novajs/compiler'));
+    return await (compilerPromise ??= import('@nova_js/compiler'));
   } catch (error) {
     compilerPromise = undefined;
     const reason = error instanceof Error ? `\n\nCause: ${error.message}` : '';
     throw new Error(
-      '@novajs/vite-plugin: failed to load @novajs/compiler (the "use server" ' +
+      '@nova_js/vite-plugin: failed to load @nova_js/compiler (the "use server" ' +
         'transform). Your platform should get a prebuilt native binary or the ' +
-        '@novajs/compiler-wasm32-wasi fallback — check that optional ' +
+        '@nova_js/compiler-wasm32-wasi fallback — check that optional ' +
         'dependencies were installed.' +
         reason,
     );

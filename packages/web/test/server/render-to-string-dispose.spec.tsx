@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  *
  * `renderToString` releases its reactive graph before it returns (#3385).
  * The root used to be disposed via `setTimeout`, so every render in a
@@ -19,8 +19,8 @@ import {
   httpHeader,
   httpStatus,
   renderToString
-} from "@novajs/web";
-import type { RequestEvent, ResponseStub } from "@novajs/web";
+} from "@nova_js/web";
+import type { RequestEvent, ResponseStub } from "@nova_js/web";
 import { onCleanup } from "nova-js";
 
 type HttpEvent = RequestEvent & { response: ResponseStub };

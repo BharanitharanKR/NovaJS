@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  *
  * Three <Loading> boundaries whose content creates its own async reads, so
  * the shell carries each read's record still pending. The chunk at 5 ms
@@ -16,7 +16,7 @@
  * writes the chunks test/hydration/truncated-fragment-fresh-render.spec.tsx replays.
  */
 import { createMemo, Errored, Loading } from "nova-js";
-import { isServer } from "@novajs/web";
+import { isServer } from "@nova_js/web";
 
 const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));
 const RealPromise = Promise;

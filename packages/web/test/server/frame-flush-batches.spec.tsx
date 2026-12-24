@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  *
  * The wire's unit is the flush: the records the producer writes in one
  * synchronous run leave as ONE `{ id, version, r }` message per frame
@@ -11,7 +11,7 @@
  */
 import { describe, expect, it } from "vitest";
 import { createMemo } from "nova-js";
-import { Loading, useHead } from "@novajs/web";
+import { Loading, useHead } from "@nova_js/web";
 import { createFrameSink, renderServerComponent } from "../../frames/src/frame-sink.js";
 import { writes } from "./wire.js";
 

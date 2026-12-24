@@ -8,8 +8,8 @@
 // its id is among them — by derivation, in the same update that brings the
 // server's own row.
 import { createSignal, For, latest, Show } from "nova-js";
-import { formAction } from "@novajs/router";
-import { redirect } from "@novajs/web";
+import { formAction } from "@nova_js/router";
+import { redirect } from "@nova_js/web";
 import * as db from "~/server/db";
 import * as generations from "~/server/generations";
 

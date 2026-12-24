@@ -1,12 +1,12 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  */
 import { afterEach, describe, expect, test, vi } from "vitest";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { createSignal, flush } from "nova-js";
-import { assign, render, spread } from "@novajs/web";
+import { assign, render, spread } from "@nova_js/web";
 
 // Only `on` + an uppercase letter (`onClick`) is an event handler in 2.0.
 // Lowercase `on*` names are plain attributes: compiled, spread and assigned.

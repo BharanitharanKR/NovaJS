@@ -1,8 +1,8 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  */
-// `@novajs/web/performance-tracks`: the attribution engine's records and
+// `@nova_js/web/performance-tracks`: the attribution engine's records and
 // the web runtime's `call`/`frame` records, painted as Chrome Performance
 // panel tracks (group `Nova`) through the panel's extensibility API.
 //
@@ -20,7 +20,7 @@
 // `clock`), so a threshold is crossed because a test advanced past it, never
 // because the runner was slow.
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
-import { render } from "@novajs/web";
+import { render } from "@nova_js/web";
 import {
   OBSERVE,
   Show,
@@ -35,7 +35,7 @@ import type { RecordListener, RecordLive, RecordType } from "nova-js";
 import { createLoadingBoundary } from "nova-js/internal";
 import { attribution, formatOrigin, formatRerun } from "nova-js/attribution";
 import type { InteractionEvent, RerunEvent, HoldEvent } from "nova-js/attribution";
-import type { CallEvent } from "@novajs/web";
+import type { CallEvent } from "@nova_js/web";
 import { enablePerformanceTracks } from "../performance-tracks/src/index.js";
 
 interface Measure {

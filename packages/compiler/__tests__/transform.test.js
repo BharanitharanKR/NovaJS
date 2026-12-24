@@ -13,7 +13,7 @@ function readFixture(name) {
   return fs.readFileSync(path.join(babelDomFixtures, name, "code.js"), "utf8");
 }
 
-describe("@novajs/compiler transform", () => {
+describe("@nova_js/compiler transform", () => {
   it("lowers a simple native JSX element to a DOM template call", () => {
     const result = transform('const view = <div id="main">Hello</div>;', {
       filename: "input.jsx",
@@ -26,12 +26,12 @@ describe("@novajs/compiler transform", () => {
     expect(result.code).toContain("_$template(`<div id=main>Hello`)");
   });
 
-  it("defaults moduleName to @novajs/web and builtIns to the Nova control-flow set", () => {
+  it("defaults moduleName to @nova_js/web and builtIns to the Nova control-flow set", () => {
     const result = transform("const view = <For each={list}>{item => item}</For>;", {
       filename: "input.jsx"
     });
 
-    expect(result.code).toContain('from "@novajs/web"');
+    expect(result.code).toContain('from "@nova_js/web"');
     expect(result.code).toContain("For as _$For");
   });
 

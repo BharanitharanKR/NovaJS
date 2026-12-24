@@ -14,11 +14,11 @@ export default defineConfig({
     // otherwise swallow the `/attribution` subpath as a prefix match.
     alias: [
       {
-        find: "@novajs/signals/attribution",
+        find: "@nova_js/signals/attribution",
         replacement: fileURLToPath(new URL("../signals/src/attribution.ts", import.meta.url))
       },
       {
-        find: "@novajs/signals",
+        find: "@nova_js/signals",
         replacement: fileURLToPath(new URL("../signals/src/index.ts", import.meta.url))
       }
     ]

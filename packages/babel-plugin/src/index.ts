@@ -26,7 +26,7 @@ export default (
   // TSRX builds its own AST, so it has to match the running core's shape.
   const babelMajor = parseInt(api?.version ?? "7", 10) || 7;
   return {
-    name: "@novajs/babel-plugin",
+    name: "@nova_js/babel-plugin",
     inherits: SyntaxJSX.default,
     parserOverride(code, parserOpts, parse) {
       if (isTsrxSource(options.syntax, parserOpts?.sourceFileName)) {

@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  *
  * #5232: a ref callback that reads a signal whose value differs from the
@@ -12,7 +12,7 @@
  */
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { createSignal, enableHydration, Errored, flush, Loading, Show } from "nova-js";
-import { Dynamic, hydrate, render } from "@novajs/web";
+import { Dynamic, hydrate, render } from "@nova_js/web";
 
 enableHydration();
 

@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  *
  * Generic hydration pins — the root module preload as a HOLD
@@ -16,7 +16,7 @@
  */
 import { afterEach, describe, expect, test, vi } from "vitest";
 import { createSignal, flush, Loading } from "nova-js";
-import { getNextElement, hydrate } from "@novajs/web";
+import { getNextElement, hydrate } from "@nova_js/web";
 import {
   bootHy,
   hydrationInProgress,

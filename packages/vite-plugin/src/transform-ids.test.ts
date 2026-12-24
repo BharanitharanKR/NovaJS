@@ -27,14 +27,17 @@ const iconsPlugin: Plugin = {
 
 beforeAll(async () => {
   root = await mkdtemp(path.join(tmpdir(), 'nova-transform-ids-'));
-  // The modules import @novajs/web from this repo's install.
+  // The modules import @nova_js/web from this repo's install.
   await symlink(
     fileURLToPath(new URL('../node_modules', import.meta.url)),
     path.join(root, 'node_modules'),
     'dir',
   );
   await mkdir(path.join(root, 'src'));
-  await writeFile(path.join(root, 'src/Comp.custom'), 'export const Comp = () => <div>custom</div>;\n');
+  await writeFile(
+    path.join(root, 'src/Comp.custom'),
+    'export const Comp = () => <div>custom</div>;\n',
+  );
   server = await createServer({
     root,
     configFile: false,

@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  */
 // The client half of the conditional reconnect (Stage 8 B4, RFC 11 §9.5
@@ -12,7 +12,7 @@
 // but not yet revealed is not claimed.
 //
 // The ledger, the encoder and the resume request are the LIVE WIRE TIER's
-// (frames savings pass §3 row C2, `@novajs/web/frames/wire`): the frame
+// (frames savings pass §3 row C2, `@nova_js/web/frames/wire`): the frame
 // hands every applied record to the tier's `have`, the handler's `resume`
 // answers through its `resume`, and `haveOf(frame)` reads what a mount
 // shows (`Frame.have()` left the interface with the move). The tier is

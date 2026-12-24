@@ -16,7 +16,7 @@ const target = path.join(root, "skills", "nova-2.0-cheatsheet", "SKILL.md");
 
 const frontmatter = `---
 name: nova-2.0-cheatsheet
-description: The complete Nova 2.0 API cheatsheet (nova-js 2.x, @novajs/web). Use to look up the exact signature or form of a Nova 2.0 primitive, component, store setter, prop, attribute or SSR entry, and for the full list of 1.x APIs that no longer exist and their replacements.
+description: The complete Nova 2.0 API cheatsheet (nova-js 2.x, @nova_js/web). Use to look up the exact signature or form of a Nova 2.0 primitive, component, store setter, prop, attribute or SSR entry, and for the full list of 1.x APIs that no longer exist and their replacements.
 ---
 
 <!-- Generated from CHEATSHEET.md by scripts/build-cheatsheet-skill.mjs. Edit CHEATSHEET.md, not this file. -->

@@ -1,11 +1,11 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  */
 // #4028: in async mode (`await renderToStream(...)`) identical data must give
 // identical bytes, whatever order the async sources settle in — a body-digest
 // ETag on a cached page otherwise misses revalidations that should be 304s.
 import { describe, expect, test } from "vitest";
-import { renderToStream } from "@novajs/web";
+import { renderToStream } from "@nova_js/web";
 import { createMemo, Loading } from "nova-js";
 
 const wait = (ms: number) => new Promise(r => setTimeout(r, ms));

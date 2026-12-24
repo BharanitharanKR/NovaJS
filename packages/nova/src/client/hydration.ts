@@ -46,7 +46,7 @@ import {
   setContext,
   forgetThrownRead,
   type Context
-} from "@novajs/signals";
+} from "@nova_js/signals";
 import type { Element as NovaElement } from "../types.js";
 import { IS_DEV, IS_OBSERVE } from "./core.js";
 // The store-family adapter, its own module because the container-trace entry
@@ -95,7 +95,7 @@ type HydrationSsrFields = {
    */
   ssrSource?: "server" | "hybrid" | "client";
 };
-declare module "@novajs/signals" {
+declare module "@nova_js/signals" {
   interface MemoOptions<T> extends HydrationSsrFields {}
   interface SignalOptions<T> extends HydrationSsrFields {}
   interface EffectOptions extends HydrationSsrFields {}
@@ -486,7 +486,7 @@ let _createLoadingBoundary: Function | undefined;
 // primitive: the adapter is parameterized by the core implementation, and
 // each wrapper below passes its own (createStore hands in coreStore, etc.).
 // This keeps the store engine (store/reconcile/projection/optimistic in
-// @novajs/signals, ~7 KB gz) out of enableHydration()'s reference graph —
+// @nova_js/signals, ~7 KB gz) out of enableHydration()'s reference graph —
 // it is retained by the wrapper, i.e. only when the app imports the
 // primitive. A hydrating app with no store usage shakes the whole engine; an
 // app that uses stores gets exactly the same hydration behavior as before,
@@ -1685,7 +1685,7 @@ export function enableHydration() {
 
 /**
  * Installs what an integration that owns server-rendered markup wholesale —
- * the frames client's document adoption (`@novajs/web/frames`'
+ * the frames client's document adoption (`@nova_js/web/frames`'
  * `installServerComponents`) — needs of this module, and nothing else
  * reaches: `sharedConfig.holdBoundary`, `sharedConfig.hydrateWindow`,
  * fragment ownership by rendering (the `_$HY.fa` term of the reveal
@@ -1950,7 +1950,7 @@ export const createOptimistic: {
  * Creates an async memo that may lag, but never leads: after its first
  * answer, a refetch holds nothing — readers keep the previous answer until
  * the new one lands, and `isPending` reports the refetch. See
- * `createDeferred` in `@novajs/signals`. Hydrates like `createMemo`: the
+ * `createDeferred` in `@nova_js/signals`. Hydrates like `createMemo`: the
  * server's answer is its first.
  */
 export const createDeferred: {
@@ -2743,7 +2743,7 @@ function watchTruncation(hy: any) {
 
 // The fragment pass above releases BOUNDARIES, but the registry also carries
 // plain serialized promises — owner-id computation values and library-keyed
-// data refs (e.g. @novajs/router's query channel). A truncated stream
+// data refs (e.g. @nova_js/router's query channel). A truncated stream
 // leaves those forever-pending too. The settle scripts execute during parse,
 // so at DOMContentLoaded every still-pending seroval resolver ({p, s, f},
 // kept in the cross-reference scope `self.$R` — indexed values on the

@@ -1,11 +1,11 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  */
 
 import { describe, expect, test } from "vitest";
 import { createMemo, createSignal, flush, isPending } from "nova-js";
-import { render } from "@novajs/web";
+import { render } from "@nova_js/web";
 
 const delay = <T,>(value: T, ms: number): Promise<T> =>
   new Promise(resolve => setTimeout(() => resolve(value), ms));

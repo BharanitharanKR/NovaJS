@@ -24,7 +24,7 @@ import {
   FLASH_COOKIE,
   decodeFlashCookie,
   encodeFlashCookie
-} from "@novajs/web/server-functions/server";
+} from "@nova_js/web/server-functions/server";
 
 // Must match the runtime's own constants. They are deliberately duplicated
 // here: a test that imported them could not catch a change to them.

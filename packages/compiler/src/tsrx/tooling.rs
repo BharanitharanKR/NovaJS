@@ -30,7 +30,7 @@ const TYPECHECK_HELPERS: [(&str, &str, &str); 7] = [
     ("Match", "nova-js", "__tsrx_Match"),
     ("Errored", "nova-js", "__tsrx_Errored"),
     ("Loading", "nova-js", "__tsrx_Loading"),
-    ("Dynamic", "@novajs/web", "__tsrx_Dynamic"),
+    ("Dynamic", "@nova_js/web", "__tsrx_Dynamic"),
 ];
 
 /// Options for the unstable host-independent typecheck projection.
@@ -152,7 +152,7 @@ fn inject_typecheck_helpers<'a>(
     };
     renamer.visit_program(program);
 
-    for source in ["@novajs/web", "nova-js"] {
+    for source in ["@nova_js/web", "nova-js"] {
         let helpers = TYPECHECK_HELPERS
             .iter()
             .filter_map(|(name, helper_source, _)| {

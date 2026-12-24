@@ -13,14 +13,14 @@
  * place, for every other handler edge that calls it.
  */
 import { describe, expect, it } from "vitest";
-import { commitEventResponse, createRequestEvent } from "@novajs/web";
+import { commitEventResponse, createRequestEvent } from "@nova_js/web";
 import {
   GET as serverGET,
   createServerReference,
   handleServerFunctionRequest,
   registerServerFunction,
   registerServerReference
-} from "@novajs/web/server-functions/server";
+} from "@nova_js/web/server-functions/server";
 
 const provideEvent = <T,>(_event: unknown, run: () => T): T => run();
 

@@ -33,7 +33,7 @@ use oxc_syntax::operator::UnaryOperator;
 
 use crate::shared::ast_builder::AstBuilder;
 
-const NOVA_SOURCES: [&str; 2] = ["nova-js", "@novajs/web"];
+const NOVA_SOURCES: [&str; 2] = ["nova-js", "@nova_js/web"];
 
 pub(crate) fn lower_show<'a>(
     allocator: &'a Allocator,

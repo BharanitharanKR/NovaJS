@@ -1,18 +1,18 @@
 /**
- * `nova-js/internal` — the seams `@novajs/web`, `@novajs/universal`, and
+ * `nova-js/internal` — the seams `@nova_js/web`, `@nova_js/universal`, and
  * the other runtimes in this repo consume from the core. NOT public API: no
  * semver guarantee, no docs, may change or vanish in any release.
  *
  * Two kinds of export live here, resolved two different ways so an app never
  * holds a second copy of any module state:
  *
- * 1. The merge()/omit() VIEW PROTOCOL — pure `@novajs/signals`, re-exported
+ * 1. The merge()/omit() VIEW PROTOCOL — pure `@nova_js/signals`, re-exported
  *    as-is. `merge()`/`omit()` return lazy proxy views; `viewOf` gives the
  *    view record, whose `sources`/`kinds` (`SOURCE_*`) a consumer walks leaf
  *    by leaf with `sourceKeys`/`sourceHas`/`sourceGet` instead of trapping
  *    through the proxy key by key; `resolvedTable`/`hasStaticKeys` shortcut
  *    the walk when every leaf is a plain object. The runtimes depend on
- *    `nova-js` alone (never on `@novajs/signals` directly), so this is how
+ *    `nova-js` alone (never on `@nova_js/signals` directly), so this is how
  *    they reach the protocol while `nova-js`'s own surface stays `merge`,
  *    `omit`, and friends.
  *
@@ -46,11 +46,11 @@ import type {
 import type { HydrationContext } from "./server/shared.js";
 
 /**
- * Server function transport (`@novajs/web`, #4913): the action bodies on
+ * Server function transport (`@nova_js/web`, #4913): the action bodies on
  * the stack, read live. A call made while it is nonzero is the action's
  * mutation and asks for the default revalidation. Server: always `0`.
  */
-export { actionDepth } from "@novajs/signals";
+export { actionDepth } from "@nova_js/signals";
 
 export {
   mergeSources,
@@ -71,7 +71,7 @@ export {
   SOURCE_MEMO,
   SOURCE_MERGE,
   type SourceKind
-} from "@novajs/signals";
+} from "@nova_js/signals";
 
 /**
  * Server: a thrown `NotReadyError` becomes the promise to wait on (or, with
@@ -134,7 +134,7 @@ export type { ServerErrorSite, ServerErrorHook } from "nova-js";
 export const creationStamp: () => number = core.creationStamp;
 
 /**
- * Compiler output (`@novajs/web`'s grouped effects, #4872): truthy while the
+ * Compiler output (`@nova_js/web`'s grouped effects, #4872): truthy while the
  * running pass is a stale reader of an open hold, so an unchanged stateful DOM
  * prop is not written again. Server: `0`.
  */
@@ -220,7 +220,7 @@ export const createRevealOrder: <T>(
 ) => T = core.createRevealOrder;
 
 /**
- * The core behind `dynamicComponent` and `@novajs/web`'s `dynamic`. `tagArm`
+ * The core behind `dynamicComponent` and `@nova_js/web`'s `dynamic`. `tagArm`
  * is the renderer's string-tag path (`staticElement` on the client,
  * `ssrElement` on the server); omit it and a string resolution renders
  * nothing. Not application API.
@@ -299,7 +299,7 @@ export const sharedConfig: SharedConfig = core.sharedConfig;
  * claim window an adopted occurrence re-enters hydration through), fragment
  * ownership by rendering (the `_$HY.fa` term of the reveal policy) and the
  * ledger's published answer `_$HY.fr` ({ pending, subscribe }). For the
- * integration that owns server-rendered markup wholesale (`@novajs/web/frames`'
+ * integration that owns server-rendered markup wholesale (`@nova_js/web/frames`'
  * `installServerComponents`), which calls it where it installs its reveal
  * hook; idempotent, before or after `hydrate()`. A page without server
  * components never calls it and carries none of it. Server: no-op.

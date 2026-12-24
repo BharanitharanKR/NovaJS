@@ -14,7 +14,7 @@
 import * as r from "../../src/client.js";
 import { createRoot, createSignal, flush, runWithOwner } from "nova-js";
 import { createOwner } from "nova-js/internal";
-import { peekNextChildId } from "@novajs/signals";
+import { peekNextChildId } from "@nova_js/signals";
 
 // Registry applies on a microtask.
 const tick = () => Promise.resolve();

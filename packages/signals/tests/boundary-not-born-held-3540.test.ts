@@ -204,7 +204,7 @@ describe("a Loading mounted mainline while a transaction holds what it reads (A2
   });
 });
 
-/** The web matrix at the signals level (#3540), with @novajs/web's `insert`
+/** The web matrix at the signals level (#3540), with @nova_js/web's `insert`
  * modelled: an outer render effect reads the accessor; a function value gets
  * an inner render effect that resolves it. */
 const INNER_OWNED = {};

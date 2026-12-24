@@ -1,4 +1,4 @@
-import { OBSERVE, flush } from "@novajs/signals";
+import { OBSERVE, flush } from "@nova_js/signals";
 import { assertBudget, expectNoDiagnostics } from "../src/index.js";
 import { installDiagnosticsBridge, BRIDGE_GLOBAL } from "../src/browser.js";
 import { captureBrowserArtifact } from "../src/playwright.js";

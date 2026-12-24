@@ -17,11 +17,11 @@ function escapeRegExp(text) {
 
 const compilerManifest = JSON.parse(fs.readFileSync("packages/compiler/package.json", "utf8"));
 const platformPackages = Object.keys(compilerManifest.optionalDependencies ?? {}).filter(name =>
-  name.startsWith("@novajs/compiler-")
+  name.startsWith("@nova_js/compiler-")
 );
 if (platformPackages.length === 0) {
   failures.push(
-    "packages/compiler/package.json lists no @novajs/compiler-* optionalDependencies; " +
+    "packages/compiler/package.json lists no @nova_js/compiler-* optionalDependencies; " +
       "the platform binary packages must be declared there."
   );
 }
@@ -33,9 +33,9 @@ const workspaceYaml = fs.readFileSync("pnpm-workspace.yaml", "utf8");
 // The compiler must resolve to the workspace so every consumer (the vite
 // plugin in the element/web suites especially) tests the local build instead
 // of the last published release.
-if (!/^\s*['"]?@novajs\/compiler['"]?:\s*['"]?workspace:/m.test(workspaceYaml)) {
+if (!/^\s*['"]?@nova_js\/compiler['"]?:\s*['"]?workspace:/m.test(workspaceYaml)) {
   failures.push(
-    "pnpm-workspace.yaml must override '@novajs/compiler' to 'workspace:*' — without it, " +
+    "pnpm-workspace.yaml must override '@nova_js/compiler' to 'workspace:*' — without it, " +
       "test suites silently run against the last PUBLISHED compiler instead of the code under review."
   );
 }
@@ -43,7 +43,7 @@ if (!/^\s*['"]?@novajs\/compiler['"]?:\s*['"]?workspace:/m.test(workspaceYaml)) 
 // The platform packages must be link-stubbed so the lockfile stays
 // version-independent; a registry resolution deadlocks the release (see top).
 for (const name of platformPackages) {
-  const target = `packages/compiler/npm/${name.slice("@novajs/compiler-".length)}`;
+  const target = `packages/compiler/npm/${name.slice("@nova_js/compiler-".length)}`;
   const pattern = new RegExp(
     `^\\s*['"]?${escapeRegExp(name)}['"]?:\\s*['"]?link:${escapeRegExp(target)}['"]?\\s*$`,
     "m"

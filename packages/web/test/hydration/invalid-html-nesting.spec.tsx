@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  */
 // #4875: the server writes the tree as the JSX nests it, and when that
@@ -10,7 +10,7 @@
 // (INVALID_HTML_NESTING, or the key-miss hint for a dropped <form>). The
 // markup below is renderToString's output for each app.
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
-import { hydrate } from "@novajs/web";
+import { hydrate } from "@nova_js/web";
 import { createSignal, flush, For } from "nova-js";
 
 const container = document.createElement("div");

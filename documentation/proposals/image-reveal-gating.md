@@ -147,7 +147,7 @@ Consequences, stated so they are reviewed rather than discovered:
 
 Mirror the stylesheet path exactly.
 
-**Discovery.** Both compilers (`@novajs/babel-plugin`, `@novajs/compiler` —
+**Discovery.** Both compilers (`@nova_js/babel-plugin`, `@nova_js/compiler` —
 parity is mandatory, shared test expectations) emit a registration call for
 each *eligible* `<img>` in SSR output. Static `<img src="literal">` is a pure
 string today, so this cannot be a runtime-only change. Eligible:

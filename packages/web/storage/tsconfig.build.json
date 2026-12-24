@@ -12,7 +12,7 @@
       // at ../../src instead pulls those sources into the program and either
       // breaks the build (rootDir: ./src) or nests the emit under
       // storage/types/storage/src (rootDir: ..) where consumers can't find it.
-      "@novajs/web": ["../../types/index.d.ts"]
+      "@nova_js/web": ["../../types/index.d.ts"]
     }
   },
   "include": ["./src"]

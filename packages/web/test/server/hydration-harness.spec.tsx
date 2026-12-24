@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  *
  * Server half of the hydration parity harness (#2801).
  *
@@ -16,7 +16,7 @@
  */
 import { AsyncLocalStorage } from "node:async_hooks";
 import { describe, expect, test } from "vitest";
-import type { RequestEvent, ResponseStub } from "@novajs/web";
+import type { RequestEvent, ResponseStub } from "@nova_js/web";
 import {
   scenarios,
   fallbackHoleFailures,

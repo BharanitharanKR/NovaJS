@@ -18,14 +18,14 @@
  */
 import { AsyncLocalStorage } from "node:async_hooks";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { getRequestEvent, respond } from "@novajs/web";
+import { getRequestEvent, respond } from "@nova_js/web";
 import {
   GET as serverGET,
   createServerReference,
   decodeResponse,
   handleServerFunctionRequest,
   registerServerReference
-} from "@novajs/web/server-functions/server";
+} from "@nova_js/web/server-functions/server";
 
 const RequestContext = Symbol.for("nova.RequestContext");
 const BODY_FORMAT_HEADER = "X-Server-Function-Format";

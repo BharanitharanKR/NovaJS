@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  *
  * #4807: two sibling `<Loading>` boundaries after an element, all under one
  * parent. `a` answers before `b`, so the server streams a's fragment, then

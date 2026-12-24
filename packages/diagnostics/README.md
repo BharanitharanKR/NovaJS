@@ -1,18 +1,18 @@
 # Nova Diagnostics
 
-> **Nova 2.0.** This package consumes the unstable `DEV` surface of `@novajs/signals` and versions in lockstep with the rest of the fixed group.
+> **Nova 2.0.** This package consumes the unstable `DEV` surface of `@nova_js/signals` and versions in lockstep with the rest of the fixed group.
 
-Agent-consumable diagnostics harness for Nova. Development builds of `@novajs/signals` expose two channels: **diagnostics** (structured events for reactive anti-patterns — untracked reads, writes in owned scopes, lifecycle leaks, each with a stable code) and **attribution** (why every scope re-ran, what changed to cause it, and what it cost). This package captures both into a single serializable artifact and layers assertions, budgets, test matchers, and a browser bridge on top — so correctness, update granularity, and wasted recomputes become things a test suite or an AI agent can check mechanically instead of eyeballing.
+Agent-consumable diagnostics harness for Nova. Development builds of `@nova_js/signals` expose two channels: **diagnostics** (structured events for reactive anti-patterns — untracked reads, writes in owned scopes, lifecycle leaks, each with a stable code) and **attribution** (why every scope re-ran, what changed to cause it, and what it cost). This package captures both into a single serializable artifact and layers assertions, budgets, test matchers, and a browser bridge on top — so correctness, update granularity, and wasted recomputes become things a test suite or an AI agent can check mechanically instead of eyeballing.
 
-**Dev-only.** Everything here requires a development build of `@novajs/signals`; in production builds the `DEV` export is undefined and `captureArtifact` throws. Nothing from this package should ship in a production bundle.
+**Dev-only.** Everything here requires a development build of `@nova_js/signals`; in production builds the `DEV` export is undefined and `captureArtifact` throws. Nothing from this package should ship in a production bundle.
 
 ## Capturing artifacts
 
 `captureArtifact` runs a scenario with both channels open and folds what they saw into one artifact:
 
 ```ts
-import { captureArtifact } from "@novajs/diagnostics";
-import { createRoot, createSignal, createMemo, flush } from "@novajs/signals";
+import { captureArtifact } from "@nova_js/diagnostics";
+import { createRoot, createSignal, createMemo, flush } from "@nova_js/signals";
 
 const { artifact } = await captureArtifact(
   () => {
@@ -34,7 +34,7 @@ artifact.attribution; // { reruns, costs, holds, feedback } — who re-ran, why,
 
 `attribution.holds` lists every hold the scenario caused — a write that landed on async work and stayed staged until the data settled — with what was held, what blocked it, how long the user waited (measured from the interaction when the web runtime stamped one), and which affordances acknowledged it (`isPending:posts`, `latest:page`, `optimistic:todos`, `affects:list`) or none. `attribution.feedback` folds those into ranked tables: `sources` (per async source: holds, silent ms, acknowledged-by counts, long holds (tail past the long-hold threshold), the interactions held), `interactions` (per user event: re-run work caused beside time held — the two INP hazards on one row), `flights` (per async source: flights started, landed, and abandoned before landing — the re-ask storm) and `fallbacks` (per loading boundary: time its fallback was shown, and how often that was a sub-150ms flash).
 
-Options: `scenario` labels the artifact, `attribution: false` captures diagnostics only, and an options object is passed through to the engine's `enable()` (`@novajs/signals/attribution`); the capture holds the shared engine for its duration and releases only its own hold, so a profiler track or an APM adapter enabled beside it is undisturbed. `artifactToJSONL(artifact)` emits line-oriented output for offline or agent-side analysis.
+Options: `scenario` labels the artifact, `attribution: false` captures diagnostics only, and an options object is passed through to the engine's `enable()` (`@nova_js/signals/attribution`); the capture holds the shared engine for its duration and releases only its own hold, so a profiler track or an APM adapter enabled beside it is undisturbed. `artifactToJSONL(artifact)` emits line-oriented output for offline or agent-side analysis.
 
 **Clocks.** Every `at` in the artifact — a re-run's start, a hold's, a record's — is on the capturing process's `performance.now()` clock; `artifact.timeOrigin` (epoch milliseconds, the process's `performance.timeOrigin`) anchors it, so `timeOrigin + at` is the absolute time of anything in the artifact and two captures from one process line up. Durations (`selfMs`, `holdMs`, `durationMs`) are already relative. Re-runs are stored as the engine emits them: `nodeId` names the scope (stable across its runs in the process, distinct between scopes), so runs of unnamed effects still fold to one scope offline; the live node never leaves the process (in-process, `OBSERVE.records.subscribe("rerun", (event, node) => …)` hands it over beside the record).
 
@@ -43,8 +43,8 @@ Options: `scenario` labels the artifact, `attribution: false` captures diagnosti
 Beside findings and attribution the artifact carries **records** — `artifact.records`, the runtimes' `OBSERVE.records` channel folded into one table per record type, on either platform. Over a server render the evidence is **waits and calls**: run `renderToStream` (or `renderToString`) as the scenario:
 
 ```ts
-import { captureArtifact, expectNoDiagnostics } from "@novajs/diagnostics";
-import { renderToStream } from "@novajs/web";
+import { captureArtifact, expectNoDiagnostics } from "@nova_js/diagnostics";
+import { renderToStream } from "@nova_js/web";
 
 const { artifact } = await captureArtifact(() => renderToStream(() => <App />), {
   scenario: "profile page",
@@ -59,7 +59,7 @@ artifact.records.frame; // every frame stream produced (side: "server"): id, she
 
 `boundary` is one row per `<Loading>` boundary that **waited** (a boundary that rendered on its first pass has nothing to attribute): how long it held its content up (`durationMs`), how long finished content then sat behind `<Reveal>` siblings (`heldMs`), how many render passes it took (`passes` — `2` is one round of async, more is a sequential chain) and how it ended (`outcome`: settled, the `renderToString` fallback, a client-only handoff, an error). `invocation` is one row per server-function execution; a direct call made during a boundary's pass carries that boundary's `id` in `boundary`, so a boundary's wait reads as the calls it consisted of. `frame` is one row per frame stream a server component rendered to (a server-function response through `frameTransformResult`): time to the shell (`shellMs`) and to `complete` (`durationMs`), how it ended, and a census of what the stream carried (`fragments`, `slots`, `regions`, `errors`); a server-function response that is a frame stream has an invocation row and a frame row with the same `id`. The runtime derives two dev checks from the same facts — `SSR_BOUNDARY_WATERFALL` for a sequential chain of waits and `SSR_CLIENT_CONTENT_MASKED` for client-only content that surfaced only after a wait — so `expectNoDiagnostics` catches them without reading the tables.
 
-In the browser (the in-process capture in a jsdom test, or the bridge under Playwright) the same tables hold the page's **requests**: `artifact.records.call` is one row per server-function call the client made — `id`, `method`, `durationMs` (the whole wait the caller saw), `outcome`, `status` — and `artifact.records.frame` rows with `side: "client"` are the frame streams it applied (`address` is the local boundary the stream was remapped onto; `outcome` adds `truncated` for a body that ended early). A `call` and the server's `invocation` of the same `id` differ by the wire; a `frame` seen from both sides joins by `id` and `version`. `artifact.records.recovery` is the client's side of a server hand-off: one row per `<Loading>` boundary that rendered its children as fresh client DOM because the server could not produce the fragment (`outcome: "client"` on the server's `boundary` row of the same `id`) — `waitedMs` is the fallback the person looked at while the server was still trying, `renderMs` the fresh render. The tables are always present; one is empty when nothing of its kind happened. Their row types are the runtimes' own — `BoundaryEvent`/`RecoveryEvent` from `nova-js`, `InvocationEvent`/`FrameEvent`/`CallEvent` from `@novajs/web` — which is why those two packages are (type-only) peers of this one. JSONL egress adds one line per record, `type` naming its table.
+In the browser (the in-process capture in a jsdom test, or the bridge under Playwright) the same tables hold the page's **requests**: `artifact.records.call` is one row per server-function call the client made — `id`, `method`, `durationMs` (the whole wait the caller saw), `outcome`, `status` — and `artifact.records.frame` rows with `side: "client"` are the frame streams it applied (`address` is the local boundary the stream was remapped onto; `outcome` adds `truncated` for a body that ended early). A `call` and the server's `invocation` of the same `id` differ by the wire; a `frame` seen from both sides joins by `id` and `version`. `artifact.records.recovery` is the client's side of a server hand-off: one row per `<Loading>` boundary that rendered its children as fresh client DOM because the server could not produce the fragment (`outcome: "client"` on the server's `boundary` row of the same `id`) — `waitedMs` is the fallback the person looked at while the server was still trying, `renderMs` the fresh render. The tables are always present; one is empty when nothing of its kind happened. Their row types are the runtimes' own — `BoundaryEvent`/`RecoveryEvent` from `nova-js`, `InvocationEvent`/`FrameEvent`/`CallEvent` from `@nova_js/web` — which is why those two packages are (type-only) peers of this one. JSONL egress adds one line per record, `type` naming its table.
 
 ## Assertions and budgets
 
@@ -73,7 +73,7 @@ import {
   expectNoWaste, // no re-runs whose recompute produced an unchanged value
   expectNoSilentHolds, // every hold was acknowledged on screen (optional tolerance in ms)
   expectHoldBudget // no hold, acknowledged or not, outlasted N ms
-} from "@novajs/diagnostics";
+} from "@nova_js/diagnostics";
 
 expectNoDiagnostics(artifact);
 expectRerunBudget(artifact, 2, { scope: "doubled" });
@@ -103,7 +103,7 @@ Budgets make the same limits declarative and checked-in. A `ScenarioBudget` boun
 
 ## Vitest matchers
 
-Importing `@novajs/diagnostics/vitest` (e.g. from a `setupFiles` entry) registers matchers that wrap the helpers:
+Importing `@nova_js/diagnostics/vitest` (e.g. from a `setupFiles` entry) registers matchers that wrap the helpers:
 
 ```ts
 expect(artifact).toHaveNoDiagnostics();
@@ -117,18 +117,18 @@ expect(artifact).toStayWithinBudget(budget);
 
 ## Browser capture
 
-The same artifacts can be captured from a real page. `@novajs/diagnostics/browser` installs an in-page bridge on `globalThis.__NOVA_DIAGNOSTICS__` — it must be bundled **with the app** so it shares the app's `@novajs/signals` instance:
+The same artifacts can be captured from a real page. `@nova_js/diagnostics/browser` installs an in-page bridge on `globalThis.__NOVA_DIAGNOSTICS__` — it must be bundled **with the app** so it shares the app's `@nova_js/signals` instance:
 
 ```ts
 // dev entry
-import { installDiagnosticsBridge } from "@novajs/diagnostics/browser";
+import { installDiagnosticsBridge } from "@nova_js/diagnostics/browser";
 installDiagnosticsBridge();
 ```
 
-`@novajs/diagnostics/playwright` drives that bridge from Node. It is typed structurally against `page.evaluate`, so Playwright is not a dependency — any page-like object works:
+`@nova_js/diagnostics/playwright` drives that bridge from Node. It is typed structurally against `page.evaluate`, so Playwright is not a dependency — any page-like object works:
 
 ```ts
-import { captureBrowserArtifact } from "@novajs/diagnostics/playwright";
+import { captureBrowserArtifact } from "@nova_js/diagnostics/playwright";
 
 const { artifact } = await captureBrowserArtifact(
   page,
@@ -143,7 +143,7 @@ The bridge also answers live queries against an open session without closing it 
 
 ## Dev-server endpoint
 
-`@novajs/vite-plugin` can inject the bridge and expose capture control over HTTP at `/__nova/diagnostics` (its `diagnostics` option), letting out-of-process tools — including agents — begin/end captures and run live queries against a running dev server. `@novajs/diagnostics/protocol` publishes the wire types for that endpoint; the plugin re-declares the literals against these types so the two release independently without drifting.
+`@nova_js/vite-plugin` can inject the bridge and expose capture control over HTTP at `/__nova/diagnostics` (its `diagnostics` option), letting out-of-process tools — including agents — begin/end captures and run live queries against a running dev server. `@nova_js/diagnostics/protocol` publishes the wire types for that endpoint; the plugin re-declares the literals against these types so the two release independently without drifting.
 
 ## Skills
 

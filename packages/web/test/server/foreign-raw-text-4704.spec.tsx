@@ -1,8 +1,8 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  */
 import { describe, expect, test } from "vitest";
-import { renderToString } from "@novajs/web";
+import { renderToString } from "@nova_js/web";
 
 // In HTML, <style> and <script> are raw text. Under <svg> and <math> they are
 // ordinary elements whose text parses as markup and character references, so

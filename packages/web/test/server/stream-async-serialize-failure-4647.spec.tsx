@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  *
  * solidjs/solid#4647: a serialized async value whose answer the serializer
  * cannot handle. The key already went into the payload as a pending promise
@@ -21,7 +21,7 @@
  */
 import vm from "node:vm";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
-import { getHydrationWriter, renderToStream, type ServerErrorContext } from "@novajs/web";
+import { getHydrationWriter, renderToStream, type ServerErrorContext } from "@nova_js/web";
 import { createMemo, Loading, onCleanup } from "nova-js";
 import { settle, watchEscapes } from "./stream-settle-harness.js";
 

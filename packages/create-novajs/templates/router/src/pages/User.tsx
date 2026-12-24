@@ -1,5 +1,5 @@
 import { Show, createMemo, isPending } from "nova-js";
-import type { RouteProps } from "@novajs/router";
+import type { RouteProps } from "@nova_js/router";
 import { getUser } from "../api";
 import { paths } from "../router";
 

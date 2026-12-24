@@ -9,7 +9,7 @@
 // order the transform visits functions (post-bubble program order — the
 // repeated-names fixture pins that order byte-for-byte). The name is a JS
 // identifier and never contains `-`, so `id.split("-")[1]` is always the
-// file hash — @novajs/vite-plugin's dev server relies on exactly that read.
+// file hash — @nova_js/vite-plugin's dev server relies on exactly that read.
 //
 // This suite is the differential half: expected ids are computed here by an
 // INDEPENDENT implementation — the xxhash32 the retired Babel pass used
@@ -117,7 +117,7 @@ const hashHex = input => xxHash32(input, 0).toString(16);
 
 // --- Compiling --------------------------------------------------------------
 
-const RUNTIME = "@novajs/web/server-functions";
+const RUNTIME = "@nova_js/web/server-functions";
 
 function ids(source, { filename, root, mode = "server" }) {
   const result = transformDirectives(source, {

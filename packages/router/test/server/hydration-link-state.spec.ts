@@ -3,7 +3,7 @@
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 import { build, createServer, type Plugin, type ViteDevServer } from "vite";
-import novaPlugin from "@novajs/vite-plugin";
+import novaPlugin from "@nova_js/vite-plugin";
 import { vi } from "vitest";
 
 const { JSDOM, VirtualConsole } = createRequire(import.meta.url)("jsdom");
@@ -16,7 +16,7 @@ const sources = new Map<string, string>([
   [
     clientEntry,
     `
-      import { hydrate } from "@novajs/web";
+      import { hydrate } from "@nova_js/web";
       import { createApp } from "${fixture}";
       const app = createApp();
       const dispose = hydrate(() => <app.App />, document.getElementById("app"));
@@ -26,8 +26,8 @@ const sources = new Map<string, string>([
   [
     serverEntry,
     `
-      import { createRequestEvent, generateHydrationScript, renderToStream } from "@novajs/web";
-      import { provideRequestEvent } from "@novajs/web/storage";
+      import { createRequestEvent, generateHydrationScript, renderToStream } from "@nova_js/web";
+      import { provideRequestEvent } from "@nova_js/web/storage";
       import { createApp } from "${fixture}";
       export function start(url) {
         const event = createRequestEvent(new Request(url));

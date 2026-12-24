@@ -1,14 +1,14 @@
 /**
  * Agent diagnostics surface (dev serve only).
  *
- * Enabled automatically when the app declares `@novajs/diagnostics` in
+ * Enabled automatically when the app declares `@nova_js/diagnostics` in
  * its package.json (the `diagnostics` option overrides: `true` forces it
  * on and errors if the package is missing, `false` opts out entirely).
  *
  * Three pieces:
  * - an injected client module (virtual, imported by index.html or the
  *   start-mode client entry) that installs the in-page bridge from the
- *   app's own `@novajs/diagnostics` and answers requests over Vite's
+ *   app's own `@nova_js/diagnostics` and answers requests over Vite's
  *   WebSocket custom events;
  * - a collector that forwards requests to the page and correlates
  *   responses by id;
@@ -16,7 +16,7 @@
  *   any out-of-process consumer (agent, MCP tool, curl) can drive capture
  *   sessions without holding a WebSocket.
  *
- * `@novajs/diagnostics` is deliberately a type-only dependency of this
+ * `@nova_js/diagnostics` is deliberately a type-only dependency of this
  * plugin: the runtime bridge always comes from the app's own installed
  * copy, so plugin releases and diagnostics releases stay uncoupled. The
  * wire constants are re-declared here with types imported from the
@@ -29,25 +29,29 @@ import { type Plugin, withFilter } from 'vite';
 import { escapeRegExp, exactIds } from '../hook-filters.js';
 import { joinBase } from '../http.js';
 
-type Protocol = typeof import('@novajs/diagnostics/protocol');
+type Protocol = typeof import('@nova_js/diagnostics/protocol');
 const DIAGNOSTICS_ENDPOINT: Protocol['DIAGNOSTICS_ENDPOINT'] = '/__nova/diagnostics';
 const REQUEST_EVENT: Protocol['DIAGNOSTICS_REQUEST_EVENT'] = 'nova:diagnostics:request';
 const RESPONSE_EVENT: Protocol['DIAGNOSTICS_RESPONSE_EVENT'] = 'nova:diagnostics:response';
 
-type DiagnosticsResponse = import('@novajs/diagnostics/protocol').DiagnosticsResponse;
+type DiagnosticsResponse = import('@nova_js/diagnostics/protocol').DiagnosticsResponse;
 
-export const DIAGNOSTICS_PACKAGE = '@novajs/diagnostics';
+export const DIAGNOSTICS_PACKAGE = '@nova_js/diagnostics';
 export const DIAGNOSTICS_CLIENT_ID = 'virtual:nova-diagnostics/client';
 
-const METHODS = ['begin', 'end', 'active', 'whyDidRun', 'costs'] as const satisfies readonly (
-  | import('@novajs/diagnostics/protocol').DiagnosticsMethod
-)[];
+const METHODS = [
+  'begin',
+  'end',
+  'active',
+  'whyDidRun',
+  'costs',
+] as const satisfies readonly import('@nova_js/diagnostics/protocol').DiagnosticsMethod[];
 
 /** How long the endpoint waits for a page to answer before failing the call. */
 const RESPONSE_TIMEOUT_MS = 10_000;
 
 /**
- * Whether the app *declares* `@novajs/diagnostics` — the auto-enable
+ * Whether the app *declares* `@nova_js/diagnostics` — the auto-enable
  * signal. Declaration in the nearest package.json (walking up from the
  * Vite root, so a `client/` root still finds the app manifest) rather
  * than node_modules presence: presence-based detection escapes the app
@@ -199,7 +203,7 @@ export function novaDiagnostics(mode: true | 'auto' = 'auto'): Plugin {
         });
         if (!resolved || resolved.id.startsWith('__vite-optional-peer-dep:')) {
           this.error(
-            `[@novajs/vite-plugin] the diagnostics surface requires ${DIAGNOSTICS_PACKAGE} ` +
+            `[@nova_js/vite-plugin] the diagnostics surface requires ${DIAGNOSTICS_PACKAGE} ` +
               'installed in the app (it provides the in-page bridge). Install it as a ' +
               'development dependency, or set `diagnostics: false` to opt out.',
           );
@@ -240,9 +244,7 @@ export function novaDiagnostics(mode: true | 'auto' = 'auto'): Plugin {
       server.printUrls = () => {
         originalPrintUrls();
         const local = server.resolvedUrls?.local[0];
-        const endpoint = local
-          ? new URL(DIAGNOSTICS_ENDPOINT, local).href
-          : DIAGNOSTICS_ENDPOINT;
+        const endpoint = local ? new URL(DIAGNOSTICS_ENDPOINT, local).href : DIAGNOSTICS_ENDPOINT;
         server.config.logger.info(
           `  ➜  Nova diagnostics: ${endpoint} ` +
             `(GET status; POST {"method":"begin"|"end"|"whyDidRun"|"costs"})` +
@@ -316,20 +318,18 @@ export function novaDiagnostics(mode: true | 'auto' = 'auto'): Plugin {
         // Broadcast; with several open tabs the first responder wins. Good
         // enough for the agent loop (one page under test); revisit with
         // client targeting if multi-page capture ever matters.
-        const response = await new Promise<DiagnosticsResponse | { timeout: string }>(
-          (resolve) => {
-            const timer = setTimeout(() => {
-              pending.delete(id);
-              resolve({
-                timeout:
-                  `No page answered within ${RESPONSE_TIMEOUT_MS}ms. The connected page ` +
-                  'may predate `diagnostics: true` — reload it.',
-              });
-            }, RESPONSE_TIMEOUT_MS);
-            pending.set(id, { resolve, timer });
-            server.ws.send(REQUEST_EVENT, { id, method: body.method, params: body.params });
-          },
-        );
+        const response = await new Promise<DiagnosticsResponse | { timeout: string }>((resolve) => {
+          const timer = setTimeout(() => {
+            pending.delete(id);
+            resolve({
+              timeout:
+                `No page answered within ${RESPONSE_TIMEOUT_MS}ms. The connected page ` +
+                'may predate `diagnostics: true` — reload it.',
+            });
+          }, RESPONSE_TIMEOUT_MS);
+          pending.set(id, { resolve, timer });
+          server.ws.send(REQUEST_EVENT, { id, method: body.method, params: body.params });
+        });
 
         if ('timeout' in response) {
           sendJson(res, 504, { error: response.timeout });

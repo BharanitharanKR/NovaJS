@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { createSignal, Show, type ParentProps } from "nova-js";
-import { render } from "@novajs/web";
+import { render } from "@nova_js/web";
 import { createRouter, memoryHistory, useNavigate } from "../src/index.js";
 
 const wait = (ms: number) => new Promise(r => setTimeout(r, ms));

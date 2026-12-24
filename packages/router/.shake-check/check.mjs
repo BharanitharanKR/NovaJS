@@ -4,17 +4,17 @@
 // codec-bearing /server entry must never appear in a client bundle.
 //
 // Three passes:
-//   1. "external" — the flat dist/index.js with nova-js/@novajs/web
+//   1. "external" — the flat dist/index.js with nova-js/@nova_js/web
 //      external and `isServer` unfoldable (worst case, mirrors esbuild-class
 //      bundlers). The flat bundle is the no-build fallback and is built with
 //      inlineDynamicImports, so events.ts's lazy serverForms fallback — and
 //      with it action.ts/query.ts — is inlined BY DESIGN (see
 //      rollup.config.js); only the flash codec markers apply.
-//   2. "browser" — the flat bundle with @novajs/web resolved to its browser
+//   2. "browser" — the flat bundle with @nova_js/web resolved to its browser
 //      production build (`isServer` folds to false). Same inlining caveat;
 //      everything flash-related must be gone.
 //   3. "split" — the per-module `nova`-condition output (dist/index.jsx)
-//      that every @novajs/vite-plugin app consumes, compiled with
+//      that every @nova_js/vite-plugin app consumes, compiled with
 //      babel-preset-solid and code splitting allowed. This is where the
 //      data-layer guarantee lives: the entry chunk must exclude
 //      action/query/flash entirely, with the serverForms delegation
@@ -34,7 +34,7 @@ const dataLayerMarkers = {
   "action.ts": ["Only POST forms are supported", "routerActionSubmitHooks"],
   "query.ts": ["Cannot find cache context", "cacheKeyOp"]
 };
-// The bare "@novajs/web/server-functions/server" specifier is allowed to
+// The bare "@nova_js/web/server-functions/server" specifier is allowed to
 // survive in the external flat pass: `isServer` can't fold there, so the
 // decoder wiring keeps its import. Conditions-resolving bundlers drop it
 // (browser/split passes prove that); these markers assert the codec's
@@ -66,7 +66,7 @@ async function flatPass(mode) {
     input: join(here, "entry.js"),
     external: browser
       ? id => id === "nova-js"
-      : id => id === "nova-js" || id.startsWith("@novajs/"),
+      : id => id === "nova-js" || id.startsWith("@nova_js/"),
     treeshake: { moduleSideEffects: "no-external" },
     plugins: browser
       ? [nodeResolve({ browser: true, exportConditions: ["browser", "production", "import"] })]

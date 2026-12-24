@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  *
  * Document-face fallback residue (chat example, 2026-08-10): a slot fill
@@ -18,7 +18,7 @@
  */
 import { afterEach, describe, expect, test, vi } from "vitest";
 import { flush, Loading } from "nova-js";
-import { hydrate } from "@novajs/web";
+import { hydrate } from "@nova_js/web";
 import { installServerComponents, createFrameHost } from "../../frames/src/client.js";
 import { createJSONDataTable } from "../../serialization/src/serializer.js";
 

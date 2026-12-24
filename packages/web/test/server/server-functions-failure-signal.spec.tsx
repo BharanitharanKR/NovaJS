@@ -15,16 +15,16 @@
  */
 import { AsyncLocalStorage } from "node:async_hooks";
 import { afterAll, afterEach, beforeAll, describe, expect, it } from "vitest";
-import { markSafeError, respond } from "@novajs/web";
+import { markSafeError, respond } from "@nova_js/web";
 import {
   ERROR_HEADER,
   handleServerFunctionRequest,
   registerServerFunction
-} from "@novajs/web/server-functions/server";
+} from "@nova_js/web/server-functions/server";
 
 // not re-exported from the server entry; the wire name is the contract here
 const BODY_FORMAT_HEADER = "X-Server-Function-Format";
-import { createServerReference } from "@novajs/web/server-functions/client";
+import { createServerReference } from "@nova_js/web/server-functions/client";
 
 const RequestContext = Symbol.for("nova.RequestContext");
 

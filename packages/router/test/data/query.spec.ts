@@ -4,13 +4,8 @@ import {
   GET,
   createServerReference,
   getServerFunctionMetadata
-} from "@novajs/web/server-functions";
-import {
-  query,
-  revalidate,
-  cacheKeyOp,
-  hashKey
-} from "../../src/data/query.js";
+} from "@nova_js/web/server-functions";
+import { query, revalidate, cacheKeyOp, hashKey } from "../../src/data/query.js";
 import { createMockRouter } from "../helpers.js";
 
 const mockRouter = createMockRouter();

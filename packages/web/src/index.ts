@@ -54,7 +54,7 @@ export {
 
 /**
  * Build-time constant indicating whether code is running on the server. This
- * client entry sets it to `false`; the matching server entry (`@novajs/web`
+ * client entry sets it to `false`; the matching server entry (`@nova_js/web`
  * resolved through the `nova` server export condition) sets it to `true`.
  *
  * Bundlers can dead-code-eliminate branches gated on `isServer`, so guarding
@@ -63,7 +63,7 @@ export {
  *
  * @example
  * ```ts
- * import { isServer } from "@novajs/web";
+ * import { isServer } from "@nova_js/web";
  *
  * if (!isServer) {
  *   // Browser-only: tree-shaken out of the SSR bundle.
@@ -83,7 +83,7 @@ export const isServer: boolean = false;
  *
  * @example
  * ```ts
- * import { isDev } from "@novajs/web";
+ * import { isDev } from "@nova_js/web";
  *
  * if (isDev) {
  *   console.warn("debug-only path");
@@ -257,7 +257,7 @@ function portalImpl(props: { mount?: Element | ShadowRoot; children: JSX.Element
 }
 
 // `dynamicComponent` lives in `nova-js` (renderer-agnostic). Re-exported so
-// existing `@novajs/web` imports keep working. The tag arm stays here.
+// existing `@nova_js/web` imports keep working. The tag arm stays here.
 export type { DynamicOptions } from "nova-js";
 export { dynamicComponent } from "nova-js";
 

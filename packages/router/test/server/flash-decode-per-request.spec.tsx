@@ -5,9 +5,9 @@
 // A decode cached on the instance restarted with every new router, so the
 // seeding read never settled and the stream retried forever.
 import { Errored, Loading } from "nova-js";
-import { createRequestEvent, renderToStream, type JSX } from "@novajs/web";
-import { provideRequestEvent } from "@novajs/web/storage";
-import { decodeFlashCookie, encodeFlashCookie } from "@novajs/web/server-functions/server";
+import { createRequestEvent, renderToStream, type JSX } from "@nova_js/web";
+import { provideRequestEvent } from "@nova_js/web/storage";
+import { decodeFlashCookie, encodeFlashCookie } from "@nova_js/web/server-functions/server";
 import { formAction, useSubmissions } from "../../src/data/action.js";
 import { provideFlashDecoder } from "../../src/routing.js";
 import { createRouter } from "../../src/index.js";

@@ -2,14 +2,14 @@ const babel = require("@babel/core");
 const plugin = require("../index");
 
 describe("Nova 2.0 defaults", () => {
-  test("omitted options use @novajs/web and auto-import control-flow components", () => {
+  test("omitted options use @nova_js/web and auto-import control-flow components", () => {
     const { code } = babel.transformSync(`const view = <For each={list}>{item => item}</For>;`, {
       plugins: [plugin],
       configFile: false,
       babelrc: false,
       filename: "input.jsx"
     });
-    expect(code).toContain('from "@novajs/web"');
+    expect(code).toContain('from "@nova_js/web"');
     expect(code).toMatch(/For as _\$For/);
   });
 

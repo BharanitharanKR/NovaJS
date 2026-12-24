@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  *
  * The Kobalte-shaped component chain (test/harness/polymorphic.tsx) must
@@ -10,7 +10,7 @@
  * it means so the plumbing can change underneath without moving the target.
  */
 import { describe, expect, test } from "vitest";
-import { render } from "@novajs/web";
+import { render } from "@nova_js/web";
 import { flush } from "nova-js";
 import { forms, makeRows, TriggerList, type Row } from "./harness/polymorphic.jsx";
 

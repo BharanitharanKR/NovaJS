@@ -1,6 +1,6 @@
 import { expect, test, vi } from "vitest";
 import { createMemo, onCleanup } from "nova-js";
-import { renderToStream, ssr, escape } from "@novajs/web";
+import { renderToStream, ssr, escape } from "@nova_js/web";
 import { watchEscapes } from "./stream-settle-harness.js";
 
 for (const timing of ["before render", "before then", "after then"] as const) {

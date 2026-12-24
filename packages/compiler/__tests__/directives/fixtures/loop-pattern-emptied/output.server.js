@@ -1,5 +1,5 @@
-import { createServerReference as createServerReference_1 } from "@novajs/web/server-functions";
-import { registerServerReference as registerServerReference_1 } from "@novajs/web/server-functions";
+import { createServerReference as createServerReference_1 } from "@nova_js/web/server-functions";
+import { registerServerReference as registerServerReference_1 } from "@nova_js/web/server-functions";
 import { rows, meta } from "./db";
 // A for-of left pattern whose every element is rewrite-orphaned: the loop
 // binding cannot be removed whole (the iteration must survive), so the

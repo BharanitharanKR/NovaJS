@@ -240,7 +240,7 @@ describe("merge", () => {
   it("writes to a merged object are no-ops; a copy is a plain object (#3384)", () => {
     // The result is a view over its sources, never a copy: assigning onto it
     // changes nothing (a consumer that needs its own object copies it first,
-    // and the copy carries no $SOURCES). @novajs/html builds its own objects
+    // and the copy carries no $SOURCES). @nova_js/html builds its own objects
     // and merges once for exactly this reason.
     const props = merge({ type: "button", label: "a" }, { disabled: false }) as Record<
       string,

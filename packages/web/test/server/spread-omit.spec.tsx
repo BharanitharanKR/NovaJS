@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  *
  * SSR spread over omit() of a merge proxy (#3014). merge() flattens nested
  * merges via a hidden $SOURCES read; omit()'s forwarding proxy used to tunnel
@@ -8,7 +8,7 @@
  * mergeProps(statics, rest)) leaked the omitted keys into the HTML.
  */
 import { describe, expect, test } from "vitest";
-import { renderToString } from "@novajs/web";
+import { renderToString } from "@nova_js/web";
 import { createSignal, merge, omit } from "nova-js";
 import { viewOf, type MergeView, type OmitView } from "nova-js/internal";
 

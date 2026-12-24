@@ -1,13 +1,13 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  */
 import { describe, expect, test, vi, beforeEach, afterEach } from "vitest";
 import { createMemo, createSignal, flush, Errored, Loading } from "nova-js";
-import { hydrate, insert } from "@novajs/web";
+import { hydrate, insert } from "@nova_js/web";
 import type * as WebServer from "../../types/server.js";
 
-declare module "@novajs/web/jsx-runtime" {
+declare module "@nova_js/web/jsx-runtime" {
   namespace JSX {
     interface IntrinsicElements {
       "my-widget": JSX.HTMLAttributes<HTMLElement>;

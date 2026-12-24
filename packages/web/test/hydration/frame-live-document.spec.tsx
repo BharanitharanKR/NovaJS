@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  *
  * The document face of a live server component (Stage 8 B3; RFC 11 §9.5,
@@ -35,7 +35,7 @@
  */
 import { afterEach, describe, expect, test, vi } from "vitest";
 import { flush } from "nova-js";
-import { hydrate } from "@novajs/web";
+import { hydrate } from "@nova_js/web";
 import { installServerComponents } from "../../frames/src/client.js";
 import { createServerReference, live } from "../../server-functions/src/client.js";
 import { frameAddress } from "../../server-functions/src/shared.js";

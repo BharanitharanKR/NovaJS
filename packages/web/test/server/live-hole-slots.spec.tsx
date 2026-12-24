@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  *
  * A live markup hole that calls a slot stays live. A call's position in the
  * hole keeps the id the render gave it, so a re-run finds the occurrences

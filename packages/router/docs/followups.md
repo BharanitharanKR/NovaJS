@@ -35,7 +35,7 @@ What remains is the first paint: claims are client-only, so the server's HTML
 carries no `aria-current` / `data-active`, and a page without JavaScript never
 gets them. Rendering them on the server needs an SSR-side claim (a hook the
 server runtime calls for claimable elements, letting a consumer add
-attributes) — a platform hook in `@novajs/web`, with a cost on every
+attributes) — a platform hook in `@nova_js/web`, with a cost on every
 server-rendered anchor, so it wants a design of its own.
 
 ## Changeable route subtrees

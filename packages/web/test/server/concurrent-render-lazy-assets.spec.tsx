@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  *
  * `lazy()`'s `preload()` and `moduleUrl` × concurrent renders. Both are
  * called outside the component's own render — a router warming a route, a
@@ -14,7 +14,7 @@
  * the render that resolved it.
  */
 import { describe, expect, test } from "vitest";
-import { renderToStream, renderToString } from "@novajs/web";
+import { renderToStream, renderToString } from "@nova_js/web";
 import { createMemo, getOwner, lazy, runWithOwner, type Owner } from "nova-js";
 
 function delay(ms: number) {

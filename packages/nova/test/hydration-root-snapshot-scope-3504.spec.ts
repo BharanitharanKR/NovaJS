@@ -10,7 +10,7 @@
  * held until hydration ends, then replays.
  */
 import { describe, expect, test, afterEach } from "vitest";
-import { flush, onSettled, createMemo as coreMemo } from "@novajs/signals";
+import { flush, onSettled, createMemo as coreMemo } from "@nova_js/signals";
 import {
   enableHydration,
   sharedConfig,

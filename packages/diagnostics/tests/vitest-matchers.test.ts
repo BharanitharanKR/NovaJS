@@ -1,4 +1,4 @@
-import { createEffect, createRoot, createSignal, flush } from "@novajs/signals";
+import { createEffect, createRoot, createSignal, flush } from "@nova_js/signals";
 import { captureArtifact } from "../src/index.js";
 import "../src/vitest.js";
 import { deterministicAttribution } from "./helpers.js";

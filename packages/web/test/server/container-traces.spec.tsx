@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  */
 // The container tier at the slot border (DR-2 case 3), real core: nova
 // projections passed as slot args serialize as TRACES — snapshot then patch
@@ -15,10 +15,10 @@
 //    boundary like any server async read.
 //
 // The trace resolver is installed by the entries themselves (src/index.server.ts
-// and frames/src/server.ts): importing @novajs/web here is what arms it,
+// and frames/src/server.ts): importing @nova_js/web here is what arms it,
 // which is exactly the no-wiring contract apps get.
 import { describe, expect, test } from "vitest";
-import { renderToStream, Loading } from "@novajs/web";
+import { renderToStream, Loading } from "@nova_js/web";
 import { createStore, createProjection, createMemo } from "nova-js";
 import {
   renderServerComponent,

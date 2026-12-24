@@ -5,7 +5,7 @@
 // `isExcluded` walks work on nova-js's SSR owners in every tier. Before the
 // reservation, `ownerPath` needed a server-side shim and `OBSERVE.exclude` was
 // a silent no-op for a server owner outside dev. Prints one JSON result.
-import { Errored, createComponent, escape, renderToString, ssr } from "@novajs/web";
+import { Errored, createComponent, escape, renderToString, ssr } from "@nova_js/web";
 import { OBSERVE, getOwner } from "nova-js";
 
 const fallback = err => ssr(["<p>", "</p>"], escape(String(err().message)));

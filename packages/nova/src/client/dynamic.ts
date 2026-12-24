@@ -1,11 +1,11 @@
-import { forgetThrownRead, onCleanup, untrack, type Setter } from "@novajs/signals";
+import { forgetThrownRead, onCleanup, untrack, type Setter } from "@nova_js/signals";
 import type { Element as NovaElement } from "../types.js";
 import type { Component, ComponentProps } from "./component.js";
 import { $DEVCOMP, IS_DEV } from "./core.js";
 import { createMemo, createSignal, sharedConfig } from "./hydration.js";
 
 /**
- * Options for `dynamicComponent` (and for `@novajs/web`'s `dynamic`, which
+ * Options for `dynamicComponent` (and for `@nova_js/web`'s `dynamic`, which
  * passes them through to the same core).
  */
 export interface DynamicOptions {
@@ -282,7 +282,7 @@ function staticDynamic(component: any, tagArm?: TagArm): Component<any> {
  * `dynamic` for a source that only ever answers with a component — never a
  * tag name. A reactive, optionally async source; a stable `Component` back;
  * `{ static: true }` and `{ deferStream: true }`. The source's type excludes
- * strings, so a tag name is a compile error here — use `@novajs/web`'s
+ * strings, so a tag name is a compile error here — use `@nova_js/web`'s
  * `dynamic` for one.
  *
  * Cost model, which is the reason this exists: `dynamic` must be able to

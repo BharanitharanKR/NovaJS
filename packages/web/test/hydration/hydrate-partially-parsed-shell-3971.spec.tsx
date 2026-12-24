@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  *
  * #3971: an `async` entry can run hydrate() while the parser is still inside
@@ -13,7 +13,7 @@
  */
 import { afterEach, describe, expect, test } from "vitest";
 import { createSignal, enableHydration, flush } from "nova-js";
-import { hydrate } from "@novajs/web";
+import { hydrate } from "@nova_js/web";
 
 enableHydration();
 

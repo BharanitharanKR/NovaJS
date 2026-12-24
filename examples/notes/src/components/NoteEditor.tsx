@@ -16,9 +16,9 @@
 // the regions that actually show. The live preview reuses the same
 // NotePreview the note's server component renders — the shared-module half of
 // the demo.
-import { formAction } from "@novajs/router";
+import { formAction } from "@nova_js/router";
 import { createSignal, untrack } from "nova-js";
-import { redirect } from "@novajs/web";
+import { redirect } from "@nova_js/web";
 import * as db from "~/server/db";
 import NotePreview from "./NotePreview";
 

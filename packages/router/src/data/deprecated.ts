@@ -12,7 +12,7 @@ export const action: typeof formAction = /* #__PURE__ */ (() => {
     if (!warned) {
       warned = true;
       console.warn(
-        "[@novajs/router] `action` is deprecated and will be removed in the next major; use `formAction` instead."
+        "[@nova_js/router] `action` is deprecated and will be removed in the next major; use `formAction` instead."
       );
     }
     return (formAction as any).apply(this, args);

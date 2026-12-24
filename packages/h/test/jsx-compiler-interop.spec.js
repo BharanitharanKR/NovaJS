@@ -1,6 +1,6 @@
 /**
  * Interop test: consume components shaped the way
- * `@novajs/babel-plugin` compiles them from within
+ * `@nova_js/babel-plugin` compiles them from within
  * `h(...)`. The components below are **hand-written to match the
  * compiler's output shape** — `template(...)` + `cloneNode` + `insert`
  * + `effect(setAttribute(…))` — rather than wired through the actual
@@ -12,7 +12,7 @@
 
 import { createRoot, createSignal, flush } from "nova-js";
 import h from "../src/hyperscript.js";
-import * as r from "@novajs/web";
+import * as r from "@nova_js/web";
 
 // -- precanned compiler-output components ------------------------------
 

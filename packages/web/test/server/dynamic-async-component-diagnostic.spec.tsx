@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  */
 // DYNAMIC_ASYNC_COMPONENT (#3666): an async dynamic() instance is an ordinary
 // async memo whose landing serializes for the client to adopt. Three landings
@@ -11,7 +11,7 @@
 // finding is recorded and the memo rejects with the message, which the
 // enclosing <Errored> / `onError` contains like any render error.
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
-import { Errored, Loading, dynamic, renderToStream } from "@novajs/web";
+import { Errored, Loading, dynamic, renderToStream } from "@nova_js/web";
 import { OBSERVE, type DiagnosticEvent } from "nova-js";
 import { frameTransformDirectResult, ServerComponentPlugin } from "../../frames/src/frame-sink.js";
 

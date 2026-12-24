@@ -6,7 +6,7 @@
 // are not-ready until the snapshot lands, then a read-only store the
 // batches keep updating, latched when the trace ends.
 import { afterEach, describe, expect, test } from "vitest";
-import { createOwner } from "@novajs/signals";
+import { createOwner } from "@nova_js/signals";
 import { createRoot, createRenderEffect, flush, Loading } from "../src/index.js";
 import { enableHydration, sharedConfig } from "../src/index.js";
 import { materializeContainerTrace } from "../src/client/container-trace.js";

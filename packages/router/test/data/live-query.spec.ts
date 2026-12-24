@@ -4,7 +4,7 @@ import {
   createServerReference,
   getServerFunctionMetadata,
   live
-} from "@novajs/web/server-functions";
+} from "@nova_js/web/server-functions";
 import { liveQuery } from "../../src/data/liveQuery.js";
 import { deliverFlightData, revalidate } from "../../src/data/query.js";
 

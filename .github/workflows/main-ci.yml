@@ -35,7 +35,7 @@ jobs:
     run: pnpm install
 
   # The compiler resolves to the workspace (pnpm-workspace.yaml overrides),
-  # so suites that load it through @novajs/vite-plugin (element, web) need
+  # so suites that load it through @nova_js/vite-plugin (element, web) need
   # the local binding built — the root build script skips the Rust build.
   - uses: dtolnay/rust-toolchain@stable
   - uses: Swatinem/rust-cache@v2
@@ -43,7 +43,7 @@ jobs:
       workspaces: packages/compiler
 
   - name: Building compiler binding
-    run: pnpm --filter @novajs/compiler run build
+    run: pnpm --filter @nova_js/compiler run build
 
   - name: Building
     run: pnpm run build
@@ -75,7 +75,7 @@ jobs:
         '*/dist'
         '*/types'
 
- # @novajs/babel-plugin peers @babel/core ^7 || ^8 and keeps its own 7.x
+ # @nova_js/babel-plugin peers @babel/core ^7 || ^8 and keeps its own 7.x
  # helpers, so this runs its suite against the core a Babel 8 user installs.
  babel-8:
   runs-on: ubuntu-latest
@@ -91,7 +91,7 @@ jobs:
     run: pnpm install
 
   - name: Building babel plugin
-    run: pnpm --filter @novajs/babel-plugin run build
+    run: pnpm --filter @nova_js/babel-plugin run build
 
   - name: Swapping in @babel/core 8
     run: |
@@ -131,7 +131,7 @@ jobs:
       workspaces: packages/compiler
 
   - name: Building compiler binding
-    run: pnpm --filter @novajs/compiler run build
+    run: pnpm --filter @nova_js/compiler run build
 
   - name: Building
     run: pnpm run build

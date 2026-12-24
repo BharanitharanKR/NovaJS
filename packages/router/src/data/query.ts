@@ -30,7 +30,7 @@ import {
   isServerFunction,
   REVALIDATE_HEADER,
   takeHydrationValue
-} from "@novajs/web";
+} from "@nova_js/web";
 // The redirect carrier's name and decoder are the exception: two pure,
 // dependency-free bindings off a `sideEffects: false` entry, so they
 // tree-shake to a few hundred bytes without dragging the codec in (the same
@@ -39,7 +39,7 @@ import {
   decodeRedirectHeaderValue,
   REDIRECT_HEADER,
   subscribeFlightData
-} from "@novajs/web/server-functions";
+} from "@nova_js/web/server-functions";
 import { useRouter, getIntent, getInPreloadFn } from "../routing.js";
 import type { CacheEntry, Navigator, NarrowResponse, RouterContext } from "../types.js";
 import { isUnderBase } from "../utils.js";
@@ -470,7 +470,7 @@ query.clear = () => getCache().clear();
 
 /**
  * The reserved `X-Revalidate` key meaning every entry — `revalidate: "*"`
- * on `@novajs/web`'s response helpers (`REVALIDATE_ALL` there). The
+ * on `@nova_js/web`'s response helpers (`REVALIDATE_ALL` there). The
  * host-independent spelling of "all", for hosts whose default is narrower
  * than this router's.
  */

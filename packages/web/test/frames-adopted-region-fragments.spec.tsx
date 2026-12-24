@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  */
 // Regression for #2978: a deferred fragment INSIDE an adopted server-component
@@ -31,7 +31,7 @@
 // up front and each test adopts its own fid.
 import { afterAll, beforeAll, describe, expect, test, vi } from "vitest";
 import { createRoot, enableHydration, flush, Loading } from "nova-js";
-import { hydrate } from "@novajs/web";
+import { hydrate } from "@nova_js/web";
 import { installServerComponents, createFrameHost } from "../frames/src/client.js";
 import { createJSONDataTable } from "../serialization/src/serializer.js";
 import { encodeFrameChunk } from "./wire-fixture.js";

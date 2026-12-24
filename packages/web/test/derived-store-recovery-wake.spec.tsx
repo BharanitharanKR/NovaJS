@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  */
 // async-gen campaign 1 (seed 3289), E3 store twin, minimized case 1: a

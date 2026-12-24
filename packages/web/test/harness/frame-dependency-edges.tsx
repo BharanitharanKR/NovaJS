@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  *
  * Dependency edges under deferred hydration. The route shell owns shared
  * state and provides it through context; the server component places slot
@@ -38,7 +38,7 @@ import {
   type Accessor,
   type Setter
 } from "nova-js";
-import { dynamic, type JSX } from "@novajs/web";
+import { dynamic, type JSX } from "@nova_js/web";
 
 export const FID = "frame-edges/page";
 export const ARGS = ["page"];

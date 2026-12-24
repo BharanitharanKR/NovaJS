@@ -1,8 +1,8 @@
-import { DEV as _DEV, OBSERVE as _OBSERVE, type Dev, type Observe } from "@novajs/signals";
+import { DEV as _DEV, OBSERVE as _OBSERVE, type Dev, type Observe } from "@nova_js/signals";
 import { serverSlots } from "./observe.js";
 import { installConsoleFooter } from "../console-footer.js";
 
-// From mock signals (same exports that index.ts pulls from @novajs/signals)
+// From mock signals (same exports that index.ts pulls from @nova_js/signals)
 export {
   $PROXY,
   $TRACK,
@@ -121,7 +121,7 @@ export type {
   DiagnosticListener,
   DiagnosticSeverity,
   DiagnosticSubject
-} from "@novajs/signals";
+} from "@nova_js/signals";
 // The record this entry emits — `OBSERVE.records.subscribe("boundary", …)`
 // — and the surface it declares onto `OBSERVE.server`.
 export type { BoundaryEvent, BoundaryLive, BoundaryListener, ServerTrace } from "./observe.js";
@@ -139,7 +139,7 @@ export type {
 // Component helpers and types
 export * from "./component.js";
 export { dynamicComponent, type DynamicOptions } from "./dynamic.js";
-/** @internal — tag-arm core behind `dynamicComponent` and `@novajs/web`'s `dynamic`. */
+/** @internal — tag-arm core behind `dynamicComponent` and `@nova_js/web`'s `dynamic`. */
 export { dynamicCore } from "./dynamic.js";
 
 // Flow controls
@@ -270,7 +270,7 @@ export function syncThenable(value: any): { then(fn: (value: any) => void): void
 /** @internal */
 export const UNASKED: PromiseLike<never> = { then() {} } as any;
 // The server-component half of client hydration (client/hydration.ts;
-// installed by `@novajs/web/frames`' client through `nova-js/internal`).
+// installed by `@nova_js/web/frames`' client through `nova-js/internal`).
 // Mirrored for export parity, inert: there is no claim window, hold or
 // reveal ledger on a server.
 /** @internal */
@@ -283,7 +283,7 @@ export function forwardIteratorReturn(it: any, value?: any): any {
 // Observe / dev — same shape as the client entry. Both literals are replaced
 // per build (dist/server.dev.* → both true, dist/server.* → both false; a
 // server.observe.* arrives with the first server wiring site), so the dev
-// artifact exposes @novajs/signals' OBSERVE object — its `diagnostics`
+// artifact exposes @nova_js/signals' OBSERVE object — its `diagnostics`
 // channel is the bus server-side findings report through — and prod exports
 // `undefined`. The server reimplements reactivity, so attribution and the
 // graph helpers have nothing to introspect here; the channel is what's shared.

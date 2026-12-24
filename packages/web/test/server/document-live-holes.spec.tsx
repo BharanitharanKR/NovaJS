@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  */
 // Live markup holes on the DOCUMENT face (Stage 4, producer half) against
 // the real core: a server component rendered inline at t=0 marks its thunk
@@ -18,7 +18,7 @@
 //     ENDING at all is the hold/release proof.
 import { describe, expect, test } from "vitest";
 import vm from "node:vm";
-import { renderToStream, Loading } from "@novajs/web";
+import { renderToStream, Loading } from "@nova_js/web";
 import { createMemo } from "nova-js";
 import { frameTransformDirectResult, ServerComponentPlugin } from "../../frames/src/frame-sink.js";
 

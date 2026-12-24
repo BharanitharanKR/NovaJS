@@ -28,8 +28,8 @@ import {
   until,
   useContext
 } from "nova-js";
-import { getRequestEvent, isServer } from "@novajs/web";
-import { broadcast, live } from "@novajs/web/server-functions";
+import { getRequestEvent, isServer } from "@nova_js/web";
+import { broadcast, live } from "@nova_js/web/server-functions";
 import { IdentityContext, mintId } from "~/identity";
 import { colorOf, PALETTE, SIZES } from "~/kinds";
 import * as room from "~/server/room";

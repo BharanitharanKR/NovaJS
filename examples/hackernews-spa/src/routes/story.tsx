@@ -3,7 +3,7 @@ import {
   type RouteParams,
   type RoutePreloadFuncArgs,
   type RouteProps
-} from "@novajs/router";
+} from "@nova_js/router";
 import { For, Show, createMemo } from "nova-js";
 import Comment from "~/components/comment";
 import * as hn from "~/server/hn";

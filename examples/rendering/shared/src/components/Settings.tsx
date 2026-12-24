@@ -1,5 +1,5 @@
 import { createSignal, createUniqueId } from "nova-js";
-import { Portal } from "@novajs/web";
+import { Portal } from "@nova_js/web";
 
 const Settings = () => {
   const [text, setText] = createSignal("Hi");

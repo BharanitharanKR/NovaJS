@@ -14,12 +14,12 @@ import { gzipSync } from "node:zlib";
 const here = dirname(fileURLToPath(import.meta.url));
 
 const BASELINE = "./baseline/package/dist/index.js";
-// The `nova` condition is what every bundled project resolves (@novajs/vite-plugin
+// The `nova` condition is what every bundled project resolves (@nova_js/vite-plugin
 // puts it first, SSR or not): index.jsx + the per-module tsc output, compiled by
 // the app's nova preset. The flat dist/index.js only serves no-build usage.
 const V1 = "../dist/index.jsx";
 
-const SHIMMED = ["nova-js/web", "@novajs/web", "@novajs/web/server-functions"];
+const SHIMMED = ["nova-js/web", "@nova_js/web", "@nova_js/web/server-functions"];
 const EXT = "\0ext:";
 
 /** isServer folds to false; everything else re-exports from an external id. */

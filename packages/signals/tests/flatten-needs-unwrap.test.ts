@@ -4,7 +4,7 @@
  * `<For>`/`<Repeat>`/memo accessor) followed at the same level by an array
  * child containing no functions (a fragment) reset the flag, so `flatten`
  * returned the plain results array with the raw accessor still inside it
- * instead of the resolving wrapper. `@novajs/web` masked this with its
+ * instead of the resolving wrapper. `@nova_js/web` masked this with its
  * insertExpression function branch; universal renderers passed the raw memo
  * to the host's insertNode and crashed.
  */

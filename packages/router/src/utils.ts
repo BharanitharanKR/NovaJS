@@ -1,5 +1,5 @@
 import { createMemo, getOwner, runWithOwner } from "nova-js";
-import { isServer } from "@novajs/web";
+import { isServer } from "@nova_js/web";
 import type {
   StandardSchemaV1,
   MatchFilter,
@@ -27,7 +27,9 @@ export function normalizePath(path: string, omitSlash: boolean = false) {
  */
 export const comparablePath = (path: string) => {
   const p = normalizePath(path.split(/[?#]/, 1)[0]);
-  return (isServer && isPlainPath(p) ? p : new URL(mockBase + p).pathname).toLowerCase().replace(/\/$/, "");
+  return (isServer && isPlainPath(p) ? p : new URL(mockBase + p).pathname)
+    .toLowerCase()
+    .replace(/\/$/, "");
 };
 
 // characters `URL` keeps verbatim in a special-scheme path (no `%`, `\`)

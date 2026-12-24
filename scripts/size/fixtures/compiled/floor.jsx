@@ -4,7 +4,7 @@
 // is what a real template costs on top of the runtime a hand-written app
 // already pays for (`template`, `insert` of a text hole, `delegateEvents`
 // and the delegated-handler property).
-import { render } from "@novajs/web";
+import { render } from "@nova_js/web";
 import { createSignal } from "nova-js";
 
 function Counter() {

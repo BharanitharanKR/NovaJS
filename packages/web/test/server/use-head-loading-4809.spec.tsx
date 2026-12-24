@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  *
  * Server half of #4809 (see test/harness/use-head-loading-4809.tsx). The head
  * registry's readiness probe suspends the boundary by throwing out of its

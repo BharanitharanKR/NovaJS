@@ -29,7 +29,7 @@ describe('JSX codegen per transform', () => {
     try {
       const client = await server.environments.client.transformRequest('/src/Page.tsx');
       const ssr = await server.environments.ssr.transformRequest('/src/Page.tsx');
-      const { renderToString } = await server.ssrLoadModule('@novajs/web');
+      const { renderToString } = await server.ssrLoadModule('@nova_js/web');
       const { default: Page } = await server.ssrLoadModule('/src/Page.tsx');
       const html = renderToString(() => Page({ name: 'x' })) as string;
       return { client: client!.code, ssr: ssr!.code, html };

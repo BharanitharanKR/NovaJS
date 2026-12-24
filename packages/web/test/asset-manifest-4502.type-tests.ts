@@ -3,9 +3,9 @@
 // index signature carries those metadata strings, so a read by key is an
 // entry only once narrowed. Compile-only — runs under `test-types`
 // (tsconfig.test.json). Both the source declaration and the published
-// `@novajs/web` one (the client entry's server mock) are checked.
+// `@nova_js/web` one (the client entry's server mock) are checked.
 import type { AssetManifest } from "../src/server.js";
-import type { AssetManifest as PublishedAssetManifest } from "@novajs/web";
+import type { AssetManifest as PublishedAssetManifest } from "@nova_js/web";
 import { renderToStream } from "../src/server.js";
 
 // The issue's literal.
@@ -37,7 +37,7 @@ renderToStream(() => null, { manifest });
 renderToStream(() => null, { manifest: published });
 renderToStream(() => null, { manifest: stamped });
 
-// `@novajs/vite-plugin`'s `ViteManifest` (structural copy, 3.0.0-next.50)
+// `@nova_js/vite-plugin`'s `ViteManifest` (structural copy, 3.0.0-next.50)
 // stays assignable to the renderer option, and so does the shape it can
 // move to once this lands (an index signature carrying `_entry`).
 type PluginEntry = {

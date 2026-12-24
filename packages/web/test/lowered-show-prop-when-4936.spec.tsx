@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  *
  * #4936: a `<Show>` whose `when` is a prop and whose callback renders the
@@ -11,7 +11,7 @@
  */
 import { describe, expect, test } from "vitest";
 import { createSignal, flush, Show } from "nova-js";
-import { render } from "@novajs/web";
+import { render } from "@nova_js/web";
 
 describe("#4936: a prop `when` read by a Show callback", () => {
   test("a JSX child is made once and is the node rendered", () => {

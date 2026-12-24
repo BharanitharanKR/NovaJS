@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  */
 // Lifecycle matrix — T=0 DOCUMENT ADOPTION × LIVE MARKUP HOLES (Stage 4,

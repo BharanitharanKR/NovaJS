@@ -1,4 +1,4 @@
-import { createEffect, createMemo, createRoot, createSignal, flush } from "@novajs/signals";
+import { createEffect, createMemo, createRoot, createSignal, flush } from "@nova_js/signals";
 import {
   assertBudget,
   assertBudgetFile,

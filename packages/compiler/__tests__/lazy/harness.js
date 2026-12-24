@@ -2,7 +2,7 @@
 //
 // The reference for this pass is FROZEN: every fixture carries a committed
 // `expected.js` generated one final time from the Babel implementation in
-// @novajs/vite-plugin (`src/lazy-module-url.ts` at commit 380d2f0), normalized
+// @nova_js/vite-plugin (`src/lazy-module-url.ts` at commit 380d2f0), normalized
 // through the same Babel re-print used below (see fixtures/README.md). The
 // lazy-parity suite compares the native `transformLazy` output — normalized
 // the same way — against those files; the frozen files are the spec and

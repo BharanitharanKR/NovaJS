@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  */
 
@@ -7,7 +7,7 @@
 // isPending(copy) read in JSX while a sibling async memo holds the write.
 import { describe, expect, test } from "vitest";
 import { createMemo, createSignal, flush, isPending } from "nova-js";
-import { render } from "@novajs/web";
+import { render } from "@nova_js/web";
 
 const delay = <T = void,>(ms: number, value?: T) =>
   new Promise<T>(r => setTimeout(r, ms, value as T));

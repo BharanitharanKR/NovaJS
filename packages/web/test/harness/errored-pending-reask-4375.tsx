@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  *
  * #4375: an async memo `m0` the server answers with a rejection, read only
  * through a dependent async memo `m1` whose pending state the page shows
@@ -12,7 +12,7 @@
  * writes the chunks test/hydration/errored-pending-reask-4375.spec.tsx replays.
  */
 import { createMemo, createSignal, Errored, isPending, latest, Loading, Show } from "nova-js";
-import { isServer } from "@novajs/web";
+import { isServer } from "@nova_js/web";
 
 const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));
 const RealPromise = Promise;

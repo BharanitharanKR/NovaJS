@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  */
 // Dependency edges — client half: a plain store goes by its root's name. A
 // setter call on it mounts only the unmounted occurrences that read the

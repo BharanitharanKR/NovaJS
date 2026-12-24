@@ -1,4 +1,4 @@
-import { render } from "@novajs/web";
+import { render } from "@nova_js/web";
 import { vi } from "vitest";
 import {
   createRouter,
@@ -137,7 +137,9 @@ describe("paths nodes under hashHistory", () => {
       () => (
         <Router>
           {p => (
-            (navigate = useNavigate()), (link = useLinkState(() => Router.paths.about)), p.children
+            (navigate = useNavigate()),
+            (link = useLinkState(() => Router.paths.about)),
+            p.children
           )}
         </Router>
       ),

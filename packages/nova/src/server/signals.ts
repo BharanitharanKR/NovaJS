@@ -1,12 +1,12 @@
-// Mock @novajs/signals for server-side rendering
+// Mock @nova_js/signals for server-side rendering
 // Re-exports infrastructure from the real package, reimplements reactive primitives as pull-based.
 
-import { $REFRESH, from as signalsFrom, type FromSource } from "@novajs/signals";
+import { $REFRESH, from as signalsFrom, type FromSource } from "@nova_js/signals";
 import { brandFrom, isLiveSource } from "../from.js";
 export { $REFRESH };
-export type { FromSource } from "@novajs/signals";
+export type { FromSource } from "@nova_js/signals";
 
-// === Re-exports from @novajs/signals (infrastructure — no reactive scheduling) ===
+// === Re-exports from @nova_js/signals (infrastructure — no reactive scheduling) ===
 //
 // Owner runtime (`createOwner`, `runWithOwner`, `getOwner`, `isDisposed`,
 // `onCleanup`, `getNextChildId`, `createContext`, `setContext`, `getContext`,
@@ -26,9 +26,9 @@ export {
   SUPPORTS_PROXY,
   enableExternalSource,
   enforceLoadingBoundary
-} from "@novajs/signals";
+} from "@nova_js/signals";
 
-export { flatten } from "@novajs/signals";
+export { flatten } from "@nova_js/signals";
 
 /**
  * Server `from`: the same stream as the client's, so the per-`ssrSource`
@@ -66,7 +66,7 @@ export function from<T>(source: FromSource<T>): AsyncIterable<T> {
     }
   });
 }
-export { snapshot, omit, storePath, isStatic, markRaw, $PROXY, $TRACK } from "@novajs/signals";
+export { snapshot, omit, storePath, isStatic, markRaw, $PROXY, $TRACK } from "@nova_js/signals";
 
 // === Type re-exports ===
 
@@ -75,7 +75,7 @@ import type {
   ProjectionOptions,
   Refreshable,
   StoreOptions
-} from "@novajs/signals";
+} from "@nova_js/signals";
 
 export type SourceAccessor<T> = Refreshable<SignalAccessor<T>>;
 
@@ -112,7 +112,7 @@ export type {
   CustomPartial,
   Part,
   PathSetter
-} from "@novajs/signals";
+} from "@nova_js/signals";
 
 // === Local imports ===
 
@@ -123,7 +123,7 @@ import {
   NotReadyError,
   NoOwnerError,
   ContextNotFoundError
-} from "@novajs/signals";
+} from "@nova_js/signals";
 
 import type {
   Accessor,
@@ -142,7 +142,7 @@ import type {
   StoreSetter,
   Context,
   UntilOptions
-} from "@novajs/signals";
+} from "@nova_js/signals";
 
 import { sharedConfig, NoHydrateContext } from "./shared.js";
 import {
@@ -155,7 +155,7 @@ import {
   markFlight,
   recordFinding
 } from "./diagnostics.js";
-import type { DiagnosticSubject } from "@novajs/signals";
+import type { DiagnosticSubject } from "@nova_js/signals";
 
 // === Lean SSR Owner Runtime ===
 //
@@ -301,7 +301,7 @@ export function peekNextChildId(owner: Owner): string {
  * effect: a pending hole slot (`ssrScope`) is folded into the prefix
  * arithmetically — the same string `materializeId` would build — without
  * materializing it onto the owner. `undefined` outside an id-carrying tree.
- * `@novajs/web` snapshots it around an unscoped hole's evaluation: a hole
+ * `@nova_js/web` snapshots it around an unscoped hole's evaluation: a hole
  * that moved it took ids from the enclosing counter, which the client
  * allocates at a different time (`UNSCOPED_HOLE_ALLOCATED_IDS`).
  */
@@ -316,7 +316,7 @@ export function devPeekNextChildId(): string | undefined {
 }
 
 // Monotonic count of owner creations in this process — the reactive-scope
-// creation stamp. The live-hole engine (`@novajs/web` server runtime)
+// creation stamp. The live-hole engine (`@nova_js/web` server runtime)
 // diffs it around a hole evaluation to detect render-once work: memos,
 // boundaries, and stateful components all allocate owners, so a hole whose
 // evaluation moves this stamp is not safely re-runnable and latches instead
@@ -811,7 +811,7 @@ interface ServerComputation<T = any> {
 
 /**
  * Live-source brand (registered symbol — set by the transport's `live()`
- * declaration in `@novajs/web`; registered so separately bundled
+ * declaration in `@nova_js/web`; registered so separately bundled
  * copies agree). A branded iterable is a STANDING ANSWER — every yield is
  * the complete current value and the source re-yields current state on any
  * invocation — not a bounded trace whose completion ends the response.
@@ -844,7 +844,7 @@ const LIVE_SOURCE = Symbol.for("nova.LiveSource");
  *   holds — and doesn't close one the serializer is still pumping.
  *
  * Seats are handed out by `shareAsyncIterable`, which is what the border
- * walk in `@novajs/web` calls on each iterable in a serialized value
+ * walk in `@nova_js/web` calls on each iterable in a serialized value
  * (`toBorderForm`) and what the iterable branches below open for their own
  * reads. A seat is counted from the moment it is handed out — reserved,
  * not merely opened — so a face that prepares a value for the serializer
@@ -951,7 +951,7 @@ function createSharedSource(source: AsyncIterable<any>): SharedSource {
  * an async iterable whose first `[Symbol.asyncIterator]()` is the cursor
  * reserved by this call, and whose later ones open further seats. A seat,
  * or one of the runtime's own channel wrappers, is returned as is.
- * @internal — the border walk's hook (`@novajs/web`) and the runtime's
+ * @internal — the border walk's hook (`@nova_js/web`) and the runtime's
  * own iterable reads; the client has no server render to share under.
  */
 export function shareAsyncIterable<T>(source: AsyncIterable<T>): AsyncIterable<T> {
@@ -1122,7 +1122,7 @@ function createDeferredPromise<T>(): DeferredPromise<T> {
 }
 
 // Object-thenable detection (Promises/A+ shape) — mirrors the client async
-// runtime (`isThenable` in @novajs/signals core/async.ts). Custom thenables,
+// runtime (`isThenable` in @nova_js/signals core/async.ts). Custom thenables,
 // cache wrappers, and cross-realm promises must take the async path like
 // native Promises (#2858).
 function isThenable<T>(value: any): value is PromiseLike<T> {
@@ -1426,7 +1426,7 @@ export function createMemo<T>(
   options?: ServerMemoOptions<T>
 ): SourceAccessor<T | undefined> {
   // Sync fast path — set by the compiler-emitted `_$memo()` / `_$effect()`
-  // wrappers (see `@novajs/web`'s `render.js`) and by internal control-flow
+  // wrappers (see `@nova_js/web`'s `render.js`) and by internal control-flow
   // primitives (mapArray, repeat, Show, Switch, children, lazy). These
   // computes are statically guaranteed never to return a Promise /
   // AsyncIterable, so we skip the full async-aware ServerComputation /
@@ -1630,14 +1630,14 @@ export function createMemo<T>(
  *
  * Used by:
  *   - the compiler-emitted `_$memo()` / `_$effect()` wrappers
- *     (`@novajs/web`'s `render.js`)
+ *     (`@nova_js/web`'s `render.js`)
  *   - internal control-flow primitives (mapArray, repeat, Show, Switch,
  *     children flatten, lazy outer)
  *
  * Architecture note: SSR retry is owned by the streaming engine, not the
  * memo. When a hole pulls and the body throws `NotReadyError`, the engine
  * pushes the hole back into `result.h`/`result.p` and re-pulls when the
- * source promise resolves (see `resolveSSRNode` in `@novajs/web`). So
+ * source promise resolves (see `resolveSSRNode` in `@nova_js/web`). So
  * we just don't latch a pending result — the next pull recomputes.
  *
  * Caches:
@@ -1963,7 +1963,7 @@ function processResult<T>(
   };
 
   // Async-iterable takes precedence over thenable, mirroring the client
-  // runtime's detection order (`handleAsync` in @novajs/signals core/async.ts).
+  // runtime's detection order (`handleAsync` in @nova_js/signals core/async.ts).
   if (typeof (result as any)?.[Symbol.asyncIterator] !== "function" && isThenable<T>(result)) {
     const slot: SlotRecord | undefined = id && ctx ? (ctx as any)[SLOTS]?.[id] : undefined;
     const serializes = !!(ctx?.async && ctx.serialize && id && !noHydrate);
@@ -2685,7 +2685,7 @@ export function createRenderEffect<const T>(
 /**
  * @deprecated Do not use in new code: `createEffect(compute, effect)` for
  * reactive side effects, `onSettled` for one-time post-render DOM work.
- * Retained only to ease 1.x migration — see the JSDoc in `@novajs/signals`.
+ * Retained only to ease 1.x migration — see the JSDoc in `@nova_js/signals`.
  */
 export function createTrackedEffect(
   compute: () => void | (() => void),
@@ -2930,7 +2930,7 @@ const projectionTraces = new WeakMap<object, ProjectionTrace>();
  * an async projection (including plain stores and settled sync projections
  * — both are constants within a response and serialize as plain data).
  *
- * @internal — consumed by the serialization layer (@novajs/web).
+ * @internal — consumed by the serialization layer (@nova_js/web).
  */
 export function getProjectionTrace(value: unknown): ProjectionTrace | undefined {
   return typeof value === "object" && value !== null ? projectionTraces.get(value) : undefined;
@@ -4000,7 +4000,7 @@ export { NoHydrateContext };
 //    strictly instead, because that entry's raw source is a plausible
 //    runtime; this one's is not, and the artifact specs pin the replace).
 //  - A value branded with `markSafeError` (`Symbol.for("nova.SafeError")`,
-//    registered so this needs nothing from `@novajs/web`) is intentional
+//    registered so this needs nothing from `@nova_js/web`) is intentional
 //    client-facing content and passes through.
 //  - One verdict per original PER SCOPE: the same error reaches this through
 //    several roads (the boundary's catch, the channel it rejected, a Loading
@@ -4024,7 +4024,7 @@ export { NoHydrateContext };
 // see `verdictOf`), at first sight, with where the failure was met; its
 // return, when not `undefined`, is the wire value — the author's intent,
 // like a `wrapInvocation` mapping, not second-guessed. Two tiers, as
-// `wrapInvocation` has: ambient (`configureServerErrors` in `@novajs/web`,
+// `wrapInvocation` has: ambient (`configureServerErrors` in `@nova_js/web`,
 // parked on `globalThis` under a registered symbol so a bundled build and an
 // instrumented `--import`ed copy share it) and per request
 // (`renderToStream(code, { onError })`, the server-function handler's
@@ -4935,7 +4935,7 @@ export function flush() {}
 export function resetErrorHalt() {}
 
 // The client error hook has no server half: a server render's failures
-// reach `configureServerErrors` (see @novajs/web). Stubs so isomorphic
+// reach `configureServerErrors` (see @nova_js/web). Stubs so isomorphic
 // setup code can call the client registration unguarded.
 export interface ClientErrorContext {
   ownerPath?: string[];

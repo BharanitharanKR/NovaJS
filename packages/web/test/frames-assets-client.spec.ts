@@ -4,7 +4,7 @@
 // (`ensureStylesheet`, `applyInlineStyles`, `#segmentReady`'s style term).
 // Pinned before anything moved (frames savings pass §3 row C5: the SC layer
 // audit's one 0-coverage gap, §2.4) and kept through the move: the code is
-// now the ASSETS TIER (`@novajs/web/frames/assets`, frames/src/
+// now the ASSETS TIER (`@nova_js/web/frames/assets`, frames/src/
 // assets-tier.ts), resident here — the tier's load is warmed once, so these
 // pins read the gate and the pass as a warm page does; the tier's own
 // timing (what happens while it is NOT resident) is

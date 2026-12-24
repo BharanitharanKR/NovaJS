@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  */
 import { describe, expect, test } from "vitest";
 import {
@@ -16,7 +16,7 @@ import {
   dynamic,
   Dynamic,
   useHead
-} from "@novajs/web";
+} from "@nova_js/web";
 import {
   NoHydration,
   createEffect,
@@ -668,7 +668,7 @@ describe("SSR Streaming — deferStream", () => {
   // previous allSettled snapshot's continuation. Pre-fix the newly-registered
   // deferStream blocker was never re-awaited: the shell flushed with the
   // skeleton and the content streamed later, defeating deferStream for the
-  // exact shape @novajs/router/fs generates.
+  // exact shape @nova_js/router/fs generates.
   test("deferStream holds the shell when its boundary mounts behind a lazy root hole (#3047)", async () => {
     const Route: Component = () => {
       const data = createMemo(async () => asyncValue("Team Roster", 30), {

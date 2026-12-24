@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  */
 // Lifecycle matrix — mount kind: REMOUNT AFTER UNMOUNT (away/back), in three

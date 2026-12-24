@@ -3,7 +3,7 @@ export default function About() {
     <section class="page">
       <h1>About</h1>
       <p>
-        This app uses <code>@novajs/router</code>: config-object routes, lazy pages, typed params
+        This app uses <code>@nova_js/router</code>: config-object routes, lazy pages, typed params
         and plain <code>&lt;a&gt;</code> links.
       </p>
       <p class="muted">

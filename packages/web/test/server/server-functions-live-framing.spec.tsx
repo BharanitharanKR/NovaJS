@@ -21,7 +21,7 @@ import {
   registerServerFunction,
   registerServerReference,
   live as liveServer
-} from "@novajs/web/server-functions/server";
+} from "@nova_js/web/server-functions/server";
 import {
   EventStreamReader,
   GET,
@@ -29,7 +29,7 @@ import {
   createServerReference,
   live,
   positionDigest
-} from "@novajs/web/server-functions/client";
+} from "@nova_js/web/server-functions/client";
 // the DEV client artifact, for the diagnostic that folds out of the prod one
 // prettier-ignore
 // @ts-ignore — the dist file has no adjacent type declarations.

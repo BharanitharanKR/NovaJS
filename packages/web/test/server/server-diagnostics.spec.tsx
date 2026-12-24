@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  */
 // Server findings on `OBSERVE.diagnostics` (server-dev-build-plan P1/P2, RFC
 // 08 server section). Two kinds of site, two gates:
@@ -35,10 +35,10 @@ import {
   renderToStream,
   renderToString,
   useHead
-} from "@novajs/web";
+} from "@nova_js/web";
 import { OBSERVE, createMemo, lazy, NotReadyError, type DiagnosticEvent } from "nova-js";
 import { sharedConfig } from "nova-js/internal";
-import type { JSX } from "@novajs/web";
+import type { JSX } from "@nova_js/web";
 
 function delay(ms: number) {
   return new Promise(r => setTimeout(r, ms));

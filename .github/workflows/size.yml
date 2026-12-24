@@ -46,13 +46,13 @@ jobs:
           node-version-file: ".nvmrc"
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      # The examples' builds load the workspace @novajs/compiler through the
+      # The examples' builds load the workspace @nova_js/compiler through the
       # vite plugin; the root build skips the Rust build, so build the binding.
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
         with:
           workspaces: packages/compiler
-      - run: pnpm --filter @novajs/compiler run build
+      - run: pnpm --filter @nova_js/compiler run build
       - run: pnpm build
       - run: npm ci --no-audit --no-fund
         working-directory: scripts/size
@@ -95,7 +95,7 @@ jobs:
           workspaces: base/packages/compiler
       - run: pnpm install --frozen-lockfile
         working-directory: base
-      - run: pnpm --filter @novajs/compiler run build
+      - run: pnpm --filter @nova_js/compiler run build
         working-directory: base
       - run: pnpm build
         working-directory: base

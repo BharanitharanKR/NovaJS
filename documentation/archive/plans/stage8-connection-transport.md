@@ -137,7 +137,7 @@ the page was served with), and the iteration must yield that value
 first, locally, before anything from the wire. A branded source that
 skips the replay leaves the node pending at takeover, and a boundary
 still to claim against it loses its server DOM even when the value was
-settled in the shell. `live()` from `@novajs/web/server-functions` does
+settled in the shell. `live()` from `@nova_js/web/server-functions` does
 both.
 
 ## Phase 0 — write it down (this worktree, `feat/sse-carrier`)
@@ -161,7 +161,7 @@ both.
       flagged change), and (e) re-closed as the live address rather than a
       header (D13).
 
-## Phase A — data tier (`@novajs/web/server-functions`), no server components
+## Phase A — data tier (`@nova_js/web/server-functions`), no server components
 
 Demo: `examples/room`, page `/live`, SSR'd (stream mode). Server state is a
 plain in-memory module with subscribe; sources are keyed by room. A dev-only
@@ -195,9 +195,9 @@ fixed with tests and its own changeset: (1) a write during the hydration pass
 to a signal created BEFORE capture (`setSignal` on a module-level or provider
 signal) propagated into the snapshot scope and skewed later reads — the first
 such write now records the pre-write value as the snapshot, so it is held and
-replayed at release like a creation-time snapshot (`@novajs/signals`;
+replayed at release like a creation-time snapshot (`@nova_js/signals`;
 computeds landing through `setSignal`, firewall leaves and `_noSnapshot`
-signals excluded); (2) the takeover's local first yield above (`@novajs/web`);
+signals excluded); (2) the takeover's local first yield above (`@nova_js/web`);
 (3) the server's `Loading` dropped `on` and its fake-depth ids did not account
 for the client's dependency node, so every element under a boundary with `on`
 missed its hydration key (`nova-js`; two parity-harness scenarios). Also
@@ -276,7 +276,7 @@ no-store`, `X-Accel-Buffering: no`, the Serialized format header; the
   safety cap and diagnostic cover it).
 - Takeover resumes from the adopted value: hydration's takeover run stamps
   the live answer with the SSR value it replaces (`nova.LiveResumeFrom`,
-  registered symbol, internal to nova-js ↔ `@novajs/web`); the client
+  registered symbol, internal to nova-js ↔ `@nova_js/web`); the client
   loop digests it into its first connection's `Last-Event-ID`, so a takeover
   that finds the same value on the server costs nothing on the wire (D12 as
   promised). The iteration yields the adopted value itself first, locally,
@@ -355,7 +355,7 @@ presence })))` with a projection over `messages`; summary over an
   (`connected → reconnecting → connected`); the knob is inert in the
   production build.
 
-## Phase B — frames (`@novajs/web/frames`, `nova-js/server`)
+## Phase B — frames (`@nova_js/web/frames`, `nova-js/server`)
 
 Demo: `examples/room`, page `/` — `Room` is a live server component at t=0
 (transcript + presence read through a projection over the same in-memory
@@ -762,7 +762,7 @@ prev)`; corrected to `(prev, value)`. Pinned:
 | Server `createProjection`/`createStore` over an async iterable in a server-owned frame render pumps (holds the response, commits per yield, reads follow the live state); a live-branded source there stays connected (was: first value, close); under a live component's document render every source takes its first value (was: only hybrid/branded)                     | behavior change, server projections | B5    |
 | Server projection slot-border trace: the snapshot waits only for undrained writes, not for a pull in flight; under the frame pump the trace's batches ship at the pump's pace (earlier than the serializer's)                                                                                                                                                               | behavior, trace timing              | B5    |
 | Frame chunks carry server-minted digests: `html` (`digest` = skeleton, `holes` map), `fragment` (`digest`, `holes`), `hole` (`digest`, `holes` for nested), `attr` (`digest`); the document `sc:live` channel's `hole`/`attr` ops carry `digest` — `FrameChunk` gains the `hole`/`attr` members and these optional fields                                                   | wire + type                         | B4    |
-| `X-Frame-Have` request header (`FRAME_HAVE_HEADER`, `FRAME_HAVE_BUDGET` = 4096 exported from `@novajs/web/frames` client and server; `encodeHaveList`/`decodeHaveList` internal) — the resume's have-list, `key=digest` pairs; `Last-Event-ID` on a frame reconnect is the address's version ordinal (open (f) decided)                                                    | wire                                | B4    |
+| `X-Frame-Have` request header (`FRAME_HAVE_HEADER`, `FRAME_HAVE_BUDGET` = 4096 exported from `@nova_js/web/frames` client and server; `encodeHaveList`/`decodeHaveList` internal) — the resume's have-list, `key=digest` pairs; `Last-Event-ID` on a frame reconnect is the address's version ordinal (open (f) decided)                                                    | wire                                | B4    |
 | `FrameStreamOptions.resume?: { have }` — a conditional render: root skipped on skeleton match, holes/attrs emitted only when settled and different, listed fragments skipped for their holes, no reveal (fallback reveals included) over listed content; `frameTransformResult` reads the header at the live address                                                        | new option + server behavior        | B4    |
 | `Frame.have?()` — the mount's ledger of what it shows (applied state); `createServerComponentHandler(...).resume(info)` and `responseHandler.resume?(info)` → `{ position, headers }` consulted by the `live` loop per connect (the wire slot gains `headers`)                                                                                                              | new API                             | B4    |
 | `textDigest(text)` on `server-functions/shared` (internal; re-exported by the server entry for the frames artifact); `frameSkeleton(html)` exported by the frame-sink module only (test seam, not on the entry)                                                                                                                                                             | internal                            | B4    |

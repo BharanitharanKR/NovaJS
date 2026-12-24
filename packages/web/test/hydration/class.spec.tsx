@@ -1,9 +1,9 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  */
 import { afterEach, beforeEach, describe, expect, test } from "vitest";
-import { hydrate } from "@novajs/web";
+import { hydrate } from "@nova_js/web";
 import { createSignal, flush } from "nova-js";
 
 describe("class hydration", () => {

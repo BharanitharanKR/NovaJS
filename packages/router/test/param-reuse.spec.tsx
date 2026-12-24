@@ -1,5 +1,5 @@
 import { flush, onCleanup } from "nova-js";
-import { render } from "@novajs/web";
+import { render } from "@nova_js/web";
 import { describe, expect, it } from "vitest";
 import { createRouter, useNavigate, useParams } from "../src/index.js";
 import { memoryHistory } from "../src/index.js";

@@ -1,4 +1,4 @@
-# Agent Diagnostics Plan — `@novajs/diagnostics`
+# Agent Diagnostics Plan — `@nova_js/diagnostics`
 
 _Drafted 2026-08-24. Status: P0–P1 landed (`packages/diagnostics`); P2 core
 (vite-plugin `diagnostics` option + `/__nova/diagnostics` endpoint) landed in
@@ -11,7 +11,7 @@ so that agent-driven work (ports, refactors, generation) can self-verify against
 the reactive graph instead of requiring human code review. First real consumer:
 an external port slice (tracked privately until public).
 
-The engine already exists (`@novajs/signals` — `core/dev.ts`, `core/attribution.ts`):
+The engine already exists (`@nova_js/signals` — `core/dev.ts`, `core/attribution.ts`):
 structured `DiagnosticEvent`s with codes/severity/node identity, `RerunEvent`
 cause chains with waste accounting (`changed: false`), graph traversal
 (`getSources`/`getObservers`/`getChildren`), and perf pathology warnings whose
@@ -37,10 +37,10 @@ Do not fork the mechanism.
 
 | Piece                                             | Home                                                                                     | Rationale                                                                                                                     |
 | ------------------------------------------------- | ---------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| Engine (capture, attribution, codes, traversal)   | `@novajs/signals` (exists)                                                              | Hooks core internals; `__DEV__`-gated                                                                                         |
-| Fixture, serializers, assertions, MCP bin, skills | **`packages/nova-diagnostics`** → `@novajs/diagnostics` (new, in monorepo)             | Consumes the unstable DEV surface → lockstep versioning with the fixed group; CI is the contract test                         |
-| Dev-server bridge + pull endpoint                 | `@novajs/vite-plugin` (separate repo), new `diagnostics` option                            | Injected client module + WS collector + `/__nova/diagnostics`; consumes published protocol types from `@novajs/diagnostics` |
-| Skills                                            | Inside each npm package (`nova-js/skills/`, `@novajs/diagnostics/skills/`) + installer | Skills must version with the API (lockfile-pinned). TanStack/Electric precedent                                               |
+| Engine (capture, attribution, codes, traversal)   | `@nova_js/signals` (exists)                                                              | Hooks core internals; `__DEV__`-gated                                                                                         |
+| Fixture, serializers, assertions, MCP bin, skills | **`packages/nova-diagnostics`** → `@nova_js/diagnostics` (new, in monorepo)             | Consumes the unstable DEV surface → lockstep versioning with the fixed group; CI is the contract test                         |
+| Dev-server bridge + pull endpoint                 | `@nova_js/vite-plugin` (separate repo), new `diagnostics` option                            | Injected client module + WS collector + `/__nova/diagnostics`; consumes published protocol types from `@nova_js/diagnostics` |
+| Skills                                            | Inside each npm package (`nova-js/skills/`, `@nova_js/diagnostics/skills/`) + installer | Skills must version with the API (lockfile-pinned). TanStack/Electric precedent                                               |
 
 **In-monorepo vs external:** in, for the entire 2.0 beta. Extraction triggers:
 (a) DEV event surface declared stable for external tools, or (b) non-Nova
@@ -63,7 +63,7 @@ same as the rest of the fixed group.
   - `nova-js/skills/reactivity-diagnostics/SKILL.md` — the diagnostic-code
     catalog as a repair guide (e.g. `STRICT_READ_UNTRACKED` → "you destructured
     props; do X"). Written for an agent mid-task, not a human reading docs.
-  - `@novajs/diagnostics/skills/agent-loops/SKILL.md` — the three loops:
+  - `@nova_js/diagnostics/skills/agent-loops/SKILL.md` — the three loops:
     generation (render → read capture → fix → re-run), acceptance (scenario +
     budget = definition of done), attribution (why-run chains → targeted refactor).
 - Acceptance for P0: an agent given only the skill + a seeded broken component
@@ -79,12 +79,12 @@ same as the rest of the fixed group.
 
 ### P2 — Live query surface
 
-- `@novajs/vite-plugin` `diagnostics: true`: inject bridge, WS collector,
+- `@nova_js/vite-plugin` `diagnostics: true`: inject bridge, WS collector,
   `/__nova/diagnostics` pull endpoint (capture control, `whyDidRun(name)`,
   `graphStats()`, sources/observers queries).
-- `nova-diagnostics mcp` bin in `@novajs/diagnostics`: MCP server fronting the
+- `nova-diagnostics mcp` bin in `@nova_js/diagnostics`: MCP server fronting the
   vite endpoint. Tools: `captureDuring`, `whyDidRun`, `graphStats`.
-- Protocol types published from `@novajs/diagnostics`; the vite plugin's
+- Protocol types published from `@nova_js/diagnostics`; the vite plugin's
   dependency version = which protocol it speaks.
 - Design constraint for future consumers: bridge capture sessions are global
   (one begin/end window). Today the only in-page consumer is the injected
@@ -131,7 +131,7 @@ privately (not in this repo) until there is something public to announce.
 
 ## Open questions
 
-- Package name: `@novajs/diagnostics` vs `@solidjs/audit` (leaning diagnostics).
+- Package name: `@nova_js/diagnostics` vs `@solidjs/audit` (leaning diagnostics).
 - Skills installer shape: `npx nova-skills` vs `create-nova` step vs both.
 - Whether the P1 behavioral-diff harness lives in this package or with the port.
 - JSONL artifact schema versioning (probably `formatVersion` field from day one).

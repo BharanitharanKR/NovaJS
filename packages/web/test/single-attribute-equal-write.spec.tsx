@@ -1,10 +1,10 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  */
 import { afterEach, describe, expect, test, vi } from "vitest";
 import { createSignal, flush } from "nova-js";
-import { render } from "@novajs/web";
+import { render } from "@nova_js/web";
 
 describe("a lone dynamic attribute", () => {
   let container: HTMLDivElement;

@@ -4,7 +4,7 @@
 // hydration adapters — the pair keeps "no-store hydrating apps shake the
 // engine" honest without letting the with-store path quietly lose its
 // hydration behavior (the adapters ride the wrappers, not enableHydration).
-import { hydrate, Show, For, Loading, Errored } from "@novajs/web";
+import { hydrate, Show, For, Loading, Errored } from "@nova_js/web";
 import {
   createSignal,
   createMemo,

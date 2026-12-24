@@ -1,4 +1,4 @@
 "use strict";
-import { createServerReference as createServerReference_1 } from "@novajs/web/server-functions";
+import { createServerReference as createServerReference_1 } from "@nova_js/web/server-functions";
 const fn_1 = createServerReference_1("ping-964a320c");
 export { fn_1 as "ping" };

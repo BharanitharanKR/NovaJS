@@ -26,8 +26,8 @@ import {
   decodeResponse,
   handleServerFunctionRequest,
   registerServerFunction
-} from "@novajs/web/server-functions/server";
-import { createRequestEvent } from "@novajs/web";
+} from "@nova_js/web/server-functions/server";
+import { createRequestEvent } from "@nova_js/web";
 
 const RequestContext = Symbol.for("nova.RequestContext");
 

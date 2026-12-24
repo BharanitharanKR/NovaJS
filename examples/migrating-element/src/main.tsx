@@ -1,5 +1,5 @@
 import { createSignal, Show } from "nova-js";
-import { render } from "@novajs/web";
+import { render } from "@nova_js/web";
 import { Canvas } from "./Canvas";
 
 type Slot = "hero" | "pip" | "dock";

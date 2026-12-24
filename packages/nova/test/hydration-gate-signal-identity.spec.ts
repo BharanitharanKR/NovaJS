@@ -6,7 +6,7 @@
 // against `<id>~0` on the server, and a write to it would miss its reader
 // (nova-primitives#1183).
 import { afterEach, describe, expect, test } from "vitest";
-import { setSignalIdentities, setWriteHook, signalName } from "@novajs/signals";
+import { setSignalIdentities, setWriteHook, signalName } from "@nova_js/signals";
 import {
   enableHydration,
   sharedConfig,
@@ -84,7 +84,7 @@ describe("client-source gates take no signal identity", () => {
 // the server allocates none for it.
 describe("tracked effects are transparent", () => {
   test("createTrackedEffect and onSettled take no child id", async () => {
-    const { createTrackedEffect, createOwner, onSettled } = await import("@novajs/signals");
+    const { createTrackedEffect, createOwner, onSettled } = await import("@nova_js/signals");
     const idAfter = (before: () => void) =>
       createRoot(
         () => {

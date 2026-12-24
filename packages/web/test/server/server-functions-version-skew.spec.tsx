@@ -18,8 +18,8 @@ import { afterAll, afterEach, beforeAll, describe, expect, it } from "vitest";
 import {
   handleServerFunctionRequest,
   registerServerFunction
-} from "@novajs/web/server-functions/server";
-import { UNKNOWN_HEADER, createServerReference } from "@novajs/web/server-functions/client";
+} from "@nova_js/web/server-functions/server";
+import { UNKNOWN_HEADER, createServerReference } from "@nova_js/web/server-functions/client";
 
 const RequestContext = Symbol.for("nova.RequestContext");
 

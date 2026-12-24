@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  */
 // Dependency edges — client half: a write to an occurrence's own state (a
 // named signal and a card-local store no record lists) mounts nothing

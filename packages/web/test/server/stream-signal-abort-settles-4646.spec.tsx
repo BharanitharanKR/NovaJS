@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  *
  * solidjs/solid#4646 — aborting `renderToStream`'s `signal` tore the render
  * down as a disconnect, but a disconnect skipped the consumer completions
@@ -16,7 +16,7 @@
  * nor `onCompleteAll` hears an abort.
  */
 import { describe, expect, test } from "vitest";
-import { renderToStream, createSSRResponse, createRequestEvent } from "@novajs/web";
+import { renderToStream, createSSRResponse, createRequestEvent } from "@nova_js/web";
 import { createMemo, Loading, onCleanup } from "nova-js";
 import { watchEscapes } from "./stream-settle-harness.js";
 

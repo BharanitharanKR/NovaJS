@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  *
  * Shared hydration-parity scenarios (#2801).
  *
@@ -57,7 +57,7 @@ import {
   ssrElement,
   useHead,
   type JSX
-} from "@novajs/web";
+} from "@nova_js/web";
 import { makeRows, TriggerList, forms, type Row } from "./polymorphic.jsx";
 
 const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));

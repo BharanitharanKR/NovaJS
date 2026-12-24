@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  *
  * #3769 — an async read that rejects under `<Errored>`: the boundary renders
  * its fallback and serializes the error, but the source's own record is in
@@ -14,7 +14,7 @@
  */
 import vm from "node:vm";
 import { describe, expect, test } from "vitest";
-import { HydrationScript, renderToStream, Errored, Loading } from "@novajs/web";
+import { HydrationScript, renderToStream, Errored, Loading } from "@nova_js/web";
 import { createMemo } from "nova-js";
 
 const delay = (ms: number) => new Promise(r => setTimeout(r, ms));

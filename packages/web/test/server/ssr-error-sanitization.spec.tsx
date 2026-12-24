@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  *
  * The wire policy on SSR render failures (#3468). A plain error caught by
  * `<Errored>` during SSR was serialized to the client verbatim — `message`,
@@ -32,7 +32,7 @@
  * The dev/prod line is the build variant (`IS_DEV`): `server.dev.js` keeps
  * fidelity, the prod and observe artifacts sanitize. That is a property of
  * the ARTIFACTS, so every scenario runs in a child Node against the built
- * ones — the workspace `nova-js`, the self-linked `@novajs/web` (the `link`
+ * ones — the workspace `nova-js`, the self-linked `@nova_js/web` (the `link`
  * build step) — under Node's real resolver: default conditions, `observe`,
  * `development`. The scenarios themselves are in
  * ssr-error-sanitization.fixture.mjs. Requires a prior `pnpm build`.

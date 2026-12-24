@@ -15,10 +15,10 @@ import { spawnSync } from "child_process";
 
 /**
  * Integration check: the TanStack Nova Query adapter's full suite against the
- * WORKSPACE-BUILT core — nova-js, @novajs/signals, and @novajs/web packed
+ * WORKSPACE-BUILT core — nova-js, @nova_js/signals, and @nova_js/web packed
  * from this tree and installed together, never a registry mix — compiled by
- * the WORKSPACE-BUILT compiler (@novajs/compiler with this tree's native
- * binding, @novajs/babel-plugin), never the registry's.
+ * the WORKSPACE-BUILT compiler (@nova_js/compiler with this tree's native
+ * binding, @nova_js/babel-plugin), never the registry's.
  *
  * Both halves matter. Compiled output and runtime are one contract: rc.9
  * moved delegated event handlers to the `_$$<type>` key, and against the
@@ -55,11 +55,11 @@ import { spawnSync } from "child_process";
 const QUERY_REPO = process.env.NOVA_QUERY_GATE_REPO ?? "TanStack/query#solid-query-v6-pre";
 
 const CORE_PACKAGES = ["signals", "nova", "web"] as const;
-// The compiler side of the contract. The fixture's @novajs/vite-plugin
-// loads both: @novajs/compiler in every mode (lazy/refresh/server-function
-// passes and, by default, JSX), @novajs/babel-plugin for `compiler: "babel"`.
+// The compiler side of the contract. The fixture's @nova_js/vite-plugin
+// loads both: @nova_js/compiler in every mode (lazy/refresh/server-function
+// passes and, by default, JSX), @nova_js/babel-plugin for `compiler: "babel"`.
 const COMPILER_PACKAGES = ["compiler", "babel-plugin"] as const;
-// @novajs/compiler's optionalDependencies pin platform binaries to THIS
+// @nova_js/compiler's optionalDependencies pin platform binaries to THIS
 // version, which reaches the registry only after release.mjs publishes them
 // — after this gate. Resolve them to the in-repo stubs (no .node inside),
 // exactly as the workspace's own pnpm-workspace.yaml does, and hand the
@@ -202,7 +202,7 @@ function newestMtime(dir: string): number {
   return newest;
 }
 
-// The native binding `pnpm --filter @novajs/compiler run build` leaves next
+// The native binding `pnpm --filter @nova_js/compiler run build` leaves next
 // to index.js, in the loader's own preference order. The published package
 // ships no local binary (see its "files"), so the packed tarball needs this
 // handed to it explicitly.
@@ -221,7 +221,7 @@ function locateCompilerBinding(): string {
   const found = candidates.map(file => join(compilerDir, file)).find(existsSync);
   if (!found) {
     throw new Error(
-      "packages/compiler has no native binding. Run `pnpm --filter @novajs/compiler run build` first."
+      "packages/compiler has no native binding. Run `pnpm --filter @nova_js/compiler run build` first."
     );
   }
   // A binding older than the compiler's sources would silently gate the
@@ -229,7 +229,7 @@ function locateCompilerBinding(): string {
   // to catch. (CI builds it in the release job; this guards local runs.)
   if (statSync(found).mtimeMs < newestMtime(join(compilerDir, "src"))) {
     throw new Error(
-      `${found} is older than packages/compiler/src. Rebuild with \`pnpm --filter @novajs/compiler run build\`.`
+      `${found} is older than packages/compiler/src. Rebuild with \`pnpm --filter @nova_js/compiler run build\`.`
     );
   }
   return found;
@@ -279,20 +279,20 @@ describe("TanStack Nova Query against workspace-built core", () => {
     // pnpm.overrides is silently ignored there — measured, not assumed).
     const workspaceYamlPath = join(queryRepoDir, "pnpm-workspace.yaml");
     const workspaceYaml = readFileSync(workspaceYamlPath, "utf8");
-    // The fixture's own @novajs/vite-plugin predates the switch from
-    // @dom-expressions/compiler to @novajs/compiler; older plugins ignore the
+    // The fixture's own @nova_js/vite-plugin predates the switch from
+    // @dom-expressions/compiler to @nova_js/compiler; older plugins ignore the
     // packed compiler entirely. Lift it to the plugin this tree is tested
     // with — the root devDependency, one source of truth — so the fixture is
     // compiled through the same plugin the examples and suites use.
     const vitePluginVersion = JSON.parse(readFileSync(join(repoRoot, "package.json"), "utf8"))
-      .devDependencies["@novajs/vite-plugin"];
-    expect(vitePluginVersion, "root devDependency @novajs/vite-plugin").toBeTruthy();
+      .devDependencies["@nova_js/vite-plugin"];
+    expect(vitePluginVersion, "root devDependency @nova_js/vite-plugin").toBeTruthy();
     const overrideLines = [
       ...tarballs.map(t => `  '${t.name}': 'file:${t.path}'`),
       ...COMPILER_PLATFORMS.map(
-        p => `  '@novajs/compiler-${p}': 'link:${join(packageRoot("compiler"), "npm", p)}'`
+        p => `  '@nova_js/compiler-${p}': 'link:${join(packageRoot("compiler"), "npm", p)}'`
       ),
-      `  '@novajs/vite-plugin': '${vitePluginVersion}'`
+      `  '@nova_js/vite-plugin': '${vitePluginVersion}'`
     ].join("\n");
     if (/^overrides:/m.test(workspaceYaml)) {
       writeFileSync(
@@ -327,26 +327,26 @@ describe("TanStack Nova Query against workspace-built core", () => {
     const novaJsReal = fromTarball(join(novaQueryDir, "node_modules", "nova-js"), "nova-js");
     // signals is transitive (a dependency of nova-js), so it only exists
     // in the store — probe it through nova-js's sibling links.
-    fromTarball(join(novaJsReal, "..", "@novajs", "signals"), "@novajs/signals");
-    // @novajs/web becomes a solid-query dependency with TanStack/query
+    fromTarball(join(novaJsReal, "..", "@nova_js", "signals"), "@nova_js/signals");
+    // @nova_js/web becomes a solid-query dependency with TanStack/query
     // PR #11326; on earlier mains nothing requests it, so there is
     // nothing the registry could poison. When present it must be ours.
-    const webLink = join(novaQueryDir, "node_modules", "@novajs", "web");
-    if (existsSync(webLink)) fromTarball(webLink, "@novajs/web");
-    // The compiler pair is requested by @novajs/vite-plugin, not by
+    const webLink = join(novaQueryDir, "node_modules", "@nova_js", "web");
+    if (existsSync(webLink)) fromTarball(webLink, "@nova_js/web");
+    // The compiler pair is requested by @nova_js/vite-plugin, not by
     // solid-query, so probe it through the plugin's own resolution — the
     // path the fixture's vite config actually loads.
     const vitePluginReal = realpathSync(
-      join(novaQueryDir, "node_modules", "@novajs", "vite-plugin")
+      join(novaQueryDir, "node_modules", "@nova_js", "vite-plugin")
     );
     expect(
       JSON.parse(readFileSync(join(vitePluginReal, "package.json"), "utf8")).version,
-      "@novajs/vite-plugin was not lifted to the workspace's version"
+      "@nova_js/vite-plugin was not lifted to the workspace's version"
     ).toBe(vitePluginVersion);
-    // (vitePluginReal is `<store>/node_modules/@novajs/vite-plugin`; its
+    // (vitePluginReal is `<store>/node_modules/@nova_js/vite-plugin`; its
     // dependencies are siblings under the same scope directory.)
-    for (const name of ["@novajs/compiler", "@novajs/babel-plugin"]) {
-      fromTarball(join(vitePluginReal, "..", name.slice("@novajs/".length)), name);
+    for (const name of ["@nova_js/compiler", "@nova_js/babel-plugin"]) {
+      fromTarball(join(vitePluginReal, "..", name.slice("@nova_js/".length)), name);
     }
 
     // The suite's typecheck half resolves @tanstack/query-core through

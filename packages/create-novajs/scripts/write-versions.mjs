@@ -9,9 +9,9 @@ const version = dir =>
   JSON.parse(readFileSync(join(pkgDir, "..", dir, "package.json"), "utf8")).version;
 const versions = {
   "nova-js": version("nova"),
-  "@novajs/web": version("web"),
-  "@novajs/router": version("router"),
-  "@novajs/vite-plugin": version("vite-plugin")
+  "@nova_js/web": version("web"),
+  "@nova_js/router": version("router"),
+  "@nova_js/vite-plugin": version("vite-plugin")
 };
 writeFileSync(join(pkgDir, "versions.json"), JSON.stringify(versions, null, 2) + "\n");
 console.log("create-novajs: pinned", versions);

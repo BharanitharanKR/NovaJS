@@ -2,7 +2,7 @@
  * @vitest-environment jsdom
  */
 import { afterEach, describe, expect, test } from "vitest";
-import { createRoot, flush, isPending } from "@novajs/signals";
+import { createRoot, flush, isPending } from "@nova_js/signals";
 import {
   enableHydration,
   sharedConfig,

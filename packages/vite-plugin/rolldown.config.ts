@@ -9,9 +9,9 @@ const transform = { target: 'node22.12' };
 
 const external = [
   '@babel/core',
-  '@novajs/compiler',
+  '@nova_js/compiler',
   '@ampproject/remapping',
-  '@novajs/babel-plugin',
+  '@nova_js/babel-plugin',
   'merge-anything',
   'vitefu',
   'magic-string',

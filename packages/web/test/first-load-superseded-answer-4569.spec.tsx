@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  *
  * #4569 (ruled 2026-10-31, today's behaviour; D-23, F-9, S-40; #3373, #4459, #4495): a first

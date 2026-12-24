@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  *
  * Regression: a client render (no SSR/hydration) of a createProjection whose
  * derive is an async generator pushing into array state, read through

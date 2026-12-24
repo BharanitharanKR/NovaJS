@@ -1,5 +1,5 @@
 // solid-refresh#77 reproduction: under `jsx: false` (the only mode
-// @novajs/vite-plugin and this pass support) JSX is never rewritten, so a
+// @nova_js/vite-plugin and this pass support) JSX is never rewritten, so a
 // member-expression `ref` passes through verbatim for the runtime's
 // own typeof-guarded ref handling. The crash in #77 only exists in the
 // plugin's `jsx: true` extraction, which the native pass rejects.

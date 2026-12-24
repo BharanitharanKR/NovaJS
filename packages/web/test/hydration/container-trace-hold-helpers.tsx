@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  *
  * Shared fixture for the container-trace HOLD specs (the traces tier,
  * document face — frames savings pass §3 row C3, S1's hold re-based onto the

@@ -4,7 +4,7 @@
  * `@solidjs/start-devtools/protocol` defines them (solidjs/solid-start-devtools#48).
  * They are copied here until a devtools release ships that entry. Then the
  * constants take the types of the package's, as `src/diagnostics` does with
- * `@novajs/diagnostics/protocol`, so drift fails this plugin's compile.
+ * `@nova_js/diagnostics/protocol`, so drift fails this plugin's compile.
  */
 
 /** Opens a file in the editor: `GET /__nova/devtools/open-in-editor?file=src/App.tsx:12:5`. */
@@ -27,8 +27,8 @@ export interface DevServerHello {
 /** Package versions resolved from the app root. A package that was not found is left out. */
 export interface DevServerVersions {
   'nova-js'?: string;
-  '@novajs/web'?: string;
-  '@novajs/vite-plugin'?: string;
+  '@nova_js/web'?: string;
+  '@nova_js/vite-plugin'?: string;
   vite?: string;
 }
 

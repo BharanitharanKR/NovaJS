@@ -1135,7 +1135,7 @@ export namespace JSX {
     type?: FunctionMaybe<string | RemoveAttribute>;
 
     // Client-side navigation contract. `link` is inert markup on its own —
-    // a routing integration that delegates anchor clicks (e.g. @novajs/router)
+    // a routing integration that delegates anchor clicks (e.g. @nova_js/router)
     // reads it off the element at event time.
     /** Marks the anchor as a client-navigation link when the integration requires explicit opt-in. */
     link?: FunctionMaybe<BooleanAttribute | RemoveAttribute>;

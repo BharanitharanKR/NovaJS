@@ -27,7 +27,7 @@ import {
   handleServerFunctionRequest,
   registerFlightDataSource,
   registerServerFunction
-} from "@novajs/web/server-functions/server";
+} from "@nova_js/web/server-functions/server";
 
 // not re-exported from the server entry; the wire name is the contract here
 const BODY_FORMAT_HEADER = "X-Server-Function-Format";

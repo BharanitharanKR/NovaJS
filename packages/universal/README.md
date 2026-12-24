@@ -1,8 +1,8 @@
 # Nova Universal
 
-> **Nova 2.0.** In 1.x this was the `nova-js/universal` subpath; in 2.0 it's a separate `@novajs/universal` package. The `createRenderer` returned `render` now schedules the top-level mount through the effect queue and drains it with a tail `flush()`, matching `@novajs/web`'s deferred-mount semantics so uncaught top-level async holds the initial commit on the active transition and attaches atomically once it settles.
+> **Nova 2.0.** In 1.x this was the `nova-js/universal` subpath; in 2.0 it's a separate `@nova_js/universal` package. The `createRenderer` returned `render` now schedules the top-level mount through the effect queue and drains it with a tail `flush()`, matching `@nova_js/web`'s deferred-mount semantics so uncaught top-level async holds the initial commit on the active transition and attaches atomically once it settles.
 
-This contains the means to create the runtime for a custom renderer for Nova. This can enable using Nova to render to different platforms like native mobile and desktop, canvas or WebGL, or even the terminal. It relies on custom compilation from `@novajs/babel-plugin` (or `@novajs/compiler`) and exporting the result of `createRenderer` at a referenceable location.
+This contains the means to create the runtime for a custom renderer for Nova. This can enable using Nova to render to different platforms like native mobile and desktop, canvas or WebGL, or even the terminal. It relies on custom compilation from `@nova_js/babel-plugin` (or `@nova_js/compiler`) and exporting the result of `createRenderer` at a referenceable location.
 
 ## Example
 
@@ -14,7 +14,7 @@ To use a custom renderer available in the (fictional) `nova-custom-dom` package 
 {
   "plugins": [
     [
-      "@novajs/babel-plugin",
+      "@nova_js/babel-plugin",
       {
         "moduleName": "nova-custom-dom",
         "generate": "universal"
@@ -30,7 +30,7 @@ To use a custom renderer available in the (fictional) `nova-custom-dom` package 
 
 ```js
 import { defineConfig } from "vite";
-import novaPlugin from "@novajs/vite-plugin";
+import novaPlugin from "@nova_js/vite-plugin";
 
 export default defineConfig({
   plugins: [
@@ -48,7 +48,7 @@ To create a custom renderer you must implement certain methods and export (as na
 
 ```js
 // example custom dom renderer
-import { createRenderer } from "@novajs/universal";
+import { createRenderer } from "@nova_js/universal";
 
 const PROPERTIES = new Set(["className", "textContent"]);
 
@@ -173,7 +173,7 @@ The package should expose those files from `package.json`:
 
 If mixing multiple JSX implementations in the same project, use per-file pragmas such as `/** @jsxImportSource nova-custom-dom */`.
 
-Renderer packages can generate a JSX namespace from `@novajs/web`'s `jsx-h.d.ts` source with `packages/web/scripts/jsx-sync.mjs`:
+Renderer packages can generate a JSX namespace from `@nova_js/web`'s `jsx-h.d.ts` source with `packages/web/scripts/jsx-sync.mjs`:
 
 ```sh
 node packages/web/scripts/jsx-sync.mjs \

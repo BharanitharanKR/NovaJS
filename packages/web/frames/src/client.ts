@@ -1,4 +1,4 @@
-// @novajs/web/frames — client half. Consume frame streams into live DOM
+// @nova_js/web/frames — client half. Consume frame streams into live DOM
 // boundaries (resident store, policy-A morphs, client-owned slot ranges).
 //
 // EXPERIMENTAL — the frames/server-components surface ships as an
@@ -31,7 +31,7 @@ import {
   untrack
 } from "nova-js";
 import type { Element as NovaElement } from "nova-js";
-// `insert` MUST resolve to the shared @novajs/web instance the compiled app
+// `insert` MUST resolve to the shared @nova_js/web instance the compiled app
 // already uses — importing it from the runtime source instead bundles a second
 // copy of `insert` and the reconcile/render machinery it drags in (~4kb the app
 // already has). Kept external in rollup.config.js for the same reason the
@@ -41,7 +41,7 @@ import type { Element as NovaElement } from "nova-js";
 // answer, and the DOM runtime's declared claim roots and frame exclusion of
 // the root sweep — installed from here (see installRevealHook) so a page
 // without server components never carries it.
-import { installServerComponentHydration, insert, trustedHTML } from "@novajs/web";
+import { installServerComponentHydration, insert, trustedHTML } from "@nova_js/web";
 import {
   createFrame,
   createFrameElement,
@@ -82,7 +82,7 @@ import {
 // projections. The materializer is nova's (it owns the patch protocol) and
 // it is the store engine's one edge into a server-component page — so the
 // whole client half is a TIER (frames savings pass §3 row C3), the chunk
-// `@novajs/web/frames/trace` (trace-tier.ts: nova's materializer + the
+// `@nova_js/web/frames/trace` (trace-tier.ts: nova's materializer + the
 // plugin's revive walk, memo and marker test), loaded through the tier
 // mechanism: the server announces `trace` where it serializes a trace, and
 // a marker met in an adopt-time record's args while the tier is absent
@@ -95,23 +95,23 @@ import {
 // plugin itself needs no wiring — it rides the codec's default plugin set,
 // in the lazy codec chunk.
 // Server HTML is parsed through the app's Trusted Types policy
-// (`setTrustedTypesPolicy`, `@novajs/web`) when it set one. The frame runtime
+// (`setTrustedTypesPolicy`, `@nova_js/web`) when it set one. The frame runtime
 // imports nothing of the DOM runtime, so its wrap is installed from here.
 setTrustedHTML(trustedHTML);
 const TRACE_STATE = Symbol.for("nova.container-trace-state");
-tierLoaders.trace = () => import("@novajs/web/frames/trace");
+tierLoaders.trace = () => import("@nova_js/web/frames/trace");
 // The regions tier (frames savings pass §3 row C4): nested server-content
 // regions — `{$frame}` slot args resolved to region elements with frames
-// bound over them — as the chunk `@novajs/web/frames/regions`
+// bound over them — as the chunk `@nova_js/web/frames/regions`
 // (regions-tier.ts). The server announces `regions` where it mints one; a
 // record naming a region met while the tier is absent waits for it
 // (frame-client.ts, `needsRegions`). This entry keeps the document face's
 // `sc:region:` drain (below): an occluded region's html lands in the
 // store regardless, and the frame the tier binds on install seeds from it.
-tierLoaders.regions = () => import("@novajs/web/frames/regions");
+tierLoaders.regions = () => import("@nova_js/web/frames/regions");
 // The assets tier (frames savings pass §3 row C5): the head mirror a
 // segment's `seg:<k>:assets` record drives — the stylesheet gate, module
-// and typed preloads, inline styles — as the chunk `@novajs/web/frames/
+// and typed preloads, inline styles — as the chunk `@nova_js/web/frames/
 // assets` (assets-tier.ts), loaded through the tier mechanism: the server
 // announces `assets` wherever it emits an assets chunk, and a record met
 // while the tier is absent starts the load from the readiness check. A
@@ -120,12 +120,12 @@ tierLoaders.regions = () => import("@novajs/web/frames/regions");
 // reveal-readiness term in frame-client.ts's #segmentReady): the server's
 // fallback stays on screen, no segment reveals unstyled. The module's
 // exports are the dispatch (`gate`, `apply`); no install.
-tierLoaders.assets = () => import("@novajs/web/frames/assets");
+tierLoaders.assets = () => import("@nova_js/web/frames/assets");
 // The live wire tier (frames savings pass §3 row C2): what a `live()`
 // loop's connection needs of the frames transport — the per-address
 // connection (join / open / supersede), the SSE reader selection and the
 // connection's lifetime told to the loop, the mount's have-list ledger and
-// the resume request — as the chunk `@novajs/web/frames/wire`
+// the resume request — as the chunk `@nova_js/web/frames/wire`
 // (wire-tier.ts). Preload-at-call: `live()` fires the handler's `onLive`
 // hook at the call, before its first fetch, and the hook is
 // `prepareTier("wire")`; the handler's live arm awaits the same load before
@@ -136,7 +136,7 @@ tierLoaders.assets = () => import("@novajs/web/frames/assets");
 // appliers and the range morph); no install. The morph makes the tier load
 // on the first refetch or navigation too: a frame starts it at the new
 // version's header and its root waits for it.
-tierLoaders.wire = () => import("@novajs/web/frames/wire");
+tierLoaders.wire = () => import("@nova_js/web/frames/wire");
 
 // Build-time literal (see diagnostics.ts): dev-only guidance folds out of prod.
 const IS_DEV = "_NOVA_DEV_" as unknown as boolean;
@@ -144,7 +144,7 @@ const IS_OBSERVE = "_NOVA_OBSERVE_" as unknown as boolean;
 // This import must resolve to the SHARED built instance, not a bundled
 // copy: configuring the server-function client only counts if it's the same
 // module the compiled reference proxies call through
-// (`@novajs/web/server-functions` resolves to this file in the browser).
+// (`@nova_js/web/server-functions` resolves to this file in the browser).
 // A private copy breaks instance identity — and, because this entry never
 // calls that copy's readers, rollup would tree-shake the whole
 // `configureServerFunctionsClient` call out of the dist as unobservable.
@@ -152,7 +152,7 @@ const IS_OBSERVE = "_NOVA_OBSERVE_" as unknown as boolean;
 // imports are resolved to the same external entry there
 // (externalizeSharedTransport), so the codec/flight config its defaults
 // read is this instance by construction.
-import { configureServerFunctionsClient } from "@novajs/web/server-functions/client";
+import { configureServerFunctionsClient } from "@nova_js/web/server-functions/client";
 // The seroval codec is the frames client's heaviest dependency (~6 kB gz
 // with the web plugin set) and the common frames traffic never needs it:
 // HTML chunks, scalar slot args and document records (the hydration
@@ -171,7 +171,7 @@ export {
 // The shape a tier loader resolves (`InstallOptions.tiers`); type-only.
 export type { TierModule } from "./frame-client.js";
 // `FRAME_HAVE_HEADER` / `FRAME_HAVE_BUDGET` are the SERVER entry's
-// (`@novajs/web/frames/server`): the client sends the have-list itself
+// (`@nova_js/web/frames/server`): the client sends the have-list itself
 // (`resume`, through the handler) and no consumer of this entry reads the
 // header's name — an exported constant costs a consumer that keeps the whole
 // module its bytes, so the pair left this list (frames residue pass).
@@ -182,7 +182,7 @@ export {
   createServerComponentHandler
 } from "./frame-transport.js";
 // `createJSONDataTable` is NOT re-exported here: its single public home is
-// `@novajs/web/serialization` (this entry consumes it internally for its
+// `@nova_js/web/serialization` (this entry consumes it internally for its
 // per-response tables).
 // Server components are authored in universal code, so the slot type has to
 // resolve under the browser condition too. Type-only, so nothing crosses into
@@ -230,7 +230,7 @@ let codecLoading: Promise<unknown> | undefined;
 function loadCodec() {
   // The decode-only entry: the data tables never encode, and the full
   // serialization module costs the encoder too (~13 vs ~6.5 kB gz).
-  return (codecLoading ??= import("@novajs/web/serialization/decode").then(m => {
+  return (codecLoading ??= import("@nova_js/web/serialization/decode").then(m => {
     codec = m;
   }));
 }
@@ -1206,7 +1206,7 @@ function boundaryMayArrive() {
  *   to what just arrived.
  *
  * First, the server-component half of hydration itself
- * (`installServerComponentHydration`, `@novajs/web`): the hold and the
+ * (`installServerComponentHydration`, `@nova_js/web`): the hold and the
  * claim window this client registers and claims through, the ownership term
  * the ledger asks `_$HY.fa` for, the ledger's answer — `_$HY.fr`, which the
  * hooks below subscribe to and the arrival wait reads — and the DOM
@@ -1872,9 +1872,9 @@ export interface InstallOptions {
    * optional `install()` is called once the import resolves; every live
    * frame is then flushed so what the tier makes applicable applies (a held
    * occurrence mounts, a style-gated segment requests its sheets). A name
-   * with no loader is resident (eager); `trace` (`@novajs/web/frames/trace`),
-   * `regions` (`@novajs/web/frames/regions`) and `assets`
-   * (`@novajs/web/frames/assets`) have built-in loaders that an entry here
+   * with no loader is resident (eager); `trace` (`@nova_js/web/frames/trace`),
+   * `regions` (`@nova_js/web/frames/regions`) and `assets`
+   * (`@nova_js/web/frames/assets`) have built-in loaders that an entry here
    * replaces. See `installServerComponents`.
    */
   tiers?: Record<string, () => Promise<TierModule>>;
@@ -1903,9 +1903,9 @@ export interface InstallOptions {
  * the loads start here from the document's record — the `modulepreload`
  * the document may also carry made the fetch warm. The built-in table
  * carries `trace` (the container tier's client half,
- * `@novajs/web/frames/trace`), `regions` (nested server-content regions,
- * `@novajs/web/frames/regions`) and `assets` (the head mirror and the
- * stylesheet gate, `@novajs/web/frames/assets`); a loader given here for
+ * `@nova_js/web/frames/trace`), `regions` (nested server-content regions,
+ * `@nova_js/web/frames/regions`) and `assets` (the head mirror and the
+ * stylesheet gate, `@nova_js/web/frames/assets`); a loader given here for
  * a name replaces the built-in one (tests gate a tier's load this way).
  * @experimental
  */

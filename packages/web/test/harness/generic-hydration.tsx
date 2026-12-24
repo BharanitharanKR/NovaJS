@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  *
  * The page the generic (frames-free) hydration consistency pins and harness
  * drive — `documentation/server-components/frames-consistency-contract.md`
@@ -26,7 +26,7 @@
  * it controls (write / dispose / tick between them).
  */
 import { createMemo, createRoot, createSignal, createStore, Loading } from "nova-js";
-import { For } from "@novajs/web";
+import { For } from "@nova_js/web";
 
 const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));
 

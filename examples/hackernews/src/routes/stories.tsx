@@ -3,9 +3,9 @@ import {
   type RouteParams,
   type ServerRouteArgs,
   type StandardSchemaV1
-} from "@novajs/router";
-import { respond } from "@novajs/web";
-import { GET } from "@novajs/web/server-functions";
+} from "@nova_js/router";
+import { respond } from "@nova_js/web";
+import { GET } from "@nova_js/web/server-functions";
 import { cacheable } from "~/server/cache";
 import * as hn from "~/server/hn";
 import type { StoryTypes } from "~/types";

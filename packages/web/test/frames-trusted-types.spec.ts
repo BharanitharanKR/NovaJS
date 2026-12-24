@@ -10,7 +10,7 @@
  * through the policy the app handed to `setTrustedTypesPolicy`.
  */
 import { afterEach, describe, expect, test, vi } from "vitest";
-import { setTrustedTypesPolicy } from "@novajs/web";
+import { setTrustedTypesPolicy } from "@nova_js/web";
 import "../frames/src/client.js";
 import { parseFragment } from "../frames/src/frame-client.js";
 

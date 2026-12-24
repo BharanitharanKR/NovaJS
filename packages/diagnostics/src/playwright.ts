@@ -4,7 +4,7 @@
  * the same adapter drives any page-like object that can round-trip
  * serializable values into the app's realm.
  *
- * NOTE: only type-level imports from `@novajs/signals` are allowed here.
+ * NOTE: only type-level imports from `@nova_js/signals` are allowed here.
  * The app's signals instance lives in the page; importing it in Node would
  * create a second, unrelated instance.
  */
@@ -42,7 +42,7 @@ export async function captureBrowserArtifact<T>(
       const bridge = (globalThis as Record<string, any>)["__NOVA_DIAGNOSTICS__"];
       if (!bridge) {
         throw new Error(
-          '@novajs/diagnostics bridge not found in the page. Import "@novajs/diagnostics/browser" ' +
+          '@nova_js/diagnostics bridge not found in the page. Import "@nova_js/diagnostics/browser" ' +
             "from your dev entry and call installDiagnosticsBridge()."
         );
       }

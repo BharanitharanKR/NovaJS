@@ -1,4 +1,4 @@
-import { render } from "@novajs/web";
+import { render } from "@nova_js/web";
 import { vi } from "vitest";
 import {
   createRouter,
@@ -20,10 +20,7 @@ import {
 import type { Navigator, StandardSchemaV1 } from "../src/index.js";
 
 /** A tiny hand-rolled Standard Schema: parses `page` to a number (default 1), requires `q` to be a string (default ""). */
-const searchSchema: StandardSchemaV1<
-  { q?: string; page?: number },
-  { q: string; page: number }
-> = {
+const searchSchema: StandardSchemaV1<{ q?: string; page?: number }, { q: string; page: number }> = {
   "~standard": {
     version: 1,
     vendor: "test",
@@ -106,7 +103,13 @@ describe("createRouter factory", () => {
 
     test("matches arbitrary urls root→leaf without rendering", () => {
       expect(Router.match("/users/2/settings?tab=x")).toEqual([
-        { path: "/users/:id", pattern: "/users/:id", match: "/users/2", params: { id: "2" }, info: undefined },
+        {
+          path: "/users/:id",
+          pattern: "/users/:id",
+          match: "/users/2",
+          params: { id: "2" },
+          info: undefined
+        },
         {
           path: "/settings",
           pattern: "/users/:id/settings",
@@ -258,7 +261,10 @@ describe("createRouter factory", () => {
       document.body.appendChild(div);
       const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
 
-      const Inner = createRouter({ routes: [{ path: "/", component: () => <span /> }], history: memoryHistory() });
+      const Inner = createRouter({
+        routes: [{ path: "/", component: () => <span /> }],
+        history: memoryHistory()
+      });
       const Outer = createRouter({
         routes: [{ path: "/", component: () => <Inner /> }],
         history: memoryHistory()

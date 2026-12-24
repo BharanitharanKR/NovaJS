@@ -1,5 +1,5 @@
 {
-  "name": "@novajs/diagnostics",
+  "name": "@nova_js/diagnostics",
   "version": "2.0.6",
   "description": "Agent-consumable diagnostics harness for Nova: capture the dev-mode diagnostic and attribution channels as structured artifacts, with assertion helpers for tests and agent loops.",
   "author": "NovaJS contributors",
@@ -52,10 +52,10 @@
     "test:watch": "vitest watch tests"
   },
   "dependencies": {
-    "@novajs/signals": "workspace:^"
+    "@nova_js/signals": "^2.0.6"
   },
   "peerDependencies": {
-    "@novajs/web": "^2.0.6",
+    "@nova_js/web": "^2.0.6",
     "nova-js": "^2.0.6",
     "vitest": ">=2.0.0"
   },
@@ -65,9 +65,9 @@
     }
   },
   "devDependencies": {
-    "@novajs/web": "workspace:*",
+    "@nova_js/web": "^2.0.6",
     "@types/node": "^25.0.8",
-    "nova-js": "workspace:*",
+    "nova-js": "^2.0.6",
     "rimraf": "^5.0.1",
     "typescript": "^6.0.3",
     "vite": "^7.3.7",

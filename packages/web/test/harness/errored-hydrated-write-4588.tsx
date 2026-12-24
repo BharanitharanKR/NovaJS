@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  *
  * #4588: an `<Errored>` the server drew as its fallback, its content
  * reading `a`, an async memo keyed by the shell's source `k`. `reject`: `a`
@@ -15,7 +15,7 @@
  * replays.
  */
 import { createMemo, createSignal, Errored, Loading } from "nova-js";
-import { isServer } from "@novajs/web";
+import { isServer } from "@nova_js/web";
 
 const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));
 const RealPromise = Promise;

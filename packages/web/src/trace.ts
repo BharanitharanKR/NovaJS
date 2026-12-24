@@ -108,7 +108,7 @@ declare module "nova-js" {
  * rides is what the server knew when the head left — the function that
  * produced a response; for a document, the shell and the boundaries that
  * settled inside it. The Performance-panel adapter paints these under the
- * matching client span (`@novajs/web/performance-tracks`).
+ * matching client span (`@nova_js/web/performance-tracks`).
  */
 export type TimedWork =
   | { type: "invocation"; event: InvocationEvent }
@@ -205,9 +205,9 @@ export function formatTraceparent(context: TraceContext): string {
 // The map is parked on the global under a registered symbol, like
 // `RequestContext`: the server-function handler (its own bundle copy of
 // this module) commits the response a function body read the trace in
-// through `@novajs/web` (another copy), and both must find ONE record —
+// through `@nova_js/web` (another copy), and both must find ONE record —
 // a per-copy map would give the same request two span ids.
-const RECORDS_KEY = Symbol.for("@novajs/web/trace/records");
+const RECORDS_KEY = Symbol.for("@nova_js/web/trace/records");
 
 function records(): WeakMap<object, TraceRecord> {
   const g = globalThis as any;

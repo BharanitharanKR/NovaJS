@@ -16,7 +16,7 @@ const path = require("path");
 const compilerDir = path.resolve(__dirname, "..");
 const { transformDirectives } = require(compilerDir);
 
-const RUNTIME = "@novajs/web/server-functions";
+const RUNTIME = "@nova_js/web/server-functions";
 const ROOT = "/project";
 const FILENAME = `${ROOT}/src/module.js`;
 

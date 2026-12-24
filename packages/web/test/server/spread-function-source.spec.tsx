@@ -1,8 +1,8 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  */
 import { describe, expect, test } from "vitest";
-import { renderToString, dynamic, mergeProps, ssrElement } from "@novajs/web";
+import { renderToString, dynamic, mergeProps, ssrElement } from "@nova_js/web";
 import { createSignal, createStore, omit } from "nova-js";
 
 // Regression (#2815): SSR dropped props whose spread source is a function.

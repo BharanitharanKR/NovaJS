@@ -18,7 +18,7 @@
  * promises settle; only the stamps are ours.
  */
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
-import { createRoot, flush, OBSERVE } from "@novajs/signals";
+import { createRoot, flush, OBSERVE } from "@nova_js/signals";
 import { createMemo, enableHydration, sharedConfig } from "../src/client/hydration.js";
 import type { RecoveryEvent } from "../src/recovery.js";
 import { Loading } from "../src/client/flow.js";

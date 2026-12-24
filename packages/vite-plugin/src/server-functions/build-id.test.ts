@@ -41,7 +41,7 @@ describe('server function build id', () => {
     await writeFile(
       path.join(root, 'src/client.ts'),
       [
-        "import { configureServerFunctionsClient } from '@novajs/web/server-functions';",
+        "import { configureServerFunctionsClient } from '@nova_js/web/server-functions';",
         "import { greet } from './greet';",
         'configureServerFunctionsClient({',
         '  prepareRequest(init) {',
@@ -188,8 +188,8 @@ describe('server function build id outside the defaults', () => {
 
   it('still stamps when runtime spells out the default', async () => {
     const runtime = {
-      server: '@novajs/web/server-functions',
-      client: '@novajs/web/server-functions',
+      server: '@nova_js/web/server-functions',
+      client: '@nova_js/web/server-functions',
     };
     const instance = serverFunctions({ runtime });
     const { buildId, client, server } = await buildPair('out/public', () => instance);
@@ -281,7 +281,7 @@ describe('server function build id in a shared-config app build', () => {
     await writeFile(
       path.join(root, 'src/subpath-client.ts'),
       [
-        "import { configureServerFunctionsClient } from '@novajs/web/server-functions/client';",
+        "import { configureServerFunctionsClient } from '@nova_js/web/server-functions/client';",
         "import { greet } from './greet';",
         'configureServerFunctionsClient({',
         '  fetch: async (_url: string, init: any) => {',

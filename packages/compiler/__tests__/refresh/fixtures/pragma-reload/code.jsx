@@ -1,5 +1,5 @@
 /* @refresh reload */
-import { render } from '@novajs/web';
+import { render } from '@nova_js/web';
 
 export const App = () => <div />;
 render(() => <App />, root);

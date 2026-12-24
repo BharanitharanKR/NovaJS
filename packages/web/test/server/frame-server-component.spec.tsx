@@ -1,9 +1,9 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  */
 import { describe, expect, it } from "vitest";
 import { children, createMemo, merge } from "nova-js";
-import { Loading } from "@novajs/web";
+import { Loading } from "@nova_js/web";
 
 const asyncValue = <T,>(value: T, ms = 10): Promise<T> =>
   new Promise(r => setTimeout(() => r(value), ms));

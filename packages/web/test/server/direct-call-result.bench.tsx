@@ -9,8 +9,8 @@
 
 import { AsyncLocalStorage } from "node:async_hooks";
 import { bench } from "vitest";
-import { createRequestEvent } from "@novajs/web";
-import { createServerReference } from "@novajs/web/server-functions/server";
+import { createRequestEvent } from "@nova_js/web";
+import { createServerReference } from "@nova_js/web/server-functions/server";
 
 const RequestContext = Symbol.for("nova.RequestContext");
 const requestContext = new AsyncLocalStorage<any>();

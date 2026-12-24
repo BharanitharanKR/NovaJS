@@ -1,13 +1,13 @@
 ---
 name: nova-2.0
-description: Nova 2.0 primer for coding agents. Use when writing, reviewing or migrating Nova 2.0 code (nova-js 2.x, @novajs/web). The API differs from Solid 1.x and from React; read this before generating, then check unfamiliar names against node_modules/nova-js/CHEATSHEET.md.
+description: Nova 2.0 primer for coding agents. Use when writing, reviewing or migrating Nova 2.0 code (nova-js 2.x, @nova_js/web). The API differs from Solid 1.x and from React; read this before generating, then check unfamiliar names against node_modules/nova-js/CHEATSHEET.md.
 ---
 
 # Nova 2.0 for agents
 
 Nova is not React, and 2.0 is not 1.x. Pattern-matching from either is the
 dominant bug source. Every name below is a `nova-js` export unless noted;
-DOM APIs (`render`, `hydrate`, `Portal`, `dynamic`) are in `@novajs/web`.
+DOM APIs (`render`, `hydrate`, `Portal`, `dynamic`) are in `@nova_js/web`.
 
 ## Three rules
 
@@ -28,8 +28,8 @@ Nothing in the left column exists in 2.0.
 | Wrong (1.x)                                    | Right (2.0)                                                       |
 | ---------------------------------------------- | ----------------------------------------------------------------- |
 | `import { createStore } from "nova-js/store"` | `import { createStore } from "nova-js"`                          |
-| `import { render } from "nova-js/web"`        | `import { render } from "@novajs/web"`                           |
-| `"jsxImportSource": "nova-js"`                | `"jsxImportSource": "@novajs/web"`                               |
+| `import { render } from "nova-js/web"`        | `import { render } from "@nova_js/web"`                           |
+| `"jsxImportSource": "nova-js"`                | `"jsxImportSource": "@nova_js/web"`                               |
 | `createEffect(fn)` (one argument)              | `createEffect(compute, apply)`                                    |
 | `onMount(fn)`                                  | `onSettled(() => { setup(); return cleanup; })`                   |
 | `createEffect(on(dep, fn))`                    | `createEffect(() => dep(), v => fn(v))`                           |
@@ -118,13 +118,13 @@ Also:
   `node_modules/nova-js/skills/reactivity-diagnostics/SKILL.md`, one section
   per code (`STRICT_READ_UNTRACKED`, `REACTIVE_WRITE_IN_OWNED_SCOPE`,
   `LOADING_ON_OUTSIDE_HOLD`, …). Fix the cause; never suppress a code.
-- Evidence loops: `node_modules/@novajs/diagnostics/skills/agent-loops/SKILL.md`
-  (`captureArtifact`). With `@novajs/vite-plugin`'s `diagnostics` option the
+- Evidence loops: `node_modules/@nova_js/diagnostics/skills/agent-loops/SKILL.md`
+  (`captureArtifact`). With `@nova_js/vite-plugin`'s `diagnostics` option the
   dev server answers `POST /__nova/diagnostics` (`begin`, `active`, `whyDidRun`,
   `costs`, `end`).
 - Lint: `eslint-plugin-solid`, config `v2`
   (`import nova from "eslint-plugin-solid/configs/v2"`) or `v2-strict`.
 - Docs: NovaJS follows the SolidJS 2.0 API, so https://docs.solidjs.com applies
-  (read `solid-js` as `nova-js`, `@solidjs/*` as `@novajs/*`; `/llms.txt` and
+  (read `solid-js` as `nova-js`, `@solidjs/*` as `@nova_js/*`; `/llms.txt` and
   `/llms-full.txt` for agents). Migration guide: `documentation/nova-2.0/MIGRATION.md`
   in the repository.

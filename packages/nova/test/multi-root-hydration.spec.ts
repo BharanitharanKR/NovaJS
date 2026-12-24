@@ -9,7 +9,7 @@
 // waiting — clearing snapshots out from under A and driving the counter
 // negative when A finally resumed.
 import { describe, expect, test, afterEach } from "vitest";
-import { createRoot, flush } from "@novajs/signals";
+import { createRoot, flush } from "@nova_js/signals";
 import { enableHydration, sharedConfig } from "../src/client/hydration.js";
 import { Loading } from "../src/client/flow.js";
 

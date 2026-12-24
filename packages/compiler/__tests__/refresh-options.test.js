@@ -3,7 +3,7 @@
 //
 // The import source defaults to "nova-refresh" (byte-for-byte what the
 // Babel plugin emits — the frozen parity fixtures depend on that), but the
-// @novajs/vite-plugin integration will point it at the dev-only
+// @nova_js/vite-plugin integration will point it at the dev-only
 // `nova-js/refresh` entry that carries the same frozen runtime ABI
 // ($$registry / $$component / $$refresh / $$decline, same hot.data
 // protocol), so overriding it is a first-class, tested path.

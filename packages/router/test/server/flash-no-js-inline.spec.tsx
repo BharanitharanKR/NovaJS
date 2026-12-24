@@ -3,9 +3,9 @@
 // flash outcome must render inline in the shell — the decode (WebCrypto,
 // async) holds the shell instead of suspending the route under a fallback.
 import { For, Loading, createMemo } from "nova-js";
-import { createRequestEvent, renderToStream } from "@novajs/web";
-import { provideRequestEvent } from "@novajs/web/storage";
-import { decodeFlashCookie, encodeFlashCookie } from "@novajs/web/server-functions/server";
+import { createRequestEvent, renderToStream } from "@nova_js/web";
+import { provideRequestEvent } from "@nova_js/web/storage";
+import { decodeFlashCookie, encodeFlashCookie } from "@nova_js/web/server-functions/server";
 import { formAction, useSubmissions } from "../../src/data/action.js";
 import { provideFlashDecoder } from "../../src/routing.js";
 import { createRouter, query } from "../../src/index.js";

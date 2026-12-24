@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  *
  * The runner and oracle of the generic (frames-free) hydration harness.
  * One scenario = one page (test/harness/generic-hydration.tsx, as the
@@ -21,7 +21,7 @@
  * first case pre-done (the reveal swaps at once). Both are legal pages.
  */
 import { flush, untrack } from "nova-js";
-import { hydrate } from "@novajs/web";
+import { hydrate } from "@nova_js/web";
 import { createGenericApp, type GenericApp } from "../../harness/generic-hydration.jsx";
 import { describeScenario, type Event, type Scenario, type Side } from "./scenario.js";
 import {

@@ -1794,7 +1794,7 @@ function servesStaged(c: Computed<any>, el: Signal<any> | Computed<any>, owner: 
   );
 }
 
-/** @internal Compiler output (`@novajs/web`): truthy while the running pass is
+/** @internal Compiler output (`@nova_js/web`): truthy while the running pass is
  * a stale reader of an open hold (D-9). A grouped stateful prop binding then
  * skips an unchanged write, so a sibling's re-run does not put the committed
  * value back over the field (#4872). */

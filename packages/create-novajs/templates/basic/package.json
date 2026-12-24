@@ -10,11 +10,11 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@novajs/web": "*",
+    "@nova_js/web": "*",
     "nova-js": "*"
   },
   "devDependencies": {
-    "@novajs/vite-plugin": "*",
+    "@nova_js/vite-plugin": "*",
     "typescript": "^6.0.3",
     "vite": "^8.0.0"
   }

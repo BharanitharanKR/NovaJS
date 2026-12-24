@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  */
 import { test, expect } from "vitest";
@@ -12,7 +12,7 @@ import {
   onFlush,
   refresh
 } from "nova-js";
-import { render } from "@novajs/web";
+import { render } from "@nova_js/web";
 const tick = async () => {
   for (let i = 0; i < 6; i++) {
     await new Promise(r => setTimeout(r, 0));

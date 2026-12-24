@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  */
 import { expect, it } from "vitest";
@@ -12,7 +12,7 @@ import {
   Loading,
   Show
 } from "nova-js";
-import { render } from "@novajs/web";
+import { render } from "@nova_js/web";
 
 // #4543: `defer: true` skips the effect's first run. An effect created in a
 // subtree that a held update mounts is still in its first run when the hold

@@ -6,7 +6,7 @@ const path = new URL("./package.json", import.meta.url);
 const pkg = JSON.parse(fs.readFileSync(path, "utf8"));
 
 for (const name of Object.keys(pkg.optionalDependencies ?? {})) {
-  if (name.startsWith("@novajs/compiler-")) {
+  if (name.startsWith("@nova_js/compiler-")) {
     pkg.optionalDependencies[name] = pkg.version;
   }
 }

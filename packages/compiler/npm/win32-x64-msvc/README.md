@@ -1,3 +1,3 @@
-# `@novajs/compiler-win32-x64-msvc`
+# `@nova_js/compiler-win32-x64-msvc`
 
-This is the **x86_64-pc-windows-msvc** binary for `@novajs/compiler`
+This is the **x86_64-pc-windows-msvc** binary for `@nova_js/compiler`

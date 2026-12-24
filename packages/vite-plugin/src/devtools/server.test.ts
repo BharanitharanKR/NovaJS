@@ -1,7 +1,7 @@
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'fs';
 import { tmpdir } from 'os';
 import path from 'path';
-import { configureServerErrors, reportRequestFailure } from '@novajs/web';
+import { configureServerErrors, reportRequestFailure } from '@nova_js/web';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { devtoolsConnectCode, devtoolsMountModuleCode } from './index.js';
 import {

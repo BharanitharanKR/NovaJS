@@ -1,8 +1,8 @@
 import { defineConfig } from "vite";
-// Exercises the current @novajs/vite-plugin pipeline: native JSX compiler by
+// Exercises the current @nova_js/vite-plugin pipeline: native JSX compiler by
 // default, native lazy/refresh passes, nova-js/refresh HMR runtime, and
 // the built-in lazy() manifest handling (`virtual:nova-manifest`).
-import nova from "@novajs/vite-plugin";
+import nova from "@nova_js/vite-plugin";
 
 export default defineConfig({
   root: import.meta.dirname,

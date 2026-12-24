@@ -16,7 +16,7 @@ import type { BabelHubWithMetadata } from "../types";
  * as-is. `undefined` when the kind is off, when Babel was given no `filename`
  * for the module, or when `node` is synthetic and carries no `loc`.
  *
- * `@novajs/compiler` computes the same string with `relative_id` so both
+ * `@nova_js/compiler` computes the same string with `relative_id` so both
  * compilers print identical output.
  */
 export function sourceLocation(path: NodePath, node: t.Node): string | undefined {
@@ -44,7 +44,7 @@ export function bindingOptions(name: string, loc: string | undefined): t.ObjectE
 }
 
 // Path arithmetic without node's `path` (this plugin bundles for any host):
-// the same steps as `@novajs/compiler`'s `relative_id` — resolve both paths
+// the same steps as `@nova_js/compiler`'s `relative_id` — resolve both paths
 // against `cwd`, fold `.`/`..`, drop the common prefix.
 
 /** `p` resolved against `base` (posix separators, `.`/`..` folded), as segments. */

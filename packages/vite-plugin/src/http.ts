@@ -63,7 +63,7 @@ export function webRequestFromNode(
   // Only attach a body when the request actually carries one. A web Request
   // built by the browser for a bodyless POST has `body === null`, and the
   // runtime keys off that (a present body that decodes to nothing is a 400
-  // since @novajs/web 2.0.0-rc.5) — so an unconditionally attached (empty)
+  // since @nova_js/web 2.0.0-rc.5) — so an unconditionally attached (empty)
   // stream misparses bodyless calls. HTTP/1 signals a body via
   // Content-Length/Transfer-Encoding (RFC 9112 §6); the h2 compat API sets
   // `stream.endAfterHeaders` when END_STREAM rode the headers frame.

@@ -25,13 +25,13 @@ jobs:
       matrix:
         include:
           - lane: signals
-            command: pnpm --filter @novajs/signals run bench
+            command: pnpm --filter @nova_js/signals run bench
           - lane: web-client-1
-            command: BENCH_LANE=1 pnpm --filter @novajs/web run bench
+            command: BENCH_LANE=1 pnpm --filter @nova_js/web run bench
           - lane: web-client-2
-            command: BENCH_LANE=2 pnpm --filter @novajs/web run bench
+            command: BENCH_LANE=2 pnpm --filter @nova_js/web run bench
           - lane: web-server
-            command: pnpm --filter @novajs/web run bench:server
+            command: pnpm --filter @nova_js/web run bench:server
     steps:
       - uses: actions/checkout@v5
       - uses: pnpm/action-setup@v4

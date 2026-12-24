@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  */
 // #4644 (D-39): an <Errored> whose fallback no live reader holds heals. A
@@ -8,7 +8,7 @@
 // of the memo, so the new branch shows. A reader that is only a memo — the
 // condition of a <Show> or <Match> — used to keep the boundary stuck.
 import { expect, test } from "vitest";
-import { render, type JSX } from "@novajs/web";
+import { render, type JSX } from "@nova_js/web";
 import {
   createMemo,
   createSignal,

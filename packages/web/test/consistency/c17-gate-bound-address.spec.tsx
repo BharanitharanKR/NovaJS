@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  *
  * C17 — the shell gate answers only to the bound address.
@@ -23,7 +23,7 @@
  */
 import { afterEach, describe, expect, test, vi } from "vitest";
 import { createRoot, createSignal, Errored, Loading, type Component } from "nova-js";
-import { dynamic, dynamicComponent } from "@novajs/web";
+import { dynamic, dynamicComponent } from "@nova_js/web";
 import { installServerComponents } from "../../frames/src/client.js";
 import { createServerReference } from "../../server-functions/src/client.js";
 import { freshFid, heldStream, makeHost, pump, stubHeldFetch, watchFrames } from "./support.js";

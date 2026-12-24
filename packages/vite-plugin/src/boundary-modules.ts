@@ -2,7 +2,7 @@ import { type Plugin, withFilter } from 'vite';
 import { exactIds } from './hook-filters.js';
 import { getEnvironmentConsumer } from './environment';
 
-const VIRTUAL_ID = '\0@novajs/vite-plugin:boundary-modules';
+const VIRTUAL_ID = '\0@nova_js/vite-plugin:boundary-modules';
 
 /** Marks a resolve made by the style crawl itself (see markStyleCrawlModule). */
 export const STYLE_CRAWL_RESOLVE = 'nova:style-crawl';
@@ -33,13 +33,13 @@ const isStyleCrawlModule = (environment: object | undefined, id: string | undefi
   !!id && !!crawlModules.get(environment ?? NO_ENVIRONMENT)?.has(id);
 
 const serverOnlyMessage = (importer: string | undefined) =>
-  `[@novajs/vite-plugin] Attempt to import 'server-only' in a client module: ${importer}. ` +
+  `[@nova_js/vite-plugin] Attempt to import 'server-only' in a client module: ${importer}. ` +
   `Code that uses this module must run only on the server — make sure it is only ` +
   `imported by server code (e.g. a server entry, a "use server" module, or code ` +
   `reached exclusively from them).`;
 
 const clientOnlyMessage = (importer: string | undefined) =>
-  `[@novajs/vite-plugin] Attempt to import 'client-only' in a server module: ${importer}. ` +
+  `[@nova_js/vite-plugin] Attempt to import 'client-only' in a server module: ${importer}. ` +
   `Code that uses this module must run only in the browser — make sure it is only ` +
   `imported by client code (e.g. behind a client-only lazy boundary).`;
 

@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  */
 // Dependency edges — client half, deferred hydration: a write before the idle
 // pass mounts only the unmounted occurrences the server recorded as reading

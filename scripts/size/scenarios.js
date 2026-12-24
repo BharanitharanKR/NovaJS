@@ -41,8 +41,8 @@
 const alias = {
   "nova-js/internal": "../../packages/nova/dist/internal.js",
   "nova-js": "../../packages/nova/dist/nova.js",
-  "@novajs/web": "../../packages/web/dist/web.js",
-  "@novajs/signals": "../../packages/signals/dist/prod/index.js"
+  "@nova_js/web": "../../packages/web/dist/web.js",
+  "@nova_js/signals": "../../packages/signals/dist/prod/index.js"
 };
 
 // The three floor caps, the two server-component page caps and the two
@@ -69,16 +69,16 @@ const floorMinified = Object.fromEntries(
 // Rolldown splits it the same way, so it shows up in the report as a lazy
 // chunk at its true size and stays out of the cap. (Under size-limit the
 // specifiers resolved to a stub because esbuild did not split there.) The
-// frames client's TRACES TIER (`@novajs/web/frames/trace` — plan step C3,
+// frames client's TRACES TIER (`@nova_js/web/frames/trace` — plan step C3,
 // 2026-10-06: nova's container-trace materializer, reached through its own
 // `nova-js/internal/container-trace` entry, plus the plugin's client half;
 // the store engine's one edge into these pages) is its second dynamic import
 // and reports the same way: `trace.js` is the tier + the engine, lazy, not
-// counted; its REGIONS TIER (`@novajs/web/frames/regions` — plan step C4,
+// counted; its REGIONS TIER (`@nova_js/web/frames/regions` — plan step C4,
 // 2026-10-06: nested server-content regions) is the third, `regions.js`,
-// and its ASSETS TIER (`@novajs/web/frames/assets` — plan step C5,
+// and its ASSETS TIER (`@nova_js/web/frames/assets` — plan step C5,
 // 2026-10-06: the stylesheet gate, module / typed preloads, inline styles)
-// the fourth, `assets.js`, and its LIVE WIRE TIER (`@novajs/web/frames/wire`
+// the fourth, `assets.js`, and its LIVE WIRE TIER (`@nova_js/web/frames/wire`
 // — plan step C2, 2026-10-06: a `live()` loop's connection — join / open /
 // supersede, the SSE reader, the lifetime told to the loop, the have-list
 // ledger and the resume request) the fifth, `wire.js` — each lazy, not
@@ -86,27 +86,27 @@ const floorMinified = Object.fromEntries(
 // removed, 2026-10-16.) The "frames: eager client consumer" scenario measures the
 // package; these measure the page.
 // Subpath aliases first (see above) — the tier specifiers before
-// `@novajs/web/frames` and `nova-js/internal`, which would otherwise
+// `@nova_js/web/frames` and `nova-js/internal`, which would otherwise
 // swallow them.
 const pageAlias = {
-  "@novajs/web/frames/trace": "../../packages/web/frames/dist/trace.js",
-  "@novajs/web/frames/regions": "../../packages/web/frames/dist/regions.js",
-  "@novajs/web/frames/assets": "../../packages/web/frames/dist/assets.js",
-  "@novajs/web/frames/wire": "../../packages/web/frames/dist/wire.js",
+  "@nova_js/web/frames/trace": "../../packages/web/frames/dist/trace.js",
+  "@nova_js/web/frames/regions": "../../packages/web/frames/dist/regions.js",
+  "@nova_js/web/frames/assets": "../../packages/web/frames/dist/assets.js",
+  "@nova_js/web/frames/wire": "../../packages/web/frames/dist/wire.js",
   "nova-js/internal/container-trace": "../../packages/nova/dist/container-trace.js",
-  "@novajs/web/server-functions/client": "../../packages/web/server-functions/dist/client.js",
-  "@novajs/web/server-functions": "../../packages/web/server-functions/dist/client.js",
-  "@novajs/web/frames": "../../packages/web/frames/dist/client.js",
-  "@novajs/web/serialization/decode": "../../packages/web/serialization/dist/decode.js",
-  "@novajs/web/serialization": "../../packages/web/serialization/dist/serialization.js",
+  "@nova_js/web/server-functions/client": "../../packages/web/server-functions/dist/client.js",
+  "@nova_js/web/server-functions": "../../packages/web/server-functions/dist/client.js",
+  "@nova_js/web/frames": "../../packages/web/frames/dist/client.js",
+  "@nova_js/web/serialization/decode": "../../packages/web/serialization/dist/decode.js",
+  "@nova_js/web/serialization": "../../packages/web/serialization/dist/serialization.js",
   // The router is a workspace package: measure the checkout's build, the
   // per-module `nova` entry a Vite app resolves (see novaConditions below).
-  "@novajs/router": "../../packages/router/dist/index.jsx",
+  "@nova_js/router": "../../packages/router/dist/index.jsx",
   ...alias
 };
 
 // The `nova` export condition (2026-10-08): how a Vite application resolves
-// `@novajs/router` — @novajs/vite-plugin puts `nova` ahead of the client
+// `@nova_js/router` — @nova_js/vite-plugin puts `nova` ahead of the client
 // defaults (`['nova', ...defaultClientConditions]`), so the router's
 // `exports["."]` selects `dist/index.jsx` and its per-module output (two of
 // them JSX, compiled by the app's compiler — here the measured checkout's,
@@ -131,23 +131,23 @@ const novaConditions = ["nova", "import", "browser", "default"];
 const observeAlias = {
   "nova-js/attribution": "../../packages/nova/dist/attribution.js",
   "nova-js/internal": "../../packages/nova/dist/internal.js",
-  "@novajs/signals/attribution": "../../packages/signals/dist/observe/attribution.js",
+  "@nova_js/signals/attribution": "../../packages/signals/dist/observe/attribution.js",
   "nova-js": "../../packages/nova/dist/nova.observe.js",
-  "@novajs/web": "../../packages/web/dist/web.observe.js",
-  "@novajs/signals": "../../packages/signals/dist/observe/index.js"
+  "@nova_js/web": "../../packages/web/dist/web.observe.js",
+  "@nova_js/signals": "../../packages/signals/dist/observe/index.js"
 };
 
 // The frames scenario measures the EAGER graph a server-component consumer
 // ships: the frames client entry plus the server-function transport it
-// carries. `@novajs/web/serialization` (the seroval codec, ~13 KB gz) is
+// carries. `@nova_js/web/serialization` (the seroval codec, ~13 KB gz) is
 // external because it loads lazily via the host's `prepareData` hook — a
 // static seroval import creeping back into either dist blows this limit
 // (or fails resolution outright), which is the regression this guards.
-// No `alias` spread: `nova-js`/`@novajs/web` are external here, and the
-// "@novajs/web" alias would prefix-clobber the subpath specifiers before
+// No `alias` spread: `nova-js`/`@nova_js/web` are external here, and the
+// "@nova_js/web" alias would prefix-clobber the subpath specifiers before
 // `external` could match them. Only the bundled transport needs routing.
 const framesAlias = {
-  "@novajs/web/server-functions/client": "../../packages/web/server-functions/dist/client.js"
+  "@nova_js/web/server-functions/client": "../../packages/web/server-functions/dist/client.js"
 };
 const framesExternal = [
   "nova-js",
@@ -158,20 +158,20 @@ const framesExternal = [
   // regions tier (C4), the assets tier (C5) and the live wire tier (C2)
   // likewise.
   "nova-js/internal/container-trace",
-  "@novajs/web/frames/trace",
-  "@novajs/web/frames/regions",
-  "@novajs/web/frames/assets",
-  "@novajs/web/frames/wire",
-  "@novajs/web",
-  "@novajs/web/serialization",
-  "@novajs/web/serialization/decode"
+  "@nova_js/web/frames/trace",
+  "@nova_js/web/frames/regions",
+  "@nova_js/web/frames/assets",
+  "@nova_js/web/frames/wire",
+  "@nova_js/web",
+  "@nova_js/web/serialization",
+  "@nova_js/web/serialization/decode"
 ];
 
 // Server entry (2026-09-30): what a server bundle (Vite SSR, a Worker) keeps
-// of `@novajs/web`. `nova-js` and `@novajs/web` route to the artifacts
+// of `@nova_js/web`. `nova-js` and `@nova_js/web` route to the artifacts
 // their `node` export condition selects (dist/server.js); `nova-js/internal`
 // has one artifact for every condition and re-enters `nova-js` through this
-// alias. Nothing is external — seroval resolves from @novajs/web's own
+// alias. Nothing is external — seroval resolves from @nova_js/web's own
 // dependency edge and is bundled, as the page scenarios bundle it (there it
 // splits into a lazy chunk; the server entry imports it statically). The
 // scenarios pin `platform: "node"` and Rolldown's node conditions without
@@ -179,8 +179,8 @@ const framesExternal = [
 const serverAlias = {
   "nova-js/internal": "../../packages/nova/dist/internal.js",
   "nova-js": "../../packages/nova/dist/server.js",
-  "@novajs/web": "../../packages/web/dist/server.js",
-  "@novajs/signals": "../../packages/signals/dist/prod/index.js"
+  "@nova_js/web": "../../packages/web/dist/server.js",
+  "@nova_js/signals": "../../packages/signals/dist/prod/index.js"
 };
 const serverConditions = ["import", "node", "default"];
 
@@ -1725,7 +1725,7 @@ module.exports = [
     // cap). Layout drift only: the minified output is the same 35,497 B and
     // differs only in which short names the mangler hands out — the prod
     // export sets changed (`ownerPath`/`diagnosticGuideUrl` off `nova-js`,
-    // `setConsoleFooter` on `@novajs/signals`), all of it tree-shaken here.
+    // `setConsoleFooter` on `@nova_js/signals`), all of it tree-shaken here.
     // An independent gzip -9 of the two bundles: 13,868 vs 13,866. 0 B retained.
     // Stage 8 Phase A live transport (#3653, 2026-09-25): 12.61 -> 12.67
     // KB, measured at 12,655 B against `next`'s 12,592 (+63 B; 45 B over
@@ -1992,7 +1992,7 @@ module.exports = [
     // gains the hydration slot indirection the other primitives have plus a
     // hydrating body that marks the snapshot root; a resume window records its
     // boundary owner and `sharedConfig.isClaiming` walks `_parent` to it;
-    // @novajs/web's isHydrating consults it. 0 B in the signals floor.
+    // @nova_js/web's isHydrating consults it. 0 B in the signals floor.
     // Shared read predicates (DESIGN-CONSOLIDATION move 3b step 1, 2026-09-17):
     // readerSeesCommitted / visibleOverride / one hasActiveOverride. Minified
     // signals: core +13 B, +createStore -38 B, full bundle -72 B; brotli on the
@@ -3242,7 +3242,7 @@ module.exports = [
     // the interaction frame, and nova-js's per-component labelled root.
     // An earlier draft of the tier measured 23.79 KB because the engine was
     // referenced statically from `OBSERVE.attribution`; it now lives behind
-    // `@novajs/signals/attribution` and is charged by the scenario below.
+    // `@nova_js/signals/attribution` and is charged by the scenario below.
     path: "csr-app.js",
     // Effect ownership on finalize re-entry (#3319, 2026-09-09): 14.30 KB -> 14.34 KB,
     // measured at 14.302. Core scheduler cost; see the core-floor note.
@@ -4123,7 +4123,7 @@ module.exports = [
   // `getNextMarker`, `runHydrationEvents`, `scope`) were never on the gate
   // (documentation/archive/plans/nova-web-size-audit.md §1.3, §2.4). These three are
   // JSX under fixtures/compiled/, compiled by the measured checkout's native
-  // @novajs/compiler at measure time (bundle.mjs, `compile`) and bundled
+  // @nova_js/compiler at measure time (bundle.mjs, `compile`) and bundled
   // like every other scenario. The compiled app's own modules report as the
   // `app` package, so the runtime's bytes are separable. Not frozen floors
   // yet: their caps are inline, measured + 10 B rounded up to 0.01 KB.
@@ -4812,7 +4812,7 @@ module.exports = [
     // 13,866 B against the Phase B head e05ba0283's 13,949 (-83 B; -484 B
     // minified, 43,452 -> 42,968) and `next` @ 9d89df731's 13,787 (+79 B;
     // -446 B minified). The container tier's client half left for the lazy
-    // `@novajs/web/frames/trace` chunk (nova's materializer + the plugin's
+    // `@nova_js/web/frames/trace` chunk (nova's materializer + the plugin's
     // revive walk, memo and marker test: -951 B minified / -239 B brotli,
     // measured on an edited dist copy); the trigger left behind — the loader
     // entry and the container probe, the held-set predicate (`needsTrace`:
@@ -4827,7 +4827,7 @@ module.exports = [
     // measured at 13,629 B against the C3 head 89954fa1b's 13,866 (-237 B;
     // -1,078 B minified, 42,968 -> 41,890) and `next` @ 9d89df731's 13,787
     // (-158 B; -1,524 B minified). Nested server-content regions left for the
-    // lazy `@novajs/web/frames/regions` chunk (the per-frame region cache,
+    // lazy `@nova_js/web/frames/regions` chunk (the per-frame region cache,
     // discovery in an adopted interior, the `{$frame}` arm of arg
     // resolution with the wire-name rename, the bind of a frame over each
     // region element, disposal: -1,596 B minified / -423 B brotli, measured
@@ -4843,7 +4843,7 @@ module.exports = [
     // (-534 B; -1,913 B minified, 42,968 -> 41,055) and `next` @ 9d89df731's
     // 13,787 (-455 B; -2,359 B minified). The head mirror a segment's assets
     // record drives (the stylesheet gate, module / typed preloads, inline
-    // styles) left for the lazy `@novajs/web/frames/assets` chunk (2,040 B
+    // styles) left for the lazy `@nova_js/web/frames/assets` chunk (2,040 B
     // minified / 783 B brotli); the whole group measured -2,419 / -666 on an
     // edited dist copy, and what stays eager — the record cases (+208 min),
     // the reveal-readiness term with the load trigger and the assets walk's
@@ -5086,7 +5086,7 @@ module.exports = [
     // Records on the wire (2026-10-19, over next @ 2aa9e86a): 11.96 KB -> 11.76 KB, measured locally (linux) at 11,745 B brotli / 34,852 B minified. The frames stream carries versioned record batches (`{ id, version, r }`) the host writes as they arrive; the client's chunk-to-record translation (`chunkToRecords`) moves to the server's encoder. Cap at measured + 10 B rounded up to 0.01 KB; recorded minified = measured.
     // Re-recorded on next @ 7ad2342c (2026-10-19, accepted by the maintainer): recorded minified 34,852 -> 34,886 B, measured locally (linux) at 11,754 B brotli. #4154 recorded its sizes one commit before its final head, so next sat 34 B or more over the recorded minified and brotli noise failed unrelated PRs. Cap unchanged.
     // Batch re-record (2026-10-29, over next @ 3b7ea81c): 11.76 -> 11.77 KB, recorded minified 34,886 -> 34,886 B (+0 B), measured in CI at 11,754 B brotli. Growth is the 2026-10-29 bug-fix batch (#4401, #4397, #4383, #4393, #4406); the maintainer asked for one re-record on next after it (2026-10-29). Cap at measured + 10 B rounded up to 0.01 KB, never lowered; recorded minified = measured.
-    // 2026-11-13 (the frames client parses server HTML through the app's Trusted Types policy, over next @ f00ce6f52, measured locally): 11.77 KB -> 11.80 KB, recorded minified 34,886 -> 34,948 B (+62 B), measured at 11,784 B brotli. `parseFragment` assigns what an installed wrap returns (frame-client.ts `setTrustedHTML`), and the client entry installs `trustedHTML` from `@novajs/web`, which is the policy `setTrustedTypesPolicy` set. Every page scenario carries the same wiring (+62 to +76 B minified); the frozen floors stay under their caps and the compiled live page is re-recorded with this; a compiled page with no server components is unchanged (0 B). Cap at measured + 10 B rounded up to 0.01 KB.
+    // 2026-11-13 (the frames client parses server HTML through the app's Trusted Types policy, over next @ f00ce6f52, measured locally): 11.77 KB -> 11.80 KB, recorded minified 34,886 -> 34,948 B (+62 B), measured at 11,784 B brotli. `parseFragment` assigns what an installed wrap returns (frame-client.ts `setTrustedHTML`), and the client entry installs `trustedHTML` from `@nova_js/web`, which is the policy `setTrustedTypesPolicy` set. Every page scenario carries the same wiring (+62 to +76 B minified); the frozen floors stay under their caps and the compiled live page is re-recorded with this; a compiled page with no server components is unchanged (0 B). Cap at measured + 10 B rounded up to 0.01 KB.
     // 2026-12-04 (#5319 for #5284: the frame-address argument digest quotes strings and keys, names a class instance by its own string form, and folds with FNV-1a, so different arguments no longer share an address; +110 B minified on every page with the frames client; CI size head job 144913328286 on 4a37e13, over main @ 6e6963b): 11.80 KB -> 11.82 KB, recorded minified 34,948 -> 35,078 B, measured at 11,809 B brotli. Accepted by the maintainer (2026-12-04, decision card "Accept and raise the cap"). Cap at measured + 10 B rounded up to 0.01 KB, never lowered; recorded minified = measured.
     limit: "11.82 KB",
     capMinified: 35078,
@@ -5379,7 +5379,7 @@ module.exports = [
     // minified, 105,747 -> 106,107; recorded 105,747 -> 106,107; the two PRs
     // together: +299 B brotli / +694 B minified over `next` @ 8d23a5a13's
     // 33,910 / 105,413) — the adoption-time claim index from the frames
-    // eager note (the frames client carries the index; `@novajs/web`'s
+    // eager note (the frames client carries the index; `@nova_js/web`'s
     // page-level gather and resume path are unchanged, comments only — the
     // non-SC hydrating scenarios measure 0). Cap set at
     // measured + 10 B rounded up to 0.01 KB. Accepted by the maintainer
@@ -5954,7 +5954,7 @@ module.exports = [
   // that "removes" it from those pages removes nothing from a page an
   // application ships. These two are the same pages as JSX under
   // fixtures/compiled/ (sc-base.jsx, sc-live.jsx, the shared sc-shell.jsx),
-  // compiled hydratable by the measured checkout's @novajs/compiler like
+  // compiled hydratable by the measured checkout's @nova_js/compiler like
   // the `app: compiled hydrating` scenario, with the templates a real page
   // has — and NO element spread: the maintainer's ruling (2026-10-07) is
   // that most server-component apps do not have client element spreads, so
@@ -5974,7 +5974,7 @@ module.exports = [
     // in), a handler passed through as a prop (`addEvent`, `delegateEvents`),
     // a search input with a `value` binding (`setProperty`), `<For>`, `<Show>`
     // with a function child. The delta against the hand-written base page is
-    // what the compiled templates retain of @novajs/web plus the compiled
+    // what the compiled templates retain of @nova_js/web plus the compiled
     // app's own bytes.
     //
     // Added 2026-10-07 on feat/web-dynamic-component @ 99915141a (#3870's
@@ -6152,7 +6152,7 @@ module.exports = [
     // app=2,439). This page's eager graph is TWO chunks (bundle.mjs): with
     // `isPending` on the page, the frames tiers (trace.js, bind.js) and the
     // lazy comments route all reaching the core, Rolldown hoists the shared
-    // runtime — signals core, nova-js, @novajs/web, 66,354 B minified —
+    // runtime — signals core, nova-js, @nova_js/web, 66,354 B minified —
     // into a `web.js` the entry imports statically (entry 55,609 / 18,354 +
     // web.js 66,354 / 21,912). It ships eagerly, so it is counted; the two
     // compressions cost ≈ 1,223 B brotli over one chunk (39,043 concatenated)
@@ -6323,7 +6323,7 @@ module.exports = [
     // 2026-11-12 (#4826, over next @ 4de85c2b8, size job 131576088944): 44.67 KB -> 44.85 KB, recorded minified 130,192 -> 130,859 B (+667 B), measured at 44,831 B brotli. A pass that asks reads ahead on the screen as a sync pass does (S-51 re-ruled 2026-11-12, #4778): the asker guard is out; the hold waits on the frame flight the seam parked, a second write supersedes it, and memos over a re-derived verdict memo adopt it (verdict.ts `r5`, `park`, `reask`, `adoptParked`) — behind the verdict engine's hooks, so only bundles with isPending/latest carry it (core floor -20 B minified, every-store -561 B). Growth accepted by the maintainer 2026-11-12. Cap at measured + 10 B rounded up to 0.01 KB; recorded minified = measured.
     // 2026-11-13 (#4827, #4824 and #4825: two guesses on one optimistic store around another action's refresh; over next @ 5755ddd, size job 131653758345 on 9e71e43): 44.85 KB -> 44.95 KB, recorded minified 130,859 -> 131,051 B (+192 B), measured at 44,935 B brotli. A dropped hold staging re-notifies its readers in a guess lane (#4825), a render effect pending on another hold's re-asks is seated (#4824), and a memo a guess lane's re-run creates reads its parent's flight as the screen (the compiled `{c ? a : b}` row). Lane engine only; growth accepted by the maintainer (2026-11-13).
     // 2026-11-13 (#4831: a render effect born in a held lane's frame (a `<For>` row's binding) gets its first run on the committed world when a correction ends the lane and drops its parked runs; over next @ ccb438d, size job 131986272150 on 9e8fceb): cap unchanged at 44.95 KB, recorded minified 131,051 -> 131,074 B (+23 B), measured at 44,922 B brotli. Lane engine only; growth accepted by the maintainer (2026-11-13).
-    // 2026-11-13 (the frames client parses server HTML through the app's Trusted Types policy, over next @ f00ce6f52, measured locally): 44.95 KB -> 44.98 KB, recorded minified 131,074 -> 131,150 B (+76 B), measured at 44,963 B brotli. The wiring the frames scenario records: `parseFragment` assigns what an installed wrap returns, and the client entry installs `trustedHTML` from `@novajs/web`. The compiled templates themselves are unchanged (0 B on a page with no server components). Cap at measured + 10 B rounded up to 0.01 KB.
+    // 2026-11-13 (the frames client parses server HTML through the app's Trusted Types policy, over next @ f00ce6f52, measured locally): 44.95 KB -> 44.98 KB, recorded minified 131,074 -> 131,150 B (+76 B), measured at 44,963 B brotli. The wiring the frames scenario records: `parseFragment` assigns what an installed wrap returns, and the client entry installs `trustedHTML` from `@nova_js/web`. The compiled templates themselves are unchanged (0 B on a page with no server components). Cap at measured + 10 B rounded up to 0.01 KB.
     // 2026-11-14 (#4842, #4840: a reader of a shown, unheld lane's own flight is not re-queued at every reveal; over next @ 8a6de0f, size job 132241640190 on 795d0bc): 44.98 KB -> 45.01 KB, recorded minified 131,150 -> 131,126 B (+18 B over its base), measured at 44,998 B brotli. Lane engine only; growth accepted by the maintainer (2026-11-14).
     // 2026-11-14 (#4860, #4859: lane work served a flight's committed value waits on it at a staged read before any transaction; over next @ 1212095, size job 132444975737 on 59de1aac): 45.01 KB -> 45.04 KB, recorded minified 131,126 -> 131,260 B (+134 B: #4850's owner-height lift +102 B, accepted by the maintainer 2026-11-14 and not re-recorded on this page, #4858's re-arm read of a pending tree +19 B, this fix +13 B), measured at 45,025 B brotli. Cap at measured + 10 B rounded up to 0.01 KB; recorded minified = measured.
     // 2026-11-14 (#4867, #4864: a lane render effect reading a member pending only on refresh() re-asks shows that member's latest value (D-34 ¶3); over next @ 2801faf (after #4865, #4866), size check job 132581668765 on cf7f056): 45.04 KB -> 45.09 KB, recorded minified 131,260 -> 131,377 B (+117 B: +19 B this fix, +98 B from #4865 and #4866, not re-recorded on this page), measured at 45,071 B brotli. Lane engine only; growth accepted by the maintainer (2026-11-14). Cap at measured + 10 B rounded up to 0.01 KB, never lowered here; recorded minified = measured.
@@ -6370,11 +6370,11 @@ module.exports = [
     alias: pageAlias
   },
   {
-    name: "page: base + router (base page + @novajs/router: createRouter, two routes, preload, useNavigate)",
+    name: "page: base + router (base page + @nova_js/router: createRouter, two routes, preload, useNavigate)",
     // The base page as an application ships it: with a router. The two page
     // floors above carry no router, so the "base case" they gate is a page
     // nobody deploys; this scenario is the same composition plus
-    // `@novajs/router` 2.0 (`2.0.0-next.35` at landing, `2.0.0-next.37`
+    // `@nova_js/router` 2.0 (`2.0.0-next.35` at landing, `2.0.0-next.37`
     // since 2026-10-08, pinned exactly in this directory's package.json —
     // the Nova 2 line; a router upgrade is a re-base recorded like a
     // Rolldown upgrade, below) with `createRouter`, two
@@ -6394,7 +6394,7 @@ module.exports = [
     // the redirect header, `parseServerFunctionAddress`), web +1,137
     // (`takeHydrationValue`, `registerElementClaim`), nova +364
     // (`createContext`, `children`). The router standalone, with nova-js /
-    // @novajs/web external, is 32,430 / 11,216 B.
+    // @nova_js/web external, is 32,430 / 11,216 B.
     // Re-based onto `next` @ 7233451ee (#3838, 2026-10-07), after the frames
     // tiers (#3860): measured at 45,940 B (144,082 B minified) against the
     // base page's 33,908 (105,252) — the router's contribution +12,032 B br
@@ -6578,7 +6578,7 @@ module.exports = [
     // A propagated error reaches a derived store's readers once (#4463, 2026-10-30, over next @ 131ceb8c): 41.23 KB -> 41.25 KB, recorded minified 125,468 -> 125,470 B (+2 B), measured locally (linux) at 41,231 B brotli. familyStatus hands the error to errorFamily so a reader its derive's pass already handed it is skipped; the brotli move is layout from +2 B minified. Cap at measured + 10 B rounded up to 0.01 KB; recorded minified = measured.
     // Batch re-record (2026-10-30, over next @ 643a7a7: #4473, #4475, #4478, #4459): cap unchanged at 41.25 KB, recorded minified 125,470 -> 125,503 B (+33 B), measured at 41,132 B brotli. Re-recorded once after the batch, per the batch process.
     // Batch re-record (2026-10-30, over next @ b5077ea: #4499, #4500, #4493, #4488, #4498): cap unchanged at 41.25 KB, recorded minified 125,503 -> 125,539 B (+36 B), measured at 41,106 B brotli. Re-recorded once after the batch, per the batch process.
-    // #4508 (#4444, bound dispose on the public createOwner, which @novajs/router calls; accepted by the maintainer 2026-10-30, router follow-up to win it back), recorded ahead of its merge from its CI head a4ab913: cap unchanged at 41.25 KB, recorded minified 125,539 -> 125,596 B (+57 B), measured at 41,149 B brotli.
+    // #4508 (#4444, bound dispose on the public createOwner, which @nova_js/router calls; accepted by the maintainer 2026-10-30, router follow-up to win it back), recorded ahead of its merge from its CI head a4ab913: cap unchanged at 41.25 KB, recorded minified 125,539 -> 125,596 B (+57 B), measured at 41,149 B brotli.
     // Batch re-record (2026-11-01, over next @ 689347f, size job 124769765997 on #4563's head, whose non-test code is next's; batch #4546, #4563, test-only #4571): 41.25 KB -> 41.33 KB, recorded minified 125,596 -> 125,386 B (-210 B), measured at 41,315 B brotli. Minified shrank; the brotli over the old cap is mangle layout. Re-recorded once after the batch, per the batch process.
     // Batch re-record (2026-11-01, over next @ 39f951b: #4549, #4551, #4550, #4578; #4549's observe/attribution growth approved by the maintainer by merge, #4578 accepted at review): cap unchanged at 41.33 KB, recorded minified 125,386 -> 125,404 B (+18 B), measured at 41,273 B brotli. Re-recorded once after the batch, per the batch process.
     // Batch re-record (2026-11-01, over next @ 25fb7be, size job 125017213350: #4594): cap unchanged at 41.33 KB, recorded minified 125,404 -> 125,412 B (+8 B), measured at 41,233 B brotli. #4594 (accepted by the maintainer). Re-recorded once after the batch, per the batch process.
@@ -6603,7 +6603,7 @@ module.exports = [
     // Re-record after optimism batch 1 (2026-12-15: #5352, #5213, #5421, #5193, #5364, and #5422 carrying #5272 and #5333; CI size head job 152482524015 on 6e32771, over main @ 19c38aa; the maintainer agreed to the re-record 2026-12-15): cap 41.95 -> 42.03 KB, recorded minified 126,881 -> 126,976 B, measured 42,019 B brotli.
     // 2026-12-18 (#5461 for #5459: dispose() parks an owner its parent's running pass removes, until that pass commits; offset in the floor by creatorPass() and dropping GlobalQueue._dispose, so hello world stays under 10,000 B; CI size check job 155041181250 on 6d0d9ee, over main @ 3750297; the maintainer chose always-in-dispose with offsets, 2026-12-18): 42.03 KB -> 42.06 KB, recorded minified 126,976 -> 127,128 B, measured 42,042 B brotli. Cap at measured + 10 B rounded up to 0.01 KB; recorded minified = measured.
     // 2026-12-19 (#5162: a first load under an open action waits for the commit while a render effect outside its boundary still shows the frame before the write (F-1, F-4); boundaries.ts shownOutside, carries #5227; Loading bundles only; growth accepted by the maintainer 2026-12-19, PR #5477): cap 42.06 -> 42.22 KB, recorded minified 127,128 -> 127,483 B, measured 42,210 B brotli.
-    // 2026-12-24 (the router is now the workspace @novajs/router 2.0.1, measured from packages/router, instead of @solidjs/router 2.0.0-next.37 from npm; measured locally with the native compiler and the CI gate): cap 42.22 -> 43.35 KB, recorded minified 127,483 -> 130,613 B, measured 43,337 B brotli. Cap at measured + 10 B rounded up to 0.01 KB; recorded minified = measured.
+    // 2026-12-24 (the router is now the workspace @nova_js/router 2.0.1, measured from packages/router, instead of @solidjs/router 2.0.0-next.37 from npm; measured locally with the native compiler and the CI gate): cap 42.22 -> 43.35 KB, recorded minified 127,483 -> 130,613 B, measured 43,337 B brotli. Cap at measured + 10 B rounded up to 0.01 KB; recorded minified = measured.
     limit: "43.35 KB",
     capMinified: 130613,
     alias: pageAlias,
@@ -6611,7 +6611,7 @@ module.exports = [
     compile: { hydratable: true }
   },
   {
-    name: "page: live + router (live page + @novajs/router: createRouter, two routes, preload, useNavigate)",
+    name: "page: live + router (live page + @nova_js/router: createRouter, two routes, preload, useNavigate)",
     // The live page with the same router (see the base + router note).
     // Landing (2026-10-06, next @ 49a8dca84): measured locally at 58,243 B
     // (188,800 B minified) against the live page's 48,527 (157,562) — the
@@ -6803,7 +6803,7 @@ module.exports = [
     // Batch re-record (2026-10-30, over next @ 643a7a7: #4473, #4475, #4478, #4459): 48.51 KB -> 48.58 KB, recorded minified 142,987 -> 143,269 B (+282 B), measured at 48,569 B brotli. Re-recorded once after the batch, per the batch process.
     // Batch re-record (2026-10-30, over next @ b5077ea: #4499, #4500, #4493, #4488, #4498): 48.58 KB -> 48.65 KB, recorded minified 143,269 -> 143,439 B (+170 B), measured at 48,640 B brotli. Re-recorded once after the batch, per the batch process.
     // Batch re-record (2026-10-30, over next @ 71a6a75: #4512, #4506, #4509): cap unchanged at 48.65 KB, recorded minified 143,439 -> 143,454 B (+15 B), measured at 48,620 B brotli. Re-recorded once after the batch, per the batch process.
-    // #4508 (#4444, bound dispose on the public createOwner, which @novajs/router calls; accepted by the maintainer 2026-10-30, router follow-up to win it back), recorded ahead of its merge from its CI head a4ab913: 48.65 KB -> 48.67 KB, recorded minified 143,454 -> 143,527 B (+73 B), measured at 48,652 B brotli.
+    // #4508 (#4444, bound dispose on the public createOwner, which @nova_js/router calls; accepted by the maintainer 2026-10-30, router follow-up to win it back), recorded ahead of its merge from its CI head a4ab913: 48.65 KB -> 48.67 KB, recorded minified 143,454 -> 143,527 B (+73 B), measured at 48,652 B brotli.
     // #4510 (a committed memo keeps its posture over a pending verdict read; #4408, D-25), measured over next @ 6bde511 with #4510 merged in: 48.67 KB -> 48.69 KB, recorded minified 143,527 -> 143,570 B (+43 B), measured at 48,678 B brotli. Growth accepted by the maintainer (2026-10-31).
     // Batch re-record (2026-11-01, over next @ 62745f6 with #4535 merged in, size job 124750323866; batch #4547, #4554, #4558, #4555, #4560, #4535): 48.69 KB -> 48.74 KB, recorded minified 143,570 -> 143,463 B (-107 B), measured at 48,722 B brotli. Minified shrank (#4560's savings); the brotli over the old cap is #4558's accepted growth plus mangle layout. Re-recorded once after the batch, per the batch process.
     // Batch re-record (2026-11-01, over next @ 8a8e950: #4564, whose growth on the optimistic-engine rows the maintainer accepted 2026-11-01 07:10, "Accept with cut"): 48.74 KB -> 48.81 KB, recorded minified 143,463 -> 143,495 B (+32 B), measured at 48,791 B brotli. Re-recorded once after the batch, per the batch process.
@@ -6871,7 +6871,7 @@ module.exports = [
     // 2026-12-20 (#5484, #5485: a lane pass no longer keeps waiting on a frame it stopped asking for (S-57), and a mount another hold's pass creates stays with that hold when it reads a guess (F-7, F-1); lanes.ts laneStage + enterLane, lane bundles only, +145 B minified; growth accepted by the maintainer 2026-12-20, PR #5486): cap 52.28 -> 52.30 KB, recorded minified 153,089 -> 153,234 B, measured 52,285 B brotli.
     // 2026-12-20 (#5490: a lane pass pending only on a refresh() re-ask no longer makes its lane wait on the frame (S-57, D-34 ¶3); lanes.ts laneWait, lane bundles only, +15 B minified over main @ f61fcd2, CI size job 156203592167, PR #5491): cap 52.30 -> 52.32 KB, recorded minified 153,234 -> 153,253 B, measured 52,304 B brotli.
     // 2026-12-21 (#5509: a memo created inside a guess's render effect reads another hold's flight as that effect does, so a compiled `a() ? x : y` prop no longer leaves a guess-mounted element without its attributes (D-25); core.ts frameRead, lane bundles only, +21 B minified over main @ 5387ef4, CI size job 156638400608; growth accepted by the maintainer 2026-12-21, PR #5510): cap 52.32 -> 52.36 KB, recorded minified 153,253 -> 153,327 B, measured 52,349 B brotli.
-    // 2026-12-24 (the router is now the workspace @novajs/router 2.0.1, measured from packages/router, instead of @solidjs/router 2.0.0-next.37 from npm; measured locally with the native compiler and the CI gate): cap 52.36 -> 53.64 KB, recorded minified 153,327 -> 156,858 B, measured 53,630 B brotli. Cap at measured + 10 B rounded up to 0.01 KB; recorded minified = measured.
+    // 2026-12-24 (the router is now the workspace @nova_js/router 2.0.1, measured from packages/router, instead of @solidjs/router 2.0.0-next.37 from npm; measured locally with the native compiler and the CI gate): cap 52.36 -> 53.64 KB, recorded minified 153,327 -> 156,858 B, measured 53,630 B brotli. Cap at measured + 10 B rounded up to 0.01 KB; recorded minified = measured.
     limit: "53.64 KB",
     // An Errored heals when the last reader that caught its error is disposed (#4373, #4384, 2026-10-28, re-recorded over next @ cbc0eebd): recorded minified 140,451 -> 140,509 B (+58 B minified over next's record), measured locally (linux) at 47,516 B brotli. Recorded minified = measured; CI re-bases.
     // Boundary readers keyed by the source they wait on (#4373), with enterLane's tail folded into one else-chain as an offset (-29 B on lane pages) (#4384, 2026-10-28, re-recorded over next @ 1b32ff2e): recorded minified 140,463 -> 140,485 B (+22 B minified over next's record), measured locally (linux) at 47,547 B brotli. Recorded minified = measured; CI re-bases.

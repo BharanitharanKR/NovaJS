@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  *
  * C14 — disposal leaves nothing.
@@ -27,7 +27,7 @@
  */
 import { afterEach, describe, expect, test, vi } from "vitest";
 import { createMemo, createRoot, Loading, onCleanup } from "nova-js";
-import { dynamic, hydrate } from "@novajs/web";
+import { dynamic, hydrate } from "@nova_js/web";
 import { installServerComponents } from "../../frames/src/client.js";
 import { createServerReference } from "../../server-functions/src/client.js";
 import {

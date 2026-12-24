@@ -1,6 +1,6 @@
 import { fileURLToPath } from "node:url";
 import { defineConfig } from "vite";
-import nova from "@novajs/vite-plugin";
+import nova from "@nova_js/vite-plugin";
 
 // The same turnkey setup as ../hackernews, plus the one piece a read-only app
 // never needs: `serverFunctions.serverSetup` names a module evaluated in the

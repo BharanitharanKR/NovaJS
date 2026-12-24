@@ -25,12 +25,12 @@
  * (server-functions/dist/*, wired up in vite.config.server.mjs).
  */
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { redirect } from "@novajs/web";
+import { redirect } from "@nova_js/web";
 import {
   FLASH_COOKIE,
   createNoJSHandler,
   decodeFlashCookie
-} from "@novajs/web/server-functions/server";
+} from "@nova_js/web/server-functions/server";
 
 // the internal bundler contract: the secret the vite plugin injects (#3239)
 beforeAll(() => {

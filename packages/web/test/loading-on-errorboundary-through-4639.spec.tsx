@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  *
  * #4639 follow-up to #4638 (Vocabulary "Reader", F-3, F-4, D-14): an error

@@ -1,9 +1,9 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  */
 import { describe, expect, test } from "vitest";
-import { className, render } from "@novajs/web";
+import { className, render } from "@nova_js/web";
 import { createSignal, flush } from "nova-js";
 
 describe("class", () => {

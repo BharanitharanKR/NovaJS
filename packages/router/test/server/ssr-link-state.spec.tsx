@@ -1,6 +1,6 @@
 // Link state in server HTML (#654), marked by the client's claim rule.
-import { renderToString } from "@novajs/web";
-import { provideRequestEvent } from "@novajs/web/storage";
+import { renderToString } from "@nova_js/web";
+import { provideRequestEvent } from "@nova_js/web/storage";
 import { createRouter, hashHistory } from "../../src/index.js";
 
 const anchor = (html: string, text: string) => {

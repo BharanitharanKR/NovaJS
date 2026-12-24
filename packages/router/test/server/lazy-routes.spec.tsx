@@ -5,7 +5,7 @@
 // route data. Boundaries are async work, so they need the streaming render
 // path (awaiting renderToStream resolves with the settled HTML); the
 // sync renderToString is not supported with lazy subtrees.
-import { renderToStream } from "@novajs/web";
+import { renderToStream } from "@nova_js/web";
 import { createRouter, useParams } from "../../src/index.js";
 import { query } from "../../src/data/query.js";
 import { createFlightDataCollector } from "../../src/server.js";

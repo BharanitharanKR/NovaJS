@@ -1,7 +1,7 @@
 import { describe, expect, test, beforeEach } from "vitest";
 import { createRoot, createSignal, flush, For } from "nova-js";
-import { render, registerElementClaim } from "@novajs/web";
-import html from "@novajs/html";
+import { render, registerElementClaim } from "@nova_js/web";
+import html from "@nova_js/html";
 
 let root: HTMLElement;
 
@@ -17,7 +17,7 @@ function firstNode(result: ReturnType<typeof html>): Node {
   return Array.isArray(result) ? result[0] : result;
 }
 
-describe("@novajs/html", () => {
+describe("@nova_js/html", () => {
   test("renders a static template", () => {
     render(() => html`<div id="static">hello</div>`, root);
     expect(root.innerHTML).toBe(`<div id="static">hello</div>`);

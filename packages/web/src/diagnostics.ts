@@ -13,7 +13,7 @@
 // a component locates to it on the server (`SSROwner._name`) and the client
 // (the owner's `_name`) alike.
 //
-// This package cannot import `@novajs/signals` (a transitive dependency a
+// This package cannot import `@nova_js/signals` (a transitive dependency a
 // strict layout does not expose), so the channel and the console face are
 // reached through `nova-js` — `OBSERVE.diagnostics.emit` and `DEV.report`,
 // the host-runtime seams the core exposes for exactly this.

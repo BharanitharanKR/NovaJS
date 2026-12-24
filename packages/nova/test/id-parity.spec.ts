@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { createRoot, getOwner, createMemo, untrack } from "@novajs/signals";
+import { createRoot, getOwner, createMemo, untrack } from "@nova_js/signals";
 import { observedComponent } from "../src/client/core.js";
 
 /**

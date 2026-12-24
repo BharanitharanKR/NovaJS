@@ -3,7 +3,7 @@
 // single-flight data collector. (The no-JS flash-cookie handler and the
 // generic halves of collection — target resolution, X-Revalidate parsing,
 // cookie folding — moved upstream; they are covered in the runtime's suite.)
-import { foldSetCookies } from "@novajs/web/server-functions/server";
+import { foldSetCookies } from "@nova_js/web/server-functions/server";
 import { query } from "../../src/data/query.js";
 import { createFlightDataCollector } from "../../src/server.js";
 import { serverRouteComponent } from "../../src/serverRouteComponent.js";
@@ -112,7 +112,7 @@ describe("createFlightDataCollector (preload runner)", () => {
   });
 
   test("the collection pass runs on the outcome's folded cookie state", async () => {
-    const { getRequestEvent } = await import("@novajs/web");
+    const { getRequestEvent } = await import("@nova_js/web");
     const seen: (string | null | undefined)[] = [];
     const probe = createFlightDataCollector({
       routes: [

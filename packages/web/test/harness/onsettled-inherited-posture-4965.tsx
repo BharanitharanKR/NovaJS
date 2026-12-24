@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  *
  * Fixture for solidjs/solid#4965: after hydration, a write made in
  * `onSettled` must land when a memo only inherits a `latest()` memo's
@@ -9,9 +9,9 @@
  * chunks test/hydration/onsettled-inherited-posture-4965.spec.tsx replays.
  */
 import { Show, createMemo, createSignal, latest, onSettled } from "nova-js";
-import { isServer } from "@novajs/web";
+import { isServer } from "@nova_js/web";
 
-// A live source branded as @novajs/router's liveQuery brands one: the server
+// A live source branded as @nova_js/router's liveQuery brands one: the server
 // serializes its first value; after hydration the client re-runs the compute
 // to continue it. This one answers once and stays open.
 async function* gen<T>(value: T) {

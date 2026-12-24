@@ -1,9 +1,9 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  */
 import { afterEach, describe, expect, test, vi } from "vitest";
-import { render } from "@novajs/web";
+import { render } from "@nova_js/web";
 import { OBSERVE, createEffect, createSignal, flush } from "nova-js";
 import type { RecordListener, RecordType } from "nova-js";
 import { attribution } from "nova-js/attribution";

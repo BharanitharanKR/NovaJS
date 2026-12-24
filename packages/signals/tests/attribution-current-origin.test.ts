@@ -25,7 +25,7 @@ import type { ChangeOrigin, InteractionEvent, NavigationEvent } from "../src/cor
 import type { NavigationRef } from "../src/core/attribution-hooks.js";
 import type { RecordListener, RecordType } from "../src/core/dev.js";
 
-const INSTALLED = Symbol.for("@novajs/signals/observe/attribution");
+const INSTALLED = Symbol.for("@nova_js/signals/observe/attribution");
 const current = () => OBSERVE!.attribution.currentOrigin();
 
 // The engine's records arrive on the channel, whose subscriptions are the

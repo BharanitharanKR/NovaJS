@@ -28,7 +28,7 @@
 
 import { createRoot, createSignal, flush } from "nova-js";
 import h from "../src/hyperscript.js";
-import * as r from "@novajs/web";
+import * as r from "@nova_js/web";
 
 const mount = fn => createRoot(() => fn()());
 

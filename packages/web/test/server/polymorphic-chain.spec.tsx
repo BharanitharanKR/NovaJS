@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  *
  * Server twin of test/polymorphic-chain.spec.tsx: the Kobalte-shaped chain
  * (test/harness/polymorphic.tsx) serializes to the same attribute set as its
@@ -8,7 +8,7 @@
  * two (the chain's statics are merged in layer order), so compare as sets.
  */
 import { describe, expect, test } from "vitest";
-import { renderToString } from "@novajs/web";
+import { renderToString } from "@nova_js/web";
 import { forms, makeRows, TriggerList } from "../harness/polymorphic.jsx";
 
 function renderForm(form: keyof typeof forms, count: number) {

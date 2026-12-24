@@ -16,7 +16,7 @@ import {
   OBSERVE,
   flush,
   isPending
-} from "@novajs/signals";
+} from "@nova_js/signals";
 import {
   ARTIFACT_FORMAT_VERSION,
   artifactToJSONL,

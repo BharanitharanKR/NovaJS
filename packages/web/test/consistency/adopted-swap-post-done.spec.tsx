@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  *
  * G4 — a post-done swap into a server component's markup (frames A5′,
@@ -24,7 +24,7 @@
  */
 import { afterEach, describe, expect, test } from "vitest";
 import { createSignal, flush } from "nova-js";
-import { hydrate } from "@novajs/web";
+import { hydrate } from "@nova_js/web";
 import {
   bootPage,
   fillHtml,

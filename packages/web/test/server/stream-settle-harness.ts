@@ -4,7 +4,7 @@
 // the render against a deadline instead of awaiting it, and `watchEscapes`
 // owns the process's uncaught channels so a failure that escapes fails the
 // test that caused it.
-import { renderToStream } from "@novajs/web";
+import { renderToStream } from "@nova_js/web";
 
 const delay = (ms: number) => new Promise(r => setTimeout(r, ms));
 

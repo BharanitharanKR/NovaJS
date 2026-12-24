@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  *
  * #3180: reactive style bindings must preserve server-rendered styles during
@@ -8,7 +8,7 @@
  */
 import { describe, expect, test, beforeEach, afterEach } from "vitest";
 import { createSignal, flush, enableHydration } from "nova-js";
-import { hydrate } from "@novajs/web";
+import { hydrate } from "@nova_js/web";
 
 enableHydration();
 

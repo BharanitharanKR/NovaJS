@@ -7,7 +7,7 @@
 // the answer lands, and a failure stays in the input with its error beside
 // it. The retry is a second form carrying the same title, so it posts
 // without JavaScript too.
-import { useSubmissions } from "@novajs/router";
+import { useSubmissions } from "@nova_js/router";
 import { Errored, Loading, Show } from "nova-js";
 import { addTodo } from "~/actions";
 import { Router } from "~/router";

@@ -27,7 +27,7 @@ import type { PluginConfig } from "../config";
  * JSX expression).
  */
 
-const NOVA_SOURCES = new Set(["nova-js", "@novajs/web"]);
+const NOVA_SOURCES = new Set(["nova-js", "@nova_js/web"]);
 
 type ElementPath = NodePath<t.JSXElement>;
 

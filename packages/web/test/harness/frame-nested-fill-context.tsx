@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  *
  * Context through nested slot fills. A client fill is a client component:
  * the server content it places (a region) is part of its subtree, so a
@@ -19,7 +19,7 @@
  * artifact) and test/hydration/frame-nested-fill-context*.spec.tsx.
  */
 import { createContext, createSignal, Loading, untrack, useContext } from "nova-js";
-import { dynamic, type JSX } from "@novajs/web";
+import { dynamic, type JSX } from "@nova_js/web";
 
 export const FID = "frame-nested-ctx/page";
 export const ARGS = ["page"];

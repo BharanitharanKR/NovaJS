@@ -7,10 +7,10 @@
 // and the server-function transport — with the seroval codec left lazy as
 // it is in production. Unlike the "frames: eager client consumer" scenario,
 // nothing is external here: this measures the page, not the package.
-import { hydrate, Show, For, Loading, Errored } from "@novajs/web";
+import { hydrate, Show, For, Loading, Errored } from "@nova_js/web";
 import { createSignal, createMemo, lazy, dynamicComponent } from "nova-js";
-import { installServerComponents } from "@novajs/web/frames";
-import { createServerReference } from "@novajs/web/server-functions/client";
+import { installServerComponents } from "@nova_js/web/frames";
+import { createServerReference } from "@nova_js/web/server-functions/client";
 
 installServerComponents();
 const getStory = createServerReference("story", "getStory");

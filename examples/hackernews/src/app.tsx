@@ -9,9 +9,9 @@
 // Note there is no server-component API in this file. A `"use server"` call
 // mounts as a route (`serverRouteComponent`) or through `dynamicComponent()`;
 // the transport install lives in the generated entry.
-import { createRouter, defineRoute, intentPreload } from "@novajs/router";
+import { createRouter, defineRoute, intentPreload } from "@nova_js/router";
 import { Loading } from "nova-js";
-import { dynamicComponent } from "@novajs/web";
+import { dynamicComponent } from "@nova_js/web";
 import Stories, { searchSchema } from "~/routes/stories";
 import Story from "~/routes/story";
 import User from "~/routes/user";

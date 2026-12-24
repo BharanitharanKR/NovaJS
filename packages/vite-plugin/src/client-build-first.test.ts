@@ -27,7 +27,7 @@ beforeAll(async () => {
   );
   await writeFile(
     path.join(root, 'src/client.tsx'),
-    "import { render } from '@novajs/web';\nimport Island from './Island';\nrender(() => <Island />, document.body);\n",
+    "import { render } from '@nova_js/web';\nimport Island from './Island';\nrender(() => <Island />, document.body);\n",
   );
 });
 

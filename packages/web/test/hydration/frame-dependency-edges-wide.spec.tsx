@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  */
 // Dependency edges — client half: a write the records cannot vouch for —
 // a wide signal (read by a projection, whose readers are not tracked) — mounts every occurrence left before it applies, as deferred

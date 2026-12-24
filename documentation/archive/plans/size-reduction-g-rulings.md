@@ -5,7 +5,7 @@ Companion to `size-reduction-audit.md` §4.G. Measured 2026-09-26 against `next`
 ## Method
 
 Every number below is a **measurement, not an estimate**. Each rule was stubbed out of a copy of
-the built `@novajs/signals` prod tree (`dist/prod`, exact literal edits on the emitted
+the built `@nova_js/signals` prod tree (`dist/prod`, exact literal edits on the emitted
 `core.js` / `scheduler.js` / `async.js`), and the floor scenario — `createSignal`, `createMemo`,
 `createEffect`, `createRoot`, `flush`, esbuild minified, brotli q11 — was re-measured. A stub
 removes the rule's code and lets the bundler drop whatever becomes unreferenced; helpers a rule

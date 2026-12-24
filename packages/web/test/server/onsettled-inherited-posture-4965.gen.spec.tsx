@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  *
  * Server half of test/hydration/onsettled-inherited-posture-4965.spec.tsx.
  */

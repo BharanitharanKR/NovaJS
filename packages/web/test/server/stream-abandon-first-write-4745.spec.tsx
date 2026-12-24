@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  *
  * solidjs/solid#4745: a render abandoned from inside `pipe`'s first write.
  * `pipe` hands the shell over with `buffer.write(tmp)` and flushes on the
@@ -16,7 +16,7 @@
  * later turn. It was never affected, and the last case pins that.
  */
 import { describe, expect, test } from "vitest";
-import { createRequestEvent, createSSRResponse, renderToStream } from "@novajs/web";
+import { createRequestEvent, createSSRResponse, renderToStream } from "@nova_js/web";
 import { onCleanup } from "nova-js";
 import { watchEscapes } from "./stream-settle-harness.js";
 

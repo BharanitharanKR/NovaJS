@@ -2,7 +2,7 @@
 //
 // Locks the native output for every fixture in __tests__/directives/fixtures
 // in both modes, plus the reported function metadata. Unlike the parity
-// suite this runs without the @novajs/vite-plugin reference checkout.
+// suite this runs without the @nova_js/vite-plugin reference checkout.
 //
 // Regenerate intentionally with:
 //

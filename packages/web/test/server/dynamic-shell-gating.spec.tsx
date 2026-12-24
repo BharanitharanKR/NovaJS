@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  */
 // A promise-backed dynamic() must suspend on READ and let the nearest
 // <Loading> own the wait. By default it must not gate the shell flush on its
@@ -23,7 +23,7 @@
 // promise of a client component function is the one shape that cannot, and
 // is a dev error (dynamic-async-component-diagnostic.spec.tsx).
 import { describe, expect, test } from "vitest";
-import { Loading, dynamic } from "@novajs/web";
+import { Loading, dynamic } from "@nova_js/web";
 import { createMemo } from "nova-js";
 import { frameTransformDirectResult, ServerComponentPlugin } from "../../frames/src/frame-sink.js";
 import { collect, drain, gate, type Gate } from "./shell-gating-harness.js";

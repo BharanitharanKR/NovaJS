@@ -47,7 +47,7 @@ export interface ContainerTraceMarker {
 
 // Hook state is shared ACROSS MODULE COPIES, like the TRACE symbol below:
 // integration bundles carry this module once per entry (the frames client's
-// TRACES TIER chunk — `@novajs/web/frames/trace`, loaded on demand —
+// TRACES TIER chunk — `@nova_js/web/frames/trace`, loaded on demand —
 // installs the materializer on its copy; the LAZY CODEC chunk's copy is the
 // one whose plugin deserializes stream data), and module-local state would
 // leave the codec copy hookless — deserialize falls back to the inert
@@ -101,7 +101,7 @@ export function setContainerTraceMaterializer(
 
 /**
  * Client half: install the reactive core's trace materializer. Installed by
- * the frames client's traces tier (`@novajs/web/frames/trace`) when it
+ * the frames client's traces tier (`@nova_js/web/frames/trace`) when it
  * loads — never at the eager client's module load. `claiming` is the
  * revival site's hint (see reviveContainerTraces).
  */

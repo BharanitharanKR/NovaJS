@@ -2,7 +2,7 @@ import { mkdtemp, mkdir, realpath, rm, symlink, writeFile } from 'node:fs/promis
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { transformAsync, transformDirectives } from '@novajs/compiler';
+import { transformAsync, transformDirectives } from '@nova_js/compiler';
 import { createServer, type ViteDevServer } from 'vite';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import novaPlugin, {
@@ -120,7 +120,7 @@ describe('frontends', () => {
     expect(map?.sources?.some((s) => s.endsWith('App.fe'))).toBe(true);
   });
 
-  // Needs @novajs/compiler's secondary passes to take another front end's
+  // Needs @nova_js/compiler's secondary passes to take another front end's
   // filename (solidjs/solid, secondary passes parse unknown extensions as TSX).
   it.skipIf(!directivesTakeAnyExtension())(
     'extracts server functions from its output',

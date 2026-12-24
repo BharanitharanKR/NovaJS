@@ -119,7 +119,7 @@ const INVOKE_OPTION_REDIRECTS = {
  * call and leaves no residue on the reference).
  *
  * ```ts
- * import { invoke } from "@novajs/web/server-functions";
+ * import { invoke } from "@nova_js/web/server-functions";
  *
  * const user = await invoke(getUser, { signal: controller.signal }, id);
  * ```

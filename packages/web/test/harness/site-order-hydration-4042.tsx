@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  *
  * #4042: two sites of one server function whose site ids are minted in a
  * different order on the server than the client mounts them. The preview
@@ -14,7 +14,7 @@
  * (dom compile, the same tree over the server reference).
  */
 import { createMemo, createSignal, Loading, Show } from "nova-js";
-import { dynamic } from "@novajs/web";
+import { dynamic } from "@nova_js/web";
 
 export const FID = "site-order-4042";
 export const ARTIFACT = "site-order-hydration-4042";

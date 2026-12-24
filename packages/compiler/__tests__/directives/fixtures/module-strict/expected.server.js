@@ -1,7 +1,7 @@
 "use strict";
 
-import { createServerReference as createServerReference_1 } from "@novajs/web/server-functions";
-import { registerServerReference as registerServerReference_1 } from "@novajs/web/server-functions";
+import { createServerReference as createServerReference_1 } from "@nova_js/web/server-functions";
+import { registerServerReference as registerServerReference_1 } from "@nova_js/web/server-functions";
 const secret = process.env.SECRET;
 const serverFunction_1 = registerServerReference_1("ping-964a320c", async () => "pong" + secret);
 export const ping = createServerReference_1(serverFunction_1);

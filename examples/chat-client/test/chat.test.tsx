@@ -9,13 +9,13 @@
 // by its own suites; this example only forwards the signal.
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { flush } from "nova-js";
-import { render } from "@novajs/web";
+import { render } from "@nova_js/web";
 import {
   captureArtifact,
   expectNoDiagnostics,
   expectNoWaste,
   expectRerunBudget
-} from "@novajs/diagnostics";
+} from "@nova_js/diagnostics";
 import Chat from "~/chat";
 import { splitBlocks } from "~/markdown";
 import { ANSWER, FAILURE_WORD, PACE, tokens } from "~/server/model";

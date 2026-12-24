@@ -18,10 +18,10 @@ describe("binding loader", () => {
   test("uses a local build when the linked platform package has no binary", () => {
     const nativePackage =
       process.platform === "darwin"
-        ? `@novajs/compiler-darwin-${process.arch}`
+        ? `@nova_js/compiler-darwin-${process.arch}`
         : process.platform === "linux"
-          ? `@novajs/compiler-linux-${process.arch}-gnu`
-          : "@novajs/compiler-win32-x64-msvc";
+          ? `@nova_js/compiler-linux-${process.arch}-gnu`
+          : "@nova_js/compiler-win32-x64-msvc";
     const originalLoad = Module._load;
     Module._load = function (request, parent, isMain) {
       if (request === nativePackage) {
@@ -53,17 +53,17 @@ describe("binding loader", () => {
 
     const nativePackages =
       process.platform === "darwin"
-        ? [`@novajs/compiler-darwin-${process.arch}`]
+        ? [`@nova_js/compiler-darwin-${process.arch}`]
         : process.platform === "linux"
-          ? [`@novajs/compiler-linux-${process.arch}-gnu`]
-          : ["@novajs/compiler-win32-x64-msvc"];
+          ? [`@nova_js/compiler-linux-${process.arch}-gnu`]
+          : ["@nova_js/compiler-win32-x64-msvc"];
 
     const originalLoad = Module._load;
     Module._load = function (request, parent, isMain) {
       if (nativePackages.includes(request)) {
         throw new Error("Cannot load native addon because loading addons is disabled");
       }
-      if (request === "@novajs/compiler-wasm32-wasi") {
+      if (request === "@nova_js/compiler-wasm32-wasi") {
         return {
           transform() {
             return { code: "wasm", map: null };

@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  *
  * A document's slot records reach the frame one write per occurrence (each
@@ -9,7 +9,7 @@
  * again: a page of N occurrences walks once, not N times.
  */
 import { afterEach, expect, test } from "vitest";
-import { hydrate } from "@novajs/web";
+import { hydrate } from "@nova_js/web";
 import {
   bootPage,
   fillHtml,

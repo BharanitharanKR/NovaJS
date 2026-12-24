@@ -1,6 +1,6 @@
 //! `"use server"` directive transform — the second, independent pass of the
 //! compiler (alongside the JSX pass). Ported from the Babel implementation
-//! living in @novajs/vite-plugin `src/server-functions/` (hoisted from
+//! living in @nova_js/vite-plugin `src/server-functions/` (hoisted from
 //! nova-start); the parity suite in `__tests__/` checks the two produce the
 //! same output for shared fixtures.
 //!
@@ -26,7 +26,7 @@ use crate::error::{Error, Result};
 use crate::pass::secondary_source_type;
 use transform::{DirectivesTransform, Env, ImportDef, ImportKind, Mode, UnsupportedExport};
 
-const DEFAULT_RUNTIME: &str = "@novajs/web/server-functions";
+const DEFAULT_RUNTIME: &str = "@nova_js/web/server-functions";
 
 /// A runtime import override, mirroring the Babel plugin's
 /// `ImportDefinition` (`kind: "named" | "default"`).

@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  *
  * Hydration variant of #3571. The server renders a sole `0` child as bare
@@ -15,7 +15,7 @@
  */
 import { describe, expect, test, beforeEach, afterEach } from "vitest";
 import { createSignal, flush, enableHydration } from "nova-js";
-import { hydrate } from "@novajs/web";
+import { hydrate } from "@nova_js/web";
 
 enableHydration();
 

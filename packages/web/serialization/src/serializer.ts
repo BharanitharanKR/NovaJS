@@ -22,7 +22,7 @@ import type {
 // `createJSONDataTable`) lives in serializer-decode.js so lazy client
 // consumers can load it without this module's encode machinery; re-exported
 // here so this remains the FULL serialization surface (the public
-// `@novajs/web/serialization` entry and every existing import are
+// `@nova_js/web/serialization` entry and every existing import are
 // unchanged).
 export {
   DEFAULT_WEB_PLUGINS,

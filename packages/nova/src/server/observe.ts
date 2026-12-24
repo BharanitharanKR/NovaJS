@@ -5,7 +5,7 @@
 // platforms, process-wide): this entry EMITS into it — the `"boundary"`
 // record below, from `ssrLoadingBoundary` — and DECLARES the record onto
 // the core's `RecordTypes` by augmentation, so a consumer's `subscribe(
-// "boundary", …)` is typed. `@novajs/web` declares its records the same
+// "boundary", …)` is typed. `@nova_js/web` declares its records the same
 // way, onto `HostRecordTypes` through `"nova-js"` (one augmenter per
 // interface: see `RecordTypes` in the core for why).
 //
@@ -39,7 +39,7 @@
 // published types resolve to it under every condition), so an observer that
 // imports only `nova-js` types its listener — which is why this module
 // imports nothing of the server runtime.
-import type { ServerObserve } from "@novajs/signals";
+import type { ServerObserve } from "@nova_js/signals";
 import type { RecoveryEvent, RecoveryLive } from "../recovery.js";
 
 const SERVER_SLOTS = Symbol.for("nova-js/observe/server");
@@ -130,7 +130,7 @@ export type BoundaryListener = (event: BoundaryEvent, live: BoundaryLive) => voi
  * The trace-provider slot — `OBSERVE.server.trace`. The CONTAINER is this
  * runtime's (a single replaceable provider, see `serverSlots`); what a
  * provider is — its argument, its answer — is the web runtime's, which
- * augments this interface with `provide` (`trace.ts` in `@novajs/web`).
+ * augments this interface with `provide` (`trace.ts` in `@nova_js/web`).
  * Declared empty here so that runtime has one place to type it.
  */
 export interface ServerTrace {}
@@ -139,7 +139,7 @@ export interface ServerTrace {}
 // member, onto the core's empty `ServerObserve`. These are the ONE
 // augmentation of each; web augments `HostRecordTypes` and `ServerTrace`,
 // through `"nova-js"`.
-declare module "@novajs/signals" {
+declare module "@nova_js/signals" {
   interface RecordTypes {
     /** `<Loading>` boundaries that waited during a server render — see `BoundaryEvent`. */
     boundary: { event: BoundaryEvent; live: BoundaryLive };

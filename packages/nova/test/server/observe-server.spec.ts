@@ -10,14 +10,14 @@
  * second copy of the runtime (a bundled server build instrumented through a
  * `--import`ed module) finds the same provider. The container is generic:
  * nova-js knows nothing of the provider's shape; that is the emitting
- * runtime's (`@novajs/web`), which reads it by the same registered name.
+ * runtime's (`@nova_js/web`), which reads it by the same registered name.
  *
  * Records are NOT here: they ride the core's `OBSERVE.records` on both
- * platforms (see @novajs/signals observe-records.test.ts); nova-js only
+ * platforms (see @nova_js/signals observe-records.test.ts); nova-js only
  * declares its `"boundary"` record onto it (server-boundary-records.spec.tsx).
  */
 import { describe, expect, it } from "vitest";
-import { OBSERVE as CORE } from "@novajs/signals";
+import { OBSERVE as CORE } from "@nova_js/signals";
 import { OBSERVE } from "../../src/server/index.js";
 
 const SLOTS = Symbol.for("nova-js/observe/server");

@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  *
  * #4087: a streamed `<Loading>` fragment that is the first to carry a
@@ -17,7 +17,7 @@
  */
 import { expect, test, vi } from "vitest";
 import { createMemo, createSignal, flush, lazy, Loading, Show } from "nova-js";
-import { hydrate } from "@novajs/web";
+import { hydrate } from "@nova_js/web";
 
 const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));
 

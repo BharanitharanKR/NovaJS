@@ -18,34 +18,34 @@ NovaJS core monorepo — a declarative JavaScript UI library that compiles templ
 
 ### Monorepo Structure
 
-PNPM workspaces + Turborepo. Changesets versioning: the core runtime (`nova-js`, `@novajs/signals`, `@novajs/web`, `@novajs/universal`, `@novajs/diagnostics`) is one fixed group and always shares a version; `@novajs/compiler` and `@novajs/babel-plugin` are linked (they share a version when both release); `@novajs/h`, `@novajs/html` and `@novajs/element` version on their own.
+PNPM workspaces + Turborepo. Changesets versioning: the core runtime (`nova-js`, `@nova_js/signals`, `@nova_js/web`, `@nova_js/universal`, `@nova_js/diagnostics`) is one fixed group and always shares a version; `@nova_js/compiler` and `@nova_js/babel-plugin` are linked (they share a version when both release); `@nova_js/h`, `@nova_js/html` and `@nova_js/element` version on their own.
 
-- **`@novajs/signals`** (`packages/signals/`): The reactive engine — signals, memos, effects, async, stores, optimistic lanes, scheduler. Internal to this repo; everything else builds on it (see `.cursor/rules/signals.mdc`).
-- **`nova-js`** (`packages/nova/`): Core runtime — component model, flow controls, context, hydration. Wraps `@novajs/signals` with a UI layer.
-- **`@novajs/web`** (`packages/web/`): Web platform runtime — `render`, `hydrate`, SSR methods, `Portal`, `Dynamic`, and the DOM operation runtime. Also hosts the server-function runtime (`server-functions/`), the frames transport (`frames/`), the seroval streaming codec (`serialization/`), and storage helpers (`storage/`), each behind its own export path.
-- **`@novajs/h`** (`packages/h/`): Hyperscript/JSX factory — less-optimal JSX alternative.
-- **`@novajs/element`** (`packages/element/`): Web Components wrapper.
-- **`@novajs/html`** (`packages/html/`): Build-less tagged template literals.
-- **`@novajs/universal`** (`packages/universal/`): Universal runtime for custom renderers.
-- **`@novajs/babel-plugin`** (`packages/babel-plugin/`): Babel plugin for JSX compilation.
-- **`@novajs/compiler`** (`packages/compiler/`): Native (Oxc) JSX compiler.
-- **`@novajs/vite-plugin`** (`packages/vite-plugin/`): Vite integration — JSX compile through `@novajs/compiler`, HMR, SSR, server functions, the `start` framework layer. Forked from solid-vite-plugin.
-- **`@novajs/router`** (`packages/router/`): Universal router. Forked from solid-router.
+- **`@nova_js/signals`** (`packages/signals/`): The reactive engine — signals, memos, effects, async, stores, optimistic lanes, scheduler. Internal to this repo; everything else builds on it (see `.cursor/rules/signals.mdc`).
+- **`nova-js`** (`packages/nova/`): Core runtime — component model, flow controls, context, hydration. Wraps `@nova_js/signals` with a UI layer.
+- **`@nova_js/web`** (`packages/web/`): Web platform runtime — `render`, `hydrate`, SSR methods, `Portal`, `Dynamic`, and the DOM operation runtime. Also hosts the server-function runtime (`server-functions/`), the frames transport (`frames/`), the seroval streaming codec (`serialization/`), and storage helpers (`storage/`), each behind its own export path.
+- **`@nova_js/h`** (`packages/h/`): Hyperscript/JSX factory — less-optimal JSX alternative.
+- **`@nova_js/element`** (`packages/element/`): Web Components wrapper.
+- **`@nova_js/html`** (`packages/html/`): Build-less tagged template literals.
+- **`@nova_js/universal`** (`packages/universal/`): Universal runtime for custom renderers.
+- **`@nova_js/babel-plugin`** (`packages/babel-plugin/`): Babel plugin for JSX compilation.
+- **`@nova_js/compiler`** (`packages/compiler/`): Native (Oxc) JSX compiler.
+- **`@nova_js/vite-plugin`** (`packages/vite-plugin/`): Vite integration — JSX compile through `@nova_js/compiler`, HMR, SSR, server functions, the `start` framework layer. Forked from solid-vite-plugin.
+- **`@nova_js/router`** (`packages/router/`): Universal router. Forked from solid-router.
 - **`create-novajs`** (`packages/create-novajs/`): Project generator (`npm create novajs`) and its templates.
 - **`test-integration`** (`packages/test-integration/`): Integration tests against external repos.
 
 ### Dependency Chain
 
 ```
-@novajs/signals  (reactive primitives)
+@nova_js/signals  (reactive primitives)
        ↓
    nova-js       (component model, flow controls, context, hydration)
        ↓
-  @novajs/web    (DOM rendering, SSR, Portal, Dynamic, DOM ops)
-  @novajs/universal / @novajs/h / @novajs/html
+  @nova_js/web    (DOM rendering, SSR, Portal, Dynamic, DOM ops)
+  @nova_js/universal / @nova_js/h / @nova_js/html
 ```
 
-`nova-js` re-exports all reactivity primitives from `@novajs/signals` and adds the component/JSX layer on top. `@novajs/web` provides the platform-specific runtime, including the DOM operation runtime. Compilers live in `@novajs/compiler` (native) and `@novajs/babel-plugin`; their validators and codegen must stay in parity (shared test expectations).
+`nova-js` re-exports all reactivity primitives from `@nova_js/signals` and adds the component/JSX layer on top. `@nova_js/web` provides the platform-specific runtime, including the DOM operation runtime. Compilers live in `@nova_js/compiler` (native) and `@nova_js/babel-plugin`; their validators and codegen must stay in parity (shared test expectations).
 
 ### Component Model
 
@@ -59,7 +59,7 @@ Component types enforce children constraints:
 
 ### Reactivity Integration
 
-All reactivity comes from `@novajs/signals`:
+All reactivity comes from `@nova_js/signals`:
 - `createSignal()` → `[getter, setter]`
 - `createMemo()` → derived computation
 - `createEffect(compute, effect)` — separate compute and effect phases
@@ -159,14 +159,14 @@ Since `pnpm changeset` is interactive and cannot be used from the agent, create 
 ```markdown
 // .changeset/<descriptive-name>.md
 ---
-"@novajs/signals": patch
+"@nova_js/signals": patch
 ---
 
 Short summary of the change
 ```
 
 - **Changesets follow semver:** `patch` for fixes, `minor` for features, `major` for breaking changes. (During the 2.0 prereleases every changeset was `patch`; that ended with 2.0.0.)
-- List the package(s) that actually changed, by directory. Source under `packages/nova/src/` → `nova-js`; `packages/signals/src/` → `@novajs/signals`; `packages/web/src/` → `@novajs/web`; etc. If a single change touches multiple package sources, list each one. (The core runtime packages are one `fixed` group, so a changeset for any of them bumps all five; the compilers are linked; h, html and element bump only when a changeset names them. See `.changeset/config.json`.)
+- List the package(s) that actually changed, by directory. Source under `packages/nova/src/` → `nova-js`; `packages/signals/src/` → `@nova_js/signals`; `packages/web/src/` → `@nova_js/web`; etc. If a single change touches multiple package sources, list each one. (The core runtime packages are one `fixed` group, so a changeset for any of them bumps all five; the compilers are linked; h, html and element bump only when a changeset names them. See `.changeset/config.json`.)
 - If a commit only touches examples, tests, or tooling config (not source under `packages/`), no changeset is needed.
 - The changeset file name should be descriptive (e.g., `fix-ssr-async-error-handling.md`), not random words.
 

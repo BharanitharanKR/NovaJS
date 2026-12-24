@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  *
  * Occlusion on the document face: server content handed to a client slot
  * the client does not place at first render. The shape is the React
@@ -21,7 +21,7 @@
  * artifact) and test/hydration/frame-occlusion-document.spec.tsx.
  */
 import { createMemo, createSignal, Loading, untrack } from "nova-js";
-import { dynamic, type JSX } from "@novajs/web";
+import { dynamic, type JSX } from "@nova_js/web";
 
 export const FID = "frame-occlusion-doc/list";
 export const ARGS = ["list"];

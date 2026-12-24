@@ -7,17 +7,9 @@
 // in-flight fetch while re-parking on the profile. On nova-js < 2.0.0-rc.6
 // the superseded flight's stale self pending-source wedged the settle walk
 // and the Loading fallback never resolved (solidjs/solid#3226).
-import {
-  createContext,
-  createMemo,
-  Errored,
-  lazy,
-  Loading,
-  Show,
-  useContext
-} from "nova-js";
-import { render } from "@novajs/web";
-import type { JSX } from "@novajs/web";
+import { createContext, createMemo, Errored, lazy, Loading, Show, useContext } from "nova-js";
+import { render } from "@nova_js/web";
+import type { JSX } from "@nova_js/web";
 import { vi } from "vitest";
 import { createRouter, memoryHistory, query, useNavigate, useParams } from "../src/index.js";
 import type { Navigator } from "../src/index.js";

@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  */
 // The client+server seam, SSR half. A client fill rendered into a server
 // component is rendered INLINE during in-process SSR, so it sits inside the
@@ -11,7 +11,7 @@
 // marker and the client reconstructs the boundary — is covered in
 // frames-client.spec.tsx.)
 import { describe, expect, test } from "vitest";
-import { renderToStream, Loading, dynamic } from "@novajs/web";
+import { renderToStream, Loading, dynamic } from "@nova_js/web";
 import { createMemo } from "nova-js";
 import { frameTransformDirectResult, ServerComponentPlugin } from "../../frames/src/frame-sink.js";
 

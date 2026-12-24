@@ -116,7 +116,7 @@ export type DiagnosticCode =
   | "IMMUTABLE_UPDATE_IN_STORE"
   | "UNSTABLE_LIST_IDENTITY"
   // Server / SSR — emitted by the server runtimes (`nova-js`'s server
-  // facade, `@novajs/web`'s server entries) through `OBSERVE.diagnostics.emit`.
+  // facade, `@nova_js/web`'s server entries) through `OBSERVE.diagnostics.emit`.
   | "SSR_RENDER_ERROR_CONTAINED"
   | "SSR_SUBTREE_ABANDONED"
   | "SSR_STREAM_ABANDONED"
@@ -232,7 +232,7 @@ export interface Diagnostics {
  * The core's side of attribution: the slot the engine installs into, and
  * the interaction frame the rendering runtime opens around event dispatch.
  * The engine itself — "why did this run", costs, holds, feedback — is
- * `@novajs/signals/attribution`, a separate entry so an observe build pays
+ * `@nova_js/signals/attribution`, a separate entry so an observe build pays
  * for it only when something imports it; enabling it is what installs.
  */
 export interface AttributionSlot {
@@ -266,7 +266,7 @@ export interface AttributionSlot {
    * frame open, or inside a recompute the origin of the change that caused
    * it — as the installed engine sees it; `undefined` with no engine, or when
    * nothing is in effect (external). For a runtime recording a fact of its
-   * own beside the engine's records: `@novajs/web` stamps its `"call"`
+   * own beside the engine's records: `@nova_js/web` stamps its `"call"`
    * record with this, so a server-function call joins the interaction or
    * navigation it ran for by the identity of the object, not by time.
    */
@@ -297,7 +297,7 @@ export interface AttributionSlot {
  * same channel as every runtime — and the runtimes that emit declare theirs
  * by augmentation, so the union of record types is whatever loaded.
  * `nova-js` augments THIS interface (its `"boundary"` and `"recovery"`
- * records); the runtimes above it — `@novajs/web`'s `"invocation"`,
+ * records); the runtimes above it — `@nova_js/web`'s `"invocation"`,
  * `"frame"` and `"call"`, a router's — augment `HostRecordTypes`, reached
  * through the `nova-js` re-export, which this interface extends so the
  * channel sees one catalogue.
@@ -305,11 +305,11 @@ export interface AttributionSlot {
  * Two interfaces, one augmenter each, by design: TypeScript merges an
  * augmentation into a re-exported interface by following the alias, and
  * two augmentations reaching the same interface through DIFFERENT aliases
- * (`"@novajs/signals"` from nova-js, `"nova-js"` from web) merge
+ * (`"@nova_js/signals"` from nova-js, `"nova-js"` from web) merge
  * order-dependently — one set is lost. So each layer augments an interface
  * of its own, through one module name.
  *
- * The engine's records (`@novajs/signals/attribution`; none is emitted
+ * The engine's records (`@nova_js/signals/attribution`; none is emitted
  * until `attribution.enable()`): `live` is the computation the record is
  * about where there is one — the node that ran for `rerun`, `create` and
  * `effect`, the async node for `flight`, the boundary's subtree for
@@ -384,7 +384,7 @@ export interface RecordSubscribeOptions {
  * passed BESIDE it. Any number of listeners; none can alter what it
  * observes; one that throws is reported and the rest run. The engine's
  * records are declared here and emitted only while the engine
- * (`@novajs/signals/attribution`, a separate entry the observe build pays
+ * (`@nova_js/signals/attribution`, a separate entry the observe build pays
  * for only when imported) is enabled; `observed(type)` is the one gate an
  * emitter of either kind checks before building a record.
  *
@@ -439,7 +439,7 @@ export interface Records {
  * installs what only the server has: the trace-context provider slot.
  * Declared EMPTY here and typed by the runtime that owns the surface:
  * `nova-js`'s server entry augments this interface with `trace:
- * ServerTrace`, an interface of its own that `@novajs/web`'s server
+ * ServerTrace`, an interface of its own that `@nova_js/web`'s server
  * entries fill in (`provide`) — so the core never learns that shape and
  * the consumer still finds it on the one `OBSERVE`. One augmenter per
  * interface: see `RecordTypes` for why.
@@ -589,7 +589,7 @@ export function setDevSignal(node: Signal<any>, value: unknown): void {
 // nobody can subscribe to. Fail at module init rather than at the first
 // silently dropped finding.
 if (__DEV__ && !__OBSERVE__)
-  throw new Error("@novajs/signals: __DEV__ requires __OBSERVE__ (dev is a superset of observe)");
+  throw new Error("@nova_js/signals: __DEV__ requires __OBSERVE__ (dev is a superset of observe)");
 
 const hooks: DevHooks = {};
 const diagnosticListeners = new Set<DiagnosticListener>();
@@ -690,7 +690,7 @@ const attributionSlot: AttributionSlot = {
 // added, left when it is removed), so a second unsubscribe of the same
 // listener finds it in neither.
 type AnyRecordListener = (event: unknown, live: unknown) => void;
-const RECORDS = Symbol.for("@novajs/signals/observe/records");
+const RECORDS = Symbol.for("@nova_js/signals/observe/records");
 function recordsChannel(): Records {
   const g = globalThis as { [RECORDS]?: Records };
   if (g[RECORDS]) return g[RECORDS];

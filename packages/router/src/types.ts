@@ -1,13 +1,13 @@
 import type { Component, Owner, Signal } from "nova-js";
-import type { JSX, ResponseEnvelope } from "@novajs/web";
+import type { JSX, ResponseEnvelope } from "@nova_js/web";
 
-declare module "@novajs/web" {
+declare module "@nova_js/web" {
   interface RequestEvent {
     response: {
       status?: number;
       statusText?: string;
       headers: Headers;
-      // Mirrors core's `ResponseStub.committed` (@novajs/web >= 2.0.0-beta.29):
+      // Mirrors core's `ResponseStub.committed` (@nova_js/web >= 2.0.0-beta.29):
       // set by the integration once the head is sent, gating
       // `httpStatus`/`httpHeader` writes and retractions.
       committed?: boolean;
@@ -29,11 +29,11 @@ declare module "@novajs/web" {
   }
 }
 
-// Nova 2 type-checks `<a>` against `@novajs/web/jsx-runtime` (`jsxImportSource`),
-// not `nova-js` and not the `@novajs/web` entry. `link` stays on core.
+// Nova 2 type-checks `<a>` against `@nova_js/web/jsx-runtime` (`jsxImportSource`),
+// not `nova-js` and not the `@nova_js/web` entry. `link` stays on core.
 // Values match the other anchor props there: jsx-sync unwraps `FunctionMaybe`,
 // so these are `T | RemoveAttribute`. `preload` also accepts `"viewport"` and `"eager"`.
-declare module "@novajs/web/jsx-runtime" {
+declare module "@nova_js/web/jsx-runtime" {
   namespace JSX {
     interface AnchorHTMLAttributes<T> {
       /** Serialized (JSON) history state pushed alongside the navigation. */
@@ -322,7 +322,7 @@ export type RouteDefinition<S extends string | string[] = any, T = any> = {
 };
 
 // Type-only circular import: `RouteInfo` must be *declared* in the package
-// entry for `declare module "@novajs/router"` augmentation to merge (TS
+// entry for `declare module "@nova_js/router"` augmentation to merge (TS
 // cannot augment re-exported interfaces). Re-exported here for internal
 // consumers (this module is upstream of everything else).
 import type { RouteInfo } from "./index.jsx";

@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  *
  * Server half of the memo-shaped #3574 pair (see test/harness/hybrid-memo
  * -handoff.tsx). Renders each variant with renderToStream and writes the

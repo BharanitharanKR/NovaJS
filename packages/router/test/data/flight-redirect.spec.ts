@@ -1,5 +1,5 @@
 import { vi } from "vitest";
-import type { FlightDataConsumer } from "@novajs/web/server-functions";
+import type { FlightDataConsumer } from "@nova_js/web/server-functions";
 import type { RouterContext } from "../../src/types.js";
 import { createMockRouter } from "../helpers.js";
 
@@ -7,7 +7,7 @@ import { createMockRouter } from "../helpers.js";
 // transport's part and deliver single-flight payloads to it directly.
 let consumer: FlightDataConsumer<Record<string, any>> | undefined;
 
-vi.mock("@novajs/web/server-functions", () => ({
+vi.mock("@nova_js/web/server-functions", () => ({
   decodeResponse: vi.fn(),
   decodeResponsePayload: vi.fn(),
   // the redirect carrier, mirrored from the runtime (wire format:

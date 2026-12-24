@@ -1,5 +1,5 @@
 {
-  "name": "@novajs/web",
+  "name": "@nova_js/web",
   "description": "Nova's web runtime: client rendering, hydration, SSR, and DOM-specific control flow (Portal, Dynamic).",
   "version": "2.0.6",
   "author": "NovaJS contributors",
@@ -355,7 +355,7 @@
     "build": "npm-run-all -nl build:clean types:copy-jsx build:js",
     "build:clean": "rimraf dist/",
     "build:js": "rollup -c",
-    "link": "symlink-dir . node_modules/@novajs/web",
+    "link": "symlink-dir . node_modules/@nova_js/web",
     "types": "npm-run-all -nl types:clean types:copy-jsx types:web types:copy-web types:web-storage types:web-performance-tracks",
     "types:clean": "rimraf types/ storage/types/ serialization/types/ frames/types/ performance-tracks/types/ .types-build/",
     "jsx-sync": "node ./scripts/jsx-sync.mjs --compile --element \"NovaElement | Node | ArrayElement\" --import \"import type { Element as NovaElement } from \\\"nova-js\\\";\"",
@@ -384,9 +384,9 @@
   },
   "devDependencies": {
     "@codspeed/vitest-plugin": "^5.4.0",
-    "@novajs/signals": "workspace:*",
+    "@nova_js/signals": "^2.0.6",
     "fast-check": "3.23.2",
-    "nova-js": "workspace:*",
+    "nova-js": "^2.0.6",
     "vitest": "^4.1.6"
   },
   "keywords": [

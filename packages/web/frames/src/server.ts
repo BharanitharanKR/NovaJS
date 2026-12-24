@@ -1,4 +1,4 @@
-// @novajs/web/frames — server half. Frame streams: render server components
+// @nova_js/web/frames — server half. Frame streams: render server components
 // (functions returned from server functions) to transport-agnostic chunk
 // streams, and serve them as framed HTTP responses through the
 // server-function handler's transformResult hook.
@@ -11,7 +11,7 @@
 import type { Element as NovaElement } from "nova-js";
 // The container tier's server half, installed HERE as well as in the main
 // server entry: the SSR runtime itself is external to this artifact
-// (`@novajs/web`, see rollup.config.js externalizeFramesServerRuntime), but
+// (`@nova_js/web`, see rollup.config.js externalizeFramesServerRuntime), but
 // the sink's own codec — createJSONSerializer and the container trace plugin
 // it carries — is bundled (single-file outputs can't share a chunk), so this
 // copy's trace plugin needs the resolver and the sharer too. Wire

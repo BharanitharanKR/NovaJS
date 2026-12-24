@@ -1,6 +1,6 @@
 import { createRoot, createSignal, flush } from "nova-js";
 import h from "../src/hyperscript.js";
-import * as r from "@novajs/web";
+import * as r from "@nova_js/web";
 
 // `h(...)` always returns a tagged zero-arity thunk; the tests below
 // invoke it inside a `createRoot` to materialize DOM in a proper reactive

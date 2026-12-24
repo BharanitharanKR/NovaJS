@@ -1,11 +1,11 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  *
  * The traces tier's timing pin (frames savings pass §1, row "traces";
  * §3 row C3). The race: an adopt-time record whose literal args carry a
  * `{ $tr, $ta }` marker — or a `data` chunk whose node tree holds the trace
- * plugin's node — before `@novajs/web/frames/trace` (the materializer + the
+ * plugin's node — before `@nova_js/web/frames/trace` (the materializer + the
  * store engine) has loaded. Lost, the fill would run with an inert marker
  * object (a `TypeError` or wrong content). The bound: ANNOUNCE + HOLD.
  *
@@ -35,7 +35,7 @@
  * and drops it between tests (`tierLoads`, the runtime's test seam).
  */
 import { afterEach, describe, expect, test, vi } from "vitest";
-import { hydrate } from "@novajs/web";
+import { hydrate } from "@nova_js/web";
 import { applyFrameResponse, installServerComponents } from "../../frames/src/client.js";
 import { tierLoads } from "../../frames/src/frame-client.js";
 import { createChunk } from "../../server-functions/src/shared.js";

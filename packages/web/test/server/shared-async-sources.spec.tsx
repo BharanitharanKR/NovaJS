@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  */
 // One generator, every reader — the border half. A generator yields to one
 // reader; under a render the serializer pumping a memo's answer and a memo
@@ -10,7 +10,7 @@
 // and for slot args on the frame sink. These tests render for real and
 // count what the source saw.
 import { describe, expect, test } from "vitest";
-import { renderToStream, Loading } from "@novajs/web";
+import { renderToStream, Loading } from "@nova_js/web";
 import { createMemo } from "nova-js";
 import { frameTransformDirectResult } from "../../frames/src/frame-sink.js";
 

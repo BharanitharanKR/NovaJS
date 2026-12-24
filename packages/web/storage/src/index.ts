@@ -1,6 +1,6 @@
 import { AsyncLocalStorage } from "node:async_hooks";
-import type { RequestEvent } from "@novajs/web";
-import { isServer, RequestContext } from "@novajs/web";
+import type { RequestEvent } from "@nova_js/web";
+import { isServer, RequestContext } from "@nova_js/web";
 
 /**
  * Establishes the request-event scope for a server request: everything
@@ -14,7 +14,7 @@ import { isServer, RequestContext } from "@novajs/web";
  *
  * @example
  * ```ts
- * import { provideRequestEvent } from "@novajs/web/storage";
+ * import { provideRequestEvent } from "@nova_js/web/storage";
  *
  * async function handler(request: Request) {
  *   return provideRequestEvent({ request, locals: {} }, () =>

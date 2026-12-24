@@ -1,5 +1,5 @@
 {
-  "name": "@novajs/compiler-darwin-arm64",
+  "name": "@nova_js/compiler-darwin-arm64",
   "version": "2.0.5",
   "cpu": [
     "arm64"

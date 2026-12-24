@@ -1,5 +1,5 @@
 import { createRoot } from "nova-js";
-import { render } from "@novajs/web";
+import { render } from "@nova_js/web";
 import { vi } from "vitest";
 import { createRouter, memoryHistory, useNavigate } from "../src/index.js";
 import type { Navigator } from "../src/index.js";

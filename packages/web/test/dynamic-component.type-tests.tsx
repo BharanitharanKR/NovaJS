@@ -1,4 +1,4 @@
-/** @jsxImportSource @novajs/web */
+/** @jsxImportSource @nova_js/web */
 
 // `dynamicComponent` is `dynamic` with the tag arm removed, and its SOURCE
 // TYPE is the user's guard: a source that can answer with a tag name is a
@@ -6,8 +6,8 @@
 // typed as the server function's declared answer — a `Component<P>` (or
 // `LiveSource<Component<P>>` for a `live` declaration, an intersection that
 // is still a `Component<P>`) — so it needs no special case in the union.
-import { dynamic, dynamicComponent } from "@novajs/web";
-import type { LiveSource } from "@novajs/web/server-functions/client";
+import { dynamic, dynamicComponent } from "@nova_js/web";
+import type { LiveSource } from "@nova_js/web/server-functions/client";
 import type { Component, Element as NovaElement } from "nova-js";
 
 declare const Editor: Component<{ value: string }>;

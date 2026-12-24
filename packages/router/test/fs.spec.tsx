@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createServerReference } from "@novajs/web/server-functions";
+import { createServerReference } from "@nova_js/web/server-functions";
 
 import { liveQuery } from "../src/data/liveQuery.js";
 import { defineFileRoute, fileRoutes } from "../src/fs.js";

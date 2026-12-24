@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  *
  * C9 — no phantom.
@@ -33,7 +33,7 @@
  */
 import { afterEach, beforeAll, describe, expect, test, vi } from "vitest";
 import { Loading } from "nova-js";
-import { hydrate } from "@novajs/web";
+import { hydrate } from "@nova_js/web";
 import { prepareTier } from "../../frames/src/frame-client.js";
 import {
   bootPage,

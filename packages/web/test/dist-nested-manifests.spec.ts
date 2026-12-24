@@ -3,21 +3,21 @@
  * Packaging: the nested subpath manifests must never shadow the root
  * `exports` map (#3627).
  *
- * `@novajs/web` ships a `package.json` beside every subpath directory
+ * `@nova_js/web` ships a `package.json` beside every subpath directory
  * (`server-functions/`, `frames/`, …) so that legacy `node10`-style
  * resolvers — which never read `exports` — can find `main`/`module`/`types`
- * for `@novajs/web/<subpath>`. Those files are the NEAREST manifest to
+ * for `@nova_js/web/<subpath>`. Those files are the NEAREST manifest to
  * every artifact under `<subpath>/dist/`, and several of those artifacts
  * import the package by its bare name on purpose (`rich-args.js` →
- * `@novajs/web/server-functions/client`, kept external by
+ * `@nova_js/web/server-functions/client`, kept external by
  * `externalizeSharedClient` in rollup.config.js so the client instance is
  * shared across export conditions).
  *
  * Package self-reference is where the two meet. Resolvers that implement it
  * by prefix-matching the nearest manifest's `name` (Node's CJS `trySelf`,
  * oxc-resolver as used by Vite 8 / Rolldown) read a nested manifest carrying
- * `"name": "@novajs/web/server-functions"` + an `exports` map, treat
- * `@novajs/web/server-functions/client` as subpath `./client` of THAT
+ * `"name": "@nova_js/web/server-functions"` + an `exports` map, treat
+ * `@nova_js/web/server-functions/client` as subpath `./client` of THAT
  * "package", find it unexported, and fail without ever consulting the root
  * map. Node's ESM resolver and Vite 7 compare the full package name and fall
  * through, which is why the bug only surfaced under Vite 8. So the nested
@@ -33,8 +33,8 @@
  *     module format), and its `main`/`module`/`types` point at files that
  *     exist.
  *  2. The resolver probe: from a consumer-shaped install (a temp dir whose
- *     `node_modules/@novajs/web` links to the package), every bare
- *     `@novajs/web[/…]` specifier found in each nested `dist/*.js` is
+ *     `node_modules/@nova_js/web` links to the package), every bare
+ *     `@nova_js/web[/…]` specifier found in each nested `dist/*.js` is
  *     resolved with the importing artifact as the parent, through BOTH
  *     Node's ESM resolver and its CJS resolver (the prefix-matching one), in
  *     a child Node so the real loaders run rather than vitest's module
@@ -59,7 +59,7 @@ import { fileURLToPath } from "node:url";
 import { afterAll, beforeAll, describe, expect, test } from "vitest";
 
 const PKG_ROOT = realpathSync(fileURLToPath(new URL("../", import.meta.url)));
-const PKG_NAME = "@novajs/web";
+const PKG_NAME = "@nova_js/web";
 
 const rootManifest = JSON.parse(readFileSync(join(PKG_ROOT, "package.json"), "utf8")) as {
   name: string;
@@ -155,7 +155,7 @@ describe(`${PKG_NAME} nested subpath manifests`, () => {
 
 describe(`${PKG_NAME} bare self-imports resolve from inside every nested dist`, () => {
   // A consumer-shaped install: the package sits at
-  // `<consumer>/node_modules/@novajs/web`, so an artifact's parent path
+  // `<consumer>/node_modules/@nova_js/web`, so an artifact's parent path
   // runs through the nested manifest first (nearest package scope) and the
   // node_modules walk up from it lands on the root manifest — exactly the
   // two lookups a published install performs.
@@ -164,8 +164,8 @@ describe(`${PKG_NAME} bare self-imports resolve from inside every nested dist`, 
 
   beforeAll(() => {
     consumer = mkdtempSync(join(tmpdir(), "nova-web-nested-manifests-"));
-    mkdirSync(join(consumer, "node_modules", "@novajs"), { recursive: true });
-    installed = join(consumer, "node_modules", "@novajs", "web");
+    mkdirSync(join(consumer, "node_modules", "@nova_js"), { recursive: true });
+    installed = join(consumer, "node_modules", "@nova_js", "web");
     symlinkSync(PKG_ROOT, installed, "junction");
   });
 
@@ -178,7 +178,7 @@ describe(`${PKG_NAME} bare self-imports resolve from inside every nested dist`, 
   // the parent argument) and via CJS (`createRequire(parent).resolve`, which
   // is the `trySelf` path), each from the artifact AND from the package
   // root. The root resolutions go through the root manifest's own
-  // self-reference (`"name": "@novajs/web"` + `exports`) and are the
+  // self-reference (`"name": "@nova_js/web"` + `exports`) and are the
   // expected values.
   const RESOLVE_PROBE = `
     import { createRequire } from "node:module";

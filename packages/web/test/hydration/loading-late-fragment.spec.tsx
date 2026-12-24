@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  *
  * Regression: a chained async memo must not run real client work (and must not
@@ -19,7 +19,7 @@
  */
 import { describe, expect, test, vi, beforeEach, afterEach } from "vitest";
 import { createMemo, flush, Loading } from "nova-js";
-import { For, hydrate } from "@novajs/web";
+import { For, hydrate } from "@nova_js/web";
 
 function setupHydration() {
   (globalThis as any)._$HY = { events: [], completed: new WeakSet(), r: {}, fe() {} };

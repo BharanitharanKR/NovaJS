@@ -12,7 +12,7 @@ use crate::{
 };
 
 const UNSUPPORTED_GENERATE: &str =
-    "The @novajs/compiler backend implements DOM, SSR, universal, and dynamic modes only";
+    "The @nova_js/compiler backend implements DOM, SSR, universal, and dynamic modes only";
 
 #[cfg(feature = "tsrx")]
 #[napi(object)]
@@ -179,7 +179,7 @@ pub fn node_transform_directives(
 /// The `lazy()` / `lazyModule()` module-URL pass — injects
 /// `__NOVA_LAZY_MODULE__:` placeholder arguments into
 /// `lazy(() => import("..."))` and `lazyModule(() => import("..."))` calls
-/// for the bundler plugin to resolve. Ported from @novajs/vite-plugin's
+/// for the bundler plugin to resolve. Ported from @nova_js/vite-plugin's
 /// `lazy-module-url` Babel plugin.
 #[napi(js_name = "transformLazy")]
 pub fn node_transform_lazy(
@@ -373,7 +373,7 @@ mod tests {
         )
         .expect("Nova apps can omit moduleName and builtIns");
         assert!(
-            result.code.contains("@novajs/web"),
+            result.code.contains("@nova_js/web"),
             "default moduleName: {}",
             result.code
         );
@@ -424,7 +424,7 @@ mod tests {
             }),
         )
         .expect("a matching file compiles with default moduleName");
-        assert!(result.code.contains("@novajs/web"));
+        assert!(result.code.contains("@nova_js/web"));
     }
 
     #[test]

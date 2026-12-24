@@ -10,7 +10,7 @@
 // not require an owner (peekNextChildId(null) crashed with "Cannot read
 // properties of null (reading '_config')") nor consume hydration child ids.
 import { afterEach, describe, expect, test } from "vitest";
-import { createRoot, flush, peekNextChildId, getOwner, type Owner } from "@novajs/signals";
+import { createRoot, flush, peekNextChildId, getOwner, type Owner } from "@nova_js/signals";
 import { createComponent } from "../src/index.js";
 import { createMemo, enableHydration, sharedConfig } from "../src/client/hydration.js";
 import { $$component, $$registry } from "../src/refresh/index.js";

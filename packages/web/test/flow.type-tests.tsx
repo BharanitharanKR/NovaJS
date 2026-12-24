@@ -1,4 +1,4 @@
-/** @jsxImportSource @novajs/web */
+/** @jsxImportSource @nova_js/web */
 
 import { createSignal, For, Match, Show, Switch } from "nova-js";
 

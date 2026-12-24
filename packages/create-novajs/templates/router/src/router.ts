@@ -1,5 +1,5 @@
 import { lazy } from "nova-js";
-import { createRouter, defineRoute, int } from "@novajs/router";
+import { createRouter, defineRoute, int } from "@nova_js/router";
 import Home from "./pages/Home";
 
 // Routes are plain config objects. `lazy` code-splits a page into its own

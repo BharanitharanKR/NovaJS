@@ -1,6 +1,6 @@
 //! TSRX → Nova JSX desugaring, as authored-text projection.
 //!
-//! Mirrors `@novajs/babel-plugin`'s `src/tsrx/desugar.ts` (the frozen
+//! Mirrors `@nova_js/babel-plugin`'s `src/tsrx/desugar.ts` (the frozen
 //! contract) construct-for-construct, but in the text domain: typed nodes from
 //! [`super::semantic`] identify Nova semantics and each construct extent is
 //! replaced with the desugared Nova-JSX source form. Authored bytes outside

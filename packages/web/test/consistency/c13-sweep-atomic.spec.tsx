@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  *
  * C13 — one sweep, one frame.
@@ -28,7 +28,7 @@
  */
 import { afterEach, describe, expect, test, vi } from "vitest";
 import { createRoot, Loading } from "nova-js";
-import { dynamic, hydrate } from "@novajs/web";
+import { dynamic, hydrate } from "@nova_js/web";
 import { installServerComponents } from "../../frames/src/client.js";
 import { createServerReference } from "../../server-functions/src/client.js";
 import {

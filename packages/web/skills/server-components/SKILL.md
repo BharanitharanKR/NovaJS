@@ -1,6 +1,6 @@
 ---
 name: server-components
-description: Rules for writing Nova 2.0 server components ("use server" functions that return a template) and their slots with @novajs/web. Use when writing or reviewing a server component, deciding what lives on the server versus the client, or wiring a slot.
+description: Rules for writing Nova 2.0 server components ("use server" functions that return a template) and their slots with @nova_js/web. Use when writing or reviewing a server component, deciding what lives on the server versus the client, or wiring a slot.
 ---
 
 # Writing Nova server components with slots
@@ -32,7 +32,7 @@ row _becomes_ server markup; `$key` on the element reconciles the two.
 ## Slots
 
 ```tsx
-import type { Slot } from "@novajs/web/frames";
+import type { Slot } from "@nova_js/web/frames";
 
 interface TodosProps {
   pending: Slot; // no props
@@ -112,6 +112,6 @@ that is the ordinary isomorphic rule.
 
 ## Compiling
 
-With `@novajs/vite-plugin`, `nova({ ssr: true, serverFunctions:
+With `@nova_js/vite-plugin`, `nova({ ssr: true, serverFunctions:
 { components: true } })` is the turnkey setup (the examples under
 `examples/todos-server`, `examples/notes`, `examples/chat`).

@@ -38,19 +38,19 @@ export {
   snapshot,
   untrack,
   configureClientErrors
-} from "@novajs/signals";
+} from "@nova_js/signals";
 /** @internal — `ref()` in the web and universal runtimes (#4761). */
-export { runRefCallback } from "@novajs/signals";
-/** @internal — dev event handler reads in compiled DOM output (#1742): `@novajs/web`'s `strictHandler`. */
-export { strictReadTracked } from "@novajs/signals";
+export { runRefCallback } from "@nova_js/signals";
+/** @internal — dev event handler reads in compiled DOM output (#1742): `@nova_js/web`'s `strictHandler`. */
+export { strictReadTracked } from "@nova_js/signals";
 /** @internal — the key a root owner carries `render`'s `onError` under, for the web runtime. */
-export { ROOT_ERROR_HOOK } from "@novajs/signals";
+export { ROOT_ERROR_HOOK } from "@nova_js/signals";
 // `createOwner`: a bare owner, for the runtimes' own scopes (`NoHydration`,
 // `Portal`, a frame's fill). Exported at runtime (typed for renderers through
 // `nova-js/internal`), `@internal` because application code hosts a scope
 // with `createRoot()` and re-enters one with `runWithOwner()`, as in 1.x.
 /** @internal */
-export { createOwner } from "@novajs/signals";
+export { createOwner } from "@nova_js/signals";
 export { from } from "./from.js";
 
 export type {
@@ -93,7 +93,7 @@ export type {
   CustomPartial,
   Part,
   PathSetter
-} from "@novajs/signals";
+} from "@nova_js/signals";
 
 // needs wrappers
 export { children, createContext, useContext } from "./client/core.js";
@@ -108,7 +108,7 @@ export type {
 
 export * from "./client/component.js";
 export { dynamicComponent, type DynamicOptions } from "./client/dynamic.js";
-/** @internal — tag-arm core behind `dynamicComponent` and `@novajs/web`'s `dynamic`. */
+/** @internal — tag-arm core behind `dynamicComponent` and `@nova_js/web`'s `dynamic`. */
 export { dynamicCore } from "./client/dynamic.js";
 export * from "./client/flow.js";
 export type { ArrayElement, Element } from "./types.js";
@@ -137,7 +137,7 @@ export {
 export { sharedConfig } from "./client/hydration.js";
 // The server-component half of hydration (the hold, the claim window,
 // fragment ownership, the ledger's published answer): installed by the
-// integration that owns server markup wholesale (`@novajs/web/frames`'
+// integration that owns server markup wholesale (`@nova_js/web/frames`'
 // client, through `nova-js/internal`), so a page without one carries none
 // of it. Runtime export so that entry shares this module's state.
 /** @internal */
@@ -197,11 +197,11 @@ export function creationStamp(): number {
   return 0;
 }
 /** @internal Boundary swaps and off-screen nodes (F-3): the head registry withdraws the tags of content behind a fallback (#4873). */
-export { setSwapHook, isHidden, heldRead } from "@novajs/signals";
+export { setSwapHook, isHidden, heldRead } from "@nova_js/signals";
 /** @internal A callback run before every signal or store write lands (deferred hydration). */
-export { setWriteHook } from "@novajs/signals";
+export { setWriteHook } from "@nova_js/signals";
 /** @internal Dependency edges: name plain signals so a write reports which one; dev read watch. */
-export { setSignalIdentities, setReadWatch, signalName, storeName } from "@novajs/signals";
+export { setSignalIdentities, setReadWatch, signalName, storeName } from "@nova_js/signals";
 /** @internal Dependency edges: server-only (an edges render names plain signals). Client: no-op. */
 export function beginEdgesRender(): () => void {
   return () => {};
@@ -230,7 +230,7 @@ export function ssrSanitizeError(value: unknown): unknown {
 export function reportServerError(): { mapped: boolean; value?: unknown } {
   return { mapped: false };
 }
-/** Where a server failure was met, as the server error hook hears it (see `@novajs/web`'s `ServerErrorContext`). */
+/** Where a server failure was met, as the server error hook hears it (see `@nova_js/web`'s `ServerErrorContext`). */
 export interface ServerErrorSite {
   kind: "render" | "server-function" | "request";
   handling: "fallback" | "client" | "failed" | "serialize" | "thrown" | "channel";
@@ -256,11 +256,11 @@ export function shareAsyncIterable<T>(source: AsyncIterable<T>): AsyncIterable<T
   return source;
 }
 
-// Observe / dev tiers — re-exported from @novajs/signals so an app imports
+// Observe / dev tiers — re-exported from @nova_js/signals so an app imports
 // one thing. `IS_OBSERVE`/`IS_DEV` are replaced per build; the observe
 // build resolves signals through the `observe` condition so the two agree.
 import { IS_DEV, IS_OBSERVE } from "./client/core.js";
-import { DEV as _DEV, OBSERVE as _OBSERVE, type Dev, type Observe } from "@novajs/signals";
+import { DEV as _DEV, OBSERVE as _OBSERVE, type Dev, type Observe } from "@nova_js/signals";
 import { installConsoleFooter } from "./console-footer.js";
 export const OBSERVE: Observe | undefined = IS_OBSERVE ? _OBSERVE : undefined;
 export const DEV: Dev | undefined = IS_DEV ? _DEV : undefined;
@@ -295,13 +295,13 @@ export type {
   DiagnosticListener,
   DiagnosticSeverity,
   DiagnosticSubject
-} from "@novajs/signals";
+} from "@nova_js/signals";
 // The server runtime's observe types — the `"boundary"` record it emits on
 // `OBSERVE.records` and the member it declares onto `OBSERVE.server`
 // (`trace`) — and with them the `RecordTypes`/`ServerObserve` augmentations
 // that module declares: the published types resolve to THIS entry under
 // every condition, so this re-export is what puts them in an observer's
-// program (and what `@novajs/web` builds on, augmenting `HostRecordTypes`
+// program (and what `@nova_js/web` builds on, augmenting `HostRecordTypes`
 // and `ServerTrace` through `"nova-js"`). Type-only — the module's runtime
 // never enters the client build.
 export type {
@@ -311,7 +311,7 @@ export type {
   ServerTrace
 } from "./server/observe.js";
 export type { RecoveryEvent, RecoveryLive, RecoveryListener } from "./recovery.js";
-export type { ChangeOrigin } from "@novajs/signals/attribution";
+export type { ChangeOrigin } from "@nova_js/signals/attribution";
 
 // Point-of-pain discovery: the first console report of each diagnostic code
 // gains a footer naming the repair skill shipped with this package — see

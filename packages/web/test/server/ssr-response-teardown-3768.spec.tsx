@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  */
 // solidjs/solid#3768 — `createSSRResponse` over a stream result tears the
 // render down when nobody will read it: the resolved body is cancelled (the
@@ -16,7 +16,7 @@ import {
   httpHeader,
   renderToStream,
   type RequestEvent
-} from "@novajs/web";
+} from "@nova_js/web";
 import { OBSERVE, createMemo, onCleanup, type DiagnosticEvent } from "nova-js";
 
 const TICK = 10;

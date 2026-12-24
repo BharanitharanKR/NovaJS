@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  *
  * `dynamicComponent` parity fixture: one page, two mounts — a plain client
  * component (a sync source) and a NON-LIVE server component reference (an
@@ -20,7 +20,7 @@
  * with each entry point).
  */
 import { createSignal, Loading, type Component } from "nova-js";
-import { dynamic, dynamicComponent } from "@novajs/web";
+import { dynamic, dynamicComponent } from "@nova_js/web";
 
 export const VIAS = ["dynamic", "dynamicComponent"] as const;
 export type Via = (typeof VIAS)[number];

@@ -29,12 +29,12 @@
  */
 import { AsyncLocalStorage } from "node:async_hooks";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { createRequestEvent, getRequestEvent } from "@novajs/web";
+import { createRequestEvent, getRequestEvent } from "@nova_js/web";
 import {
   createServerReference,
   handleServerFunctionRequest,
   registerServerFunction
-} from "@novajs/web/server-functions/server";
+} from "@nova_js/web/server-functions/server";
 
 const RequestContext = Symbol.for("nova.RequestContext");
 const requestContext = new AsyncLocalStorage<any>();

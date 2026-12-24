@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  */
 // #3666 follow-up — server half. `dynamic(() => note("a"))` over the
 // in-process answer of a NON-LIVE server component: a promise of the

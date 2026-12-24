@@ -14,7 +14,7 @@ import {
   type Accessor,
   type ParentComponent
 } from "nova-js";
-import { isServer } from "@novajs/web";
+import { isServer } from "@nova_js/web";
 import type { Identity } from "~/types";
 
 const ADJECTIVES = ["quick", "quiet", "bright", "brave", "calm", "keen", "warm", "wry"];

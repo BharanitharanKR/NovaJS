@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  *
  * Server half of #3932. Three calls of one server function, each with its
  * own argument, each answering with its own component. Writes the artifact

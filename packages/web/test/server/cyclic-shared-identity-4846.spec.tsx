@@ -6,7 +6,7 @@
 // client decoded two objects. The clone pass is copy-on-write now.
 import { describe, expect, test } from "vitest";
 import { createMemo, createStore, Loading } from "nova-js";
-import { renderToStream } from "@novajs/web";
+import { renderToStream } from "@nova_js/web";
 import { createContext, runInContext } from "node:vm";
 
 async function decode(cyclic: boolean) {

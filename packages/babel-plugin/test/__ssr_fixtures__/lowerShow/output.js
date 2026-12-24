@@ -231,7 +231,7 @@ function _P$15(_p16) {
 }
 _P$15.prototype = Object.prototype;
 import { Show, createSignal, createMemo, createStore } from "nova-js";
-import { Show as Visible } from "@novajs/web";
+import { Show as Visible } from "@nova_js/web";
 const [user, setUser] = createSignal();
 const total = createMemo(() => 1);
 let mutable = createSignal(0)[0];

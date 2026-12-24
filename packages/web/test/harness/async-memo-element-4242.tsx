@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  *
  * Fixture for the remainder of solidjs/solid#4242: an async memo under a
  * `<Loading>` that resolves to rendered output. Two shapes:
@@ -29,7 +29,7 @@
  * memo-element-4242.spec.tsx (dom generate, replays them).
  */
 import { createComponent, createMemo, createSignal, Errored, Loading } from "nova-js";
-import { isServer } from "@novajs/web";
+import { isServer } from "@nova_js/web";
 
 const sleep = (ms: number) => new Promise<void>(r => setTimeout(r, ms));
 

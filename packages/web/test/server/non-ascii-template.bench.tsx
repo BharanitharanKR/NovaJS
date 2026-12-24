@@ -1,10 +1,10 @@
 // One non-ASCII character in static template text against an ASCII-only twin (#4328).
 
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  */
 import { bench, describe } from "vitest";
-import { renderToString } from "@novajs/web";
+import { renderToString } from "@nova_js/web";
 import { For } from "nova-js";
 
 interface Row {

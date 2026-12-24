@@ -1,10 +1,10 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  */
 import { afterEach, expect, test, vi } from "vitest";
 import { createMemo, flush, from } from "nova-js";
-import { render } from "@novajs/web";
+import { render } from "@nova_js/web";
 
 let dispose: (() => void) | undefined;
 afterEach(() => {

@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  *
  * Shared fixture for the #3567 pair: JSX handed to a layout through a prop
  * other than `children` (a slot, an object of slots, a context getter, a
@@ -26,7 +26,7 @@ import {
   Show,
   Errored
 } from "nova-js";
-import { Dynamic, type JSX } from "@novajs/web";
+import { Dynamic, type JSX } from "@nova_js/web";
 
 export type Scenario = {
   name: string;

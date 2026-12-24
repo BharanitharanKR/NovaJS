@@ -4,7 +4,7 @@ Each fixture directory contains:
 
 - `code.{js,jsx}` — the input module.
 - `expected.js` — the **frozen reference**: the output of the original Babel
-  implementation (@novajs/vite-plugin `src/lazy-module-url.ts` at commit
+  implementation (@nova_js/vite-plugin `src/lazy-module-url.ts` at commit
   `380d2f0`, transpiled and executed via that checkout's own @babel/core),
   normalized through the harness's Babel re-print (printer cosmetics only —
   literal raws, shorthand, import aliasing). These files are the spec for

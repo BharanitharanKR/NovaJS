@@ -9,7 +9,7 @@ module.exports = {
       ],
       plugins: [
         [
-          "@novajs/babel-plugin",
+          "@nova_js/babel-plugin",
           {
             moduleName: path.join(__dirname, "../web/src/index"),
             contextToCustomElements: true,

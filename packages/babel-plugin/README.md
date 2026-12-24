@@ -1,8 +1,8 @@
-# @novajs/babel-plugin
+# @nova_js/babel-plugin
 
-Nova 2.0's Babel compiler integration. Configure this plugin once in a Babel pipeline; its current syntax frontend lowers JSX to template clones, inserts, and reactive wrappers against `@novajs/web` (or a custom renderer).
+Nova 2.0's Babel compiler integration. Configure this plugin once in a Babel pipeline; its current syntax frontend lowers JSX to template clones, inserts, and reactive wrappers against `@nova_js/web` (or a custom renderer).
 
-The native Oxc compiler — [`@novajs/compiler`](../compiler) — is the default in `@novajs/vite-plugin`. Use this plugin when you need a Babel pipeline (or as the JavaScript fallback).
+The native Oxc compiler — [`@nova_js/compiler`](../compiler) — is the default in `@nova_js/vite-plugin`. Use this plugin when you need a Babel pipeline (or as the JavaScript fallback).
 
 It runs on `@babel/core` 7 (7.20.12 or later) and 8.
 
@@ -39,11 +39,11 @@ const view = ({ item }) => {
 Compiles to:
 
 ```js
-import { template as _$template } from "@novajs/web";
-import { delegateEvents as _$delegateEvents } from "@novajs/web";
-import { className as _$className } from "@novajs/web";
-import { effect as _$effect } from "@novajs/web";
-import { insert as _$insert } from "@novajs/web";
+import { template as _$template } from "@nova_js/web";
+import { delegateEvents as _$delegateEvents } from "@nova_js/web";
+import { className as _$className } from "@nova_js/web";
+import { effect as _$effect } from "@nova_js/web";
+import { insert as _$insert } from "@nova_js/web";
 
 const _tmpl$ = /*#__PURE__*/ _$template(
   `<tr><td class="col-md-1"></td><td class="col-md-4"><a></a></td><td class="col-md-1"><a><span class="glyphicon glyphicon-remove" aria-hidden="true"></span></a></td><td class="col-md-6"></td></tr>`
@@ -75,15 +75,15 @@ _$delegateEvents(["click"]);
 
 ## Configuration
 
-Omitted options are the Nova 2.0 defaults that used to live in `babel-preset-solid`: `moduleName: "@novajs/web"`, `generate: "dom"`, `wrapConditionals`, `contextToCustomElements`, and auto-import of `For` / `Show` / `Switch` / `Match` / `Loading` / `Reveal` / `Portal` / `Repeat` / `Dynamic` / `Errored`.
+Omitted options are the Nova 2.0 defaults that used to live in `babel-preset-solid`: `moduleName: "@nova_js/web"`, `generate: "dom"`, `wrapConditionals`, `contextToCustomElements`, and auto-import of `For` / `Show` / `Switch` / `Match` / `Loading` / `Reveal` / `Portal` / `Repeat` / `Dynamic` / `Errored`.
 
 ```js
 {
   plugins: [
     [
-      "@novajs/babel-plugin",
+      "@nova_js/babel-plugin",
       {
-        moduleName: "@novajs/web",
+        moduleName: "@nova_js/web",
         generate: "dom",
         hydratable: true
       }
@@ -97,7 +97,7 @@ Omitted options are the Nova 2.0 defaults that used to live in `babel-preset-sol
 ### moduleName
 
 - Type: `string`
-- Default: `"@novajs/web"`
+- Default: `"@nova_js/web"`
 
 Runtime module the compiled output imports helpers from. Use the same module for SSR; switch `generate` instead.
 
@@ -134,13 +134,13 @@ Development output. With `hydratable`, emits the hydration walk validation helpe
 - Type: `boolean | { components?: boolean; bindings?: boolean; locations?: boolean }`
 - Default: follows `dev` — every kind on when `dev: true`, off otherwise
 
-Names as written in source, carried into the output so the dev and observe runtimes can label the reactive graph — in diagnostic `ownerPath`s, attribution chains, and the Performance panel tracks — even after a minifier renames everything. Unset, the option follows `dev`; `true`/`false` sets every kind (`sourceNames: false` opts a dev build out); the object form picks, and each kind it leaves unspecified follows `dev`. The production runtimes ignore the names, and production output (`dev: false`) is byte-identical whether the option is set or not. `@novajs/compiler`'s `transform()` takes the same option with the same shape and defaults.
+Names as written in source, carried into the output so the dev and observe runtimes can label the reactive graph — in diagnostic `ownerPath`s, attribution chains, and the Performance panel tracks — even after a minifier renames everything. Unset, the option follows `dev`; `true`/`false` sets every kind (`sourceNames: false` opts a dev build out); the object form picks, and each kind it leaves unspecified follows `dev`. The production runtimes ignore the names, and production output (`dev: false`) is byte-identical whether the option is set or not. `@nova_js/compiler`'s `transform()` takes the same option with the same shape and defaults.
 
 - `components`: emit the tag as written as a third `createComponent` argument — `<Home />` compiles to `createComponent(Home, props, "Home")`, `<Ui.Button />` to `"Ui.Button"` — so each component's owner reads `<Home>` even when a `lazy()`/HMR wrapper hides the function. Applies to DOM and SSR output; for SSR the compiler keeps the `createComponent` call it otherwise inlines to `Comp(props)`, so the server runtime labels the owner the same way (prod SSR output, without the option, is unchanged). Universal and dynamic output are unaffected.
 - `bindings`: every compiled binding effect is named by what it writes, as a trailing options argument the dev and observe runtimes read and production ignores. An attribute effect gets `<tag>.<attribute>` as written — `<span textContent={label()} />` compiles to `effect(() => label(), v => …, { name: "span.textContent" })`, `class:active` to `div.class:active`, a `style={{ color: c() }}` property to `div.style:color` — and a template's merged effect lists all of its bindings (`"button.class, span.textContent"`). A hole's insert is named for the parent it fills: `<div>{count()}</div>` compiles to `insert(el, count, undefined, undefined, { name: "div.children" })`; a static child (a component call, a literal) creates no effect and gets no name. A spread passes the tag as its trailing argument (`spread(el, props, false, undefined, "div")`), and the runtime labels its attribute effect `div.spread` and its children insert `div.children`. DOM output only.
 - `locations`: where the JSX is written, beside each label the other two kinds emit, as `file:line:col` — the module path relative to [`root`](#root) with `/` separators, line and column 1-based (the stack-trace convention, so a dev server links `http://localhost:5173/src/App.tsx:18:3` to the right place). A component call gets it as a fourth argument: `<Home />` compiles to `createComponent(Home, props, "Home", "src/App.tsx:12:5")`, the location of `<Home`. A binding gets `loc` after `name` in its options: an attribute effect points at the attribute (`{ name: "div.class", loc: "src/App.tsx:14:7" }`; a merged effect at the first attribute it lists; a property split out of a `style={{…}}` / `class={{…}}` object at that object attribute), a hole's insert at its `{`, and a spread passes it after the tag (`spread(el, props, false, undefined, "div", "src/App.tsx:20:12")`), the first spread attribute's start. A location is only emitted where its label is, and only when Babel knows the module's `filename` (a file outside `root` gets a `../` path). The dev and observe runtimes print it in diagnostic reports; production ignores it.
 
-These are the JSX-level kinds — what a JSX compiler can see. Naming the primitives themselves (`createSignal(0, { name: "count" })`, `createCounter.value` inside a composed primitive) is not a JSX-transform feature and this plugin does not do it: it is `@novajs/compiler`'s standalone `transformSourceNames` pass, which the build tool runs on every module — `.ts`, `.js`, and JSX files alike — independently of which JSX compiler handles the file. `@novajs/vite-plugin` (its `nova: { sourceNames }` option, nova-vite-plugin #371) wires both: the JSX-level kinds through this option and primitive names through the standalone pass, for its dev and `observe` postures.
+These are the JSX-level kinds — what a JSX compiler can see. Naming the primitives themselves (`createSignal(0, { name: "count" })`, `createCounter.value` inside a composed primitive) is not a JSX-transform feature and this plugin does not do it: it is `@nova_js/compiler`'s standalone `transformSourceNames` pass, which the build tool runs on every module — `.ts`, `.js`, and JSX files alike — independently of which JSX compiler handles the file. `@nova_js/vite-plugin` (its `nova: { sourceNames }` option, nova-vite-plugin #371) wires both: the JSX-level kinds through this option and primitive names through the standalone pass, for its dev and `observe` postures.
 
 ### root
 
@@ -242,12 +242,12 @@ Restrict JSX transformation to files whose `@jsxImportSource` pragma matches.
 
 ```js
 {
-  plugins: [["@novajs/babel-plugin", { requireImportSource: "@novajs/web" }]];
+  plugins: [["@nova_js/babel-plugin", { requireImportSource: "@nova_js/web" }]];
 }
 ```
 
 ```jsx
-/** @jsxImportSource @novajs/web */
+/** @jsxImportSource @nova_js/web */
 const template = <div>Hello</div>;
 ```
 
@@ -313,7 +313,7 @@ Requirements and behavior:
 - Scoped `<style>` blocks are removed at compile time, matching native and dynamic elements receive a `tsrx-<hash>` class, and the scoped/pruned stylesheet is returned as `result.metadata.css` with `result.metadata.cssHash`. Style expressions produce class-map objects, `<style ref={styles}>` initializes a class map, and `:global(...)` opts selectors out of scoping. The plugin emits no runtime style helper; a bundler integration must emit the CSS metadata.
 - Nova rejects authored TSRX lazy destructuring (`&{ … }` / `&[ … ]`). Keep accessor calls and reactive property reads explicit in Nova source.
 - Control-flow bindings pass through exactly as authored. `@for … index` / `@for … key` hand the callback the item as an accessor (and the index as an accessor under a custom key), and `@catch (err, reset)` receives Nova's `ErrorAccessor` — write `item()`, `i()`, `err()` as in JSX. Destructuring a binding in one of those positions is rejected with a diagnostic; the default keyed `@for` item is a raw value and destructures as usual.
-- The native compiler ([`@novajs/compiler`](../compiler)) compiles the same sources to byte-identical output.
+- The native compiler ([`@nova_js/compiler`](../compiler)) compiles the same sources to byte-identical output.
 
 ## Special Binding
 

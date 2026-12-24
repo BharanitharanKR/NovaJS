@@ -26,8 +26,8 @@ import {
   createServerReference as createServerSideReference,
   handleServerFunctionRequest,
   registerServerReference
-} from "@novajs/web/server-functions/server";
-import { createServerReference, serializeString } from "@novajs/web/server-functions/client";
+} from "@nova_js/web/server-functions/server";
+import { createServerReference, serializeString } from "@nova_js/web/server-functions/client";
 // @ts-ignore built entry without a test alias; its client import resolves through the alias above
 import { enableRichArguments } from "../../server-functions/dist/rich-args.js";
 

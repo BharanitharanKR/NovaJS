@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  *
  * #4372: an async read under a streamed `<Loading>` rejects and the error
@@ -19,7 +19,7 @@ import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { flush } from "nova-js";
 import { sharedConfig } from "nova-js/internal";
-import { hydrate } from "@novajs/web";
+import { hydrate } from "@nova_js/web";
 import {
   erroredOutsideLoading,
   erroredOutsideLoadingAskCount,

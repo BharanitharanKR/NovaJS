@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  *
  * solidjs/solid#3569 — `renderToStream` with a rejecting async read as the
  * DIRECT child of `<Loading>` (no element between them, no `<Errored>`):
@@ -17,7 +17,7 @@
  *      Same rejection, same boundary, two verdicts depending only on whether
  *      the read sat inside an element. Bare child ≡ template hole now.
  *
- *  (b) CONTAINMENT (@novajs/web, `failRender`): the wind-down disposed the
+ *  (b) CONTAINMENT (@nova_js/web, `failRender`): the wind-down disposed the
  *      render (clearing `context.trace`) but never completed the consumer,
  *      and seroval's `onDone` still ran `doShell()` on the disposed render —
  *      the 'emit' TypeError. A render failure now completes the consumer
@@ -47,9 +47,9 @@ import {
   Loading,
   Errored,
   type ServerErrorContext
-} from "@novajs/web";
+} from "@nova_js/web";
 import { NotReadyError, createMemo } from "nova-js";
-import type { JSX } from "@novajs/web";
+import type { JSX } from "@nova_js/web";
 import { hydrationRecordKeys } from "../harness/hydration-records.js";
 
 function delay(ms: number) {

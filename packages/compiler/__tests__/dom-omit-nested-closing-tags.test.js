@@ -23,14 +23,14 @@ const workspaceSourceRoots = ["nova", "web", "signals"].map(
   name => path.join(repoRoot, "packages", name, "src") + path.sep
 );
 const aliases = new Map([
-  ["@novajs/web", path.join(repoRoot, "packages/web/src/index.ts")],
+  ["@nova_js/web", path.join(repoRoot, "packages/web/src/index.ts")],
   ["nova-js", path.join(repoRoot, "packages/nova/src/index.ts")],
   ["nova-js/internal", path.join(repoRoot, "packages/nova/src/internal.ts")],
-  ["@novajs/signals", path.join(repoRoot, "packages/signals/src/index.ts")]
+  ["@nova_js/signals", path.join(repoRoot, "packages/signals/src/index.ts")]
 ]);
 
 const source = `
-import { render } from "@novajs/web";
+import { render } from "@nova_js/web";
 import { createSignal } from "nova-js";
 
 const [value] = createSignal("ready");
@@ -156,7 +156,7 @@ async function loadModule(code) {
         name: "workspace-runtime-sources",
         setup(esbuild) {
           esbuild.onResolve(
-            { filter: /^(?:@novajs\/web|nova-js(?:\/internal)?|@novajs\/signals)$/ },
+            { filter: /^(?:@nova_js\/web|nova-js(?:\/internal)?|@nova_js\/signals)$/ },
             args => ({ path: aliases.get(args.path) })
           );
           esbuild.onLoad({ filter: /\.ts$/ }, args => {
@@ -191,7 +191,7 @@ afterAll(() => {
 });
 
 describe.each(["babel", "oxc"])("%s with omitNestedClosingTags", compiler => {
-  const options = { moduleName: "@novajs/web", generate: "dom", omitNestedClosingTags: true };
+  const options = { moduleName: "@nova_js/web", generate: "dom", omitNestedClosingTags: true };
   const code =
     compiler === "babel"
       ? compileBabel(source, options, "omit-nested-closing-tags.jsx")

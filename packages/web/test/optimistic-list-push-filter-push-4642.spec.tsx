@@ -1,8 +1,8 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  */
-import { render } from "@novajs/web";
+import { render } from "@nova_js/web";
 import { action, createOptimisticStore, flush, For, Loading, refresh } from "nova-js";
 import { describe, expect, it } from "vitest";
 

@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  *
  * solidjs/solid#4023 — a live markup hole whose expression holds a
  * conditional on a property (`{m.usage && <b>done</b>}`) shipped its markers
@@ -15,7 +15,7 @@
  */
 import { describe, expect, test, vi } from "vitest";
 import { createMemo, For, OBSERVE } from "nova-js";
-import { Loading } from "@novajs/web";
+import { Loading } from "@nova_js/web";
 import { renderServerComponent } from "../../frames/src/frame-sink.js";
 import { content, values } from "./wire.js";
 

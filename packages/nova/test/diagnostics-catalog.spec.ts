@@ -1,6 +1,6 @@
 /**
  * The diagnostic catalog is kept by hand in three places — the
- * `DiagnosticCode` union (`@novajs/signals`), the RFC's quick-reference
+ * `DiagnosticCode` union (`@nova_js/signals`), the RFC's quick-reference
  * table, and the `reactivity-diagnostics` skill's per-code sections — and
  * `packages/nova/diagnostics.json` is generated from them
  * (`pnpm diagnostics:json`). These tests fail, naming the exact differences,

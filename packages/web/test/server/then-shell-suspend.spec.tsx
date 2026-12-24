@@ -1,13 +1,13 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  */
 // The awaited render (`renderToStream(...).then`) under a shell suspension —
 // a lazy memo throwing NotReadyError on a request-scoped promise, the
 // router's flash-decode shape — with a <Loading> below whose content settles
 // before the suspension does.
 import { describe, expect, test } from "vitest";
-import { renderToStream, Errored, Loading } from "@novajs/web";
-import type { JSX } from "@novajs/web";
+import { renderToStream, Errored, Loading } from "@nova_js/web";
+import type { JSX } from "@nova_js/web";
 import { createMemo, NotReadyError } from "nova-js";
 
 const delay = (ms: number) => new Promise<void>(r => setTimeout(r, ms));

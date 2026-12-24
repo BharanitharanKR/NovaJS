@@ -37,17 +37,17 @@ byte-identical to today under every bundler.
   pay it — abandoning the #2883 invariant the caps defend. So no runtime
   gates: `"_NOVA_OBSERVE_"` is a replaced literal like `"_NOVA_DEV_"`, and
   packages ship an observe flavor only for entries that contain wiring:
-  - `@novajs/signals`: `dist/observe/` (per-module tree like `prod/`,
+  - `@nova_js/signals`: `dist/observe/` (per-module tree like `prod/`,
     mangled).
   - `nova-js`: `dist/nova.observe.js` — the component root + label
     and the flow-control memo names (`<For>`, `<Repeat>`, `<Show>`'s
     "condition value"/"condition"/"value", `<Match>`'s, `children`); and
     `dist/server.observe.js`, which today differs from prod only in
     exporting a live `OBSERVE` — it exists so `import { OBSERVE } from
-"nova-js"` agrees with `@novajs/signals` when both resolve under
+"nova-js"` agrees with `@nova_js/signals` when both resolve under
     `observe` in one process. P1's server labels give it content.
-  - `@novajs/web`: `dist/web.observe.js` (3 `withInteraction` sites).
-  - `@novajs/universal`: `dist/universal.observe.js` (renderer-effect
+  - `@nova_js/web`: `dist/web.observe.js` (3 `withInteraction` sites).
+  - `@nova_js/universal`: `dist/universal.observe.js` (renderer-effect
     fallback names, "renderer render").
   - frames, server-functions, storage, serialization, h, html, element: no
     wiring → no flavor; under `observe` they fall through to prod (pinned by
@@ -63,7 +63,7 @@ capture, emit }, attribution: { install, installed, withInteraction },
 records: { subscribe, observed, emit } }` (the live node travels as a
   listener's second argument, not through a lookup); `DEV` = `{ hooks, getChildren, getSignals, getParent,
 getSources, getObservers, report, setConsoleFooter }`. _(As landed, then
-  pruned: `attribution.install` is internal to `@novajs/signals` — only
+  pruned: `attribution.install` is internal to `@nova_js/signals` — only
   `installed` is public, as an opaque presence check; `setConsoleFooter` is an
   `@internal` seam `nova-js` imports, not a `DEV` member; `OBSERVE` also
   carries `ownerPath(subject)`, and `DEV` carries `guideUrl(code)`.)_
@@ -73,7 +73,7 @@ getSources, getObservers, report, setConsoleFooter }`. _(As landed, then
   interaction frame (`withInteraction`, which the web runtime calls on every
   dispatch and which is `fn()` with no engine installed). The engine —
   `enable/disable/history(type)/why/costs/feedback/markFlight/
-formatRerun/formatOrigin` — is `@novajs/signals/attribution` (re-exported as
+formatRerun/formatOrigin` — is `@nova_js/signals/attribution` (re-exported as
   `nova-js/attribution`). Nothing reachable from the core index may import
   `core/attribution.ts`. Measured 2026-09-08: with the engine referenced
   statically from `OBSERVE.attribution` the observe CSR scenario was 23.79 KB
@@ -88,7 +88,7 @@ formatRerun/formatOrigin` — is `@novajs/signals/attribution` (re-exported as
 
 ## PR A (this plan) — flags, split, flavors, caps, engine entry
 
-### `@novajs/signals`
+### `@nova_js/signals`
 
 Build: `globals.d.ts` declares `__OBSERVE__`. Rollup adds `dist/observe/`
 (`__DEV__: "false", __OBSERVE__: "true"`, `preserveModules`, no prettier,
@@ -139,7 +139,7 @@ _OBSERVE : undefined` beside `DEV`. Server `IS_OBSERVE` exists but no
 - Rollup: `replaceDev(isDev, isObserve)`; add `dist/nova.observe.*`;
   `observe` condition nested under `browser` after `development`.
 
-### `@novajs/web`
+### `@nova_js/web`
 
 - `client.ts`: the three `withInteraction` wraps gate on `IS_OBSERVE`
   (`"_NOVA_OBSERVE_"`) and call `OBSERVE.attribution.withInteraction`.
@@ -147,8 +147,8 @@ _OBSERVE : undefined` beside `DEV`. Server `IS_OBSERVE` exists but no
 
 ### Consumers
 
-`@novajs/diagnostics` `capture.ts`/`browser.ts` → `OBSERVE` (they only
-touch `diagnostics` and `attribution`); `@novajs/universal` label site;
+`@nova_js/diagnostics` `capture.ts`/`browser.ts` → `OBSERVE` (they only
+touch `diagnostics` and `attribution`); `@nova_js/universal` label site;
 skills and README text `DEV.attribution` → `OBSERVE.attribution`;
 `nova/test/dev.spec.ts`, `universal/test/diagnostic-names.spec.js`.
 
@@ -214,7 +214,7 @@ _Status (2026-09-16)._ Landed, in three pieces:
   it); since superseded — the lookup is gone, and the node arrives beside the
   record as the listener's second argument (`OBSERVE.records.subscribe("rerun",
 (event, live) => …)`, `OBSERVE.diagnostics.subscribe((event, subject) =>
-…)`). `@novajs/diagnostics` stores re-runs verbatim (as `RerunEvent`
+…)`). `@nova_js/diagnostics` stores re-runs verbatim (as `RerunEvent`
   itself — the `RerunRecord` alias it carried for a while is gone).
 - **Clocks: no per-record `ts`.** Every `at` the engine and the runtimes emit
   is on the `performance.now()` clock, consistently; a second clock per
@@ -228,7 +228,7 @@ _Status (2026-09-16)._ Landed, in three pieces:
 **Engine diet — measured, then done (2026-09-16, second PR).** The fold
 surface is named exports: `costs()`, `feedback()`, `why()`,
 `subscriptions()`, `formatRerun()`, `formatOrigin()` from
-`@novajs/signals/attribution`; `attribution` keeps `enable`/`disable`/
+`@nova_js/signals/attribution`; `attribution` keeps `enable`/`disable`/
 `subscribe`/`markFlight` and the ring buffers. Each fold module registers its
 accumulators with an internal fold seam (`registerFold`: rerun, hold,
 navigation, flightStart, flightLanded, fallback, reset) when evaluated, so
@@ -247,7 +247,7 @@ min, a third), hold/interaction/navigation tracking, and the in-process query
 and fold surfaces (`costs`, `feedback`, `why`, `history`, ~3.5 KB min /
 ~1.5 KB gz) — the last being what a production adapter that consumes records
 never calls. Shedding those needs the object split into tree-shakable named
-exports (`import { feedback } from "@novajs/signals/attribution"`), an API
+exports (`import { feedback } from "@nova_js/signals/attribution"`), an API
 change worth ~2 KB gz (17%). Deferred to a decision: it is the same shape
 freeze the record types just got, and better taken once than in pieces.
 
@@ -273,8 +273,8 @@ cap so worker-thread contention does not fail it, a real regression does).
   builds. Two guards replaced them: the signals dist test `require()`s each
   tier in a child Node and checks it is the same instance `import` yields,
   and scans every shipped module for a top-level `await` (the one thing that
-  breaks `require(esm)`). Build-time tooling (`@novajs/babel-plugin`,
-  `@novajs/compiler`'s napi loader) is unchanged — those are loaded by Babel
+  breaks `require(esm)`). Build-time tooling (`@nova_js/babel-plugin`,
+  `@nova_js/compiler`'s napi loader) is unchanged — those are loaded by Babel
   and Node tooling, not by app code, and are outside the runtime tier story.
 
 ## Out of scope here

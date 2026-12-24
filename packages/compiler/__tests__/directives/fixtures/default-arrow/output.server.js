@@ -1,5 +1,5 @@
-import { createServerReference as createServerReference_1 } from "@novajs/web/server-functions";
-import { registerServerReference as registerServerReference_1 } from "@novajs/web/server-functions";
+import { createServerReference as createServerReference_1 } from "@nova_js/web/server-functions";
+import { registerServerReference as registerServerReference_1 } from "@nova_js/web/server-functions";
 const serverFunction_1 = registerServerReference_1("anonymous-be795aa1", async (data) => {
 	return data;
 });

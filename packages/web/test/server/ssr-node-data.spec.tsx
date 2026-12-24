@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  *
  * Finished markup is only what the runtime made. A plain object that happens
  * to have the template shape (`{ t }`, `{ t, h, p }`), such as one parsed from
@@ -7,7 +7,7 @@
  */
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { createMemo, Loading } from "nova-js";
-import { renderToStream, renderToString, ssrElement } from "@novajs/web";
+import { renderToStream, renderToString, ssrElement } from "@nova_js/web";
 
 const settled = () => JSON.parse('{"t":"<b>raw</b>"}');
 const pending = () => JSON.parse('{"t":["<b>","</b>"],"h":[],"p":[]}');

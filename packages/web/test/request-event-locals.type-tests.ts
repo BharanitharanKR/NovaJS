@@ -1,11 +1,11 @@
 // Acceptance test for the `RequestEventLocals` augmentation point: a
-// consumer augments `@novajs/web` — the blessed target — and the merge
+// consumer augments `@nova_js/web` — the blessed target — and the merge
 // must flow to `getRequestEvent()!.locals` everywhere the event surfaces
 // (main entry, `createRequestEvent`, the server-functions event, storage's
 // provider constraint). Compile-only — runs under `test-types`
 // (tsconfig.test.augment.json) against the BUILT package types via the
 // self-link (`pnpm types` first), which is the point: the interface is
-// declared in the copied server.d.ts and reaches "@novajs/web" through the
+// declared in the copied server.d.ts and reaches "@nova_js/web" through the
 // index → client → server re-export chain, and augmentation identity must
 // survive that chain exactly as published. Its own program, with the two
 // augmenting siblings: augmenting the published copy alone would make it
@@ -16,9 +16,9 @@ import {
   getRequestEvent,
   type RequestEvent,
   type RequestEventLocals
-} from "@novajs/web";
-import type { ServerFunctionEvent } from "@novajs/web/server-functions/server";
-import { provideRequestEvent } from "@novajs/web/storage";
+} from "@nova_js/web";
+import type { ServerFunctionEvent } from "@nova_js/web/server-functions/server";
+import { provideRequestEvent } from "@nova_js/web/storage";
 
 interface AugmentedUser {
   id: number;
@@ -32,7 +32,7 @@ interface AugmentedUser {
 // exactness assertions below distinguish a merged optional key
 // (`AugmentedUser | undefined`) from the index signature's `any` just as
 // well.
-declare module "@novajs/web" {
+declare module "@nova_js/web" {
   interface RequestEventLocals {
     user?: AugmentedUser;
   }

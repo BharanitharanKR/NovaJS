@@ -1,6 +1,6 @@
 /**
  * Runs one async-gen scenario through the real runtime (signals, nova's
- * Loading / Errored / Show, @novajs/web's insert / effect / render) and
+ * Loading / Errored / Show, @nova_js/web's insert / effect / render) and
  * checks the oracles that need no per-case ruling:
  *
  * - SAFETY (every step): nothing throws out of a step, no console.error (a

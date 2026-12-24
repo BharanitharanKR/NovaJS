@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  *
  * The adopted boundary's claim index (frames/src/client.ts `claimScope`):
@@ -28,7 +28,7 @@
  */
 import { afterEach, describe, expect, test, vi } from "vitest";
 import { createSignal, flush } from "nova-js";
-import { hydrate } from "@novajs/web";
+import { hydrate } from "@nova_js/web";
 import { sharedConfig } from "nova-js/internal";
 import {
   bootPage,

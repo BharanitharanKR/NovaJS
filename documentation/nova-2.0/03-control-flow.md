@@ -175,7 +175,7 @@ An effect's own error arm (`createEffect(compute, { effect, error })`) is the au
 Nova 2.0 reshapes `createDynamic` into a `lazy`-style factory named `dynamic`. Given a source that produces a component (or native tag name), `dynamic` returns a **stable `Component<P>`** whose identity is driven reactively. The returned value is usable anywhere a component is — children, refs, and reactive props flow through the normal JSX path.
 
 ```jsx
-import { dynamic } from "@novajs/web";
+import { dynamic } from "@nova_js/web";
 
 // Reactive swap between two components
 const Active = dynamic(() => (isEditing() ? Editor : Viewer));
@@ -230,14 +230,14 @@ const Article = dynamic(() => loadArticle(params.id), { deferStream: true });
 #### Notes
 
 - The source evaluation is shared across all mounted instances of the returned component, so using one `dynamic(...)` in many places doesn't duplicate work.
-- Because a source may answer with a tag name, one `dynamic` on a page retains the element runtime (`spread`, the attribute helpers, the namespace tables) for everyone; `dynamicComponent(source)` from `nova-js` is the same primitive for a source that only ever answers with a component — a server component mount ([RFC 11](11-server-components.md#using-one)) — and never does. `@novajs/web` re-exports it.
+- Because a source may answer with a tag name, one `dynamic` on a page retains the element runtime (`spread`, the attribute helpers, the namespace tables) for everyone; `dynamicComponent(source)` from `nova-js` is the same primitive for a source that only ever answers with a component — a server component mount ([RFC 11](11-server-components.md#using-one)) — and never does. `@nova_js/web` re-exports it.
 
 ### Client-only components: `clientOnly`
 
-`clientOnly` (from `@novajs/web`, hoisted from SolidStart) wraps a dynamically imported component so it renders only in the browser — the same factory shape as `lazy`/`dynamic`, with an SSR contract: the server renders `props.fallback` (and nothing else) and never starts the import.
+`clientOnly` (from `@nova_js/web`, hoisted from SolidStart) wraps a dynamically imported component so it renders only in the browser — the same factory shape as `lazy`/`dynamic`, with an SSR contract: the server renders `props.fallback` (and nothing else) and never starts the import.
 
 ```jsx
-import { clientOnly } from "@novajs/web";
+import { clientOnly } from "@nova_js/web";
 
 const Chart = clientOnly(() => import("./Chart.jsx"));
 
@@ -250,7 +250,7 @@ Hydration is mismatch-free by construction: during hydration the client renders 
 
 By default the import starts as soon as `clientOnly(...)` is called (module load); pass `{ lazy: true }` to defer it to the component's first render. Either way the importer is invoked at most once, no matter how many instances render — all instances share the loaded module.
 
-Bundler integrations sharpen the load path further: the compiler's module-URL pass (the same one that annotates `lazy()` calls, shipped through @novajs/vite-plugin) recognizes `clientOnly(() => import("..."))` and injects the wrapped module's resolved URL into the call, which the server half uses to emit an early `modulepreload` hint — the browser starts fetching the component's chunk with the page instead of discovering it when the import first runs after hydration.
+Bundler integrations sharpen the load path further: the compiler's module-URL pass (the same one that annotates `lazy()` calls, shipped through @nova_js/vite-plugin) recognizes `clientOnly(() => import("..."))` and injects the wrapped module's resolved URL into the call, which the server half uses to emit an early `modulepreload` hint — the browser starts fetching the component's chunk with the page instead of discovering it when the import first runs after hydration.
 
 ### Reveal timing: `Reveal`
 
@@ -418,7 +418,7 @@ import { createDynamic } from "nova-js/web";
 createDynamic(() => current(), { value: value() });
 
 // 2.0 — factory form
-import { dynamic } from "@novajs/web";
+import { dynamic } from "@nova_js/web";
 const Active = dynamic(() => current());
 return <Active value={value()} />;
 

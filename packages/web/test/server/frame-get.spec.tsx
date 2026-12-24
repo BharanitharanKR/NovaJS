@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  *
  * Stage 8 B6 — `GET` server components end to end, the server half. A
  * server component declared with `GET(fn)` answers a GET at its data

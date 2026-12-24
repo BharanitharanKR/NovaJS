@@ -20,7 +20,7 @@ import {
 } from "../../frames/src/frame-container-plugin.js";
 
 // The DECODE half of the serialization surface (published as
-// `@novajs/web/serialization/decode`): what reading a serialized payload
+// `@nova_js/web/serialization/decode`): what reading a serialized payload
 // needs — `fromCrossJSON`-backed deserializers and the shared plugin set —
 // with none of the encode machinery. Lazy client consumers (the frames
 // data tables, `deserializeStream`) load this module so the encode half
@@ -233,7 +233,7 @@ setContainerTraceStreamMint(iterable => {
 // happen at the MODULE level: a dynamic import loads its module whole, and
 // one entry carrying both halves costs every decoder the encoder too
 // (~13 kB gz instead of ~6.5). serializer.js re-exports everything here, so
-// the full `@novajs/web/serialization` entry is unchanged for authoring
+// the full `@nova_js/web/serialization` entry is unchanged for authoring
 // and integrations.
 
 /**

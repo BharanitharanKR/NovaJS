@@ -1,13 +1,13 @@
 ---
 name: reactivity-diagnostics
-description: Map a Nova 2.0 dev diagnostic code (STRICT_READ_UNTRACKED, REACTIVE_WRITE_IN_OWNED_SCOPE, LOADING_ON_OUTSIDE_HOLD, HOT_SCOPE_*, ...) to its repair. Use when a Nova console warning, test failure or @novajs/diagnostics artifact reports a [CODE].
+description: Map a Nova 2.0 dev diagnostic code (STRICT_READ_UNTRACKED, REACTIVE_WRITE_IN_OWNED_SCOPE, LOADING_ON_OUTSIDE_HOLD, HOT_SCOPE_*, ...) to its repair. Use when a Nova console warning, test failure or @nova_js/diagnostics artifact reports a [CODE].
 ---
 
 # Repairing Nova reactivity from diagnostic codes
 
 Nova's dev builds emit structured diagnostics with stable codes. When you see
 a code — in the console, in a test failure, or in a captured artifact from
-`@novajs/diagnostics` — this guide maps it to the repair. Each entry says
+`@nova_js/diagnostics` — this guide maps it to the repair. Each entry says
 what the runtime observed and what to change. Do not suppress a diagnostic
 you do not understand; every one of these is a real defect or a real cost.
 
@@ -994,7 +994,7 @@ which road:
 
 To _report_ these failures from a production build (no `OBSERVE`), register
 the server error hook — `configureServerErrors({ onError })` from
-`@novajs/web` — which hears every handled failure once, and may return the
+`@nova_js/web` — which hears every handled failure once, and may return the
 value the client should see instead.
 
 ### FRAME_MARKER_CORRUPTED
@@ -1177,9 +1177,9 @@ a `<form>` is dropped by the parser instead; the hydration key miss names it.
 
 ## Verifying a fix
 
-If you are working with `@novajs/diagnostics`, re-run the capture after the
+If you are working with `@nova_js/diagnostics`, re-run the capture after the
 repair: the code should disappear from `artifact.diagnostics`; for the
 performance codes, `expectRerunBudget`/`expectNoWaste` should now pass; for
 `SILENT_HOLD`, `expectNoSilentHolds` (budget `maxSilentHoldMs: 0`) should —
 and it checks every hold, not only the ones long enough to have warned. See
-the `agent-loops` skill in `@novajs/diagnostics` for the full loop.
+the `agent-loops` skill in `@nova_js/diagnostics` for the full loop.

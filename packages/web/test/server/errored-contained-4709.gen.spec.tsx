@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  *
  * Server half of test/hydration/errored-contained-hydration-4709.spec.tsx:
  * renders the fixture with an error the default serializer cannot encode,
@@ -8,7 +8,7 @@
  * fallback either way.
  */
 import { expect, test } from "vitest";
-import type { ServerErrorContext } from "@novajs/web";
+import type { ServerErrorContext } from "@nova_js/web";
 import { App, env } from "../harness/errored-contained-4709.jsx";
 import { recordStream, writeArtifact } from "./artifact-recorder.js";
 

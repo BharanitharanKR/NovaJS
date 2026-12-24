@@ -19,15 +19,15 @@ import {
   registerServerFunction,
   registerServerReference,
   createServerReference as createServerSideReference
-} from "@novajs/web/server-functions/server";
+} from "@nova_js/web/server-functions/server";
 import {
   GET,
   SERVER_FUNCTION_INVOKE,
   createServerReference,
   invoke,
   live
-} from "@novajs/web/server-functions/client";
-import type { InvokeOptions } from "@novajs/web/server-functions/client";
+} from "@nova_js/web/server-functions/client";
+import type { InvokeOptions } from "@nova_js/web/server-functions/client";
 
 const RequestContext = Symbol.for("nova.RequestContext");
 

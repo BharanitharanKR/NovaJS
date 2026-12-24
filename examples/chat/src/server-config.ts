@@ -8,8 +8,8 @@
 // CHAOS_EVERY=<ms> is a dev knob: the server ends every live response after
 // that long, as a dying connection would, so the reconnect path runs without
 // a network to break. It does nothing outside the dev build.
-import { configureServerFunctionsServer } from "@novajs/web/server-functions/server";
-import { createFlightDataCollector } from "@novajs/router/server";
+import { configureServerFunctionsServer } from "@nova_js/web/server-functions/server";
+import { createFlightDataCollector } from "@nova_js/router/server";
 import { Router } from "./router";
 
 configureServerFunctionsServer({

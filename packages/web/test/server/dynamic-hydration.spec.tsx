@@ -1,8 +1,8 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  */
 import { describe, expect, test } from "vitest";
-import { dynamic, Dynamic } from "@novajs/web";
+import { dynamic, Dynamic } from "@nova_js/web";
 import { createRoot, getOwner, Show } from "nova-js";
 
 describe("Dynamic hydration key alignment", () => {

@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  *
  * Fixture for solidjs/solid#3950: a streamed `<Loading>` whose content
  * renders a store array through `<For>` and, from `onSettled`, removes the

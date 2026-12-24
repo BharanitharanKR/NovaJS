@@ -18,14 +18,14 @@ import {
   handleServerFunctionRequest,
   registerFlightDataSource,
   registerServerFunction
-} from "@novajs/web/server-functions/server";
-import { ChunkReader, createChunk, deserializeStream } from "@novajs/web/server-functions/client";
+} from "@nova_js/web/server-functions/server";
+import { ChunkReader, createChunk, deserializeStream } from "@nova_js/web/server-functions/client";
 import {
   ServerComponentPlugin,
   frameTransformDirectResult,
   frameTransformFlightResult,
   frameTransformResult
-} from "@novajs/web/frames/server";
+} from "@nova_js/web/frames/server";
 import { has, record, writes } from "./wire.js";
 
 const RequestContext = Symbol.for("nova.RequestContext");

@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  *
  * #1742: an event handler is bound once, where its element is created, so a
@@ -10,7 +10,7 @@
  * as production does. Production output is unchanged (0 B).
  */
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
-import { render } from "@novajs/web";
+import { render } from "@nova_js/web";
 import { createMemo, createSignal, createStore, Errored, flush, Loading, Show } from "nova-js";
 
 let warn: ReturnType<typeof vi.spyOn>;

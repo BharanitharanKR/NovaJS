@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  *
  * solidjs/solid#4056 — a `<For>` inside a markup hole that re-emits ran
  * `mapFn` for every row on every sweep, so a list's render cost was paid per
@@ -10,7 +10,7 @@
  */
 import { expect, test } from "vitest";
 import { createMemo, createStore, For } from "nova-js";
-import { Loading } from "@novajs/web";
+import { Loading } from "@nova_js/web";
 import { content, values } from "./wire.js";
 import { renderServerComponent } from "../../frames/src/frame-sink.js";
 

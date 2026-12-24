@@ -1,5 +1,5 @@
-declare module "virtual:nova-manifest" {
-  import type { DevAssetResolver, ViteManifest } from "@novajs/vite-plugin";
+declare module 'virtual:nova-manifest' {
+  import type { DevAssetResolver, ViteManifest } from '@nova_js/vite-plugin';
   /**
    * In an SSR build, the parsed client manifest. In dev (and in an SSR build
    * that runs before any client manifest exists), the live asset resolver.
@@ -12,14 +12,14 @@ declare module "virtual:nova-manifest" {
 
 // Side-effect module: importing it loads every module containing server
 // functions so their registrations exist before requests are dispatched.
-declare module "virtual:nova-server-function-manifest" {}
+declare module 'virtual:nova-server-function-manifest' {}
 
 // Server-only handler (SSR builds). Importing it registers every
 // server function (via the manifest above), scopes each request with
 // provideRequestEvent, and configures the endpoint; mount
 // `handleServerFunctionRequest` on the endpoint in your server.
-declare module "virtual:nova-server-function-handler" {
-  import type { HandleServerFunctionOptions } from "@novajs/web/server-functions/server";
+declare module 'virtual:nova-server-function-handler' {
+  import type { HandleServerFunctionOptions } from '@nova_js/web/server-functions/server';
 
   /** The resolved endpoint path (plugin `endpoint` option joined with Vite `base`). */
   export const endpoint: string;
@@ -53,9 +53,9 @@ declare module "virtual:nova-server-function-handler" {
 // provideRequestEvent, resolves hashed client assets through the build
 // manifest, and — when `serverFunctions` is enabled — serves the
 // server-function endpoint ahead of SSR.
-declare module "virtual:nova-ssr-handler" {
-  import type { CSPNonce } from "@novajs/web";
-  import type { ServerFunctionRequestOptions } from "virtual:nova-server-function-handler";
+declare module 'virtual:nova-ssr-handler' {
+  import type { CSPNonce } from '@nova_js/web';
+  import type { ServerFunctionRequestOptions } from 'virtual:nova-server-function-handler';
 
   export function handleRequest(
     request: Request,
@@ -67,7 +67,7 @@ declare module "virtual:nova-ssr-handler" {
       /** Status/headers for the HTML response. */
       responseInit?: ResponseInit;
       /**
-       * Per-call CSP nonce, in `@novajs/web`'s `CSPNonce` shape. Seeded onto
+       * Per-call CSP nonce, in `@nova_js/web`'s `CSPNonce` shape. Seeded onto
        * the request event as `event.nonce` before the middleware chain runs
        * (so middleware can read it) and reasserted at the page render, so it
        * wins over a middleware write. It reaches every tag the render emits

@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  *
  * The chat demo's full shape as a probe: multiple paragraph parts each with
  * its own <Loading> and an async-iterable-fed memo rendering into an
@@ -11,7 +11,7 @@
  */
 import { describe, expect, it } from "vitest";
 import { createMemo } from "nova-js";
-import { Loading } from "@novajs/web";
+import { Loading } from "@nova_js/web";
 import { asyncArg } from "../../frames/src/server.js";
 import { renderServerComponent } from "../../frames/src/frame-sink.js";
 import { content, has, records } from "./wire.js";

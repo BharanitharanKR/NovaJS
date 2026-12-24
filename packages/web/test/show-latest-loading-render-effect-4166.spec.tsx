@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  *
  * #4166: a `<Loading>` that `<Show when={latest(n) > 0}>` mounts during a

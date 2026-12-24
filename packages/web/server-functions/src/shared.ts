@@ -27,7 +27,7 @@
 // chunk down to the codec halves actually reached, instead of retaining
 // the whole serializer surface behind an opaque namespace). Bundlers split
 // the import into its own chunk; nova-web's packaging resolves it to the
-// public `@novajs/web/serialization` entry, the same instance custom
+// public `@nova_js/web/serialization` entry, the same instance custom
 // codec plugins are authored against.
 
 // The codec-free universal pieces moved out to their own layers so a

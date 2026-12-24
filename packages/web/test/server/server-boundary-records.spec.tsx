@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  */
 // The `"boundary"` record on `OBSERVE.records` (sentry-integration-plan
 // C3): one record per `<Loading>` boundary that WAITED during a server
@@ -41,9 +41,9 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
-import { Loading, Reveal, renderToStream, renderToString } from "@novajs/web";
+import { Loading, Reveal, renderToStream, renderToString } from "@nova_js/web";
 import { OBSERVE, createMemo, type BoundaryEvent, type BoundaryLive } from "nova-js";
-import type { JSX } from "@novajs/web";
+import type { JSX } from "@nova_js/web";
 
 const delay = (ms: number) => new Promise(r => setTimeout(r, ms));
 

@@ -28,7 +28,7 @@ import {
   configureServerFunctionsServer,
   decodeFlashCookie,
   encodeFlashCookie
-} from "@novajs/web/server-functions/server";
+} from "@nova_js/web/server-functions/server";
 
 function pairOf(setCookie: string | null) {
   expect(setCookie).not.toBeNull();

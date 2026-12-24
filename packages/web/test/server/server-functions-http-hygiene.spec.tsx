@@ -22,14 +22,14 @@
  * Runs against the built bundles like the other server-function specs.
  */
 import { describe, expect, it, vi } from "vitest";
-import { respond } from "@novajs/web";
+import { respond } from "@nova_js/web";
 import {
   GET as serverGET,
   createServerReference,
   handleServerFunctionRequest,
   registerServerFunction,
   registerServerReference
-} from "@novajs/web/server-functions/server";
+} from "@nova_js/web/server-functions/server";
 
 const provideEvent = <T,>(_event: unknown, run: () => T): T => run();
 

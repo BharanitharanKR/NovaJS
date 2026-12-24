@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  */
 
@@ -24,7 +24,7 @@ import {
   Switch,
   type Accessor
 } from "nova-js";
-import { render } from "@novajs/web";
+import { render } from "@nova_js/web";
 
 const wait = (ms: number) => new Promise(r => setTimeout(r, ms));
 

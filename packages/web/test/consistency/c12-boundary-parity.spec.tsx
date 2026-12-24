@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  *
  * C12 — boundary parity at claim.
@@ -24,7 +24,7 @@
  * placeholder/fallback/`_fr` triple and the ledger are the whole mechanism.
  */
 import { afterEach, describe, expect, test, vi } from "vitest";
-import { hydrate } from "@novajs/web";
+import { hydrate } from "@nova_js/web";
 import {
   bootPage,
   fillHtml,

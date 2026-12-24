@@ -3,7 +3,7 @@
 Each fixture directory contains:
 
 - `code.{js,jsx,tsx}` — the input module.
-- `options.json` — optional overrides merged over the @novajs/vite-plugin
+- `options.json` — optional overrides merged over the @nova_js/vite-plugin
   defaults (`{ bundler: "vite", fixRender: true, jsx: false }`). This is the
   option surface the Babel plugin exposes (`bundler`, `granular`,
   `fixRender`); `importSource` is native-only and tested separately in
@@ -96,7 +96,7 @@ pass's intended output, not the plugin's):
   plugin's `jsx: true` extraction (`extractJSXExpressionFromRef`
   safe-wraps identifier refs but lets member expressions fall into a
   props getter that the runtime's non-function ref fallback then
-  assigns to). Under `jsx: false` — the only mode @novajs/vite-plugin uses
+  assigns to). Under `jsx: false` — the only mode @nova_js/vite-plugin uses
   and the only mode the native pass accepts — JSX is never rewritten, so
   `ref={props.setRef}` passes through verbatim and the code path is
   unreachable. The fixture locks the pass-through in.

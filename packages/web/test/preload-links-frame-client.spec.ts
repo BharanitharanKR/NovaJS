@@ -9,7 +9,7 @@ import {
 import { encodeFrameChunk } from "./wire-fixture.js";
 
 beforeAll(async () => {
-  // Preloads apply through the ASSETS TIER (`@novajs/web/frames/assets`,
+  // Preloads apply through the ASSETS TIER (`@nova_js/web/frames/assets`,
   // frames savings pass §3 row C5); the client entry wires its loader in
   // production — wire and warm it here, so these pins read a resident tier
   // (the buffer-until-install arm is consistency/tier-assets-ready.spec).

@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  *
  * Server half of test/hydration/nav-before-resume.spec.tsx:
  * renders the router-shaped page and writes its shell plus each later chunk.

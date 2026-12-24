@@ -11,7 +11,7 @@
 // counter behaves exactly like `transparent` — straight to the core
 // primitive, no registry lookup, no id consumed.
 import { afterEach, describe, expect, test, vi } from "vitest";
-import { flush, runWithOwner, createRoot as coreRoot } from "@novajs/signals";
+import { flush, runWithOwner, createRoot as coreRoot } from "@nova_js/signals";
 import {
   enableHydration,
   sharedConfig,

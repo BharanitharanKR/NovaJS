@@ -5,7 +5,7 @@
  * fragment id a re-created boundary now owns.
  */
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
-import { renderToStream } from "@novajs/web";
+import { renderToStream } from "@nova_js/web";
 import { createComponent as h, createContext, createMemo, Errored, Loading, Show } from "nova-js";
 
 const delay = <T,>(ms: number, v?: T) => new Promise<T>(r => setTimeout(() => r(v as T), ms));

@@ -13,12 +13,12 @@
  */
 import { AsyncLocalStorage } from "node:async_hooks";
 import { afterAll, afterEach, beforeAll, describe, expect, it } from "vitest";
-import { ResponseEnvelope, createRequestEvent, isResponseEnvelope, respond } from "@novajs/web";
+import { ResponseEnvelope, createRequestEvent, isResponseEnvelope, respond } from "@nova_js/web";
 import {
   configureServerFunctionsServer,
   createServerReference
-} from "@novajs/web/server-functions/server";
-import { frameTransformDirectResult } from "@novajs/web/frames/server";
+} from "@nova_js/web/server-functions/server";
+import { frameTransformDirectResult } from "@nova_js/web/frames/server";
 
 const RequestContext = Symbol.for("nova.RequestContext");
 const SERVER_COMPONENT = Symbol.for("nova.server-component");

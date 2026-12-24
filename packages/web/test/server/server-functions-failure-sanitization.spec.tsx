@@ -20,13 +20,13 @@
  */
 import { AsyncLocalStorage } from "node:async_hooks";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { markSafeError } from "@novajs/web";
+import { markSafeError } from "@nova_js/web";
 import {
   handleServerFunctionRequest,
   registerServerFunction
-} from "@novajs/web/server-functions/server";
-import { createServerReference } from "@novajs/web/server-functions/client";
-import { frameTransformFlightResult } from "@novajs/web/frames/server";
+} from "@nova_js/web/server-functions/server";
+import { createServerReference } from "@nova_js/web/server-functions/client";
+import { frameTransformFlightResult } from "@nova_js/web/frames/server";
 
 const RequestContext = Symbol.for("nova.RequestContext");
 

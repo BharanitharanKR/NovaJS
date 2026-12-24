@@ -83,7 +83,7 @@ flowchart TD
 
 ### Tier 1 today
 
-Reactivity lane — `pnpm --filter @novajs/signals bench`:
+Reactivity lane — `pnpm --filter @nova_js/signals bench`:
 
 - `packages/signals/tests/core/reactivity.bench.ts` — graph
   creation/update microbenches.
@@ -107,7 +107,7 @@ Reactivity lane — `pnpm --filter @novajs/signals bench`:
   `reconcile()`: each frame hands the framework a fresh _immutable_
   state tree that Nova reconciles into a `createStore`, so UIBench's
   hot path for Nova is `store/reconcile.ts` (keyed map/LIS reorder,
-  node reuse, `applyState` walk) — **not** `mapArray`/`@novajs/web`
+  node reuse, `applyState` walk) — **not** `mapArray`/`@nova_js/web`
   (that is the JFB/DOM lane; see `reconcile-permute.bench.tsx`). This
   bench mirrors UIBench's `tree` scenario: a nested tree of keyed
   `{ id, children }` nodes (root + 10 + 100 + 1000 = 1111) reconciled
@@ -124,7 +124,7 @@ Used during the 2026-04 → 2026-05 session for the missing-key store
 fast path, scheduler micro paths, and listened-paths regression gating.
 Working as intended for the signals lane.
 
-DOM lane — `pnpm --filter @novajs/web bench`:
+DOM lane — `pnpm --filter @nova_js/web bench`:
 
 - `packages/web/test/mount-clear-cycle.bench.tsx` — 1k-row `<For>`
   mounted then cleared every iteration. Vitest's reported mean is the
@@ -174,7 +174,7 @@ already enough to detect the deltas this session's optimizations
 moved on Tier 2 (`02_replace1k` ±0.5ms, `03_update10th1k_x16`
 ±0.3ms — both inside our σ band).
 
-SSR lane — `pnpm --filter @novajs/web bench:server`:
+SSR lane — `pnpm --filter @nova_js/web bench:server`:
 
 - `packages/web/test/server/color-picker.bench.tsx` —
   structurally mirrors Tier-2 `isomorphic-ui-benchmarks/color-picker`
@@ -251,7 +251,7 @@ not commitments — promote them only if the Tier-2 work demands it.
    and identify the hot operations. Note UIBench drives Nova through
    `store` + `reconcile()` (fresh immutable tree reconciled per frame),
    so its hot path is `store/reconcile.ts`, not `mapArray`/
-   `@novajs/web`. _Tier-1 covered:_
+   `@nova_js/web`. _Tier-1 covered:_
    `store/reconcile-tree.bench.ts` (store lane) is the UIBench analog —
    a keyed nested `{ id, children }` tree reconciled per frame with
    `reverse`/`shuffle` permutations, exercising `store/reconcile.ts`'s
@@ -273,7 +273,7 @@ not commitments — promote them only if the Tier-2 work demands it.
    100-cycle warmup and `--expose-gc`. The repo runs Solid 1.x and
    `nova-next` (2.0) side-by-side via parallel `nova/` and
    `nova-next/` entries with `file:` workspace dependencies for
-   `@novajs/web` / `@novajs/babel-plugin`, so every SSR run gives us
+   `@nova_js/web` / `@nova_js/babel-plugin`, so every SSR run gives us
    the 1.x→2.0 delta on `renderToString` plus React/Inferno
    competitors.
 
@@ -281,7 +281,7 @@ not commitments — promote them only if the Tier-2 work demands it.
    covers both shapes (`color-picker.bench.tsx`,
    `search-results.bench.tsx`) under node + SSR-mode JSX compile
    via `vite.config.server-bench.mjs`. Run with
-   `pnpm --filter @novajs/web bench:server`. Promoted in the
+   `pnpm --filter @nova_js/web bench:server`. Promoted in the
    2026-05-08 session because the Tier-2 iteration loop on
    `search-results` (rebuild bundle → run benchmark.js → wait for
    warmup + 100 cycles ≈ 25–30s per probe) was too slow for the
@@ -416,18 +416,18 @@ the pre-September experiment scaffolding and the older results directories.
 test (`~/Development/nova-next-bench`; `git worktree add -b
 bench/next-<date> ~/Development/nova-next-bench <sha>` — a worktree cannot
 check out `next` itself while the main checkout is on it, hence the branch),
-`pnpm install --frozen-lockfile`, `pnpm --filter @novajs/compiler build`
+`pnpm install --frozen-lockfile`, `pnpm --filter @nova_js/compiler build`
 (native binary, needs cargo, ~30 s), then
-`pnpm turbo run build --filter=@novajs/signals --filter=nova-js
---filter=@novajs/web --filter=@novajs/babel-plugin` (~25 s).
+`pnpm turbo run build --filter=@nova_js/signals --filter=nova-js
+--filter=@nova_js/web --filter=@nova_js/babel-plugin` (~25 s).
 In the fork's `pnpm-workspace.yaml` `overrides:` block, point `nova-js`,
-`@novajs/web`, `@novajs/signals`, `@novajs/compiler` and
-`@novajs/babel-plugin` at `link:../nova-next-bench/packages/<name>`,
+`@nova_js/web`, `@nova_js/signals`, `@nova_js/compiler` and
+`@nova_js/babel-plugin` at `link:../nova-next-bench/packages/<name>`,
 then `pnpm install --no-frozen-lockfile` (the fork is on pnpm 12; ~40 s
-with a warm store). `@novajs/vite-plugin` stays npm (3.0.0-next.49 drives
+with a warm store). `@nova_js/vite-plugin` stays npm (3.0.0-next.49 drives
 the compiler built from `next` at rc.15 without complaint) and picks the
 linked compiler up through the override — verify with
-`readlink -f node_modules/.pnpm/@novajs+vite-plugin*/node_modules/@novajs/compiler`.
+`readlink -f node_modules/.pnpm/@nova_js+vite-plugin*/node_modules/@nova_js/compiler`.
 **Keep the override and the lockfile it produces uncommitted**; the
 fixture branch must install from the published rc for anyone else.
 The 2026-10-15 session found the worktree deleted and the overrides

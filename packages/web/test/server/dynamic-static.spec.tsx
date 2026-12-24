@@ -1,9 +1,9 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  */
 import { describe, expect, test } from "vitest";
 import { createSignal, isStatic, omit } from "nova-js";
-import { renderToString, dynamic, type JSX } from "@novajs/web";
+import { renderToString, dynamic, type JSX } from "@nova_js/web";
 
 const SVG = "http://www.w3.org/2000/svg";
 const noKeys = (html: string) => html.replace(/ _hk=[\w-]+/g, "");

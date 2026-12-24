@@ -23,7 +23,7 @@ import {
   hasAsyncSlot,
   type FragmentContainer
 } from "./signals.js";
-import { OBSERVE } from "@novajs/signals";
+import { OBSERVE } from "@nova_js/signals";
 import { sharedConfig, NoHydrateContext, callerRenderContext } from "./shared.js";
 import {
   IS_DEV,

@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  *
  * Response control-flow invariants, pinned ahead of the 2.0 freeze: a
  * thrown `Response` is intentional control flow (a redirect, a notFound),
@@ -15,12 +15,12 @@
  */
 import { AsyncLocalStorage } from "node:async_hooks";
 import { afterAll, beforeAll, describe, expect, test } from "vitest";
-import { Errored, renderToString } from "@novajs/web";
+import { Errored, renderToString } from "@nova_js/web";
 import {
   handleServerFunctionRequest,
   registerServerFunction,
   sanitizeServerError
-} from "@novajs/web/server-functions/server";
+} from "@nova_js/web/server-functions/server";
 
 const RequestContext = Symbol.for("nova.RequestContext");
 

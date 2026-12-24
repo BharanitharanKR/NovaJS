@@ -1,17 +1,9 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  */
 import { test, expect } from "vitest";
-import {
-  Loading,
-  For,
-  action,
-  createSignal,
-  createOptimisticStore,
-  refresh,
-  flush
-} from "nova-js";
+import { Loading, For, action, createSignal, createOptimisticStore, refresh, flush } from "nova-js";
 import { render } from "../src/index.js";
 const tick = async () => {
   for (let i = 0; i < 4; i++) {

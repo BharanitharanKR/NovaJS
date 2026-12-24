@@ -1,6 +1,6 @@
-/** @jsxImportSource @novajs/web */
+/** @jsxImportSource @nova_js/web */
 import { Loading, Show, createMemo, createSignal, latest, onSettled } from "nova-js";
-import { isServer } from "@novajs/web";
+import { isServer } from "@nova_js/web";
 
 function live<T>(value: T, ready?: Promise<void>) {
   async function* values() {

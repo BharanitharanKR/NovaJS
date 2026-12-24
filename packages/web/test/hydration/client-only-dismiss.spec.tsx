@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  *
  * Removing the last pending streamed boundary before its fragment arrives
@@ -14,7 +14,7 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { flush, onHydrationEnd } from "nova-js";
 import { sharedConfig } from "nova-js/internal";
-import { hydrate } from "@novajs/web";
+import { hydrate } from "@nova_js/web";
 import { createDismissApp } from "../harness/client-only-dismiss.jsx";
 
 const artifact = JSON.parse(

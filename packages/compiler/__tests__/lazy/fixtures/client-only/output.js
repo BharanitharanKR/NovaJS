@@ -1,4 +1,4 @@
-import { clientOnly } from "@novajs/web";
+import { clientOnly } from "@nova_js/web";
 // Bare form: the options slot is padded with `void 0` so the placeholder
 // always lands in the third argument.
 const Chart = clientOnly(() => import("./Chart"), void 0, "__NOVA_LAZY_MODULE__:./Chart");

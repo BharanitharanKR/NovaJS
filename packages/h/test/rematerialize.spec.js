@@ -8,7 +8,7 @@
  */
 
 import { createMemo, createSignal, flush, Loading, Show } from "nova-js";
-import { render } from "@novajs/web";
+import { render } from "@nova_js/web";
 import h from "../src/hyperscript.js";
 
 const settle = async () => {

@@ -13,13 +13,13 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@novajs/router": "workspace:^",
-    "@novajs/web": "workspace:*",
+    "@nova_js/router": "workspace:^",
+    "@nova_js/web": "workspace:*",
     "nova-js": "workspace:*",
     "unstorage": "^1.17.5"
   },
   "devDependencies": {
-    "@novajs/vite-plugin": "workspace:*",
+    "@nova_js/vite-plugin": "workspace:*",
     "vite": "^8.0.0"
   },
   "contributors": [

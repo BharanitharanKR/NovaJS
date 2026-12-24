@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  *
  * The client error hook through the web runtime (the Sentry plan's client
@@ -9,7 +9,7 @@
  * root that passes no hook reports to the ambient one.
  */
 import { afterEach, describe, expect, test, vi } from "vitest";
-import { render, Errored } from "@novajs/web";
+import { render, Errored } from "@nova_js/web";
 import {
   configureClientErrors,
   createMemo,

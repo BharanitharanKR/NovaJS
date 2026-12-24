@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  *
  * C1 — claim once, or replace, never both, never twice.
@@ -20,7 +20,7 @@
  * `documentBoundary` (a second mount of a claimed id goes fresh).
  */
 import { afterEach, describe, expect, test } from "vitest";
-import { hydrate, render } from "@novajs/web";
+import { hydrate, render } from "@nova_js/web";
 import {
   bootPage,
   count,

@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  */
 // The hold optimism over server components depends on (principles §9.2.2):
@@ -164,7 +164,7 @@ function expectHeld(trace: string[]) {
 
 // The nested-region cells below (`{$frame}` args in hand-framed responses
 // that announce no tier) run with the frames client's REGIONS TIER
-// (`@novajs/web/frames/regions`, loaded through `prepareTier("regions")` at
+// (`@nova_js/web/frames/regions`, loaded through `prepareTier("regions")` at
 // the first record naming one) RESIDENT — what this file pins is the hold
 // of optimism over a region's fill, not the tier's load (that is
 // `test/consistency/tier-regions-hold.spec.tsx`).

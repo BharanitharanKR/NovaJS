@@ -1,6 +1,6 @@
 import { fileURLToPath } from "node:url";
 import { defineConfig } from "vite";
-import nova from "@novajs/vite-plugin";
+import nova from "@nova_js/vite-plugin";
 
 // Identical to ../hackernews-spa/vite.config.ts except for one flag:
 // `serverFunctions.components`. That flag is the entire wiring difference

@@ -1,6 +1,6 @@
 // The SSR wire-policy scenarios (#3468), run by ssr-error-sanitization.spec.tsx
 // in a child Node against the BUILT artifacts — the workspace `nova-js` and
-// the self-linked `@novajs/web` — under whatever `--conditions` the spec
+// the self-linked `@nova_js/web` — under whatever `--conditions` the spec
 // passes, so the tier under test is the one Node's resolver picks: default
 // (production), `observe`, `development`. No JSX: the compiled shapes are
 // written out (`createComponent`, `ssr`, `escape`). Prints one JSON result.
@@ -15,15 +15,15 @@ import {
   renderToStream,
   renderToString,
   ssr
-} from "@novajs/web";
-import { frameTransformResult } from "@novajs/web/frames/server";
+} from "@nova_js/web";
+import { frameTransformResult } from "@nova_js/web/frames/server";
 import {
   configureServerFunctionsServer,
   createServerReference,
   handleServerFunctionRequest,
   registerServerReference
-} from "@novajs/web/server-functions/server";
-import { provideRequestEvent } from "@novajs/web/storage";
+} from "@nova_js/web/server-functions/server";
+import { provideRequestEvent } from "@nova_js/web/storage";
 import { OBSERVE, createMemo } from "nova-js";
 
 const delay = ms => new Promise(r => setTimeout(r, ms));

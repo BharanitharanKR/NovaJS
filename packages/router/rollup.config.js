@@ -15,7 +15,7 @@ export default {
       inlineDynamicImports: true
     }
   ],
-  external: id => id === "nova-js" || id === "@novajs/web" || id.startsWith("@novajs/web/"),
+  external: id => id === "nova-js" || id === "@nova_js/web" || id.startsWith("@nova_js/web/"),
   plugins: [
     nodeResolve({
       extensions: [".js", ".ts", ".tsx"]
@@ -24,7 +24,7 @@ export default {
       extensions: [".js", ".ts", ".tsx"],
       babelHelpers: "bundled",
       presets: ["@babel/preset-typescript"],
-      plugins: ["@novajs/babel-plugin"],
+      plugins: ["@nova_js/babel-plugin"],
       exclude: ["node_modules/**", "**/*.spec.ts"]
     })
   ]

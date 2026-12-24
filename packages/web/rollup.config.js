@@ -8,7 +8,7 @@ import replace from "@rollup/plugin-replace";
 // fires on the first Serialized body, never at module scope — JSON-fast-path
 // responses skip the codec entirely). These single-file outputs can't
 // code-split, so the dynamic import resolves to the public
-// `@novajs/web/serialization` entry instead: the app's bundler splits the
+// `@nova_js/web/serialization` entry instead: the app's bundler splits the
 // package boundary into a lazy chunk, and the codec instance is the SAME
 // module custom plugins are authored against (the entry exists for exactly
 // that identity guarantee). Dynamic imports only — the serialization entry's
@@ -18,13 +18,13 @@ const externalizeLazySerializer = {
   name: "externalize-lazy-serializer",
   resolveDynamicImport(specifier) {
     if (typeof specifier === "string" && /[\\/]serializer\.js$/.test(specifier)) {
-      return { id: "@novajs/web/serialization", external: true };
+      return { id: "@nova_js/web/serialization", external: true };
     }
     // The decode half (deserializeStream, frames data tables): reading a
     // payload never needs the encode machinery, so those late-loads resolve
     // to the decode-only entry (~6.5 vs ~13 kB gz).
     if (typeof specifier === "string" && /[\\/]serializer-decode\.js$/.test(specifier)) {
-      return { id: "@novajs/web/serialization/decode", external: true };
+      return { id: "@nova_js/web/serialization/decode", external: true };
     }
     return null;
   }
@@ -48,7 +48,7 @@ const plugins = [
   })
 ];
 
-// Two literals, three tiers (mirrors nova-js and @novajs/signals):
+// Two literals, three tiers (mirrors nova-js and @nova_js/signals):
 //   dev      "_NOVA_DEV_" true   "_NOVA_OBSERVE_" true   (*.dev.*)
 //   observe  "_NOVA_DEV_" false  "_NOVA_OBSERVE_" true   (*.observe.*)
 //   prod     both false                                    (default)
@@ -85,7 +85,7 @@ const externalizeSharedTransport = {
     // read the one instance the loop wrote.
     if (!importer || !/[\\/](frame-transport|wire-tier)\.(js|ts)$/.test(importer)) return null;
     if (source === "../../server-functions/src/shared.js" || source === "../../src/response.js") {
-      return { id: "@novajs/web/server-functions/client", external: true };
+      return { id: "@nova_js/web/server-functions/client", external: true };
     }
     return null;
   }
@@ -103,15 +103,15 @@ const externalizeSharedClient = {
   resolveId(source, importer) {
     if (!importer || !/[\\/]rich-args\.(js|ts)$/.test(importer)) return null;
     if (source === "./client.js" || source === "./shared.js") {
-      return { id: "@novajs/web/server-functions/client", external: true };
+      return { id: "@nova_js/web/server-functions/client", external: true };
     }
     return null;
   }
 };
 
 // The frames TIER entries (`frames/src/trace-tier.ts` →
-// `@novajs/web/frames/trace`, `frames/src/regions-tier.ts` →
-// `@novajs/web/frames/regions`; loaded by the frames client through
+// `@nova_js/web/frames/trace`, `frames/src/regions-tier.ts` →
+// `@nova_js/web/frames/regions`; loaded by the frames client through
 // `prepareTier(name)`) wire themselves into the eager frames client: the
 // traces tier sets the shared host's `revive` (`getFrameHost()`) at install,
 // the regions tier binds frames (`createFrame`) the parent frame's host
@@ -127,7 +127,7 @@ const externalizeFramesClient = {
   name: "externalize-frames-client",
   resolveId(source, importer) {
     if (!importer || !/[\\/](trace|regions|wire)-tier\.(js|ts)$/.test(importer)) return null;
-    if (source === "./client.js") return { id: "@novajs/web/frames", external: true };
+    if (source === "./client.js") return { id: "@nova_js/web/frames", external: true };
     return null;
   }
 };
@@ -145,7 +145,7 @@ const externalizeFramesClient = {
 //   - its shared wire layer (framing, addressing, the streaming codec
 //     entry) — same instance as the handler's by the same reasoning;
 //   - the SSR runtime itself: compiled SSR output renders through
-//     `@novajs/web` (`ssr`, the owner tree, `ssrSelect` / `ssrOption`), and
+//     `@nova_js/web` (`ssr`, the owner tree, `ssrSelect` / `ssrOption`), and
 //     a bundled copy kept its own module state — `<select value>` inside a
 //     server component once streamed unresolved that way.
 //
@@ -165,10 +165,10 @@ const externalizeFramesServerRuntime = {
       source === "../../server-functions/src/server.js" ||
       source === "../../server-functions/src/shared.js"
     ) {
-      return { id: "@novajs/web/server-functions/server", external: true };
+      return { id: "@nova_js/web/server-functions/server", external: true };
     }
     if (source === "../../src/server.js" || source === "../../src/response.js") {
-      return { id: "@novajs/web", external: true };
+      return { id: "@nova_js/web", external: true };
     }
     return null;
   }
@@ -259,10 +259,10 @@ export default [
   {
     input: "storage/src/index.ts",
     output: { file: "storage/dist/storage.js", format: "es" },
-    external: ["@novajs/web"],
+    external: ["@nova_js/web"],
     plugins
   },
-  // @novajs/web/performance-tracks — the Chrome Performance panel adapter
+  // @nova_js/web/performance-tracks — the Chrome Performance panel adapter
   // over the attribution engine's records. Three tiers like the main entry:
   // the prod artifact folds to `enablePerformanceTracks = () => noop` behind
   // `"_NOVA_OBSERVE_"` (the engine it would subscribe to is inert there),
@@ -274,7 +274,7 @@ export default [
   {
     input: "performance-tracks/src/index.ts",
     output: { file: "performance-tracks/dist/performance-tracks.js", format: "es" },
-    external: ["nova-js", "nova-js/attribution", "@novajs/web"],
+    external: ["nova-js", "nova-js/attribution", "@nova_js/web"],
     // Once the body has folded, the externals are unused; both are
     // `sideEffects: false` packages, so the bare imports go too and the
     // prod artifact is the no-op alone.
@@ -284,13 +284,13 @@ export default [
   {
     input: "performance-tracks/src/index.ts",
     output: { file: "performance-tracks/dist/performance-tracks.observe.js", format: "es" },
-    external: ["nova-js", "nova-js/attribution", "@novajs/web"],
+    external: ["nova-js", "nova-js/attribution", "@nova_js/web"],
     plugins: [replaceFlags(false, true)].concat(plugins)
   },
   {
     input: "performance-tracks/src/index.ts",
     output: { file: "performance-tracks/dist/performance-tracks.dev.js", format: "es" },
-    external: ["nova-js", "nova-js/attribution", "@novajs/web"],
+    external: ["nova-js", "nova-js/attribution", "@nova_js/web"],
     plugins: [replaceDev(true)].concat(plugins)
   },
   {
@@ -309,7 +309,7 @@ export default [
     external: ["seroval", "seroval-plugins/web"],
     plugins
   },
-  // @novajs/web/server-functions client — the wire layer, three tiers like
+  // @nova_js/web/server-functions client — the wire layer, three tiers like
   // the main entry: the `"call"` record's emitter (src/observe.ts) survives
   // in the observe and dev artifacts and folds out of prod. The literal
   // must be replaced in every build — unreplaced it is a truthy string and
@@ -339,7 +339,7 @@ export default [
     // and pulls the serializer write half through the shared instance.
     input: "server-functions/src/rich-args.ts",
     output: { file: "server-functions/dist/rich-args.js", format: "es" },
-    external: ["@novajs/web/server-functions/client", "seroval", "seroval-plugins/web"],
+    external: ["@nova_js/web/server-functions/client", "seroval", "seroval-plugins/web"],
     plugins: [externalizeSharedClient].concat(plugins)
   },
   {
@@ -372,14 +372,14 @@ export default [
     external: ["nova-js", "nova-js/internal", "seroval", "seroval-plugins/web"],
     plugins: [replaceFlags(false, true)].concat(plugins)
   },
-  // @novajs/web/frames — the server-component transport. The client half
+  // @nova_js/web/frames — the server-component transport. The client half
   // bundles the frame runtime (store/morph/host/transport; frame-client is
   // importless by design — cross-bundle seams like the element-claim
   // registry and the FRAME brand ride registered symbols, so this copy and
   // dist/web.js agree by construction). The server-function CLIENT is the
   // exception: it carries the transport config as module state, so it must
   // stay external — the dist imports the same built instance the compiled
-  // reference proxies call through (`@novajs/web/server-functions`, client
+  // reference proxies call through (`@nova_js/web/server-functions`, client
   // half). Bundling a private copy breaks instance identity AND lets rollup
   // tree-shake the `configureServerFunctionsClient` call away (this entry
   // never calls the copy's readers, so the config write looks
@@ -394,32 +394,32 @@ export default [
     external: [
       "nova-js",
       "nova-js/internal",
-      "@novajs/web",
+      "@nova_js/web",
       "seroval",
       "seroval-plugins/web",
-      "@novajs/web/server-functions/client",
+      "@nova_js/web/server-functions/client",
       // Lazily imported (`prepareData`): the codec loads only when a `data`
       // chunk actually arrives, so the frames client ships seroval-free.
-      "@novajs/web/serialization/decode",
+      "@nova_js/web/serialization/decode",
       // Lazily imported (`tierLoaders.trace`, through `prepareTier`): the
       // traces tier — nova's container-trace materializer (the store
       // engine's one edge into a server-component page) and the plugin's
       // client half — loads behind the server's announcement or the first
       // adopt-time record whose args carry a trace. Its own entry below.
-      "@novajs/web/frames/trace",
+      "@nova_js/web/frames/trace",
       // Lazily imported (`tierLoaders.regions`): the regions tier — nested
       // server-content regions (`{$frame}` args) — loads behind the
       // server's announcement or the first record naming a region. Its own
       // entry below.
-      "@novajs/web/frames/regions",
+      "@nova_js/web/frames/regions",
       // Lazily imported (`tierLoaders.assets`): the assets tier — the head
       // mirror a segment's assets record drives. Its own entry below.
-      "@novajs/web/frames/assets",
+      "@nova_js/web/frames/assets",
       // Lazily imported (`tierLoaders.wire`): the live wire tier — a
       // `live()` loop's connection (join / open / supersede, the SSE
       // reader, the lifetime told to the loop, the have-list ledger and the
       // resume request). Its own entry below.
-      "@novajs/web/frames/wire"
+      "@nova_js/web/frames/wire"
     ],
     // Prod build: strip `_NOVA_DEV_` like the main `dist/web.js` entry, so the
     // frame runtime's dev checks/warnings (marker-integrity diagnostics) do
@@ -437,15 +437,15 @@ export default [
     output: { file: "frames/dist/client.observe.js", format: "es" },
     external: [
       "nova-js",
-      "@novajs/web",
+      "@nova_js/web",
       "seroval",
       "seroval-plugins/web",
-      "@novajs/web/server-functions/client",
-      "@novajs/web/serialization/decode",
-      "@novajs/web/frames/trace",
-      "@novajs/web/frames/regions",
-      "@novajs/web/frames/assets",
-      "@novajs/web/frames/wire"
+      "@nova_js/web/server-functions/client",
+      "@nova_js/web/serialization/decode",
+      "@nova_js/web/frames/trace",
+      "@nova_js/web/frames/regions",
+      "@nova_js/web/frames/assets",
+      "@nova_js/web/frames/wire"
     ],
     plugins: [replaceFlags(false, true), externalizeSharedTransport]
       .concat(plugins)
@@ -459,22 +459,22 @@ export default [
     external: [
       "nova-js",
       "nova-js/internal",
-      "@novajs/web",
+      "@nova_js/web",
       "seroval",
       "seroval-plugins/web",
-      "@novajs/web/server-functions/client",
-      "@novajs/web/serialization/decode",
-      "@novajs/web/frames/trace",
-      "@novajs/web/frames/regions",
-      "@novajs/web/frames/assets",
-      "@novajs/web/frames/wire"
+      "@nova_js/web/server-functions/client",
+      "@nova_js/web/serialization/decode",
+      "@nova_js/web/frames/trace",
+      "@nova_js/web/frames/regions",
+      "@nova_js/web/frames/assets",
+      "@nova_js/web/frames/wire"
     ],
     plugins: [replaceDev(true), externalizeSharedTransport]
       .concat(plugins)
       .concat(assertFramesClientTransport)
   },
   {
-    // The traces tier (`@novajs/web/frames/trace`, frames/src/trace-tier.ts):
+    // The traces tier (`@nova_js/web/frames/trace`, frames/src/trace-tier.ts):
     // the container tier's client half as a lazy chunk the frames client
     // loads through `prepareTier("trace")`. Bundles the plugin's client half
     // (frame-container-plugin.js: the shared hook state, the memo, the
@@ -486,16 +486,11 @@ export default [
     // build serves every condition.
     input: "frames/src/trace-tier.ts",
     output: { file: "frames/dist/trace.js", format: "es" },
-    external: [
-      "nova-js",
-      "nova-js/internal",
-      "nova-js/internal/container-trace",
-      "@novajs/web"
-    ],
+    external: ["nova-js", "nova-js/internal", "nova-js/internal/container-trace", "@nova_js/web"],
     plugins: [externalizeFramesClient].concat(plugins)
   },
   {
-    // The regions tier (`@novajs/web/frames/regions`, frames/src/regions-tier.ts):
+    // The regions tier (`@nova_js/web/frames/regions`, frames/src/regions-tier.ts):
     // nested server-content regions as a lazy chunk the frames client loads
     // through `prepareTier("regions")` — the per-frame region cache,
     // discovery in an adopted interior, the `{$frame}` arm of arg
@@ -507,11 +502,11 @@ export default [
     // `_NOVA_DEV_` gates of its own, so one build serves every condition.
     input: "frames/src/regions-tier.ts",
     output: { file: "frames/dist/regions.js", format: "es" },
-    external: ["nova-js", "nova-js/internal", "@novajs/web"],
+    external: ["nova-js", "nova-js/internal", "@nova_js/web"],
     plugins: [externalizeFramesClient].concat(plugins)
   },
   {
-    // The assets tier (`@novajs/web/frames/assets`, frames/src/assets-tier.ts):
+    // The assets tier (`@nova_js/web/frames/assets`, frames/src/assets-tier.ts):
     // the head mirror a segment's assets record drives — the stylesheet
     // gate, module / typed preloads, inline styles — as a lazy chunk the
     // frames client loads through `prepareTier("assets")` (plan step C5).
@@ -524,7 +519,7 @@ export default [
     plugins
   },
   {
-    // The live wire tier (`@novajs/web/frames/wire`, frames/src/wire-tier.ts):
+    // The live wire tier (`@nova_js/web/frames/wire`, frames/src/wire-tier.ts):
     // what a `live()` loop's connection needs of the frames transport — the
     // per-address connection (join / open / supersede), the SSE reader
     // selection and the connection's lifetime told to the loop, the
@@ -543,7 +538,7 @@ export default [
     // one build serves every condition.
     input: "frames/src/wire-tier.ts",
     output: { file: "frames/dist/wire.js", format: "es" },
-    external: ["nova-js", "nova-js/internal", "@novajs/web"],
+    external: ["nova-js", "nova-js/internal", "@nova_js/web"],
     plugins: [externalizeFramesClient, externalizeSharedTransport].concat(plugins)
   },
   {
@@ -561,15 +556,15 @@ export default [
       "stream",
       "seroval",
       "seroval-plugins/web",
-      "@novajs/web",
-      "@novajs/web/server-functions/server"
+      "@nova_js/web",
+      "@nova_js/web/server-functions/server"
     ],
     plugins: [replaceDev(false), externalizeFramesServerRuntime].concat(plugins)
   },
   {
     // Dev server build for frames (`development` nested under node/worker/deno
     // in the `./frames` export and the `./frames/server` subpath). The dev
-    // SSR runtime arrives through `@novajs/web` under the same condition
+    // SSR runtime arrives through `@nova_js/web` under the same condition
     // (dist/server.dev.js); this artifact keeps the sink's own gates live.
     input: "frames/src/server.ts",
     output: { file: "frames/dist/server.dev.js", format: "es" },
@@ -579,8 +574,8 @@ export default [
       "stream",
       "seroval",
       "seroval-plugins/web",
-      "@novajs/web",
-      "@novajs/web/server-functions/server"
+      "@nova_js/web",
+      "@nova_js/web/server-functions/server"
     ],
     plugins: [replaceDev(true), externalizeFramesServerRuntime].concat(plugins)
   },
@@ -597,8 +592,8 @@ export default [
       "stream",
       "seroval",
       "seroval-plugins/web",
-      "@novajs/web",
-      "@novajs/web/server-functions/server"
+      "@nova_js/web",
+      "@nova_js/web/server-functions/server"
     ],
     plugins: [replaceFlags(false, true), externalizeFramesServerRuntime].concat(plugins)
   }

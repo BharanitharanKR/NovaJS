@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  */
 // The `"frame"` record on `OBSERVE.records`, server side (sentry-integration-plan
 // C4, server half): one record per frame stream produced — a server component
@@ -23,8 +23,8 @@
 // This suite imports source (the dev tier).
 import { afterEach, describe, expect, test, vi } from "vitest";
 import { OBSERVE, createMemo } from "nova-js";
-import { Loading } from "@novajs/web";
-import type { FrameEvent, FrameLive, InvocationEvent } from "@novajs/web";
+import { Loading } from "@nova_js/web";
+import type { FrameEvent, FrameLive, InvocationEvent } from "@nova_js/web";
 import {
   frameTransformResult,
   renderServerComponent,

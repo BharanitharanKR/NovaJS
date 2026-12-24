@@ -10,7 +10,7 @@ const path = require("path");
 const compilerDir = path.resolve(__dirname, "..");
 const { transformDirectives } = require(compilerDir);
 
-const RUNTIME = "@novajs/web/server-functions";
+const RUNTIME = "@nova_js/web/server-functions";
 const ROOT = "/project";
 const FILENAME = `${ROOT}/src/module.ts`;
 
@@ -33,9 +33,7 @@ describe('module-level "use server" export validation', () => {
   describe("errors", () => {
     it("rejects a named re-export", () => {
       const code = source('export { helper } from "./helper";', "export const a = async () => 1;");
-      expect(() => compile(code)).toThrow(
-        /`helper` is re-exported from "\.\/helper"/
-      );
+      expect(() => compile(code)).toThrow(/`helper` is re-exported from "\.\/helper"/);
     });
 
     it("rejects a star re-export", () => {
@@ -133,7 +131,10 @@ describe('module-level "use server" export validation', () => {
     });
 
     it("allows ambient declarations, which are erased", () => {
-      const code = source("export declare const ambient: number;", "export const a = async () => 1;");
+      const code = source(
+        "export declare const ambient: number;",
+        "export const a = async () => 1;"
+      );
       expect(compile(code).functions).toHaveLength(1);
     });
 

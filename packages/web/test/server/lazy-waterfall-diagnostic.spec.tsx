@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  */
 // SSR_BOUNDARY_WATERFALL counts a boundary's render passes. A nested route
 // meets its levels one pass at a time: a child level is only reached once its
@@ -14,9 +14,9 @@
 //
 // This suite imports source (the dev tier), so the dev checks are live.
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
-import { Errored, Loading, renderToStream } from "@novajs/web";
+import { Errored, Loading, renderToStream } from "@nova_js/web";
 import { OBSERVE, createMemo, lazy } from "nova-js";
-import type { JSX } from "@novajs/web";
+import type { JSX } from "@nova_js/web";
 
 const delay = (ms: number) => new Promise(r => setTimeout(r, ms));
 

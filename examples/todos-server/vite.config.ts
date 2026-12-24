@@ -1,6 +1,6 @@
 import { fileURLToPath } from "node:url";
 import { defineConfig } from "vite";
-import nova from "@novajs/vite-plugin";
+import nova from "@nova_js/vite-plugin";
 
 // The same setup as ../notes: `serverFunctions.components` streams a
 // server component's markup over the server-function endpoint, and

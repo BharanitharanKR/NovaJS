@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  *
  * #4273: an `<Errored>` the server rendered in its error state. The client
@@ -13,15 +13,8 @@
  * Server markup captured from renderToStream of the identical components.
  */
 import { describe, expect, test, beforeEach, afterEach } from "vitest";
-import {
-  createEffect,
-  createMemo,
-  createSignal,
-  flush,
-  enableHydration,
-  onSettled
-} from "nova-js";
-import { Errored, hydrate } from "@novajs/web";
+import { createEffect, createMemo, createSignal, flush, enableHydration, onSettled } from "nova-js";
+import { Errored, hydrate } from "@nova_js/web";
 
 enableHydration();
 

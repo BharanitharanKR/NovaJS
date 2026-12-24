@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  */
 // Occlusion — server half. Server content passed to a client slot ships
 // exactly once: as markup where the fill placed it at first render, as an
@@ -9,7 +9,7 @@ import { describe, expect, test } from "vitest";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { renderToStream } from "@novajs/web";
+import { renderToStream } from "@nova_js/web";
 import { frameTransformDirectResult, ServerComponentPlugin } from "../../frames/src/frame-sink.js";
 import {
   ARGS,

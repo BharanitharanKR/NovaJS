@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  */
 // Context through nested slot fills — server half. A fill placed inside the
 // server content an enclosing fill renders sees that fill's context, as in

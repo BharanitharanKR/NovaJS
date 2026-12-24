@@ -1,14 +1,14 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  *
  * Trace context (src/trace.ts): the W3C `traceparent` half of the HTTP
  * exchange — derived once per request, exposed through `getTraceContext()`,
  * emitted as `Server-Timing` entries at head commit and as `<meta>` tags in
  * the shell — and the observe-tier provider slot `OBSERVE.server.trace`.
  *
- * `@novajs/web` here is the SOURCE server entry (observe tier: the
+ * `@nova_js/web` here is the SOURCE server entry (observe tier: the
  * `"_NOVA_OBSERVE_"` literal is truthy unreplaced), so the provider path is
- * live. `@novajs/web/server-functions/server` is the PROD artifact — its
+ * live. `@nova_js/web/server-functions/server` is the PROD artifact — its
  * commit seam proves the W3C half ships in every tier — and `dist/server.js`
  * is loaded directly for the prod `getTraceContext()`.
  */
@@ -29,7 +29,7 @@ import {
   renderToStream,
   renderToString,
   useHead
-} from "@novajs/web";
+} from "@nova_js/web";
 import { createMemo } from "nova-js";
 import type { RecordListener } from "nova-js";
 import type {
@@ -39,9 +39,9 @@ import type {
   ResponseStub,
   TraceContext,
   TraceProvider
-} from "@novajs/web";
+} from "@nova_js/web";
 // Server-only integration seam with no client mock; the same module the
-// `@novajs/web` alias resolves through (index.server.ts re-exports it).
+// `@nova_js/web` alias resolves through (index.server.ts re-exports it).
 import { commitResponseStub } from "../../src/server.js";
 import {
   GET as serverGET,
@@ -49,7 +49,7 @@ import {
   handleServerFunctionRequest,
   registerServerFunction,
   registerServerReference
-} from "@novajs/web/server-functions/server";
+} from "@nova_js/web/server-functions/server";
 import { OBSERVE } from "nova-js";
 
 type HttpEvent = RequestEvent & { response: ResponseStub };
@@ -58,12 +58,12 @@ const RequestContext = Symbol.for("nova.RequestContext");
 let storage: AsyncLocalStorage<HttpEvent>;
 
 const webRoot = resolve(import.meta.dirname, "../..");
-let prod: typeof import("@novajs/web");
+let prod: typeof import("@nova_js/web");
 // The OBSERVE-tier artifacts (`_NOVA_DEV_` false), for the timing metrics'
 // gate: the source this suite runs as is the dev tier, which carries them
 // always.
-let observeWeb: typeof import("@novajs/web");
-let observeFns: typeof import("@novajs/web/server-functions/server");
+let observeWeb: typeof import("@nova_js/web");
+let observeFns: typeof import("@nova_js/web/server-functions/server");
 
 beforeAll(async () => {
   storage = new AsyncLocalStorage();
@@ -287,7 +287,7 @@ describe("tiers, in the built artifacts", () => {
     }
   );
   // The frames server artifacts carry no copy of the runtime at all: the SSR
-  // pipeline (trace derivation included) is external, `@novajs/web`, whose
+  // pipeline (trace derivation included) is external, `@nova_js/web`, whose
   // tier the same export condition selects (#3641). A `traceparent` here
   // would mean the runtime got bundled again.
   test.each(["server.js", "server.observe.js", "server.dev.js"])(
@@ -296,7 +296,7 @@ describe("tiers, in the built artifacts", () => {
       const source = readFileSync(resolve(webRoot, "frames/dist", name), "utf8");
       expect(source).not.toContain("traceparent");
       expect(source).not.toContain(PROVIDER_MARK);
-      expect(source).toMatch(/^import .* from ["']@novajs\/web["'];?$/m);
+      expect(source).toMatch(/^import .* from ["']@nova_js\/web["'];?$/m);
     }
   );
 });
@@ -955,7 +955,7 @@ describe("<meta> tags in the shell", () => {
 // The request's timed server work as `Server-Timing` metrics — each a
 // PROJECTION of a record on `OBSERVE.records` (`appendTraceServerTiming` in
 // trace.ts reads the record objects; painted by
-// `@novajs/web/performance-tracks` under the matching client span):
+// `@nova_js/web/performance-tracks` under the matching client span):
 // `nova-shell` from the `"render"` record's `shellMs` and a
 // `nova-boundary` from each `"boundary"` record the shell waited on, on
 // the document; `nova-invocation` from the `"invocation"` record on a
@@ -1001,7 +1001,7 @@ describe("Server-Timing: the request's timed work", () => {
    * the sink, which is what `createSSRResponse`'s promise waits for.
    */
   async function respond(
-    web: typeof import("@novajs/web"),
+    web: typeof import("@nova_js/web"),
     evt: HttpEvent,
     page: () => any
   ): Promise<Headers> {

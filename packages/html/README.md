@@ -24,8 +24,8 @@ Using `html` is slightly less efficient than JSX, requires a larger runtime that
 ## Example
 
 ```js
-import { render } from "@novajs/web";
-import html from "@novajs/html";
+import { render } from "@nova_js/web";
+import html from "@nova_js/html";
 import { createSignal } from "nova-js";
 
 function Button(props) {
@@ -47,7 +47,7 @@ render(Counter, document.getElementById("app"));
 Inline expression holes (`<${Component} />`) work without any setup, but the Tagged JSX runtime also supports a named component registry. `html.define({ ... })` returns a new tag with the supplied components merged into the registry; capitalized tag names in the template are then looked up by name. The original `html` tag is unchanged.
 
 ```js
-import html from "@novajs/html";
+import html from "@nova_js/html";
 import { For, Show } from "nova-js";
 
 const tpl = html.define({ For, Show });

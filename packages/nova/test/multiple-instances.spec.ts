@@ -4,7 +4,7 @@ type Nova = typeof import("../src/index.js");
 
 const MESSAGE = "You appear to have multiple instances of Nova";
 
-/** A fresh, separate copy of nova-js (and its own @novajs/signals). */
+/** A fresh, separate copy of nova-js (and its own @nova_js/signals). */
 async function loadCopy(): Promise<Nova> {
   vi.resetModules();
   return import("../src/index.js");
@@ -47,7 +47,7 @@ describe("multiple instance check", () => {
 
   test("any copy that follows the shared record's contract is caught, whatever its version", async () => {
     // A stand-in for a later Nova: it only counts itself in and names itself
-    // as running, as the contract in @novajs/signals core/copies.ts says.
+    // as running, as the contract in @nova_js/signals core/copies.ts says.
     const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
     forgetCopies();
     const a = await loadCopy();

@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  */
 // #3068: reading a property of a PENDING projection proxy in a component
 // body must converge, not hang the stream. An async generator's first yield
@@ -13,7 +13,7 @@
 // re-created projection at a pending slot joins the in-flight instance and
 // at a settled slot adopts its answer.
 import { describe, expect, test } from "vitest";
-import { renderToStream, Loading } from "@novajs/web";
+import { renderToStream, Loading } from "@nova_js/web";
 import { createProjection, createStore } from "nova-js";
 
 function renderComplete(code: () => any, options: any = {}): Promise<string> {

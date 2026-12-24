@@ -1,9 +1,9 @@
 ---
 name: agent-loops
-description: Verify Nova 2.0 reactive code with evidence from @novajs/diagnostics captureArtifact instead of reading it; generation, acceptance, attribution, responsiveness and server-render loops. Use when checking that generated or ported Nova code is quiet, within budget and re-runs only for the right reasons.
+description: Verify Nova 2.0 reactive code with evidence from @nova_js/diagnostics captureArtifact instead of reading it; generation, acceptance, attribution, responsiveness and server-render loops. Use when checking that generated or ported Nova code is quiet, within budget and re-runs only for the right reasons.
 ---
 
-# Agent loops with @novajs/diagnostics
+# Agent loops with @nova_js/diagnostics
 
 Nova's dev builds expose two evidence channels — rule diagnostics (stable
 codes for known anti-patterns) and attribution (per-re-run causality with
@@ -14,7 +14,7 @@ of inferring them from reading it.
 There are five loops. Each takes the same fixture:
 
 ```ts
-import { captureArtifact } from "@novajs/diagnostics";
+import { captureArtifact } from "@nova_js/diagnostics";
 
 const { artifact } = await captureArtifact(
   () => {
@@ -34,7 +34,7 @@ repair. Fix, re-capture, repeat until zero events. Do not allowlist a code
 you have not understood — each one is a real defect or a real cost.
 
 ```ts
-import { expectNoDiagnostics } from "@novajs/diagnostics";
+import { expectNoDiagnostics } from "@nova_js/diagnostics";
 expectNoDiagnostics(artifact); // throws with the offending events as evidence
 ```
 
@@ -45,7 +45,7 @@ Budgets are machine-checkable, so "the port is granular" stops being a
 judgment call:
 
 ```ts
-import { assertBudget } from "@novajs/diagnostics";
+import { assertBudget } from "@nova_js/diagnostics";
 
 assertBudget(artifact, {
   allow: [], // tolerated diagnostic codes
@@ -61,7 +61,7 @@ them and a regression is a test failure, not a review comment. In Vitest,
 import the matchers for inline use:
 
 ```ts
-import "@novajs/diagnostics/vitest";
+import "@nova_js/diagnostics/vitest";
 
 expect(artifact).toHaveNoDiagnostics();
 expect(artifact).toStayWithinRerunBudget(2, { scope: /TodoRow/ });
@@ -97,7 +97,7 @@ Set `maxSilentHoldMs: 0` on every scenario that is a user interaction, or
 assert directly:
 
 ```ts
-import { expectNoSilentHolds } from "@novajs/diagnostics";
+import { expectNoSilentHolds } from "@nova_js/diagnostics";
 expectNoSilentHolds(artifact); // fails with the hold: interaction, held write, blocker, duration
 ```
 
@@ -217,13 +217,13 @@ happened (or no runtime that emits it was loaded).
 4. **Dev builds only.** `captureArtifact` throws where the `DEV` export is
    stripped. Run under Vitest or a dev server.
 5. **Browser capture uses the same artifact.** For real pages, import
-   `@novajs/diagnostics/browser` in the app's dev entry, call
+   `@nova_js/diagnostics/browser` in the app's dev entry, call
    `installDiagnosticsBridge()`, and drive it with `captureBrowserArtifact`
-   from `@novajs/diagnostics/playwright` (works with any page object that
+   from `@nova_js/diagnostics/playwright` (works with any page object that
    has a Playwright-compatible `evaluate`). Every assertion and budget above
    works unchanged on browser-captured artifacts.
 6. **Live queries need no test harness at all.** With
-   `@novajs/vite-plugin`'s `diagnostics: true` option, the dev server
+   `@nova_js/vite-plugin`'s `diagnostics: true` option, the dev server
    injects the bridge automatically and serves `/__nova/diagnostics`:
 
 ```sh

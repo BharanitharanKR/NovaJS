@@ -23,7 +23,7 @@ export default [
   {
     input: "src/index.ts",
     output: { file: "dist/html.js", format: "es" },
-    external: ["@novajs/web"],
+    external: ["@nova_js/web"],
     plugins
   }
 ];

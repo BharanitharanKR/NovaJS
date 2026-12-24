@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  */
 import { describe, expect, test } from "vitest";
 import {
@@ -13,7 +13,7 @@ import {
   Match,
   dynamic,
   escape
-} from "@novajs/web";
+} from "@nova_js/web";
 import { createMemo } from "nova-js";
 
 // SSR escaping contract: `escape(x)` at a template hole covers everything

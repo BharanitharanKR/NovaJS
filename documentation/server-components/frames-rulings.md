@@ -1224,7 +1224,7 @@ claiming)` → `materialize(marker, claiming)` → `materializeContainerTrace
   (`container-trace-hold-{snapshot,hydration-end}`, `tier-trace-hold`;
   nova's `container-trace.spec` pins the keyed park itself: a fresh mount
   during hydration parks nothing either). The +4 B this costs on the
-  `@novajs/web` server floor is `materialize`'s second parameter in the
+  `@nova_js/web` server floor is `materialize`'s second parameter in the
   codec plugin the SSR runtime bundles (within the minified allowance;
   brotli −9).
 

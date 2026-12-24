@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  */
 // #3971: a render that emits <HydrationScript /> ends its shell with a marker
 // script after its records,
@@ -13,7 +13,7 @@ import {
   HydrationScript,
   renderToStream,
   renderToString
-} from "@novajs/web";
+} from "@nova_js/web";
 import { createMemo, Loading } from "nova-js";
 
 function collect(code: () => any, options?: any): Promise<{ chunks: string[]; html: string }> {

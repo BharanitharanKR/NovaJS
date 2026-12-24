@@ -1,8 +1,8 @@
 // Shared by the client and server `from` (client/hydration.ts,
-// server/signals.ts): nova-js wraps `@novajs/signals`' `from` with the
+// server/signals.ts): nova-js wraps `@nova_js/signals`' `from` with the
 // hydration contract for live sources.
 
-import { from as signalsFrom, type FromSource } from "@novajs/signals";
+import { from as signalsFrom, type FromSource } from "@nova_js/signals";
 
 /** The live-source brand (registered symbol; see LIVE_SOURCE in server/signals.ts). */
 const LIVE_SOURCE = Symbol.for("nova.LiveSource");
@@ -40,7 +40,7 @@ export function brandFrom<T>(source: FromSource<T>, iterable: AsyncIterable<T>):
 /**
  * Converts a callback subscription, an Observable or an AsyncIterable into an
  * AsyncIterable for a computation: `createMemo(() => from(source))`. See
- * `from` in `@novajs/signals`; this adds the hydration brand (`brandFrom`),
+ * `from` in `@nova_js/signals`; this adds the hydration brand (`brandFrom`),
  * so a subscription read during hydration reconnects once its section has
  * hydrated rather than staying at the server's value.
  */

@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  *
  * Server half of the #3666 pair (see test/harness/dynamic-async-loading-3666
  * .tsx). Renders each variant with renderToStream, pins the wire shape, and

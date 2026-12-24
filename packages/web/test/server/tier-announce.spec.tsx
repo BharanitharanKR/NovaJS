@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  */
 // The server-announced tier mechanism, server half (frames savings pass
 // §2, Phase B): both faces announce the frames-client tiers the render
@@ -16,7 +16,7 @@
 // chunk (`assets`), a traced container in a slot arg (`trace`), a `live`
 // response or a live hole (`wire`).
 import { describe, expect, it } from "vitest";
-import { Loading, renderToStream, renderToString, useHead } from "@novajs/web";
+import { Loading, renderToStream, renderToString, useHead } from "@nova_js/web";
 import { createMemo, createProjection } from "nova-js";
 import {
   frameTransformDirectResult,

@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  */
 // The document face × DR-2 arg tiers (t=0, where the SERVER is the consumer).
 // The value tier and case-1 ledger were built on the stream face
@@ -29,7 +29,7 @@
 //   its resolution streaming through the document's data scripts.
 //   (Closed gap — this was the document face's missing value-tier half.)
 import { describe, expect, test } from "vitest";
-import { renderToStream, Loading } from "@novajs/web";
+import { renderToStream, Loading } from "@nova_js/web";
 import { createMemo } from "nova-js";
 import { frameTransformDirectResult, ServerComponentPlugin } from "../../frames/src/frame-sink.js";
 

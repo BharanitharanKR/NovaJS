@@ -11,9 +11,9 @@
 // the router seeds the same list from its flash cookie, so the failures
 // render on the server too. A retry is the same form again, built from the
 // submission's own input, so it works there as well.
-import { useSubmissions, type RouteProps, type Submission } from "@novajs/router";
+import { useSubmissions, type RouteProps, type Submission } from "@nova_js/router";
 import { For } from "nova-js";
-import { dynamicComponent, type JSX } from "@novajs/web";
+import { dynamicComponent, type JSX } from "@nova_js/web";
 import { clearCompleted, completedOf, removeTodo, toggleAll, toggleTodo } from "~/actions";
 import { getTodoList, parseFilter } from "~/todo-list";
 

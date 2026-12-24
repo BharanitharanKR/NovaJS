@@ -1,8 +1,8 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  */
 import { expect, test } from "vitest";
-import { renderToString } from "@novajs/web";
+import { renderToString } from "@nova_js/web";
 
 test("hydratable textContent renders zero and keeps a text node for empty values", () => {
   const value = (v: string | number | undefined) => v;

@@ -1,5 +1,5 @@
 {
-  "name": "@novajs/signals",
+  "name": "@nova_js/signals",
   "version": "2.0.6",
   "description": "Nova's reactive primitives: signals, memos, effects, stores, and async-aware computations.",
   "author": "NovaJS contributors",

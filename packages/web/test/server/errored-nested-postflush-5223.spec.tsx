@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  *
  * #5223: an `<Errored>` whose content is more than the `<Loading>` that
  * fails, the failure landing after the shell is out. The server has no

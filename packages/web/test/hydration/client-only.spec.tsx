@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  *
  * Hydration safety for `clientOnly`: the server renders only the fallback
@@ -10,7 +10,7 @@
  */
 import { describe, expect, test, vi, beforeEach, afterEach } from "vitest";
 import { flush, type Component } from "nova-js";
-import { hydrate, clientOnly } from "@novajs/web";
+import { hydrate, clientOnly } from "@nova_js/web";
 import type * as WebServer from "../../types/server.js";
 
 function setupHydration() {

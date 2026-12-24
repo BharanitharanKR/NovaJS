@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  *
  * `dynamicComponent` hydrates the `dynamicComponent` document — streamed
  * variant: the fallback is in the shell, the frame lands as a late fragment

@@ -242,7 +242,7 @@ export interface FrameHost {
   /**
    * See FrameHostOptions.revive. Assignable after creation: the frames
    * client's traces tier installs the container-trace reviver on the
-   * shared host when its chunk loads (`@novajs/web/frames/trace`).
+   * shared host when its chunk loads (`@nova_js/web/frames/trace`).
    */
   revive?(value: unknown, claiming?: boolean): unknown;
 }
@@ -1135,7 +1135,7 @@ class FrameImpl {
   #slotUpdaters = new Map();
   // No region state here: a frame's nested server-content regions — the
   // `{$frame}` args' elements and the frames bound over them — are the
-  // REGIONS TIER's (`@novajs/web/frames/regions`, plan C4), kept by that
+  // REGIONS TIER's (`@nova_js/web/frames/regions`, plan C4), kept by that
   // module per frame and reached through its resident stamp
   // (`tierLoads.regions.r`).
   // Nor the mounts' output: the fill owns its range (it places or binds
@@ -1422,7 +1422,7 @@ class FrameImpl {
 
     // Asset records (`seg:<k>:assets`, the root's `seg::assets`): module
     // and typed preloads, inline styles — through the ASSETS TIER
-    // (`@novajs/web/frames/assets`, plan step C5), once per record identity
+    // (`@nova_js/web/frames/assets`, plan step C5), once per record identity
     // per mount (the applied map — root asset records reuse one key, so the
     // record is the unit; a fresh mount seeding from a warm store replays
     // them). Before the segments, so a segment's inline styles precede its

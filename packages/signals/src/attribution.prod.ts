@@ -1,5 +1,5 @@
 /**
- * `@novajs/signals/attribution` as the prod tier resolves it.
+ * `@nova_js/signals/attribution` as the prod tier resolves it.
  *
  * A prod build has no hook sites — `__OBSERVE__` folded every one out — so an
  * engine installed there would never hear a fact. Rather than make apps guard

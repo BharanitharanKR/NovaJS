@@ -4,7 +4,7 @@
  * wrapper component. These specs compile real JSX, so they exercise the full
  * chain — compiler claim emission → runtime claim hook → router consumer.
  */
-import { claimElementTree, render } from "@novajs/web";
+import { claimElementTree, render } from "@nova_js/web";
 import {
   createRoot,
   createSignal,

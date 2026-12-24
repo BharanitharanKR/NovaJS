@@ -12,7 +12,7 @@
  * components never carries the window.
  */
 import { afterEach, describe, expect, test, vi } from "vitest";
-import { createOwner, createRoot, runWithOwner } from "@novajs/signals";
+import { createOwner, createRoot, runWithOwner } from "@nova_js/signals";
 import {
   enableHydration,
   enableServerComponentHydration,

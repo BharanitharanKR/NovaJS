@@ -1,11 +1,11 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  */
 import { expect, test } from "vitest";
 import { Show, action, createMemo, createOptimistic, createSignal, flush } from "nova-js";
 import { render } from "../src/index.js";
-import type { JSX } from "@novajs/web";
+import type { JSX } from "@nova_js/web";
 
 async function settle() {
   for (let i = 0; i < 8; i++) await Promise.resolve();

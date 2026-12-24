@@ -14,10 +14,10 @@
 // Vitest's reported mean is the full `renderToString` cycle.
 
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  */
 import { bench } from "vitest";
-import { renderToString, setLinkClaim, type LinkClaimHandler } from "@novajs/web";
+import { renderToString, setLinkClaim, type LinkClaimHandler } from "@nova_js/web";
 
 // --- a deterministic thread ---------------------------------------------------
 let seed = 0x9e3779b9;

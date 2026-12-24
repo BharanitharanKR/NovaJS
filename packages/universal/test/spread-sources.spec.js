@@ -1,7 +1,7 @@
 import * as r from "./custom.js";
 import { createRoot, createSignal, flush, merge, omit } from "nova-js";
 
-// The renderer's spread() follows @novajs/web's contract (#3388, #3419): at
+// The renderer's spread() follows @nova_js/web's contract (#3388, #3419): at
 // most two reactive nodes per element, `ref` folded into the props effect,
 // children kept in their own owned insert, and an array of sources read
 // directly — later sources win per key, only the winner read, function
@@ -270,7 +270,7 @@ describe("universal spread: single reactive and nullish sources", () => {
     dispose2();
   });
 
-  it("treats a falsy conditional spread as empty, like @novajs/web", () => {
+  it("treats a falsy conditional spread as empty, like @nova_js/web", () => {
     const bare = document.createElement("button");
     const dispose = mount(() => r.spread(bare, false));
     expect(bare.attributes.length).toBe(0);

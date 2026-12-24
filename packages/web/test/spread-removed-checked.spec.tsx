@@ -1,6 +1,6 @@
-/** @jsxImportSource @novajs/web */
+/** @jsxImportSource @nova_js/web */
 import { describe, expect, test } from "vitest";
-import { render } from "@novajs/web";
+import { render } from "@nova_js/web";
 import { createMemo, createSignal, flush, isPending, Loading } from "nova-js";
 
 describe.each(["checkbox", "radio"] as const)("removed %s checked binding", type => {

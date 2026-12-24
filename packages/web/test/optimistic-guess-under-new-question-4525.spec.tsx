@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  */
 /**
@@ -23,15 +23,7 @@
  * beside `closed`.
  */
 import { expect, test } from "vitest";
-import {
-  For,
-  Loading,
-  action,
-  createOptimisticStore,
-  createSignal,
-  flush,
-  refresh
-} from "nova-js";
+import { For, Loading, action, createOptimisticStore, createSignal, flush, refresh } from "nova-js";
 import { render } from "../src/index.js";
 
 const tick = async () => {

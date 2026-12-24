@@ -26,8 +26,8 @@ import {
   handleServerFunctionRequest,
   registerServerFunction,
   registerServerReference
-} from "@novajs/web/server-functions/server";
-import { GET, createServerReference } from "@novajs/web/server-functions/client";
+} from "@nova_js/web/server-functions/server";
+import { GET, createServerReference } from "@nova_js/web/server-functions/client";
 
 const RequestContext = Symbol.for("nova.RequestContext");
 const BODY_FORMAT_HEADER = "X-Server-Function-Format";

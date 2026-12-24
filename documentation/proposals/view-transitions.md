@@ -69,7 +69,7 @@ What this costs, honestly: edge cases outside any boundary (one-off document-lev
 
 ```tsx
 import { createSignal, createMemo, Show, For, Loading } from "nova-js";
-import { ViewTransition } from "@novajs/web";
+import { ViewTransition } from "@nova_js/web";
 
 function Inbox() {
   const [selectedId, setSelectedId] = createSignal<string>();
@@ -195,7 +195,7 @@ Remaining costs: pre-commit affected-detection (the spike), document-global coor
 
 - **No tax without the component.** Core's only touchpoint is an interception check at *transition completion* (not per write/effect/flush phase), implemented as a null function-pointer slot: `if (vtInterceptor) ...`. The interceptor installs when the feature module is used — the existing `enableHydration()` pattern. Unused feature = one never-taken branch per transition completion.
 - **With boundaries mounted:** the completion check consults the boundary registry (the spike's stash-touches-queue test); cost scales with boundary count per transition completion, not app size. Transitions touching no boundary commit exactly as today. The +1 frame applies only to commits that activate a boundary. `on` tracking is a computation owned by the boundary itself (mounts/unmounts with it).
-- **Tree-shakeable:** component, coordinator, name management, and interceptor installation live in the `@novajs/web` feature module — unimported means dropped means never installed. Core's residual footprint is the null slot and branch (the concrete form of the "keep transition completion interceptable" obligation). `action(genFn, options?)` types are inert unless passed.
+- **Tree-shakeable:** component, coordinator, name management, and interceptor installation live in the `@nova_js/web` feature module — unimported means dropped means never installed. Core's residual footprint is the null slot and branch (the concrete form of the "keep transition completion interceptable" obligation). `action(genFn, options?)` types are inert unless passed.
 
 ## Platform target
 

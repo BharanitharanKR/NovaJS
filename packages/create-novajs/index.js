@@ -17,7 +17,7 @@ const templatesDir = join(here, "templates");
 
 const TEMPLATES = {
   basic: "Counter, store-backed todo list and async data — the essentials",
-  router: "Multi-page SPA with @novajs/router, typed params and async routes"
+  router: "Multi-page SPA with @nova_js/router, typed params and async routes"
 };
 
 const color = code => s =>
@@ -89,18 +89,18 @@ function novaVersions() {
     JSON.parse(readFileSync(join(here, "..", dir, "package.json"), "utf8")).version;
   return {
     "nova-js": read("nova"),
-    "@novajs/web": read("web"),
-    "@novajs/router": read("router"),
-    "@novajs/vite-plugin": read("vite-plugin")
+    "@nova_js/web": read("web"),
+    "@nova_js/router": read("router"),
+    "@nova_js/vite-plugin": read("vite-plugin")
   };
 }
 
 /** Package directories inside a NovaJS checkout, for --local. */
 const LOCAL_PACKAGES = {
   "nova-js": "packages/nova",
-  "@novajs/web": "packages/web",
-  "@novajs/router": "packages/router",
-  "@novajs/vite-plugin": "packages/vite-plugin"
+  "@nova_js/web": "packages/web",
+  "@nova_js/router": "packages/router",
+  "@nova_js/vite-plugin": "packages/vite-plugin"
 };
 
 function isEmptyDir(dir) {

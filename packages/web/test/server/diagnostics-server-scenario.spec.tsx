@@ -1,7 +1,7 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  */
-// The `@novajs/diagnostics` server scenario (server-dev-build-plan P4): the
+// The `@nova_js/diagnostics` server scenario (server-dev-build-plan P4): the
 // contract that a server render captured with `captureArtifact` yields an
 // artifact an agent can work from — the server findings with `ownerPath`,
 // and the records tables (`artifact.records`) that fold `OBSERVE.records`:
@@ -11,7 +11,7 @@
 //
 // The harness reads the channel by its contract and types the tables off the
 // runtimes' own catalogue (`RecordEvent<K>` — `nova-js`'s `"boundary"` /
-// `"recovery"`, `@novajs/web`'s `"invocation"` / `"frame"` / `"call"`), so
+// `"recovery"`, `@nova_js/web`'s `"invocation"` / `"frame"` / `"call"`), so
 // the shape pins below are against those names directly.
 //
 // Imports source (the dev tier) and compiles with `sourceNames`
@@ -19,8 +19,8 @@
 // observe artifact, as in server-observe-invocations.spec.tsx.
 import { AsyncLocalStorage } from "node:async_hooks";
 import { afterAll, beforeAll, describe, expect, test, vi } from "vitest";
-import { Loading, renderToStream, useHead } from "@novajs/web";
-import type { CallEvent, FrameEvent, InvocationEvent, JSX } from "@novajs/web";
+import { Loading, renderToStream, useHead } from "@nova_js/web";
+import type { CallEvent, FrameEvent, InvocationEvent, JSX } from "@nova_js/web";
 import { createMemo, createSignal, type BoundaryEvent, type RecoveryEvent } from "nova-js";
 import {
   artifactToJSONL,
@@ -29,8 +29,8 @@ import {
   expectDiagnostic,
   expectNoDiagnostics,
   type ArtifactRecords
-} from "@novajs/diagnostics";
-import type * as prodRuntime from "@novajs/web/server-functions/server";
+} from "@nova_js/diagnostics";
+import type * as prodRuntime from "@nova_js/web/server-functions/server";
 
 // --- The artifact's record tables are the runtimes' event types -----------
 // Mutual assignability pins every required member; the key sets pin the

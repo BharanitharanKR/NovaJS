@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  *
  * The client side of link claims in server HTML (solidjs/solid#3878): a page
@@ -19,7 +19,7 @@ import {
   claimElementTree,
   hasServerLinkState,
   setLinkClaim
-} from "@novajs/web";
+} from "@nova_js/web";
 import { createSignal, flush, isHydrating, Show } from "nova-js";
 
 // The server's output for `<Nav />` at `/about` — what `renderToString`

@@ -184,7 +184,7 @@ others. `FALLBACK_FLASH_MS` is exported and shared with the feedback fold.
   the adapter guide; revisit (a) if two consumers implement the same join.
 - **Idle cost:** (b) zero.
 - **Proof:** (b) a documented snippet against the records that names the
-  boundary and the function; a test in `@novajs/diagnostics` server
+  boundary and the function; a test in `@nova_js/diagnostics` server
   scenario asserting the join.
 
 ### 6. Wasted recomputation, measured — LANDED
@@ -372,7 +372,7 @@ These are not runtime changes; they are the places the records should
 appear, and they shape which fields the records need.
 
 - **Chrome DevTools performance tracks** — owned by the Chrome Performance
-  Tracks plan: `@novajs/web/performance-tracks`, `enablePerformanceTracks()`,
+  Tracks plan: `@nova_js/web/performance-tracks`, `enablePerformanceTracks()`,
   a `Nova` track group (Interactions, Propagation, Effects/Memos, Async,
   Holds, Navigations, Server) emitted with `console.timeStamp` /
   `performance.measure` the way React 19.2's tracks are, staged adapter →

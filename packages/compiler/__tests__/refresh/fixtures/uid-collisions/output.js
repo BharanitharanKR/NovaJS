@@ -4,7 +4,7 @@ import { $$registry as _$$registry } from "nova-refresh";
 const _REGISTRY = "taken";
 const _$$component = "also taken";
 const _cleanup = "and this";
-import { render } from "@novajs/web";
+import { render } from "@nova_js/web";
 const _cleanup2 = render(() => 1, el);
 if (import.meta.hot) import.meta.hot.dispose(_cleanup2);
 const _REGISTRY2 = _$$registry();

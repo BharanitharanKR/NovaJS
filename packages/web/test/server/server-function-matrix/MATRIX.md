@@ -408,7 +408,7 @@ Pinned in `server-trace` ("Server-Timing on a shared-cacheable read").
 - A red test demonstrates current behavior; it becomes an ordinary guard only
   after its contract is accepted.
 - Each accepted cell lands with the smallest shared-boundary fix, focused
-  tests, a `nova-js`/`@novajs/web` patch changeset when package source
+  tests, a `nova-js`/`@nova_js/web` patch changeset when package source
   changes, and before/after retained-size measurements.
 - Independent cells remain independent commits. Categories merge sequentially;
   remaining branches rebase after each batch.

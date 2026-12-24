@@ -8,19 +8,19 @@ import {
   getContext,
   flatten,
   OBSERVE
-} from "@novajs/signals";
-import type { Accessor, EffectOptions } from "@novajs/signals";
+} from "@nova_js/signals";
+import type { Accessor, EffectOptions } from "@nova_js/signals";
 import type { ArrayElement, Element as NovaElement } from "../types.js";
 import { FlowComponent, FlowProps } from "./component.js";
 
-// Replaced during build. Two tiers (see @novajs/signals globals.d.ts):
+// Replaced during build. Two tiers (see @nova_js/signals globals.d.ts):
 // IS_DEV gates checks (strict-read labels, dev-only errors, devtools brands);
 // IS_OBSERVE gates wiring (owner labels that feed `ownerPath` and
 // attribution). Dev builds set both; observe builds set only IS_OBSERVE;
 // prod neither. IS_DEV implies IS_OBSERVE.
 export const IS_DEV = "_NOVA_DEV_" as string | boolean;
 
-/** @internal Dev: an ownerless component or context read while another copy of Nova is running (see @novajs/signals core/copies.ts). */
+/** @internal Dev: an ownerless component or context read while another copy of Nova is running (see @nova_js/signals core/copies.ts). */
 export function checkForeignCopy(): void {
   if (!getOwner()) checkForeignOwnerless();
 }

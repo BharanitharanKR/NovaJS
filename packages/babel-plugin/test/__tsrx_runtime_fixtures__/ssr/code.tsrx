@@ -1,4 +1,4 @@
-import { renderToString } from "@novajs/web";
+import { renderToString } from "@nova_js/web";
 
 export function Page({ items, show }) @{
   <main>

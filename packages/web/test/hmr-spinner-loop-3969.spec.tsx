@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  */
 // #3969: a refetch plus a write that swaps a `<Show>` to a fallback holding
@@ -12,15 +12,7 @@
 // it on the committed world — where it read the same staging. The lane held,
 // the effect re-ran on the screen, the lane showed and re-ran it, every round.
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
-import {
-  Loading,
-  Show,
-  createMemo,
-  createSignal,
-  flush,
-  isPending,
-  untrack
-} from "nova-js";
+import { Loading, Show, createMemo, createSignal, flush, isPending, untrack } from "nova-js";
 import { render, type JSX } from "../src/index.js";
 
 beforeEach(() => vi.useFakeTimers());

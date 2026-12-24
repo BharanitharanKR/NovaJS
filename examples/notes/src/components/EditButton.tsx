@@ -5,7 +5,7 @@
  * LICENSE file in the root directory of this source tree.
  *
  */
-import type { JSX } from "@novajs/web";
+import type { JSX } from "@nova_js/web";
 
 export default function EditButton(props: { noteId?: number; children: JSX.Element }) {
   const isDraft = !("noteId" in props);

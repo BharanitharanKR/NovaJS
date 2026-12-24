@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  */
 // #547, facade half — updated for live slot props: an invoked occurrence
@@ -24,7 +24,7 @@ import { encodeFrameChunk } from "./wire-fixture.js";
 const settle = () => new Promise(r => setTimeout(r));
 
 // The `{$frame}` region the changed record introduces is the REGIONS TIER's
-// (`@novajs/web/frames/regions`, loaded through `prepareTier("regions")` at
+// (`@nova_js/web/frames/regions`, loaded through `prepareTier("regions")` at
 // the first record naming one; the hand-applied chunks here announce
 // nothing). Warmed, so this cell pins the #547 guarantee with the tier
 // resident; the load itself is pinned in

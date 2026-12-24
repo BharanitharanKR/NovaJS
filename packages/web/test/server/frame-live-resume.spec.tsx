@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  *
  * Conditional reconnect (Stage 8 B4, RFC 11 §9.5 Server face 2): a frame
  * render given the client's have-list emits only what the client lacks or
@@ -11,7 +11,7 @@
  */
 import { describe, expect, it } from "vitest";
 import { createMemo } from "nova-js";
-import { Loading } from "@novajs/web";
+import { Loading } from "@nova_js/web";
 import { renderServerComponent, frameSkeleton } from "../../frames/src/frame-sink.js";
 import { textDigest } from "../../server-functions/src/shared.js";
 import { record, records, writes, writesSegment } from "./wire.js";

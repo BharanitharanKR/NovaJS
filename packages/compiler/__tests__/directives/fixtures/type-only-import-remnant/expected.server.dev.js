@@ -1,5 +1,5 @@
-import { createServerReference as createServerReference_1 } from "@novajs/web/server-functions";
-import { registerServerReference as registerServerReference_1 } from "@novajs/web/server-functions";
+import { createServerReference as createServerReference_1 } from "@nova_js/web/server-functions";
+import { registerServerReference as registerServerReference_1 } from "@nova_js/web/server-functions";
 import { type Session, verify } from "./server-module";
 import { type Meta, mixedValue, helper } from "./mixed-module";
 export const value = mixedValue;

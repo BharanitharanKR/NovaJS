@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  *
  * #4613: a filter keys a region (`<For each={[filter()]}>`) and an action
@@ -11,7 +11,7 @@
  * back to life in the torn-down region (`RUN_WITH_DISPOSED_OWNER`, twice).
  * A disposed reader is no reader (F-3, D-11): it never runs again.
  */
-import { render } from "@novajs/web";
+import { render } from "@nova_js/web";
 import {
   action,
   createOptimisticStore,

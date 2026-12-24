@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  *
  * A failure an `<Errored>` already contained, whose error the default
  * serializer cannot encode (#4709 review). Since #4709 a value that fails to
@@ -29,7 +29,7 @@ import {
   Loading,
   renderToStream,
   type ServerErrorContext
-} from "@novajs/web";
+} from "@nova_js/web";
 import { provideRequestEvent } from "../../storage/src/index.js";
 import { createMemo } from "nova-js";
 import { settle, watchEscapes } from "./stream-settle-harness.js";

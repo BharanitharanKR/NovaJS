@@ -327,7 +327,7 @@ export interface ServerFunctionsServerConfig {
   /**
    * Establishes the request-event scope for a call — the function passed
    * runs with `event` visible to `getRequestEvent()`. Wire it to
-   * `provideRequestEvent` from `@novajs/web/storage` (or the framework's
+   * `provideRequestEvent` from `@nova_js/web/storage` (or the framework's
    * equivalent). When omitted, falls back to the AsyncLocalStorage instance
    * an established request scope parks on the global.
    */
@@ -606,7 +606,7 @@ export interface HandleServerFunctionOptions {
   wrapInvocation?: WrapInvocationHook;
   /**
    * This request's server error hook, ahead of `configureServerErrors`' (see
-   * `ServerErrorHook` in `@novajs/web`): the function's throw
+   * `ServerErrorHook` in `@nova_js/web`): the function's throw
    * (`handling: "thrown"`) and a failure escaping through its result graph
    * (`"channel"`), once per error per request, before the wire policy applies. Entry-only
    * like `wrapInvocation`: a direct call the body makes during a render
@@ -713,7 +713,7 @@ export function configureServerFunctionsServer(config?: ServerFunctionsServerCon
 
 /**
  * Configures the server runtime: `provideEvent(event, fn)` establishes the
- * request-event scope for a call (e.g. @novajs/web/storage's
+ * request-event scope for a call (e.g. @nova_js/web/storage's
  * provideRequestEvent), `wrapInvocation(run, context)` wraps every server
  * function execution — HTTP dispatch and direct SSR calls alike — with the
  * invocation identity established (see `handleServerFunctionRequest`),
@@ -3906,7 +3906,7 @@ function boundedErrorHeaderValue(message) {
 export const GENERIC_SERVER_ERROR_MESSAGE = "Internal Server Error";
 
 // Build-variant dev flag. The `"_NOVA_DEV_"` string is replaced with a
-// boolean by the bundler packaging this runtime — @novajs/web builds a dev
+// boolean by the bundler packaging this runtime — @nova_js/web builds a dev
 // and a prod copy of its server-functions server entry and selects between
 // them through the `development` export condition, so Vite dev serves full
 // fidelity and every default resolution (plain node, production builds)
@@ -4119,7 +4119,7 @@ export function serverFunctionUrl(fn, ...args) {
  * codec. Resolved against the configured endpoint. Without bound arguments
  * this is `fn.url`; where the reference's own call goes is
  * `serverFunctionUrl`. Present on both entries so isomorphic
- * `@novajs/web/server-functions` imports resolve.
+ * `@nova_js/web/server-functions` imports resolve.
  */
 export function serverFunctionActionUrl(
   fn: ServerFunction | string,
@@ -4135,7 +4135,7 @@ export function serverFunctionActionUrl(fn, ...boundArgs) {
  * meets an action url before the module that declared it has loaded (a
  * router synthesizing an invocation for a server component's form). Answers
  * `null` when the url is not an address. Present on both entries so
- * isomorphic `@novajs/web/server-functions` imports resolve.
+ * isomorphic `@nova_js/web/server-functions` imports resolve.
  */
 export function parseServerFunctionActionUrl(url: string): string | null;
 
@@ -4430,7 +4430,7 @@ function nativePromise(value) {
  * `submission.error` etc. expect), just with no leaked content. The dev
  * build keeps full fidelity (message, stack, own-props) for DX and the dev
  * toolbar inspector. Dev/prod is the BUILD VARIANT, not `NODE_ENV`:
- * `@novajs/web` publishes a dev copy of this entry behind the
+ * `@nova_js/web` publishes a dev copy of this entry behind the
  * `development` export condition (what Vite dev resolves) and the default
  * resolution sanitizes — as does importing the runtime source directly with
  * no bundler signal (fail-safe).
@@ -4445,7 +4445,7 @@ function nativePromise(value) {
  *
  * @example
  * ```ts
- * import { handleServerFunctionRequest } from "@novajs/web/server-functions/server";
+ * import { handleServerFunctionRequest } from "@nova_js/web/server-functions/server";
  * import "virtual:nova-server-function-manifest";
  *
  * // in the server's request handling:

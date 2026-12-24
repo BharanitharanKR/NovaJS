@@ -42,7 +42,7 @@ import {
   isPending,
   NotReadyError,
   refresh
-} from "@novajs/signals";
+} from "@nova_js/signals";
 import {
   enableHydration,
   sharedConfig,

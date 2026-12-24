@@ -5,7 +5,7 @@ import {
   getNextElement,
   hydrate,
   runHydrationEvents
-} from "@novajs/web";
+} from "@nova_js/web";
 
 test.each([
   { removed: true, name: "removed", afterFirstHydration: ["b"] },

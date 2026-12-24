@@ -12,7 +12,7 @@
 // every row they touch. Nothing on the client computes an outcome — the
 // response's markup lands with the server's answer, and the marks go when
 // the submission settles.
-import { query } from "@novajs/router";
+import { query } from "@nova_js/router";
 import { clearCompleted, removeTodo, toggleAll, toggleTodo } from "~/actions";
 import * as db from "~/server/db";
 

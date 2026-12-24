@@ -3,7 +3,7 @@
 // not retain the store engine (store/reconcile/projection/optimistic) —
 // store hydration is reached through adapters parameterized by the core
 // primitive, so only importing a store primitive pays for it.
-import { hydrate, Show, For, Loading, Errored } from "@novajs/web";
+import { hydrate, Show, For, Loading, Errored } from "@nova_js/web";
 import { createSignal, createMemo, lazy } from "nova-js";
 
 const [n, setN] = createSignal(0);

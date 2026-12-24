@@ -3,7 +3,7 @@ import { resolve } from "node:path";
 import { expect, test } from "vitest";
 
 // The merge()/omit() view protocol and the server-scope seams are consumed by
-// `@novajs/web` / `@novajs/universal` through `nova-js/internal`. They are
+// `@nova_js/web` / `@nova_js/universal` through `nova-js/internal`. They are
 // exported from the main entries at runtime (so that subpath shares this
 // module's state) but marked `@internal`, and `stripInternal` keeps them out
 // of the DECLARATIONS — that is what makes them not-public for TypeScript.
@@ -12,7 +12,7 @@ import { expect, test } from "vitest";
 // `@internal` tag fails here, which is how #3454 leaked eleven of these onto
 // the `nova-js` surface without anyone noticing.
 const INTERNAL = [
-  // view protocol (pure @novajs/signals, re-exported by src/internal.ts)
+  // view protocol (pure @nova_js/signals, re-exported by src/internal.ts)
   "mergeSources",
   "mergeView",
   "omitView",
@@ -46,10 +46,10 @@ const INTERNAL = [
   // hydration/SSR coordination object and the dev component brand
   "sharedConfig",
   "$DEVCOMP",
-  // tag-arm core behind dynamicComponent / @novajs/web dynamic (#3907)
+  // tag-arm core behind dynamicComponent / @nova_js/web dynamic (#3907)
   "dynamicCore",
   // the server-component half of client hydration (real on the client
-  // entry, a no-op on the server), installed by @novajs/web/frames' client
+  // entry, a no-op on the server), installed by @nova_js/web/frames' client
   "enableServerComponentHydration"
 ];
 

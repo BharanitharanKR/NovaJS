@@ -1,5 +1,5 @@
-import { createServerReference as createServerReference_1 } from "@novajs/web/server-functions";
-import { registerServerReference as registerServerReference_1 } from "@novajs/web/server-functions";
+import { createServerReference as createServerReference_1 } from "@nova_js/web/server-functions";
+import { registerServerReference as registerServerReference_1 } from "@nova_js/web/server-functions";
 import { track } from "./analytics";
 const serverFunction_1 = registerServerReference_1("handlers.save.saveRecord-32e00052", function saveRecord(data) {
   return track("save", data);

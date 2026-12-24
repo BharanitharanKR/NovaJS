@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  *
  * Server half of the #3567 pair (see test/harness/slot-hydration-3567.tsx).
  * Renders every scenario with renderToString and writes the markup artifact
@@ -15,7 +15,7 @@
  * `children()` accessor and `<For>` rows are pinned as silent.
  */
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
-import { Errored, renderToString } from "@novajs/web";
+import { Errored, renderToString } from "@nova_js/web";
 import { createSignal, OBSERVE } from "nova-js";
 import { scenarios } from "../harness/slot-hydration-3567.jsx";
 import { writeArtifact } from "./artifact-recorder.js";

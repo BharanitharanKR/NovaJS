@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  *
  * The traces tier's HOLD and hydration end — RE-PINNED under frames-rulings
@@ -30,7 +30,7 @@
 import { afterEach, describe, expect, test, vi } from "vitest";
 import { createSignal, flush } from "nova-js";
 import { sharedConfig } from "nova-js/internal";
-import { hydrate } from "@novajs/web";
+import { hydrate } from "@nova_js/web";
 import {
   After,
   captureWarnings,

@@ -1,5 +1,5 @@
 /**
- * The cross-package `_`-field contract with `@novajs/signals`.
+ * The cross-package `_`-field contract with `@nova_js/signals`.
  *
  * Signals' prod and observe artifacts mangle every `_`-prefixed property
  * (scripts/mangle-props.mjs) except a reserved list; the dev artifact is
@@ -15,7 +15,7 @@
  *  - the reserved fields survive in the mangled signals artifacts, and a
  *    private one does not (so a change to the mangler's regex or list shows);
  *  - every `_` field the built client artifacts of nova-js and
- *    @novajs/web touch is either reserved or not a signals field at all.
+ *    @nova_js/web touch is either reserved or not a signals field at all.
  *
  * Requires a prior `pnpm build`.
  */

@@ -9,12 +9,12 @@
     "test:solid-query": "vitest run tests/tanstack-solid-query.spec.ts"
   },
   "dependencies": {
-    "@novajs/babel-plugin": "workspace:*",
-    "@novajs/h": "workspace:*",
-    "@novajs/html": "workspace:*",
-    "@novajs/signals": "workspace:*",
-    "@novajs/universal": "workspace:*",
-    "@novajs/web": "workspace:*",
+    "@nova_js/babel-plugin": "workspace:*",
+    "@nova_js/h": "workspace:*",
+    "@nova_js/html": "workspace:*",
+    "@nova_js/signals": "workspace:*",
+    "@nova_js/universal": "workspace:*",
+    "@nova_js/web": "workspace:*",
     "nova-js": "workspace:*"
   },
   "devDependencies": {

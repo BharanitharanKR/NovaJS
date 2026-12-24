@@ -1,5 +1,5 @@
 {
-  "name": "@novajs/router",
+  "name": "@nova_js/router",
   "description": "Universal router for NovaJS",
   "author": "NovaJS contributors",
   "contributors": [
@@ -45,16 +45,16 @@
   "devDependencies": {
     "@babel/core": "^7.26.0",
     "@babel/preset-typescript": "^7.26.0",
-    "@novajs/babel-plugin": "workspace:*",
-    "@novajs/vite-plugin": "workspace:*",
-    "@novajs/web": "workspace:*",
+    "@nova_js/babel-plugin": "^2.0.5",
+    "@nova_js/vite-plugin": "^3.0.1",
+    "@nova_js/web": "^2.0.6",
     "@rollup/plugin-babel": "6.0.4",
     "@rollup/plugin-node-resolve": "15.3.0",
     "@rollup/plugin-terser": "0.4.4",
     "@types/jest": "^29.5.14",
     "@types/node": "^22.10.0",
     "jsdom": "^25.0.1",
-    "nova-js": "workspace:*",
+    "nova-js": "^2.0.6",
     "prettier": "^3.4.1",
     "rollup": "^4.27.4",
     "typescript": "^5.7.2",
@@ -62,7 +62,7 @@
     "vitest": "^4.1.11"
   },
   "peerDependencies": {
-    "@novajs/web": "^2.0.0",
+    "@nova_js/web": "^2.0.0",
     "filesystem-routing": ">=0.4.0",
     "nova-js": "^2.0.0"
   },

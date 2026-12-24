@@ -134,7 +134,7 @@
     "tanstack-intent"
   ],
   "dependencies": {
-    "@novajs/signals": "workspace:^",
+    "@nova_js/signals": "^2.0.6",
     "seroval": "^1.8.0",
     "seroval-plugins": "^1.8.0"
   },

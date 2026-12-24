@@ -1,11 +1,11 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  */
 // The traces tier — codec face. The container-trace materializer is nova's
 // projection machinery, the store engine's one edge into a server-component
 // page, so the frames client no longer installs it at module load: it is the
-// `trace` TIER (`@novajs/web/frames/trace`, frames savings pass §3 row C3),
+// `trace` TIER (`@nova_js/web/frames/trace`, frames savings pass §3 row C3),
 // loaded through the tier mechanism. On the stream face the SERVER announces
 // it: the sink mints `trace` where it serializes a trace, and the `data`
 // chunk that carries the plugin's node leaves with `tiers: ["trace"]` in-band

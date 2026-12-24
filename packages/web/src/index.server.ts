@@ -67,7 +67,7 @@ export {
 
 /**
  * Build-time constant indicating whether code is running on the server. This
- * is the server entry; the value is `true`. The client entry of `@novajs/web`
+ * is the server entry; the value is `true`. The client entry of `@nova_js/web`
  * sets it to `false`. See the client-entry JSDoc for the canonical guard
  * pattern.
  */
@@ -93,7 +93,7 @@ export type ComponentProps<T extends ValidComponent> =
       : Record<string, unknown>;
 
 // `dynamicComponent` lives in `nova-js`. Re-exported so existing
-// `@novajs/web` imports keep working. The tag arm stays here.
+// `@nova_js/web` imports keep working. The tag arm stays here.
 export type { DynamicOptions } from "nova-js";
 export { dynamicComponent } from "nova-js";
 

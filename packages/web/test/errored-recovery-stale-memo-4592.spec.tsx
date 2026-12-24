@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  *
  * #4592: `<Errored>` recovering while another memo in its content is still
@@ -11,7 +11,7 @@
  * the recovery re-arms the subtree: the Loading has not shown content, so it
  * catches `a:1` and shows its fallback (ruled 2026-11-02, #4627, D-39, F-4).
  */
-import { render } from "@novajs/web";
+import { render } from "@nova_js/web";
 import { createMemo, createSignal, Errored, flush, Loading } from "nova-js";
 import { expect, it } from "vitest";
 

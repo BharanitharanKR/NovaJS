@@ -3,9 +3,9 @@
 // Every tab sees the same table, so it is a `broadcast`: one render on the
 // server, however many tabs are watching.
 import { createMemo, For, Loading, onCleanup } from "nova-js";
-import { dynamicComponent } from "@novajs/web";
-import { broadcast } from "@novajs/web/server-functions";
-import { liveQuery } from "@novajs/router";
+import { dynamicComponent } from "@nova_js/web";
+import { broadcast } from "@nova_js/web/server-functions";
+import { liveQuery } from "@nova_js/router";
 import { watchDatabases } from "~/server/databases";
 import { watchStats } from "~/server/stats";
 

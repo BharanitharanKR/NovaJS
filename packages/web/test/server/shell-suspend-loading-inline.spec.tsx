@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  */
 // A shell suspension above <Errored> (a lazy memo throwing NotReadyError on a
 // request-scoped promise — the router's flash-decode shape) holds the
@@ -8,8 +8,8 @@
 // first must still land in the shell, and nothing above the boundary may
 // re-render on the retry.
 import { describe, expect, test } from "vitest";
-import { renderToStream, dynamic, Errored, Loading } from "@novajs/web";
-import type { JSX } from "@novajs/web";
+import { renderToStream, dynamic, Errored, Loading } from "@nova_js/web";
+import type { JSX } from "@nova_js/web";
 import { createMemo, NotReadyError } from "nova-js";
 import { frameTransformDirectResult, ServerComponentPlugin } from "../../frames/src/frame-sink.js";
 

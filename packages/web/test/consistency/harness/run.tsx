@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  *
  * `runScenario`: build the page a scenario describes (with `support.ts`'s
  * `bootPage` — the production host, the shipped document runtime, the real
@@ -10,7 +10,7 @@
  */
 import { vi } from "vitest";
 import { createSignal, flush, untrack } from "nova-js";
-import { hydrate } from "@novajs/web";
+import { hydrate } from "@nova_js/web";
 import { installServerComponents } from "../../../frames/src/client.js";
 import { prepareTier } from "../../../frames/src/frame-client.js";
 import {

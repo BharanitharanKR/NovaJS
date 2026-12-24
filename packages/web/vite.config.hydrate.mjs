@@ -3,7 +3,7 @@
 import { configDefaults, defineConfig } from "vitest/config";
 // Test JSX compiles with the native Rust compiler by default;
 // `JSX_COMPILER=babel` switches to the Babel transform for A/B.
-import novaPlugin from "@novajs/vite-plugin";
+import novaPlugin from "@nova_js/vite-plugin";
 
 const compiler = process.env.JSX_COMPILER === "babel" ? "babel" : "native";
 import { resolve } from "path";
@@ -45,25 +45,25 @@ export default defineConfig({
     conditions: ["development", "browser"],
     alias: {
       // Subpaths first: aliases match by prefix in order, so the bare
-      // "@novajs/web" entry below would otherwise swallow them. Specs that
+      // "@nova_js/web" entry below would otherwise swallow them. Specs that
       // pull in frames/src/client.ts (which imports the shared server-function
       // client) need these to resolve to source, like the entry itself.
-      "@novajs/web/server-functions/client": resolve(rootDir, "server-functions/src/client.ts"),
+      "@nova_js/web/server-functions/client": resolve(rootDir, "server-functions/src/client.ts"),
       // The frames client lazy-imports the codec through the packaged
       // specifiers (external in its dist build); route them to the runtime
       // source so specs get the same single instance as the client itself.
-      "@novajs/web/serialization/decode": resolve(
+      "@nova_js/web/serialization/decode": resolve(
         rootDir,
         "serialization/src/serializer-decode.ts"
       ),
-      "@novajs/web/serialization": resolve(rootDir, "serialization/src/serializer.ts"),
+      "@nova_js/web/serialization": resolve(rootDir, "serialization/src/serializer.ts"),
       // The frames client's tiers (lazy, through the packaged specifiers) —
       // to the source, for the same single-instance reason.
-      "@novajs/web/frames/trace": resolve(rootDir, "frames/src/trace-tier.ts"),
-      "@novajs/web/frames/regions": resolve(rootDir, "frames/src/regions-tier.ts"),
-      "@novajs/web/frames/assets": resolve(rootDir, "frames/src/assets-tier.ts"),
-      "@novajs/web/frames/wire": resolve(rootDir, "frames/src/wire-tier.ts"),
-      "@novajs/web": resolve(rootDir, "src/index.ts")
+      "@nova_js/web/frames/trace": resolve(rootDir, "frames/src/trace-tier.ts"),
+      "@nova_js/web/frames/regions": resolve(rootDir, "frames/src/regions-tier.ts"),
+      "@nova_js/web/frames/assets": resolve(rootDir, "frames/src/assets-tier.ts"),
+      "@nova_js/web/frames/wire": resolve(rootDir, "frames/src/wire-tier.ts"),
+      "@nova_js/web": resolve(rootDir, "src/index.ts")
     }
   }
 });

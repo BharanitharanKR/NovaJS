@@ -1,4 +1,4 @@
-import { createServerReference as createServerReference_1 } from "@novajs/web/server-functions";
+import { createServerReference as createServerReference_1 } from "@nova_js/web/server-functions";
 import { logError } from "./log";
 // Module-level try/catch orphaned by the rewrite: the declarator inside the
 // try goes (its only read lived in the replaced body), the try/catch itself

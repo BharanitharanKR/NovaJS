@@ -4,7 +4,7 @@ globs: packages/web/**
 alwaysApply: false
 ---
 
-# Nova Web (`@novajs/web`)
+# Nova Web (`@nova_js/web`)
 
 ## Package Role
 
@@ -36,7 +36,7 @@ Additional:
 - `httpStatus`, `httpHeader` (declare status/headers on the current request event)
 - Same flow-control re-exports from `nova-js` as the client entry
 - `isServer: true`, `isDev: boolean` (`_NOVA_DEV_`; the server has a dev build too, `dist/server.dev.js`)
-- Request-event scoping (`provideRequestEvent`, `AsyncLocalStorage`-backed) lives in `@novajs/web/storage`, not in this entry
+- Request-event scoping (`provideRequestEvent`, `AsyncLocalStorage`-backed) lives in `@nova_js/web/storage`, not in this entry
 
 ## Portal Component
 

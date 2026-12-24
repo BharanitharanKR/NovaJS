@@ -1,5 +1,5 @@
 {
-  "name": "@novajs/universal",
+  "name": "@nova_js/universal",
   "description": "Nova's universal runtime for creating custom renderers",
   "version": "2.0.6",
   "author": "NovaJS contributors",
@@ -54,7 +54,7 @@
     "nova-js": "^2.0.6"
   },
   "devDependencies": {
-    "nova-js": "workspace:*"
+    "nova-js": "^2.0.6"
   },
   "contributors": [
     "Ryan Carniato",

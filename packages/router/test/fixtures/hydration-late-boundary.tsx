@@ -1,6 +1,6 @@
 import { createMemo, isHydrating, Loading, Show } from "nova-js";
 import { sharedConfig } from "nova-js/internal";
-import { isServer } from "@novajs/web";
+import { isServer } from "@nova_js/web";
 import { createRouter, query, useIsRouting } from "../../src/index.js";
 
 // Captured before hydration can swap the global for a tracking run.

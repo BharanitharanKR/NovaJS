@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  *
  * Concurrent renders × each render's `serialize`. A finished `renderToString`
  * context lingers as the module-global `sharedConfig.context`, so a write
@@ -7,7 +7,7 @@
  * it belongs to — never by whatever context the global happens to hold.
  */
 import { describe, expect, test } from "vitest";
-import { renderToString, renderToStream, Loading } from "@novajs/web";
+import { renderToString, renderToStream, Loading } from "@nova_js/web";
 import { createMemo, getOwner } from "nova-js";
 import { sharedConfig } from "nova-js/internal";
 import { hydrationRecordKeys } from "../harness/hydration-records.js";

@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  *
  * A sequential `<Reveal>` reveals its boundaries in REGISTRATION order, and a
  * boundary registers when its component renders. A `<For>` of boundaries
@@ -12,7 +12,7 @@
  */
 import { describe, expect, test } from "vitest";
 import { createMemo } from "nova-js";
-import { For, Loading, renderToStream, Reveal } from "@novajs/web";
+import { For, Loading, renderToStream, Reveal } from "@nova_js/web";
 
 function deferred<T>() {
   let resolve!: (value: T | PromiseLike<T>) => void;

@@ -26,7 +26,7 @@
 // The registration is the core's `setConsoleFooter` seam, `@internal` to
 // this package: signals cannot know this package's skill path, and nothing
 // else has a footer to register.
-import { DEV, setConsoleFooter } from "@novajs/signals";
+import { DEV, setConsoleFooter } from "@nova_js/signals";
 
 const SKILLS_URL = "https://github.com/BharanitharanKR/NovaJS/blob/main/packages";
 const SKILL_PATH = "nova-js/skills/reactivity-diagnostics/SKILL.md";
@@ -46,7 +46,7 @@ export function installConsoleFooter(): void {
           `\n[${event.code}] deeper evidence: import { attribution } from "nova-js/attribution"; ` +
           `attribution.enable() explains every re-run — why-chains, costs(), feedback(), ` +
           `history("hold" | "waterfall") — agent loop: ` +
-          `node_modules/@novajs/diagnostics/skills/agent-loops/SKILL.md — ` +
+          `node_modules/@nova_js/diagnostics/skills/agent-loops/SKILL.md — ` +
           `${SKILLS_URL}/diagnostics/skills/agent-loops/SKILL.md`
       : base;
   });

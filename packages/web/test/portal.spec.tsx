@@ -1,10 +1,10 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  */
 import { describe, expect, test, vi } from "vitest";
 import { createSignal, flush, Show, OBSERVE } from "nova-js";
-import { render, Portal } from "@novajs/web";
+import { render, Portal } from "@nova_js/web";
 
 describe("Testing a simple Portal", () => {
   let div = document.createElement("div"),

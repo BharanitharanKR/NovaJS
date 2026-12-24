@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  */
 /**
@@ -13,7 +13,7 @@
  */
 import { afterEach, expect, test, vi } from "vitest";
 import { createMemo, createSignal, flush, For, isPending, latest, Loading } from "nova-js";
-import { render } from "@novajs/web";
+import { render } from "@nova_js/web";
 
 const tick = (ms = 0) => new Promise(r => setTimeout(r, ms));
 let dispose: (() => void) | undefined;

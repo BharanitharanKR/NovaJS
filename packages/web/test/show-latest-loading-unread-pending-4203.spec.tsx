@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  *
  * #4203: a `<Loading>` that `<Show when={latest(gate) ?? gate()}>` mounts

@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  */
 
@@ -18,7 +18,7 @@
  */
 import { describe, expect, test } from "vitest";
 import { action, createOptimistic, createSignal, flush, isPending, latest, Show } from "nova-js";
-import { render } from "@novajs/web";
+import { render } from "@nova_js/web";
 
 const delay = (ms: number) => new Promise<void>(r => setTimeout(r, ms));
 

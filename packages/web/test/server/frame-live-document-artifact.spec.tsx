@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  */
 // The document face of a live server component (Stage 8 B3) — server half.
 // `dynamic(() => room("a"))` over the in-process answer: a promise of the

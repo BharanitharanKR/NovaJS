@@ -2,7 +2,7 @@
 // streams the databases as data after every tick, and the browser renders
 // the table with keyed `<For>`s.
 import { For, Loading, Show, createMemo, createSignal, onSettled } from "nova-js";
-import { broadcast } from "@novajs/web/server-functions";
+import { broadcast } from "@nova_js/web/server-functions";
 import { watchDatabases, type Database } from "~/server/databases";
 
 const getDatabaseData = broadcast(async function* (): AsyncGenerator<Database[]> {

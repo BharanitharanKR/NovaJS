@@ -1,4 +1,4 @@
-import { HydrationScript, type JSX } from "@novajs/web";
+import { HydrationScript, type JSX } from "@nova_js/web";
 
 export default function Document(props: { children?: JSX.Element }) {
   return (

@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  *
  * #3666 follow-up — client half. Replays the artifacts
  * test/server/frame-nonlive-document-3666.spec.tsx wrote and hydrates with
@@ -15,7 +15,7 @@
  */
 import { expect, vi } from "vitest";
 import { flush } from "nova-js";
-import { hydrate } from "@novajs/web";
+import { hydrate } from "@nova_js/web";
 import { installServerComponents } from "../../frames/src/client.js";
 import { createServerReference } from "../../server-functions/src/client.js";
 import { makeHost } from "../lifecycle-matrix/harness.js";
@@ -34,7 +34,7 @@ function loadArtifact(name: string): { shell: string; rest: string } {
 
 // `wrap`: the client source hands the intercept's synchronous answer back
 // inside a promise — what any async wrapper around the server reference does:
-// `"resolve"` models @novajs/router's `query()` (its `handleResponse` is an
+// `"resolve"` models @nova_js/router's `query()` (its `handleResponse` is an
 // `async` function, so `query(fn)()` is always a promise), `"async"` a user's
 // `async () => await getNote(id)` arrow. Since #3666 the instance's memo
 // adopts the server's record, so the wrapper is irrelevant to hydration: no

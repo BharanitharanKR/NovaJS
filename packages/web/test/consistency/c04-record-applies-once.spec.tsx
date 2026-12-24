@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  *
  * C4 — a record applies exactly once, in any drain order.
@@ -24,7 +24,7 @@
  */
 import { afterEach, describe, expect, test, vi } from "vitest";
 import { createRenderEffect } from "nova-js";
-import { hydrate } from "@novajs/web";
+import { hydrate } from "@nova_js/web";
 import {
   bootPage,
   fillHtml,

@@ -1,9 +1,9 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  */
 import { describe, expect, test, vi } from "vitest";
-import { addEvent, render, spread } from "@novajs/web";
+import { addEvent, render, spread } from "@nova_js/web";
 import { createRoot, createSignal, flush } from "nova-js";
 import type { JSX } from "../src/index.js";
 

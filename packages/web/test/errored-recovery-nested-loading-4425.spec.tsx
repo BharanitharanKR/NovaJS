@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  *
  * #4425: an <Errored> showing an async memo's error is refreshed and the
@@ -14,16 +14,7 @@
  * refresh landing is the new answer (D-39).
  */
 import { expect, test } from "vitest";
-import {
-  Errored,
-  For,
-  Loading,
-  Show,
-  createMemo,
-  flush,
-  refresh,
-  type Refreshable
-} from "nova-js";
+import { Errored, For, Loading, Show, createMemo, flush, refresh, type Refreshable } from "nova-js";
 import { render } from "../src/index.js";
 
 const tick = async () => {

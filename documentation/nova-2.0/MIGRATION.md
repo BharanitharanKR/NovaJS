@@ -4,8 +4,8 @@ This is a short, practical guide for migrating from Solid 1.x to Nova 2.0’s AP
 
 ## Quick checklist (start here)
 
-- **Imports**: some 1.x subpath imports moved to `@novajs/*` packages (and store helpers moved into `nova-js`).
-- **JSX types**: web projects should set `jsxImportSource` to `@novajs/web`; `nova-js` no longer owns JSX runtime types.
+- **Imports**: some 1.x subpath imports moved to `@nova_js/*` packages (and store helpers moved into `nova-js`).
+- **JSX types**: web projects should set `jsxImportSource` to `@nova_js/web`; `nova-js` no longer owns JSX runtime types.
 - **Batching/reads**: setters don’t immediately change what reads return; values become visible after the microtask batch flushes (or via `flush()`).
 - **Effects**: `createEffect` is split (compute → apply). Cleanup is usually “return a cleanup function”.
 - **Lifecycle**: `onMount` is replaced by `onSettled` (and it can return cleanup).
@@ -28,7 +28,7 @@ In Nova 2.0, the DOM/web runtime is its own package, and some “subpath imports
 import { render, hydrate } from "nova-js/web";
 
 // 2.0
-import { render, hydrate } from "@novajs/web";
+import { render, hydrate } from "@nova_js/web";
 ```
 
 ```ts
@@ -44,7 +44,7 @@ import { createStore, reconcile, snapshot } from "nova-js";
 import h from "nova-js/h";
 
 // 2.0
-import h from "@novajs/h";
+import h from "@nova_js/h";
 ```
 
 ```ts
@@ -52,7 +52,7 @@ import h from "@novajs/h";
 import html from "nova-js/html";
 
 // 2.0
-import html from "@novajs/html";
+import html from "@nova_js/html";
 ```
 
 ```ts
@@ -60,7 +60,7 @@ import html from "@novajs/html";
 import { createRenderer } from "nova-js/universal";
 
 // 2.0
-import { createRenderer } from "@novajs/universal";
+import { createRenderer } from "@nova_js/universal";
 ```
 
 ### TypeScript JSX: `nova-js` → renderer package
@@ -73,19 +73,19 @@ For web apps, update `tsconfig.json`:
 {
   "compilerOptions": {
     "jsx": "preserve",
-    "jsxImportSource": "@novajs/web"
+    "jsxImportSource": "@nova_js/web"
   }
 }
 ```
 
-If you previously used `"jsxImportSource": "nova-js"` or imported `nova-js/jsx-runtime`, switch to `@novajs/web`:
+If you previously used `"jsxImportSource": "nova-js"` or imported `nova-js/jsx-runtime`, switch to `@nova_js/web`:
 
 ```ts
 // 1.x / earlier 2.0 betas
 import type { JSX, ComponentProps } from "nova-js";
 
 // 2.0
-import type { JSX, ComponentProps } from "@novajs/web";
+import type { JSX, ComponentProps } from "@nova_js/web";
 ```
 
 For renderer-neutral component APIs, use `Element` from `nova-js` instead of `JSX.Element`:
@@ -96,7 +96,7 @@ import type { Component, Element } from "nova-js";
 type Wrapper = Component<{ children?: Element }>;
 ```
 
-For hyperscript JSX, set `jsxImportSource` to `@novajs/h`. Custom renderers should provide their own `jsx-runtime` and `jsx-dev-runtime` type entries. See [RFC 09 — TypeScript and JSX ownership](09-typescript-jsx.md) for the full design.
+For hyperscript JSX, set `jsxImportSource` to `@nova_js/h`. Custom renderers should provide their own `jsx-runtime` and `jsx-dev-runtime` type entries. See [RFC 09 — TypeScript and JSX ownership](09-typescript-jsx.md) for the full design.
 
 ### Batching & reads: values update after flush
 
@@ -519,7 +519,7 @@ import { Dynamic } from "nova-js/web";
 <Dynamic component={isEditing() ? Editor : Viewer} value={value()} />;
 
 // 2.0 — hoist a factory; use it like any component
-import { dynamic } from "@novajs/web";
+import { dynamic } from "@nova_js/web";
 const Active = dynamic(() => (isEditing() ? Editor : Viewer));
 return <Active value={value()} />;
 ```
@@ -770,8 +770,8 @@ These APIs are new additions (not renames of 1.x APIs):
 - **`createMemo` `lazy` option** — defers initial computation until first read; also opts the memo into autodisposal when its subscriber count drops to zero. Non-lazy owned memos live for their owner's lifetime.
 - **`unobserved` callback** — fires when a signal/memo loses all subscribers (resource cleanup).
 - **`dynamic(source)` factory** — `lazy`-style factory that returns a stable component whose identity is driven by a reactive (and optionally async) source. Replaces `createDynamic`; the `<Dynamic>` JSX wrapper is kept but deprecated in its favor.
-- **`clientOnly(() => import(...), { lazy? })`** (`@novajs/web`, hoisted from SolidStart) — wraps a dynamically imported component so it renders only in the browser: the server renders `props.fallback` and never starts the import. Unlike `lazy()`, it avoids Suspense entirely and never server-renders, so it participates in no hydration asset manifest; a mount gate keeps hydration mismatch-free. `{ lazy: true }` defers the import to first render.
-- **`httpStatus(code, text?)` / `httpHeader(name, value, { append? })`** (`@novajs/web`, hoisted from SolidStart) — declare response status/headers during SSR against the request event's `response` head for the lifetime of the calling reactive scope. Scope-tied declarations, not mutations: call them bare in component/reactive-scope bodies (including behind an `if`), and they un-declare on scope disposal. Writes snapshot the prior value and retract it on disposal (a boundary that errors/recovers un-writes rather than stomping to defaults), and both writes and retractions become no-ops once the integration marks the response head `committed` (head derived/sent). No-ops on the client. The primitives are the whole core API — core ships functions only; SolidStart may provide component wrappers for compatibility.
+- **`clientOnly(() => import(...), { lazy? })`** (`@nova_js/web`, hoisted from SolidStart) — wraps a dynamically imported component so it renders only in the browser: the server renders `props.fallback` and never starts the import. Unlike `lazy()`, it avoids Suspense entirely and never server-renders, so it participates in no hydration asset manifest; a mount gate keeps hydration mismatch-free. `{ lazy: true }` defers the import to first render.
+- **`httpStatus(code, text?)` / `httpHeader(name, value, { append? })`** (`@nova_js/web`, hoisted from SolidStart) — declare response status/headers during SSR against the request event's `response` head for the lifetime of the calling reactive scope. Scope-tied declarations, not mutations: call them bare in component/reactive-scope bodies (including behind an `if`), and they un-declare on scope disposal. Writes snapshot the prior value and retract it on disposal (a boundary that errors/recovers un-writes rather than stomping to defaults), and both writes and retractions become no-ops once the integration marks the response head `committed` (head derived/sent). No-ops on the client. The primitives are the whole core API — core ships functions only; SolidStart may provide component wrappers for compatibility.
 - **`ssrSource` option** (`"server"` | `"hybrid"` | `"client"`) — per-primitive hydration policy on memos, function-form signals/stores, projections, and effects: whether the client seeds from the serialized server value (`"server"`, default), seeds then continues an async-iterable compute's stream from it (`"hybrid"` — identical to `"server"` for sync/promise computes), or skips the server value and computes only after hydration (`"client"` — the compute never runs on the server). Pairs with **`deferStream: true`**, which holds the SSR stream flush until the primitive's first value resolves (server-only). See [RFC 05](05-async-data.md).
 - **`renderToStream(...).readable`** — a `Response`-body-ready `ReadableStream` (Uint8Array chunks) alongside the existing `pipe`/`pipeTo`; exactly one consumer per render. See [RFC 12](12-ssr-http.md).
 
@@ -1053,12 +1053,12 @@ If you need a standard Observable/AsyncIterable interface for external consumers
 
 ### Import paths
 
-- **`nova-js/web` → `@novajs/web`**
+- **`nova-js/web` → `@nova_js/web`**
 - **`nova-js/store` → `nova-js`** (store APIs now exported from `nova-js` directly)
-- **`nova-js/h` → `@novajs/h`**
-- **`nova-js/html` → `@novajs/html`**
-- **`nova-js/universal` → `@novajs/universal`**
-- **`jsxImportSource: "nova-js"` → `"@novajs/web"`** for web JSX (`"@novajs/h"` for hyperscript JSX)
+- **`nova-js/h` → `@nova_js/h`**
+- **`nova-js/html` → `@nova_js/html`**
+- **`nova-js/universal` → `@nova_js/universal`**
+- **`jsxImportSource: "nova-js"` → `"@nova_js/web"`** for web JSX (`"@nova_js/h"` for hyperscript JSX)
 
 ### Renames
 
@@ -1097,4 +1097,4 @@ If you need a standard Observable/AsyncIterable interface for external consumers
 - **`attr:` / `bool:` namespaces** → standard attribute behavior
 - **`on:` / `oncapture:`** → `onClick` for Nova events; ref callbacks for native listener options
 - **`Context.Provider`** → use the context directly as provider (`<Context value={...}>`)
-- **`nova-js/jsx-runtime` / `nova-js/jsx-dev-runtime`** → renderer runtime entries such as `@novajs/web/jsx-runtime`
+- **`nova-js/jsx-runtime` / `nova-js/jsx-dev-runtime`** → renderer runtime entries such as `@nova_js/web/jsx-runtime`

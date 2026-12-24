@@ -1,6 +1,6 @@
 // Size comparison: published 0.16.2 (npm, ./baseline/package/dist) vs the
 // local v1 build (../dist) for equivalent app profiles. nova-js and
-// @novajs/web stay external — we are measuring router code only. Reported
+// @nova_js/web stay external — we are measuring router code only. Reported
 // minified (terser) and gzipped.
 import { rollup } from "rollup";
 import { babel } from "@rollup/plugin-babel";
@@ -14,7 +14,7 @@ import { gzipSync } from "node:zlib";
 const here = dirname(fileURLToPath(import.meta.url));
 
 const BASELINE = "./baseline/package/dist/index.js";
-// The `nova` condition is what every bundled project resolves (@novajs/vite-plugin
+// The `nova` condition is what every bundled project resolves (@nova_js/vite-plugin
 // puts it first, SSR or not): index.jsx + the per-module tsc output, compiled by
 // the app's nova preset. The flat dist/index.js only serves no-build usage.
 const V1 = "../dist/index.jsx";
@@ -52,7 +52,7 @@ for (const [name, source] of Object.entries(entries)) {
   const bundle = await rollup({
     input: virtual,
     external: id =>
-      id === "nova-js" || id.startsWith("nova-js/") || id.startsWith("@novajs/web"),
+      id === "nova-js" || id.startsWith("nova-js/") || id.startsWith("@nova_js/web"),
     treeshake: { moduleSideEffects: "no-external" },
     plugins: [
       nodeResolve({

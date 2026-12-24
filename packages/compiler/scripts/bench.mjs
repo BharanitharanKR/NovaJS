@@ -1,4 +1,4 @@
-// Compile-time benchmark: @novajs/babel-plugin vs the native (Oxc) compiler.
+// Compile-time benchmark: @nova_js/babel-plugin vs the native (Oxc) compiler.
 //
 // Compiles the whole Babel fixture corpus under each mode's real options and
 // reports per-compiler wall time plus the speedup factor. Two workloads:

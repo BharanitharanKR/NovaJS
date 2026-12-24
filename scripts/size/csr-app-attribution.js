@@ -1,7 +1,7 @@
 // The CSR app plus the attribution engine, enabled: what an observe-tier
 // consumer that actually turns attribution on ships. The delta against the
 // observe CSR scenario is the engine's whole cost.
-import { render, Show, For, Loading, Errored } from "@novajs/web";
+import { render, Show, For, Loading, Errored } from "@nova_js/web";
 import { createSignal, createMemo, lazy, OBSERVE } from "nova-js";
 import { attribution, formatRerun } from "nova-js/attribution";
 

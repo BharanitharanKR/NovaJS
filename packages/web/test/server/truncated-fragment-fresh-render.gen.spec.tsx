@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  *
  * Server half of test/hydration/truncated-fragment-fresh-render.spec.tsx:
  * renders the fixture and writes its shell plus each later chunk.

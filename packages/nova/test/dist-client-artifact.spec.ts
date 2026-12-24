@@ -11,7 +11,7 @@
  *    root carrying `_name`, so a finding emitted from a component body
  *    locates itself as `["<App>"]`; prod has no such root and no path.
  *
- * Requires a prior `pnpm build`. Each artifact externalizes @novajs/signals,
+ * Requires a prior `pnpm build`. Each artifact externalizes @nova_js/signals,
  * which resolves here to the dev build — the same instance for all three —
  * so `OBSERVE.diagnostics` is one channel regardless of which artifact
  * emitted.
@@ -19,7 +19,7 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, test } from "vitest";
-import { getOwner, OBSERVE as signalsOBSERVE, DEV as signalsDEV } from "@novajs/signals";
+import { getOwner, OBSERVE as signalsOBSERVE, DEV as signalsDEV } from "@nova_js/signals";
 // Relative imports on purpose: they bypass the `nova-js` → source alias.
 // @ts-ignore — dist files have no adjacent type declarations.
 import * as prod from "../dist/nova.js";
@@ -82,7 +82,7 @@ describe("nova-js client artifacts", () => {
   });
 
   // The prod artifact is left out of the first case on purpose: this file
-  // resolves @novajs/signals to its dev build, whose bare no-owner read is a
+  // resolves @nova_js/signals to its dev build, whose bare no-owner read is a
   // `NoOwnerError`. Prod's no-owner context read lives in prod signals and is
   // covered against that artifact in signals' tests/dist-artifacts.test.ts.
   test.each([

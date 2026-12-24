@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  *
  * Element claims fire AFTER an element's initial attributes are applied, and
@@ -14,7 +14,7 @@
  */
 import { afterEach, describe, expect, test } from "vitest";
 import { createMemo, createRoot, createSignal, flush, getOwner, onCleanup, Show } from "nova-js";
-import { Dynamic, registerElementClaim, render } from "@novajs/web";
+import { Dynamic, registerElementClaim, render } from "@nova_js/web";
 
 const delay = <T = void,>(ms: number, value?: T) =>
   new Promise<T>(r => setTimeout(r, ms, value as T));

@@ -45,18 +45,13 @@ type Flat<T> = { [K in keyof T]: T[K] } & {};
 type SegmentsOf<P extends string> = P extends `${infer A}/${infer B}`
   ? [...SegmentsOf<A>, ...SegmentsOf<B>]
   : P extends ""
-  ? []
-  : [P];
+    ? []
+    : [P];
 
-type FilterArg<F> = F extends TypedMatchFilter<infer T>
-  ? T
-  : F extends readonly (infer S)[]
-  ? S
-  : string | number;
+type FilterArg<F> =
+  F extends TypedMatchFilter<infer T> ? T : F extends readonly (infer S)[] ? S : string | number;
 
-type ParamArg<Name extends string, F> = Name extends keyof F
-  ? FilterArg<F[Name]>
-  : string | number;
+type ParamArg<Name extends string, F> = Name extends keyof F ? FilterArg<F[Name]> : string | number;
 
 /** Collects a maximal run of required params (and a trailing splat) into one call's argument tuple. */
 type ParamRun<
@@ -68,10 +63,10 @@ type ParamRun<
   ? H extends `:${string}?`
     ? { args: Args; params: PAcc; rest: Segs }
     : H extends `:${infer N}`
-    ? ParamRun<R, F, [...Args, ParamArg<N, F>], PAcc & { [K in N]: string }>
-    : H extends `*${infer N}`
-    ? { args: [...Args, string | number]; params: PAcc & { [K in N]: string }; rest: R }
-    : { args: Args; params: PAcc; rest: Segs }
+      ? ParamRun<R, F, [...Args, ParamArg<N, F>], PAcc & { [K in N]: string }>
+      : H extends `*${infer N}`
+        ? { args: [...Args, string | number]; params: PAcc & { [K in N]: string }; rest: R }
+        : { args: Args; params: PAcc; rest: Segs }
   : { args: Args; params: PAcc; rest: Segs };
 
 /** The search param types a route end carries: input builds URLs, output is what parsing returns. */
@@ -87,8 +82,7 @@ export interface DefaultSearchTypes {
 
 /** Terminating calls available on every route end: zero-arg, or search object plus optional hash. */
 export interface PathEnd<Sch extends SearchTypes = DefaultSearchTypes, P extends Params = Params>
-  extends TypedPath<P>,
-    TypedSearchPath<Sch["input"], Sch["output"]> {
+  extends TypedPath<P>, TypedSearchPath<Sch["input"], Sch["output"]> {
   (): string;
   (search: Sch["input"], hash?: string): string;
 }
@@ -118,18 +112,18 @@ type ResolvedChildren<C> = C extends () => infer R
     ? M extends { default: infer D }
       ? D
       : M extends { routes: infer D }
-      ? D
-      : M
+        ? D
+        : M
     : never
   : C;
 
 type ChildPaths<C, PAcc extends Params> = [C] extends [undefined]
   ? {}
   : ResolvedChildren<C> extends infer RC
-  ? RC extends readonly unknown[]
-    ? TuplePaths<RC, PAcc>
-    : RouteContrib<RC, PAcc>
-  : never;
+    ? RC extends readonly unknown[]
+      ? TuplePaths<RC, PAcc>
+      : RouteContrib<RC, PAcc>
+    : never;
 
 type TuplePaths<R extends readonly unknown[], PAcc extends Params> = R extends readonly [
   infer H,
@@ -169,8 +163,8 @@ type PathNode<
     ? ParamCallTo<[ParamArg<N, F>], PathNode<R, F, Sch, C, PAcc & { [K in N]?: string }>> &
         PathNode<R, F, Sch, C, PAcc & { [K in N]?: string }>
     : H extends `:${string}` | `*${string}`
-    ? ParamCallNode<Segs, F, Sch, C, PAcc>
-    : { [K in H]: PathNode<R, F, Sch, C, PAcc> }
+      ? ParamCallNode<Segs, F, Sch, C, PAcc>
+      : { [K in H]: PathNode<R, F, Sch, C, PAcc> }
   : PathLeaf<Sch, C, PAcc>;
 
 type ParamCallNode<
@@ -179,26 +173,27 @@ type ParamCallNode<
   Sch extends SearchTypes,
   C,
   PAcc extends Params
-> = ParamRun<Segs, F> extends {
-  args: infer A extends readonly unknown[];
-  params: infer P2 extends Params;
-  rest: infer R2 extends readonly string[];
-}
-  ? ParamCallTo<A, PathNode<R2, F, Sch, C, PAcc & P2>> &
-      (R2 extends readonly [] ? { (...args: [...A, Sch["input"], string?]): string } : {}) &
-      TypedPath<Flat<PAcc & P2>>
-  : never;
+> =
+  ParamRun<Segs, F> extends {
+    args: infer A extends readonly unknown[];
+    params: infer P2 extends Params;
+    rest: infer R2 extends readonly string[];
+  }
+    ? ParamCallTo<A, PathNode<R2, F, Sch, C, PAcc & P2>> &
+        (R2 extends readonly [] ? { (...args: [...A, Sch["input"], string?]): string } : {}) &
+        TypedPath<Flat<PAcc & P2>>
+    : never;
 
 type RouteContrib<Def, PAcc extends Params> = Def extends { path: infer P }
   ? [P] extends [undefined]
     ? ChildPaths<ChildrenOf<Def>, PAcc>
     : P extends readonly string[]
-    ? MultiPathContrib<P, Def, PAcc>
-    : P extends string
-    ? string extends P
-      ? any
-      : PathNode<SegmentsOf<P>, FiltersOf<Def>, SearchTypesOf<Def>, ChildrenOf<Def>, PAcc>
-    : any
+      ? MultiPathContrib<P, Def, PAcc>
+      : P extends string
+        ? string extends P
+          ? any
+          : PathNode<SegmentsOf<P>, FiltersOf<Def>, SearchTypesOf<Def>, ChildrenOf<Def>, PAcc>
+        : any
   : ChildPaths<ChildrenOf<Def>, PAcc>;
 
 type MultiPathContrib<
@@ -226,11 +221,10 @@ export type PathParamsOf<N> = N extends TypedPath<infer P> ? Flat<P> : Params;
 // Runtime
 // ---------------------------------------------------------------------------
 
-const encodeParam = (value: unknown) =>
-  String(value).split("/").map(encodeURIComponent).join("/");
+const encodeParam = (value: unknown) => String(value).split("/").map(encodeURIComponent).join("/");
 
 /**
- * The global Href brand (`@novajs/web` reads the same registry symbol).
+ * The global Href brand (`@nova_js/web` reads the same registry symbol).
  * On a paths node it holds the logical path — the routable pathname before
  * `renderPath` decorates it for display (eg. hash mode's `#` prefix) — so
  * `navigate()` and `redirect()` can route the node while `toString()` keeps
@@ -247,8 +241,7 @@ export function createPathsProxy(
   renderPath: (path: string) => string = p => p,
   base: string = ""
 ): any {
-  const toHref = (pathname: string, suffix: string = "") =>
-    renderPath(pathname || "/") + suffix;
+  const toHref = (pathname: string, suffix: string = "") => renderPath(pathname || "/") + suffix;
 
   function node(pathname: string): any {
     const build = (...args: unknown[]) => {

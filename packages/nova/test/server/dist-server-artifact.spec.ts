@@ -7,7 +7,7 @@
  * `"_NOVA_DEV_"`/`"_NOVA_OBSERVE_"` literals are truthy, so it cannot see
  * whether the replace ran per artifact. `DEV` and `OBSERVE` are the
  * observables: the server entry gates them the same way the client does, so
- * each artifact must expose @novajs/signals' objects for exactly its tier
+ * each artifact must expose @nova_js/signals' objects for exactly its tier
  * (the diagnostics channel server-side findings report through) and
  * `undefined` otherwise. A string scan can't pin this — babel's constant
  * folding erases the marker either way. Requires a prior `pnpm build`.
@@ -21,7 +21,7 @@ import * as prod from "../../dist/server.js";
 import * as observe from "../../dist/server.observe.js";
 // @ts-ignore
 import * as dev from "../../dist/server.dev.js";
-import { DEV as signalsDEV, OBSERVE as signalsOBSERVE } from "@novajs/signals";
+import { DEV as signalsDEV, OBSERVE as signalsOBSERVE } from "@nova_js/signals";
 
 describe("nova-js server artifacts", () => {
   test("dist/server.js (prod) exports DEV and OBSERVE as undefined", () => {
@@ -29,7 +29,7 @@ describe("nova-js server artifacts", () => {
     expect(prod.OBSERVE).toBeUndefined();
   });
 
-  test("dist/server.observe.js exports @novajs/signals' OBSERVE object and no DEV", () => {
+  test("dist/server.observe.js exports @nova_js/signals' OBSERVE object and no DEV", () => {
     // Not a copy or a stub: the very object signals exports, so a subscriber
     // on `OBSERVE.diagnostics` sees server findings without a second channel.
     expect(observe.OBSERVE).toBe(signalsOBSERVE);
@@ -37,7 +37,7 @@ describe("nova-js server artifacts", () => {
     expect(observe.DEV).toBeUndefined();
   });
 
-  test("dist/server.dev.js exports both @novajs/signals objects", () => {
+  test("dist/server.dev.js exports both @nova_js/signals objects", () => {
     expect(dev.OBSERVE).toBe(signalsOBSERVE);
     expect(dev.DEV).toBe(signalsDEV);
     expect(typeof dev.DEV.hooks).toBe("object");

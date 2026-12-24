@@ -1,8 +1,8 @@
 //! nova-refresh HMR transform — the dev-only pass that registers components
 //! with the nova-refresh runtime so edits hot-swap instead of reloading.
 //! Ported from the `nova-refresh` Babel plugin (v0.8.0-next.7, the version
-//! @novajs/vite-plugin ships) with `jsx: false` semantics — the option surface
-//! @novajs/vite-plugin exercises (`{ bundler: 'vite', fixRender: true,
+//! @nova_js/vite-plugin ships) with `jsx: false` semantics — the option surface
+//! @nova_js/vite-plugin exercises (`{ bundler: 'vite', fixRender: true,
 //! jsx: false }`).
 //!
 //! The runtime ABI is frozen: `$$registry()`, `$$component(registry, name,
@@ -43,13 +43,13 @@ pub struct TransformRefreshOptions {
     /// itself.
     pub bundler: Option<String>,
     /// Wrap top-level `render()`/`hydrate()` calls (imported from
-    /// `@novajs/web`) with `hot.dispose` cleanup. Default `true`.
+    /// `@nova_js/web`) with `hot.dispose` cleanup. Default `true`.
     pub fix_render: Option<bool>,
     /// Emit per-component `signature`/`dependencies` metadata for granular
     /// HMR. Default `true`.
     pub granular: Option<bool>,
     /// The Babel plugin's JSX-granularity mode. Only `false` is supported by
-    /// the native port (@novajs/vite-plugin always passes `false`); validated
+    /// the native port (@nova_js/vite-plugin always passes `false`); validated
     /// in `index.js`.
     pub jsx: Option<bool>,
     /// Module the runtime helpers are imported from. Default
@@ -76,7 +76,7 @@ pub fn transform_refresh(
     };
     if options.jsx == Some(true) {
         return Err(Error::from_reason(
-            "transformRefresh does not support `jsx: true` (JSX-granularity mode); pass `jsx: false` like @novajs/vite-plugin does",
+            "transformRefresh does not support `jsx: true` (JSX-granularity mode); pass `jsx: false` like @nova_js/vite-plugin does",
         ));
     }
 

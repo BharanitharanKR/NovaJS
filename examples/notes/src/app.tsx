@@ -3,7 +3,7 @@
 // — and they refresh fine-grained while the shell stands still: unlike the
 // original demo, navigation re-renders only the boundary that changed.
 import { Loading } from "nova-js";
-import { dynamicComponent } from "@novajs/web";
+import { dynamicComponent } from "@nova_js/web";
 import EditButton from "~/components/EditButton";
 import SearchField from "~/components/SearchField";
 import SidebarNoteContent from "~/components/SidebarNoteContent";

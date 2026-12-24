@@ -34,8 +34,8 @@ import { afterAll, afterEach, beforeAll, describe, expect, it } from "vitest";
 import {
   handleServerFunctionRequest,
   registerServerFunction
-} from "@novajs/web/server-functions/server";
-import { createServerReference, deserializeStream } from "@novajs/web/server-functions/client";
+} from "@nova_js/web/server-functions/server";
+import { createServerReference, deserializeStream } from "@nova_js/web/server-functions/client";
 
 const RequestContext = Symbol.for("nova.RequestContext");
 const BODY_FORMAT_HEADER = "X-Server-Function-Format";

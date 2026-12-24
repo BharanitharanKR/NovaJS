@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  */
 /**
@@ -10,7 +10,7 @@
  */
 import { afterEach, expect, test } from "vitest";
 import { createMemo, createSignal, Errored, flush, Loading } from "nova-js";
-import { render, useHead } from "@novajs/web";
+import { render, useHead } from "@nova_js/web";
 
 const tick = () => new Promise(r => setTimeout(r, 0));
 const settle = async () => {

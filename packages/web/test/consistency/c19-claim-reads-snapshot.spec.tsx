@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  *
  * C19 — a claim shows the value it read, and reads what the markup was
@@ -32,7 +32,7 @@
  */
 import { afterEach, beforeAll, describe, expect, test, vi } from "vitest";
 import { createSignal, flush, untrack } from "nova-js";
-import { hydrate } from "@novajs/web";
+import { hydrate } from "@nova_js/web";
 import { prepareTier } from "../../frames/src/frame-client.js";
 import "../../frames/src/client.js";
 import {

@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  *
  * Fixture for solidjs/solid#4809: an async title as the only async read in a
  * streamed `<Loading>`. `plain` registers through `useHead` directly; `meta`
@@ -10,7 +10,7 @@
  * and test/hydration/use-head-loading-4809.spec.tsx (replays them).
  */
 import { createMemo, createProjection, Loading } from "nova-js";
-import { useHead } from "@novajs/web";
+import { useHead } from "@nova_js/web";
 
 const sleep = (ms: number) => new Promise<void>(r => setTimeout(r, ms));
 

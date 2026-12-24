@@ -3,7 +3,7 @@
 // the load folds into the navigation transition — while matching, params,
 // preloads, and `match()` all continue through the resolved routes.
 import { Errored } from "nova-js";
-import { render } from "@novajs/web";
+import { render } from "@nova_js/web";
 import { vi } from "vitest";
 import {
   createRouter,

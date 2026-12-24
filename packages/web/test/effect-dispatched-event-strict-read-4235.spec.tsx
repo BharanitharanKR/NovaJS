@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  *
  * #4235: a DOM call that dispatches events synchronously (`el.focus()`,
@@ -9,7 +9,7 @@
  * STRICT_READ_UNTRACKED — the same as a user-initiated event.
  */
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
-import { render } from "@novajs/web";
+import { render } from "@nova_js/web";
 import { createEffect, createMemo, createRoot, createSignal, createStore, flush } from "nova-js";
 
 let warn: ReturnType<typeof vi.spyOn>;

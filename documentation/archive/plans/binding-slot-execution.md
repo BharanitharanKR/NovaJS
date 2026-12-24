@@ -235,7 +235,7 @@ Each is a change to documented or observable behavior:
 4. Types: `BindingSlot`, `SlotOutput`, `SlotError` in
    `packages/web/frames/src/server.ts`; type tests for each rejected shape
    on both sides.
-5. Docs and skill in the same PR; changeset for `@novajs/web`; the PR
+5. Docs and skill in the same PR; changeset for `@nova_js/web`; the PR
    body lists every change above under its own heading.
 
 G1 (text positions) follows

@@ -4,7 +4,7 @@
  * navigation, native traversal, and async-held transitions. History follows
  * only the canonical source write that actually lands.
  */
-import { render } from "@novajs/web";
+import { render } from "@nova_js/web";
 import { createEffect, createMemo, flush, Loading, untrack } from "nova-js";
 import { vi } from "vitest";
 import {

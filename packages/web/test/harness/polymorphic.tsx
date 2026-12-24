@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  *
  * Kobalte-shaped polymorphic component chain — shared fixture.
  *
@@ -43,7 +43,7 @@ import {
   For,
   type Accessor
 } from "nova-js";
-import { dynamic, type JSX } from "@novajs/web";
+import { dynamic, type JSX } from "@nova_js/web";
 
 // --- Layer 3: Polymorphic ------------------------------------------------
 

@@ -20,8 +20,8 @@
     "clean": "rimraf */dist/"
   },
   "devDependencies": {
-    "@novajs/vite-plugin": "workspace:*",
-    "@novajs/web": "workspace:*",
+    "@nova_js/vite-plugin": "workspace:*",
+    "@nova_js/web": "workspace:*",
     "@types/node": "^25.6.0",
     "rimraf": "^3.0.2",
     "nova-js": "workspace:*",

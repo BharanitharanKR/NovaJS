@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  */
 // jsdom, because a pending dynamic() now streams: the reveal scripts these
@@ -13,7 +13,7 @@
 // lost its patch — its Loading hung forever client-side and hydration
 // emptied the boundary.
 import { describe, expect, test } from "vitest";
-import { renderToStream, Loading, dynamic } from "@novajs/web";
+import { renderToStream, Loading, dynamic } from "@nova_js/web";
 
 const wait = (ms: number) => new Promise(r => setTimeout(r, ms));
 

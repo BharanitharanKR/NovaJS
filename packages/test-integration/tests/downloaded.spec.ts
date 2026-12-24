@@ -79,7 +79,7 @@ describe("Downloaded tests", () => {
       rm("-rf", resolve(join(__dirname, "./fixtures/downloaded")));
     }
 
-    // package nova and @novajs/babel-plugin
+    // package nova and @nova_js/babel-plugin
     packedNovaPkg = pack(resolve(__dirname, "../../nova"));
     packedBabelNovaPkg = pack(resolve(__dirname, "../../babel-plugin"));
     dependencies = [packedNovaPkg, packedBabelNovaPkg];

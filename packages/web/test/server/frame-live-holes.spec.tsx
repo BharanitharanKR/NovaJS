@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  *
  * Live markup holes (Stage 3) through Nova's real SSR compile + reactive
  * core: an async-iterable-fed memo read inside markup makes that hole live —
@@ -9,7 +9,7 @@
  */
 import { describe, expect, it } from "vitest";
 import { createMemo } from "nova-js";
-import { Loading } from "@novajs/web";
+import { Loading } from "@nova_js/web";
 import { renderServerComponent } from "../../frames/src/frame-sink.js";
 import { content, has, values, writesSegment } from "./wire.js";
 

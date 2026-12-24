@@ -3,11 +3,11 @@
  * at the slot border (DR-2 case 3): a server projection crosses a
  * serialization boundary as its TRACE and materializes back into a live local
  * projection. NOT public API (the `nova-js/internal` namespace): consumed by
- * `@novajs/web/frames`' traces tier (`@novajs/web/frames/trace`), which the
+ * `@nova_js/web/frames`' traces tier (`@nova_js/web/frames/trace`), which the
  * frames client loads lazily — the server announces the tier when it
  * serializes a trace, and an un-announced marker in a record's args starts
  * the load itself (frames savings pass §2) — so the store engine
- * (`createProjection` and everything `@novajs/signals/store` drags in, ~8 KB
+ * (`createProjection` and everything `@nova_js/signals/store` drags in, ~8 KB
  * brotli) stays out of a server-component page that never meets one.
  *
  * Its own dist entry, not a member of `nova-js`: that build is one flat
@@ -15,7 +15,7 @@
  * the eager chunk the moment anything imports the binding — a lazy
  * `import("nova-js/internal")` would split off a facade and leave the engine
  * where it was. This module reaches `createProjection` through
- * `@novajs/signals` (per-module files the app bundler can assign to this
+ * `@nova_js/signals` (per-module files the app bundler can assign to this
  * chunk), bundles its own copy of the store hydration adapter
  * (store-hydration.ts — see there: reading the eager slot through the main
  * entry pinned the adapter into every server-component page's entry chunk),
@@ -32,7 +32,7 @@ import {
   NotReadyError,
   runWithOwner,
   type Store
-} from "@novajs/signals";
+} from "@nova_js/signals";
 // Read back from the main entry (external: the app's one instance). Property
 // reads, not named imports, so a server-tier resolution of this entry (which
 // has none of these) stays inert until something calls it.
@@ -130,7 +130,7 @@ function afterHydration(callback: () => void) {
  * after the claim by construction either way. A failure applies in order,
  * after everything queued before it, so it, too, waits on a parked backlog.
  *
- * Consumed by the serialization layer (`@novajs/web/frames`). Declared, not
+ * Consumed by the serialization layer (`@nova_js/web/frames`). Declared, not
  * stripped: this entry's whole surface is the seam, and the subpath's
  * namespace is what makes it non-public.
  */

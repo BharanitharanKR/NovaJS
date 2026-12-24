@@ -1,9 +1,9 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  */
 import { describe, expect, test } from "vitest";
-import { renderToStream, Errored, Loading } from "@novajs/web";
-import type { JSX } from "@novajs/web";
+import { renderToStream, Errored, Loading } from "@nova_js/web";
+import type { JSX } from "@nova_js/web";
 import { createMemo, lazy, NotReadyError } from "nova-js";
 
 const delay = (ms: number) => new Promise(r => setTimeout(r, ms));

@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  *
  * #4374: an `<Errored>` nested under other Erroreds inside a `<Loading>`,
  * its content reading a sync memo `b` that throws once the async memo `a`
@@ -13,7 +13,7 @@
  * writes the chunks test/hydration/errored-midstream-4374.spec.tsx replays.
  */
 import { createMemo, createSignal, Errored, Loading } from "nova-js";
-import { isServer } from "@novajs/web";
+import { isServer } from "@nova_js/web";
 
 const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));
 const RealPromise = Promise;

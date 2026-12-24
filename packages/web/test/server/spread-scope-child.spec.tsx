@@ -1,8 +1,8 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  */
 import { describe, expect, test } from "vitest";
-import { renderToString, renderToStream, Loading } from "@novajs/web";
+import { renderToString, renderToStream, Loading } from "@nova_js/web";
 import { createMemo, NoHydration } from "nova-js";
 
 // A spread element's `() => scope(fn)` child must render as the template path renders it.

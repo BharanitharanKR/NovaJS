@@ -19,14 +19,14 @@
  */
 import { AsyncLocalStorage } from "node:async_hooks";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { markSafeError, respond } from "@novajs/web";
+import { markSafeError, respond } from "@nova_js/web";
 import {
   ERROR_HEADER,
   decodeErrorHeaderValue,
   handleServerFunctionRequest,
   registerServerFunction
-} from "@novajs/web/server-functions/server";
-import { createServerReference } from "@novajs/web/server-functions/client";
+} from "@nova_js/web/server-functions/server";
+import { createServerReference } from "@nova_js/web/server-functions/client";
 
 const RequestContext = Symbol.for("nova.RequestContext");
 

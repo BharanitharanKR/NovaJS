@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  *
  * Server half of the #3574 pair (see test/harness/hybrid-store-handoff-3574
  * .tsx). Renders each variant with renderToStream and writes the chunk

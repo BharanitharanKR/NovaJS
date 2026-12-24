@@ -94,9 +94,9 @@ impl SourceNames {
     }
 }
 
-/// Default runtime import path — same as `@novajs/babel-plugin` and the
+/// Default runtime import path — same as `@nova_js/babel-plugin` and the
 /// deleted `babel-preset-solid`.
-pub(crate) const DEFAULT_MODULE_NAME: &str = "@novajs/web";
+pub(crate) const DEFAULT_MODULE_NAME: &str = "@nova_js/web";
 
 /// Control-flow components auto-imported from [`DEFAULT_MODULE_NAME`].
 pub(crate) const DEFAULT_BUILT_INS: &[&str] = &[
@@ -112,8 +112,8 @@ pub(crate) fn default_built_ins() -> Vec<String> {
 
 /// Rust-native JSX compiler options.
 ///
-/// Defaults match `@novajs/babel-plugin` / the old `babel-preset-solid`:
-/// DOM generate, `@novajs/web`, and the Nova control-flow `builtIns`. The
+/// Defaults match `@nova_js/babel-plugin` / the old `babel-preset-solid`:
+/// DOM generate, `@nova_js/web`, and the Nova control-flow `builtIns`. The
 /// Node adapter applies the same values when those fields are omitted.
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct CompileOptions {
@@ -312,7 +312,7 @@ fn compile_inner(source: &str, options: &CompileOptions) -> Result<CompileOutput
     #[cfg(not(feature = "tsrx"))]
     if tsrx_route {
         return Err(CompileError::configuration(
-            "TSRX sources require a @novajs/compiler build with the `tsrx` feature",
+            "TSRX sources require a @nova_js/compiler build with the `tsrx` feature",
         ));
     }
 
@@ -652,7 +652,7 @@ mod tests {
 
     #[test]
     fn compile_program_matches_compile_for_every_back_end() {
-        let source = r#"import { For } from "@novajs/web";
+        let source = r#"import { For } from "@nova_js/web";
 export const View = props => <div class={props.kind} onClick={props.onClick}>
   <For each={props.items}>{item => <span>{item}</span>}</For>
   {props.ready ? <b>ready</b> : <i>waiting</i>}

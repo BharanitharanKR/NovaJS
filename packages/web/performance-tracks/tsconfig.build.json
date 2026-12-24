@@ -11,7 +11,7 @@
       // from rootDir, so the emit lands at performance-tracks/types/index.d.ts
       // — the path package.json advertises. `nova-js` and its attribution
       // entry resolve through the workspace as published.
-      "@novajs/web": ["../../types/index.d.ts"]
+      "@nova_js/web": ["../../types/index.d.ts"]
     }
   },
   "include": ["./src"]

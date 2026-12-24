@@ -16,8 +16,8 @@ import {
   handleServerFunctionRequest,
   registerServerFunction,
   registerServerReference
-} from "@novajs/web/server-functions/server";
-import { GET, createServerReference } from "@novajs/web/server-functions/client";
+} from "@nova_js/web/server-functions/server";
+import { GET, createServerReference } from "@nova_js/web/server-functions/client";
 // @ts-ignore — the rich-args dist has no adjacent type declarations.
 import { enableRichArguments } from "../../server-functions/dist/rich-args.js";
 

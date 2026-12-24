@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  *
  * #4891: a bound `<select value>` marks its option `selected` while it
  * renders, not in a pass over the finished html. The select's value rides
@@ -8,7 +8,7 @@
  * with no select does no select work at all.
  */
 import { describe, expect, test } from "vitest";
-import { renderToString, renderToStream, Loading } from "@novajs/web";
+import { renderToString, renderToStream, Loading } from "@nova_js/web";
 import { For, Show, createMemo, createSignal } from "nova-js";
 // @ts-expect-error jsdom ships no types; used only to parse the rendered document
 import { JSDOM } from "jsdom";

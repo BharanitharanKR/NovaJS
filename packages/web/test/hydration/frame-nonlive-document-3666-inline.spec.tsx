@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  *
  * #3666 follow-up — NON-LIVE server component under Loading, inline (settled before the shell flush).

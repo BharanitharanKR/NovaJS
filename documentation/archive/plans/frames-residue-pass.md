@@ -1040,7 +1040,7 @@ re-derived; the four non-SC scenarios 0 / 0 on every row. min / br.
 | the field residue (the record fields the ledger reads) | ≈ 106 / 14 | kept: they feed the apply too |
 | **built** | **−965 / −305 → 32,802 / 10,888**; pages **−349 / −335** → 35,722 and 39,412; **`wire.js` 1,922 / 934** (lazy, reported not counted) | +0 min / +5 br over the copy |
 
-**What the tier owns** (`frames/src/wire-tier.ts` → `@novajs/web/frames/wire`,
+**What the tier owns** (`frames/src/wire-tier.ts` → `@nova_js/web/frames/wire`,
 `@internal`): `connect(response, wire, address, binding, host, bump, begin)`
 — a live response's connection: the join of a second loop onto an address
 whose connection is not done (one wire per address; the second loop reads
@@ -1126,7 +1126,7 @@ undefined` from the public `Frame` interface (the ledger is the tier's
 `haveOf(frame)`; approved class). **Moved:** `encodeHaveList` from
 `frame-transport` to the tier (`@internal`); `decodeHaveList` and the
 `FRAME_HAVE_*` constants stay in `frame-transport` (off the client entry
-since step 1). **Added:** the `@novajs/web/frames/wire` export path (the
+since step 1). **Added:** the `@nova_js/web/frames/wire` export path (the
 chunk; its exports `@internal`); `responseHandler.onLive?()` on the sf
 client's `ServerFunctionsClientConfig.responseHandler` (optional; fired at
 a `live()` call before its first fetch); `ServerComponentHandler.onLive()`.

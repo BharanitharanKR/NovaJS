@@ -1,11 +1,11 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  *
  * The live wire tier's timing pin (frames savings pass §1, row "live wire";
  * §3 row C2). The race: a `live()` loop's first response — SSE framing,
  * the loop's wire slot on the call context — reaches the handler before
- * `@novajs/web/frames/wire` has loaded. Lost, the response would be read
+ * `@nova_js/web/frames/wire` has loaded. Lost, the response would be read
  * as a plain frame stream: no join, no supersession, no reconnect with a
  * have-list. The bound: PRELOAD-AT-CALL + AWAIT.
  *
@@ -42,7 +42,7 @@
  */
 import { afterEach, describe, expect, test, vi } from "vitest";
 import { createRoot, createSignal, Loading } from "nova-js";
-import { dynamic } from "@novajs/web";
+import { dynamic } from "@nova_js/web";
 import { installServerComponents } from "../../frames/src/client.js";
 import { tierLoads } from "../../frames/src/frame-client.js";
 import {

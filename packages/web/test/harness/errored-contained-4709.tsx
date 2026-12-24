@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  *
  * Fixtures for #4709 (review): a streamed memo (no `deferStream`) whose
  * rejection an `<Errored>` contains before the first flush, with an error
@@ -11,7 +11,7 @@
  * component runs on both sides: `env.client` picks what `ask` answers.
  */
 import { createMemo } from "nova-js";
-import { Errored } from "@novajs/web";
+import { Errored } from "@nova_js/web";
 
 export const env: {
   client: boolean;

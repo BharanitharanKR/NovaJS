@@ -1,10 +1,10 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  */
 import { describe, expect, test, beforeEach } from "vitest";
 import { enableHydration } from "nova-js";
-import { Dynamic, hydrate } from "@novajs/web";
+import { Dynamic, hydrate } from "@nova_js/web";
 
 enableHydration();
 

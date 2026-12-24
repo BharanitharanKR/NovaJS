@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  *
  * #4240: a lone spread (`<label {...props()} />`) compiled to
  * `ssrElement(tag, props(), ...)`, so `props()` ran in argument position,
@@ -11,7 +11,7 @@
  */
 import { describe, expect, test } from "vitest";
 import { createMemo, Show } from "nova-js";
-import { renderToString } from "@novajs/web";
+import { renderToString } from "@nova_js/web";
 
 const withMemo = () => {
   const title = createMemo(() => "spread");

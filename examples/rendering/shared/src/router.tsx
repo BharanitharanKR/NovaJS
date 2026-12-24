@@ -1,11 +1,5 @@
-import {
-  createContext,
-  createSignal,
-  useContext,
-  type Component,
-  type ParentProps
-} from "nova-js";
-import { isServer } from "@novajs/web";
+import { createContext, createSignal, useContext, type Component, type ParentProps } from "nova-js";
+import { isServer } from "@nova_js/web";
 
 type RouterValue = [
   () => string,

@@ -1,9 +1,9 @@
 /**
- * @jsxImportSource @novajs/web
+ * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  */
 import { afterEach, describe, expect, test, vi } from "vitest";
-import { render } from "@novajs/web";
+import { render } from "@nova_js/web";
 import * as runtimeA from "../src/client.js";
 // A second module instance of the runtime: same code, separate module-level
 // state (`delegatedContainers`, `delegatedEvents`). Stands in for a second
