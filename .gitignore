@@ -29,3 +29,6 @@ packages/test-integration/tests/fixtures/downloaded/
 # vscode devcontainers see issues #419 and #421 for context
 /.devcontainer.json
 /devcontainer
+
+# Written by `napi artifacts` (scripts/first-publish.mjs --fetch-binaries)
+packages/compiler/npm/wasm32-wasi/compiler.wasi.d.cts

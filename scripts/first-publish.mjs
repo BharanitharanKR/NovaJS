@@ -16,7 +16,8 @@
 //   2. `pnpm install && pnpm build:all && pnpm types` on a clean checkout of the
 //      release commit.
 //   3. Pass --fetch-binaries (once per checkout) to download the compiler
-//      binaries GitHub built into the platform packages; `gh` must be logged in.
+//      binaries GitHub built into the platform packages; `gh` must be logged in,
+//      and a Mac needs the Rust toolchain in case it has to build its own.
 import { execFileSync, spawnSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
@@ -39,7 +40,10 @@ function output(command, commandArgs) {
 // The platform binaries GitHub's "Compiler binaries" workflow built, moved
 // into packages/compiler/npm/* the way that workflow's publish job does. The
 // workflow runs only on pushes that touch packages/compiler, so the binaries
-// come from the newest successful run whose packages/compiler matches HEAD's.
+// come from the newest finished run whose packages/compiler matches HEAD's.
+// A macOS target that run has no binary for (GitHub's macOS arm64 runners are
+// often out of capacity) is built here, with the workflow's own command, when
+// this machine is a Mac of that architecture.
 function fetchBinaries() {
   const tree = ref =>
     spawnSync("git", ["rev-parse", `${ref}:packages/compiler`], { encoding: "utf8" });
@@ -51,9 +55,9 @@ function fetchBinaries() {
       "--workflow",
       "compiler-binaries.yml",
       "--status",
-      "success",
+      "completed",
       "--json",
-      "databaseId,headSha",
+      "databaseId,headSha,conclusion",
       "--limit",
       "50"
     ])
@@ -61,12 +65,38 @@ function fetchBinaries() {
   const match = runs.find(r => tree(r.headSha).stdout.trim() === head);
   if (!match)
     throw new Error(
-      'No successful "Compiler binaries" run built this packages/compiler. Push the commit and wait for it.'
+      'No finished "Compiler binaries" run built this packages/compiler. Push the commit and wait for it.'
     );
-  console.log(`compiler binaries: run ${match.databaseId} (${match.headSha.slice(0, 7)})`);
+  console.log(
+    `compiler binaries: run ${match.databaseId} (${match.headSha.slice(0, 7)}, ${match.conclusion})`
+  );
   const dir = "packages/compiler/artifacts";
   fs.rmSync(dir, { recursive: true, force: true });
   run("gh", ["run", "download", String(match.databaseId), "--dir", dir]);
+  const local = `${process.arch === "arm64" ? "aarch64" : "x86_64"}-apple-darwin`;
+  if (process.platform === "darwin" && !fs.existsSync(`${dir}/bindings-${local}`)) {
+    console.log(`compiler binaries: run has no ${local} binary; building it on this Mac`);
+    run(
+      "pnpm",
+      [
+        "exec",
+        "napi",
+        "build",
+        "--platform",
+        "--no-js",
+        "--release",
+        "--strip",
+        "--target",
+        local,
+        "--manifest-path",
+        "./Cargo.toml",
+        "--output-dir",
+        `artifacts/bindings-${local}`
+      ],
+      { cwd: "packages/compiler" }
+    );
+  }
+  const before = new Set(fs.readdirSync("packages/compiler"));
   run(
     "pnpm",
     ["exec", "napi", "artifacts", "--build-output-dir", "artifacts/bindings-wasm32-wasip1-threads"],
@@ -74,6 +104,11 @@ function fetchBinaries() {
       cwd: "packages/compiler"
     }
   );
+  // `napi artifacts` also copies every binary next to the compiler's loader,
+  // where a `compiler.<platform>.node` shadows the local dev build.
+  for (const file of fs.readdirSync("packages/compiler"))
+    if (!before.has(file) && /^compiler\..+\.(node|wasm)$/.test(file))
+      fs.rmSync(`packages/compiler/${file}`);
 }
 
 if (args.has("--fetch-binaries")) fetchBinaries();
