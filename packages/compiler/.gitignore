@@ -8,3 +8,6 @@ compiler.wasi.cjs
 wasi-worker-browser.mjs
 wasi-worker.mjs
 *.wasm
+
+# Binaries downloaded from CI by scripts/first-publish.mjs --fetch-binaries
+artifacts/
