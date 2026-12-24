@@ -99,6 +99,9 @@ const pageAlias = {
   "@novajs/web/frames": "../../packages/web/frames/dist/client.js",
   "@novajs/web/serialization/decode": "../../packages/web/serialization/dist/decode.js",
   "@novajs/web/serialization": "../../packages/web/serialization/dist/serialization.js",
+  // The router is a workspace package: measure the checkout's build, the
+  // per-module `nova` entry a Vite app resolves (see novaConditions below).
+  "@novajs/router": "../../packages/router/dist/index.jsx",
   ...alias
 };
 
@@ -6600,8 +6603,9 @@ module.exports = [
     // Re-record after optimism batch 1 (2026-12-15: #5352, #5213, #5421, #5193, #5364, and #5422 carrying #5272 and #5333; CI size head job 152482524015 on 6e32771, over main @ 19c38aa; the maintainer agreed to the re-record 2026-12-15): cap 41.95 -> 42.03 KB, recorded minified 126,881 -> 126,976 B, measured 42,019 B brotli.
     // 2026-12-18 (#5461 for #5459: dispose() parks an owner its parent's running pass removes, until that pass commits; offset in the floor by creatorPass() and dropping GlobalQueue._dispose, so hello world stays under 10,000 B; CI size check job 155041181250 on 6d0d9ee, over main @ 3750297; the maintainer chose always-in-dispose with offsets, 2026-12-18): 42.03 KB -> 42.06 KB, recorded minified 126,976 -> 127,128 B, measured 42,042 B brotli. Cap at measured + 10 B rounded up to 0.01 KB; recorded minified = measured.
     // 2026-12-19 (#5162: a first load under an open action waits for the commit while a render effect outside its boundary still shows the frame before the write (F-1, F-4); boundaries.ts shownOutside, carries #5227; Loading bundles only; growth accepted by the maintainer 2026-12-19, PR #5477): cap 42.06 -> 42.22 KB, recorded minified 127,128 -> 127,483 B, measured 42,210 B brotli.
-    limit: "42.22 KB",
-    capMinified: 127483,
+    // 2026-12-24 (the router is now the workspace @novajs/router 2.0.1, measured from packages/router, instead of @solidjs/router 2.0.0-next.37 from npm; measured locally with the native compiler and the CI gate): cap 42.22 -> 43.35 KB, recorded minified 127,483 -> 130,613 B, measured 43,337 B brotli. Cap at measured + 10 B rounded up to 0.01 KB; recorded minified = measured.
+    limit: "43.35 KB",
+    capMinified: 130613,
     alias: pageAlias,
     conditions: novaConditions,
     compile: { hydratable: true }
@@ -6867,12 +6871,13 @@ module.exports = [
     // 2026-12-20 (#5484, #5485: a lane pass no longer keeps waiting on a frame it stopped asking for (S-57), and a mount another hold's pass creates stays with that hold when it reads a guess (F-7, F-1); lanes.ts laneStage + enterLane, lane bundles only, +145 B minified; growth accepted by the maintainer 2026-12-20, PR #5486): cap 52.28 -> 52.30 KB, recorded minified 153,089 -> 153,234 B, measured 52,285 B brotli.
     // 2026-12-20 (#5490: a lane pass pending only on a refresh() re-ask no longer makes its lane wait on the frame (S-57, D-34 ¶3); lanes.ts laneWait, lane bundles only, +15 B minified over main @ f61fcd2, CI size job 156203592167, PR #5491): cap 52.30 -> 52.32 KB, recorded minified 153,234 -> 153,253 B, measured 52,304 B brotli.
     // 2026-12-21 (#5509: a memo created inside a guess's render effect reads another hold's flight as that effect does, so a compiled `a() ? x : y` prop no longer leaves a guess-mounted element without its attributes (D-25); core.ts frameRead, lane bundles only, +21 B minified over main @ 5387ef4, CI size job 156638400608; growth accepted by the maintainer 2026-12-21, PR #5510): cap 52.32 -> 52.36 KB, recorded minified 153,253 -> 153,327 B, measured 52,349 B brotli.
-    limit: "52.36 KB",
+    // 2026-12-24 (the router is now the workspace @novajs/router 2.0.1, measured from packages/router, instead of @solidjs/router 2.0.0-next.37 from npm; measured locally with the native compiler and the CI gate): cap 52.36 -> 53.64 KB, recorded minified 153,327 -> 156,858 B, measured 53,630 B brotli. Cap at measured + 10 B rounded up to 0.01 KB; recorded minified = measured.
+    limit: "53.64 KB",
     // An Errored heals when the last reader that caught its error is disposed (#4373, #4384, 2026-10-28, re-recorded over next @ cbc0eebd): recorded minified 140,451 -> 140,509 B (+58 B minified over next's record), measured locally (linux) at 47,516 B brotli. Recorded minified = measured; CI re-bases.
     // Boundary readers keyed by the source they wait on (#4373), with enterLane's tail folded into one else-chain as an offset (-29 B on lane pages) (#4384, 2026-10-28, re-recorded over next @ 1b32ff2e): recorded minified 140,463 -> 140,485 B (+22 B minified over next's record), measured locally (linux) at 47,547 B brotli. Recorded minified = measured; CI re-bases.
     // latest() read inline and through a memo show the same screen (#4284 through a memo; a plain write beside an async memo), 2026-10-29, over next @ 7ebd4a32: recorded minified 140,485 -> 140,983 B (+405 B minified over next), measured locally (linux) at 47,722 B brotli (+162 B over next). A render effect a verdict memo's change re-runs reads as its verdict reader for that pass (`laneDirty`), a pass that read a staging before the frame had a transaction re-derives once as a verdict reader only if the frame parks, `latest()` of a first load in flight in a verdict lane is loading (also through an identity memo, a derived store and `isPending`), a lane's dissolution leaves such a load and the nodes pending on it uninitialized instead of committing `undefined`, a verdict lane born at a seam is judged at it, a pass born in a staged reader stays the frame's on a verdict-memo read (C4, #4010), a plain write beside `latest()` computes once (the seam re-derives a pre-transaction staged reader only if the frame parks), a verdict reader's plain read of a staging in a transaction only a `latest()` opened is the frame's read, so a memo of `latest()` computes once too (D-22; not a pass with no value yet, D-6), and an error stays the display while the memo it came through re-asks, a Loading fallback behind it included (D-39, async-gen 91501 #1831). recompute's CONFIG_VERDICT clear now sits behind the lane engine: -21 B minified on every floor. Correctness; the maintainer: "only flag me if brotli goes more than 20kb" (2026-10-29). Cap unchanged; recorded minified = measured.
     // 2026-11-19 (#5055: markRaw accepts a class; CI size head job 135428351139 on 8d9bf2b, over main @ 7f86b2d): recorded minified 150,907 -> 150,927 B, measured 51,339 B brotli; cap unchanged. Recorded minified = measured.
-    capMinified: 153327,
+    capMinified: 156858,
     alias: pageAlias,
     conditions: novaConditions,
     compile: { hydratable: true }

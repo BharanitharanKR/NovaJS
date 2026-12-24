@@ -12,7 +12,6 @@
     "build": "cd ../.. && pnpm install --frozen-lockfile && pnpm build"
   },
   "devDependencies": {
-    "@novajs/router": "workspace:*",
     "rolldown": "1.2.11"
   }
 }

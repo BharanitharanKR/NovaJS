@@ -1,12 +1,9 @@
 name: CodSpeed
 
+# Manual only until the repository is registered with CodSpeed
+# (https://codspeed.io): without that, the upload fails with 401.
+# Restore the pull_request and push triggers once it is.
 on:
-  pull_request:
-    branches:
-      - main
-  push:
-    branches:
-      - main
   workflow_dispatch:
 
 permissions:
