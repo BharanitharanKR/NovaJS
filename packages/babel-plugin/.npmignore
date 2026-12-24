@@ -4,3 +4,6 @@ test/
 coverage/
 .travis.yml
 *.config.js
+.turbo/
+tsconfig.json
+vite.config.mjs

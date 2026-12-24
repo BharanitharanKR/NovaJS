@@ -20,6 +20,7 @@
 //      and a Mac needs the Rust toolchain in case it has to build its own.
 import { execFileSync, spawnSync } from "node:child_process";
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { distTagFor, packageIsPublished, releasePackages } from "./release-packages.mjs";
 
@@ -41,9 +42,8 @@ function output(command, commandArgs) {
 // into packages/compiler/npm/* the way that workflow's publish job does. The
 // workflow runs only on pushes that touch packages/compiler, so the binaries
 // come from the newest finished run whose packages/compiler matches HEAD's.
-// A macOS target that run has no binary for (GitHub's macOS arm64 runners are
-// often out of capacity) is built here, with the workflow's own command, when
-// this machine is a Mac of that architecture.
+// A macOS target that run has no binary for (GitHub's macOS runners are often
+// out of capacity) is built here on a Mac, with the workflow's own command.
 function fetchBinaries() {
   const tree = ref =>
     spawnSync("git", ["rev-parse", `${ref}:packages/compiler`], { encoding: "utf8" });
@@ -73,28 +73,38 @@ function fetchBinaries() {
   const dir = "packages/compiler/artifacts";
   fs.rmSync(dir, { recursive: true, force: true });
   run("gh", ["run", "download", String(match.databaseId), "--dir", dir]);
-  const local = `${process.arch === "arm64" ? "aarch64" : "x86_64"}-apple-darwin`;
-  if (process.platform === "darwin" && !fs.existsSync(`${dir}/bindings-${local}`)) {
-    console.log(`compiler binaries: run has no ${local} binary; building it on this Mac`);
-    run(
-      "pnpm",
-      [
-        "exec",
-        "napi",
-        "build",
-        "--platform",
-        "--no-js",
-        "--release",
-        "--strip",
-        "--target",
-        local,
-        "--manifest-path",
-        "./Cargo.toml",
-        "--output-dir",
-        `artifacts/bindings-${local}`
-      ],
-      { cwd: "packages/compiler" }
-    );
+  if (process.platform === "darwin") {
+    // Rust installs into ~/.cargo/bin, which a login shell may not have on PATH.
+    const env = {
+      ...process.env,
+      CARGO_NET_GIT_FETCH_WITH_CLI: "true",
+      PATH: `${path.join(os.homedir(), ".cargo", "bin")}${path.delimiter}${process.env.PATH}`
+    };
+    const host = `${process.arch === "arm64" ? "aarch64" : "x86_64"}-apple-darwin`;
+    for (const target of ["aarch64-apple-darwin", "x86_64-apple-darwin"]) {
+      if (fs.existsSync(`${dir}/bindings-${target}`)) continue;
+      console.log(`compiler binaries: run has no ${target} binary; building it on this Mac`);
+      if (target !== host) run("rustup", ["target", "add", target], { env });
+      run(
+        "pnpm",
+        [
+          "exec",
+          "napi",
+          "build",
+          "--platform",
+          "--no-js",
+          "--release",
+          "--strip",
+          "--target",
+          target,
+          "--manifest-path",
+          "./Cargo.toml",
+          "--output-dir",
+          `artifacts/bindings-${target}`
+        ],
+        { cwd: "packages/compiler", env }
+      );
+    }
   }
   const before = new Set(fs.readdirSync("packages/compiler"));
   run(
