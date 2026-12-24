@@ -8,7 +8,7 @@
     "SolidJS contributors"
   ],
   "license": "MIT",
-  "version": "2.0.1",
+  "version": "2.0.2",
   "homepage": "https://github.com/BharanitharanKR/NovaJS/tree/main/packages/router#readme",
   "repository": {
     "type": "git",
@@ -62,9 +62,9 @@
     "vitest": "^4.1.11"
   },
   "peerDependencies": {
-    "@nova_js/web": "^2.0.0",
+    "@nova_js/web": "^2.0.7",
     "filesystem-routing": ">=0.4.0",
-    "nova-js": "^2.0.0"
+    "nova-js": "^2.0.7"
   },
   "peerDependenciesMeta": {
     "filesystem-routing": {

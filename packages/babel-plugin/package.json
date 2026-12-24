@@ -1,7 +1,7 @@
 {
   "name": "@nova_js/babel-plugin",
   "description": "Babel compiler plugin for Nova templates",
-  "version": "2.0.5",
+  "version": "2.0.6",
   "author": "NovaJS contributors",
   "license": "MIT",
   "repository": {

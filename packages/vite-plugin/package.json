@@ -1,6 +1,6 @@
 {
   "name": "@nova_js/vite-plugin",
-  "version": "3.0.1",
+  "version": "3.0.2",
   "description": "NovaJS integration plugin for Vite",
   "type": "module",
   "engines": {
@@ -56,7 +56,7 @@
   "homepage": "https://github.com/BharanitharanKR/NovaJS/tree/main/packages/vite-plugin#readme",
   "dependencies": {
     "@ampproject/remapping": "^2.3.0",
-    "@nova_js/compiler": "^2.0.5",
+    "@nova_js/compiler": "^2.0.6",
     "magic-string": "^0.30.21",
     "merge-anything": "^5.1.7",
     "vitefu": "^1.0.4"
@@ -78,11 +78,11 @@
   },
   "peerDependencies": {
     "@babel/core": "^7.23.3 || ^8.0.0",
-    "@nova_js/babel-plugin": "^2.0.0",
+    "@nova_js/babel-plugin": "^2.0.6",
     "@solidjs/start-devtools": "^1.0.0-next.2",
-    "@nova_js/web": "^2.0.0",
+    "@nova_js/web": "^2.0.7",
     "@testing-library/jest-dom": "^5.16.6 || ^5.17.0 || ^6.0.0 || ^7.0.0",
-    "nova-js": "^2.0.0",
+    "nova-js": "^2.0.7",
     "vite": "^8.0.0 || ^9.0.0"
   },
   "peerDependenciesMeta": {
