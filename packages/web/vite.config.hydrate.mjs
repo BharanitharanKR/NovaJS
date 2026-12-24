@@ -21,11 +21,11 @@ const LOWERED_SKIP =
 const rootDir = resolve(__dirname);
 
 export default defineConfig({
-  // hot: false — nova-refresh wraps top-level components (e.g. the shared
+  // refresh: false — nova-refresh wraps top-level components (e.g. the shared
   // parity-harness scenarios) in HMR wrappers that add owners and break
   // hydration id parity.
   plugins: [
-    novaPlugin({ compiler, hot: false, nova: { dev: true, hydratable: true, ...lowerShow } })
+    novaPlugin({ compiler, refresh: false, nova: { dev: true, hydratable: true, ...lowerShow } })
   ],
   test: {
     environment: "jsdom",

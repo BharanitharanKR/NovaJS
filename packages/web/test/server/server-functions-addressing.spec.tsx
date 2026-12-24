@@ -217,7 +217,7 @@ describe("server-function addressing (#3070, built bundles)", () => {
     try {
       const measure = GET(createServerReference("addr-long-0"));
       // short arguments stay on the cacheable transport
-      expect(await measure("nova")).toBe(5);
+      expect(await measure("nova")).toBe(4);
       // long ones dispatch, uncached, rather than meeting a 414 somewhere
       expect(await measure("x".repeat(3000))).toBe(3000);
     } finally {
