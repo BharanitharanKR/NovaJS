@@ -4111,8 +4111,9 @@ module.exports = [
     // 2026-11-09 (store guess carrier, over next @ eef34fd9d): `OPTIMISTIC_REVERTED` fans a store's guess carrier out per guessed key (attribution.ts, S-59/#4724): measured 30,148 B / 88,918 B minified (+28 B brotli, +76 B minified over the record). 0 B on the core floor and the compiled floor.
     // 2026-11-18 (#5011, #5017 from #5013: a delegated container's capture listener clears the event-owner mark so a re-dispatched Event runs its handlers again; +89 B minified on every bundle with delegation; CI Size run 44281451857, over main @ e57fc3f): cap 30.16 KB -> 30.22 KB, recorded minified 88,918 -> 88,919 B, measured at 30,201 B brotli. Growth accepted by the maintainer (2026-11-18: "We shouldn't block a good pr on size").
     // 2026-12-19 (#5162: a first load under an open action waits for the commit while a render effect outside its boundary still shows the frame before the write (F-1, F-4); boundaries.ts shownOutside, carries #5227; Loading bundles only; growth accepted by the maintainer 2026-12-19, PR #5477): cap 30.22 -> 30.28 KB, recorded minified 88,919 -> 89,176 B, measured 30,264 B brotli.
-    limit: "30.28 KB",
-    capMinified: 89176,
+    // 2026-12-24 (the NovaJS rebrand and the @nova_js npm scope; CI Size head job on f678ff8, run 51536870351, whose base could not build across the scope rename, so the gate fell back to this record; the scope rename alone is +3 B minified against run 51526234345 on a04c968): cap 30.28 -> 30.30 KB, recorded minified 89,176 -> 89,204 B, measured 30,283 B brotli. Cap at measured + 10 B rounded up to 0.01 KB; recorded minified = measured.
+    limit: "30.30 KB",
+    capMinified: 89204,
     alias: observeAlias
   },
   // Compiled-template scenarios (2026-10-05): the four `app:` fixtures above
