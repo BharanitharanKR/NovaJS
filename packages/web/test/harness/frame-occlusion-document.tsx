@@ -20,7 +20,7 @@
  * Shared by test/server/frame-occlusion-document.spec.tsx (writes the
  * artifact) and test/hydration/frame-occlusion-document.spec.tsx.
  */
-import { createMemo, createSignal, Loading, untrack } from "nova-js";
+import { createMemo, createSignal, Loading, untrack } from "@nova_js/core";
 import { dynamic, type JSX } from "@nova_js/web";
 
 export const FID = "frame-occlusion-doc/list";

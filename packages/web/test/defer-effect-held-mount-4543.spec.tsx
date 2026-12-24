@@ -11,7 +11,7 @@ import {
   flush,
   Loading,
   Show
-} from "nova-js";
+} from "@nova_js/core";
 import { render } from "@nova_js/web";
 
 // #4543: `defer: true` skips the effect's first run. An effect created in a

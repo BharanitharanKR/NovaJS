@@ -1,4 +1,4 @@
-import { createRoot, createSignal, flush } from "nova-js";
+import { createRoot, createSignal, flush } from "@nova_js/core";
 import h from "../src/hyperscript.js";
 import * as r from "@nova_js/web";
 

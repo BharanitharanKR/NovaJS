@@ -2,7 +2,7 @@
  * @jsxImportSource @nova_js/web
  * @vitest-environment jsdom
  */
-import { Loading, createMemo, createSignal, flush } from "nova-js";
+import { Loading, createMemo, createSignal, flush } from "@nova_js/core";
 import { describe, expect, test } from "vitest";
 import { Portal, render } from "../src/index.js";
 

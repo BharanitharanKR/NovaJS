@@ -11,7 +11,7 @@
 // The input restores the param on deep links and back/forward; the spinner
 // tracks the pending list.
 import { useSearchParams } from "@nova_js/router";
-import { isPending } from "nova-js";
+import { isPending } from "@nova_js/core";
 
 export default function SearchField() {
   const [search, setParams] = useSearchParams();

@@ -6,7 +6,7 @@ import {
   onSettled,
   getOwner,
   DEV
-} from "nova-js";
+} from "@nova_js/core";
 import { isResponseEnvelope, isServer, type JSX } from "@nova_js/web";
 import {
   createServerReference,

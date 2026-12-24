@@ -1,4 +1,4 @@
-import { createRoot } from "nova-js";
+import { createRoot } from "@nova_js/core";
 import { vi } from "vitest";
 import { query, revalidate } from "../../src/data/query.js";
 import { createMockRouter } from "../helpers.js";

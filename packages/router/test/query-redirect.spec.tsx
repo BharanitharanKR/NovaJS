@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { Errored, createMemo, Loading, type ParentProps } from "nova-js";
+import { Errored, createMemo, Loading, type ParentProps } from "@nova_js/core";
 import { render, respond } from "@nova_js/web";
 import { vi } from "vitest";
 import { createRouter, hashHistory, memoryHistory, query, useSearchParams } from "../src/index.js";

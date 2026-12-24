@@ -7,7 +7,7 @@
 // which under plain Node is a process-level crash.
 import { afterEach, describe, expect, test } from "vitest";
 import { renderToStream } from "@nova_js/web";
-import { createMemo } from "nova-js";
+import { createMemo } from "@nova_js/core";
 import { frameTransformDirectResult } from "../../frames/src/frame-sink.js";
 
 const tick = () => new Promise(r => setTimeout(r));

@@ -3,7 +3,7 @@
  * @vitest-environment jsdom
  */
 import { describe, expect, test } from "vitest";
-import { createMemo, createSignal, flush, Loading } from "nova-js";
+import { createMemo, createSignal, flush, Loading } from "@nova_js/core";
 import { render } from "@nova_js/web";
 
 const delay = <T = void,>(ms: number, value?: T) => new Promise<T>(r => setTimeout(r, ms, value));

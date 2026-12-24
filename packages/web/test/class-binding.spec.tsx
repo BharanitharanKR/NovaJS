@@ -3,7 +3,7 @@
  * @vitest-environment jsdom
  */
 import { describe, expect, test } from "vitest";
-import { createRoot, createSignal, flush } from "nova-js";
+import { createRoot, createSignal, flush } from "@nova_js/core";
 
 describe("class primitive values (#3189)", () => {
   test("dynamic numeric class matches the static form", () => {

@@ -23,7 +23,7 @@ export type {
 // their own names: the engine's from `@nova_js/signals/attribution`, the
 // findings' from `@nova_js/signals`. The record tables (`ArtifactRecords`)
 // are typed straight off the channel's catalogue — `BoundaryEvent` is
-// `nova-js`'s, `InvocationEvent`/`CallEvent`/`FrameEvent` are
+// `@nova_js/core`'s, `InvocationEvent`/`CallEvent`/`FrameEvent` are
 // `@nova_js/web`'s — so those are imported from their packages, not here.
 export type {
   Attribution,

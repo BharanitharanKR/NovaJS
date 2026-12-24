@@ -1,4 +1,4 @@
-import { Show, createSignal, createMemo, createStore } from "nova-js";
+import { Show, createSignal, createMemo, createStore } from "@nova_js/core";
 import { Show as Visible } from "@nova_js/web";
 
 const [user, setUser] = createSignal();

@@ -20,7 +20,7 @@ function typecheck(code) {
     module: ts.ModuleKind.ESNext,
     moduleResolution: ts.ModuleResolutionKind.Bundler,
     paths: {
-      "nova-js": ["packages/nova/src/index.ts"],
+      "@nova_js/core": ["packages/nova/src/index.ts"],
       "@nova_js/web": ["packages/web/src/index.ts"],
       "@nova_js/web/jsx-runtime": ["packages/web/jsx/jsx.d.ts"]
     },
@@ -54,7 +54,7 @@ function createLanguageService(code) {
     module: ts.ModuleKind.ESNext,
     moduleResolution: ts.ModuleResolutionKind.Bundler,
     paths: {
-      "nova-js": ["packages/nova/src/index.ts"],
+      "@nova_js/core": ["packages/nova/src/index.ts"],
       "@nova_js/web": ["packages/web/src/index.ts"],
       "@nova_js/web/jsx-runtime": ["packages/web/jsx/jsx.d.ts"]
     },

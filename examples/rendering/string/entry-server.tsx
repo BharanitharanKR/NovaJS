@@ -1,4 +1,4 @@
-import { Loading } from "nova-js";
+import { Loading } from "@nova_js/core";
 import { renderToString } from "@nova_js/web";
 import manifest from "virtual:nova-manifest";
 import Shell from "../shared/src/components/Shell";

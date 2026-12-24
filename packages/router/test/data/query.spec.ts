@@ -1,4 +1,4 @@
-import { DEV, createRoot } from "nova-js";
+import { DEV, createRoot } from "@nova_js/core";
 import { vi } from "vitest";
 import {
   GET,

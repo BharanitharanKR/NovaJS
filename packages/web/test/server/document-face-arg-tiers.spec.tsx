@@ -30,7 +30,7 @@
 //   (Closed gap — this was the document face's missing value-tier half.)
 import { describe, expect, test } from "vitest";
 import { renderToStream, Loading } from "@nova_js/web";
-import { createMemo } from "nova-js";
+import { createMemo } from "@nova_js/core";
 import { frameTransformDirectResult, ServerComponentPlugin } from "../../frames/src/frame-sink.js";
 
 const wait = (ms: number) => new Promise(r => setTimeout(r, ms));

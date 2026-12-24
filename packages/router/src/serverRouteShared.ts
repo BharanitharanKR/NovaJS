@@ -4,7 +4,7 @@
 // and routing.ts is in every app's eager graph. The heavy half (the helper
 // that builds the branded component) lives in serverRouteComponent.ts and only
 // enters a bundle when an app calls `serverRouteComponent()`.
-import type { Accessor } from "nova-js";
+import type { Accessor } from "@nova_js/core";
 import type { JSX } from "@nova_js/web";
 import type {
   Params,

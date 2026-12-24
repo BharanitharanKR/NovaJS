@@ -20,7 +20,7 @@
  * At release the held occurrence mounts exactly once, from its record.
  */
 import { afterEach, describe, expect, test, vi } from "vitest";
-import { createSignal, flush } from "nova-js";
+import { createSignal, flush } from "@nova_js/core";
 import { hydrate } from "@nova_js/web";
 import {
   After,

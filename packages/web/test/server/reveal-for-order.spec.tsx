@@ -11,7 +11,7 @@
  * that `perf/ssr-suspend-unwind`'s reverted second commit introduced.
  */
 import { describe, expect, test } from "vitest";
-import { createMemo } from "nova-js";
+import { createMemo } from "@nova_js/core";
 import { For, Loading, renderToStream, Reveal } from "@nova_js/web";
 
 function deferred<T>() {

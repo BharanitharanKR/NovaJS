@@ -17,7 +17,7 @@
  * direct-placeholder gap, recorded under 3.3.
  */
 import { afterEach, describe, expect, test, vi } from "vitest";
-import { createRoot, Errored, Loading, resetErrorHalt } from "nova-js";
+import { createRoot, Errored, Loading, resetErrorHalt } from "@nova_js/core";
 import { dynamic, hydrate } from "@nova_js/web";
 import { createServerReference } from "../../server-functions/src/client.js";
 import { frameAddress } from "../../server-functions/src/shared.js";

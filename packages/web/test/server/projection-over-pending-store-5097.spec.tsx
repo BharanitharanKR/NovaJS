@@ -8,7 +8,7 @@
 // waits for the store like a derive that read it, as on the client.
 import { describe, expect, test } from "vitest";
 import { renderToStream } from "@nova_js/web";
-import { createOptimisticStore, createProjection, createStore, Loading } from "nova-js";
+import { createOptimisticStore, createProjection, createStore, Loading } from "@nova_js/core";
 
 const render = (App: () => any) =>
   new Promise<string>((resolve, reject) => {

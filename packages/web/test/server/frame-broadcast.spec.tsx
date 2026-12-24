@@ -10,7 +10,7 @@
  */
 import { AsyncLocalStorage } from "node:async_hooks";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { createMemo, onCleanup } from "nova-js";
+import { createMemo, onCleanup } from "@nova_js/core";
 import { getRequestEvent } from "../../src/server.js";
 import { frameTransformResult } from "../../frames/src/frame-sink.js";
 import {

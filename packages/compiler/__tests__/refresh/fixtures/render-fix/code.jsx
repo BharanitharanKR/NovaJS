@@ -1,6 +1,6 @@
 import { render, hydrate } from '@nova_js/web';
 import * as web from '@nova_js/web';
-import { render as domRender } from 'nova-js/web';
+import { render as domRender } from '@nova_js/core/web';
 
 render(() => 1, document.body);
 hydrate(() => 2, document.body);
@@ -13,5 +13,5 @@ const later = () => {
 };
 if (ready) render(() => 6, el4);
 // This plugin version only matches render/hydrate from @nova_js/web;
-// nova-js/web render is left alone (frozen behavior).
+// @nova_js/core/web render is left alone (frozen behavior).
 domRender(() => 7, el5);

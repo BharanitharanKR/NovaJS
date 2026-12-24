@@ -82,7 +82,7 @@ the client faces in `container-args.spec.tsx`, and the materializer's unit seman
 in nova `test/container-trace.spec.ts`. The materializer is the store engine's one
 edge into a server-component page, so the frames client carries the whole client half
 as its TRACES TIER (`@nova_js/web/frames/trace` — nova's materializer through its own
-`nova-js/internal/container-trace` entry, plus the plugin's revive walk), loaded
+`@nova_js/core/internal/container-trace` entry, plus the plugin's revive walk), loaded
 through the tier mechanism (`prepareTier("trace")`): announced by the server where it
 serializes a trace, held on by the adopt-time sync otherwise (frames savings pass §3
 row C3). Those load paths are pinned in `test/frames-container-lazy-*.spec.tsx`,

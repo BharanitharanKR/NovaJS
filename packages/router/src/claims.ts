@@ -1,5 +1,5 @@
 import { hasServerLinkState, isServer, registerElementClaim, setLinkClaim } from "@nova_js/web";
-import { createRenderEffect, getOwner, isHydrating, onCleanup, untrack } from "nova-js";
+import { createRenderEffect, getOwner, isHydrating, onCleanup, untrack } from "@nova_js/core";
 import type { LinksPlugin, RouterContext } from "./types.js";
 import { isUnderBase, linkMatcher, plainHref } from "./utils.js";
 

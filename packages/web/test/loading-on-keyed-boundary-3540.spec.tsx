@@ -3,7 +3,16 @@
  * @vitest-environment jsdom
  */
 import { describe, expect, test, beforeEach, afterEach, vi } from "vitest";
-import { action, createSignal, createMemo, Loading, Show, latest, flush, OBSERVE } from "nova-js";
+import {
+  action,
+  createSignal,
+  createMemo,
+  Loading,
+  Show,
+  latest,
+  flush,
+  OBSERVE
+} from "@nova_js/core";
 import { render } from "../src/index.js";
 
 beforeEach(() => vi.useFakeTimers());

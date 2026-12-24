@@ -5,7 +5,7 @@
 // outside any owner) is one the records cannot vouch for: it mounts every
 // occurrence left before it applies, as deferred hydration did before edges.
 import { describe, expect, test } from "vitest";
-import { flush } from "nova-js";
+import { flush } from "@nova_js/core";
 import { setLoose } from "../harness/frame-dependency-edges.jsx";
 import { ALL, bootEdges, deferredHydration } from "./frame-dependency-edges-helpers.jsx";
 

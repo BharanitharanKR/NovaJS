@@ -8,7 +8,7 @@
  * an element.
  */
 import { expect, test } from "vitest";
-import { Show, action, createOptimistic, createSignal, flush } from "nova-js";
+import { Show, action, createOptimistic, createSignal, flush } from "@nova_js/core";
 import { render } from "../src/index.js";
 
 async function settle() {

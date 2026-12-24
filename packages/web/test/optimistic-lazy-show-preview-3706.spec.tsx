@@ -19,7 +19,7 @@ import {
   isPending,
   latest,
   Show
-} from "nova-js";
+} from "@nova_js/core";
 import { render } from "../src/index.js";
 
 const tick = () => new Promise<void>(r => setTimeout(r, 0));

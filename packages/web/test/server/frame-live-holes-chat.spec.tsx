@@ -10,7 +10,7 @@
  * completes in bounded time.
  */
 import { describe, expect, it } from "vitest";
-import { createMemo } from "nova-js";
+import { createMemo } from "@nova_js/core";
 import { Loading } from "@nova_js/web";
 import { asyncArg } from "../../frames/src/server.js";
 import { renderServerComponent } from "../../frames/src/frame-sink.js";

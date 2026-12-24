@@ -9,7 +9,7 @@
 // computation, so its write is an owned write. Either way the row is removed
 // and the list keeps updating.
 import { afterEach, expect, test } from "vitest";
-import { createSignal, flush, For, onCleanup, onSettled, resetErrorHalt } from "nova-js";
+import { createSignal, flush, For, onCleanup, onSettled, resetErrorHalt } from "@nova_js/core";
 import { render } from "../src/index.js";
 
 afterEach(() => resetErrorHalt());

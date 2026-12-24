@@ -27,7 +27,7 @@ export default defineConfig({
     conditions: ["development", "browser"],
     alias: {
       "@nova_js/signals": [resolve(rootDir, "../signals/src")],
-      "nova-js": [resolve(rootDir, "../nova/src")],
+      "@nova_js/core": [resolve(rootDir, "../nova/src")],
       "@nova_js/web": [resolve(rootDir, "../web/src")]
     }
   }

@@ -9,7 +9,7 @@
  * gating since a parsed <style> is already applied.
  */
 import * as r from "../../src/server.js";
-import { sharedConfig } from "nova-js/internal";
+import { sharedConfig } from "@nova_js/core/internal";
 
 globalThis.TextEncoder = function () {
   return { encode: v => v };

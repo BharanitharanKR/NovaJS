@@ -15,12 +15,12 @@
  */
 
 // The module's one import, and only for the dev-tier integrity check
-// (`devReportRange`): the diagnostics channel and its console face. `nova-js`
+// (`devReportRange`): the diagnostics channel and its console face. `@nova_js/core`
 // is external to every frames client bundle, so this reaches the same
 // `OBSERVE` the rest of the page runs on — no cross-bundle seam to keep in
 // agreement, unlike the registered-symbol brands this module otherwise
 // duplicates by design. The prod build folds the call out with the gate.
-import { DEV, OBSERVE } from "nova-js";
+import { DEV, OBSERVE } from "@nova_js/core";
 // Replaced per build: the observe tier's flight stamps fold out of prod.
 const IS_OBSERVE = "_NOVA_OBSERVE_" as unknown as boolean;
 

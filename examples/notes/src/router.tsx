@@ -4,7 +4,7 @@
 // a mutation's target URL, so the sidebar list's query lives here too: the
 // root preload names it, on every route, filtered by the search param.
 import { createRouter, defineRoute, intentPreload, query } from "@nova_js/router";
-import { lazy, type ComponentProps } from "nova-js";
+import { lazy, type ComponentProps } from "@nova_js/core";
 import type { Slot } from "@nova_js/web/frames";
 import { format, isToday } from "date-fns";
 import { marked } from "marked";

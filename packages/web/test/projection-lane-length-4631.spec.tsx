@@ -17,7 +17,7 @@ import {
   createProjection,
   createSignal,
   flush
-} from "nova-js";
+} from "@nova_js/core";
 import { render } from "../src/index.js";
 
 type Issue = { id: number; t: string };

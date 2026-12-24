@@ -30,8 +30,8 @@ import {
   renderToString,
   useHead
 } from "@nova_js/web";
-import { createMemo } from "nova-js";
-import type { RecordListener } from "nova-js";
+import { createMemo } from "@nova_js/core";
+import type { RecordListener } from "@nova_js/core";
 import type {
   RenderEvent,
   RenderLive,
@@ -50,7 +50,7 @@ import {
   registerServerFunction,
   registerServerReference
 } from "@nova_js/web/server-functions/server";
-import { OBSERVE } from "nova-js";
+import { OBSERVE } from "@nova_js/core";
 
 type HttpEvent = RequestEvent & { response: ResponseStub };
 
@@ -271,10 +271,10 @@ describe("getTraceContext: derivation", () => {
 
 describe("tiers, in the built artifacts", () => {
   // The provider slot lives on `OBSERVE.server` under a registered symbol
-  // nova-js's server entry owns (one slot across every bundle copy); the web
+  // @nova_js/core's server entry owns (one slot across every bundle copy); the web
   // runtime reaches it by the same name, which is the string that marks the
   // module.
-  const PROVIDER_MARK = "nova-js/observe/server/provider";
+  const PROVIDER_MARK = "@nova_js/core/observe/server/provider";
   test.each(["dist", "server-functions/dist"])(
     "%s: the W3C half ships in prod; the provider slot only in observe/dev",
     dir => {

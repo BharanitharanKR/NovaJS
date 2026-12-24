@@ -9,7 +9,7 @@
  */
 import { describe, expect, test } from "vitest";
 import { renderToString, renderToStream, Loading } from "@nova_js/web";
-import { For, Show, createMemo, createSignal } from "nova-js";
+import { For, Show, createMemo, createSignal } from "@nova_js/core";
 // @ts-expect-error jsdom ships no types; used only to parse the rendered document
 import { JSDOM } from "jsdom";
 import { frameTransformDirectResult, ServerComponentPlugin } from "../../frames/src/frame-sink.js";

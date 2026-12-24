@@ -9,7 +9,7 @@
 // returns (#4720 collected only render effects); a function child mounts
 // under the slot's render effect, which reads the gate's verdict memo.
 import { test, expect } from "vitest";
-import { Show, createMemo, createSignal, latest, flush } from "nova-js";
+import { Show, createMemo, createSignal, latest, flush } from "@nova_js/core";
 import { render } from "../src/index.js";
 const tick = async () => {
   for (let i = 0; i < 4; i++) {

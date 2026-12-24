@@ -24,7 +24,7 @@
  * quiescence and asserts the DOM followed.
  */
 import { afterEach, describe, expect, test } from "vitest";
-import { createSignal, flush } from "nova-js";
+import { createSignal, flush } from "@nova_js/core";
 import { hydrate } from "@nova_js/web";
 import {
   bootPage,

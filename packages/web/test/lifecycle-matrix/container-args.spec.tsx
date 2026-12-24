@@ -27,7 +27,7 @@
 // RESIDENT (warmed below, as the production host has it after that first
 // load) and pin what the two faces do with it. See MATRIX.md.
 import { afterAll, afterEach, beforeAll, describe, expect, test, vi } from "vitest";
-import { createMemo, createRoot, flush, Loading } from "nova-js";
+import { createMemo, createRoot, flush, Loading } from "@nova_js/core";
 import { dynamic } from "../../src/index.js";
 import { installServerComponents } from "../../frames/src/client.js";
 import { prepareTier } from "../../frames/src/frame-client.js";

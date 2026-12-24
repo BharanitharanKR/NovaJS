@@ -23,7 +23,15 @@
  * beside `closed`.
  */
 import { expect, test } from "vitest";
-import { For, Loading, action, createOptimisticStore, createSignal, flush, refresh } from "nova-js";
+import {
+  For,
+  Loading,
+  action,
+  createOptimisticStore,
+  createSignal,
+  flush,
+  refresh
+} from "@nova_js/core";
 import { render } from "../src/index.js";
 
 const tick = async () => {

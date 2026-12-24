@@ -1,4 +1,4 @@
-import { createMemo, getOwner, runWithOwner } from "nova-js";
+import { createMemo, getOwner, runWithOwner } from "@nova_js/core";
 import { isServer } from "@nova_js/web";
 import type {
   StandardSchemaV1,

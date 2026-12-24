@@ -27,9 +27,9 @@
  *       at the content's claim).
  */
 import { afterEach, describe, expect, test, vi } from "vitest";
-import { createSignal, flush } from "nova-js";
+import { createSignal, flush } from "@nova_js/core";
 import { hydrate } from "@nova_js/web";
-import { sharedConfig } from "nova-js/internal";
+import { sharedConfig } from "@nova_js/core/internal";
 import {
   bootPage,
   fillHtml,

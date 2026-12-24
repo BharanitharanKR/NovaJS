@@ -3,7 +3,7 @@
  * @vitest-environment jsdom
  */
 import { afterEach, expect, test, vi } from "vitest";
-import { createMemo, flush, from } from "nova-js";
+import { createMemo, flush, from } from "@nova_js/core";
 import { render } from "@nova_js/web";
 
 let dispose: (() => void) | undefined;

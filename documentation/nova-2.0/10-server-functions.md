@@ -247,7 +247,7 @@ export const feed = live(async (room: string) => {
 });
 
 // client
-import { dynamicComponent } from "nova-js";
+import { dynamicComponent } from "@nova_js/core";
 const Feed = dynamicComponent(() => feed(props.room));
 ```
 

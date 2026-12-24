@@ -10,7 +10,7 @@
 // `boundary.id` and `frame.id` = `invocation.id`.
 //
 // The harness reads the channel by its contract and types the tables off the
-// runtimes' own catalogue (`RecordEvent<K>` — `nova-js`'s `"boundary"` /
+// runtimes' own catalogue (`RecordEvent<K>` — `@nova_js/core`'s `"boundary"` /
 // `"recovery"`, `@nova_js/web`'s `"invocation"` / `"frame"` / `"call"`), so
 // the shape pins below are against those names directly.
 //
@@ -21,7 +21,7 @@ import { AsyncLocalStorage } from "node:async_hooks";
 import { afterAll, beforeAll, describe, expect, test, vi } from "vitest";
 import { Loading, renderToStream, useHead } from "@nova_js/web";
 import type { CallEvent, FrameEvent, InvocationEvent, JSX } from "@nova_js/web";
-import { createMemo, createSignal, type BoundaryEvent, type RecoveryEvent } from "nova-js";
+import { createMemo, createSignal, type BoundaryEvent, type RecoveryEvent } from "@nova_js/core";
 import {
   artifactToJSONL,
   captureArtifact,

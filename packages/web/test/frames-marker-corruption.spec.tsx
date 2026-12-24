@@ -9,7 +9,7 @@
 // on the console — the same channel the server's findings ride, so a consumer
 // sees the client-detected corruption beside them.
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
-import { OBSERVE, createRoot, flush, Loading } from "nova-js";
+import { OBSERVE, createRoot, flush, Loading } from "@nova_js/core";
 import { dynamic } from "../src/index.js";
 import { installServerComponents, createFrameHost } from "../frames/src/client.js";
 import { createJSONDataTable } from "../serialization/src/serializer.js";

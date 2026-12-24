@@ -24,7 +24,7 @@
     "@nova_js/web": "workspace:*",
     "@types/node": "^25.6.0",
     "rimraf": "^3.0.2",
-    "nova-js": "workspace:*",
+    "@nova_js/core": "workspace:*",
     "typescript": "^6.0.2",
     "vite": "^8.0.0"
   },

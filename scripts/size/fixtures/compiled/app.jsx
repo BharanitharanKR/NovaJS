@@ -19,7 +19,7 @@
 // - a store beside signals and memos.
 //
 // Shared by csr.jsx and hydrating.jsx; only the compile mode differs.
-import { createMemo, createSignal, createStore, lazy, merge, omit } from "nova-js";
+import { createMemo, createSignal, createStore, lazy, merge, omit } from "@nova_js/core";
 
 const Stats = lazy(() => import("./stats.jsx"));
 

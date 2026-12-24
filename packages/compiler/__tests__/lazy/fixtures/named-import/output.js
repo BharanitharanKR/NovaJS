@@ -1,4 +1,4 @@
-import { lazy } from "nova-js";
+import { lazy } from "@nova_js/core";
 const Home = lazy(() => import("./Home"), void 0, "__NOVA_LAZY_MODULE__:./Home");
 // Options bag in second position: the placeholder pads into the third slot.
 const AboutPage = lazy(() => import("./Pages"), { export: "AboutPage" }, "__NOVA_LAZY_MODULE__:./Pages");

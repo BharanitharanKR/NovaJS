@@ -14,7 +14,7 @@
  * it with `SSR_LIVE_HOLE_LATCHED`.
  */
 import { describe, expect, test, vi } from "vitest";
-import { createMemo, For, OBSERVE } from "nova-js";
+import { createMemo, For, OBSERVE } from "@nova_js/core";
 import { Loading } from "@nova_js/web";
 import { renderServerComponent } from "../../frames/src/frame-sink.js";
 import { content, values } from "./wire.js";

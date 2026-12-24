@@ -1,4 +1,4 @@
-import { createEffect, createMemo, createRoot, createSignal } from "nova-js";
+import { createEffect, createMemo, createRoot, createSignal } from "@nova_js/core";
 import { RouterContext } from "../src/types.js";
 import { vi } from "vitest";
 

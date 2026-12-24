@@ -20,7 +20,7 @@ import {
   isPending,
   Loading,
   Show
-} from "nova-js";
+} from "@nova_js/core";
 import { memo, render } from "../src/index.js";
 
 const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));

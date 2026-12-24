@@ -1,4 +1,4 @@
-import { createSignal, flush } from "nova-js";
+import { createSignal, flush } from "@nova_js/core";
 import { render } from "@nova_js/web";
 
 const [rows, setRows] = createSignal([

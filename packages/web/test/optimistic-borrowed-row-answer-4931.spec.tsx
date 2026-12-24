@@ -3,7 +3,7 @@
  * @vitest-environment jsdom
  */
 import { test, expect } from "vitest";
-import { For, action, createMemo, createOptimisticStore, createSignal, flush } from "nova-js";
+import { For, action, createMemo, createOptimisticStore, createSignal, flush } from "@nova_js/core";
 import { render } from "../src/index.js";
 
 type Row = { id: number; title: string; done: number; total: number };

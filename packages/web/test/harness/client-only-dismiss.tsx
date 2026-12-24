@@ -6,7 +6,7 @@
  * (test/server/client-only-dismiss.gen.spec.tsx) writes the chunks the client
  * spec (test/hydration/client-only-dismiss.spec.tsx) replays.
  */
-import { createMemo, createSignal, Loading, Show } from "nova-js";
+import { createMemo, createSignal, Loading, Show } from "@nova_js/core";
 import { clientOnly } from "@nova_js/web";
 
 const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));

@@ -1,4 +1,4 @@
-import { Component, Show } from "nova-js";
+import { Component, Show } from "@nova_js/core";
 
 import type { StoryDefinition } from "../types";
 

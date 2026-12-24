@@ -15,7 +15,7 @@
 // This suite imports source (the dev tier), so the dev checks are live.
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { Errored, Loading, renderToStream } from "@nova_js/web";
-import { OBSERVE, createMemo, lazy } from "nova-js";
+import { OBSERVE, createMemo, lazy } from "@nova_js/core";
 import type { JSX } from "@nova_js/web";
 
 const delay = (ms: number) => new Promise(r => setTimeout(r, ms));

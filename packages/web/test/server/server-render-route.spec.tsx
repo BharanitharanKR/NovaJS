@@ -24,7 +24,7 @@
 //    `fn()` and nothing is kept.
 import { afterEach, describe, expect, test } from "vitest";
 import { renderToStream, renderToString } from "@nova_js/web";
-import { OBSERVE, type NavigationRef } from "nova-js";
+import { OBSERVE, type NavigationRef } from "@nova_js/core";
 import type { RenderEvent, RenderLive } from "@nova_js/web";
 
 type Record = { event: RenderEvent; live: RenderLive };

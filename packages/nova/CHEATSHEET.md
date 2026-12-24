@@ -1,6 +1,6 @@
 # Nova 2.0 — Cheatsheet
 
-One-page reference for Nova 2.0. Every API exists in `nova-js` unless noted. DOM APIs are in `@nova_js/web`.
+One-page reference for Nova 2.0. Every API exists in `@nova_js/core` unless noted. DOM APIs are in `@nova_js/web`.
 
 > **AI codegen warning.** Nova is **not React**, and 2.0 is **not 1.x**. Both priors are dominant bug sources here — distrust pattern-matching from either. The bottom of this file lists 2.0-specific corrections; read them before generating code.
 
@@ -46,16 +46,16 @@ import {
   children,
   lazy,
   createUniqueId
-} from "nova-js";
+} from "@nova_js/core";
 
 import { render, hydrate, Portal, dynamic, Dynamic } from "@nova_js/web";
 ```
 
 Web projects should configure TypeScript with `"jsxImportSource": "@nova_js/web"`.
-`nova-js` no longer provides `nova-js/jsx-runtime`; renderer packages own JSX types.
+`@nova_js/core` no longer provides `@nova_js/core/jsx-runtime`; renderer packages own JSX types.
 
 Old subpaths are gone:
-`nova-js/web` → `@nova_js/web`. `nova-js/store` → `nova-js`. `nova-js/h` → `@nova_js/h`. `nova-js/html` → `@nova_js/html`. `nova-js/universal` → `@nova_js/universal`.
+`@nova_js/core/web` → `@nova_js/web`. `@nova_js/core/store` → `@nova_js/core`. `@nova_js/core/h` → `@nova_js/h`. `@nova_js/core/html` → `@nova_js/html`. `@nova_js/core/universal` → `@nova_js/universal`.
 
 ---
 
@@ -613,7 +613,7 @@ Common dev-mode warnings/errors you may hit:
 - **Top-level reactive read in component body** (`STRICT_READ_UNTRACKED`) — move the read to where the value is used: JSX, a function or `createMemo`, an effect's compute, inside the event handler, or an accessor handed to the hook (`useThing(() => props.id)`). Seed local state with `createSignal(() => props.initial)`. **Never wrap the read in `untrack` to silence it**: the value still never updates, and the warning was the only sign. Hooks and adapters take accessors and read them in their own memos and effects.
 - **Write under owned scope** — move setters into event handlers / `onSettled` (`untrack` does NOT exempt writes: the guard is owner-based, and untrack only stops tracking), or opt in with `{ ownedWrite: true }`.
 - **Strict read untracked** — extract values in the compute phase; don't read store proxies inside the effect callback.
-- **Multiple Nova instances** — single `nova-js` install required.
+- **Multiple Nova instances** — single `@nova_js/core` install required.
 
 Each diagnostic has a code (see RFC 08 / runtime error message) — search the docs by code.
 
@@ -704,10 +704,10 @@ If your training data is 1.x, these are the corrections. **Read this before gene
 
 ### Imports moved
 
-- `nova-js/web` → `@nova_js/web`
-- `nova-js/store` → `nova-js` (store APIs moved into core)
-- `nova-js/h` / `nova-js/html` / `nova-js/universal` → `@nova_js/h` / `@nova_js/html` / `@nova_js/universal`
-- `jsxImportSource: "nova-js"` → `"@nova_js/web"` for web JSX (`@nova_js/h` for hyperscript JSX)
+- `@nova_js/core/web` → `@nova_js/web`
+- `@nova_js/core/store` → `@nova_js/core` (store APIs moved into core)
+- `@nova_js/core/h` / `@nova_js/core/html` / `@nova_js/core/universal` → `@nova_js/h` / `@nova_js/html` / `@nova_js/universal`
+- `jsxImportSource: "@nova_js/core"` → `"@nova_js/web"` for web JSX (`@nova_js/h` for hyperscript JSX)
 
 ### Renames
 

@@ -3,10 +3,10 @@
  * @vitest-environment jsdom
  */
 import { describe, expect, test } from "vitest";
-import { createRoot, createSignal, Repeat, flush } from "nova-js";
+import { createRoot, createSignal, Repeat, flush } from "@nova_js/core";
 import { insert, Repeat as WebRepeat } from "../src/index.js";
 
-test("nova-js/web re-exports Repeat", () => {
+test("@nova_js/core/web re-exports Repeat", () => {
   expect(WebRepeat).toBe(Repeat);
 });
 

@@ -10,11 +10,11 @@
  *   a derived store hydrates it (the slot and the wrapper are both in the
  *   flat `nova.js`; a page with no eager store wrapper shakes the install
  *   and this module with it, as the no-stores app shows).
- * - `nova-js/internal/container-trace` — the frames traces tier, a LAZY
+ * - `@nova_js/core/internal/container-trace` — the frames traces tier, a LAZY
  *   chunk — needs the same adapter for a materialized server projection, and
  *   bundles ITS OWN COPY of this module (rollup.config.js: this file is
  *   bundled into `dist/container-trace.js`, with the `./hydration.js` import
- *   below resolved to the external `nova-js`). Reading the eager slot from
+ *   below resolved to the external `@nova_js/core`). Reading the eager slot from
  *   the lazy chunk instead (`core.withStoreHydration`, the shape before this
  *   split) pinned every adapter into the entry chunk of a server-component
  *   page that never creates a client store — 2.5 KB minified / 0.65 KB brotli
@@ -25,11 +25,11 @@
  * module-level state. Every piece of shared state — `sharedConfig`, the
  * hydration-end callbacks (`onHydrationEnd`), the latch set behind
  * `readSerializedOrCompute`, the `UNASKED` sentinel, the trace run
- * (`subFetch`) — is reached through `h`, the one `nova-js` instance.
+ * (`subFetch`) — is reached through `h`, the one `@nova_js/core` instance.
  * Member reads on the namespace binding, never a destructure (the discipline
  * container-trace.ts documents): the bundler rewrites them to named imports
  * of that instance, and a server-tier resolution of the trace entry, whose
- * `nova-js` has none of these, stays inert until something calls it.
+ * `@nova_js/core` has none of these, stays inert until something calls it.
  */
 import {
   getOwner,

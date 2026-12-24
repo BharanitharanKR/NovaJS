@@ -19,7 +19,7 @@ import {
   createOptimisticStore,
   refresh,
   flush
-} from "nova-js";
+} from "@nova_js/core";
 import { render } from "../src/index.js";
 const tick = async () => {
   for (let i = 0; i < 4; i++) {

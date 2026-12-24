@@ -1,4 +1,4 @@
-import { Loading } from "nova-js";
+import { Loading } from "@nova_js/core";
 import { Router, paths } from "./router";
 
 // The render-prop child is the root layout: it stays mounted while the matched

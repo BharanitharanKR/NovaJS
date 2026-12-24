@@ -1,4 +1,4 @@
-import { createMemo, createSignal, Errored, Loading } from "nova-js";
+import { createMemo, createSignal, Errored, Loading } from "@nova_js/core";
 
 interface Item {
   title: string;

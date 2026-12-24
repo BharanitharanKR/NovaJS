@@ -9,13 +9,13 @@ let root: string;
 
 beforeAll(async () => {
   root = await mkdtemp(path.join(tmpdir(), 'nova-ssr-worker-'));
-  // Mirrors the export map of nova-js: `worker` selects the server build.
-  const nova = path.join(root, 'node_modules/nova-js');
+  // Mirrors the export map of @nova_js/core: `worker` selects the server build.
+  const nova = path.join(root, 'node_modules/@nova_js/core');
   await mkdir(nova, { recursive: true });
   await writeFile(
     path.join(nova, 'package.json'),
     JSON.stringify({
-      name: 'nova-js',
+      name: '@nova_js/core',
       version: '2.0.0',
       type: 'module',
       exports: {
@@ -31,7 +31,7 @@ beforeAll(async () => {
   await writeFile(path.join(nova, 'server.js'), 'export const build = "server";\n');
   await writeFile(path.join(nova, 'browser.js'), 'export const build = "browser";\n');
   await writeFile(path.join(root, 'package.json'), JSON.stringify({ name: 'app', type: 'module' }));
-  await writeFile(path.join(root, 'entry.js'), "export { build } from 'nova-js';\n");
+  await writeFile(path.join(root, 'entry.js'), "export { build } from '@nova_js/core';\n");
 });
 
 afterAll(async () => {
@@ -59,7 +59,7 @@ async function buildSsr(ssr: Record<string, unknown>) {
 }
 
 describe('ssr.target webworker', () => {
-  // #153: the webworker SSR build resolved the browser build of nova-js.
+  // #153: the webworker SSR build resolved the browser build of @nova_js/core.
   it('resolves the server build through the worker condition', async () => {
     const code = await buildSsr({ target: 'webworker' });
     expect(code).toContain('"server"');

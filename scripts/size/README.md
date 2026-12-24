@@ -113,7 +113,7 @@ that splits this way (its ledger note says why).
 
 Scenarios bundle for the browser unless they set `platform`/`conditions`.
 The `server:` scenarios bundle for Node (Rolldown's node conditions, no
-`development`) with `nova-js`/`@nova_js/web` aliased to their
+`development`) with `@nova_js/core`/`@nova_js/web` aliased to their
 `dist/server.js` — what the `node` export condition selects — and seroval
 bundled from `@nova_js/web`'s own dependency edge, as the page scenarios
 bundle it.
@@ -129,7 +129,7 @@ the table is in the switch PR and each scenario's ledger note in
 plus `@nova_js/router` 2.0 — the Nova 2 line (`2.0.0-next.*`), a
 devDependency of this directory pinned exactly like Rolldown (a router
 upgrade is a re-base, recorded like any other cap change). It resolves from
-this directory's `node_modules`; its `nova-js` / `@nova_js/web` imports go
+this directory's `node_modules`; its `@nova_js/core` / `@nova_js/web` imports go
 through the page alias to the built dists like everything else, and
 `.npmrc`'s `legacy-peer-deps` keeps npm from installing those peers from the
 registry for nothing. The router's own modules report as the `other`

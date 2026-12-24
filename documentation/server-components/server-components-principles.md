@@ -3,7 +3,7 @@
 **Status:** Accepted design basis for the post-`0.50.0-next.35` architecture pass.
 **Audience:** anyone changing `frame-client.js`, `frame-transport.js`, `frame-sink.js`, the
 document inline scripts in `server.js`, or Nova's frames integration
-(`@nova_js/web/frames`, `nova-js` hydration).
+(`@nova_js/web/frames`, `@nova_js/core` hydration).
 **Relationship to other docs:** [`server-components.md`](server-components.md) is the
 usage-first spec, [`frame-streams-rfc.md`](frame-streams-rfc.md) is the wire format.
 This document sits underneath both: it states the axioms the system is derived from,
@@ -65,7 +65,7 @@ gate, a second "done" — has cited the wrong document.
   [`packages/signals/docs/SPEC-ASYNC-SEMANTICS.md`](../../packages/signals/docs/SPEC-ASYNC-SEMANTICS.md)
   (the L2 hold model: rulings 1–9 and the A-rules) is the governing document for
   anything async in this layer, with `documentation/nova-2.0/05-async-data.md` for
-  the `<Loading>` rules and `nova-js` hydration for "done": **the frames layer adds
+  the `<Loading>` rules and `@nova_js/core` hydration for "done": **the frames layer adds
   a transport, never a second model.** Outward, a frame is one async value — the
   enclosing `<Loading>` and hydration-done wait for its first flush, a refetch or
   switch is a new question under the supersession rules; inward, its server
@@ -493,7 +493,7 @@ suite; the shim-backed twins in the runtime's own
   later yields are the adopted client's story, per §10 of
   generator-only-model.md) and the record ships the complete sequence.
   Both are SEATS on the runtime's shared multicast of the source
-  (`shareAsyncIterable`, nova-js/server: one pump, a log trimmed to the
+  (`shareAsyncIterable`, @nova_js/core/server: one pump, a log trimmed to the
   slowest open seat, the last seat out closes the source) — the same seat
   the server component's own memo over that source takes, and the same one
   the border walk (`toBorderForm`) hands the serializer for an iterable
@@ -2167,7 +2167,7 @@ const toggleAll = action(function* (ids: string[], completed: boolean) {
   yield toggleAllTodos(ids, completed);
 });
 
-// `dynamicComponent` is imported from `nova-js`.
+// `dynamicComponent` is imported from `@nova_js/core`.
 const Todos = dynamicComponent(() => getTodos(filter()));
 
 <Todos

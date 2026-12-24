@@ -6,7 +6,7 @@
  * JSON, is data at every insert position: it never renders as markup.
  */
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
-import { createMemo, Loading } from "nova-js";
+import { createMemo, Loading } from "@nova_js/core";
 import { renderToStream, renderToString, ssrElement } from "@nova_js/web";
 
 const settled = () => JSON.parse('{"t":"<b>raw</b>"}');

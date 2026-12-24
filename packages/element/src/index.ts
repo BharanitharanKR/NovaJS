@@ -8,7 +8,7 @@ import {
 } from "component-register";
 export { hot, getCurrentElement, noShadowDOM } from "component-register";
 export type ComponentType<T> = mComponentType<T>;
-import { createRoot, createSignal, runWithOwner } from "nova-js";
+import { createRoot, createSignal, runWithOwner } from "@nova_js/core";
 import { insert, registerDelegatedRoot, unregisterDelegatedRoot } from "@nova_js/web";
 
 function createProps<T extends object>(raw: T) {
@@ -72,7 +72,7 @@ function withNova<T extends object>(ComponentType: ComponentType<T>): ComponentT
         // A throw before the root body ever ran can only be the owner
         // adoption itself failing: the looked-up `_$owner` was stamped by a
         // DIFFERENT copy of the Nova runtime (an element library bundling
-        // its own nova-js embedded in a Nova host page — #3053), whose
+        // its own @nova_js/core embedded in a Nova host page — #3053), whose
         // owner layout this copy cannot link into. Context can't
         // meaningfully cross runtime copies anyway, so render in an
         // ownerless root instead of leaving the shadow root empty. Anything
@@ -80,7 +80,7 @@ function withNova<T extends object>(ComponentType: ComponentType<T>): ComponentT
         if (rootBodyStarted) throw e;
         console.warn(
           `<${element.localName}>: found an _\$owner from a different copy of the Nova ` +
-            "runtime (a second nova-js is on this page — likely bundled into a compiled " +
+            "runtime (a second @nova_js/core is on this page — likely bundled into a compiled " +
             "element library). Owners cannot be adopted across copies; rendering without " +
             "an owner. Context will not cross this boundary."
         );

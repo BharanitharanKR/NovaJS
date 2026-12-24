@@ -13,7 +13,7 @@ import * as runtimeA from "../src/client.js";
 // @ts-expect-error -- the query suffix is what makes Vite hand back a fresh instance
 import * as runtimeB from "../src/client.js?copy=2";
 
-// A faithful copy of `nova-js@1`'s delegated walker (dom-expressions
+// A faithful copy of `@nova_js/core@1`'s delegated walker (dom-expressions
 // `client.js`, `eventHandler`). v1 attaches this to `document` for every
 // delegated type it has seen, keys handlers as `$$<type>`, and consults
 // nothing else on the event. It cannot be told to skip an element; the only

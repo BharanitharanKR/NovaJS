@@ -11,7 +11,7 @@
 import { afterEach, beforeEach, describe, expect, test } from "vitest";
 import { renderToStream, renderToString, getTraceContext } from "@nova_js/web";
 import type { RenderLive, TraceContext } from "@nova_js/web";
-import { OBSERVE, createMemo, getOwner, runWithOwner, type Owner } from "nova-js";
+import { OBSERVE, createMemo, getOwner, runWithOwner, type Owner } from "@nova_js/core";
 
 const RequestContext = Symbol.for("nova.RequestContext");
 

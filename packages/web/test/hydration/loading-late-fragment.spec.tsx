@@ -18,7 +18,7 @@
  * warns: "unclaimed server-rendered node").
  */
 import { describe, expect, test, vi, beforeEach, afterEach } from "vitest";
-import { createMemo, flush, Loading } from "nova-js";
+import { createMemo, flush, Loading } from "@nova_js/core";
 import { For, hydrate } from "@nova_js/web";
 
 function setupHydration() {

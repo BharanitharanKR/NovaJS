@@ -10,7 +10,7 @@
  * replay at commit (see pending-gated-landing-replay.test.ts in nova-signals).
  */
 import { expect, test } from "vitest";
-import { createMemo, createSignal, isPending, Loading, flush } from "nova-js";
+import { createMemo, createSignal, isPending, Loading, flush } from "@nova_js/core";
 import { render } from "../src/index.js";
 
 function deferred<T>() {

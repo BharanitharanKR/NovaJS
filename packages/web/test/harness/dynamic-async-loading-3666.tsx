@@ -17,7 +17,7 @@
  * writes the artifacts) and test/hydration/dynamic-async-loading-3666
  * .spec.tsx (dom generate, replays them).
  */
-import { createSignal, Loading } from "nova-js";
+import { createSignal, Loading } from "@nova_js/core";
 import { dynamic } from "@nova_js/web";
 
 const sleep = (ms: number) => new Promise<void>(r => setTimeout(r, ms));

@@ -8,7 +8,7 @@
 // is still a `Component<P>`) — so it needs no special case in the union.
 import { dynamic, dynamicComponent } from "@nova_js/web";
 import type { LiveSource } from "@nova_js/web/server-functions/client";
-import type { Component, Element as NovaElement } from "nova-js";
+import type { Component, Element as NovaElement } from "@nova_js/core";
 
 declare const Editor: Component<{ value: string }>;
 declare const Viewer: Component<{ value: string }>;

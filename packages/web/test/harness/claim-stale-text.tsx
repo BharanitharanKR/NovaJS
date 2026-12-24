@@ -10,7 +10,7 @@
  * chunks the client spec (test/hydration/claim-stale-text.spec.tsx)
  * replays.
  */
-import { createMemo, createSignal, Loading } from "nova-js";
+import { createMemo, createSignal, Loading } from "@nova_js/core";
 
 const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));
 

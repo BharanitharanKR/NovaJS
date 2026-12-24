@@ -5,7 +5,7 @@
 // named signal and a card-local store no record lists) mounts nothing
 // beyond what the event woke.
 import { describe, expect, test } from "vitest";
-import { flush } from "nova-js";
+import { flush } from "@nova_js/core";
 import { bootEdges, deferredHydration } from "./frame-dependency-edges-helpers.jsx";
 
 deferredHydration();

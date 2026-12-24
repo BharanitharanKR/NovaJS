@@ -13,7 +13,7 @@
  * folding erases the marker either way. Requires a prior `pnpm build`.
  */
 import { describe, expect, test } from "vitest";
-// Relative imports on purpose: they bypass the `nova-js` → source alias in
+// Relative imports on purpose: they bypass the `@nova_js/core` → source alias in
 // vite.config.mjs so the built artifacts themselves are under test.
 // @ts-ignore — dist files have no adjacent type declarations.
 import * as prod from "../../dist/server.js";
@@ -23,7 +23,7 @@ import * as observe from "../../dist/server.observe.js";
 import * as dev from "../../dist/server.dev.js";
 import { DEV as signalsDEV, OBSERVE as signalsOBSERVE } from "@nova_js/signals";
 
-describe("nova-js server artifacts", () => {
+describe("@nova_js/core server artifacts", () => {
   test("dist/server.js (prod) exports DEV and OBSERVE as undefined", () => {
     expect(prod.DEV).toBeUndefined();
     expect(prod.OBSERVE).toBeUndefined();

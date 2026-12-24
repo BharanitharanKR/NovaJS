@@ -9,7 +9,7 @@
  * reactive update afterwards applies the client value.
  */
 import { describe, expect, test, beforeEach, afterEach } from "vitest";
-import { createSignal, flush, enableHydration } from "nova-js";
+import { createSignal, flush, enableHydration } from "@nova_js/core";
 import { For, hydrate } from "@nova_js/web";
 
 enableHydration();

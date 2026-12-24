@@ -22,7 +22,7 @@ import {
   Loading,
   refresh,
   Show
-} from "nova-js";
+} from "@nova_js/core";
 import {
   CardDeclinedError,
   chargeCard,

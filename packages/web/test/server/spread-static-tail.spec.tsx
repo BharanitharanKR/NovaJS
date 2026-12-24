@@ -10,7 +10,7 @@
  */
 import { describe, expect, test } from "vitest";
 import { renderToString } from "@nova_js/web";
-import { createMemo } from "nova-js";
+import { createMemo } from "@nova_js/core";
 import {
   collidingReads,
   collidingRows,

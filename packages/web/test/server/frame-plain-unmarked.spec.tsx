@@ -8,7 +8,7 @@
  * have-list.
  */
 import { describe, expect, it } from "vitest";
-import { createMemo } from "nova-js";
+import { createMemo } from "@nova_js/core";
 import { renderServerComponent } from "../../frames/src/frame-sink.js";
 import { content, record, records, values } from "./wire.js";
 

@@ -1,5 +1,5 @@
 import { describe, expect, test, beforeEach } from "vitest";
-import { createRoot, createSignal, flush, For } from "nova-js";
+import { createRoot, createSignal, flush, For } from "@nova_js/core";
 import { render, registerElementClaim } from "@nova_js/web";
 import html from "@nova_js/html";
 

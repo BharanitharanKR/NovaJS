@@ -23,7 +23,7 @@
 // So a missing element must mean WAIT, not "render fresh": adopt when the swap
 // delivers it, and stream into that same element afterwards.
 import { afterEach, describe, expect, test, vi } from "vitest";
-import { createRoot, enableHydration, flush, Loading } from "nova-js";
+import { createRoot, enableHydration, flush, Loading } from "@nova_js/core";
 import { dynamic } from "../src/index.js";
 import { installServerComponents, createFrameHost } from "../frames/src/client.js";
 import { createJSONDataTable } from "../serialization/src/serializer.js";

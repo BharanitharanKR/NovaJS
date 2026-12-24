@@ -8,7 +8,7 @@
  * NO setup if it never runs (observed live in the chat example).
  */
 import { describe, expect, test, beforeEach, afterEach } from "vitest";
-import { flush, onSettled, createSignal, createMemo, Loading } from "nova-js";
+import { flush, onSettled, createSignal, createMemo, Loading } from "@nova_js/core";
 import { hydrate, render } from "@nova_js/web";
 import type * as WebServer from "../../types/server.js";
 

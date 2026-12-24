@@ -1,4 +1,4 @@
-import { createRoot } from "nova-js";
+import { createRoot } from "@nova_js/core";
 import { render } from "@nova_js/web";
 import { vi } from "vitest";
 import { createRouter, memoryHistory, useNavigate } from "../src/index.js";

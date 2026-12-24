@@ -8,7 +8,7 @@
 // was served the committed screen, where the condition is still null, and
 // threw into <Errored>; after #3977 an unchanged landing left the error up.
 import { expect, test } from "vitest";
-import { Errored, Loading, Show, createSignal, createStore, flush, isPending } from "nova-js";
+import { Errored, Loading, Show, createSignal, createStore, flush, isPending } from "@nova_js/core";
 import { render } from "../src/index.js";
 
 for (const count of [0, 1])

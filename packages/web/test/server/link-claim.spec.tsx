@@ -17,7 +17,7 @@ import {
   dynamic,
   type LinkClaimHandler
 } from "@nova_js/web";
-import { createMemo } from "nova-js";
+import { createMemo } from "@nova_js/core";
 import {
   frameTransformDirectResult,
   renderServerComponent,

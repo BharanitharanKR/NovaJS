@@ -135,7 +135,7 @@ component-only form of `dynamic`, the same utility you'd use to swap any
 component — is the whole surface:
 
 ```tsx
-import { dynamicComponent } from "nova-js";
+import { dynamicComponent } from "@nova_js/core";
 
 function StoryPage(props) {
   const [collapsedAll, setCollapsedAll] = createSignal(false);

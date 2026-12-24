@@ -9,7 +9,7 @@
 // places its content: closing disposes it, opening mounts it afresh under
 // the drawer's theme — the closed drawer's (occluded) badge included.
 import { describe, expect, test } from "vitest";
-import { flush } from "nova-js";
+import { flush } from "@nova_js/core";
 import { seen } from "../harness/frame-nested-fill-context.jsx";
 import { bootNestedContext } from "./frame-nested-fill-context-helpers.jsx";
 

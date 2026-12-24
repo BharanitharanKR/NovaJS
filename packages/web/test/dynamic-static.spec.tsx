@@ -12,7 +12,7 @@ import {
   omit,
   type Component,
   type Owner
-} from "nova-js";
+} from "@nova_js/core";
 import { dynamic, type JSX } from "../src/index.js";
 
 const SVG = "http://www.w3.org/2000/svg";

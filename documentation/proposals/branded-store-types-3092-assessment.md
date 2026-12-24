@@ -19,7 +19,7 @@ Everything else routes through it:
 - `createStore` (plain form): `(store: NoFn<T> | Store<NoFn<T>>, options?) => [Store<T>, StoreSetter<T>]`
 - `createStore` (derived form) / `createProjection` / `createStoreDerivedNext`: seed typed `Partial<T> | Store<NoFn<T>>`, returning `Refreshable<Store<T>>`
 - `createOptimisticStore`: `NoFn<T> | Store<NoFn<T>>` seed
-- `nova-js` server entry (`packages/nova/src/server/signals.ts`): four overload sets of its own using `T | Store<T>` / `Partial<T> | Store<T>` unions, plus `Store<T>` in the hydration wrappers
+- `@nova_js/core` server entry (`packages/nova/src/server/signals.ts`): four overload sets of its own using `T | Store<T>` / `Partial<T> | Store<T>` unions, plus `Store<T>` in the hydration wrappers
 - `StoreSetter<T>` drafts against plain `T` (drafts are deliberately un-readonly and would stay unbranded — a good pre-existing separation the proposal preserves)
 
 Because `Readonly<T>` is a shallow homomorphic alias, the issue's complaints are accurate and easy to confirm:

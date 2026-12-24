@@ -18,10 +18,10 @@ NovaJS core monorepo — a declarative JavaScript UI library that compiles templ
 
 ### Monorepo Structure
 
-PNPM workspaces + Turborepo. Changesets versioning: the core runtime (`nova-js`, `@nova_js/signals`, `@nova_js/web`, `@nova_js/universal`, `@nova_js/diagnostics`) is one fixed group and always shares a version; `@nova_js/compiler` and `@nova_js/babel-plugin` are linked (they share a version when both release); `@nova_js/h`, `@nova_js/html` and `@nova_js/element` version on their own.
+PNPM workspaces + Turborepo. Changesets versioning: the core runtime (`@nova_js/core`, `@nova_js/signals`, `@nova_js/web`, `@nova_js/universal`, `@nova_js/diagnostics`) is one fixed group and always shares a version; `@nova_js/compiler` and `@nova_js/babel-plugin` are linked (they share a version when both release); `@nova_js/h`, `@nova_js/html` and `@nova_js/element` version on their own.
 
 - **`@nova_js/signals`** (`packages/signals/`): The reactive engine — signals, memos, effects, async, stores, optimistic lanes, scheduler. Internal to this repo; everything else builds on it (see `.cursor/rules/signals.mdc`).
-- **`nova-js`** (`packages/nova/`): Core runtime — component model, flow controls, context, hydration. Wraps `@nova_js/signals` with a UI layer.
+- **`@nova_js/core`** (`packages/nova/`): Core runtime — component model, flow controls, context, hydration. Wraps `@nova_js/signals` with a UI layer.
 - **`@nova_js/web`** (`packages/web/`): Web platform runtime — `render`, `hydrate`, SSR methods, `Portal`, `Dynamic`, and the DOM operation runtime. Also hosts the server-function runtime (`server-functions/`), the frames transport (`frames/`), the seroval streaming codec (`serialization/`), and storage helpers (`storage/`), each behind its own export path.
 - **`@nova_js/h`** (`packages/h/`): Hyperscript/JSX factory — less-optimal JSX alternative.
 - **`@nova_js/element`** (`packages/element/`): Web Components wrapper.
@@ -39,13 +39,13 @@ PNPM workspaces + Turborepo. Changesets versioning: the core runtime (`nova-js`,
 ```
 @nova_js/signals  (reactive primitives)
        ↓
-   nova-js       (component model, flow controls, context, hydration)
+   @nova_js/core       (component model, flow controls, context, hydration)
        ↓
   @nova_js/web    (DOM rendering, SSR, Portal, Dynamic, DOM ops)
   @nova_js/universal / @nova_js/h / @nova_js/html
 ```
 
-`nova-js` re-exports all reactivity primitives from `@nova_js/signals` and adds the component/JSX layer on top. `@nova_js/web` provides the platform-specific runtime, including the DOM operation runtime. Compilers live in `@nova_js/compiler` (native) and `@nova_js/babel-plugin`; their validators and codegen must stay in parity (shared test expectations).
+`@nova_js/core` re-exports all reactivity primitives from `@nova_js/signals` and adds the component/JSX layer on top. `@nova_js/web` provides the platform-specific runtime, including the DOM operation runtime. Compilers live in `@nova_js/compiler` (native) and `@nova_js/babel-plugin`; their validators and codegen must stay in parity (shared test expectations).
 
 ### Component Model
 
@@ -166,7 +166,7 @@ Short summary of the change
 ```
 
 - **Changesets follow semver:** `patch` for fixes, `minor` for features, `major` for breaking changes. (During the 2.0 prereleases every changeset was `patch`; that ended with 2.0.0.)
-- List the package(s) that actually changed, by directory. Source under `packages/nova/src/` → `nova-js`; `packages/signals/src/` → `@nova_js/signals`; `packages/web/src/` → `@nova_js/web`; etc. If a single change touches multiple package sources, list each one. (The core runtime packages are one `fixed` group, so a changeset for any of them bumps all five; the compilers are linked; h, html and element bump only when a changeset names them. See `.changeset/config.json`.)
+- List the package(s) that actually changed, by directory. Source under `packages/nova/src/` → `@nova_js/core`; `packages/signals/src/` → `@nova_js/signals`; `packages/web/src/` → `@nova_js/web`; etc. If a single change touches multiple package sources, list each one. (The core runtime packages are one `fixed` group, so a changeset for any of them bumps all five; the compilers are linked; h, html and element bump only when a changeset names them. See `.changeset/config.json`.)
 - If a commit only touches examples, tests, or tooling config (not source under `packages/`), no changeset is needed.
 - The changeset file name should be descriptive (e.g., `fix-ssr-async-error-handling.md`), not random words.
 

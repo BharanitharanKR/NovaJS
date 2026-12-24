@@ -6,7 +6,7 @@
 
 import * as csstype from "csstype";
 import type { PropKey, WidenPropValue } from "./jsx-properties.js";
-import type { Element as NovaElement } from "nova-js";
+import type { Element as NovaElement } from "@nova_js/core";
 
 /**
  * Originally based on JSX types for Surplus and Inferno and adapted for Nova.

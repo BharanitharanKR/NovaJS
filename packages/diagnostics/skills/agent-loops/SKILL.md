@@ -29,7 +29,7 @@ const { artifact } = await captureArtifact(
 
 After generating or porting a component, run its scenario and read
 `artifact.diagnostics`. Every event has a stable `code`; the
-`reactivity-diagnostics` skill shipped in `nova-js` maps each code to its
+`reactivity-diagnostics` skill shipped in `@nova_js/core` maps each code to its
 repair. Fix, re-capture, repeat until zero events. Do not allowlist a code
 you have not understood — each one is a real defect or a real cost.
 

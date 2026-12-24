@@ -115,7 +115,7 @@ export type DiagnosticCode =
   | "EFFECT_RELAY_TEAR"
   | "IMMUTABLE_UPDATE_IN_STORE"
   | "UNSTABLE_LIST_IDENTITY"
-  // Server / SSR — emitted by the server runtimes (`nova-js`'s server
+  // Server / SSR — emitted by the server runtimes (`@nova_js/core`'s server
   // facade, `@nova_js/web`'s server entries) through `OBSERVE.diagnostics.emit`.
   | "SSR_RENDER_ERROR_CONTAINED"
   | "SSR_SUBTREE_ABANDONED"
@@ -238,7 +238,7 @@ export interface Diagnostics {
 export interface AttributionSlot {
   /**
    * The installed engine, or `null` when none is enabled — the one fact a
-   * runtime reads off the slot (`nova-js` opens a `console.createTask` per
+   * runtime reads off the slot (`@nova_js/core` opens a `console.createTask` per
    * component only while an engine is there to attribute to it). The
    * object is the engine's hook table, opaque here: the hook contract is
    * between the core and its engine, not public surface.
@@ -296,16 +296,16 @@ export interface AttributionSlot {
  * the engine ships in this package, behind its own entry, and emits on the
  * same channel as every runtime — and the runtimes that emit declare theirs
  * by augmentation, so the union of record types is whatever loaded.
- * `nova-js` augments THIS interface (its `"boundary"` and `"recovery"`
+ * `@nova_js/core` augments THIS interface (its `"boundary"` and `"recovery"`
  * records); the runtimes above it — `@nova_js/web`'s `"invocation"`,
  * `"frame"` and `"call"`, a router's — augment `HostRecordTypes`, reached
- * through the `nova-js` re-export, which this interface extends so the
+ * through the `@nova_js/core` re-export, which this interface extends so the
  * channel sees one catalogue.
  *
  * Two interfaces, one augmenter each, by design: TypeScript merges an
  * augmentation into a re-exported interface by following the alias, and
  * two augmentations reaching the same interface through DIFFERENT aliases
- * (`"@nova_js/signals"` from nova-js, `"nova-js"` from web) merge
+ * (`"@nova_js/signals"` from @nova_js/core, `"@nova_js/core"` from web) merge
  * order-dependently — one set is lost. So each layer augments an interface
  * of its own, through one module name.
  *
@@ -438,7 +438,7 @@ export interface Records {
  * The server runtime's observe surface — where a server-side consumer
  * installs what only the server has: the trace-context provider slot.
  * Declared EMPTY here and typed by the runtime that owns the surface:
- * `nova-js`'s server entry augments this interface with `trace:
+ * `@nova_js/core`'s server entry augments this interface with `trace:
  * ServerTrace`, an interface of its own that `@nova_js/web`'s server
  * entries fill in (`provide`) — so the core never learns that shape and
  * the consumer still finds it on the one `OBSERVE`. One augmenter per
@@ -446,10 +446,10 @@ export interface Records {
  *
  * The OBJECT behind it is not the core's either: the core has one artifact
  * per tier for both platforms, and the client would carry it for nothing.
- * `nova-js`'s server entry replaces this empty literal with the
+ * `@nova_js/core`'s server entry replaces this empty literal with the
  * process-wide slot the moment it evaluates (see `serverSlots` in
- * nova-js/src/server/observe.ts), so a consumer that imports only
- * `nova-js` can provide before the web runtime that reads it has loaded,
+ * @nova_js/core/src/server/observe.ts), so a consumer that imports only
+ * `@nova_js/core` can provide before the web runtime that reads it has loaded,
  * and from a second copy when a host bundles one. On the client this stays
  * `{}`.
  */
@@ -606,7 +606,7 @@ const footeredCodes = new Set<DiagnosticCode>();
  * undefined for an event suppresses the footer. Passing undefined
  * unregisters and resets the once-per-code memory.
  *
- * @internal A seam for `nova-js`, which owns the repair skill the footer
+ * @internal A seam for `@nova_js/core`, which owns the repair skill the footer
  * names and installs it from both of its entries; not part of `DEV`. No-op
  * outside dev builds, where nothing reports to the console.
  */
@@ -744,7 +744,7 @@ export const OBSERVE: Observe = __OBSERVE__
       diagnostics,
       records: recordsChannel(),
       attribution: attributionSlot,
-      // Replaced by nova-js's server entry (see `ServerObserve`); on the
+      // Replaced by @nova_js/core's server entry (see `ServerObserve`); on the
       // client the slot stays this placeholder. The cast: the interface is
       // empty HERE and gains its members by augmentation downstream.
       server: {} as ServerObserve,
@@ -798,7 +798,7 @@ export function isSuppressed(entry: DiagnosticEvent): boolean {
   return suppressedEvents.has(entry);
 }
 
-// The repair guide: the `reactivity-diagnostics` skill `nova-js` ships,
+// The repair guide: the `reactivity-diagnostics` skill `@nova_js/core` ships,
 // one page per code on the docs site. The slug is the code lowercased with
 // `_` → `-` (`STRICT_READ_UNTRACKED` → `strict-read-untracked`).
 const GUIDE_URL = "https://docs.solidjs.com/reference/solid-js/diagnostics/";
@@ -1494,7 +1494,7 @@ export function checkPostAwaitRead(
 // body's rethrow never reaches the check), a landed value is the catch. The
 // runtime's own sanctioned catches — a `<Loading>` boundary's output and its
 // `on` computed, `isPending`'s probe, `watch`'s error arm, a comparator
-// throw, a cleanup's, an effect callback's escalation, nova-js's hydration
+// throw, a cleanup's, an effect callback's escalation, @nova_js/core's hydration
 // trace — forget the slot (`forgetThrownRead`) before completing.
 // Module-level and weak: no node field, nothing outlives the node.
 // ---------------------------------------------------------------------------
@@ -1525,7 +1525,7 @@ export function noteThrownRead(source: Signal<any> | Computed<any>, error: unkno
 
 /** The runtime's own catch swallowed (or re-routed) the last throw into the
  * running pass: it is the mechanism, not a user catch. Dev only.
- * @internal Also nova-js's: its hydration trace runs a compute whose
+ * @internal Also @nova_js/core's: its hydration trace runs a compute whose
  * throws the tracer, not user code, observes. */
 export function forgetThrownRead(): void {
   if (!__DEV__) return;

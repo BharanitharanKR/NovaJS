@@ -8,7 +8,7 @@
  * verdict reader, read by its own binding).
  */
 import { expect, test } from "vitest";
-import { createMemo, Errored, flush, isPending, Loading, Show } from "nova-js";
+import { createMemo, Errored, flush, isPending, Loading, Show } from "@nova_js/core";
 import { render } from "../src/index.js";
 
 function deferred<T>() {

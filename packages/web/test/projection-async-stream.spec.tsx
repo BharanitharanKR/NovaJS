@@ -13,7 +13,7 @@
  */
 import { describe, expect, test } from "vitest";
 import { render } from "../src/index.js";
-import { createMemo, createProjection, For, Loading, Repeat, flush } from "nova-js";
+import { createMemo, createProjection, For, Loading, Repeat, flush } from "@nova_js/core";
 
 function tick(ms: number) {
   return new Promise(r => setTimeout(r, ms));

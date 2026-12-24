@@ -3,7 +3,7 @@
  * @vitest-environment jsdom
  */
 import { describe, expect, test } from "vitest";
-import { createRoot, createSignal, flush } from "nova-js";
+import { createRoot, createSignal, flush } from "@nova_js/core";
 
 describe("dynamic select multiple (#3179)", () => {
   test("initially true dynamic multiple preserves statically selected options", () => {

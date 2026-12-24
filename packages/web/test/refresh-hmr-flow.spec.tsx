@@ -4,7 +4,7 @@
  */
 
 // Faithful multi-module simulation of Vite's HMR client driving the
-// nova-js/refresh runtime plus @nova_js/web `render`, modeled on
+// @nova_js/core/refresh runtime plus @nova_js/web `render`, modeled on
 // vite/src/shared/hmr.ts semantics:
 //
 // - dataMap persists per module path across executions
@@ -31,8 +31,8 @@ import {
   createSignal,
   flush,
   useContext
-} from "nova-js";
-import { $$component, $$refresh, $$registry } from "nova-js/refresh";
+} from "@nova_js/core";
+import { $$component, $$refresh, $$registry } from "@nova_js/core/refresh";
 import { render, delegateEvents } from "../src/index.js";
 
 type Accept = (mod?: unknown) => void;

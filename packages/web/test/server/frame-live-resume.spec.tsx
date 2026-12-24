@@ -10,7 +10,7 @@
  * chunk carries the digest the client ledgers it under.
  */
 import { describe, expect, it } from "vitest";
-import { createMemo } from "nova-js";
+import { createMemo } from "@nova_js/core";
 import { Loading } from "@nova_js/web";
 import { renderServerComponent, frameSkeleton } from "../../frames/src/frame-sink.js";
 import { textDigest } from "../../server-functions/src/shared.js";

@@ -147,7 +147,7 @@ function expectDevLive(mod: Tier) {
   expect(typeof dev.getChildren).toBe("function");
   expect(typeof dev.report).toBe("function");
   expect(typeof dev.guideUrl).toBe("function");
-  // The console footer is nova-js's seam (`setConsoleFooter`, an `@internal`
+  // The console footer is @nova_js/core's seam (`setConsoleFooter`, an `@internal`
   // named export), not a member of the public `DEV` object.
   expect(dev.setConsoleFooter).toBeUndefined();
   // The console face and devtools surface do not leak onto the observe object.
@@ -233,7 +233,7 @@ describe("@nova_js/signals cleanup order per tier", () => {
 });
 
 describe("@nova_js/signals context read with no owner per tier", () => {
-  // Dev and observe `createComponent` (nova-js) run every component in a
+  // Dev and observe `createComponent` (@nova_js/core) run every component in a
   // root, so a component created with no owner (module-scope JSX, a timer,
   // after an `await`) reads its context default there. Prod `createComponent`
   // adds no root, so prod `getContext` reads a missing owner as an empty
@@ -733,7 +733,7 @@ describe("@nova_js/signals engine per tier", () => {
 
   test("observe tier: a mangled owner still reads the cross-package `_name` label", async () => {
     const { OBSERVE, createRoot, getOwner } = (await import("../dist/observe/index.js")) as any;
-    // Mirrors what nova-js's observe build does for a component: a root
+    // Mirrors what @nova_js/core's observe build does for a component: a root
     // labelled from OUTSIDE the package. The observe tree is property-mangled;
     // if `_name` were not reserved the label would land on a property
     // ownerPath never reads.

@@ -6,7 +6,7 @@
 // contributes no props, as `{}` does — on a component and on an element, at
 // mount and when the condition turns false.
 import { test, expect } from "vitest";
-import { createSignal, flush, merge } from "nova-js";
+import { createSignal, flush, merge } from "@nova_js/core";
 import { render } from "../src/index.js";
 
 function Child(props: { k?: number }) {

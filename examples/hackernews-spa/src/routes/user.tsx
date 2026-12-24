@@ -4,7 +4,7 @@ import {
   type RoutePreloadFuncArgs,
   type RouteProps
 } from "@nova_js/router";
-import { Show, createMemo } from "nova-js";
+import { Show, createMemo } from "@nova_js/core";
 import * as hn from "~/server/hn";
 
 type Path = "/users/:id";

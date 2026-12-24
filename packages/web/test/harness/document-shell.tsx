@@ -15,7 +15,7 @@
  * the dom generate by test/hydration/document-shell.spec.tsx (which hydrates
  * against that same markup) — so the constant can't drift from either side.
  */
-import { createSignal, createMemo, Loading, NoHydration, Hydration, Show } from "nova-js";
+import { createSignal, createMemo, Loading, NoHydration, Hydration, Show } from "@nova_js/core";
 import { useHead, type JSX } from "@nova_js/web";
 
 export function App() {

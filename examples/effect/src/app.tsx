@@ -1,4 +1,4 @@
-import { createSignal, Errored, For, Show } from "nova-js";
+import { createSignal, Errored, For, Show } from "@nova_js/core";
 import { Typeahead } from "./typeahead";
 import { Checkout } from "./checkout";
 import { clearLog, logEntries } from "./log";

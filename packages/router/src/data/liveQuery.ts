@@ -1,5 +1,5 @@
-import { createSignal, type Signal } from "nova-js";
-import { DEV } from "nova-js";
+import { createSignal, type Signal } from "@nova_js/core";
+import { DEV } from "@nova_js/core";
 import {
   getRequestEvent,
   getServerFunctionMetadata,

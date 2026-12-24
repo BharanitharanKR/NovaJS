@@ -11,7 +11,7 @@ index 1d0dc6d..591db21 100644
    onSettled,
 -  sharedConfig,
    untrack,
- } from 'nova-js'
+ } from '@nova_js/core'
  import { isServer } from '@nova_js/web'
 @@ -30,8 +30,8 @@ export default function clientOnly<T extends Component<any>>(
      let Comp: T | undefined
@@ -29,9 +29,9 @@ index 8e1797a..676fb52 100644
 --- a/packages/solid-query/src/QueryClientProvider.tsx
 +++ b/packages/solid-query/src/QueryClientProvider.tsx
 @@ -1,5 +1,5 @@
--import { createContext, onCleanup, sharedConfig, useContext } from 'nova-js'
+-import { createContext, onCleanup, sharedConfig, useContext } from '@nova_js/core'
 -import { REVALIDATE_HEADER } from '@nova_js/web'
-+import { createContext, isHydratable, onCleanup, useContext } from 'nova-js'
++import { createContext, isHydratable, onCleanup, useContext } from '@nova_js/core'
 +import { REVALIDATE_HEADER, getHydrationWriter } from '@nova_js/web'
  import { hydrate } from '@tanstack/query-core'
  import { subscribeFlightData } from '@nova_js/web/server-functions'
@@ -85,8 +85,8 @@ index d08ab86..6beeacb 100644
    onCleanup,
 -  sharedConfig,
    untrack,
- } from 'nova-js'
- import type { Accessor } from 'nova-js'
+ } from '@nova_js/core'
+ import type { Accessor } from '@nova_js/core'
 @@ -47,8 +47,7 @@ export function createCacheAggregate<T>(
    read: (prev: T) => T,
    empty: T,
@@ -109,7 +109,7 @@ index f469a27..7486950 100644
    runWithOwner,
 -  sharedConfig,
    untrack,
- } from 'nova-js'
+ } from '@nova_js/core'
 +import { takeHydrationValue } from '@nova_js/web'
  import { HYDRATION_KEY_PREFIX, useQueryClient } from './QueryClientProvider'
  import { useIsRestoring } from './isRestoring'

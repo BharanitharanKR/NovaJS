@@ -8,7 +8,7 @@
 // and collapsing then expanding `b` remounts its excerpt — nothing leaves
 // the browser, and each excerpt is on screen exactly once.
 import { describe, expect, test, vi } from "vitest";
-import { flush } from "nova-js";
+import { flush } from "@nova_js/core";
 import { hydrate } from "@nova_js/web";
 import { installServerComponents } from "../../frames/src/client.js";
 import { prepareTier } from "../../frames/src/frame-client.js";

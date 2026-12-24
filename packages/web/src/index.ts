@@ -14,8 +14,8 @@ import {
 import {
   createComponent,
   createMemo,
-  // @ts-expect-error `createOwner` is `@internal` in nova-js's declarations (typed in
-  // nova-js/internal); importing it from nova-js keeps it one binding in the bundle.
+  // @ts-expect-error `createOwner` is `@internal` in @nova_js/core's declarations (typed in
+  // @nova_js/core/internal); importing it from @nova_js/core keeps it one binding in the bundle.
   createOwner,
   createRoot,
   createSignal,
@@ -30,8 +30,8 @@ import {
   type Owner,
   type Setter,
   type DynamicOptions
-} from "nova-js";
-import { dynamicCore, sharedConfig } from "nova-js/internal";
+} from "@nova_js/core";
+import { dynamicCore, sharedConfig } from "@nova_js/core/internal";
 import type { JSX } from "../jsx/jsx.js";
 
 export * from "./client.js";
@@ -50,7 +50,7 @@ export {
   Reveal,
   NoHydration,
   Hydration
-} from "nova-js";
+} from "@nova_js/core";
 
 /**
  * Build-time constant indicating whether code is running on the server. This
@@ -256,10 +256,10 @@ function portalImpl(props: { mount?: Element | ShadowRoot; children: JSX.Element
   return treeMarker as unknown as JSX.Element;
 }
 
-// `dynamicComponent` lives in `nova-js` (renderer-agnostic). Re-exported so
+// `dynamicComponent` lives in `@nova_js/core` (renderer-agnostic). Re-exported so
 // existing `@nova_js/web` imports keep working. The tag arm stays here.
-export type { DynamicOptions } from "nova-js";
-export { dynamicComponent } from "nova-js";
+export type { DynamicOptions } from "@nova_js/core";
+export { dynamicComponent } from "@nova_js/core";
 
 /**
  * Returns a stable `Component` whose identity is driven by a reactive (and

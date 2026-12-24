@@ -10,7 +10,7 @@
  */
 import { describe, expect, test } from "vitest";
 import { renderToStream, Loading, type ServerErrorContext } from "@nova_js/web";
-import { createMemo, onCleanup } from "nova-js";
+import { createMemo, onCleanup } from "@nova_js/core";
 
 function delay(ms: number) {
   return new Promise(r => setTimeout(r, ms));

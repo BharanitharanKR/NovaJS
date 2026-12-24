@@ -5,7 +5,7 @@
 // fns/client.ts with neutral header names and a configurable endpoint.
 import { REVALIDATE_HEADER } from "../../src/response.js";
 import { observeCall } from "../../src/observe.js";
-import { actionDepth } from "nova-js/internal";
+import { actionDepth } from "@nova_js/core/internal";
 
 // Replaced per build (see src/observe.ts): the observe emitter and its
 // wrapper fold out of the prod artifact behind it.
@@ -1435,7 +1435,7 @@ export function live(fn) {
     // showing this call at t=0 — a frames boundary the page carries, adopted
     // at hydration — answers without a wire. The answer rides on the
     // iterable as LIVE_LOCAL: a hydrating node adopts it as its value now
-    // and takes over at its scope's release (nova-js's compute wrapper);
+    // and takes over at its scope's release (@nova_js/core's compute wrapper);
     // any other consumer's iteration yields it first, then connects. Either
     // way the connect that follows is not answered locally again (`adopted`).
     const handler = config.responseHandler;

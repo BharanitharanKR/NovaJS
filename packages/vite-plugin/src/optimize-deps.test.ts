@@ -11,7 +11,7 @@ describe('optimizeDeps.include under vite dev', () => {
 
   beforeAll(async () => {
     root = await mkdtemp(path.join(tmpdir(), 'nova-vite-plugin-optimize-deps-'));
-    // Resolve nova-js / @nova_js/web from this repo's install.
+    // Resolve @nova_js/core / @nova_js/web from this repo's install.
     await symlink(
       fileURLToPath(new URL('../node_modules', import.meta.url)),
       path.join(root, 'node_modules'),

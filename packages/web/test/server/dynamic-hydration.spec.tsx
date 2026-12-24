@@ -3,7 +3,7 @@
  */
 import { describe, expect, test } from "vitest";
 import { dynamic, Dynamic } from "@nova_js/web";
-import { createRoot, getOwner, Show } from "nova-js";
+import { createRoot, getOwner, Show } from "@nova_js/core";
 
 describe("Dynamic hydration key alignment", () => {
   test("dynamic factory consumes 3 parent slots (factory memo + instance value memo + render memo)", () => {

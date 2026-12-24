@@ -1,4 +1,4 @@
-import { lazy } from "nova-js";
+import { lazy } from "@nova_js/core";
 const A = lazy(function () {
   return import("./A");
 }, void 0, "__NOVA_LAZY_MODULE__:./A");

@@ -9,7 +9,7 @@
  * the first option.
  */
 import { describe, expect, test } from "vitest";
-import { createMemo, createSignal, flush } from "nova-js";
+import { createMemo, createSignal, flush } from "@nova_js/core";
 import { For, Loading, render } from "@nova_js/web";
 
 const delay = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));

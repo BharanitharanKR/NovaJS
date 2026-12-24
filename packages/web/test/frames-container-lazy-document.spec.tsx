@@ -24,7 +24,7 @@
 // the "not loaded" half is observable only before the first install (see
 // frames-container-lazy-codec.spec.tsx for the codec face).
 import { afterAll, afterEach, beforeAll, describe, expect, test, vi } from "vitest";
-import { createMemo, createRoot, flush, Loading, untrack } from "nova-js";
+import { createMemo, createRoot, flush, Loading, untrack } from "@nova_js/core";
 import { dynamic } from "../src/index.js";
 import { getFrameHost, installServerComponents } from "../frames/src/client.js";
 import { tierLoads } from "../frames/src/frame-client.js";

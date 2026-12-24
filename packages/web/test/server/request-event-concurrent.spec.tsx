@@ -13,8 +13,8 @@
 import { AsyncLocalStorage } from "node:async_hooks";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { renderToStream, renderToString, getRequestEvent, Loading } from "@nova_js/web";
-import { createMemo, createRoot, getOwner } from "nova-js";
-import { sharedConfig } from "nova-js/internal";
+import { createMemo, createRoot, getOwner } from "@nova_js/core";
+import { sharedConfig } from "@nova_js/core/internal";
 import { createServerReference } from "@nova_js/web/server-functions/server";
 
 const RequestContext = Symbol.for("nova.RequestContext");

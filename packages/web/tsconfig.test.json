@@ -12,7 +12,7 @@
   // This program holds the package TWICE: the runtime specs import `../src`,
   // and everything importing `@nova_js/web` reaches the built `types/` through
   // the self-link. That is fine as long as the two copies are identical — both
-  // augment `nova-js`'s record catalogue (src/observe.ts), and TypeScript
+  // augment `@nova_js/core`'s record catalogue (src/observe.ts), and TypeScript
   // requires duplicate property declarations to be of identical type. A test
   // that augments the PUBLISHED copy alone (`RequestEventLocals`) makes the
   // copies differ, and the conflict surfaces in whichever file the program

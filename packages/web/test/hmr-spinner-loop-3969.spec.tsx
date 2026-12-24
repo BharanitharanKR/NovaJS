@@ -5,14 +5,14 @@
 // #3969: a refetch plus a write that swaps a `<Show>` to a fallback holding
 // `<Spinner on={isPending(project)} />` tripped the flush loop guard under the
 // dev server: nova-refresh runs each component inside a transparent memo
-// (`createProxy` in nova-js/refresh). Mounted by the held swap, that memo is
+// (`createProxy` in @nova_js/core/refresh). Mounted by the held swap, that memo is
 // born held; the insert effect reading it also reads the verdict lane of
 // `isPending`. Its pass joined the hold only through the born-held memo, yet
 // the lane entry treated it as lane work that read a held write and re-derived
 // it on the committed world — where it read the same staging. The lane held,
 // the effect re-ran on the screen, the lane showed and re-ran it, every round.
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
-import { Loading, Show, createMemo, createSignal, flush, isPending, untrack } from "nova-js";
+import { Loading, Show, createMemo, createSignal, flush, isPending, untrack } from "@nova_js/core";
 import { render, type JSX } from "../src/index.js";
 
 beforeEach(() => vi.useFakeTimers());

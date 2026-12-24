@@ -8,7 +8,7 @@
  * generates: test/server/onsettled-store-write-3950.gen.spec.tsx writes the
  * chunks test/hydration/onsettled-store-write-3950.spec.tsx replays.
  */
-import { createStore, For, Loading, onSettled, reconcile } from "nova-js";
+import { createStore, For, Loading, onSettled, reconcile } from "@nova_js/core";
 
 type Item = { id: string; label: string };
 type State = { items: Item[] };

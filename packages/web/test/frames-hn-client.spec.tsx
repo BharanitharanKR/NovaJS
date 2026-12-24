@@ -12,7 +12,7 @@
 //    claim their rendered DOM via ctx.existing (Astro-style opaque slots) —
 //    zero hydration data, the page source carries each text once.
 import { afterEach, beforeAll, describe, expect, test, vi } from "vitest";
-import { createRoot, createSignal, flush, Loading } from "nova-js";
+import { createRoot, createSignal, flush, Loading } from "@nova_js/core";
 import { dynamic } from "../src/index.js";
 import { installServerComponents, createFrame, createFrameHost } from "../frames/src/client.js";
 import { prepareTier } from "../frames/src/frame-client.js";

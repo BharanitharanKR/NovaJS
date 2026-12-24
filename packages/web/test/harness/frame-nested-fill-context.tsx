@@ -18,7 +18,7 @@
  * Shared by test/server/frame-nested-fill-context.spec.tsx (writes the
  * artifact) and test/hydration/frame-nested-fill-context*.spec.tsx.
  */
-import { createContext, createSignal, Loading, untrack, useContext } from "nova-js";
+import { createContext, createSignal, Loading, untrack, useContext } from "@nova_js/core";
 import { dynamic, type JSX } from "@nova_js/web";
 
 export const FID = "frame-nested-ctx/page";

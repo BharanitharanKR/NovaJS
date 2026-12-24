@@ -2,7 +2,7 @@
  * @jsxImportSource @nova_js/web
  */
 import { describe, expect, test } from "vitest";
-import { createMemo } from "nova-js";
+import { createMemo } from "@nova_js/core";
 import { Loading, renderToStream, renderToString, useHead } from "@nova_js/web";
 // @ts-expect-error jsdom ships no types; used only to parse the rendered document
 import { JSDOM } from "jsdom";

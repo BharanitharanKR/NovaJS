@@ -3,7 +3,15 @@
  * @vitest-environment jsdom
  */
 import { describe, expect, test } from "vitest";
-import { createProjection, flush, For, Loading, refresh, Show, type Component } from "nova-js";
+import {
+  createProjection,
+  flush,
+  For,
+  Loading,
+  refresh,
+  Show,
+  type Component
+} from "@nova_js/core";
 import { render } from "../src/index.js";
 
 interface Node2 {

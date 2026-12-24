@@ -6,7 +6,7 @@ const path = require("path");
 const compilerDir = path.resolve(__dirname, "..");
 const { transformLazy, transformLazyAsync } = require(compilerDir);
 
-const CODE = `import { lazy } from 'nova-js';
+const CODE = `import { lazy } from '@nova_js/core';
 const Home = lazy(() => import('./Home'));
 export default Home;
 `;

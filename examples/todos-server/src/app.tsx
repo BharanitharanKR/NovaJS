@@ -8,7 +8,7 @@
 // it. The retry is a second form carrying the same title, so it posts
 // without JavaScript too.
 import { useSubmissions } from "@nova_js/router";
-import { Errored, Loading, Show } from "nova-js";
+import { Errored, Loading, Show } from "@nova_js/core";
 import { addTodo } from "~/actions";
 import { Router } from "~/router";
 import "./app.css";

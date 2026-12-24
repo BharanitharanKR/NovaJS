@@ -32,7 +32,7 @@
  * and node identity of the claimed `_hk` element.
  */
 import { afterEach, beforeAll, describe, expect, test, vi } from "vitest";
-import { Loading } from "nova-js";
+import { Loading } from "@nova_js/core";
 import { hydrate } from "@nova_js/web";
 import { prepareTier } from "../../frames/src/frame-client.js";
 import {

@@ -11,7 +11,7 @@
 // open, pending: the element keeps its address, and the attribute binding
 // registers when the tag's retries resolve, so later values ride `attr` ops.
 import { describe, expect, test } from "vitest";
-import { createMemo } from "nova-js";
+import { createMemo } from "@nova_js/core";
 import { Loading } from "@nova_js/web";
 import { renderServerComponent } from "../../frames/src/frame-sink.js";
 

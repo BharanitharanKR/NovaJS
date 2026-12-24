@@ -9,7 +9,7 @@
 // were taken against resyncs the live connection, whose resume sends the
 // hole whole.
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
-import { flush, Loading } from "nova-js";
+import { flush, Loading } from "@nova_js/core";
 import { dynamic, render } from "@nova_js/web";
 import { installServerComponents, createFrameHost } from "../frames/src/client.js";
 import { prepareTier, tierLoads } from "../frames/src/frame-client.js";

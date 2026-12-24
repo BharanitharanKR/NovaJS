@@ -11,7 +11,7 @@
 // The browser owns two things here, and the server places both: the
 // composer, a client component in a slot at the foot of the thread, and each
 // code block's Copy button, a client component in a slot in that block.
-import { createMemo, For, Loading, onCleanup } from "nova-js";
+import { createMemo, For, Loading, onCleanup } from "@nova_js/core";
 import { dynamicComponent, getRequestEvent, redirect } from "@nova_js/web";
 import type { Slot } from "@nova_js/web/frames";
 import { formAction, liveQuery, type RouteSectionProps } from "@nova_js/router";

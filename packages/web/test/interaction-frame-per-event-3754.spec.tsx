@@ -4,9 +4,9 @@
  */
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { addEvent, dispatchAsInteraction, render } from "@nova_js/web";
-import { OBSERVE, createEffect, createSignal, flush } from "nova-js";
-import type { InteractionEvent } from "nova-js/attribution";
-import { attribution } from "nova-js/attribution";
+import { OBSERVE, createEffect, createSignal, flush } from "@nova_js/core";
+import type { InteractionEvent } from "@nova_js/core/attribution";
+import { attribution } from "@nova_js/core/attribution";
 
 /**
  * #3754: one interaction frame per event, not per listener. The render

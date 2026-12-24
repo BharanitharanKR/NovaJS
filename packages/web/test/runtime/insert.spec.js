@@ -1,6 +1,6 @@
 import * as r from "../../src/client.js";
 import reconcileArrays from "../../src/reconcile.js";
-import { createRoot, createSignal, flush, onCleanup } from "nova-js";
+import { createRoot, createSignal, flush, onCleanup } from "@nova_js/core";
 
 describe("r.insert", () => {
   // <div><!-- insert --></div>

@@ -13,7 +13,7 @@
  * the general rule at the facades, for the issue's exact repro.
  */
 import { afterEach, expect, test, vi } from "vitest";
-import { createMemo, createSignal, createStore, flush, runWithOwner } from "nova-js";
+import { createMemo, createSignal, createStore, flush, runWithOwner } from "@nova_js/core";
 import { hydrate } from "@nova_js/web";
 
 function setup() {

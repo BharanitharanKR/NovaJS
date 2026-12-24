@@ -12,7 +12,7 @@ import {
   flush,
   Show,
   Loading
-} from "nova-js";
+} from "@nova_js/core";
 import { Dynamic, dynamic, Portal, type IntrinsicElement, type JSX } from "../src/index.js";
 
 describe("Testing Dynamic control flow", () => {

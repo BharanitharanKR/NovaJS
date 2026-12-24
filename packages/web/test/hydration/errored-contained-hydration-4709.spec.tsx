@@ -18,7 +18,7 @@ import { readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
-import { enableHydration, flush } from "nova-js";
+import { enableHydration, flush } from "@nova_js/core";
 import { hydrate } from "@nova_js/web";
 import { App, env } from "../harness/errored-contained-4709.jsx";
 

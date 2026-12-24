@@ -6,7 +6,7 @@
 // ETag on a cached page otherwise misses revalidations that should be 304s.
 import { describe, expect, test } from "vitest";
 import { renderToStream } from "@nova_js/web";
-import { createMemo, Loading } from "nova-js";
+import { createMemo, Loading } from "@nova_js/core";
 
 const wait = (ms: number) => new Promise(r => setTimeout(r, ms));
 

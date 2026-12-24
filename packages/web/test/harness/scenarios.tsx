@@ -45,7 +45,7 @@ import {
   createRoot,
   getOwner,
   runWithOwner
-} from "nova-js";
+} from "@nova_js/core";
 import {
   Portal,
   Dynamic,

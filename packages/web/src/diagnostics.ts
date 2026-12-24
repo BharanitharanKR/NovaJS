@@ -1,6 +1,6 @@
 // The web runtime's findings, on the one structured channel
 // (`OBSERVE.diagnostics`) — the same two gates as the facade's
-// `nova-js/src/server/diagnostics.ts`: `IS_OBSERVE` for WIRING (a fact the
+// `@nova_js/core/src/server/diagnostics.ts`: `IS_OBSERVE` for WIRING (a fact the
 // runtime reports in any observing tier — a stream the client abandoned, a
 // subtree the render gave up on, a header write that missed the wire),
 // `IS_DEV` for CHECKS (guidance for a developer at a console — an invalid
@@ -15,9 +15,9 @@
 //
 // This package cannot import `@nova_js/signals` (a transitive dependency a
 // strict layout does not expose), so the channel and the console face are
-// reached through `nova-js` — `OBSERVE.diagnostics.emit` and `DEV.report`,
+// reached through `@nova_js/core` — `OBSERVE.diagnostics.emit` and `DEV.report`,
 // the host-runtime seams the core exposes for exactly this.
-import { DEV, OBSERVE, getOwner, type DiagnosticEvent } from "nova-js";
+import { DEV, OBSERVE, getOwner, type DiagnosticEvent } from "@nova_js/core";
 import { DOMWithState } from "./constants.js";
 
 const IS_DEV = "_NOVA_DEV_" as unknown as boolean;

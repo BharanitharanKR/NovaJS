@@ -1,4 +1,4 @@
-import { For, createMemo, createSignal, createStore } from "nova-js";
+import { For, createMemo, createSignal, createStore } from "@nova_js/core";
 
 type Todo = { id: number; title: string; done: boolean };
 

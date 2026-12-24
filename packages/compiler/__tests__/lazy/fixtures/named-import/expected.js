@@ -1,4 +1,4 @@
-import { lazy } from "nova-js";
+import { lazy } from "@nova_js/core";
 const Home = lazy(() => import("./Home"), void 0, "__NOVA_LAZY_MODULE__:./Home");
 const AboutPage = lazy(() => import("./Pages"), {
   export: "AboutPage"

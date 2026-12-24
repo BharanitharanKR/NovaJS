@@ -16,7 +16,7 @@ import {
   runWithOwner,
   type Owner,
   type ParentProps
-} from "nova-js";
+} from "@nova_js/core";
 import { vi } from "vitest";
 import {
   createRouter,

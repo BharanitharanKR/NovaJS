@@ -12,8 +12,8 @@
  * first registration and stays for the whole file.
  */
 import * as r from "../../src/client.js";
-import { createRoot, createSignal, flush, runWithOwner } from "nova-js";
-import { createOwner } from "nova-js/internal";
+import { createRoot, createSignal, flush, runWithOwner } from "@nova_js/core";
+import { createOwner } from "@nova_js/core/internal";
 import { peekNextChildId } from "@nova_js/signals";
 
 // Registry applies on a microtask.

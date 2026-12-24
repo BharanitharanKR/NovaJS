@@ -3,7 +3,7 @@
  * @vitest-environment jsdom
  */
 import { expect, it } from "vitest";
-import { createEffect, createMemo, createSignal, flush, Loading, Show } from "nova-js";
+import { createEffect, createMemo, createSignal, flush, Loading, Show } from "@nova_js/core";
 import { render } from "@nova_js/web";
 
 // #4556: a held mount lands at its commit as if it had mounted then (D-13,

@@ -68,7 +68,7 @@ What this costs, honestly: edge cases outside any boundary (one-off document-lev
 ### Clause 1 — async settlement, zero config (the flagship case)
 
 ```tsx
-import { createSignal, createMemo, Show, For, Loading } from "nova-js";
+import { createSignal, createMemo, Show, For, Loading } from "@nova_js/core";
 import { ViewTransition } from "@nova_js/web";
 
 function Inbox() {

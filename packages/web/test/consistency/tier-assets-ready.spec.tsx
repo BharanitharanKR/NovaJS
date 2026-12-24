@@ -40,7 +40,7 @@
  * loader) and drops it between tests (`tierLoads`, the runtime's test seam).
  */
 import { afterEach, describe, expect, test, vi } from "vitest";
-import { createRoot, Loading } from "nova-js";
+import { createRoot, Loading } from "@nova_js/core";
 import { dynamic } from "@nova_js/web";
 import { applyFrameResponse, installServerComponents } from "../../frames/src/client.js";
 import { createFrame, prepareTier, tierLoads } from "../../frames/src/frame-client.js";

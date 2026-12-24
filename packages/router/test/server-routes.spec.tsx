@@ -11,7 +11,7 @@
 // detects, resolving to a component. Frame-stream morphing is the transport's
 // business (@nova_js/web frames) — what the router owns is WHICH call is made,
 // WHEN it is re-made, and where the outlet lands.
-import { Loading } from "nova-js";
+import { Loading } from "@nova_js/core";
 import { render } from "@nova_js/web";
 import { vi } from "vitest";
 import {

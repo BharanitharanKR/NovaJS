@@ -8,7 +8,7 @@
 // microtask turns, so any read that crossed a task streamed its fallback.
 import { describe, expect, test } from "vitest";
 import { renderToStream } from "@nova_js/web";
-import { createMemo, Loading } from "nova-js";
+import { createMemo, Loading } from "@nova_js/core";
 
 function collect(code: () => any): { chunks: string[]; done: Promise<string> } {
   const chunks: string[] = [];

@@ -3,7 +3,7 @@
   "compilerOptions": {
     "baseUrl": "",
     "paths": {
-      "nova-js": ["./src"]
+      "@nova_js/core": ["./src"]
     }
   },
   "include": ["./test"]

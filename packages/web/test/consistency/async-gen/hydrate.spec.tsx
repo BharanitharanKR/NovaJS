@@ -28,10 +28,10 @@
 import { readFileSync, existsSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { expect, test } from "vitest";
-import { action, flush, getOwner, resetErrorHalt } from "nova-js";
+import { action, flush, getOwner, resetErrorHalt } from "@nova_js/core";
 import { peekNextChildId } from "@nova_js/signals";
 import { hydrate, render } from "@nova_js/web";
-import { sharedConfig } from "nova-js/internal";
+import { sharedConfig } from "@nova_js/core/internal";
 import type { AppContext } from "../../async-gen/emit.js";
 import type { Scenario } from "../../async-gen/scenario.js";
 import { describeScenario } from "../../async-gen/scenario.js";

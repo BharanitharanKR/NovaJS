@@ -220,7 +220,7 @@ the reactive graph it reaches through dependencies and subscriptions (which
 is how an ownerless effect is found) — zero per-node cost, a walk at
 navigation cadence: 10k owners in 0.6ms, 50k in 3.6ms. Shipped as the
 `graph` attribution record (`GraphEvent`/`GraphSize`: `roots`, `owners`,
-`computations`, `signals`, `edges`), `graphSize()` on `nova-js/attribution`,
+`computations`, `signals`, `edges`), `graphSize()` on `@nova_js/core/attribution`,
 and `GRAPH_GROWTH` (warn) with `graphGrowth: { visits, ratio }`, judging
 every series and naming which climbed. The count is the whole graph's, so
 the first route to complete its climb reports and names the others

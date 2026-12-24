@@ -4,7 +4,7 @@
  * same subscriptions.
  */
 import { OBSERVE } from "@nova_js/signals";
-import type { RecordEvent } from "nova-js";
+import type { RecordEvent } from "@nova_js/core";
 import type { ArtifactRecordType, ArtifactRecords } from "./types.js";
 
 /** The record types this format knows; `artifact.records` has one table per entry. */

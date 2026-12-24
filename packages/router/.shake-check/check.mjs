@@ -4,7 +4,7 @@
 // codec-bearing /server entry must never appear in a client bundle.
 //
 // Three passes:
-//   1. "external" — the flat dist/index.js with nova-js/@nova_js/web
+//   1. "external" — the flat dist/index.js with @nova_js/core/@nova_js/web
 //      external and `isServer` unfoldable (worst case, mirrors esbuild-class
 //      bundlers). The flat bundle is the no-build fallback and is built with
 //      inlineDynamicImports, so events.ts's lazy serverForms fallback — and
@@ -65,8 +65,8 @@ async function flatPass(mode) {
   const bundle = await rollup({
     input: join(here, "entry.js"),
     external: browser
-      ? id => id === "nova-js"
-      : id => id === "nova-js" || id.startsWith("@nova_js/"),
+      ? id => id === "@nova_js/core"
+      : id => id === "@nova_js/core" || id.startsWith("@nova_js/"),
     treeshake: { moduleSideEffects: "no-external" },
     plugins: browser
       ? [nodeResolve({ browser: true, exportConditions: ["browser", "production", "import"] })]
@@ -81,7 +81,10 @@ async function flatPass(mode) {
   writeFileSync(join(here, `out-${mode}.js`), code);
 
   console.log(`\n== ${mode} pass (flat no-build bundle; data layer inlined by design) ==`);
-  const failed = scan(code, browser ? { ...flashCodecMarkers, ...flashClearMarkers } : flashCodecMarkers);
+  const failed = scan(
+    code,
+    browser ? { ...flashCodecMarkers, ...flashClearMarkers } : flashCodecMarkers
+  );
   console.log(`bundle size (unminified): ${(code.length / 1024).toFixed(1)} KB`);
   return failed;
 }
@@ -89,7 +92,7 @@ async function flatPass(mode) {
 async function splitPass() {
   const bundle = await rollup({
     input: join(here, "entry-split.js"),
-    external: id => id === "nova-js",
+    external: id => id === "@nova_js/core",
     treeshake: { moduleSideEffects: "no-external" },
     plugins: [
       nodeResolve({
@@ -124,7 +127,9 @@ async function splitPass() {
     failed = true;
     console.log("LEAK serverForms fallback: no lazy chunk emitted (split point lost)");
   } else {
-    console.log(`ok   serverForms fallback isolated in lazy chunk (${lazyChunks.map(c => c.fileName).join(", ")})`);
+    console.log(
+      `ok   serverForms fallback isolated in lazy chunk (${lazyChunks.map(c => c.fileName).join(", ")})`
+    );
   }
   console.log(`eager size (unminified): ${(eagerCode.length / 1024).toFixed(1)} KB`);
   return failed;

@@ -39,7 +39,7 @@ use super::signature::{CommentInfo, Printer};
 
 const SPAN: Span = Span::new(0, 0);
 
-/// The runtime modes `nova-js/refresh` knows (`RuntimeType`): Vite's
+/// The runtime modes `@nova_js/core/refresh` knows (`RuntimeType`): Vite's
 /// `import.meta.hot`, and the `module.hot` / `import.meta.webpackHot`
 /// shape every other bundler exposes (`standard`). The emitted string is
 /// what the runtime's `$$refresh`/`$$decline` switch on.
@@ -79,7 +79,7 @@ fn definitions_for_source(source: &str) -> &'static [(&'static str, CalleeType)]
             ("render", CalleeType::Render),
             ("hydrate", CalleeType::Render),
         ],
-        "nova-js" | "nova-js/web" => &[("createContext", CalleeType::Context)],
+        "@nova_js/core" | "@nova_js/core/web" => &[("createContext", CalleeType::Context)],
         _ => &[],
     }
 }

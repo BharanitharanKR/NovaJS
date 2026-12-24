@@ -14,7 +14,7 @@
  *    still pending when the client navigates away.
  *  - `<RouteB>`: the navigation target, rendered fresh.
  */
-import { createMemo, createSignal, Loading, onSettled, Show } from "nova-js";
+import { createMemo, createSignal, Loading, onSettled, Show } from "@nova_js/core";
 import { getHydrationWriter, isServer, takeHydrationValue } from "@nova_js/web";
 
 const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));

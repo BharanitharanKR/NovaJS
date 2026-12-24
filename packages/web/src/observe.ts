@@ -9,7 +9,7 @@
 // nothing of either platform's runtime, so every entry bundles it.
 //
 // The channel is reached by its REGISTERED SYMBOL, not by importing
-// `nova-js`: the server-function client is the wire layer, bundled without
+// `@nova_js/core`: the server-function client is the wire layer, bundled without
 // a framework import (a router or a non-Nova caller can use it), and the
 // core registers the channel on `globalThis` for exactly this — a reach
 // with no import, and the same object from every copy of the core. The
@@ -19,7 +19,7 @@
 // Everything here folds out of the prod artifacts behind the
 // `"_NOVA_OBSERVE_"` literal (replaced per build, like the `_NOVA_DEV_`
 // gates): prod never reaches for the channel.
-import type { ChangeOrigin, Records } from "nova-js";
+import type { ChangeOrigin, Records } from "@nova_js/core";
 import type { RequestEvent } from "./server.js";
 import type { TraceContext } from "./trace.js";
 
@@ -254,7 +254,7 @@ export interface CallEvent {
   status?: number;
   /**
    * What the call ran for, when the attribution engine
-   * (`nova-js/attribution`) is enabled and knows: the interaction whose
+   * (`@nova_js/core/attribution`) is enabled and knows: the interaction whose
    * handler made it (`kind: "interaction"`), the navigation whose data
    * needed it (`kind: "navigation"`, its `interaction` the click), the
    * effect or action step, the async landing whose recompute called again —
@@ -523,13 +523,13 @@ export interface FrameLive {
 export type FrameListener = (event: FrameEvent, live: FrameLive) => void;
 
 // The catalogue: this runtime's records, onto the core's `HostRecordTypes`
-// through `nova-js` — the peer every consumer of this package resolves,
+// through `@nova_js/core` — the peer every consumer of this package resolves,
 // which re-exports the interface (the merge follows the alias to the core's
 // declaration; pinned by the type tests). Not through `@nova_js/signals`:
 // that is a transitive dependency a strict package layout does not expose
 // from here — and the core's `RecordTypes` has exactly one augmenter
-// (nova-js) for a reason it documents.
-declare module "nova-js" {
+// (@nova_js/core) for a reason it documents.
+declare module "@nova_js/core" {
   interface HostRecordTypes {
     /** Server-function executions, on the server — see `InvocationEvent`. */
     invocation: { event: InvocationEvent; live: InvocationLive };

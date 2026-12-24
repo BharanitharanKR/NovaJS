@@ -28,7 +28,7 @@ import {
   latest,
   refresh,
   resetErrorHalt
-} from "nova-js";
+} from "@nova_js/core";
 import { createComponent, effect, insert, render, setAttribute } from "../../src/index.js";
 import {
   describeScenario,

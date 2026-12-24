@@ -1,4 +1,4 @@
-import { createRoot } from "nova-js";
+import { createRoot } from "@nova_js/core";
 import { vi } from "vitest";
 import { query } from "../../src/data/query.js";
 import { createMockRouter } from "../helpers.js";
@@ -18,8 +18,8 @@ vi.mock("../../src/routing.js", () => ({
 }));
 // Whether the read happens while Nova is hydrating (claiming server DOM).
 let hydrating = false;
-vi.mock("nova-js", async importOriginal => ({
-  ...(await importOriginal<typeof import("nova-js")>()),
+vi.mock("@nova_js/core", async importOriginal => ({
+  ...(await importOriginal<typeof import("@nova_js/core")>()),
   isHydrating: () => hydrating
 }));
 

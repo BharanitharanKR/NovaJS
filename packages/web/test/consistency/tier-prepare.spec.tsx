@@ -29,7 +29,7 @@
  * fresh name.
  */
 import { afterEach, describe, expect, test, vi } from "vitest";
-import { createRoot, Loading } from "nova-js";
+import { createRoot, Loading } from "@nova_js/core";
 import { dynamic } from "@nova_js/web";
 import { prepareTier, tierLoaders, type TierModule } from "../../frames/src/frame-client.js";
 import { applyFrameResponse, installServerComponents } from "../../frames/src/client.js";

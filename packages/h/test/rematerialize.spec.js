@@ -7,7 +7,7 @@
  * component's output changes.
  */
 
-import { createMemo, createSignal, flush, Loading, Show } from "nova-js";
+import { createMemo, createSignal, flush, Loading, Show } from "@nova_js/core";
 import { render } from "@nova_js/web";
 import h from "../src/hyperscript.js";
 

@@ -24,14 +24,14 @@ const workspaceSourceRoots = ["nova", "web", "signals"].map(
 );
 const aliases = new Map([
   ["@nova_js/web", path.join(repoRoot, "packages/web/src/index.ts")],
-  ["nova-js", path.join(repoRoot, "packages/nova/src/index.ts")],
-  ["nova-js/internal", path.join(repoRoot, "packages/nova/src/internal.ts")],
+  ["@nova_js/core", path.join(repoRoot, "packages/nova/src/index.ts")],
+  ["@nova_js/core/internal", path.join(repoRoot, "packages/nova/src/internal.ts")],
   ["@nova_js/signals", path.join(repoRoot, "packages/signals/src/index.ts")]
 ]);
 
 const source = `
 import { render } from "@nova_js/web";
-import { createSignal } from "nova-js";
+import { createSignal } from "@nova_js/core";
 
 const [value] = createSignal("ready");
 
@@ -156,7 +156,7 @@ async function loadModule(code) {
         name: "workspace-runtime-sources",
         setup(esbuild) {
           esbuild.onResolve(
-            { filter: /^(?:@nova_js\/web|nova-js(?:\/internal)?|@nova_js\/signals)$/ },
+            { filter: /^(?:@nova_js\/web|@nova_js\/core(?:\/internal)?|@nova_js\/signals)$/ },
             args => ({ path: aliases.get(args.path) })
           );
           esbuild.onLoad({ filter: /\.ts$/ }, args => {

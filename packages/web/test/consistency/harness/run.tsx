@@ -9,7 +9,7 @@
  * is namespaced by a per-run counter where it is keyed by name.
  */
 import { vi } from "vitest";
-import { createSignal, flush, untrack } from "nova-js";
+import { createSignal, flush, untrack } from "@nova_js/core";
 import { hydrate } from "@nova_js/web";
 import { installServerComponents } from "../../../frames/src/client.js";
 import { prepareTier } from "../../../frames/src/frame-client.js";

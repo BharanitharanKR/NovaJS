@@ -26,7 +26,7 @@ Using `html` is slightly less efficient than JSX, requires a larger runtime that
 ```js
 import { render } from "@nova_js/web";
 import html from "@nova_js/html";
-import { createSignal } from "nova-js";
+import { createSignal } from "@nova_js/core";
 
 function Button(props) {
   return html`<button class="btn-primary" ...${props} />`;
@@ -48,7 +48,7 @@ Inline expression holes (`<${Component} />`) work without any setup, but the Tag
 
 ```js
 import html from "@nova_js/html";
-import { For, Show } from "nova-js";
+import { For, Show } from "@nova_js/core";
 
 const tpl = html.define({ For, Show });
 

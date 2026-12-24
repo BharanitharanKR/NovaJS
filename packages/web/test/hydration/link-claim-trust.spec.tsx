@@ -20,7 +20,7 @@ import {
   hasServerLinkState,
   setLinkClaim
 } from "@nova_js/web";
-import { createSignal, flush, isHydrating, Show } from "nova-js";
+import { createSignal, flush, isHydrating, Show } from "@nova_js/core";
 
 // The server's output for `<Nav />` at `/about` — what `renderToString`
 // produces with a router handler set (test/server/link-claim.spec.tsx); the

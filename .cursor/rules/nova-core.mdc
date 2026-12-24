@@ -4,7 +4,7 @@ globs: packages/nova/**
 alwaysApply: false
 ---
 
-# Nova Core (`nova-js`)
+# Nova Core (`@nova_js/core`)
 
 ## Package Role
 

@@ -3,7 +3,7 @@
  */
 import { describe, expect, test } from "vitest";
 import { renderToString, ssrElement } from "@nova_js/web";
-import { $PROXY, createStore, merge, omit } from "nova-js";
+import { $PROXY, createStore, merge, omit } from "@nova_js/core";
 
 // `ssrElement(tag, [a, b, c], ...)` serializes straight from several prop
 // sources. Its contract is the merged one — byte-for-byte what

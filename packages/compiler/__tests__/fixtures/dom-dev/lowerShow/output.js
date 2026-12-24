@@ -13,7 +13,7 @@ var _tmpl$5 = /* @__PURE__ */ _$template(`<span>`);
 var _tmpl$6 = /* @__PURE__ */ _$template(`<label>none`);
 var _tmpl$7 = /* @__PURE__ */ _$template(`<label>`);
 var _tmpl$8 = /* @__PURE__ */ _$template(`<div>`);
-import { Show, createSignal, createMemo, createStore } from "nova-js";
+import { Show, createSignal, createMemo, createStore } from "@nova_js/core";
 import { Show as Visible } from "@nova_js/web";
 const [user, setUser] = createSignal();
 const total = createMemo(() => 1);

@@ -113,7 +113,7 @@ the sites survive the build. The surface is small and well-delineated:
 - **Web runtime (`@nova_js/web`)**: 3 `withInteraction` wrap sites
   (`attachDelegatedEvent`, and the two `addEvent` branches) behind
   `"_NOVA_DEV_"`.
-- **Component labels (`nova-js`)**: 1 site (`client/core.ts` sets
+- **Component labels (`@nova_js/core`)**: 1 site (`client/core.ts` sets
   `owner._name = "<Name>"`), the source of `ownerPath`.
 
 Total: **~40 sites** that constitute the observability wiring. Contrast with
@@ -393,12 +393,12 @@ fix once, for every consumer — not something to compute vendor-side.
 Nova (this repo):
 
 0. **Server dev build first** — `documentation/archive/plans/server-dev-build-plan.md`.
-   There is no server dev build today: `nova-js`'s server entry has no
+   There is no server dev build today: `@nova_js/core`'s server entry has no
    `_NOVA_DEV_` replace and fires its warnings unconditionally in prod;
    `@nova_js/web`'s server entry has 26 dev gates that are stripped in the
    only artifact that ships. Every server item below needs a dev channel to
    exist before a prod one can.
-1. Observe build flavor + export condition for `@nova_js/signals`, `nova-js`,
+1. Observe build flavor + export condition for `@nova_js/signals`, `@nova_js/core`,
    `@nova_js/web` (§3A). Size scenario and cap for it.
 2. `subscribeHolds` on the engine; confirm every feed is subscribable, not
    poll-only. (Done: every engine record, `hold` included, is a type on

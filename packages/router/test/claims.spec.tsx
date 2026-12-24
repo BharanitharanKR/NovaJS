@@ -13,7 +13,7 @@ import {
   getOwner,
   Loading,
   Show
-} from "nova-js";
+} from "@nova_js/core";
 import { vi } from "vitest";
 import { setupLinkClaims } from "../src/claims.js";
 import { createRouter, memoryHistory, pendingLinks } from "../src/index.js";

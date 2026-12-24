@@ -3,7 +3,7 @@
  * @vitest-environment jsdom
  */
 import { describe, expect, test } from "vitest";
-import { createRoot, flush } from "nova-js";
+import { createRoot, flush } from "@nova_js/core";
 
 // Client counterpart of test/server/spread-static-text.spec.tsx (#3557): a
 // spread element's static string props reach the runtime decoded, and a

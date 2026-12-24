@@ -1,6 +1,6 @@
 /*@refresh skip*/
 
-import type { Owner } from "nova-js";
+import type { Owner } from "@nova_js/core";
 import {
   createSignal,
   getOwner,
@@ -9,12 +9,12 @@ import {
   onSettled,
   runWithOwner,
   untrack
-} from "nova-js";
+} from "@nova_js/core";
 // standalone imports: `DEV` is undefined in nova's production build and
 // `OBSERVE` outside its observe/dev builds, so app bundlers fold the
 // `DEV &&` diagnostics and the `OBSERVE &&` attribution out of shipped bundles
-import { DEV, OBSERVE } from "nova-js";
-import type { NavigationRef } from "nova-js";
+import { DEV, OBSERVE } from "@nova_js/core";
+import type { NavigationRef } from "@nova_js/core";
 import { getRequestEvent, isServer } from "@nova_js/web";
 import type { JSX } from "@nova_js/web";
 import { setupLinkClaims, setupServerLinkClaims } from "../claims.js";

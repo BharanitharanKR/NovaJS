@@ -1,4 +1,4 @@
-import { createMemo, createSignal } from "nova-js";
+import { createMemo, createSignal } from "@nova_js/core";
 
 // The component body runs once. Only the `{count()}` and `{doubled()}`
 // text nodes update when the signal changes — there is no re-render.

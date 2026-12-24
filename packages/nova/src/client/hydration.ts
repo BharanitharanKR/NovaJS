@@ -195,7 +195,7 @@ type SharedConfig = {
    * absent in CSR bundles and on the server sharedConfig — when absent,
    * hydration is definitionally complete, so fire the callback via
    * queueMicrotask yourself. Cross-package wiring; application code imports
-   * `onHydrationEnd` from `nova-js` instead.
+   * `onHydrationEnd` from `@nova_js/core` instead.
    *
    * @internal
    */
@@ -964,7 +964,7 @@ export function hasLoadingWindow(options: any): boolean {
  * promise, otherwise a synchronously-settling thenable of the done result
  * (the hydration resume path must not wait a microtask for it).
  *
- * @internal — shared with `nova-js/internal/container-trace`.
+ * @internal — shared with `@nova_js/core/internal/container-trace`.
  */
 export function forwardIteratorReturn(it: any, value?: any) {
   const returned = it.return?.(value);
@@ -1038,7 +1038,7 @@ function normalizeIterator(it: any, deferFirst?: boolean) {
  * `[path]` deletes, `[path, value, 1]` splice-inserts — to a draft. The
  * continuation protocol a server projection serializes as (hydration
  * resume below; a container trace at the slot border, consumed by
- * `nova-js/internal/container-trace`).
+ * `@nova_js/core/internal/container-trace`).
  *
  * @internal
  */

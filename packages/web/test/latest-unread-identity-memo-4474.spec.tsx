@@ -33,7 +33,7 @@ import {
   flush,
   isPending,
   latest
-} from "nova-js";
+} from "@nova_js/core";
 import { render } from "../src/index.js";
 
 beforeEach(() => vi.useFakeTimers());

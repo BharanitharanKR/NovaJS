@@ -4,7 +4,7 @@
 // router (a document shell's `{props.children}`) the retry renders a new one.
 // A decode cached on the instance restarted with every new router, so the
 // seeding read never settled and the stream retried forever.
-import { Errored, Loading } from "nova-js";
+import { Errored, Loading } from "@nova_js/core";
 import { createRequestEvent, renderToStream, type JSX } from "@nova_js/web";
 import { provideRequestEvent } from "@nova_js/web/storage";
 import { decodeFlashCookie, encodeFlashCookie } from "@nova_js/web/server-functions/server";

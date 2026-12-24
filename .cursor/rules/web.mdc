@@ -17,7 +17,7 @@ Re-exports everything from `client.js`: `render`, `hydrate`, `insert`, `spread`,
 Additional exports:
 - `Portal`, `Dynamic`, `dynamic`, `dynamicComponent`, `clientOnly`
 - `httpStatus`, `httpHeader` (no-ops on the client)
-- Flow controls re-exported from `nova-js`: `For`, `Show`, `Switch`, `Match`, `Errored`, `Loading`, `Repeat`, `Reveal`, `NoHydration`, `Hydration`
+- Flow controls re-exported from `@nova_js/core`: `For`, `Show`, `Switch`, `Match`, `Errored`, `Loading`, `Repeat`, `Reveal`, `NoHydration`, `Hydration`
 - `isServer: false`, `isDev: boolean` (`_NOVA_DEV_`)
 
 ## Server Entry (`src/index.server.ts`)
@@ -34,7 +34,7 @@ Additional:
 - `Portal` throws error (not supported server-side)
 - `clientOnly` (server half: renders the fallback, emits preload hints)
 - `httpStatus`, `httpHeader` (declare status/headers on the current request event)
-- Same flow-control re-exports from `nova-js` as the client entry
+- Same flow-control re-exports from `@nova_js/core` as the client entry
 - `isServer: true`, `isDev: boolean` (`_NOVA_DEV_`; the server has a dev build too, `dist/server.dev.js`)
 - Request-event scoping (`provideRequestEvent`, `AsyncLocalStorage`-backed) lives in `@nova_js/web/storage`, not in this entry
 

@@ -6,7 +6,13 @@
 // remounted its child on every write to the memo's source, though the
 // condition stayed true. A child that writes the source on mount looped.
 import { expect, test } from "vitest";
-import { createMemo, createProjection, createRenderEffect, createSignal, Show } from "nova-js";
+import {
+  createMemo,
+  createProjection,
+  createRenderEffect,
+  createSignal,
+  Show
+} from "@nova_js/core";
 import { render } from "../src/index.js";
 
 const wait = (ms: number) => new Promise(r => setTimeout(r, ms));

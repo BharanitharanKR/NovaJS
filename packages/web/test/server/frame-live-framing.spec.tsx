@@ -11,7 +11,7 @@
  */
 import { AsyncLocalStorage } from "node:async_hooks";
 import { afterAll, afterEach, beforeAll, describe, expect, it } from "vitest";
-import { createMemo } from "nova-js";
+import { createMemo } from "@nova_js/core";
 import { frameTransformResult, serverComponentResponse } from "../../frames/src/frame-sink.js";
 import {
   configureServerFunctionsServer,

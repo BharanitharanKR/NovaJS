@@ -3,7 +3,7 @@
  * @vitest-environment jsdom
  */
 import { describe, expect, test, vi, beforeEach, afterEach } from "vitest";
-import { createMemo, createSignal, flush, Errored, Loading } from "nova-js";
+import { createMemo, createSignal, flush, Errored, Loading } from "@nova_js/core";
 import { hydrate, insert } from "@nova_js/web";
 import type * as WebServer from "../../types/server.js";
 

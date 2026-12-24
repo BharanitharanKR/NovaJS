@@ -16,7 +16,14 @@
  * finding and the detection's edges (what is refused, what is data).
  */
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
-import { createMemo, Errored, Loading, NoHydration, OBSERVE, type DiagnosticEvent } from "nova-js";
+import {
+  createMemo,
+  Errored,
+  Loading,
+  NoHydration,
+  OBSERVE,
+  type DiagnosticEvent
+} from "@nova_js/core";
 import { renderToStream } from "@nova_js/web";
 import {
   codeOf,

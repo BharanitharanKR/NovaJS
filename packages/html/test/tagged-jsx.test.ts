@@ -1,4 +1,4 @@
-import { createRoot, createSignal, flush, createMemo, Loading } from "nova-js";
+import { createRoot, createSignal, flush, createMemo, Loading } from "@nova_js/core";
 import htmlTag from "../src/tagged-jsx.js";
 import { expect, it, describe, beforeEach, vi } from "vitest";
 import { insert, render, registerElementClaim, setTrustedTypesPolicy } from "@nova_js/web";

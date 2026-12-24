@@ -36,11 +36,11 @@
 //
 // Subpath aliases first: Rolldown's alias matches like Vite's — the first
 // entry that equals the specifier or prefixes it at a `/` wins — so the bare
-// `nova-js` entry would otherwise remap `nova-js/internal` (the seams the
+// `@nova_js/core` entry would otherwise remap `@nova_js/core/internal` (the seams the
 // runtimes consume — packages/nova/src/internal.ts) to `nova.js/internal`.
 const alias = {
-  "nova-js/internal": "../../packages/nova/dist/internal.js",
-  "nova-js": "../../packages/nova/dist/nova.js",
+  "@nova_js/core/internal": "../../packages/nova/dist/internal.js",
+  "@nova_js/core": "../../packages/nova/dist/nova.js",
   "@nova_js/web": "../../packages/web/dist/web.js",
   "@nova_js/signals": "../../packages/signals/dist/prod/index.js"
 };
@@ -64,14 +64,14 @@ const floorMinified = Object.fromEntries(
 
 // Server-component PAGES (audit §1): everything such a page ships eagerly,
 // nothing external — the frames client and the server-function transport
-// resolve to their dists alongside nova-js/web/signals. The seroval codec
+// resolve to their dists alongside @nova_js/core/web/signals. The seroval codec
 // is a dynamic import in both clients and a separate chunk in production;
 // Rolldown splits it the same way, so it shows up in the report as a lazy
 // chunk at its true size and stays out of the cap. (Under size-limit the
 // specifiers resolved to a stub because esbuild did not split there.) The
 // frames client's TRACES TIER (`@nova_js/web/frames/trace` — plan step C3,
 // 2026-10-06: nova's container-trace materializer, reached through its own
-// `nova-js/internal/container-trace` entry, plus the plugin's client half;
+// `@nova_js/core/internal/container-trace` entry, plus the plugin's client half;
 // the store engine's one edge into these pages) is its second dynamic import
 // and reports the same way: `trace.js` is the tier + the engine, lazy, not
 // counted; its REGIONS TIER (`@nova_js/web/frames/regions` — plan step C4,
@@ -86,14 +86,14 @@ const floorMinified = Object.fromEntries(
 // removed, 2026-10-16.) The "frames: eager client consumer" scenario measures the
 // package; these measure the page.
 // Subpath aliases first (see above) — the tier specifiers before
-// `@nova_js/web/frames` and `nova-js/internal`, which would otherwise
+// `@nova_js/web/frames` and `@nova_js/core/internal`, which would otherwise
 // swallow them.
 const pageAlias = {
   "@nova_js/web/frames/trace": "../../packages/web/frames/dist/trace.js",
   "@nova_js/web/frames/regions": "../../packages/web/frames/dist/regions.js",
   "@nova_js/web/frames/assets": "../../packages/web/frames/dist/assets.js",
   "@nova_js/web/frames/wire": "../../packages/web/frames/dist/wire.js",
-  "nova-js/internal/container-trace": "../../packages/nova/dist/container-trace.js",
+  "@nova_js/core/internal/container-trace": "../../packages/nova/dist/container-trace.js",
   "@nova_js/web/server-functions/client": "../../packages/web/server-functions/dist/client.js",
   "@nova_js/web/server-functions": "../../packages/web/server-functions/dist/client.js",
   "@nova_js/web/frames": "../../packages/web/frames/dist/client.js",
@@ -126,13 +126,13 @@ const novaConditions = ["nova", "import", "browser", "default"];
 // owner labels, edge counters, the diagnostics channel), checks folded. Its
 // scenario measures what a production observability build ships; the prod
 // scenarios above it must not move because of the tier's existence.
-// Subpath aliases are listed first: the bare `nova-js` entry would otherwise
-// swallow `nova-js/attribution` (see the matching note above).
+// Subpath aliases are listed first: the bare `@nova_js/core` entry would otherwise
+// swallow `@nova_js/core/attribution` (see the matching note above).
 const observeAlias = {
-  "nova-js/attribution": "../../packages/nova/dist/attribution.js",
-  "nova-js/internal": "../../packages/nova/dist/internal.js",
+  "@nova_js/core/attribution": "../../packages/nova/dist/attribution.js",
+  "@nova_js/core/internal": "../../packages/nova/dist/internal.js",
   "@nova_js/signals/attribution": "../../packages/signals/dist/observe/attribution.js",
-  "nova-js": "../../packages/nova/dist/nova.observe.js",
+  "@nova_js/core": "../../packages/nova/dist/nova.observe.js",
   "@nova_js/web": "../../packages/web/dist/web.observe.js",
   "@nova_js/signals": "../../packages/signals/dist/observe/index.js"
 };
@@ -143,21 +143,21 @@ const observeAlias = {
 // external because it loads lazily via the host's `prepareData` hook — a
 // static seroval import creeping back into either dist blows this limit
 // (or fails resolution outright), which is the regression this guards.
-// No `alias` spread: `nova-js`/`@nova_js/web` are external here, and the
+// No `alias` spread: `@nova_js/core`/`@nova_js/web` are external here, and the
 // "@nova_js/web" alias would prefix-clobber the subpath specifiers before
 // `external` could match them. Only the bundled transport needs routing.
 const framesAlias = {
   "@nova_js/web/server-functions/client": "../../packages/web/server-functions/dist/client.js"
 };
 const framesExternal = [
-  "nova-js",
-  "nova-js/internal",
+  "@nova_js/core",
+  "@nova_js/core/internal",
   // The traces tier: lazily imported by the frames client (plan step C3,
   // 2026-10-06) — external like the codec, so this scenario keeps measuring
-  // the eager graph alone; its own `nova-js` entry rides with it. The
+  // the eager graph alone; its own `@nova_js/core` entry rides with it. The
   // regions tier (C4), the assets tier (C5) and the live wire tier (C2)
   // likewise.
-  "nova-js/internal/container-trace",
+  "@nova_js/core/internal/container-trace",
   "@nova_js/web/frames/trace",
   "@nova_js/web/frames/regions",
   "@nova_js/web/frames/assets",
@@ -168,17 +168,17 @@ const framesExternal = [
 ];
 
 // Server entry (2026-09-30): what a server bundle (Vite SSR, a Worker) keeps
-// of `@nova_js/web`. `nova-js` and `@nova_js/web` route to the artifacts
-// their `node` export condition selects (dist/server.js); `nova-js/internal`
-// has one artifact for every condition and re-enters `nova-js` through this
+// of `@nova_js/web`. `@nova_js/core` and `@nova_js/web` route to the artifacts
+// their `node` export condition selects (dist/server.js); `@nova_js/core/internal`
+// has one artifact for every condition and re-enters `@nova_js/core` through this
 // alias. Nothing is external — seroval resolves from @nova_js/web's own
 // dependency edge and is bundled, as the page scenarios bundle it (there it
 // splits into a lazy chunk; the server entry imports it statically). The
 // scenarios pin `platform: "node"` and Rolldown's node conditions without
 // `development`, so seroval resolves to its production build.
 const serverAlias = {
-  "nova-js/internal": "../../packages/nova/dist/internal.js",
-  "nova-js": "../../packages/nova/dist/server.js",
+  "@nova_js/core/internal": "../../packages/nova/dist/internal.js",
+  "@nova_js/core": "../../packages/nova/dist/server.js",
   "@nova_js/web": "../../packages/web/dist/server.js",
   "@nova_js/signals": "../../packages/signals/dist/prod/index.js"
 };
@@ -1724,7 +1724,7 @@ module.exports = [
     // at 12,603 B against `records-channel`'s 12,581 (+22 B; +3 over the
     // cap). Layout drift only: the minified output is the same 35,497 B and
     // differs only in which short names the mangler hands out — the prod
-    // export sets changed (`ownerPath`/`diagnosticGuideUrl` off `nova-js`,
+    // export sets changed (`ownerPath`/`diagnosticGuideUrl` off `@nova_js/core`,
     // `setConsoleFooter` on `@nova_js/signals`), all of it tree-shaken here.
     // An independent gzip -9 of the two bundles: 13,868 vs 13,866. 0 B retained.
     // Stage 8 Phase A live transport (#3653, 2026-09-25): 12.61 -> 12.67
@@ -1979,16 +1979,16 @@ module.exports = [
     // write of `onError` onto the root owner is the only prod-floor cost).
     // `_parent` reserved from property mangling (2026-09-16): 19.80 -> 19.85 KB,
     // measured at 19,825 B. It is the second cross-package owner field beside
-    // `_name`: nova-js walks it on signals' owners (hydration's snapshot
+    // `_name`: @nova_js/core walks it on signals' owners (hydration's snapshot
     // root — which the prod build was mis-marking while it was mangled) and
-    // the core walks it on nova-js's server owners (`ownerPath`,
+    // the core walks it on @nova_js/core's server owners (`ownerPath`,
     // `OBSERVE.exclude`). ~+40 B across the prod scenarios; the observe ones
     // moved by gzip noise or shrank.
     // Hydration claim-path trim (#3513, 2026-09-17): measured at 19,931 B against
     // current `next`'s 19,849 (+82). One indexed childNodes claim pass replaces
     // iterator-copy + compaction; frame ancestry is queried once per root.
     // Hydration writes land as client renders (#3504, 2026-09-17): 19.95 -> 20.05 KB,
-    // measured at 20,044 B rebased over #3513 (+113 B). nova-js's createRoot
+    // measured at 20,044 B rebased over #3513 (+113 B). @nova_js/core's createRoot
     // gains the hydration slot indirection the other primitives have plus a
     // hydrating body that marks the snapshot root; a resume window records its
     // boundary owner and `sharedConfig.isClaiming` walks `_parent` to it;
@@ -2178,7 +2178,7 @@ module.exports = [
     // (floor-caps.json), measured at 17,728 B against `next` @ 49a8dca84's
     // 17,672 (+56 B; 18 B over the cap; +59 B minified, 52,567 -> 52,626) —
     // the C3 hold (frames-rulings 3.1, ruled: hydration-done counts the
-    // frames client's holds): `sharedConfig.holdBoundary` in nova-js, one
+    // frames client's holds): `sharedConfig.holdBoundary` in @nova_js/core, one
     // assignment wrapping initBoundaryResume + checkHydrationComplete. Cap set
     // at the 0.01 KB step at or below measured + 10 B; recorded minified
     // 52,626 B. Accepted by the maintainer (2026-10-06, "pay the cost for
@@ -2187,7 +2187,7 @@ module.exports = [
     // 17.73 -> 17.85 KB (floor-caps.json), measured at 17,840 B by CI (Size
     // run 37666601776) against `next` @ 3c7631a0e's 17,713 (+127 B; 110 B over
     // the cap; +168 B minified, 52,673 -> 52,841; recorded 52,626 -> 52,841) —
-    // `sharedConfig.hydrateWindow` in nova-js (A2b, frames-rulings 3.2 "Cost
+    // `sharedConfig.hydrateWindow` in @nova_js/core (A2b, frames-rulings 3.2 "Cost
     // as landed": the claim window's scope capture for post-done claim
     // fidelity) and the fragment ownership predicate `_$HY.fa` read by
     // `fragmentPolicy` (A5′, rulings 3.3 claimant by rendering). Cap set at
@@ -2429,7 +2429,7 @@ module.exports = [
     // `next`'s 28815 (+46 — the reset walk in boundaries.ts, retained wherever
     // Loading is; the PR alone measured 28848 against the pre-#3464 `next`,
     // 2 B under, and the three fixes that landed meanwhile used the room).
-    // Seams behind `nova-js/internal` (#3470, 2026-09-15): 28.90 -> 28.95 KB,
+    // Seams behind `@nova_js/core/internal` (#3470, 2026-09-15): 28.90 -> 28.95 KB,
     // measured at 28901 B against `next`'s 28861 (+40). Mangler noise, not
     // cost: the minified bundle is byte-identical (89072 B both sides) and
     // differs only in which short names the minifier hands out — the extra
@@ -2459,7 +2459,7 @@ module.exports = [
     // current `next`'s 29,985 (+56). Same one-pass claim/frame-query trade as the
     // no-store hydration scenario; the store engine itself is unchanged.
     // Hydration writes land as client renders (#3504, 2026-09-17): 30.05 -> 30.15 KB,
-    // measured at 30,107 B rebased over #3513 (+66 B); the nova-js createRoot /
+    // measured at 30,107 B rebased over #3513 (+66 B); the @nova_js/core createRoot /
     // resume-window claim gate, see the hydrating (no stores) note. 0 B in the
     // signals floor.
     // Error hook thrower/boundary paths (2026-09-17): 30.15 -> 30.25 KB,
@@ -2699,7 +2699,7 @@ module.exports = [
     // Size-Exception (frames A0 correctness pass, 2026-10-06): 28.87 -> 28.93 KB,
     // measured at 28,924 B against `next` @ 49a8dca84's 28,888 (+36 B; 54 B
     // over the cap; +59 B minified, 91,625 -> 91,684) — the C3 hold
-    // (frames-rulings 3.1): `sharedConfig.holdBoundary` in nova-js (the
+    // (frames-rulings 3.1): `sharedConfig.holdBoundary` in @nova_js/core (the
     // hydrating floor's note). Cap set at the 0.01 KB step at or below
     // measured + 10 B; recorded minified 91,684 B. Accepted by the maintainer
     // (2026-10-06, "pay the cost for correctness"). The cap is frozen again
@@ -2725,7 +2725,7 @@ module.exports = [
     // against `next` @ 3c7631a0e's 29,020 (+59 B; 59 B over the cap; +174 B
     // minified, 91,940 -> 92,114; recorded 91,882 -> 92,114) —
     // `sharedConfig.hydrateWindow` (A2b, frames-rulings 3.2) and `_$HY.fa`
-    // (A5′, rulings 3.3) in nova-js (the hydrating floor's note). Cap set at
+    // (A5′, rulings 3.3) in @nova_js/core (the hydrating floor's note). Cap set at
     // measured + 10 B rounded up to 0.01 KB. Accepted by the maintainer
     // (2026-10-06).
     // Size-Exception (a new async memo created over a hold lands its first
@@ -3009,9 +3009,9 @@ module.exports = [
     // write of `onError` onto the root owner is the only prod-floor cost).
     // `_parent` reserved from property mangling (2026-09-16): 15.15 -> 15.20 KB,
     // measured at 15,181 B. It is the second cross-package owner field beside
-    // `_name`: nova-js walks it on signals' owners (hydration's snapshot
+    // `_name`: @nova_js/core walks it on signals' owners (hydration's snapshot
     // root — which the prod build was mis-marking while it was mangled) and
-    // the core walks it on nova-js's server owners (`ownerPath`,
+    // the core walks it on @nova_js/core's server owners (`ownerPath`,
     // `OBSERVE.exclude`). ~+40 B across the prod scenarios; the observe ones
     // moved by gzip noise or shrank.
     // Reporter liveness reads this pass's deps; a dropped dep retires the reporter
@@ -3239,7 +3239,7 @@ module.exports = [
     // sites, `_name` labels on owners and computations, live edge counters
     // with the two always-on graph-size warnings (HUGE_FAN_OUT/IN text
     // included), the diagnostics channel (subscribe/capture/emit/ownerPath),
-    // the interaction frame, and nova-js's per-component labelled root.
+    // the interaction frame, and @nova_js/core's per-component labelled root.
     // An earlier draft of the tier measured 23.79 KB because the engine was
     // referenced statically from `OBSERVE.attribution`; it now lives behind
     // `@nova_js/signals/attribution` and is charged by the scenario below.
@@ -3415,7 +3415,7 @@ module.exports = [
     // CONFIG_PLUMBING (2026-09-24): 17.65 -> 17.70 KB, measured at 17,670 B
     // against 17,618 on next (+52 B). The observe `computed()` literal reads
     // one more option (`_plumbing`) into a config bit and withholds `_name`
-    // for it — the nova-js/refresh HMR memo, so it is no owner-path segment
+    // for it — the @nova_js/core/refresh HMR memo, so it is no owner-path segment
     // and the engine records nothing about it (`excludedNode` reads the bit).
     // Prod literal untouched; prod scenarios byte-identical.
     // Zombies of a committing owner do not rerun before the commit (#3546,
@@ -3599,7 +3599,7 @@ module.exports = [
   },
   {
     name: "app: CSR, observe tier + attribution engine enabled",
-    // The observe CSR scenario plus `nova-js/attribution` imported and
+    // The observe CSR scenario plus `@nova_js/core/attribution` imported and
     // enabled. The delta against the scenario above is the engine — the
     // cost an observe consumer pays only when it turns attribution on.
     //
@@ -3874,7 +3874,7 @@ module.exports = [
     // it). Tier unchanged at 17,618.
     // CONFIG_PLUMBING (2026-09-24): 31.65 -> 31.70 KB, measured at 31,664 B
     // against 31,625 on next (+39 B): `excludedNode` reads the bit before the
-    // observer-exclusion walk, so the nova-js/refresh HMR memo is recorded
+    // observer-exclusion walk, so the @nova_js/core/refresh HMR memo is recorded
     // nowhere (creation, re-run, checks) while what it owns stays observed.
     // The tier's own +52 B is charged in the scenario above.
     // One records channel (2026-09-24): no cap change, measured at 31,689 B
@@ -4409,7 +4409,7 @@ module.exports = [
     // Size-Exception (frames A0 correctness pass, 2026-10-06): 30.93 -> 31.03 KB,
     // measured at 31,023 B against `next` @ 49a8dca84's 30,957 (+66 B; 93 B
     // over the cap; +59 B minified, 99,198 -> 99,257) — the C3 hold
-    // (frames-rulings 3.1): `sharedConfig.holdBoundary` in nova-js (the
+    // (frames-rulings 3.1): `sharedConfig.holdBoundary` in @nova_js/core (the
     // hydrating floor's note). Cap set at the 0.01 KB step at or below
     // measured + 10 B; recorded minified 99,257 B. Accepted by the maintainer
     // (2026-10-06, "pay the cost for correctness"). The cap is frozen again
@@ -4428,7 +4428,7 @@ module.exports = [
     // against `next` @ 3c7631a0e's 31,027 (+52 B; 19 B over the cap; +174 B
     // minified, 99,303 -> 99,477; recorded 99,305 -> 99,477) —
     // `sharedConfig.hydrateWindow` (A2b, frames-rulings 3.2) and `_$HY.fa`
-    // (A5′, rulings 3.3) in nova-js (the hydrating floor's note). Cap set at
+    // (A5′, rulings 3.3) in @nova_js/core (the hydrating floor's note). Cap set at
     // measured + 10 B rounded up to 0.01 KB. Accepted by the maintainer
     // (2026-10-06).
     // Size-Exception (a new async memo created over a hold lands its first
@@ -4603,14 +4603,14 @@ module.exports = [
     // measured on the pre-removal base, so their absolutes no longer line
     // up with this file's floor, but their deltas do.
     //
-    // Seams behind `nova-js/internal` (#3470, 2026-09-15): 11.40 -> 11.45 KB,
+    // Seams behind `@nova_js/core/internal` (#3470, 2026-09-15): 11.40 -> 11.45 KB,
     // measured at 11442 B against `next`'s 11370 (+72 brotli on +31 minified).
     // Nothing in this bundle changed but one import's SPECIFIER:
     // `materializeContainerTrace` used to fold into the single
-    // `from "nova-js"` statement and is now its own `from "nova-js/internal"`
+    // `from "@nova_js/core"` statement and is now its own `from "@nova_js/core/internal"`
     // statement, which brotli cannot share with the first; the module is
     // external either way. The price of taking the view protocol and the
-    // server-scope seams off the public `nova-js` surface.
+    // server-scope seams off the public `@nova_js/core` surface.
     //
     // One shared single-flight delivery path (#3638, 2026-09-24): 11.45 ->
     // 11.50 KB, measured at 11484 B against `next`'s 11384 (+100 B). The
@@ -4708,11 +4708,11 @@ module.exports = [
     // detaching the listeners it attached (a kept un-keyed element carried
     // one per occurrence that ever bound it and fired twice; a dropped
     // occurrence's handler ran through its disposed fill). Cap unchanged.
-    // Boundary primitives and `sharedConfig` behind `nova-js/internal`
+    // Boundary primitives and `sharedConfig` behind `@nova_js/core/internal`
     // (#3709, fb4e637ad, 2026-09-29): 12.70 -> 12.71 KB, measured at 12,704 B
     // against `next` @ ad1ecc577's 12,695 (+9 B; 4 B over the cap; 0 B
     // minified, 40,215 both). #3709 moved `createLoadingBoundary` from the
-    // `from "nova-js"` statement to the `from "nova-js/internal"` one
+    // `from "@nova_js/core"` statement to the `from "@nova_js/core/internal"` one
     // (12,695 -> 12,708), fb4e637ad moved `sharedConfig` after it (12,708 ->
     // 12,704); both modules are external, so the bytes are brotli layout
     // across the two import statements, as in the #3470 note above.
@@ -5099,7 +5099,7 @@ module.exports = [
     // Size-reduction audit baseline (2026-09-26, next @ 3af4696fb): the
     // whole eager graph of a server-component page with no client stores.
     // Per-package (minified, attribute.mjs): signals 64.8K, frames client
-    // 31.8K, web 20.2K, nova-js 15.8K, sf client 12.7K. Two of those are known
+    // 31.8K, web 20.2K, @nova_js/core 15.8K, sf client 12.7K. Two of those are known
     // eager costs the audit's packaging tier removes — the frames client
     // installing the container-trace materializer at load (the store engine,
     // ~7.1 KB brotli of this number) and dynamic()'s string-tag branch
@@ -5107,7 +5107,7 @@ module.exports = [
     // baseline to cut from, not headroom to grow into.
     // Rebased onto `next` @ 3af4696fb (2026-09-26): 46,757 -> 46,852 B
     // (+95 B) — #3671's async dynamic() landing serialization/adoption in
-    // web and nova-js, and #3670's draft-visibility twin in the store.
+    // web and @nova_js/core, and #3670's draft-visibility twin in the store.
     // Size-Exception (#3678, 2026-09-26): 46.86 -> 46.88 KB, measured at
     // 46,872 B against `next`'s 46,852 (+20 B) — the F3/F5 correctness fix
     // (untracked store reads honour #3331 supersession); accepted by the
@@ -5258,7 +5258,7 @@ module.exports = [
     // 44,864 (+18 B; 42 B over the cap; +158 B minified, 145,599 -> 145,757)
     // — the frames client's net +104 (the frames note: S-flush −187, the C3
     // hold and C5 +291) and the C3 hold's `sharedConfig.holdBoundary` in
-    // nova-js (+59, the hydrating floor's note). Cap set at the 0.01 KB step
+    // @nova_js/core (+59, the hydrating floor's note). Cap set at the 0.01 KB step
     // at or below measured + 10 B; recorded minified 145,757 B. Accepted by
     // the maintainer (2026-10-06, "pay the cost for correctness"). The cap is
     // frozen again at 44.89 KB.
@@ -5284,7 +5284,7 @@ module.exports = [
     // e05ba0283's 45,210 (-6,612 B; -24,069 B minified, 146,097 -> 122,028)
     // and `next` @ 9d89df731's 44,882 (-6,284 B). The store engine (signals
     // `store/*`), nova's container-trace materializer (its own entry,
-    // `nova-js/internal/container-trace`) and the plugin's client half leave
+    // `@nova_js/core/internal/container-trace`) and the plugin's client half leave
     // this page's eager chunk for `trace.js` — reported above as lazy, not
     // counted, 25,409 B minified / 8,170 B brotli — which the frames client
     // fetches when the document announces the tier (`_$HY.r["sc:tiers"]`) or
@@ -6153,7 +6153,7 @@ module.exports = [
     // app=2,439). This page's eager graph is TWO chunks (bundle.mjs): with
     // `isPending` on the page, the frames tiers (trace.js, bind.js) and the
     // lazy comments route all reaching the core, Rolldown hoists the shared
-    // runtime — signals core, nova-js, @nova_js/web, 66,354 B minified —
+    // runtime — signals core, @nova_js/core, @nova_js/web, 66,354 B minified —
     // into a `web.js` the entry imports statically (entry 55,609 / 18,354 +
     // web.js 66,354 / 21,912). It ships eagerly, so it is counted; the two
     // compressions cost ≈ 1,223 B brotli over one chunk (39,043 concatenated)
@@ -6394,7 +6394,7 @@ module.exports = [
     // `onSettled`), sf +1,188 (`subscribeFlightData`, `decodeResponsePayload`,
     // the redirect header, `parseServerFunctionAddress`), web +1,137
     // (`takeHydrationValue`, `registerElementClaim`), nova +364
-    // (`createContext`, `children`). The router standalone, with nova-js /
+    // (`createContext`, `children`). The router standalone, with @nova_js/core /
     // @nova_js/web external, is 32,430 / 11,216 B.
     // Re-based onto `next` @ 7233451ee (#3838, 2026-10-07), after the frames
     // tiers (#3860): measured at 45,940 B (144,082 B minified) against the
@@ -6898,7 +6898,7 @@ module.exports = [
     // (3,324 B minified) with them fixed; cap 1.34 KB, measured rounded up
     // to the next 0.01 kB. What remains is seroval's own `__SEROVAL_REFS__`
     // global and the server entry's module-level registrations (container
-    // trace resolver and stream mint, async-iterable sharer — the nova-js
+    // trace resolver and stream mint, async-iterable sharer — the @nova_js/core
     // bytes are the two functions they register), which are behavior, not
     // shaking.
     path: "../../packages/web/dist/server.js",
@@ -6923,7 +6923,7 @@ module.exports = [
     name: "server: renderToString (the server-render floor)",
     // The synchronous server render with nothing else imported: the SSR
     // runtime, the hydration serializer (seroval and the default plugin set
-    // are genuinely used here), nova-js's server build and signals.
+    // are genuinely used here), @nova_js/core's server build and signals.
     // Landing (2026-09-30): 20,471 B (71,985 B minified) on `next` @
     // 5efaf260b, 20,356 B (71,723 B minified) with the floor scenario's
     // shaking fixes (the stub gap-fill set, the heartbeat, `Feature` reads);

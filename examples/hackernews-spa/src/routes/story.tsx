@@ -4,7 +4,7 @@ import {
   type RoutePreloadFuncArgs,
   type RouteProps
 } from "@nova_js/router";
-import { For, Show, createMemo } from "nova-js";
+import { For, Show, createMemo } from "@nova_js/core";
 import Comment from "~/components/comment";
 import * as hn from "~/server/hn";
 

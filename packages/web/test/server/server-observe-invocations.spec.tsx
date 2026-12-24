@@ -18,14 +18,14 @@
  * Like the other server-function specs these run against the built bundles.
  * The `@nova_js/web/server-functions/server` alias is the PROD artifact, so
  * the observing runtime is loaded from server-functions/dist/server.observe.js
- * directly (its `nova-js` import resolves to the same `OBSERVE` this file
+ * directly (its `@nova_js/core` import resolves to the same `OBSERVE` this file
  * imports — one object, which is the point of the design). Requires a
  * prior `pnpm build`.
  */
 import { AsyncLocalStorage } from "node:async_hooks";
 import { readFileSync } from "node:fs";
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest";
-import { OBSERVE } from "nova-js";
+import { OBSERVE } from "@nova_js/core";
 import { createRequestEvent, type InvocationEvent, type InvocationLive } from "@nova_js/web";
 import * as prodRuntime from "@nova_js/web/server-functions/server";
 

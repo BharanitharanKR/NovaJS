@@ -10,7 +10,7 @@
 // re-call path is unreachable from dynamic() by construction — see
 // MATRIX.md.
 import { afterEach, describe, expect, test, vi } from "vitest";
-import { createMemo, createRoot, createSignal, flush, Loading, onCleanup } from "nova-js";
+import { createMemo, createRoot, createSignal, flush, Loading, onCleanup } from "@nova_js/core";
 import { dynamic } from "../../src/index.js";
 import { installServerComponents, createFrameElement } from "../../frames/src/client.js";
 import { createServerReference } from "../../server-functions/src/client.js";

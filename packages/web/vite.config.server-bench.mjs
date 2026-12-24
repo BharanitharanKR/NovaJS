@@ -48,9 +48,9 @@ export default defineConfig({
       "@nova_js/web/serialization/decode": resolve(rootDir, "serialization/dist/decode.js"),
       "@nova_js/web/serialization": resolve(rootDir, "serialization/dist/serialization.js"),
       "@nova_js/web": resolve(rootDir, "src/index.server.ts"),
-      // Before "nova-js": a string alias prefix-matches its subpaths.
-      "nova-js/internal": resolve(rootDir, "../nova/src/internal.ts"),
-      "nova-js": resolve(rootDir, "../nova/src/server/index.ts")
+      // Before "@nova_js/core": a string alias prefix-matches its subpaths.
+      "@nova_js/core/internal": resolve(rootDir, "../nova/src/internal.ts"),
+      "@nova_js/core": resolve(rootDir, "../nova/src/server/index.ts")
     }
   }
 });

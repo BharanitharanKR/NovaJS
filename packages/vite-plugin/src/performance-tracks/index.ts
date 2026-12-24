@@ -140,7 +140,7 @@ export function novaPerformanceTracks(options: PerformanceTracksOptions): Plugin
     },
 
     // `@nova_js/web/performance-tracks` is already in `optimizeDeps.include`
-    // under serve (the main plugin adds it alongside `nova-js/attribution`,
+    // under serve (the main plugin adds it alongside `@nova_js/core/attribution`,
     // whether or not this module imports it), so the virtual module's import
     // — which reaches the page behind the scanner's back — is pre-bundled
     // in the first optimizer pass and shares the app's `@nova_js/signals`

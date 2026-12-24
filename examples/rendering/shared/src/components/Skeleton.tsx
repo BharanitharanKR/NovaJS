@@ -1,4 +1,4 @@
-import { createMemo, createSignal, createStore, For, isPending } from "nova-js";
+import { createMemo, createSignal, createStore, For, isPending } from "@nova_js/core";
 
 interface Feed {
   user: string;

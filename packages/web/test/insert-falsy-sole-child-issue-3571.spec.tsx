@@ -8,7 +8,7 @@
  * on later toggles (#3571).
  */
 import { describe, expect, test } from "vitest";
-import { createSignal, createRoot, flush, For } from "nova-js";
+import { createSignal, createRoot, flush, For } from "@nova_js/core";
 
 function directText(el: HTMLElement): string[] {
   return [...el.childNodes].filter(node => node.nodeType === 3).map(node => node.nodeValue ?? "");

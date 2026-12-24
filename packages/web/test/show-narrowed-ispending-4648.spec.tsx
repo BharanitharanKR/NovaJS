@@ -10,7 +10,16 @@
  * link so the verdict flips while `q`'s update is held (D-23, F-9).
  */
 import { render } from "@nova_js/web";
-import { createMemo, createSignal, flush, isPending, Loading, Match, Show, Switch } from "nova-js";
+import {
+  createMemo,
+  createSignal,
+  flush,
+  isPending,
+  Loading,
+  Match,
+  Show,
+  Switch
+} from "@nova_js/core";
 import { expect, it } from "vitest";
 
 const tick = async (n = 3) => {

@@ -27,7 +27,7 @@ import {
   Show,
   until,
   useContext
-} from "nova-js";
+} from "@nova_js/core";
 import type { JSX } from "@nova_js/web";
 import { getRequestEvent, isServer } from "@nova_js/web";
 import { live } from "@nova_js/web/server-functions";

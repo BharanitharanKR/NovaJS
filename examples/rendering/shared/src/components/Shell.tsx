@@ -1,4 +1,4 @@
-import type { ParentProps } from "nova-js";
+import type { ParentProps } from "@nova_js/core";
 import { HydrationScript } from "@nova_js/web";
 
 /**

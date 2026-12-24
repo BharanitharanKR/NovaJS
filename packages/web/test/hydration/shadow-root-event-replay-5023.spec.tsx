@@ -3,7 +3,7 @@
  * @vitest-environment jsdom
  */
 import { afterEach, expect, test, vi } from "vitest";
-import { createSignal } from "nova-js";
+import { createSignal } from "@nova_js/core";
 import { hydrate } from "@nova_js/web";
 import { generateHydrationScript } from "../../src/server.js";
 

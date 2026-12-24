@@ -3,7 +3,7 @@
  * @vitest-environment jsdom
  */
 import { describe, expect, test } from "vitest";
-import { createRoot, createSignal, flush, For } from "nova-js";
+import { createRoot, createSignal, flush, For } from "@nova_js/core";
 import { insert } from "../src/index.js";
 
 describe("Testing an only child each control flow", () => {

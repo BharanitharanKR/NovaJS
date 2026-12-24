@@ -21,8 +21,8 @@ import {
   untrack,
   flush,
   refresh
-} from "nova-js";
-import { createErrorBoundary } from "nova-js/internal";
+} from "@nova_js/core";
+import { createErrorBoundary } from "@nova_js/core/internal";
 import { render } from "../src/index.js";
 
 const tick = async () => {

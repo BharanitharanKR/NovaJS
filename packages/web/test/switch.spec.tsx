@@ -4,7 +4,16 @@
  */
 import { describe, expect, test } from "vitest";
 import { render } from "../src/index.js";
-import { createRoot, createSignal, Switch, Match, For, Show, createStore, flush } from "nova-js";
+import {
+  createRoot,
+  createSignal,
+  Switch,
+  Match,
+  For,
+  Show,
+  createStore,
+  flush
+} from "@nova_js/core";
 
 describe("Testing a single match switch control flow", () => {
   let div!: HTMLDivElement, disposer: () => void;

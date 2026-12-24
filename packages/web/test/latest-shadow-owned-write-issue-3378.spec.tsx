@@ -11,7 +11,7 @@
  * companion — was created without `ownedWrite`.
  */
 import { afterEach, expect, test, vi } from "vitest";
-import { action, createMemo, createSignal, flush, latest } from "nova-js";
+import { action, createMemo, createSignal, flush, latest } from "@nova_js/core";
 import { render } from "../src/index.js";
 
 function deferred() {

@@ -40,7 +40,7 @@ Do not fork the mechanism.
 | Engine (capture, attribution, codes, traversal)   | `@nova_js/signals` (exists)                                                              | Hooks core internals; `__DEV__`-gated                                                                                         |
 | Fixture, serializers, assertions, MCP bin, skills | **`packages/nova-diagnostics`** → `@nova_js/diagnostics` (new, in monorepo)             | Consumes the unstable DEV surface → lockstep versioning with the fixed group; CI is the contract test                         |
 | Dev-server bridge + pull endpoint                 | `@nova_js/vite-plugin` (separate repo), new `diagnostics` option                            | Injected client module + WS collector + `/__nova/diagnostics`; consumes published protocol types from `@nova_js/diagnostics` |
-| Skills                                            | Inside each npm package (`nova-js/skills/`, `@nova_js/diagnostics/skills/`) + installer | Skills must version with the API (lockfile-pinned). TanStack/Electric precedent                                               |
+| Skills                                            | Inside each npm package (`@nova_js/core/skills/`, `@nova_js/diagnostics/skills/`) + installer | Skills must version with the API (lockfile-pinned). TanStack/Electric precedent                                               |
 
 **In-monorepo vs external:** in, for the entire 2.0 beta. Extraction triggers:
 (a) DEV event surface declared stable for external tools, or (b) non-Nova
@@ -60,7 +60,7 @@ same as the rest of the fixed group.
 - Assertion helpers: `expectNoDiagnostics(opts)`, `expectRunBudget(label, { maxRuns, maxWastedMs, maxDeps })`, `expectNoWaste()`.
 - Vitest adapter.
 - Skills v1:
-  - `nova-js/skills/reactivity-diagnostics/SKILL.md` — the diagnostic-code
+  - `@nova_js/core/skills/reactivity-diagnostics/SKILL.md` — the diagnostic-code
     catalog as a repair guide (e.g. `STRICT_READ_UNTRACKED` → "you destructured
     props; do X"). Written for an agent mid-task, not a human reading docs.
   - `@nova_js/diagnostics/skills/agent-loops/SKILL.md` — the three loops:

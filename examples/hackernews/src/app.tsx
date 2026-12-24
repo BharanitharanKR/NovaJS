@@ -10,7 +10,7 @@
 // mounts as a route (`serverRouteComponent`) or through `dynamicComponent()`;
 // the transport install lives in the generated entry.
 import { createRouter, defineRoute, intentPreload } from "@nova_js/router";
-import { Loading } from "nova-js";
+import { Loading } from "@nova_js/core";
 import { dynamicComponent } from "@nova_js/web";
 import Stories, { searchSchema } from "~/routes/stories";
 import Story from "~/routes/story";

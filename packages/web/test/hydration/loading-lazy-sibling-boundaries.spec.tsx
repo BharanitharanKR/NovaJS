@@ -8,7 +8,7 @@
  * nodes must stay in the document until its own resume claims them.
  */
 import { expect, test } from "vitest";
-import { flush, lazy, Loading } from "nova-js";
+import { flush, lazy, Loading } from "@nova_js/core";
 import { hydrate } from "@nova_js/web";
 const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));
 for (const first of ["B", "C"])

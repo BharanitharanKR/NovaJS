@@ -23,7 +23,7 @@
  * shell flushed so each root streams its content fragment late.
  */
 import { describe, expect, test, vi, beforeEach, afterEach } from "vitest";
-import { createMemo, createSignal, flush, Loading } from "nova-js";
+import { createMemo, createSignal, flush, Loading } from "@nova_js/core";
 import { hydrate } from "@nova_js/web";
 import { A_SHELL, A_REST, B_SHELL, B_REST } from "./multi-root-registry.chunks.js";
 

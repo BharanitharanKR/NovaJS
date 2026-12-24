@@ -1,8 +1,8 @@
 // The published declarations, checked as a consumer with `skipLibCheck: false`
 // sees them (tsconfig.test.libcheck.json). A declaration that imports a name
-// `nova-js` strips from its own (`@internal` + `stripInternal`) fails here:
-// rc.22's client.d.ts imported `heldRead` from "nova-js". A runtime seam
-// comes from `nova-js/internal`, which declares it.
+// `@nova_js/core` strips from its own (`@internal` + `stripInternal`) fails here:
+// rc.22's client.d.ts imported `heldRead` from "@nova_js/core". A runtime seam
+// comes from `@nova_js/core/internal`, which declares it.
 import "@nova_js/web";
 import "@nova_js/web/storage";
 import "@nova_js/web/performance-tracks";

@@ -10,7 +10,7 @@
  */
 import { describe, expect, test } from "vitest";
 import { render } from "@nova_js/web";
-import { createSignal, flush } from "nova-js";
+import { createSignal, flush } from "@nova_js/core";
 
 describe("lone reactive spread with a nullish source (#3297)", () => {
   test.each([undefined, null])("clearing the source to %s removes its attributes", absent => {

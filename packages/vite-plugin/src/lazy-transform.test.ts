@@ -23,7 +23,7 @@ beforeAll(async () => {
   await writeFile(path.join(root, 'src/Page.tsx'), 'export default () => <main />;\n');
   await writeFile(
     path.join(root, 'src/routes.ts'),
-    "import { lazy } from 'nova-js';\nexport const Page = lazy(() => import('./Page'));\n",
+    "import { lazy } from '@nova_js/core';\nexport const Page = lazy(() => import('./Page'));\n",
   );
   await mkdir(path.join(root, 'vendor/node_modules/cjslib'), { recursive: true });
   await writeFile(path.join(root, 'vendor/node_modules/cjslib/index.js'), cjsSource);
@@ -32,7 +32,7 @@ beforeAll(async () => {
   await mkdir(path.join(root, 'vendor/node_modules/routeslib'), { recursive: true });
   await writeFile(
     path.join(root, 'vendor/node_modules/routeslib/index.js'),
-    "import { lazy } from 'nova-js';\nexport const Page = lazy(() => import('../../../src/Page'));\n",
+    "import { lazy } from '@nova_js/core';\nexport const Page = lazy(() => import('../../../src/Page'));\n",
   );
   server = await createServer({
     root,
@@ -60,12 +60,12 @@ describe('lazy module URLs in non-JSX modules', () => {
     expect(result?.code).toContain('if (lazyValue) return;');
   });
 
-  it('still adds the module URL to lazy imported from nova-js', async () => {
+  it('still adds the module URL to lazy imported from @nova_js/core', async () => {
     const result = await server.environments.client.transformRequest('/src/routes.ts');
     expect(result?.code).toContain('"src/Page.tsx"');
   });
 
-  it("adds the module URL to a dependency's lazy imported from nova-js", async () => {
+  it("adds the module URL to a dependency's lazy imported from @nova_js/core", async () => {
     const result = await server.environments.client.transformRequest(
       '/vendor/node_modules/routeslib/index.js',
     );

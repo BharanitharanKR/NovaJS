@@ -22,7 +22,7 @@ import {
   onSettled,
   runWithOwner,
   untrack
-} from "nova-js";
+} from "@nova_js/core";
 
 const tick = () => new Promise<void>(resolve => setTimeout(resolve, 0));
 

@@ -21,7 +21,7 @@
  * server-rendered DOM stays in place across the wait, so it is invisible.
  */
 import { afterEach, describe, expect, test, vi } from "vitest";
-import { flush } from "nova-js";
+import { flush } from "@nova_js/core";
 import { hydrate } from "@nova_js/web";
 import { installServerComponents, createFrameHost } from "../../frames/src/client.js";
 import { createJSONDataTable } from "../../serialization/src/serializer.js";

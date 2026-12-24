@@ -12,7 +12,7 @@
  * (`heldRead`). The typed text stays; the landing writes the bound value.
  */
 import { afterEach, expect, test, vi } from "vitest";
-import { createMemo, createSignal, flush, For, isPending, latest, Loading } from "nova-js";
+import { createMemo, createSignal, flush, For, isPending, latest, Loading } from "@nova_js/core";
 import { render } from "@nova_js/web";
 
 const tick = (ms = 0) => new Promise(r => setTimeout(r, ms));

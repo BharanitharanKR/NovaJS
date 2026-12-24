@@ -6,7 +6,15 @@
 // `intoDoing` as it shows (D-34 ¶3, F-1). The signals version is
 // packages/signals/tests/rows-rebuilt-sibling-refresh-4864.test.ts.
 import { test, expect } from "vitest";
-import { For, action, createMemo, createSignal, createOptimistic, flush, refresh } from "nova-js";
+import {
+  For,
+  action,
+  createMemo,
+  createSignal,
+  createOptimistic,
+  flush,
+  refresh
+} from "@nova_js/core";
 import { render } from "../src/index.js";
 const tick = async () => {
   for (let i = 0; i < 4; i++) {

@@ -7,7 +7,7 @@
 // An error is an answer: it ends the wait like a value (F-12, D-41), and the
 // obsolete flight answers a question no reader asks anymore.
 import { render } from "@nova_js/web";
-import { createMemo, createSignal, Errored, flush, latest, Loading } from "nova-js";
+import { createMemo, createSignal, Errored, flush, latest, Loading } from "@nova_js/core";
 import { describe, expect, it } from "vitest";
 
 const tick = async () => {

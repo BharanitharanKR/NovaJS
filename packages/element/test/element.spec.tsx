@@ -3,7 +3,7 @@
  * @vitest-environment jsdom
  */
 import { afterEach, describe, expect, test, vi } from "vitest";
-import { createContext, createSignal, flush, getOwner, onCleanup, useContext } from "nova-js";
+import { createContext, createSignal, flush, getOwner, onCleanup, useContext } from "@nova_js/core";
 import { customElement } from "../src/index.js";
 import { render } from "@nova_js/web";
 
@@ -189,7 +189,7 @@ describe("nova-element", () => {
 
     const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
     try {
-      // A compiled element library bundles its own nova-js; a Nova host
+      // A compiled element library bundles its own @nova_js/core; a Nova host
       // page stamps `_$owner` with ITS copy's owner. Across copies the field
       // layout doesn't line up (prod builds are property-mangled), so owner
       // adoption dereferences undefined and used to crash connectedCallback,

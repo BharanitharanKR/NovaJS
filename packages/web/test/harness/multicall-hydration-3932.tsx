@@ -10,7 +10,7 @@
  * in-process answer per call) and test/hydration/multicall-hydration-3932.spec.tsx
  * (dom compile, the same tree over the server reference).
  */
-import { Loading } from "nova-js";
+import { Loading } from "@nova_js/core";
 import { dynamic } from "@nova_js/web";
 
 export const FID = "multicall-3932";

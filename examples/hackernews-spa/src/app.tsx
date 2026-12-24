@@ -5,7 +5,7 @@
 // static parts come back as server components there, so they arrive as HTML
 // once and never as data.
 import { createRouter, defineRoute, intentPreload } from "@nova_js/router";
-import { Loading } from "nova-js";
+import { Loading } from "@nova_js/core";
 import Nav from "~/components/nav";
 import Stories, { preload as preloadStories } from "~/routes/stories";
 import Story, { preload as preloadStory } from "~/routes/story";

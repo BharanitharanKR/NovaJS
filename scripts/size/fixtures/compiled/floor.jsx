@@ -5,7 +5,7 @@
 // already pays for (`template`, `insert` of a text hole, `delegateEvents`
 // and the delegated-handler property).
 import { render } from "@nova_js/web";
-import { createSignal } from "nova-js";
+import { createSignal } from "@nova_js/core";
 
 function Counter() {
   const [count, setCount] = createSignal(0);

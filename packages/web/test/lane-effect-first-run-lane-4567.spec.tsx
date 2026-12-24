@@ -16,7 +16,7 @@ import {
   flush,
   isPending,
   latest
-} from "nova-js";
+} from "@nova_js/core";
 import { render } from "../src/index.js";
 
 const wait = (ms: number) => new Promise<void>(r => setTimeout(r, ms));

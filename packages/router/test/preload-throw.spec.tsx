@@ -1,4 +1,4 @@
-import { Errored, createMemo, Loading, type ParentProps } from "nova-js";
+import { Errored, createMemo, Loading, type ParentProps } from "@nova_js/core";
 import { render } from "@nova_js/web";
 import { vi } from "vitest";
 import { createRouter, memoryHistory, query, useNavigate, usePreloadRoute } from "../src/index.js";

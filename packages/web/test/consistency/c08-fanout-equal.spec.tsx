@@ -22,7 +22,7 @@
  * then a same-args refetch (a later version) reaches both.
  */
 import { afterEach, describe, expect, test, vi } from "vitest";
-import { createMemo, createRoot, createSignal, Loading } from "nova-js";
+import { createMemo, createRoot, createSignal, Loading } from "@nova_js/core";
 import { dynamic } from "@nova_js/web";
 import { installServerComponents } from "../../frames/src/client.js";
 import { createServerReference } from "../../server-functions/src/client.js";

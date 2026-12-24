@@ -10,7 +10,7 @@
  * Direct reads and `<For>` must agree, at the guess and after the settle.
  */
 import { describe, expect, test } from "vitest";
-import { action, createOptimisticStore, flush, For } from "nova-js";
+import { action, createOptimisticStore, flush, For } from "@nova_js/core";
 import { render } from "../src/index.js";
 
 const tick = () => new Promise(r => setTimeout(r, 0));

@@ -12,7 +12,7 @@
  * catches `a:1` and shows its fallback (ruled 2026-11-02, #4627, D-39, F-4).
  */
 import { render } from "@nova_js/web";
-import { createMemo, createSignal, Errored, flush, Loading } from "nova-js";
+import { createMemo, createSignal, Errored, flush, Loading } from "@nova_js/core";
 import { expect, it } from "vitest";
 
 const tick = async () => {

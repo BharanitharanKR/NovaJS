@@ -14,7 +14,7 @@
  * Compiled with both generates: test/server/hydration-write-rearm-4570.gen.spec.tsx
  * writes the chunks test/hydration/hydration-write-rearm-4570.spec.tsx replays.
  */
-import { createMemo, createSignal, Errored, latest, Loading } from "nova-js";
+import { createMemo, createSignal, Errored, latest, Loading } from "@nova_js/core";
 import { isServer } from "@nova_js/web";
 
 const RealPromise = Promise;

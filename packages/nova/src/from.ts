@@ -1,5 +1,5 @@
 // Shared by the client and server `from` (client/hydration.ts,
-// server/signals.ts): nova-js wraps `@nova_js/signals`' `from` with the
+// server/signals.ts): @nova_js/core wraps `@nova_js/signals`' `from` with the
 // hydration contract for live sources.
 
 import { from as signalsFrom, type FromSource } from "@nova_js/signals";

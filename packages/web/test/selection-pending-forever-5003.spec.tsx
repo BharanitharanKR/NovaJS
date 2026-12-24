@@ -21,8 +21,8 @@ import {
   flush,
   untrack,
   isPending
-} from "nova-js";
-import * as Nova from "nova-js";
+} from "@nova_js/core";
+import * as Nova from "@nova_js/core";
 import { render } from "../src/index.js";
 // Not a public export: what the compiler emits for `x catch alt`.
 const createErrorBoundary = (Nova as any).createErrorBoundary;

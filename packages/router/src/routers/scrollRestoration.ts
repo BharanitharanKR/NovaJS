@@ -1,4 +1,4 @@
-import { onCleanup, onSettled, runWithOwner } from "nova-js";
+import { onCleanup, onSettled, runWithOwner } from "@nova_js/core";
 import { bindEvent, saveCurrentDepth } from "./history.js";
 import type { RouterHistory } from "./history.js";
 

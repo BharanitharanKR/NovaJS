@@ -9,7 +9,7 @@
  * never beside `s=0`. The boundary keeps its fallback until then.
  */
 import { render } from "../src/index.js";
-import { createMemo, createSignal, Errored, flush, Loading } from "nova-js";
+import { createMemo, createSignal, Errored, flush, Loading } from "@nova_js/core";
 import { expect, it } from "vitest";
 
 const tick = async () => {

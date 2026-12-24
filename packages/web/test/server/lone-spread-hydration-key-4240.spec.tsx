@@ -10,7 +10,7 @@
  * thunk. Both shapes must give the element the same key.
  */
 import { describe, expect, test } from "vitest";
-import { createMemo, Show } from "nova-js";
+import { createMemo, Show } from "@nova_js/core";
 import { renderToString } from "@nova_js/web";
 
 const withMemo = () => {

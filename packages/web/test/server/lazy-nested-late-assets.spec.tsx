@@ -28,7 +28,7 @@
 // carries the map's current contents.
 import { describe, expect, test } from "vitest";
 import { renderToStream, Loading } from "@nova_js/web";
-import { lazy } from "nova-js";
+import { lazy } from "@nova_js/core";
 
 function renderComplete(code: () => any, options: any = {}): Promise<string> {
   return new Promise(resolve => {

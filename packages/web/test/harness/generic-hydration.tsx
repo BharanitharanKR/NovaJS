@@ -25,7 +25,7 @@
  * (`{ shell, chunks }`); the client half replays the chunks under a schedule
  * it controls (write / dispose / tick between them).
  */
-import { createMemo, createRoot, createSignal, createStore, Loading } from "nova-js";
+import { createMemo, createRoot, createSignal, createStore, Loading } from "@nova_js/core";
 import { For } from "@nova_js/web";
 
 const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));

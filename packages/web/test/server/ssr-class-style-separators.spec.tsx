@@ -6,7 +6,7 @@
 // one behind: the client writes `on` and `top: 1px`, not ` on` and `;top:1px`.
 import { describe, expect, test } from "vitest";
 import { renderToString } from "@nova_js/web";
-import { createSignal } from "nova-js";
+import { createSignal } from "@nova_js/core";
 
 describe("SSR class and style separators", () => {
   test("a skipped first class key leaves no leading space", () => {

@@ -30,7 +30,7 @@
 // scans the document), so both tests' boundaries are seeded into ONE document
 // up front and each test adopts its own fid.
 import { afterAll, beforeAll, describe, expect, test, vi } from "vitest";
-import { createRoot, enableHydration, flush, Loading } from "nova-js";
+import { createRoot, enableHydration, flush, Loading } from "@nova_js/core";
 import { hydrate } from "@nova_js/web";
 import { installServerComponents, createFrameHost } from "../frames/src/client.js";
 import { createJSONDataTable } from "../serialization/src/serializer.js";

@@ -4,7 +4,7 @@
  */
 import { describe, expect, test, vi } from "vitest";
 import { addEvent, render, spread } from "@nova_js/web";
-import { createRoot, createSignal, flush } from "nova-js";
+import { createRoot, createSignal, flush } from "@nova_js/core";
 import type { JSX } from "../src/index.js";
 
 describe("Event handlers", () => {

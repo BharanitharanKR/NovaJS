@@ -9,7 +9,7 @@
  * component swaps in only after settle + module load.
  */
 import { describe, expect, test, vi, beforeEach, afterEach } from "vitest";
-import { flush, type Component } from "nova-js";
+import { flush, type Component } from "@nova_js/core";
 import { hydrate, clientOnly } from "@nova_js/web";
 import type * as WebServer from "../../types/server.js";
 

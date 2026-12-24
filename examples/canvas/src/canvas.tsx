@@ -27,7 +27,7 @@ import {
   Show,
   until,
   useContext
-} from "nova-js";
+} from "@nova_js/core";
 import { getRequestEvent, isServer } from "@nova_js/web";
 import { broadcast, live } from "@nova_js/web/server-functions";
 import { IdentityContext, mintId } from "~/identity";

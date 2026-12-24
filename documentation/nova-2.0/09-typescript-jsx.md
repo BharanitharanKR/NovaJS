@@ -6,7 +6,7 @@
 
 ## Summary
 
-Nova 2.0 moves JSX type ownership out of `nova-js` and into renderer packages. The core package owns renderer-neutral component and child types. `@nova_js/web`, `@nova_js/h`, and custom renderers own their JSX namespaces, intrinsic elements, and `jsx-runtime` / `jsx-dev-runtime` type entries.
+Nova 2.0 moves JSX type ownership out of `@nova_js/core` and into renderer packages. The core package owns renderer-neutral component and child types. `@nova_js/web`, `@nova_js/h`, and custom renderers own their JSX namespaces, intrinsic elements, and `jsx-runtime` / `jsx-dev-runtime` type entries.
 
 For web apps, TypeScript should resolve JSX from `@nova_js/web`:
 
@@ -21,12 +21,12 @@ For web apps, TypeScript should resolve JSX from `@nova_js/web`:
 
 ## Motivation
 
-`nova-js` is the renderer-neutral UI core, but its old TypeScript surface implicitly depended on DOM JSX types. That made non-web renderers and DOM-free TypeScript environments inherit web types even when they did not import `@nova_js/web`.
+`@nova_js/core` is the renderer-neutral UI core, but its old TypeScript surface implicitly depended on DOM JSX types. That made non-web renderers and DOM-free TypeScript environments inherit web types even when they did not import `@nova_js/web`.
 
 Renderer-owned JSX keeps the dependency direction aligned with runtime ownership:
 
 ```text
-nova-js              // component model and renderer-neutral renderable values
+@nova_js/core              // component model and renderer-neutral renderable values
 @nova_js/web          // DOM JSX namespace and DOM intrinsic elements
 @nova_js/h            // hyperscript JSX namespace
 @nova_js/universal    // custom renderer primitive, renderer supplies JSX types
@@ -34,18 +34,18 @@ nova-js              // component model and renderer-neutral renderable values
 
 ## Detailed design
 
-### `nova-js` owns renderer-neutral renderable types
+### `@nova_js/core` owns renderer-neutral renderable types
 
-Core component and child APIs use `Element` from `nova-js`. It represents values Nova can carry through component trees without naming DOM node types.
+Core component and child APIs use `Element` from `@nova_js/core`. It represents values Nova can carry through component trees without naming DOM node types.
 
 ```ts
-import type { Element, Component, ParentComponent } from "nova-js";
+import type { Element, Component, ParentComponent } from "@nova_js/core";
 
 const App: Component = () => "hello";
 const Layout: ParentComponent = props => props.children;
 ```
 
-Use this type for renderer-neutral component APIs. Do not import `JSX` from `nova-js`; it is no longer exported.
+Use this type for renderer-neutral component APIs. Do not import `JSX` from `@nova_js/core`; it is no longer exported.
 
 ### Renderer packages own JSX namespaces
 
@@ -58,7 +58,7 @@ type ButtonProps = ComponentProps<"button">;
 type ClickHandler = JSX.EventHandler<HTMLButtonElement, MouseEvent>;
 ```
 
-`@nova_js/web/jsx-runtime` and `@nova_js/web/jsx-dev-runtime` provide the TypeScript JSX namespace for web projects. `nova-js/jsx-runtime` and `nova-js/jsx-dev-runtime` are removed.
+`@nova_js/web/jsx-runtime` and `@nova_js/web/jsx-dev-runtime` provide the TypeScript JSX namespace for web projects. `@nova_js/core/jsx-runtime` and `@nova_js/core/jsx-dev-runtime` are removed.
 
 ### Hyperscript JSX uses `@nova_js/h`
 
@@ -85,24 +85,24 @@ Renderer packages that ship JSX declarations can specialize `JSX.Element` at bui
 
 | 1.x / earlier 2.0 betas                    | Replacement                                     |
 | ------------------------------------------ | ----------------------------------------------- |
-| `"jsxImportSource": "nova-js"`            | `"jsxImportSource": "@nova_js/web"` for web JSX |
-| `nova-js/jsx-runtime`                     | `@nova_js/web/jsx-runtime`                      |
-| `nova-js/jsx-dev-runtime`                 | `@nova_js/web/jsx-dev-runtime`                  |
-| `import type { JSX } from "nova-js"`      | `import type { JSX } from "@nova_js/web"`       |
-| `ComponentProps<"button">` from `nova-js` | `ComponentProps<"button">` from `@nova_js/web`  |
-| Renderer-neutral `JSX.Element` annotations | `Element` from `nova-js`                       |
+| `"jsxImportSource": "@nova_js/core"`            | `"jsxImportSource": "@nova_js/web"` for web JSX |
+| `@nova_js/core/jsx-runtime`                     | `@nova_js/web/jsx-runtime`                      |
+| `@nova_js/core/jsx-dev-runtime`                 | `@nova_js/web/jsx-dev-runtime`                  |
+| `import type { JSX } from "@nova_js/core"`      | `import type { JSX } from "@nova_js/web"`       |
+| `ComponentProps<"button">` from `@nova_js/core` | `ComponentProps<"button">` from `@nova_js/web`  |
+| Renderer-neutral `JSX.Element` annotations | `Element` from `@nova_js/core`                       |
 
 ## Removals
 
-| Removed from `nova-js`            | Replacement / notes                                              |
+| Removed from `@nova_js/core`            | Replacement / notes                                              |
 | ---------------------------------- | ---------------------------------------------------------------- |
 | `JSX` namespace export             | Import renderer JSX types from the renderer package              |
-| `JSXElement` alias                 | Use `Element` from `nova-js` for renderer-neutral values        |
-| `nova-js/jsx-runtime`             | Use the renderer runtime, usually `@nova_js/web/jsx-runtime`     |
-| `nova-js/jsx-dev-runtime`         | Use the renderer runtime, usually `@nova_js/web/jsx-dev-runtime` |
+| `JSXElement` alias                 | Use `Element` from `@nova_js/core` for renderer-neutral values        |
+| `@nova_js/core/jsx-runtime`             | Use the renderer runtime, usually `@nova_js/web/jsx-runtime`     |
+| `@nova_js/core/jsx-dev-runtime`         | Use the renderer runtime, usually `@nova_js/web/jsx-dev-runtime` |
 | DOM intrinsic element helper types | Import DOM helper types from `@nova_js/web`                      |
 
 ## Alternatives considered
 
-- Keeping a renderer-neutral `JSX` namespace in `nova-js` was rejected because TypeScript's JSX namespace still becomes the source of renderer-specific intrinsic element and element-type behavior.
-- Keeping `nova-js/jsx-runtime` as a compatibility re-export was rejected because it would continue to make `nova-js` look like the JSX owner and hide incorrect `jsxImportSource` configuration.
+- Keeping a renderer-neutral `JSX` namespace in `@nova_js/core` was rejected because TypeScript's JSX namespace still becomes the source of renderer-specific intrinsic element and element-type behavior.
+- Keeping `@nova_js/core/jsx-runtime` as a compatibility re-export was rejected because it would continue to make `@nova_js/core` look like the JSX owner and hide incorrect `jsxImportSource` configuration.

@@ -7,7 +7,7 @@
  * flush that selects the branch, before the condition memo commits.
  */
 import { afterEach, describe, expect, test, vi } from "vitest";
-import { createSignal, flush, latest, Loading, resetErrorHalt, Show } from "nova-js";
+import { createSignal, flush, latest, Loading, resetErrorHalt, Show } from "@nova_js/core";
 import { render } from "../src/index.js";
 
 afterEach(() => {

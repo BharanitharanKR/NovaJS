@@ -6,8 +6,8 @@
     "rootDir": "./src",
     "baseUrl": "",
     "paths": {
-      "nova-js": ["./src/index.ts"],
-      "nova-js/internal": ["./src/internal.ts"]
+      "@nova_js/core": ["./src/index.ts"],
+      "@nova_js/core/internal": ["./src/internal.ts"]
     }
   },
   "include": ["./src"]

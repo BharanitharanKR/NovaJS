@@ -9,7 +9,7 @@
 // (JSX grouping never changes the result). The signals-side pin is
 // `packages/signals/tests/derived-store-recovery-wake.test.ts`.
 import { describe, expect, test } from "vitest";
-import { createMemo, createSignal, createStore, Errored, latest, Loading } from "nova-js";
+import { createMemo, createSignal, createStore, Errored, latest, Loading } from "@nova_js/core";
 import { render } from "../src/index.js";
 
 const settle = async () => {

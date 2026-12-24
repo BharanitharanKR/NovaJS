@@ -7,7 +7,7 @@ test("generated declarations are not public package entry points", () => {
   let errorCode: string | undefined;
 
   try {
-    require.resolve("nova-js/types/server/signals.js");
+    require.resolve("@nova_js/core/types/server/signals.js");
   } catch (error) {
     errorCode = (error as NodeJS.ErrnoException).code;
   }

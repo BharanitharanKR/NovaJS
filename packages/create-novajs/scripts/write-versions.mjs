@@ -8,7 +8,7 @@ const pkgDir = join(dirname(fileURLToPath(import.meta.url)), "..");
 const version = dir =>
   JSON.parse(readFileSync(join(pkgDir, "..", dir, "package.json"), "utf8")).version;
 const versions = {
-  "nova-js": version("nova"),
+  "@nova_js/core": version("nova"),
   "@nova_js/web": version("web"),
   "@nova_js/router": version("router"),
   "@nova_js/vite-plugin": version("vite-plugin")

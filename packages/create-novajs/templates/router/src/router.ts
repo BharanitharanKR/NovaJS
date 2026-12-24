@@ -1,4 +1,4 @@
-import { lazy } from "nova-js";
+import { lazy } from "@nova_js/core";
 import { createRouter, defineRoute, int } from "@nova_js/router";
 import Home from "./pages/Home";
 

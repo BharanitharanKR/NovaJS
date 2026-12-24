@@ -19,7 +19,7 @@ const BASELINE = "./baseline/package/dist/index.js";
 // the app's nova preset. The flat dist/index.js only serves no-build usage.
 const V1 = "../dist/index.jsx";
 
-const SHIMMED = ["nova-js/web", "@nova_js/web", "@nova_js/web/server-functions"];
+const SHIMMED = ["@nova_js/core/web", "@nova_js/web", "@nova_js/web/server-functions"];
 const EXT = "\0ext:";
 
 /** isServer folds to false; everything else re-exports from an external id. */
@@ -69,7 +69,7 @@ for (const [name, source] of Object.entries(entries)) {
   writeFileSync(virtual, source);
   const bundle = await rollup({
     input: virtual,
-    external: id => id === "nova-js" || id.startsWith("nova-js/store"),
+    external: id => id === "@nova_js/core" || id.startsWith("@nova_js/core/store"),
     treeshake: { moduleSideEffects: "no-external" },
     plugins: [
       webShim,
@@ -93,5 +93,11 @@ for (const [name, source] of Object.entries(entries)) {
       gz.length / 1024
     ).toFixed(2)} KB`
   );
-  writeFileSync(join(here, `client-${name.slice(0, 4).trim()}-${name.includes("router-only") ? "router" : name.includes("typical") ? "typical" : "full"}.min.js`), min);
+  writeFileSync(
+    join(
+      here,
+      `client-${name.slice(0, 4).trim()}-${name.includes("router-only") ? "router" : name.includes("typical") ? "typical" : "full"}.min.js`
+    ),
+    min
+  );
 }

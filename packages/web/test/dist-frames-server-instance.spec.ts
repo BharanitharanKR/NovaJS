@@ -262,7 +262,7 @@ describe("a single-flight server-component call carries its invocation id (#3641
   });
 
   // One child Node per export condition: `--conditions` selects the tier for
-  // every entry at once (frames, server-functions, the runtime, nova-js),
+  // every entry at once (frames, server-functions, the runtime, @nova_js/core),
   // which is exactly how an app's build resolves them.
   for (const [label, flags] of [
     ["default", []],

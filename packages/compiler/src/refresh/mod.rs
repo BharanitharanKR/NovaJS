@@ -9,7 +9,7 @@
 //! component, { location?, signature?, dependencies? })`, `$$refresh(bundler,
 //! hot, registry)`, and `$$decline(bundler, hot)`. The import source is
 //! configurable (`importSource`) because the runtime also ships as the
-//! dev-only `nova-js/refresh` entry; the default stays `"nova-refresh"` to
+//! dev-only `@nova_js/core/refresh` entry; the default stays `"nova-refresh"` to
 //! match the Babel plugin byte-for-byte.
 //!
 //! Signature hashes reuse the directive pass's `xxhash32` port and a
@@ -38,7 +38,7 @@ pub struct TransformRefreshOptions {
     /// and to pick the parser dialect. Without it no locations are emitted.
     pub filename: Option<String>,
     /// `"vite" | "standard"` (default `"standard"`) — the runtime modes
-    /// `nova-js/refresh` knows: `import.meta.hot`, or the `module.hot` /
+    /// `@nova_js/core/refresh` knows: `import.meta.hot`, or the `module.hot` /
     /// `import.meta.webpackHot` shape (webpack, Rspack) the runtime probes
     /// itself.
     pub bundler: Option<String>,
@@ -53,7 +53,7 @@ pub struct TransformRefreshOptions {
     /// in `index.js`.
     pub jsx: Option<bool>,
     /// Module the runtime helpers are imported from. Default
-    /// `"nova-refresh"`; set to `"nova-js/refresh"` for the Nova core
+    /// `"nova-refresh"`; set to `"@nova_js/core/refresh"` for the Nova core
     /// entry (same frozen ABI).
     pub import_source: Option<String>,
     pub source_map: Option<bool>,

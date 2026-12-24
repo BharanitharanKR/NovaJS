@@ -17,7 +17,7 @@
  * no _hk) AND the settled stats side by side.
  */
 import { afterEach, describe, expect, test, vi } from "vitest";
-import { flush, Loading } from "nova-js";
+import { flush, Loading } from "@nova_js/core";
 import { hydrate } from "@nova_js/web";
 import { installServerComponents, createFrameHost } from "../../frames/src/client.js";
 import { createJSONDataTable } from "../../serialization/src/serializer.js";

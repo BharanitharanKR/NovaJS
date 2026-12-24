@@ -11,7 +11,7 @@
  * empty committed slot (`undefined`) and `j().id` threw.
  */
 import { render } from "@nova_js/web";
-import { createMemo, flush, isPending, Loading, Match, Show, Switch } from "nova-js";
+import { createMemo, flush, isPending, Loading, Match, Show, Switch } from "@nova_js/core";
 import { expect, it } from "vitest";
 
 const tick = async (n = 3) => {

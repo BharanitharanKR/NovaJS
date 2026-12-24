@@ -4,9 +4,9 @@
 // onto the navigation they belong to, and a lazy subtree that resolved during
 // the hold names the exact route it landed on. Nothing here exists in the
 // production build: `OBSERVE` is undefined there and the declaration folds out.
-import { createMemo, createSignal } from "nova-js";
+import { createMemo, createSignal } from "@nova_js/core";
 import { render } from "@nova_js/web";
-import { attribution, feedback } from "nova-js/attribution";
+import { attribution, feedback } from "@nova_js/core/attribution";
 import { vi } from "vitest";
 import {
   formAction,

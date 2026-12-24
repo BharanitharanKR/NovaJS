@@ -15,7 +15,7 @@ import { spawnSync } from "child_process";
 
 /**
  * Integration check: the TanStack Nova Query adapter's full suite against the
- * WORKSPACE-BUILT core — nova-js, @nova_js/signals, and @nova_js/web packed
+ * WORKSPACE-BUILT core — @nova_js/core, @nova_js/signals, and @nova_js/web packed
  * from this tree and installed together, never a registry mix — compiled by
  * the WORKSPACE-BUILT compiler (@nova_js/compiler with this tree's native
  * binding, @nova_js/babel-plugin), never the registry's.
@@ -100,7 +100,7 @@ function pack(packageRoot: string) {
 // (stripped from the published declarations: TS2305 in the adapter's
 // type-check), and rc.13 adds the public hydration API that replaces it. Until the
 // adapter migrates upstream, the gate applies that migration to the fetched
-// fixture; when upstream no longer imports `sharedConfig` from nova-js,
+// fixture; when upstream no longer imports `sharedConfig` from @nova_js/core,
 // detection finds nothing and the patch is skipped on its own.
 const SHARED_CONFIG_PATCH = join(
   __dirname,
@@ -108,7 +108,8 @@ const SHARED_CONFIG_PATCH = join(
   "tanstack-solid-query-public-hydration.diff"
 );
 const ADAPTER_SOURCES = ["packages/solid-query/src", "packages/solid-query-devtools/src"];
-const SHARED_CONFIG_IMPORT = /import\s*\{[^}]*\bsharedConfig\b[^}]*\}\s*from\s*['"]nova-js['"]/;
+const SHARED_CONFIG_IMPORT =
+  /import\s*\{[^}]*\bsharedConfig\b[^}]*\}\s*from\s*['"]@nova_js\/core['"]/;
 
 // TEMPORARY — delete this block and the patch file once the adapter's
 // hydration test stops pinning the old latch. A shell node outside every
@@ -324,9 +325,12 @@ describe("TanStack Nova Query against workspace-built core", () => {
       ).toBe(true);
       return real;
     };
-    const novaJsReal = fromTarball(join(novaQueryDir, "node_modules", "nova-js"), "nova-js");
-    // signals is transitive (a dependency of nova-js), so it only exists
-    // in the store — probe it through nova-js's sibling links.
+    const novaJsReal = fromTarball(
+      join(novaQueryDir, "node_modules", "@nova_js/core"),
+      "@nova_js/core"
+    );
+    // signals is transitive (a dependency of @nova_js/core), so it only exists
+    // in the store — probe it through @nova_js/core's sibling links.
     fromTarball(join(novaJsReal, "..", "@nova_js", "signals"), "@nova_js/signals");
     // @nova_js/web becomes a solid-query dependency with TanStack/query
     // PR #11326; on earlier mains nothing requests it, so there is

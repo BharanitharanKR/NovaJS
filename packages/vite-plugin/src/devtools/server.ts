@@ -27,12 +27,17 @@ import {
 } from './protocol.js';
 
 /** The registered symbol `@nova_js/web` keeps the ambient server error hook under. */
-const SERVER_ERRORS = Symbol.for('nova-js/server/errors');
+const SERVER_ERRORS = Symbol.for('@nova_js/core/server/errors');
 
 /** Errors kept for a page that connects after the render that served it. */
 const KEPT_ERRORS = 50;
 
-const VERSIONED_PACKAGES = ['nova-js', '@nova_js/web', '@nova_js/vite-plugin', 'vite'] as const;
+const VERSIONED_PACKAGES = [
+  '@nova_js/core',
+  '@nova_js/web',
+  '@nova_js/vite-plugin',
+  'vite',
+] as const;
 
 type ServerErrorHook = (error: unknown, context: ServerErrorContext) => unknown;
 

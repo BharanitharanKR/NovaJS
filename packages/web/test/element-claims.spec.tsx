@@ -13,7 +13,15 @@
  * `onCleanup` disposes with the element.
  */
 import { afterEach, describe, expect, test } from "vitest";
-import { createMemo, createRoot, createSignal, flush, getOwner, onCleanup, Show } from "nova-js";
+import {
+  createMemo,
+  createRoot,
+  createSignal,
+  flush,
+  getOwner,
+  onCleanup,
+  Show
+} from "@nova_js/core";
 import { Dynamic, registerElementClaim, render } from "@nova_js/web";
 
 const delay = <T = void,>(ms: number, value?: T) =>

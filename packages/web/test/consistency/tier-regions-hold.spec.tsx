@@ -33,7 +33,7 @@
  * and drops it between tests (`tierLoads`, the runtime's test seam).
  */
 import { afterEach, describe, expect, test, vi } from "vitest";
-import { createRoot, Loading } from "nova-js";
+import { createRoot, Loading } from "@nova_js/core";
 import { dynamic, hydrate } from "@nova_js/web";
 import { installServerComponents } from "../../frames/src/client.js";
 import { tierLoads } from "../../frames/src/frame-client.js";

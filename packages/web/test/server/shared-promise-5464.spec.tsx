@@ -1,7 +1,7 @@
 /** @jsxImportSource @nova_js/web */
 import { createContext, runInContext } from "node:vm";
 import { expect, test } from "vitest";
-import { createMemo, Errored, NoHydration } from "nova-js";
+import { createMemo, Errored, NoHydration } from "@nova_js/core";
 import { renderToStream } from "@nova_js/web";
 
 async function render(shared: Promise<string>, hydrate = true) {

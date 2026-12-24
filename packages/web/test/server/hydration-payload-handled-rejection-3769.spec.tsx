@@ -15,7 +15,7 @@
 import vm from "node:vm";
 import { describe, expect, test } from "vitest";
 import { HydrationScript, renderToStream, Errored, Loading } from "@nova_js/web";
-import { createMemo } from "nova-js";
+import { createMemo } from "@nova_js/core";
 
 const delay = (ms: number) => new Promise(r => setTimeout(r, ms));
 

@@ -19,13 +19,13 @@ import { describe, expect, test, vi } from "vitest";
 import { existsSync, readFileSync } from "node:fs";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { flush } from "nova-js";
+import { flush } from "@nova_js/core";
 import { hydrate } from "@nova_js/web";
 // The ledger's published answer (`_$HY.fr`) is what a server-component
 // integration reads; it installs with the integration's half of hydration,
 // not with `hydrate()` (a page without server components carries none of
 // it), so this probe installs that half itself.
-import { enableServerComponentHydration } from "nova-js/internal";
+import { enableServerComponentHydration } from "@nova_js/core/internal";
 import { scenarios } from "../harness/scenarios.jsx";
 
 const artifactsDir = resolve(dirname(fileURLToPath(import.meta.url)), "../harness/__artifacts__");

@@ -16,7 +16,7 @@
  */
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { Errored, renderToString } from "@nova_js/web";
-import { createSignal, OBSERVE } from "nova-js";
+import { createSignal, OBSERVE } from "@nova_js/core";
 import { scenarios } from "../harness/slot-hydration-3567.jsx";
 import { writeArtifact } from "./artifact-recorder.js";
 

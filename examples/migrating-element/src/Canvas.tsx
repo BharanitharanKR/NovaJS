@@ -1,4 +1,4 @@
-import { onSettled } from "nova-js";
+import { onSettled } from "@nova_js/core";
 import { CANVAS_H, CANVAS_W, createLogoCanvasPainter, REVEAL_MS } from "./logoCanvas";
 
 export function Canvas() {

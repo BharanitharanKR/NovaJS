@@ -16,7 +16,7 @@
   },
   "dependencies": {
     "@nova_js/web": "workspace:*",
-    "nova-js": "workspace:*"
+    "@nova_js/core": "workspace:*"
   },
   "devDependencies": {
     "@nova_js/vite-plugin": "workspace:*",

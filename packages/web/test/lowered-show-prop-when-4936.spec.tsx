@@ -10,7 +10,7 @@
  * component under a callback, so the child is made once, by `when`'s read.
  */
 import { describe, expect, test } from "vitest";
-import { createSignal, flush, Show } from "nova-js";
+import { createSignal, flush, Show } from "@nova_js/core";
 import { render } from "@nova_js/web";
 
 describe("#4936: a prop `when` read by a Show callback", () => {

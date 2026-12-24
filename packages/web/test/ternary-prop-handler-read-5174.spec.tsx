@@ -4,7 +4,7 @@
  */
 // #5174: an ownerless read of a ternary prop reads the screen instead of a fresh memo (F-1).
 import { expect, test, vi } from "vitest";
-import { Loading, action, createEffect, createSignal, flush, refresh } from "nova-js";
+import { Loading, action, createEffect, createSignal, flush, refresh } from "@nova_js/core";
 import { render } from "@nova_js/web";
 
 const tick = async () => {

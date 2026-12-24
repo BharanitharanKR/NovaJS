@@ -13,7 +13,7 @@
  */
 import { describe, expect, test } from "vitest";
 import { render } from "../src/index.js";
-import { createMemo, createSignal, Errored, Loading, flush } from "nova-js";
+import { createMemo, createSignal, Errored, Loading, flush } from "@nova_js/core";
 
 function deferred<T = void>() {
   let resolve!: (value: T) => void;

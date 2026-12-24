@@ -3,7 +3,7 @@
  * @vitest-environment jsdom
  */
 import { describe, expect, test, beforeEach } from "vitest";
-import { enableHydration } from "nova-js";
+import { enableHydration } from "@nova_js/core";
 import { Dynamic, hydrate } from "@nova_js/web";
 
 enableHydration();

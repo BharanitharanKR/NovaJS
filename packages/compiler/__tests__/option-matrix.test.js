@@ -84,7 +84,7 @@ describe("option-matrix parity", () => {
 });
 
 describe("<Show> lowering needs the conditional memo", () => {
-  const source = `import { Show } from "nova-js";
+  const source = `import { Show } from "@nova_js/core";
 const view = <div><Show when={count()} fallback={<i>none</i>}><input /></Show></div>;`;
 
   for (const modeName of ["dom", "ssr"]) {

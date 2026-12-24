@@ -33,7 +33,7 @@ export {
   ROOT_ERROR_HOOK
 } from "./core/index.js";
 /**
- * @internal The dev console footer seam — registered by `nova-js`, which
+ * @internal The dev console footer seam — registered by `@nova_js/core`, which
  * owns the repair skill the footer points at. Not part of `DEV`; a no-op
  * outside dev builds.
  */
@@ -42,13 +42,13 @@ export { setConsoleFooter } from "./core/index.js";
 export { runRefCallback } from "./core/index.js";
 /** @internal Dev event handler reads (#1742): compiled dev DOM output reads a handler expression in a strict window that keeps tracking — `@nova_js/web`'s `strictHandler`. Calls `fn` outside dev builds. */
 export { strictReadTracked } from "./core/index.js";
-/** @internal The verdict windows' read (core.ts): non-null while a `latest()` or `isPending()` window is open — nova-js's narrowed accessors (#4648). */
+/** @internal The verdict windows' read (core.ts): non-null while a `latest()` or `isPending()` window is open — @nova_js/core's narrowed accessors (#4648). */
 export { verdict } from "./core/index.js";
 /** @internal The flush round counter (scheduler.ts): hydration's served pass tells its own round from a later one. */
 export { clock } from "./core/index.js";
-/** @internal Dev duplicate-copy check: nova-js marks components and context reads. */
+/** @internal Dev duplicate-copy check: @nova_js/core marks components and context reads. */
 export { runAsNovaCopy, checkForeignOwnerless } from "./core/copies.js";
-/** @internal Dev CAUGHT_REACTIVE_READ (D-42): a runtime catch of a reactive read's throw — nova-js's hydration trace and warm-up — is not a user catch. A no-op outside dev builds. */
+/** @internal Dev CAUGHT_REACTIVE_READ (D-42): a runtime catch of a reactive read's throw — @nova_js/core's hydration trace and warm-up — is not a user catch. A no-op outside dev builds. */
 export { forgetThrownRead } from "./core/dev.js";
 /** @internal The pre-write hook (`setWriteHook` in core/core.ts); the server-components client's deferred hydration. */
 /** @internal Plain-signal identities and the dev read watch (dependency edges; the server-components client). */

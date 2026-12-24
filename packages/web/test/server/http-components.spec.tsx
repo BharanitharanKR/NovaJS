@@ -22,7 +22,7 @@ import {
   Errored
 } from "@nova_js/web";
 import type { RequestEvent, ResponseStub } from "@nova_js/web";
-import { createMemo, createRoot, type Component } from "nova-js";
+import { createMemo, createRoot, type Component } from "@nova_js/core";
 
 // `response` is integration-augmented (see core's ResponseStub); model an
 // integration event here.

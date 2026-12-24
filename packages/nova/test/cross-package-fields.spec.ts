@@ -14,7 +14,7 @@
  *
  *  - the reserved fields survive in the mangled signals artifacts, and a
  *    private one does not (so a change to the mangler's regex or list shows);
- *  - every `_` field the built client artifacts of nova-js and
+ *  - every `_` field the built client artifacts of @nova_js/core and
  *    @nova_js/web touch is either reserved or not a signals field at all.
  *
  * Requires a prior `pnpm build`.
@@ -105,8 +105,8 @@ describe("cross-package _-fields", () => {
       ...jsFiles(join(ROOT, "web/server-functions/dist")),
       ...jsFiles(join(ROOT, "universal/dist"))
     ].filter(
-      // Server artifacts work on nova-js's own SSR owners, whose `_` fields
-      // are nova-js's and unmangled; only the client's objects are signals'.
+      // Server artifacts work on @nova_js/core's own SSR owners, whose `_` fields
+      // are @nova_js/core's and unmangled; only the client's objects are signals'.
       f => !/[/\\]server[^/\\]*\.js$/.test(f) && !/[/\\]server[/\\]/.test(f)
     );
     expect(artifacts.length).toBeGreaterThan(5);

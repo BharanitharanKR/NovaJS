@@ -8,7 +8,7 @@
     "lib": ["ESNext"],
     "types": [],
     "paths": {
-      "nova-js": ["./types/index.d.ts"]
+      "@nova_js/core": ["./types/index.d.ts"]
     }
   },
   "include": ["./test/no-dom/**/*.ts"]

@@ -301,7 +301,7 @@ export interface MemoOptions<T> {
    */
   transparent?: boolean;
   /**
-   * @internal Framework plumbing (the `nova-js/refresh` HMR memo): in the
+   * @internal Framework plumbing (the `@nova_js/core/refresh` HMR memo): in the
    * observe tiers the memo has no name, is no owner-path segment, and the
    * attribution engine records nothing about it, while what it owns stays
    * observed. Not part of the public API.

@@ -1,5 +1,5 @@
-import { createMemo, Loading } from "nova-js";
-import { sharedConfig } from "nova-js/internal";
+import { createMemo, Loading } from "@nova_js/core";
+import { sharedConfig } from "@nova_js/core/internal";
 import { isServer } from "@nova_js/web";
 import { createRouter, query, useIsRouting } from "../../src/index.js";
 

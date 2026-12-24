@@ -26,7 +26,7 @@ import {
   isPending,
   lazy,
   type Component
-} from "nova-js";
+} from "@nova_js/core";
 import { hydrationRecordKeys } from "../harness/hydration-records.js";
 import { frameTransformDirectResult, ServerComponentPlugin } from "../../frames/src/frame-sink.js";
 

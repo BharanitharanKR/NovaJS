@@ -1,7 +1,7 @@
-import type { DiagnosticEvent, RecordEvent } from "nova-js";
+import type { DiagnosticEvent, RecordEvent } from "@nova_js/core";
 // Type-only: `@nova_js/web` declares the `invocation`, `call` and `frame`
 // records onto the channel's catalogue (`HostRecordTypes`, through
-// `nova-js`); importing its types is what puts that declaration in this
+// `@nova_js/core`); importing its types is what puts that declaration in this
 // program, so `RecordEvent<"call">` resolves. Nothing of the web runtime is
 // loaded — the harness runs on `@nova_js/signals` alone.
 import type {} from "@nova_js/web";
@@ -52,7 +52,7 @@ export interface ArtifactAttribution {
 
 /**
  * The record types the artifact tables — the runtimes' records on
- * `OBSERVE.records`, by the runtime that declares each: `nova-js`'s
+ * `OBSERVE.records`, by the runtime that declares each: `@nova_js/core`'s
  * `boundary` (a `<Loading>` that waited during a server render) and
  * `recovery` (the client's re-render of a boundary the server handed
  * over); `@nova_js/web`'s `invocation` (a server-function execution),
@@ -66,7 +66,7 @@ export type ArtifactRecordType = "boundary" | "recovery" | "invocation" | "frame
  * What the runtimes recorded on `OBSERVE.records` during the scenario, one
  * table per record type, each in delivery (settle) order and typed as the
  * runtime that emits it types the record (`RecordEvent<K>` — `BoundaryEvent`
- * from `nova-js`, `InvocationEvent`/`CallEvent`/`FrameEvent` from
+ * from `@nova_js/core`, `InvocationEvent`/`CallEvent`/`FrameEvent` from
  * `@nova_js/web`), so a shape change there is a shape change here with no
  * mirror to keep in step. On the server the evidence is waits and calls
  * (`boundary`, `invocation`, the frame's server half); in the browser it is

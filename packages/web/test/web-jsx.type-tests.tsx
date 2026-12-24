@@ -1,6 +1,6 @@
 /** @jsxImportSource @nova_js/web */
 
-import type { ParentProps } from "nova-js";
+import type { ParentProps } from "@nova_js/core";
 import { Portal } from "@nova_js/web";
 
 const text = document.createTextNode("hello");

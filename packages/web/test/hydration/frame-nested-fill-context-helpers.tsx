@@ -7,7 +7,7 @@
  * boundary index and claim set are module state — one page per module.
  */
 import { expect, vi } from "vitest";
-import { flush } from "nova-js";
+import { flush } from "@nova_js/core";
 import { hydrate } from "@nova_js/web";
 import { installServerComponents } from "../../frames/src/client.js";
 import { prepareTier } from "../../frames/src/frame-client.js";

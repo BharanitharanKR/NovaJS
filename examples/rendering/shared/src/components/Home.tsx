@@ -1,4 +1,4 @@
-import { createSignal, onSettled } from "nova-js";
+import { createSignal, onSettled } from "@nova_js/core";
 
 const Home = () => {
   const [s, set] = createSignal(0);

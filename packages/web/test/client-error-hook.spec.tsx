@@ -17,7 +17,7 @@ import {
   flush,
   resetErrorHalt,
   type ClientErrorContext
-} from "nova-js";
+} from "@nova_js/core";
 
 type Call = { error: unknown; context: ClientErrorContext };
 const disposers: Array<() => void> = [];

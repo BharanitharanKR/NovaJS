@@ -3,7 +3,7 @@
  * @vitest-environment jsdom
  */
 import { expect, it } from "vitest";
-import { createEffect, createSignal, createTrackedEffect, flush, onSettled } from "nova-js";
+import { createEffect, createSignal, createTrackedEffect, flush, onSettled } from "@nova_js/core";
 import { render } from "../src/index.js";
 
 async function settle() {

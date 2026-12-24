@@ -7,7 +7,7 @@
 // that was not recreated does — not an empty hole. The signals-side pin is
 // `packages/signals/tests/recreated-reader-held-boundary-4378.test.ts`.
 import { describe, expect, test } from "vitest";
-import { createMemo, createSignal, Errored, flush, latest, Loading, Show } from "nova-js";
+import { createMemo, createSignal, Errored, flush, latest, Loading, Show } from "@nova_js/core";
 import { render } from "../src/index.js";
 import { runScenario } from "./async-gen/run.js";
 import type { Scenario } from "./async-gen/scenario.js";

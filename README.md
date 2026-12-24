@@ -31,10 +31,10 @@ Pick a template with `--template basic` (signals, stores, async) or `--template 
 
 ### Add NovaJS to an existing Vite project
 
-The core package is `nova-js` (hyphen); everything else is under the `@nova_js/` scope (underscore).
+Every package is under the `@nova_js/` npm scope (with an underscore): the core runtime is `@nova_js/core`. The project generator is `create-novajs`.
 
 ```sh
-npm i nova-js @nova_js/web
+npm i @nova_js/core @nova_js/web
 npm i -D vite @nova_js/vite-plugin
 ```
 
@@ -61,7 +61,7 @@ export default defineConfig({
 ## At a glance
 
 ```tsx
-import { createSignal } from "nova-js";
+import { createSignal } from "@nova_js/core";
 import { render } from "@nova_js/web";
 
 function Counter() {
@@ -82,7 +82,7 @@ The component runs once on mount; reactivity is per expression, not per render. 
 
 ```js
 import { template, delegateEvents, insert } from "@nova_js/web";
-import { createSignal } from "nova-js";
+import { createSignal } from "@nova_js/core";
 
 const _tmpl$ = /*#__PURE__*/ template(`<button>`);
 
@@ -125,13 +125,13 @@ Reads update on the next microtask (or call `flush()` for synchronous interop). 
 - [`packages/router/README.md`](packages/router/README.md) and [`packages/vite-plugin/README.md`](packages/vite-plugin/README.md).
 - [`examples/`](examples/) — todos, hackernews (SPA and server components), chat, notes, canvas, and more.
 
-The API matches SolidJS 2.0, so the [SolidJS docs](https://docs.solidjs.com) also apply: read `solid-js` as `nova-js` and `@solidjs/*` as `@nova_js/*`.
+The API matches SolidJS 2.0, so the [SolidJS docs](https://docs.solidjs.com) also apply: read `solid-js` as `@nova_js/core` and `@solidjs/*` as `@nova_js/*`.
 
 ## Packages
 
 | Package                 | Path                     | Purpose                                                               |
 | ----------------------- | ------------------------ | --------------------------------------------------------------------- |
-| `nova-js`               | `packages/nova`          | Core runtime — components, flow controls, context, hydration.         |
+| `@nova_js/core`         | `packages/nova`          | Core runtime — components, flow controls, context, hydration.         |
 | `@nova_js/signals`      | `packages/signals`       | Reactive primitives — signals, memos, effects, stores.                |
 | `@nova_js/web`          | `packages/web`           | Web platform runtime — `render`, `hydrate`, SSR, `Portal`, `dynamic`. |
 | `@nova_js/router`       | `packages/router`        | Universal router.                                                     |
@@ -158,7 +158,7 @@ pnpm test             # unit, type and typecheck suites
 
 Run an example with `pnpm --filter todos-example dev`.
 
-The core runtime (`nova-js`, `@nova_js/signals`, `@nova_js/web`, `@nova_js/universal`, `@nova_js/diagnostics`) always shares one version; release with [changesets](.changeset/README.md) (`pnpm bump`, then `pnpm version-packages`).
+The core runtime (`@nova_js/core`, `@nova_js/signals`, `@nova_js/web`, `@nova_js/universal`, `@nova_js/diagnostics`) always shares one version; release with [changesets](.changeset/README.md) (`pnpm bump`, then `pnpm version-packages`).
 
 ## Browser support
 

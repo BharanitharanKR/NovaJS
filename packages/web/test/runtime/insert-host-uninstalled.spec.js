@@ -1,5 +1,5 @@
 import * as r from "../../src/client.js";
-import { createRoot, createSignal, flush } from "nova-js";
+import { createRoot, createSignal, flush } from "@nova_js/core";
 
 describe("r.insert with host option before installHostTagging", () => {
   it("inserts without tagging on the static and reactive paths", () => {

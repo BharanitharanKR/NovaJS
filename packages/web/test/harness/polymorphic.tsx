@@ -42,7 +42,7 @@ import {
   useContext,
   For,
   type Accessor
-} from "nova-js";
+} from "@nova_js/core";
 import { dynamic, type JSX } from "@nova_js/web";
 
 // --- Layer 3: Polymorphic ------------------------------------------------

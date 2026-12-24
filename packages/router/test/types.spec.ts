@@ -1,4 +1,4 @@
-import type { Component, VoidComponent } from "nova-js";
+import type { Component, VoidComponent } from "@nova_js/core";
 import { createRouter, defineRoute } from "../src/routers/factory.jsx";
 import { intentPreload } from "../src/preload.js";
 import { useMatch } from "../src/routing.js";

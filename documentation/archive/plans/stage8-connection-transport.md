@@ -130,7 +130,7 @@ the page has hydrated (the room demo's header is the case). Per-scope
 takeover for these nodes is the follow-up, #3819.
 
 The live-source brand, `Symbol.for("nova.LiveSource")`, is the protocol
-between `nova-js` and `live()`, not an authoring surface. A source that
+between `@nova_js/core` and `live()`, not an authoring surface. A source that
 carries the brand must also replay: on a takeover, the hydrating node
 stamps the iterable with `Symbol.for("nova.LiveResumeFrom")` (the value
 the page was served with), and the iteration must yield that value
@@ -200,7 +200,7 @@ computeds landing through `setSignal`, firewall leaves and `_noSnapshot`
 signals excluded); (2) the takeover's local first yield above (`@nova_js/web`);
 (3) the server's `Loading` dropped `on` and its fake-depth ids did not account
 for the client's dependency node, so every element under a boundary with `on`
-missed its hydration key (`nova-js`; two parity-harness scenarios). Also
+missed its hydration key (`@nova_js/core`; two parity-harness scenarios). Also
 found while probing: a plain write in the same tick as an action call is one
 frame with the action and lands when it settles — intended; the demo keeps
 the clear entangled and binds the input through `latest(text)`, which shows
@@ -276,7 +276,7 @@ no-store`, `X-Accel-Buffering: no`, the Serialized format header; the
   safety cap and diagnostic cover it).
 - Takeover resumes from the adopted value: hydration's takeover run stamps
   the live answer with the SSR value it replaces (`nova.LiveResumeFrom`,
-  registered symbol, internal to nova-js ↔ `@nova_js/web`); the client
+  registered symbol, internal to @nova_js/core ↔ `@nova_js/web`); the client
   loop digests it into its first connection's `Last-Event-ID`, so a takeover
   that finds the same value on the server costs nothing on the wire (D12 as
   promised). The iteration yields the adopted value itself first, locally,
@@ -355,7 +355,7 @@ presence })))` with a projection over `messages`; summary over an
   (`connected → reconnecting → connected`); the knob is inert in the
   production build.
 
-## Phase B — frames (`@nova_js/web/frames`, `nova-js/server`)
+## Phase B — frames (`@nova_js/web/frames`, `@nova_js/core/server`)
 
 Demo: `examples/room`, page `/` — `Room` is a live server component at t=0
 (transcript + presence read through a projection over the same in-memory
@@ -755,7 +755,7 @@ prev)`; corrected to `(prev, value)`. Pinned:
 | Frames intercept answers a boundary the page may still deliver with a PROMISE of the binding (a miss when nothing is left to deliver it); a `dynamic(() => call())` over a streaming boundary waits for the document instead of fetching                                                                                                                                    | behavior change, frames             | B3    |
 | `dynamic` `equals`: same server-component instance (same component + same address, or same component with the address delivered) is equal — placeholder vs per-address binding no longer remounts                                                                                                                                                                           | behavior change, `dynamic`          | B3    |
 | `SSR_UNDECLARED_LIVE_SOURCE` — dev-only `warn` after 5s of a document render still pumping an async iterable in server-component scope (open (c): fixed warning, no knob)                                                                                                                                                                                                   | new dev-only diagnostic             | B3    |
-| `runInServerComponentScope(fn, { live })` / `inLiveServerComponentScope()` on `nova-js/internal` (internal, `@internal`)                                                                                                                                                                                                                                                   | internal surface                    | B3    |
+| `runInServerComponentScope(fn, { live })` / `inLiveServerComponentScope()` on `@nova_js/core/internal` (internal, `@internal`)                                                                                                                                                                                                                                                   | internal surface                    | B3    |
 | Server: an unbranded thenable-resolved async stream in server-component scope now pumps (was: serialized) — scope judged from the memo's owner                                                                                                                                                                                                                              | bug fix                             | B3    |
 | `dynamic` `equals` reads `(prev, next)` and delivers `next`'s address — a reconnect after the source switched arguments stays at the standing address (was: swung back to the first)                                                                                                                                                                                        | bug fix, `dynamic`                  | B3    |
 | Signals core: the lane landing in `asyncWrite` calls a user `equals` as `(prev, next)` like every other commit path (was: `(next, prev)`)                                                                                                                                                                                                                                   | bug fix, comparator contract        | B3    |

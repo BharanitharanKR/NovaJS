@@ -13,7 +13,7 @@ import {
   For,
   Loading,
   Show
-} from "nova-js";
+} from "@nova_js/core";
 
 type Row = { id: number; name: string };
 

@@ -13,7 +13,7 @@ import {
   Show,
   isPending,
   flush
-} from "nova-js";
+} from "@nova_js/core";
 import { render } from "../src/index.js";
 
 describe("Testing Errored control flow", () => {

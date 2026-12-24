@@ -3,7 +3,7 @@
  */
 import { describe, expect, test } from "vitest";
 import { renderToString } from "@nova_js/web";
-import { createSignal } from "nova-js";
+import { createSignal } from "@nova_js/core";
 
 describe("SSR class primitive values (#3189)", () => {
   test("dynamic numeric class matches the static form", () => {

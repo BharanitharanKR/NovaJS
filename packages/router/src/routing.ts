@@ -1,7 +1,7 @@
-import { Accessor, runWithOwner, type Signal } from "nova-js";
+import { Accessor, runWithOwner, type Signal } from "@nova_js/core";
 // standalone import: `DEV` is undefined in nova's production build, so app
 // bundlers fold `DEV &&` diagnostics out of shipped bundles
-import { DEV } from "nova-js";
+import { DEV } from "@nova_js/core";
 import type { JSX } from "@nova_js/web";
 import {
   createComponent,
@@ -13,7 +13,7 @@ import {
   onCleanup,
   untrack,
   useContext
-} from "nova-js";
+} from "@nova_js/core";
 import { clearFlashCookie, getRequestEvent, hasFlashCookie, isServer } from "@nova_js/web";
 import type {
   Branch,

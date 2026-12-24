@@ -1,7 +1,7 @@
 import { $$component as _$$component } from "nova-refresh";
 import { $$refresh as _$$refresh } from "nova-refresh";
 import { $$registry as _$$registry } from "nova-refresh";
-import { createSignal } from "nova-js";
+import { createSignal } from "@nova_js/core";
 import { theme } from "./theme";
 const _REGISTRY = _$$registry();
 export const Counter = _$$component(_REGISTRY, "Counter", () => {

@@ -7,7 +7,7 @@
 // client indexes the page's boundaries once per module instance (extended
 // only by reveals), so this page must be the module's first.
 import { beforeAll, describe, expect, test } from "vitest";
-import { createRoot, Loading } from "nova-js";
+import { createRoot, Loading } from "@nova_js/core";
 import { dynamic } from "../src/index.js";
 import { installServerComponents } from "../frames/src/client.js";
 import { prepareTier } from "../frames/src/frame-client.js";

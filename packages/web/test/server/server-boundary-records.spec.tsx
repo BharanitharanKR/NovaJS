@@ -42,7 +42,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { Loading, Reveal, renderToStream, renderToString } from "@nova_js/web";
-import { OBSERVE, createMemo, type BoundaryEvent, type BoundaryLive } from "nova-js";
+import { OBSERVE, createMemo, type BoundaryEvent, type BoundaryLive } from "@nova_js/core";
 import type { JSX } from "@nova_js/web";
 
 const delay = (ms: number) => new Promise(r => setTimeout(r, ms));

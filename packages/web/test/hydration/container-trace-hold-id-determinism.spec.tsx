@@ -20,7 +20,7 @@
  * Lazy and resident interleave freely here: the gate re-arms the tier.
  */
 import { afterEach, describe, expect, test, vi } from "vitest";
-import { createSignal, flush } from "nova-js";
+import { createSignal, flush } from "@nova_js/core";
 import { hydrate } from "@nova_js/web";
 import {
   After,

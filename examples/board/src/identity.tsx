@@ -13,7 +13,7 @@ import {
   onSettled,
   type Accessor,
   type ParentComponent
-} from "nova-js";
+} from "@nova_js/core";
 import { isServer } from "@nova_js/web";
 import type { Identity } from "~/types";
 

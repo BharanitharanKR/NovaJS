@@ -5,7 +5,7 @@
  * AFTER the synchronous render returned.
  *
  * Every server async flight settles an internal deferred
- * (`createDeferredPromise` in nova-js's server signals). Under
+ * (`createDeferredPromise` in @nova_js/core's server signals). Under
  * `renderToStream` that deferred is serialized into the stream (and guarded
  * there); under `renderToString` there is no serialization channel
  * (`ctx.async` is unset) and no reader ever awaits the `NotReadyError`'s
@@ -27,7 +27,7 @@
  */
 import { describe, expect, test } from "vitest";
 import { renderToString, renderToStream, Loading, Errored } from "@nova_js/web";
-import { NoHydration, createMemo, createProjection, createStore } from "nova-js";
+import { NoHydration, createMemo, createProjection, createStore } from "@nova_js/core";
 
 function delay(ms: number) {
   return new Promise(r => setTimeout(r, ms));

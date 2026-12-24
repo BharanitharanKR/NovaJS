@@ -1,7 +1,7 @@
 /**
  * `OBSERVE.records` — the one channel every runtime record rides, on either
  * platform: the attribution engine's `"rerun"`, `"hold"`, `"interaction"` and
- * the rest of its timeline, nova-js's `"boundary"`, @nova_js/web's
+ * the rest of its timeline, @nova_js/core's `"boundary"`, @nova_js/web's
  * `"invocation"`, `"frame"` and `"call"`. The core owns the container and
  * knows no record type beyond declaring the engine's; the runtimes declare
  * theirs onto it (type-level, `RecordTypes` / `HostRecordTypes`) and emit

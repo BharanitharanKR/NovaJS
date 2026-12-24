@@ -6,7 +6,7 @@
 // compiler used to pass `fn` itself to mergeProps, which memoizes a function
 // source, so after the first run `fn` was called with its previous result.
 import { test, expect } from "vitest";
-import { createSignal, flush } from "nova-js";
+import { createSignal, flush } from "@nova_js/core";
 import { render } from "../src/index.js";
 
 function Child(props: { "data-count"?: number }) {

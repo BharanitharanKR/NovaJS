@@ -2,7 +2,7 @@
  * Direct coverage of the built client artifacts across the three tiers —
  * dist/nova.js (prod), dist/nova.observe.js (`observe` condition under
  * `browser`) and dist/nova.dev.js (`development`). The rest of the suite
- * aliases `nova-js` to source, where both build literals are truthy, so it
+ * aliases `@nova_js/core` to source, where both build literals are truthy, so it
  * cannot see what each tier keeps. Two observables per artifact:
  *
  *  - the `OBSERVE`/`DEV` exports: prod (undefined, undefined), observe
@@ -20,7 +20,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, test } from "vitest";
 import { getOwner, OBSERVE as signalsOBSERVE, DEV as signalsDEV } from "@nova_js/signals";
-// Relative imports on purpose: they bypass the `nova-js` → source alias.
+// Relative imports on purpose: they bypass the `@nova_js/core` → source alias.
 // @ts-ignore — dist files have no adjacent type declarations.
 import * as prod from "../dist/nova.js";
 // @ts-ignore
@@ -50,7 +50,7 @@ function pathFromComponent(artifact: Artifact): string[] | undefined {
   return event.ownerPath;
 }
 
-describe("nova-js client artifacts", () => {
+describe("@nova_js/core client artifacts", () => {
   test("dist/nova.js (prod): no OBSERVE, no DEV, no component label", () => {
     expect(prod.OBSERVE).toBeUndefined();
     expect(prod.DEV).toBeUndefined();

@@ -917,7 +917,7 @@ describe("view descriptors", () => {
   test("classifying a $PROXY-marked source is one `$RECORD` read: a view flattens, a store or a proxy that does not know the key is a leaf", () => {
     // Our views answer `$RECORD` with their record; a store answers it
     // `undefined` on its fast path (silent above). A proxy that carries the
-    // brand but predates the key (nova-js's server memo source, a frames
+    // brand but predates the key (@nova_js/core's server memo source, a frames
     // slot) forwards it to a target without it: still a leaf, one read.
     const log: string[] = [];
     const data = { a: 1 };

@@ -18,7 +18,7 @@ import {
   Hydration,
   NoHydration,
   runWithOwner
-} from "nova-js";
+} from "@nova_js/core";
 import { takeHydrationValue as clientTake } from "../../src/client.js";
 
 const RequestContext = Symbol.for("nova.RequestContext");

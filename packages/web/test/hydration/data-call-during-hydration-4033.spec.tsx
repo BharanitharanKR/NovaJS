@@ -14,7 +14,7 @@
  * Both calls must reach the network once hydration ends.
  */
 import { afterEach, expect, test, vi } from "vitest";
-import { onHydrationEnd } from "nova-js";
+import { onHydrationEnd } from "@nova_js/core";
 import { hydrate } from "@nova_js/web";
 import { createServerReference } from "../../server-functions/src/client.js";
 import { bootPage, frameHtml, freshFid, quiesce, type Page } from "../consistency/support.js";

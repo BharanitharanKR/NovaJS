@@ -28,8 +28,8 @@
  * hydration end.
  */
 import { afterEach, describe, expect, test, vi } from "vitest";
-import { createSignal, flush } from "nova-js";
-import { sharedConfig } from "nova-js/internal";
+import { createSignal, flush } from "@nova_js/core";
+import { sharedConfig } from "@nova_js/core/internal";
 import { hydrate } from "@nova_js/web";
 import {
   After,

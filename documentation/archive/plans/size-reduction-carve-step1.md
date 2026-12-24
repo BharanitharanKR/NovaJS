@@ -4720,7 +4720,7 @@ registration, for inheritance), `_storeMarks`, `_releaseMarkScope`,
 
 **Declarations.** The nova `internal-surface` ×3 / `published-declarations`
 ×3 reds were stale generated `types/` (Sep 28) plus one real gap: **`StoreNode`**
-— a public type on `next` (re-exported by `nova-js`) — had no export. It is
+— a public type on `next` (re-exported by `@nova_js/core`) — had no export. It is
 back as `export type { StoreTarget as StoreNode }` (public API, flagged:
 the name is kept; its shape is the L2 target's, the symbol-keyed legacy
 record being gone with S1's representation). `pnpm types` regenerated for

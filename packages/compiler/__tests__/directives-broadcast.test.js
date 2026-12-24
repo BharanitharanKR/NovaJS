@@ -297,7 +297,7 @@ describe("broadcast() capture rule", () => {
     it("reads parameters, its own locals and module scope", () => {
       const code = [
         IMPORT,
-        'import { createMemo } from "nova-js";',
+        'import { createMemo } from "@nova_js/core";',
         'import { watch, getUser } from "./db";',
         "const LIMIT = 10;",
         "export const room = broadcast(async (id, { kind } = {}) => {",

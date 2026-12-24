@@ -7,7 +7,7 @@
  * after the `<Show>`, so its hole is marker-bounded; `lead-show` adds one
  * before it.
  */
-import { createMemo, Errored, Loading, Show } from "nova-js";
+import { createMemo, Errored, Loading, Show } from "@nova_js/core";
 
 const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));
 export const parents = ["errored", "show", "show-tail", "lead-show", "loading", "div"] as const;

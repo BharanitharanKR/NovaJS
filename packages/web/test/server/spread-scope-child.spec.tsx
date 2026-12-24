@@ -3,7 +3,7 @@
  */
 import { describe, expect, test } from "vitest";
 import { renderToString, renderToStream, Loading } from "@nova_js/web";
-import { createMemo, NoHydration } from "nova-js";
+import { createMemo, NoHydration } from "@nova_js/core";
 
 // A spread element's `() => scope(fn)` child must render as the template path renders it.
 

@@ -24,12 +24,12 @@ use super::{
 use crate::{CompileError, shared::ast_builder::AstBuilder};
 
 const TYPECHECK_HELPERS: [(&str, &str, &str); 7] = [
-    ("For", "nova-js", "__tsrx_For"),
-    ("Show", "nova-js", "__tsrx_Show"),
-    ("Switch", "nova-js", "__tsrx_Switch"),
-    ("Match", "nova-js", "__tsrx_Match"),
-    ("Errored", "nova-js", "__tsrx_Errored"),
-    ("Loading", "nova-js", "__tsrx_Loading"),
+    ("For", "@nova_js/core", "__tsrx_For"),
+    ("Show", "@nova_js/core", "__tsrx_Show"),
+    ("Switch", "@nova_js/core", "__tsrx_Switch"),
+    ("Match", "@nova_js/core", "__tsrx_Match"),
+    ("Errored", "@nova_js/core", "__tsrx_Errored"),
+    ("Loading", "@nova_js/core", "__tsrx_Loading"),
     ("Dynamic", "@nova_js/web", "__tsrx_Dynamic"),
 ];
 
@@ -152,7 +152,7 @@ fn inject_typecheck_helpers<'a>(
     };
     renamer.visit_program(program);
 
-    for source in ["@nova_js/web", "nova-js"] {
+    for source in ["@nova_js/web", "@nova_js/core"] {
         let helpers = TYPECHECK_HELPERS
             .iter()
             .filter_map(|(name, helper_source, _)| {

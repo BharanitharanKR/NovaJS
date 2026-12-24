@@ -14,7 +14,7 @@
  * action counted as waiting.
  */
 import { expect, test } from "vitest";
-import { Errored, Show, action, createMemo, createSignal, flush, latest } from "nova-js";
+import { Errored, Show, action, createMemo, createSignal, flush, latest } from "@nova_js/core";
 import { render } from "../src/index.js";
 const tick = async () => {
   for (let i = 0; i < 8; i++) await Promise.resolve();

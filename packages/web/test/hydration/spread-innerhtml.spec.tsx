@@ -3,7 +3,7 @@
  * @vitest-environment jsdom
  */
 import { describe, expect, test, beforeEach, afterEach } from "vitest";
-import { createSignal, createMemo, flush, enableHydration } from "nova-js";
+import { createSignal, createMemo, flush, enableHydration } from "@nova_js/core";
 import { hydrate } from "@nova_js/web";
 
 enableHydration();

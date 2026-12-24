@@ -211,7 +211,7 @@ describe("artifact egress", () => {
 });
 
 // The records tables fold `OBSERVE.records` — the core's channel, which the
-// runtimes (`nova-js`, `@nova_js/web`) emit onto. This suite runs against
+// runtimes (`@nova_js/core`, `@nova_js/web`) emit onto. This suite runs against
 // bare signals, where nothing emits, so records are put on the real channel
 // by hand; the web suites exercise the real emitters end to end
 // (`diagnostics-server-scenario.spec.tsx`, `client-records.spec.tsx`).

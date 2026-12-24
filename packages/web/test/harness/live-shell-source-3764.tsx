@@ -4,7 +4,7 @@
  * #3764: a live source created in the shell and read only inside a streamed
  * <Loading> boundary.
  */
-import { createMemo, createOptimisticStore, Errored, For, Loading, Show } from "nova-js";
+import { createMemo, createOptimisticStore, Errored, For, Loading, Show } from "@nova_js/core";
 import { isServer } from "@nova_js/web";
 
 const LIVE = Symbol.for("nova.LiveSource");

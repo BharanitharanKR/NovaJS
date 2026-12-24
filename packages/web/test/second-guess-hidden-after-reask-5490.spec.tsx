@@ -12,7 +12,7 @@ import {
   createSignal,
   flush,
   refresh
-} from "nova-js";
+} from "@nova_js/core";
 import { render } from "@nova_js/web";
 
 type Card = { id: number };

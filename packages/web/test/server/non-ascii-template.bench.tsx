@@ -5,7 +5,7 @@
  */
 import { bench, describe } from "vitest";
 import { renderToString } from "@nova_js/web";
-import { For } from "nova-js";
+import { For } from "@nova_js/core";
 
 interface Row {
   id: string;

@@ -1,4 +1,4 @@
-import { For, Loading } from "nova-js";
+import { For, Loading } from "@nova_js/core";
 
 export interface User {
   firstName: string;

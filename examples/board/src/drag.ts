@@ -8,7 +8,7 @@
 // row, in which list. The board opens a gap there. Letting go reports the
 // drop and hands the element back, saying where it was released so that it
 // slides into place from under the pointer (see flip.ts).
-import { createSignal, latest } from "nova-js";
+import { createSignal, latest } from "@nova_js/core";
 import { releaseFrom } from "~/flip";
 
 export type Kind = "card" | "list";

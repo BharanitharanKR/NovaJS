@@ -4,7 +4,7 @@
  */
 
 import { expect, it } from "vitest";
-import { createMemo, createSignal, Loading, Show } from "nova-js";
+import { createMemo, createSignal, Loading, Show } from "@nova_js/core";
 import { render } from "@nova_js/web";
 
 const wait = (ms: number) => new Promise(r => setTimeout(r, ms));

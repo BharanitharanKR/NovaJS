@@ -1,5 +1,5 @@
 import * as r from "./custom.js";
-import { createRoot, createSignal, flush, merge, omit } from "nova-js";
+import { createRoot, createSignal, flush, merge, omit } from "@nova_js/core";
 
 // The renderer's spread() follows @nova_js/web's contract (#3388, #3419): at
 // most two reactive nodes per element, `ref` folded into the props effect,

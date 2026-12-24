@@ -2,9 +2,9 @@
 
 Nova 2.0's web platform runtime — DOM rendering, hydration, server-side rendering, and the web-only control-flow components (`Portal`, `Dynamic`).
 
-> **Nova 2.0.** In 1.x this package was the `nova-js/web` subpath; in 2.0 it's a separate `@nova_js/web` package.
+> **Nova 2.0.** In 1.x this package was the `@nova_js/core/web` subpath; in 2.0 it's a separate `@nova_js/web` package.
 >
-> See [`nova-js`'s CHEATSHEET](https://github.com/solidjs/solid/blob/main/packages/solid/CHEATSHEET.md) and [MIGRATION guide](https://github.com/solidjs/solid/blob/main/documentation/solid-2.0/MIGRATION.md) for the 2.0 surface.
+> See [`@nova_js/core`'s CHEATSHEET](https://github.com/solidjs/solid/blob/main/packages/solid/CHEATSHEET.md) and [MIGRATION guide](https://github.com/solidjs/solid/blob/main/documentation/solid-2.0/MIGRATION.md) for the 2.0 surface.
 
 ## Entry points
 
@@ -16,7 +16,7 @@ import { render, hydrate, Portal, Dynamic, dynamic } from "@nova_js/web";
 import { renderToString, renderToStream, isServer } from "@nova_js/web";
 ```
 
-The control-flow components from `nova-js` (`For`, `Show`, `Switch`/`Match`, `Loading`, `Errored`, `Repeat`, `Reveal`) are also re-exported from `@nova_js/web` for convenience.
+The control-flow components from `@nova_js/core` (`For`, `Show`, `Switch`/`Match`, `Loading`, `Errored`, `Repeat`, `Reveal`) are also re-exported from `@nova_js/web` for convenience.
 
 ## More
 

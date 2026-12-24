@@ -3,7 +3,7 @@
  */
 import { describe, expect, test, vi } from "vitest";
 import { renderToStream, Loading, useHead } from "@nova_js/web";
-import { createMemo } from "nova-js";
+import { createMemo } from "@nova_js/core";
 
 // Head tags with async props (issue #2975). Head props are lazy descriptors
 // nothing reads during render, so without the registration-time readiness

@@ -17,7 +17,7 @@
 // excerpt is never placed, so the server sends it once as a record rather than
 // as hidden markup, and expanding mounts it from that record with no request.
 import { useLocation } from "@nova_js/router";
-import { createEffect, createSignal, Show } from "nova-js";
+import { createEffect, createSignal, Show } from "@nova_js/core";
 import type { JSX } from "@nova_js/web";
 
 export default function SidebarNoteContent(props: {

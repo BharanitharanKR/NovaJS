@@ -12,7 +12,7 @@
   "dependencies": {
     "@nova_js/router": "*",
     "@nova_js/web": "*",
-    "nova-js": "*"
+    "@nova_js/core": "*"
   },
   "devDependencies": {
     "@nova_js/vite-plugin": "*",

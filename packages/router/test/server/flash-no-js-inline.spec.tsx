@@ -2,7 +2,7 @@
 // browser has no runtime to swap out-of-order <template> chunks in, so the
 // flash outcome must render inline in the shell — the decode (WebCrypto,
 // async) holds the shell instead of suspending the route under a fallback.
-import { For, Loading, createMemo } from "nova-js";
+import { For, Loading, createMemo } from "@nova_js/core";
 import { createRequestEvent, renderToStream } from "@nova_js/web";
 import { provideRequestEvent } from "@nova_js/web/storage";
 import { decodeFlashCookie, encodeFlashCookie } from "@nova_js/web/server-functions/server";

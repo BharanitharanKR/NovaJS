@@ -22,8 +22,8 @@ import {
   strictReadTracked,
   setSwapHook,
   isHidden
-} from "nova-js";
-import type { ClientErrorHook, Owner } from "nova-js";
+} from "@nova_js/core";
+import type { ClientErrorHook, Owner } from "@nova_js/core";
 import {
   sharedConfig,
   heldRead,
@@ -39,7 +39,7 @@ import {
   SOURCE_OMIT,
   SOURCE_PROXY,
   SOURCE_MEMO
-} from "nova-js/internal";
+} from "@nova_js/core/internal";
 import { effect, memo, setSpreadName, spreadLoc, spreadName, tagElement } from "./render.js";
 
 import { JSX } from "../jsx/jsx.js";
@@ -237,7 +237,7 @@ export {
 // - The walk climbs `_$host || parentNode || host`, stops on `cancelBubble`,
 //   and stops at the listener's own boundary or its direct child.
 //
-// v1 (`nova-js@1`) used `$$` + type for the key and delegated from
+// v1 (`@nova_js/core@1`) used `$$` + type for the key and delegated from
 // `document`, so its listener saw every element on the page and fired any
 // matching key it found. The prefix here is deliberately not `$$` so a v1
 // copy on the same page (an older widget, a devtools panel) cannot find
@@ -280,7 +280,7 @@ export { heldRead };
 /**
  * Compiler-emitted prop-spread helper. The JSX transform emits
  * `mergeProps(...)` when compiling prop spreads on components — not a
- * user-facing API. Application code should import `merge` from `nova-js`.
+ * user-facing API. Application code should import `merge` from `@nova_js/core`.
  * @internal
  */
 export { mergeProps };
@@ -307,7 +307,7 @@ export function takeHydrationValue(key) {
   const v = registry[key];
   delete registry[key];
   if (v !== null && typeof v === "object" && typeof v.then === "function") {
-    // Settled serialized promises are stamped `s`/`v` (see nova-js's
+    // Settled serialized promises are stamped `s`/`v` (see @nova_js/core's
     // readHydratedValue).
     if (v.s === 1) return { status: "resolved", value: v.v };
     if (v.s === 2) {
@@ -1164,7 +1164,7 @@ export function style(node, value, prev) {
 /** Compiler-emitted primitive; not for hand-written code. @internal
  *
  * Read an object-valued `style` / `class` binding ONE layer deep, TRACKED, in
- * the compute half of its effect. (Not nova-js's `snapshot()`, which is a
+ * the compute half of its effect. (Not @nova_js/core's `snapshot()`, which is a
  * deep, untracked structural copy.) `style()` and `className()` enumerate their object in the
  * effect's untracked commit phase, so a proxy-backed object (a store
  * sub-object, merged props) was identity-reactive only: in-place key

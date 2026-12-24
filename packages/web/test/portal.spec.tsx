@@ -3,7 +3,7 @@
  * @vitest-environment jsdom
  */
 import { describe, expect, test, vi } from "vitest";
-import { createSignal, flush, Show, OBSERVE } from "nova-js";
+import { createSignal, flush, Show, OBSERVE } from "@nova_js/core";
 import { render, Portal } from "@nova_js/web";
 
 describe("Testing a simple Portal", () => {

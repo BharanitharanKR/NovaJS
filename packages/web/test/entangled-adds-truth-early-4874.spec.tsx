@@ -12,7 +12,7 @@
  * packages/signals/tests/entangled-adds-truth-early-4874.test.ts.
  */
 import { test, expect } from "vitest";
-import { action, createSignal, createOptimisticStore, flush, For } from "nova-js";
+import { action, createSignal, createOptimisticStore, flush, For } from "@nova_js/core";
 import { render } from "../src/index.js";
 
 const tick = async () => {

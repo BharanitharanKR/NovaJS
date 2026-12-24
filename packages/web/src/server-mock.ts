@@ -1,7 +1,7 @@
 //@ts-nocheck
 import type { RequestEvent, RequestEventLocals, ResponseStub } from "./client.js";
 import type { JSX } from "../jsx/jsx.js";
-import type { ServerErrorSite } from "nova-js";
+import type { ServerErrorSite } from "@nova_js/core";
 
 /**
  * Where a server-side failure was met, as the server error hook hears it —

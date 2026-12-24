@@ -12,7 +12,7 @@ import { afterEach, expect, test, vi } from "vitest";
 import { readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { flush } from "nova-js";
+import { flush } from "@nova_js/core";
 import { hydrate } from "@nova_js/web";
 import { A, B, C } from "../harness/live-shell-source-3764.jsx";
 

@@ -12,7 +12,7 @@
  * crashes identically.
  */
 import { expect, test } from "vitest";
-import { createMemo, flush } from "nova-js";
+import { createMemo, flush } from "@nova_js/core";
 import { render } from "../src/index.js";
 
 test("accessor followed by a fragment inside one children array renders (#3133)", () => {

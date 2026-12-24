@@ -1,4 +1,4 @@
-import { createSignal, onCleanup, createMemo, Loading } from "nova-js";
+import { createSignal, onCleanup, createMemo, Loading } from "@nova_js/core";
 import { render } from "@nova_js/web";
 
 type TriangleProps = {

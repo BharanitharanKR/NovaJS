@@ -11,7 +11,7 @@
  * Compiled with both generates: test/server/errored-pending-reask-4375.gen.spec.tsx
  * writes the chunks test/hydration/errored-pending-reask-4375.spec.tsx replays.
  */
-import { createMemo, createSignal, Errored, isPending, latest, Loading, Show } from "nova-js";
+import { createMemo, createSignal, Errored, isPending, latest, Loading, Show } from "@nova_js/core";
 import { isServer } from "@nova_js/web";
 
 const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));

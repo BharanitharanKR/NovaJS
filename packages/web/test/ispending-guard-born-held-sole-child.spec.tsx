@@ -9,7 +9,7 @@
 // enabled, empty input before the commit. Same contract as the sibling form
 // in ispending-guard-born-held.spec.tsx.
 import { expect, test } from "vitest";
-import { Loading, Show, action, createMemo, createSignal, flush, isPending } from "nova-js";
+import { Loading, Show, action, createMemo, createSignal, flush, isPending } from "@nova_js/core";
 import { render } from "../src/index.js";
 const tick = async () => {
   for (let i = 0; i < 8; i++) await Promise.resolve();

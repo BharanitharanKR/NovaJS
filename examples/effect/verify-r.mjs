@@ -1,8 +1,8 @@
 // Headless verification that the R channel threads through Nova context.
 //
-// Build the sources first, then run against the client build of nova-js:
+// Build the sources first, then run against the client build of @nova_js/core:
 //   npx esbuild src/nova-effect.ts src/api.ts --outdir=.verify --bundle \
-//     --format=esm --external:nova-js --external:effect --external:effect/Utils
+//     --format=esm --external:@nova_js/core --external:effect --external:effect/Utils
 //   node --conditions=browser verify-r.mjs
 //
 // Case 1: memo reads runEffect(searchPackages(q)) under a RuntimeContext
@@ -16,7 +16,7 @@ import {
   createRenderEffect,
   createRoot,
   flush
-} from "nova-js";
+} from "@nova_js/core";
 import { createRuntime, RuntimeContext, runEffect } from "./.verify/nova-effect.js";
 import { searchPackages, SearchConfigLive } from "./.verify/api.js";
 

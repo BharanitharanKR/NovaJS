@@ -15,7 +15,7 @@
  */
 import { describe, expect, test } from "vitest";
 import { renderToStream, renderToString } from "@nova_js/web";
-import { createMemo, getOwner, lazy, runWithOwner, type Owner } from "nova-js";
+import { createMemo, getOwner, lazy, runWithOwner, type Owner } from "@nova_js/core";
 
 function delay(ms: number) {
   return new Promise(r => setTimeout(r, ms));

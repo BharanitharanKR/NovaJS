@@ -9,7 +9,7 @@
 // stays behind the fallback until the frame lands — and then reaches the
 // screen. (It stayed on the fallback for good.)
 import { expect, test } from "vitest";
-import { Loading, createMemo, createSignal, flush, latest } from "nova-js";
+import { Loading, createMemo, createSignal, flush, latest } from "@nova_js/core";
 import { render } from "../src/index.js";
 
 const tick = async () => {

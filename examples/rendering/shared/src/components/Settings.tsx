@@ -1,4 +1,4 @@
-import { createSignal, createUniqueId } from "nova-js";
+import { createSignal, createUniqueId } from "@nova_js/core";
 import { Portal } from "@nova_js/web";
 
 const Settings = () => {

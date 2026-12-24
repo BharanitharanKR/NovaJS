@@ -9,7 +9,7 @@
 // retain of @nova_js/web — the attribute runtime and the hydratable walk
 // helpers — plus the compiled app's own bytes (the `app` package).
 import { hydrate } from "@nova_js/web";
-import { dynamicComponent } from "nova-js";
+import { dynamicComponent } from "@nova_js/core";
 import { installServerComponents } from "@nova_js/web/frames";
 import { createServerReference } from "@nova_js/web/server-functions/client";
 import Shell from "./sc-shell.jsx";

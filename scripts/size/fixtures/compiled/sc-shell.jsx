@@ -32,7 +32,7 @@
 // The server component itself is `props.children` — mounted by the entry
 // through `dynamicComponent()` over a server-function reference, as the
 // hand-written pages mount it.
-import { createMemo, createSignal, lazy } from "nova-js";
+import { createMemo, createSignal, lazy } from "@nova_js/core";
 
 const Comments = lazy(() => import("./sc-comments.jsx"));
 

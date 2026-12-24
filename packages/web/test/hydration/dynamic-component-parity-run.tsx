@@ -13,7 +13,7 @@
  * index and claim set are module state.
  */
 import { expect, vi } from "vitest";
-import { flush } from "nova-js";
+import { flush } from "@nova_js/core";
 import { hydrate } from "@nova_js/web";
 import { installServerComponents } from "../../frames/src/client.js";
 import { createServerReference } from "../../server-functions/src/client.js";

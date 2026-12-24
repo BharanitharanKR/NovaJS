@@ -1,7 +1,7 @@
 {
   "name": "@nova_js/web",
   "description": "Nova's web runtime: client rendering, hydration, SSR, and DOM-specific control flow (Portal, Dynamic).",
-  "version": "2.0.6",
+  "version": "2.0.7",
   "author": "NovaJS contributors",
   "license": "MIT",
   "homepage": "https://github.com/BharanitharanKR/NovaJS/tree/main/packages/web#readme",
@@ -358,7 +358,7 @@
     "link": "symlink-dir . node_modules/@nova_js/web",
     "types": "npm-run-all -nl types:clean types:copy-jsx types:web types:copy-web types:web-storage types:web-performance-tracks",
     "types:clean": "rimraf types/ storage/types/ serialization/types/ frames/types/ performance-tracks/types/ .types-build/",
-    "jsx-sync": "node ./scripts/jsx-sync.mjs --compile --element \"NovaElement | Node | ArrayElement\" --import \"import type { Element as NovaElement } from \\\"nova-js\\\";\"",
+    "jsx-sync": "node ./scripts/jsx-sync.mjs --compile --element \"NovaElement | Node | ArrayElement\" --import \"import type { Element as NovaElement } from \\\"@nova_js/core\\\";\"",
     "types:copy-jsx": "pnpm run jsx-sync",
     "types:web": "tsc --project ./tsconfig.build.json",
     "types:copy-web": "node ./scripts/copy-types.mjs",
@@ -380,13 +380,13 @@
     "seroval-plugins": "^1.8.0"
   },
   "peerDependencies": {
-    "nova-js": "^2.0.6"
+    "@nova_js/core": "^2.0.7"
   },
   "devDependencies": {
     "@codspeed/vitest-plugin": "^5.4.0",
     "@nova_js/signals": "workspace:*",
     "fast-check": "3.23.2",
-    "nova-js": "workspace:*",
+    "@nova_js/core": "workspace:*",
     "vitest": "^4.1.6"
   },
   "keywords": [

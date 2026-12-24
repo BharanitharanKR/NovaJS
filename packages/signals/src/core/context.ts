@@ -27,7 +27,7 @@ export function createContext<T>(defaultValue?: T, description?: string): Contex
 
 /**
  * Low-level owner-targeted context read. The user-facing read API is
- * `useContext` (in `nova-js`), which wraps this primitive. Exposed here for
+ * `useContext` (in `@nova_js/core`), which wraps this primitive. Exposed here for
  * cross-package wiring (e.g. hydration-aware context plumbing).
  *
  * @throws `NoOwnerError` in dev if there's no owner at the time of call; production
@@ -60,7 +60,7 @@ export function getContext<T>(context: Context<T>, owner: Owner | null = getOwne
 
 /**
  * Low-level owner-targeted context write. The user-facing API is
- * `createContext` (in `nova-js`); its provider component wraps this
+ * `createContext` (in `@nova_js/core`); its provider component wraps this
  * primitive. Exposed here for cross-package wiring.
  *
  * @throws `NoOwnerError` if there's no owner at the time of call.

@@ -12,7 +12,7 @@
 // enclosing <Errored> / `onError` contains like any render error.
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { Errored, Loading, dynamic, renderToStream } from "@nova_js/web";
-import { OBSERVE, type DiagnosticEvent } from "nova-js";
+import { OBSERVE, type DiagnosticEvent } from "@nova_js/core";
 import { frameTransformDirectResult, ServerComponentPlugin } from "../../frames/src/frame-sink.js";
 
 let capture: ReturnType<NonNullable<typeof OBSERVE>["diagnostics"]["capture"]>;

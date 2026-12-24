@@ -14,7 +14,7 @@ import {
   renderToStream,
   ssr
 } from "@nova_js/web";
-import { createMemo } from "nova-js";
+import { createMemo } from "@nova_js/core";
 
 const unserializable = message => Object.assign(new Error(message), { fn() {} });
 

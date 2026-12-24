@@ -1,4 +1,4 @@
-import { Component, For, Show } from "nova-js";
+import { Component, For, Show } from "@nova_js/core";
 import { CommentDefinition } from "~/types";
 
 const Comment: Component<{ comment: CommentDefinition }> = props => {

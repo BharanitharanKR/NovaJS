@@ -4,7 +4,7 @@
 // store hydration is reached through adapters parameterized by the core
 // primitive, so only importing a store primitive pays for it.
 import { hydrate, Show, For, Loading, Errored } from "@nova_js/web";
-import { createSignal, createMemo, lazy } from "nova-js";
+import { createSignal, createMemo, lazy } from "@nova_js/core";
 
 const [n, setN] = createSignal(0);
 const Page = lazy(() => import("./lazy-page.js"));

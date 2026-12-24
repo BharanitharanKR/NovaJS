@@ -61,7 +61,7 @@
 // `createFrame` is how the tier binds a frame over a region element: the
 // runtime's own class, registered with the parent's host.
 import { createFrame } from "./client.js";
-import { getOwner, onCleanup, runWithOwner } from "nova-js";
+import { getOwner, onCleanup, runWithOwner } from "@nova_js/core";
 // Pure DOM helpers, bundled into this chunk as their own copy (no module
 // state, no instance to keep in agreement — frame-client is importless by
 // design).

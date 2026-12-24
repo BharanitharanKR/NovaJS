@@ -7,7 +7,7 @@
  * it neither reacts nor sees the other's providers. That is the shape of
  * every duplicate report on record: a library's precompiled JSX on copy B
  * reading the app's props or signals from copy A, a runtime that bundled its
- * own nova-js. Copies that never meet (a devtools panel rendering into its
+ * own @nova_js/core. Copies that never meet (a devtools panel rendering into its
  * own root, an isolated widget) are fine at any version, so nothing is
  * checked when a copy loads.
  *
@@ -50,7 +50,7 @@ function warnOnce(detail: string): void {
   if (warned) return;
   warned = true;
   console.warn(
-    `You appear to have multiple instances of Nova: ${detail} Make sure every package resolves the same nova-js (e.g. \`resolve.dedupe\` in Vite) and that libraries keep nova-js external.`
+    `You appear to have multiple instances of Nova: ${detail} Make sure every package resolves the same @nova_js/core (e.g. \`resolve.dedupe\` in Vite) and that libraries keep @nova_js/core external.`
   );
 }
 

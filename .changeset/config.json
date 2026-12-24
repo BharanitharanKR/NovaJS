@@ -3,7 +3,7 @@
   "changelog": "@changesets/cli/changelog",
   "commit": false,
   "fixed": [
-    ["nova-js", "@nova_js/signals", "@nova_js/web", "@nova_js/universal", "@nova_js/diagnostics"]
+    ["@nova_js/core", "@nova_js/signals", "@nova_js/web", "@nova_js/universal", "@nova_js/diagnostics"]
   ],
   "linked": [["@nova_js/compiler", "@nova_js/babel-plugin"]],
   "access": "public",

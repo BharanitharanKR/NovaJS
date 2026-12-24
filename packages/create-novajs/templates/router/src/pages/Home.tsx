@@ -1,4 +1,4 @@
-import { For, createMemo } from "nova-js";
+import { For, createMemo } from "@nova_js/core";
 import { listUsers } from "../api";
 import { paths } from "../router";
 

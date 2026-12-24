@@ -8,7 +8,7 @@
  * markdown memo), pinned at the integration layer.
  */
 import { describe, expect, it } from "vitest";
-import { createMemo } from "nova-js";
+import { createMemo } from "@nova_js/core";
 import { Loading } from "@nova_js/web";
 import { renderServerComponent } from "../../frames/src/frame-sink.js";
 import { content, has, values, writesSegment } from "./wire.js";

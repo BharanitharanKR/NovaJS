@@ -88,7 +88,7 @@ function novaVersions() {
   const read = dir =>
     JSON.parse(readFileSync(join(here, "..", dir, "package.json"), "utf8")).version;
   return {
-    "nova-js": read("nova"),
+    "@nova_js/core": read("nova"),
     "@nova_js/web": read("web"),
     "@nova_js/router": read("router"),
     "@nova_js/vite-plugin": read("vite-plugin")
@@ -97,7 +97,7 @@ function novaVersions() {
 
 /** Package directories inside a NovaJS checkout, for --local. */
 const LOCAL_PACKAGES = {
-  "nova-js": "packages/nova",
+  "@nova_js/core": "packages/nova",
   "@nova_js/web": "packages/web",
   "@nova_js/router": "packages/router",
   "@nova_js/vite-plugin": "packages/vite-plugin"
@@ -185,7 +185,7 @@ async function main() {
   const localRoot = opts.local ? resolve(opts.local) : undefined;
   // npm and bun symlink `file:` directories; pnpm and yarn spell that `link:`.
   const linkProtocol = pm === "npm" || pm === "bun" ? "file:" : "link:";
-  if (localRoot && !existsSync(join(localRoot, LOCAL_PACKAGES["nova-js"], "package.json"))) {
+  if (localRoot && !existsSync(join(localRoot, LOCAL_PACKAGES["@nova_js/core"], "package.json"))) {
     throw new Error(
       `--local: ${localRoot} does not look like a NovaJS checkout (no packages/nova).`
     );

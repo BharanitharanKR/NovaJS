@@ -3,7 +3,7 @@
  * @vitest-environment jsdom
  */
 import { describe, expect, test, vi } from "vitest";
-import { createRoot, createSignal, flush } from "nova-js";
+import { createRoot, createSignal, flush } from "@nova_js/core";
 import { Dynamic, dynamic, render } from "../src/index.js";
 
 const SVG = "http://www.w3.org/2000/svg";

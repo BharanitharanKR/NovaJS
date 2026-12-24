@@ -9,8 +9,8 @@
  */
 import { describe, expect, test } from "vitest";
 import { renderToString } from "@nova_js/web";
-import { createSignal, merge, omit } from "nova-js";
-import { viewOf, type MergeView, type OmitView } from "nova-js/internal";
+import { createSignal, merge, omit } from "@nova_js/core";
+import { viewOf, type MergeView, type OmitView } from "@nova_js/core/internal";
 
 function Field(
   props: {

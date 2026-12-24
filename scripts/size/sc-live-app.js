@@ -14,7 +14,7 @@ import {
   latest,
   lazy,
   dynamicComponent
-} from "nova-js";
+} from "@nova_js/core";
 import { installServerComponents } from "@nova_js/web/frames";
 import { createServerReference, live, GET } from "@nova_js/web/server-functions/client";
 

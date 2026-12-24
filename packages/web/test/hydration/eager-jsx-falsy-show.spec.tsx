@@ -18,7 +18,7 @@
  *   <pre _hk=6 id="after">after: <!--$-->0<!--/--></pre>
  */
 import { describe, expect, test, beforeEach, afterEach, vi } from "vitest";
-import { createSignal, flush, enableHydration, Show } from "nova-js";
+import { createSignal, flush, enableHydration, Show } from "@nova_js/core";
 import { hydrate } from "@nova_js/web";
 
 enableHydration();

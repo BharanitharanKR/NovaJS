@@ -1,5 +1,5 @@
 import type { RouteProps } from "@nova_js/router";
-import { createMemo, Show } from "nova-js";
+import { createMemo, Show } from "@nova_js/core";
 import NoteEditor from "~/components/NoteEditor";
 import { getNoteEdit } from "~/routes/note";
 

@@ -10,7 +10,7 @@
  */
 import { describe, expect, test } from "vitest";
 import { Errored, renderToStream, type JSX } from "@nova_js/web";
-import { createMemo, createUniqueId } from "nova-js";
+import { createMemo, createUniqueId } from "@nova_js/core";
 
 const delay = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
 

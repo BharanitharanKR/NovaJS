@@ -14,7 +14,7 @@
 // frames/dist/server.* each carry their own copy of this file) and a
 // subscriber must be reached by an invocation observed in any of them; the
 // channel is the core's, process-wide.
-import { sharedConfig } from "nova-js/internal";
+import { sharedConfig } from "@nova_js/core/internal";
 import {
   frameRecordCensus,
   isDeferredBody,
@@ -28,7 +28,7 @@ import {
   type RenderLive,
   type RenderRoute
 } from "./observe.js";
-import type { NavigationRef } from "nova-js";
+import type { NavigationRef } from "@nova_js/core";
 import { traceForEvent, type TraceRecord } from "./trace.js";
 import type { RequestEvent } from "./server.js";
 

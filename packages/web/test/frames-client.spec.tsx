@@ -20,7 +20,7 @@ import {
   Loading,
   OBSERVE,
   onCleanup
-} from "nova-js";
+} from "@nova_js/core";
 import { dynamic, registerElementClaim } from "../src/index.js";
 import { installServerComponents, createFrameHost } from "../frames/src/client.js";
 import { createJSONDataTable } from "../serialization/src/serializer.js";

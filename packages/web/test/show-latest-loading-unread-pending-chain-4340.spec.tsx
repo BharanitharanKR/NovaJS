@@ -10,7 +10,7 @@
  * value no render effect reaches holds nothing and reaches no boundary.
  */
 import { expect, test } from "vitest";
-import { Loading, Show, createMemo, createSignal, flush, latest } from "nova-js";
+import { Loading, Show, createMemo, createSignal, flush, latest } from "@nova_js/core";
 import { render } from "../src/index.js";
 
 async function settle() {

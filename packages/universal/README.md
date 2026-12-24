@@ -1,6 +1,6 @@
 # Nova Universal
 
-> **Nova 2.0.** In 1.x this was the `nova-js/universal` subpath; in 2.0 it's a separate `@nova_js/universal` package. The `createRenderer` returned `render` now schedules the top-level mount through the effect queue and drains it with a tail `flush()`, matching `@nova_js/web`'s deferred-mount semantics so uncaught top-level async holds the initial commit on the active transition and attaches atomically once it settles.
+> **Nova 2.0.** In 1.x this was the `@nova_js/core/universal` subpath; in 2.0 it's a separate `@nova_js/universal` package. The `createRenderer` returned `render` now schedules the top-level mount through the effect queue and drains it with a tail `flush()`, matching `@nova_js/web`'s deferred-mount semantics so uncaught top-level async holds the initial commit on the active transition and attaches atomically once it settles.
 
 This contains the means to create the runtime for a custom renderer for Nova. This can enable using Nova to render to different platforms like native mobile and desktop, canvas or WebGL, or even the terminal. It relies on custom compilation from `@nova_js/babel-plugin` (or `@nova_js/compiler`) and exporting the result of `createRenderer` at a referenceable location.
 
@@ -44,7 +44,7 @@ export default defineConfig({
 });
 ```
 
-To create a custom renderer you must implement certain methods and export (as named exports) the results. You may also want to forward `nova-js` control flow to allow them to be auto imported as well.
+To create a custom renderer you must implement certain methods and export (as named exports) the results. You may also want to forward `@nova_js/core` control flow to allow them to be auto imported as well.
 
 ```js
 // example custom dom renderer
@@ -103,7 +103,7 @@ export const {
 });
 
 // Forward Nova control flow
-export { For, Repeat, Show, Switch, Match, Errored, Loading, Reveal } from "nova-js";
+export { For, Repeat, Show, Switch, Match, Errored, Loading, Reveal } from "@nova_js/core";
 ```
 
 Then to consume:
@@ -120,7 +120,7 @@ render(() => <App />, mountNode);
 
 ## TypeScript JSX
 
-`nova-js` does not own renderer JSX types. A custom renderer package should provide its own `jsx-runtime` and `jsx-dev-runtime` type entries, then applications should point `jsxImportSource` at the renderer package:
+`@nova_js/core` does not own renderer JSX types. A custom renderer package should provide its own `jsx-runtime` and `jsx-dev-runtime` type entries, then applications should point `jsxImportSource` at the renderer package:
 
 ```json
 {
@@ -134,7 +134,7 @@ render(() => <App />, mountNode);
 The renderer's JSX namespace should describe its own renderable node values and intrinsic elements. A minimal `nova-custom-dom/jsx-runtime.d.ts` looks like:
 
 ```ts
-import type { Element as NovaElement } from "nova-js";
+import type { Element as NovaElement } from "@nova_js/core";
 
 // Replace this with the renderer's concrete node type.
 type RendererNode = { readonly type: string };
@@ -181,5 +181,5 @@ node packages/web/scripts/jsx-sync.mjs \
   --output ./types/jsx-runtime.d.ts \
   --compile \
   --element "NovaElement | RendererNode | ArrayElement" \
-  --import 'import type { Element as NovaElement } from "nova-js";'
+  --import 'import type { Element as NovaElement } from "@nova_js/core";'
 ```

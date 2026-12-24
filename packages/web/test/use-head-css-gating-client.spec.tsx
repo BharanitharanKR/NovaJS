@@ -12,7 +12,7 @@
 // dispatched manually and server-loaded sheets model `.sheet` directly —
 // same technique as the runtime's own head.spec.js.
 import { describe, expect, test, vi } from "vitest";
-import { createSignal, isPending, Loading, flush } from "nova-js";
+import { createSignal, isPending, Loading, flush } from "@nova_js/core";
 import { acquireAsset, render, useHead } from "../src/index.js";
 
 function Route(props: { name: string; css: string }) {

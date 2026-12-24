@@ -3,7 +3,7 @@
  * @vitest-environment jsdom
  */
 import { expect, test } from "vitest";
-import { createSignal, createRoot, flush } from "nova-js";
+import { createSignal, createRoot, flush } from "@nova_js/core";
 
 // #4372: a sole text child is updated with a `.data` write on the parent's
 // first child — the hot text path every app ships, which trusts that the node

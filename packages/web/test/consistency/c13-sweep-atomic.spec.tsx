@@ -27,7 +27,7 @@
  * where exactly one of the two holes moved.
  */
 import { afterEach, describe, expect, test, vi } from "vitest";
-import { createRoot, Loading } from "nova-js";
+import { createRoot, Loading } from "@nova_js/core";
 import { dynamic, hydrate } from "@nova_js/web";
 import { installServerComponents } from "../../frames/src/client.js";
 import { createServerReference } from "../../server-functions/src/client.js";

@@ -19,7 +19,7 @@ import { describe, expect, test, vi } from "vitest";
 import { existsSync, readFileSync } from "node:fs";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { createRenderEffect, createRoot, createSignal, flush } from "nova-js";
+import { createRenderEffect, createRoot, createSignal, flush } from "@nova_js/core";
 import { hydrate } from "@nova_js/web";
 import { scenarios, servedSourceAskCount, servedSourceControl } from "../harness/scenarios.jsx";
 

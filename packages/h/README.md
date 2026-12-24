@@ -28,7 +28,7 @@ Nested `h(...)` thunks, including ones returned from accessors like `() => (show
 ```js
 import { render } from "@nova_js/web";
 import h from "@nova_js/h";
-import { createSignal } from "nova-js";
+import { createSignal } from "@nova_js/core";
 
 function Button(props) {
   return h("button.btn-primary", props);
@@ -57,7 +57,7 @@ When using TypeScript's automatic JSX runtime with hyperscript, point `jsxImport
 }
 ```
 
-`nova-js` does not provide JSX runtime types in 2.0. Web JSX should use `@nova_js/web`; hyperscript JSX should use `@nova_js/h`.
+`@nova_js/core` does not provide JSX runtime types in 2.0. Web JSX should use `@nova_js/web`; hyperscript JSX should use `@nova_js/h`.
 
 ## Differences from JSX
 
@@ -80,7 +80,7 @@ h("div", { id: () => props.id }, () => firstName() + lastName());
 <div class={selectedClass()} {...props} />;
 
 // hyperscript
-import { merge } from "nova-js";
+import { merge } from "@nova_js/core";
 
 h("div", merge({ class: selectedClass }, props));
 ```

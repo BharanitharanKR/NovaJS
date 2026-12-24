@@ -3,7 +3,7 @@
  */
 import { describe, expect, test } from "vitest";
 import { renderToString, ssrElement, dynamic } from "@nova_js/web";
-import { createMemo, createComponent } from "nova-js";
+import { createMemo, createComponent } from "@nova_js/core";
 import type { JSX } from "@nova_js/web";
 
 const SEP = "<!--!$-->";

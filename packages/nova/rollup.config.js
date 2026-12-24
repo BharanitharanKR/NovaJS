@@ -49,9 +49,9 @@ const build = (input, name, external, isDev, isObserve, extraPlugins = []) => ({
 // adapter (src/client/store-hydration.ts) — see that module's comment: read
 // through the main entry's slot, the adapter is pinned into every
 // server-component page's eager chunk. The copy must still share the one
-// `nova-js` instance's hydration state, so the adapter's import of its
+// `@nova_js/core` instance's hydration state, so the adapter's import of its
 // helpers (`./hydration.js`, bundled in the main build) resolves here to the
-// external `nova-js` — the same instance-identity arrangement
+// external `@nova_js/core` — the same instance-identity arrangement
 // @nova_js/web's rollup config uses for the frames client's transport
 // imports. Scoped to that one importer: nothing else in this entry imports
 // hydration.ts relatively. A helper the main entry stops exporting fails at
@@ -60,18 +60,18 @@ const externalizeAdapterHelpers = {
   name: "externalize-store-hydration-helpers",
   resolveId(source, importer) {
     if (!importer || !/[\\/]store-hydration\.ts$/.test(importer)) return null;
-    if (source === "./hydration.js") return { id: "nova-js", external: true };
+    if (source === "./hydration.js") return { id: "@nova_js/core", external: true };
     return null;
   }
 };
 
 const client = ["@nova_js/signals"];
 const server = ["@nova_js/signals", "stream"];
-// The refresh runtime imports the main entry ("nova-js", and its seams
-// through "nova-js/internal") rather than relative sources so it shares
-// module state ($DEVCOMP, DEV) with the nova-js instance the app resolves
+// The refresh runtime imports the main entry ("@nova_js/core", and its seams
+// through "@nova_js/core/internal") rather than relative sources so it shares
+// module state ($DEVCOMP, DEV) with the @nova_js/core instance the app resolves
 // at build time.
-const refresh = ["nova-js", "nova-js/internal", "@nova_js/signals"];
+const refresh = ["@nova_js/core", "@nova_js/core/internal", "@nova_js/signals"];
 
 export default [
   build("src/index.ts", "nova", client, false, false),
@@ -83,7 +83,7 @@ export default [
   build("src/index.ts", "nova.dev", client, true, true),
   // Server builds. `src/server/` has no wiring sites yet, so server.observe.*
   // differs from server.* only in exporting a live OBSERVE — it exists so
-  // `import { OBSERVE } from "nova-js"` agrees with `@nova_js/signals` when
+  // `import { OBSERVE } from "@nova_js/core"` agrees with `@nova_js/signals` when
   // both resolve under the `observe` condition in one process. The first
   // server emit site (server-dev-build-plan P1) gives it real content.
   build("src/server/index.ts", "server", server, false, false),
@@ -96,30 +96,30 @@ export default [
   build("src/server/index.ts", "server.dev", server, true, true),
   build("src/refresh/index.ts", "refresh", refresh, false, false),
   build("src/refresh/index.ts", "refresh.dev", refresh, true, true),
-  // `nova-js/attribution`: a re-export of `@nova_js/signals/attribution`
+  // `@nova_js/core/attribution`: a re-export of `@nova_js/signals/attribution`
   // with no wiring of its own, so one build serves every tier — the engine it
   // resolves to is chosen where the signals subpath is resolved.
   build("src/attribution.ts", "attribution", ["@nova_js/signals/attribution"], false, false),
-  // `nova-js/internal`: the seams the runtimes in this repo consume (see
+  // `@nova_js/core/internal`: the seams the runtimes in this repo consume (see
   // src/internal.ts). No tier-specific code of its own, so one build: the view
   // protocol is `@nova_js/signals` (external, the app's one instance) and the
-  // server-scope seams are read back from "nova-js" (external, so the
+  // server-scope seams are read back from "@nova_js/core" (external, so the
   // platform/tier conditions pick the same main build the app runs).
-  build("src/internal.ts", "internal", ["nova-js", "@nova_js/signals"], false, false),
-  // `nova-js/internal/container-trace`: the container-trace materializer,
+  build("src/internal.ts", "internal", ["@nova_js/core", "@nova_js/signals"], false, false),
+  // `@nova_js/core/internal/container-trace`: the container-trace materializer,
   // its own entry because the main build is one flat module — any binding in
   // it that reaches the store engine welds the engine to whoever imports the
   // binding. This entry reaches `createProjection` through `@nova_js/signals`
   // (external, per-module files), bundles its own copy of the store hydration
   // adapter (externalizeAdapterHelpers above), and reads the patch protocol
-  // and the adapter's helpers back from "nova-js" (external), so an app
+  // and the adapter's helpers back from "@nova_js/core" (external), so an app
   // bundler can give the engine — and the adapter — to the lazy chunk
   // `@nova_js/web/frames`' traces tier loads it in. No tier-specific code of
   // its own, so one build.
   build(
     "src/client/container-trace.ts",
     "container-trace",
-    ["nova-js", "@nova_js/signals"],
+    ["@nova_js/core", "@nova_js/signals"],
     false,
     false,
     [externalizeAdapterHelpers]

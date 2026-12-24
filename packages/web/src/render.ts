@@ -1,4 +1,4 @@
-import { createMemo, createRenderEffect, getOwner } from "nova-js";
+import { createMemo, createRenderEffect, getOwner } from "@nova_js/core";
 
 // Replaced with a boolean literal by the build (see rollup.config.js); the cast
 // keeps the typed module honest about it being a build-time flag.

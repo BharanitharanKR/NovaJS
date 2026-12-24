@@ -10,7 +10,7 @@
  * the render emits is byte for byte what it was.
  */
 import { describe, expect, it } from "vitest";
-import { createMemo } from "nova-js";
+import { createMemo } from "@nova_js/core";
 import { renderServerComponent } from "../../frames/src/frame-sink.js";
 
 function channel<T>() {

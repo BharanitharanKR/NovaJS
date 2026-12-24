@@ -25,7 +25,7 @@ stay valid as deltas; absolute targets should be read against the Rolldown caps 
 
 ## 1. Baseline
 
-| Scenario                                                                 |     min |         br | signals | nova-js |   web | frames |    sf |
+| Scenario                                                                 |     min |         br | signals | @nova_js/core |   web | frames |    sf |
 | ------------------------------------------------------------------------ | ------: | ---------: | ------: | -------: | ----: | -----: | ----: |
 | `createSignal` alone (signals)                                           |  25,499 |  **9,217** |   25.5K |          |       |        |       |
 | signals floor (signal/memo/effect/root/flush)                            |  27,604 |  **9,844** |   27.6K |          |       |        |       |
@@ -183,7 +183,7 @@ Causes, each an "install everything on enable" pattern:
   present — so the fix is: the server knows whether it serialized a trace; when it did, it
   preloads the materializer module (through the same manifest path `lazy()` chunks use) and the
   frames client awaits it before that scope's claim; when it didn't, nothing loads.
-- `nova-js` `enableHydration()` installs `_hydrateStoreLike` → `hydrateStoreLikeFn`,
+- `@nova_js/core` `enableHydration()` installs `_hydrateStoreLike` → `hydrateStoreLikeFn`,
   `hydrateStoreFromAsyncIterable`, `createShadowDraft`, `applyPatches` (~7.9K min un-mangled)
   in every hydrating app, store or not. **Measured and rejected (B.1, 2026-09-26).** Moving the
   reference into the wrappers (`createStore` etc.) saves **789 B** br on the hydrating no-store
@@ -200,13 +200,13 @@ Causes, each an "install everything on enable" pattern:
   expressible, and that is an API change. The hydrating no-store app does not pay for the
   store _engine_ (nothing from `signals/store/*` is retained); the 0.8 KB adapter is the only
   dead-by-construction piece, and it stays.
-- `nova-js` and `@nova_js/web` are flat single-file dists; route-level splitting through them
+- `@nova_js/core` and `@nova_js/web` are flat single-file dists; route-level splitting through them
   fails (a lazy route's `createStore` colors the engine into the main chunk). `preserveModules`
   for both, as signals already does. This does not move the single-entry harness numbers
   (brotli layout shifts a little) but fixes real apps' route splits; the previous audit measured
   ~9–10 KB br on the room example's `/`. **Measured 2026-09-26: `preserveModules` alone does
   not fix it.** Chunk assignment is per _module_ in both esbuild and Rollup, and each package is
-  effectively one module: a per-module build of `nova-js` yields `client/hydration.js` at
+  effectively one module: a per-module build of `@nova_js/core` yields `client/hydration.js` at
   114 KB unminified carrying the signal, store, boundary and root wrappers together
   (`flow.js` 14K, `component.js` 6K, `core.js` 6K, `index.js` 4K are the rest); `@nova_js/web`
   yields `client.js` at 104 KB (the entire DOM/attribute runtime) plus `index.js` 32K. A
@@ -264,7 +264,7 @@ This is HTMX-sized on its own, sitting on a 21 KB reactive floor. Options:
    request-encoding side; a GET-only/`live` page never posts rich args. Split rich-arg encoding
    from the reader (**~−1 KB br**).
 
-### F7. `nova-js` hydration layer (15 KB min in every hydrating page)
+### F7. `@nova_js/core` hydration layer (15 KB min in every hydrating page)
 
 `client/hydration.ts` is 3,178 lines; retained in the no-store hydrating app: hydrated
 boundary (3.8K un-mangled), store adapters (F4, ~8K), `enableHydration` 2K, `hydrateSignalLike`
@@ -311,7 +311,7 @@ every real baseline; a signals-free frames client is out.
 
 ### C. Module layout (no semantics)
 
-`nova-js` and `@nova_js/web` built `preserveModules` like signals. Single-entry numbers barely
+`@nova_js/core` and `@nova_js/web` built `preserveModules` like signals. Single-entry numbers barely
 move; route-level splitting through both packages starts working (prior audit: ~9–10 KB on the
 room example's `/`), and it is a **prerequisite for B.2 and B.3** — the materializer and
 `staticElement` are welded into flat files today, so a lazy import would lazy-load a facade and
@@ -329,7 +329,7 @@ of the scope that needs it. Build once, used three times.
 - Frames: base tier = html/fragment/hole apply + slots + morph; installed tiers = live holes +
   reconnect + have-list ledger, behaviors, grafts. **~−2–3 KB** on the base page.
 - sf transport: split rich-arg request encoding from the reader. **~−1 KB**.
-- `nova-js` hydration: the async-iterable handoff path installs only when the document carries
+- `@nova_js/core` hydration: the async-iterable handoff path installs only when the document carries
   an unfinished stream (§D). **~−1.5–2.5 KB** on hydrating pages.
 
 ### F. Core floor without semantic change
@@ -368,7 +368,7 @@ on the base SC page), measured:
 
 1. The stage-3 perf trade — hot paths inlined/specialized for CodSpeed (~15% of rc growth);
    re-measure which still pay, un-inline the rest.
-2. Property mangling headroom in `nova-js` and `@nova_js/web` (signals mangles `_` props with a
+2. Property mangling headroom in `@nova_js/core` and `@nova_js/web` (signals mangles `_` props with a
    shared name cache; the other two do not).
 3. The frames client and sf transport as implementations — duplicated helpers, generality with
    no consumer, prod-retained diagnostics. The largest unaudited surface on the page.

@@ -12,7 +12,7 @@
 // tearing." (maintainer, 2026-11-03). The issue's table had `[-1]` meanwhile.
 
 import { expect, test } from "vitest";
-import { Loading, createEffect, createMemo, createSignal, flush, latest } from "nova-js";
+import { Loading, createEffect, createMemo, createSignal, flush, latest } from "@nova_js/core";
 import { render } from "../src/index.js";
 
 async function settle() {

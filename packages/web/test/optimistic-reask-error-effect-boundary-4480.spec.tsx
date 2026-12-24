@@ -22,10 +22,10 @@ import {
   createEffect,
   flush,
   untrack
-} from "nova-js";
+} from "@nova_js/core";
 // The primitive behind `Errored` (ReactiveScript lowers `e catch (x) => alt`
-// to it): typed for renderers through `nova-js/internal`.
-import { createErrorBoundary } from "nova-js/internal";
+// to it): typed for renderers through `@nova_js/core/internal`.
+import { createErrorBoundary } from "@nova_js/core/internal";
 import { render } from "../src/index.js";
 
 const tick = async () => {

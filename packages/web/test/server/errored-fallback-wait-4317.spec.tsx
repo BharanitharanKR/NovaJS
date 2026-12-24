@@ -14,7 +14,7 @@
  *   the fallback is not rendered again when its pending source lands.
  */
 import { describe, expect, test } from "vitest";
-import { Errored, Loading, NotReadyError, createMemo } from "nova-js";
+import { Errored, Loading, NotReadyError, createMemo } from "@nova_js/core";
 import { renderToStream } from "@nova_js/web";
 
 const sleep = (ms: number) => new Promise<void>(r => setTimeout(r, ms));

@@ -4,7 +4,7 @@
  */
 import { test, expect } from "vitest";
 import { render } from "@nova_js/web";
-import { createMemo, latest, For, Show } from "nova-js";
+import { createMemo, latest, For, Show } from "@nova_js/core";
 
 const wait = <T,>(value: T) => new Promise<T>(resolve => setTimeout(() => resolve(value), 5));
 

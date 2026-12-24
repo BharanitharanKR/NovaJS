@@ -1,4 +1,4 @@
-import { onCleanup } from "nova-js";
+import { onCleanup } from "@nova_js/core";
 import { useLocation, useNavigate, useRouter } from "./routing.js";
 import type {
   BeforeLeaveEventArgs,

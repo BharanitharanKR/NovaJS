@@ -1,5 +1,5 @@
 import { render } from "@nova_js/web";
-import { createEffect, createMemo, Loading } from "nova-js";
+import { createEffect, createMemo, Loading } from "@nova_js/core";
 import { vi } from "vitest";
 import {
   createRouter,

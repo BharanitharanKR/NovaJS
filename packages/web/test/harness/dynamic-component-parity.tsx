@@ -19,7 +19,7 @@
  * test/hydration/dynamic-component-parity.spec.tsx (hydrates the artifact
  * with each entry point).
  */
-import { createSignal, Loading, type Component } from "nova-js";
+import { createSignal, Loading, type Component } from "@nova_js/core";
 import { dynamic, dynamicComponent } from "@nova_js/web";
 
 export const VIAS = ["dynamic", "dynamicComponent"] as const;

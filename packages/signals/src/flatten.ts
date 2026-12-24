@@ -7,7 +7,7 @@ import { NotReadyError } from "./core/index.js";
 
 /**
  * Resolves nested accessors and arrays in a children tree to their rendered
- * values. See the `children()` helper in nova-js for the memoized form.
+ * values. See the `children()` helper in @nova_js/core for the memoized form.
  */
 export function flatten(
   children: any,

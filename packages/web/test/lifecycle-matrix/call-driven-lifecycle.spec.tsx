@@ -9,7 +9,15 @@
 // have their own spec files. See MATRIX.md for the full cell table.
 import { afterEach, describe, expect, test } from "vitest";
 import { vi } from "vitest";
-import { createMemo, createRoot, createSignal, Errored, flush, isPending, Loading } from "nova-js";
+import {
+  createMemo,
+  createRoot,
+  createSignal,
+  Errored,
+  flush,
+  isPending,
+  Loading
+} from "@nova_js/core";
 import { dynamic } from "../../src/index.js";
 import { installServerComponents } from "../../frames/src/client.js";
 import { createServerReference } from "../../server-functions/src/client.js";

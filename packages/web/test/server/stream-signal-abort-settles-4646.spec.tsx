@@ -17,7 +17,7 @@
  */
 import { describe, expect, test } from "vitest";
 import { renderToStream, createSSRResponse, createRequestEvent } from "@nova_js/web";
-import { createMemo, Loading, onCleanup } from "nova-js";
+import { createMemo, Loading, onCleanup } from "@nova_js/core";
 import { watchEscapes } from "./stream-settle-harness.js";
 
 const sleep = (ms: number) => new Promise<void>(r => setTimeout(r, ms));

@@ -15,7 +15,7 @@
  * its head right after the sync pass: streaming is unchanged.
  */
 import { expect, it } from "vitest";
-import { createMemo } from "nova-js";
+import { createMemo } from "@nova_js/core";
 import { Loading } from "@nova_js/web";
 import { renderServerComponent, serverComponentResponse } from "../../frames/src/frame-sink.js";
 import { ChunkReader } from "../../server-functions/src/shared.js";

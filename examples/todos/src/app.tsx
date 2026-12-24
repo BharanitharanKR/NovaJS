@@ -1,4 +1,4 @@
-import { createContext, Errored, For, Loading, Show, useContext } from "nova-js";
+import { createContext, Errored, For, Loading, Show, useContext } from "@nova_js/core";
 import { createTodos, type Todo } from "./todos";
 import { createHashFilter, type Filter } from "./filter";
 

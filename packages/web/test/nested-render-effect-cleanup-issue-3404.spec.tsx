@@ -4,7 +4,7 @@
  */
 
 import { expect, test } from "vitest";
-import { createMemo, createRenderEffect, createSignal, flush, Loading, Show } from "nova-js";
+import { createMemo, createRenderEffect, createSignal, flush, Loading, Show } from "@nova_js/core";
 import { Portal, render } from "../src/index.js";
 
 // Manual clock: async memos resolve when the clock passes their due time, in

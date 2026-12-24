@@ -1,4 +1,4 @@
-import { Loading, createMemo, createSignal, isPending } from "nova-js";
+import { Loading, createMemo, createSignal, isPending } from "@nova_js/core";
 
 const QUOTES = [
   "Simplicity is prerequisite for reliability. — Edsger W. Dijkstra",

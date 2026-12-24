@@ -20,7 +20,7 @@ import {
   type ServerErrorContext
 } from "@nova_js/web";
 import { provideRequestEvent } from "../../storage/src/index.js";
-import { createComponent, createMemo, Loading, onCleanup } from "nova-js";
+import { createComponent, createMemo, Loading, onCleanup } from "@nova_js/core";
 import { pipeSettle, settle, watchEscapes } from "./stream-settle-harness.js";
 
 /** The hydration registry the page's scripts build, run as a browser would. */

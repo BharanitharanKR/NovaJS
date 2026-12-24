@@ -47,7 +47,7 @@ fn projects_callback_bindings_as_authored() {
 }"#;
     let output = project(source);
 
-    assert!(output.code.contains("from \"nova-js\""));
+    assert!(output.code.contains("from \"@nova_js/core\""));
     assert!(output.code.contains("<__tsrx_For0"));
     assert!(output.code.contains("<__tsrx_Errored0"));
     assert!(

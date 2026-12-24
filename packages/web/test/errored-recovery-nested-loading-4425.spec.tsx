@@ -14,7 +14,16 @@
  * refresh landing is the new answer (D-39).
  */
 import { expect, test } from "vitest";
-import { Errored, For, Loading, Show, createMemo, flush, refresh, type Refreshable } from "nova-js";
+import {
+  Errored,
+  For,
+  Loading,
+  Show,
+  createMemo,
+  flush,
+  refresh,
+  type Refreshable
+} from "@nova_js/core";
 import { render } from "../src/index.js";
 
 const tick = async () => {

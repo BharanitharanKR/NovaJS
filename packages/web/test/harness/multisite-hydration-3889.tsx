@@ -9,7 +9,7 @@
  * in-process factory) and test/hydration/multisite-hydration-3889.spec.tsx
  * (dom compile, the same tree over the server reference).
  */
-import { createMemo, createSignal, Loading } from "nova-js";
+import { createMemo, createSignal, Loading } from "@nova_js/core";
 import { dynamic } from "@nova_js/web";
 
 export const FID = "multisite-3889";

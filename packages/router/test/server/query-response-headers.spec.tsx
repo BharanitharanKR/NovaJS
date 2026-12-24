@@ -1,4 +1,4 @@
-import { createMemo, Errored } from "nova-js";
+import { createMemo, Errored } from "@nova_js/core";
 import { vi } from "vitest";
 import {
   createRequestEvent,

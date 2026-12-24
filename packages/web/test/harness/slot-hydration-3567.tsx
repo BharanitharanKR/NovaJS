@@ -25,7 +25,7 @@ import {
   For,
   Show,
   Errored
-} from "nova-js";
+} from "@nova_js/core";
 import { Dynamic, type JSX } from "@nova_js/web";
 
 export type Scenario = {

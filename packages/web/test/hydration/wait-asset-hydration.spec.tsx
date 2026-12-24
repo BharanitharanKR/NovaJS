@@ -8,7 +8,7 @@
  * (reading '_config')" and halted the reactive system.
  */
 import { expect, test, vi } from "vitest";
-import { createEffect, flush } from "nova-js";
+import { createEffect, flush } from "@nova_js/core";
 import { hydrate, waitAsset } from "@nova_js/web";
 
 test("a pending waitAsset read during hydration holds, then applies on settle", async () => {

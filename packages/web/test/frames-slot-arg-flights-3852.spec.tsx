@@ -8,9 +8,9 @@
 // does not judge that memo; a user memo churning flights inside the fill
 // still warns.
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
-import { createMemo, createRoot, flush, Loading, OBSERVE } from "nova-js";
-import type { DiagnosticEvent } from "nova-js";
-import { attribution } from "nova-js/attribution";
+import { createMemo, createRoot, flush, Loading, OBSERVE } from "@nova_js/core";
+import type { DiagnosticEvent } from "@nova_js/core";
+import { attribution } from "@nova_js/core/attribution";
 import { dynamic } from "../src/index.js";
 import { installServerComponents, createFrameHost } from "../frames/src/client.js";
 import { createJSONDataTable, createJSONSerializer } from "../serialization/src/serializer.js";

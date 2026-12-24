@@ -18,7 +18,7 @@
  * `packages/signals/tests/first-load-superseded-answer-4569.test.ts`.
  */
 import { render } from "../src/index.js";
-import { createMemo, createSignal, flush, isPending, Loading } from "nova-js";
+import { createMemo, createSignal, flush, isPending, Loading } from "@nova_js/core";
 import { expect, it } from "vitest";
 
 const tick = async () => {

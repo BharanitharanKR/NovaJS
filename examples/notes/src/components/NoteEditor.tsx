@@ -17,7 +17,7 @@
 // NotePreview the note's server component renders — the shared-module half of
 // the demo.
 import { formAction } from "@nova_js/router";
-import { createSignal, untrack } from "nova-js";
+import { createSignal, untrack } from "@nova_js/core";
 import { redirect } from "@nova_js/web";
 import * as db from "~/server/db";
 import NotePreview from "./NotePreview";

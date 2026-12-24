@@ -14,7 +14,7 @@
  * server-shaped DOM, not against an unmarked static title.
  */
 import * as r from "../../src/client.js";
-import { createRoot } from "nova-js";
+import { createRoot } from "@nova_js/core";
 
 // Registry applies on a microtask.
 const tick = () => Promise.resolve();

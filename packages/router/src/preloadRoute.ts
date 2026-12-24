@@ -1,4 +1,4 @@
-import { runWithOwner, untrack } from "nova-js";
+import { runWithOwner, untrack } from "@nova_js/core";
 import {
   getInPreloadFn,
   resolveLazySubtree,

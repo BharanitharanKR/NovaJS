@@ -30,7 +30,7 @@
 // lifecycle-matrix/container-args.spec.tsx; the document face in
 // frames-container-lazy-document.spec.tsx.
 import { afterEach, describe, expect, test, vi } from "vitest";
-import { createRoot, Loading, untrack } from "nova-js";
+import { createRoot, Loading, untrack } from "@nova_js/core";
 import { dynamic } from "../src/index.js";
 import { getFrameHost, installServerComponents } from "../frames/src/client.js";
 import { tierLoads } from "../frames/src/frame-client.js";

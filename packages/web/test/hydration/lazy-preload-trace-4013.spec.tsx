@@ -9,7 +9,7 @@
  * module load: `.preload()` after hydration has to settle.
  */
 import { afterEach, describe, expect, test } from "vitest";
-import { createMemo, flush, isHydrating, lazy } from "nova-js";
+import { createMemo, flush, isHydrating, lazy } from "@nova_js/core";
 import { hydrate } from "@nova_js/web";
 
 const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));

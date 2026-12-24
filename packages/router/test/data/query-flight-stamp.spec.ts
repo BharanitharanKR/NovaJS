@@ -5,7 +5,7 @@
 // and without the stamp both waterfall checks — the client's ASYNC_WATERFALL
 // and the server's SSR_BOUNDARY_WATERFALL — read that wrapper as work that
 // only started then (nova #4105).
-import { OBSERVE, createRoot } from "nova-js";
+import { OBSERVE, createRoot } from "@nova_js/core";
 import { vi } from "vitest";
 import { query } from "../../src/data/query.js";
 import { createMockRouter } from "../helpers.js";
@@ -19,7 +19,7 @@ vi.mock("../../src/routing.js", () => ({
   getInPreloadFn: () => false
 }));
 
-// The slot's stamp functions, as a nova-js that carries them provides; the
+// The slot's stamp functions, as a @nova_js/core that carries them provides; the
 // test owns the map so it can read the stamps back.
 type Slot = {
   markFlight?: (flight: object, startedAt?: number) => void;
@@ -74,7 +74,7 @@ describe("query() stamps the flights it hands out", () => {
     expect(origins.get(read)).toBe(100);
   });
 
-  test("a nova-js without the stamp functions is left alone", () => {
+  test("a @nova_js/core without the stamp functions is left alone", () => {
     slot.markFlight = undefined;
     slot.flightOrigin = undefined;
     intent = "navigate";

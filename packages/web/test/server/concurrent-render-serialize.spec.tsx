@@ -8,8 +8,8 @@
  */
 import { describe, expect, test } from "vitest";
 import { renderToString, renderToStream, Loading } from "@nova_js/web";
-import { createMemo, getOwner } from "nova-js";
-import { sharedConfig } from "nova-js/internal";
+import { createMemo, getOwner } from "@nova_js/core";
+import { sharedConfig } from "@nova_js/core/internal";
 import { hydrationRecordKeys } from "../harness/hydration-records.js";
 
 function delay(ms: number) {

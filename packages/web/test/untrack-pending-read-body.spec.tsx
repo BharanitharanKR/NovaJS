@@ -3,7 +3,7 @@
  * @vitest-environment jsdom
  */
 import { describe, expect, it } from "vitest";
-import { Loading, createMemo, createRoot, flush, untrack } from "nova-js";
+import { Loading, createMemo, createRoot, flush, untrack } from "@nova_js/core";
 import { render } from "../src/index.js";
 
 // A component that creates an async memo and reads it through a plain

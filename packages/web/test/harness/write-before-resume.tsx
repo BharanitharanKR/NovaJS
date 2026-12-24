@@ -8,7 +8,7 @@
  * (test/server/write-before-resume.gen.spec.tsx) writes the chunks the
  * client spec (test/hydration/write-before-resume.spec.tsx) replays.
  */
-import { createMemo, createSignal, Loading } from "nova-js";
+import { createMemo, createSignal, Loading } from "@nova_js/core";
 
 const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));
 

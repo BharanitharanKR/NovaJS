@@ -150,7 +150,7 @@ The reset function is an action: pass it to event handlers or other imperative c
 A fallback rendered is a failure handled — and, until now, one nothing outside the app could see in production: the browser's global handlers hear what reaches `window.onerror`, and a caught error never does. The client error hook is the prod-tier seam for it — any app that wants to log its errors, not only an APM — and the twin of the server's `configureServerErrors` ([RFC 12](12-ssr-http.md#the-server-error-hook-configureservererrors--onerror)):
 
 ```ts
-import { configureClientErrors } from "nova-js";
+import { configureClientErrors } from "@nova_js/core";
 
 configureClientErrors({
   onError(error, { ownerPath, boundaryPath }) {
@@ -230,7 +230,7 @@ const Article = dynamic(() => loadArticle(params.id), { deferStream: true });
 #### Notes
 
 - The source evaluation is shared across all mounted instances of the returned component, so using one `dynamic(...)` in many places doesn't duplicate work.
-- Because a source may answer with a tag name, one `dynamic` on a page retains the element runtime (`spread`, the attribute helpers, the namespace tables) for everyone; `dynamicComponent(source)` from `nova-js` is the same primitive for a source that only ever answers with a component — a server component mount ([RFC 11](11-server-components.md#using-one)) — and never does. `@nova_js/web` re-exports it.
+- Because a source may answer with a tag name, one `dynamic` on a page retains the element runtime (`spread`, the attribute helpers, the namespace tables) for everyone; `dynamicComponent(source)` from `@nova_js/core` is the same primitive for a source that only ever answers with a component — a server component mount ([RFC 11](11-server-components.md#using-one)) — and never does. `@nova_js/web` re-exports it.
 
 ### Client-only components: `clientOnly`
 
@@ -414,7 +414,7 @@ Here the outer sequential order ensures `Header` reveals first; until it does, t
 
 ```jsx
 // 1.x
-import { createDynamic } from "nova-js/web";
+import { createDynamic } from "@nova_js/core/web";
 createDynamic(() => current(), { value: value() });
 
 // 2.0 — factory form

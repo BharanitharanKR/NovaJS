@@ -10,7 +10,14 @@
  */
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { render } from "@nova_js/web";
-import { createEffect, createMemo, createRoot, createSignal, createStore, flush } from "nova-js";
+import {
+  createEffect,
+  createMemo,
+  createRoot,
+  createSignal,
+  createStore,
+  flush
+} from "@nova_js/core";
 
 let warn: ReturnType<typeof vi.spyOn>;
 beforeEach(() => {

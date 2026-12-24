@@ -9,7 +9,7 @@
 import { describe, expect, test } from "vitest";
 import { createStream } from "seroval";
 import { renderToStream } from "@nova_js/web";
-import { sharedConfig } from "nova-js/internal";
+import { sharedConfig } from "@nova_js/core/internal";
 
 describe("renderToStream: a seroval stream on a channel", () => {
   test("a stream reaches the wire whole", async () => {

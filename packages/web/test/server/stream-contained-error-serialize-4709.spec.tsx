@@ -31,7 +31,7 @@ import {
   type ServerErrorContext
 } from "@nova_js/web";
 import { provideRequestEvent } from "../../storage/src/index.js";
-import { createMemo } from "nova-js";
+import { createMemo } from "@nova_js/core";
 import { settle, watchEscapes } from "./stream-settle-harness.js";
 
 const unserializable = (message = "x") => Object.assign(new Error(message), { fn() {} });

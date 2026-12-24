@@ -15,7 +15,7 @@ export default {
       inlineDynamicImports: true
     }
   ],
-  external: id => id === "nova-js" || id === "@nova_js/web" || id.startsWith("@nova_js/web/"),
+  external: id => id === "@nova_js/core" || id === "@nova_js/web" || id.startsWith("@nova_js/web/"),
   plugins: [
     nodeResolve({
       extensions: [".js", ".ts", ".tsx"]

@@ -2,7 +2,7 @@
   // The published declarations as a consumer with `skipLibCheck: false`
   // reads them: test/published-types.libcheck.ts imports every entry, and the
   // program checks each declaration file it reaches (a name imported from
-  // `nova-js` that its declarations strip, rc.22's `heldRead`).
+  // `@nova_js/core` that its declarations strip, rc.22's `heldRead`).
   "extends": "../../tsconfig.test.json",
   "compilerOptions": { "skipLibCheck": false, "types": [] },
   "include": ["./test/published-types.libcheck.ts"]

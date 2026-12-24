@@ -6,7 +6,7 @@ settings:
 
 overrides:
   '@nova_js/signals': workspace:*
-  nova-js: workspace:*
+  '@nova_js/core': workspace:*
   '@nova_js/web': workspace:*
   '@nova_js/babel-plugin': workspace:*
   '@nova_js/diagnostics': workspace:*
@@ -114,12 +114,12 @@ importers:
 
   examples/board:
     dependencies:
+      '@nova_js/core':
+        specifier: workspace:*
+        version: link:../../packages/nova
       '@nova_js/web':
         specifier: workspace:*
         version: link:../../packages/web
-      nova-js:
-        specifier: workspace:*
-        version: link:../../packages/nova
       unstorage:
         specifier: ^1.17.5
         version: 1.17.5
@@ -136,12 +136,12 @@ importers:
 
   examples/canvas:
     dependencies:
+      '@nova_js/core':
+        specifier: workspace:*
+        version: link:../../packages/nova
       '@nova_js/web':
         specifier: workspace:*
         version: link:../../packages/web
-      nova-js:
-        specifier: workspace:*
-        version: link:../../packages/nova
     devDependencies:
       '@nova_js/vite-plugin':
         specifier: workspace:*
@@ -158,6 +158,9 @@ importers:
       '@anthropic-ai/sdk':
         specifier: ^0.133.0
         version: 0.133.0
+      '@nova_js/core':
+        specifier: workspace:*
+        version: link:../../packages/nova
       '@nova_js/router':
         specifier: workspace:*
         version: link:../../packages/router
@@ -170,9 +173,6 @@ importers:
       marked:
         specifier: ^12.0.2
         version: 12.0.2
-      nova-js:
-        specifier: workspace:*
-        version: link:../../packages/nova
       unstorage:
         specifier: ^1.17.5
         version: 1.17.5
@@ -189,12 +189,12 @@ importers:
 
   examples/chat-client:
     dependencies:
+      '@nova_js/core':
+        specifier: workspace:*
+        version: link:../../packages/nova
       '@nova_js/web':
         specifier: workspace:*
         version: link:../../packages/web
-      nova-js:
-        specifier: workspace:*
-        version: link:../../packages/nova
     devDependencies:
       '@nova_js/diagnostics':
         specifier: workspace:*
@@ -218,6 +218,9 @@ importers:
         specifier: ^3.22.0
         version: 3.22.1
     devDependencies:
+      '@nova_js/core':
+        specifier: workspace:*
+        version: link:../../packages/nova
       '@nova_js/vite-plugin':
         specifier: workspace:*
         version: link:../../packages/vite-plugin
@@ -227,9 +230,6 @@ importers:
       '@types/node':
         specifier: ^25.6.0
         version: 25.6.0
-      nova-js:
-        specifier: workspace:*
-        version: link:../../packages/nova
       typescript:
         specifier: ^6.0.2
         version: 6.0.3
@@ -239,15 +239,15 @@ importers:
 
   examples/hackernews:
     dependencies:
+      '@nova_js/core':
+        specifier: workspace:*
+        version: link:../../packages/nova
       '@nova_js/router':
         specifier: workspace:*
         version: link:../../packages/router
       '@nova_js/web':
         specifier: workspace:*
         version: link:../../packages/web
-      nova-js:
-        specifier: workspace:*
-        version: link:../../packages/nova
     devDependencies:
       '@nova_js/vite-plugin':
         specifier: workspace:*
@@ -258,15 +258,15 @@ importers:
 
   examples/hackernews-spa:
     dependencies:
+      '@nova_js/core':
+        specifier: workspace:*
+        version: link:../../packages/nova
       '@nova_js/router':
         specifier: workspace:*
         version: link:../../packages/router
       '@nova_js/web':
         specifier: workspace:*
         version: link:../../packages/web
-      nova-js:
-        specifier: workspace:*
-        version: link:../../packages/nova
     devDependencies:
       '@nova_js/vite-plugin':
         specifier: workspace:*
@@ -277,6 +277,9 @@ importers:
 
   examples/migrating-element:
     devDependencies:
+      '@nova_js/core':
+        specifier: workspace:*
+        version: link:../../packages/nova
       '@nova_js/vite-plugin':
         specifier: workspace:*
         version: link:../../packages/vite-plugin
@@ -286,9 +289,6 @@ importers:
       '@types/node':
         specifier: ^25.6.0
         version: 25.6.0
-      nova-js:
-        specifier: workspace:*
-        version: link:../../packages/nova
       typescript:
         specifier: ^6.0.2
         version: 6.0.3
@@ -298,6 +298,9 @@ importers:
 
   examples/notes:
     dependencies:
+      '@nova_js/core':
+        specifier: workspace:*
+        version: link:../../packages/nova
       '@nova_js/router':
         specifier: workspace:*
         version: link:../../packages/router
@@ -310,9 +313,6 @@ importers:
       marked:
         specifier: ^12.0.2
         version: 12.0.2
-      nova-js:
-        specifier: workspace:*
-        version: link:../../packages/nova
       unstorage:
         specifier: ^1.17.5
         version: 1.17.5
@@ -326,6 +326,9 @@ importers:
 
   examples/rendering:
     devDependencies:
+      '@nova_js/core':
+        specifier: workspace:*
+        version: link:../../packages/nova
       '@nova_js/vite-plugin':
         specifier: workspace:*
         version: link:../../packages/vite-plugin
@@ -335,9 +338,6 @@ importers:
       '@types/node':
         specifier: ^25.6.0
         version: 25.6.0
-      nova-js:
-        specifier: workspace:*
-        version: link:../../packages/nova
       rimraf:
         specifier: ^3.0.2
         version: 3.0.2
@@ -350,15 +350,15 @@ importers:
 
   examples/server-dbmon:
     dependencies:
+      '@nova_js/core':
+        specifier: workspace:*
+        version: link:../../packages/nova
       '@nova_js/router':
         specifier: workspace:*
         version: link:../../packages/router
       '@nova_js/web':
         specifier: workspace:*
         version: link:../../packages/web
-      nova-js:
-        specifier: workspace:*
-        version: link:../../packages/nova
     devDependencies:
       '@nova_js/vite-plugin':
         specifier: workspace:*
@@ -372,6 +372,9 @@ importers:
 
   examples/sierpinski:
     devDependencies:
+      '@nova_js/core':
+        specifier: workspace:*
+        version: link:../../packages/nova
       '@nova_js/vite-plugin':
         specifier: workspace:*
         version: link:../../packages/vite-plugin
@@ -381,9 +384,6 @@ importers:
       '@types/node':
         specifier: ^25.6.0
         version: 25.6.0
-      nova-js:
-        specifier: workspace:*
-        version: link:../../packages/nova
       typescript:
         specifier: ^6.0.2
         version: 6.0.2
@@ -393,6 +393,9 @@ importers:
 
   examples/todos:
     devDependencies:
+      '@nova_js/core':
+        specifier: workspace:*
+        version: link:../../packages/nova
       '@nova_js/vite-plugin':
         specifier: workspace:*
         version: link:../../packages/vite-plugin
@@ -402,9 +405,6 @@ importers:
       '@types/node':
         specifier: ^25.6.0
         version: 25.6.0
-      nova-js:
-        specifier: workspace:*
-        version: link:../../packages/nova
       typescript:
         specifier: ^6.0.2
         version: 6.0.2
@@ -414,15 +414,15 @@ importers:
 
   examples/todos-server:
     dependencies:
+      '@nova_js/core':
+        specifier: workspace:*
+        version: link:../../packages/nova
       '@nova_js/router':
         specifier: workspace:*
         version: link:../../packages/router
       '@nova_js/web':
         specifier: workspace:*
         version: link:../../packages/web
-      nova-js:
-        specifier: workspace:*
-        version: link:../../packages/nova
       unstorage:
         specifier: ^1.17.5
         version: 1.17.5
@@ -516,15 +516,15 @@ importers:
         specifier: workspace:*
         version: link:../signals
     devDependencies:
+      '@nova_js/core':
+        specifier: workspace:*
+        version: link:../nova
       '@nova_js/web':
         specifier: workspace:*
         version: link:../web
       '@types/node':
         specifier: ^25.0.8
         version: 25.6.0
-      nova-js:
-        specifier: workspace:*
-        version: link:../nova
       rimraf:
         specifier: ^5.0.1
         version: 5.0.10
@@ -544,12 +544,12 @@ importers:
         specifier: ^0.8.7
         version: 0.8.8
     devDependencies:
+      '@nova_js/core':
+        specifier: workspace:*
+        version: link:../nova
       '@nova_js/web':
         specifier: workspace:*
         version: link:../web
-      nova-js:
-        specifier: workspace:*
-        version: link:../nova
 
   packages/h:
     dependencies:
@@ -557,21 +557,21 @@ importers:
         specifier: ^3.1.0
         version: 3.2.3
     devDependencies:
+      '@nova_js/core':
+        specifier: workspace:*
+        version: link:../nova
       '@nova_js/web':
         specifier: workspace:*
         version: link:../web
-      nova-js:
-        specifier: workspace:*
-        version: link:../nova
 
   packages/html:
     devDependencies:
+      '@nova_js/core':
+        specifier: workspace:*
+        version: link:../nova
       '@nova_js/web':
         specifier: workspace:*
         version: link:../web
-      nova-js:
-        specifier: workspace:*
-        version: link:../nova
 
   packages/nova:
     dependencies:
@@ -600,6 +600,9 @@ importers:
       '@nova_js/babel-plugin':
         specifier: workspace:*
         version: link:../babel-plugin
+      '@nova_js/core':
+        specifier: workspace:*
+        version: link:../nova
       '@nova_js/vite-plugin':
         specifier: workspace:*
         version: link:../vite-plugin
@@ -624,9 +627,6 @@ importers:
       jsdom:
         specifier: ^25.0.1
         version: 25.0.1
-      nova-js:
-        specifier: workspace:*
-        version: link:../nova
       prettier:
         specifier: ^3.4.1
         version: 3.10.2
@@ -690,6 +690,9 @@ importers:
       '@nova_js/babel-plugin':
         specifier: workspace:*
         version: link:../babel-plugin
+      '@nova_js/core':
+        specifier: workspace:*
+        version: link:../nova
       '@nova_js/h':
         specifier: workspace:*
         version: link:../h
@@ -705,9 +708,6 @@ importers:
       '@nova_js/web':
         specifier: workspace:*
         version: link:../web
-      nova-js:
-        specifier: workspace:*
-        version: link:../nova
     devDependencies:
       gitly:
         specifier: ^2.2.1
@@ -718,7 +718,7 @@ importers:
 
   packages/universal:
     devDependencies:
-      nova-js:
+      '@nova_js/core':
         specifier: workspace:*
         version: link:../nova
 
@@ -749,6 +749,9 @@ importers:
       '@nova_js/babel-plugin':
         specifier: workspace:*
         version: link:../babel-plugin
+      '@nova_js/core':
+        specifier: workspace:*
+        version: link:../nova
       '@nova_js/diagnostics':
         specifier: workspace:*
         version: link:../diagnostics
@@ -764,9 +767,6 @@ importers:
       '@types/node':
         specifier: ^24.0.0
         version: 24.19.5
-      nova-js:
-        specifier: workspace:*
-        version: link:../nova
       prettier:
         specifier: ^3.1.0
         version: 3.10.2
@@ -798,15 +798,15 @@ importers:
       '@codspeed/vitest-plugin':
         specifier: ^5.4.0
         version: 5.4.0(tinybench@6.2.5)(vite@8.4.5(@types/node@25.6.0)(esbuild@0.28.2)(terser@5.51.3))(vitest@4.1.6)
+      '@nova_js/core':
+        specifier: workspace:*
+        version: link:../nova
       '@nova_js/signals':
         specifier: workspace:*
         version: link:../signals
       fast-check:
         specifier: 3.23.2
         version: 3.23.2
-      nova-js:
-        specifier: workspace:*
-        version: link:../nova
       vitest:
         specifier: ^4.1.6
         version: 4.1.6(@types/node@25.6.0)(@vitest/coverage-v8@4.1.6)(jsdom@25.0.1)(vite@8.4.5(@types/node@25.6.0)(esbuild@0.28.2)(terser@5.51.3))

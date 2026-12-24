@@ -1149,7 +1149,7 @@ export function startServe(
   ].join('\n');
 
   const errorBoundaryCode = [
-    `import { Errored } from 'nova-js';`,
+    `import { Errored } from '@nova_js/core';`,
     `import { httpStatus, isServer } from '@nova_js/web';`,
     ``,
     `function ErrorFallback(props) {`,
@@ -2078,7 +2078,7 @@ export function startServe(
           // chunks are re-emitted under new names and the hash moves on, and
           // a frozen id would keep the entry on the previous pass — its lazy
           // chunks answer 504 (Outdated Optimize Dep) and the stale bundle
-          // brings a second nova-js instance into the page.
+          // brings a second @nova_js/core instance into the page.
           const from = devtoolsImporters[getEnvironmentConsumer(this.environment, opts)];
           if (!from) return null;
           const id = await resolveDevtoolsId(

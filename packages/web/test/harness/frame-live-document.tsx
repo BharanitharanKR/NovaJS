@@ -10,7 +10,7 @@
  * the SOURCE differs — the server's in-process answer (a promise of the
  * branded component) and the client's live reference.
  */
-import { createMemo, createSignal, Loading } from "nova-js";
+import { createMemo, createSignal, Loading } from "@nova_js/core";
 import { dynamic } from "@nova_js/web";
 
 // One function id per replay mode: a document boundary is claimable exactly

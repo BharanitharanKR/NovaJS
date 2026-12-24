@@ -24,7 +24,7 @@
 // is a dev error (dynamic-async-component-diagnostic.spec.tsx).
 import { describe, expect, test } from "vitest";
 import { Loading, dynamic } from "@nova_js/web";
-import { createMemo } from "nova-js";
+import { createMemo } from "@nova_js/core";
 import { frameTransformDirectResult, ServerComponentPlugin } from "../../frames/src/frame-sink.js";
 import { collect, drain, gate, type Gate } from "./shell-gating-harness.js";
 

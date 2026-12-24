@@ -8,7 +8,7 @@
 import { describe, expect, test } from "vitest";
 import { renderToStream, Errored, Loading } from "@nova_js/web";
 import type { JSX } from "@nova_js/web";
-import { createMemo, NotReadyError } from "nova-js";
+import { createMemo, NotReadyError } from "@nova_js/core";
 
 const delay = (ms: number) => new Promise<void>(r => setTimeout(r, ms));
 

@@ -5,7 +5,7 @@
 // nothing: the store's record carried a copy of the memo's answer, and the
 // client decoded two objects. The clone pass is copy-on-write now.
 import { describe, expect, test } from "vitest";
-import { createMemo, createStore, Loading } from "nova-js";
+import { createMemo, createStore, Loading } from "@nova_js/core";
 import { renderToStream } from "@nova_js/web";
 import { createContext, runInContext } from "node:vm";
 

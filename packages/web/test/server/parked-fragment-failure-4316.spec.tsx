@@ -15,7 +15,7 @@
  *   document keeps: nothing is swapped in, #5223).
  */
 import { describe, expect, test } from "vitest";
-import { Errored, Loading, createMemo } from "nova-js";
+import { Errored, Loading, createMemo } from "@nova_js/core";
 import { recordStream } from "./artifact-recorder.js";
 
 const sleep = (ms: number) => new Promise<void>(r => setTimeout(r, ms));

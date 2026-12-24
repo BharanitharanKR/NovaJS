@@ -13,7 +13,7 @@
  * in-process answer per call) and test/hydration/site-order-hydration-4042.spec.tsx
  * (dom compile, the same tree over the server reference).
  */
-import { createMemo, createSignal, Loading, Show } from "nova-js";
+import { createMemo, createSignal, Loading, Show } from "@nova_js/core";
 import { dynamic } from "@nova_js/web";
 
 export const FID = "site-order-4042";

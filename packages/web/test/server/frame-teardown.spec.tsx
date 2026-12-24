@@ -10,7 +10,7 @@
  * render ran until its sources happened to end.
  */
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { OBSERVE, createMemo } from "nova-js";
+import { OBSERVE, createMemo } from "@nova_js/core";
 import {
   frameTransformFlightResult,
   frameTransformResult,

@@ -43,7 +43,7 @@ if (!element) {
       "Usage: jsx-sync --element <type> [--input jsx-h.d.ts] [--output jsx.d.ts] [--compile] [--import <statement>...]",
       "",
       "Example:",
-      '  jsx-sync --compile --element "NovaElement | Node | ArrayElement" --import \'import type { Element as NovaElement } from "nova-js";\''
+      '  jsx-sync --compile --element "NovaElement | Node | ArrayElement" --import \'import type { Element as NovaElement } from "@nova_js/core";\''
     ].join("\n")
   );
 }

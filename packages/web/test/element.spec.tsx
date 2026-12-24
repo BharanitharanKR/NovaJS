@@ -16,7 +16,7 @@ import {
   getOwner,
   onCleanup,
   DEV
-} from "nova-js";
+} from "@nova_js/core";
 import type { JSX } from "../src/index.js";
 
 describe("Basic element attributes", () => {

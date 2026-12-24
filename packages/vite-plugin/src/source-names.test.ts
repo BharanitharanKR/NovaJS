@@ -246,7 +246,7 @@ describe('the installed @nova_js/compiler', () => {
 
   it('accepts the assembled primitives-pass options and names the signal', async () => {
     const result = await compiler.transformSourceNamesAsync(
-      'import { createSignal } from "nova-js";\nconst [count] = createSignal(0);\n',
+      'import { createSignal } from "@nova_js/core";\nconst [count] = createSignal(0);\n',
       getPrimitiveNamesOptions(dev, target, `${ROOT}/src/store.ts`),
     );
     expect(result.code).toContain('name: "count"');
@@ -286,7 +286,7 @@ describe('the plugin under vite dev', () => {
 
   beforeAll(async () => {
     root = await mkdtemp(path.join(tmpdir(), 'nova-vite-plugin-locations-'));
-    // The app imports nova-js / @nova_js/web from this repo's install.
+    // The app imports @nova_js/core / @nova_js/web from this repo's install.
     await symlink(
       fileURLToPath(new URL('../node_modules', import.meta.url)),
       path.join(root, 'node_modules'),
@@ -296,7 +296,7 @@ describe('the plugin under vite dev', () => {
     await writeFile(
       path.join(root, 'src/App.tsx'),
       [
-        "import { createSignal } from 'nova-js';",
+        "import { createSignal } from '@nova_js/core';",
         'export function Home() {',
         '  const [count, setCount] = createSignal(0);',
         '  return <button onClick={() => setCount(count() + 1)}>{count()}</button>;',

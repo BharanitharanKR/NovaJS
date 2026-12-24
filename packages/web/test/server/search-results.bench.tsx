@@ -20,7 +20,7 @@
  */
 import { bench } from "vitest";
 import { renderToString } from "@nova_js/web";
-import { createSignal, For } from "nova-js";
+import { createSignal, For } from "@nova_js/core";
 
 interface SearchItem {
   id: number;

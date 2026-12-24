@@ -5,8 +5,8 @@
 // renderer-owned effect gets a stable "renderer ..." fallback (dev only —
 // the "_NOVA_DEV_" constant folds the fallbacks out of production builds).
 import * as r from "./custom.js";
-import { OBSERVE, createRoot, createSignal, flush } from "nova-js";
-import { attribution } from "nova-js/attribution";
+import { OBSERVE, createRoot, createSignal, flush } from "@nova_js/core";
+import { attribution } from "@nova_js/core/attribution";
 
 // The engine's records arrive on the channel, whose subscriptions are the
 // consumer's — not dropped by `disable()` — so each test's are released here.

@@ -19,7 +19,7 @@
 //   - a call-driven stream supersedes: after a version-1 apply, document
 //     ops (version 0) go quiet.
 import { afterAll, beforeAll, describe, expect, test, vi } from "vitest";
-import { createMemo, createRoot, Loading } from "nova-js";
+import { createMemo, createRoot, Loading } from "@nova_js/core";
 import { dynamic } from "../../src/index.js";
 import { installServerComponents } from "../../frames/src/client.js";
 import { prepareTier } from "../../frames/src/frame-client.js";

@@ -34,12 +34,12 @@ In a hand-built document the render output ends with the serialized hydration re
 
 ### Observing the end of hydration: `onHydrationEnd` (experimental)
 
-`onHydrationEnd(callback)` (`nova-js`, `@experimental`) runs `callback` once, when the hydration phase ends: the root pass of `hydrate()` is over and every streamed `<Loading>` boundary — and every hold an integration registers, such as server-component content waiting for its data — has resumed or been cancelled. When no hydration is in progress (before `hydrate()` starts, after the phase has ended, in a client-only render, on the server) it runs in the next microtask.
+`onHydrationEnd(callback)` (`@nova_js/core`, `@experimental`) runs `callback` once, when the hydration phase ends: the root pass of `hydrate()` is over and every streamed `<Loading>` boundary — and every hold an integration registers, such as server-component content waiting for its data — has resumed or been cancelled. When no hydration is in progress (before `hydrate()` starts, after the phase has ended, in a client-only render, on the server) it runs in the next microtask.
 
 It exists for test tooling and markers: an end-to-end test that must wait until the client has taken over before it checks state the client writes, or must assert that it has not yet. It is not a way to branch what the app renders — read `isHydrating()` where a value must match the server and switch to the client-only value from `onSettled` (RFC 01).
 
 ```tsx
-import { onHydrationEnd } from "nova-js";
+import { onHydrationEnd } from "@nova_js/core";
 import { hydrate } from "@nova_js/web";
 
 hydrate(() => <App />, document);
@@ -396,8 +396,8 @@ What core deliberately does not ship: routing of middleware (per-path matching),
 
 | Old (1.x / SolidStart)                                                                   | New                                                                                                                                                                                                                                                   |
 | ---------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `import { renderToStream } from "nova-js/web"`                                          | `import { renderToStream } from "@nova_js/web"`                                                                                                                                                                                                       |
-| `import { getRequestEvent } from "nova-js/web"`                                         | `import { getRequestEvent } from "@nova_js/web"`                                                                                                                                                                                                      |
+| `import { renderToStream } from "@nova_js/core/web"`                                          | `import { renderToStream } from "@nova_js/web"`                                                                                                                                                                                                       |
+| `import { getRequestEvent } from "@nova_js/core/web"`                                         | `import { getRequestEvent } from "@nova_js/web"`                                                                                                                                                                                                      |
 | Start’s `<HttpStatusCode code={404} />` / `<HttpHeader />` components (`@solidjs/start`) | `httpStatus(404)` / `httpHeader(...)` primitives from `@nova_js/web` — core ships functions only                                                                                                                                                      |
 | Hand-rolled `TransformStream` around `pipeTo` for `Response` bodies                      | `renderToStream(...).readable`                                                                                                                                                                                                                        |
 | Start’s `createMiddleware` (h3 `Middleware` shapes)                                      | `composeMiddleware` over web-standard `(request, next) => Response` functions                                                                                                                                                                         |

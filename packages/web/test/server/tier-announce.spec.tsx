@@ -17,7 +17,7 @@
 // response or a live hole (`wire`).
 import { describe, expect, it } from "vitest";
 import { Loading, renderToStream, renderToString, useHead } from "@nova_js/web";
-import { createMemo, createProjection } from "nova-js";
+import { createMemo, createProjection } from "@nova_js/core";
 import {
   frameTransformDirectResult,
   renderServerComponent,

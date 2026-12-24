@@ -13,7 +13,7 @@ import {
   createProjection,
   createOptimistic,
   lazy
-} from "nova-js";
+} from "@nova_js/core";
 
 const [n, setN] = createSignal(0);
 const [items] = createStore(async () => [{ id: n() }], []);

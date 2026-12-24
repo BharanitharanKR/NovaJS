@@ -3,7 +3,7 @@
  */
 import { describe, expect, test } from "vitest";
 import { HydrationScript, renderToStream, ssr } from "@nova_js/web";
-import { createMemo, Loading } from "nova-js";
+import { createMemo, Loading } from "@nova_js/core";
 
 const sleep = (ms: number) => new Promise<void>(r => setTimeout(r, ms));
 

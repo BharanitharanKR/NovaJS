@@ -4,8 +4,8 @@ This is a short, practical guide for migrating from Solid 1.x to Nova 2.0’s AP
 
 ## Quick checklist (start here)
 
-- **Imports**: some 1.x subpath imports moved to `@nova_js/*` packages (and store helpers moved into `nova-js`).
-- **JSX types**: web projects should set `jsxImportSource` to `@nova_js/web`; `nova-js` no longer owns JSX runtime types.
+- **Imports**: some 1.x subpath imports moved to `@nova_js/*` packages (and store helpers moved into `@nova_js/core`).
+- **JSX types**: web projects should set `jsxImportSource` to `@nova_js/web`; `@nova_js/core` no longer owns JSX runtime types.
 - **Batching/reads**: setters don’t immediately change what reads return; values become visible after the microtask batch flushes (or via `flush()`).
 - **Effects**: `createEffect` is split (compute → apply). Cleanup is usually “return a cleanup function”.
 - **Lifecycle**: `onMount` is replaced by `onSettled` (and it can return cleanup).
@@ -25,7 +25,7 @@ In Nova 2.0, the DOM/web runtime is its own package, and some “subpath imports
 
 ```ts
 // 1.x (DOM runtime)
-import { render, hydrate } from "nova-js/web";
+import { render, hydrate } from "@nova_js/core/web";
 
 // 2.0
 import { render, hydrate } from "@nova_js/web";
@@ -33,15 +33,15 @@ import { render, hydrate } from "@nova_js/web";
 
 ```ts
 // 1.x (stores)
-import { createStore } from "nova-js/store";
+import { createStore } from "@nova_js/core/store";
 
-// 2.0 (stores are exported from nova-js)
-import { createStore, reconcile, snapshot } from "nova-js";
+// 2.0 (stores are exported from @nova_js/core)
+import { createStore, reconcile, snapshot } from "@nova_js/core";
 ```
 
 ```ts
 // 1.x (hyperscript / alternate JSX factory)
-import h from "nova-js/h";
+import h from "@nova_js/core/h";
 
 // 2.0
 import h from "@nova_js/h";
@@ -49,7 +49,7 @@ import h from "@nova_js/h";
 
 ```ts
 // 1.x (tagged-template HTML)
-import html from "nova-js/html";
+import html from "@nova_js/core/html";
 
 // 2.0
 import html from "@nova_js/html";
@@ -57,15 +57,15 @@ import html from "@nova_js/html";
 
 ```ts
 // 1.x (custom renderers)
-import { createRenderer } from "nova-js/universal";
+import { createRenderer } from "@nova_js/core/universal";
 
 // 2.0
 import { createRenderer } from "@nova_js/universal";
 ```
 
-### TypeScript JSX: `nova-js` → renderer package
+### TypeScript JSX: `@nova_js/core` → renderer package
 
-In 2.0, `nova-js` does not export a JSX namespace or `jsx-runtime` type entries. The core package owns renderer-neutral component types; renderer packages own JSX types.
+In 2.0, `@nova_js/core` does not export a JSX namespace or `jsx-runtime` type entries. The core package owns renderer-neutral component types; renderer packages own JSX types.
 
 For web apps, update `tsconfig.json`:
 
@@ -78,20 +78,20 @@ For web apps, update `tsconfig.json`:
 }
 ```
 
-If you previously used `"jsxImportSource": "nova-js"` or imported `nova-js/jsx-runtime`, switch to `@nova_js/web`:
+If you previously used `"jsxImportSource": "@nova_js/core"` or imported `@nova_js/core/jsx-runtime`, switch to `@nova_js/web`:
 
 ```ts
 // 1.x / earlier 2.0 betas
-import type { JSX, ComponentProps } from "nova-js";
+import type { JSX, ComponentProps } from "@nova_js/core";
 
 // 2.0
 import type { JSX, ComponentProps } from "@nova_js/web";
 ```
 
-For renderer-neutral component APIs, use `Element` from `nova-js` instead of `JSX.Element`:
+For renderer-neutral component APIs, use `Element` from `@nova_js/core` instead of `JSX.Element`:
 
 ```ts
-import type { Component, Element } from "nova-js";
+import type { Component, Element } from "@nova_js/core";
 
 type Wrapper = Component<{ children?: Element }>;
 ```
@@ -515,7 +515,7 @@ Some control-flow APIs pass accessors into function children so the value is alw
 
 ```jsx
 // 1.x style
-import { Dynamic } from "nova-js/web";
+import { Dynamic } from "@nova_js/core/web";
 <Dynamic component={isEditing() ? Editor : Viewer} value={value()} />;
 
 // 2.0 — hoist a factory; use it like any component
@@ -945,7 +945,7 @@ createEffect(() => riskyAsyncWork(), {
 
 ```js
 // 1.x
-import { produce } from "nova-js/store";
+import { produce } from "@nova_js/core/store";
 setStore(
   produce(s => {
     s.user.name = "Alice";
@@ -1002,11 +1002,11 @@ The key difference: writes go through `setState`, which makes them visible to th
 
 ```js
 // 1.x
-import { from } from "nova-js";
+import { from } from "@nova_js/core";
 const signal = from(observable$);
 
 // 2.0 — from() adapts the source; the memo consumes it
-import { createMemo, from } from "nova-js";
+import { createMemo, from } from "@nova_js/core";
 const value = createMemo(() => from(observable$));
 ```
 
@@ -1037,7 +1037,7 @@ Here cleanup is not immediate. When the owner is disposed, or a re-run replaces 
 
 ```js
 // 1.x
-import { observable } from "nova-js";
+import { observable } from "@nova_js/core";
 const obs$ = observable(signal);
 obs$.subscribe(value => externalLib.update(value));
 
@@ -1053,12 +1053,12 @@ If you need a standard Observable/AsyncIterable interface for external consumers
 
 ### Import paths
 
-- **`nova-js/web` → `@nova_js/web`**
-- **`nova-js/store` → `nova-js`** (store APIs now exported from `nova-js` directly)
-- **`nova-js/h` → `@nova_js/h`**
-- **`nova-js/html` → `@nova_js/html`**
-- **`nova-js/universal` → `@nova_js/universal`**
-- **`jsxImportSource: "nova-js"` → `"@nova_js/web"`** for web JSX (`"@nova_js/h"` for hyperscript JSX)
+- **`@nova_js/core/web` → `@nova_js/web`**
+- **`@nova_js/core/store` → `@nova_js/core`** (store APIs now exported from `@nova_js/core` directly)
+- **`@nova_js/core/h` → `@nova_js/h`**
+- **`@nova_js/core/html` → `@nova_js/html`**
+- **`@nova_js/core/universal` → `@nova_js/universal`**
+- **`jsxImportSource: "@nova_js/core"` → `"@nova_js/web"`** for web JSX (`"@nova_js/h"` for hyperscript JSX)
 
 ### Renames
 
@@ -1092,9 +1092,9 @@ If you need a standard Observable/AsyncIterable interface for external consumers
 - **`resetErrorBoundaries`** → no longer needed (error boundaries heal automatically)
 - **`enableScheduling`** → removed
 - **`writeSignal`** → removed (internal API that should not have been exported)
-- **`sharedConfig` / `$DEVCOMP`** → no longer part of `nova-js`'s public types; renderers and tooling reach them through `nova-js/internal` (not public API — no semver guarantee, may change in any release)
+- **`sharedConfig` / `$DEVCOMP`** → no longer part of `@nova_js/core`'s public types; renderers and tooling reach them through `@nova_js/core/internal` (not public API — no semver guarantee, may change in any release)
 - **`use:` directives** → `ref` directive factories
 - **`attr:` / `bool:` namespaces** → standard attribute behavior
 - **`on:` / `oncapture:`** → `onClick` for Nova events; ref callbacks for native listener options
 - **`Context.Provider`** → use the context directly as provider (`<Context value={...}>`)
-- **`nova-js/jsx-runtime` / `nova-js/jsx-dev-runtime`** → renderer runtime entries such as `@nova_js/web/jsx-runtime`
+- **`@nova_js/core/jsx-runtime` / `@nova_js/core/jsx-dev-runtime`** → renderer runtime entries such as `@nova_js/web/jsx-runtime`

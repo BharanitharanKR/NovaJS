@@ -9,7 +9,7 @@
  * previous sweep. The emitted markup is unchanged.
  */
 import { expect, test } from "vitest";
-import { createMemo, createStore, For } from "nova-js";
+import { createMemo, createStore, For } from "@nova_js/core";
 import { Loading } from "@nova_js/web";
 import { content, values } from "./wire.js";
 import { renderServerComponent } from "../../frames/src/frame-sink.js";

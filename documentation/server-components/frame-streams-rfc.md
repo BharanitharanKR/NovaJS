@@ -1281,7 +1281,7 @@ serializer instances request/render/frame-local, but centralize configuration an
 chunking policy.
 
 `dom-expressions` should be the source of truth because it already owns SSR
-hydration serialization and is the source bundled into the `nova-js/web` facade.
+hydration serialization and is the source bundled into the `@nova_js/core/web` facade.
 Expose the substrate through that facade so SolidStart server functions and
 dom-expressions SSR/frame streams share one substrate, without Start owning a
 separate serialization stack.
@@ -1377,7 +1377,7 @@ Adopt a native `dom-expressions` frame stream:
 - A bundled client consumer separate from the document `$df*` helpers, with
   passive control-flow records.
 - A shared Seroval/chunk-framing substrate centralized in `dom-expressions` and
-  exposed via `nova-js/web`.
+  exposed via `@nova_js/core/web`.
 - HTML payload chunks as the DOM v1 target, with `template` / `block` / `ops` and
   slot/slot records reserved as extension points.
 
@@ -1415,7 +1415,7 @@ space for each.
 5. Should the first frame payload commit to HTML chunks only, or carry a
    `template`/`block` mode early to validate the dedupe story sooner?
 6. Where should the shared serialization substrate's public surface live on the
-   `nova-js/web` facade, and what is the SolidStart migration path?
+   `@nova_js/core/web` facade, and what is the SolidStart migration path?
 7. For the keyed-reorder case where a client range must physically move, what is
    the acceptable behavior on engines without `moveBefore` (currently Safari)? Is
    a focus + selection save/restore fallback sufficient, or should keyed reorder

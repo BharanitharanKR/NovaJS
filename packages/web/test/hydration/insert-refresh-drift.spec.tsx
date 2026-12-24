@@ -24,7 +24,7 @@
  * positionally (elements recover via _hk regardless).
  */
 import { describe, expect, test, vi, beforeEach, afterEach } from "vitest";
-import { createMemo, createSignal, flush, Loading } from "nova-js";
+import { createMemo, createSignal, flush, Loading } from "@nova_js/core";
 import { hydrate } from "@nova_js/web";
 
 function setupHydration() {

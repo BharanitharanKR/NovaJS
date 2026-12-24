@@ -7,7 +7,7 @@
  * Anywhere else the hole goes whole.
  */
 import { expect, test } from "vitest";
-import { createMemo, For, Repeat } from "nova-js";
+import { createMemo, For, Repeat } from "@nova_js/core";
 import { Loading } from "@nova_js/web";
 import { renderServerComponent } from "../../frames/src/frame-sink.js";
 import { content, records } from "./wire.js";

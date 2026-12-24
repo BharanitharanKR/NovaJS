@@ -34,7 +34,7 @@
 // State hangs off the shared `OBSERVE` object under a registered symbol for
 // the same reason as `server-observe.ts`: each server bundle carries its own
 // copy of this module.
-import { OBSERVE, type BoundaryEvent, type ServerTrace } from "nova-js";
+import { OBSERVE, type BoundaryEvent, type ServerTrace } from "@nova_js/core";
 import type { InvocationEvent, RenderEvent } from "./observe.js";
 
 /**
@@ -81,12 +81,12 @@ export type TraceProvider = (request: Request | undefined) => Partial<TraceConte
 // observer installs its answer once at startup (Sentry's `init()`), and a
 // later install replaces it — the single-plugin shape, not a chain.
 //
-// The member and its container are `nova-js`'s (`ServerTrace`, declared
+// The member and its container are `@nova_js/core`'s (`ServerTrace`, declared
 // empty there); what a provider IS is this runtime's, so `provide` is typed
-// here, by augmentation through `nova-js` — the peer every consumer of this
-// package resolves, and the one module name nova-js's interfaces are
+// here, by augmentation through `@nova_js/core` — the peer every consumer of this
+// package resolves, and the one module name @nova_js/core's interfaces are
 // augmented through (see the core's `RecordTypes` note on why one).
-declare module "nova-js" {
+declare module "@nova_js/core" {
   interface ServerTrace {
     /** Installs `provider`, replacing any current one. Returns the uninstall. */
     provide(provider: TraceProvider): () => void;
@@ -131,12 +131,12 @@ export interface TraceRecord {
 // Replaced per build; a module const so the gates below read as booleans.
 const IS_OBSERVE = "_NOVA_OBSERVE_" as unknown as boolean;
 
-// The slot object is `nova-js`'s (`serverSlots` in its server entry —
+// The slot object is `@nova_js/core`'s (`serverSlots` in its server entry —
 // created per process under a registered symbol, so a provider installed
 // before this module loaded, or from another copy of it, is the one read
 // here). Its state key is re-created by name; the registered string is the
 // contract.
-const PROVIDER = Symbol.for("nova-js/observe/server/provider");
+const PROVIDER = Symbol.for("@nova_js/core/observe/server/provider");
 
 type SlotState = ServerTrace & { [PROVIDER]?: TraceProvider };
 

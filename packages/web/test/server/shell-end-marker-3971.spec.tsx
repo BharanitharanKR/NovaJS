@@ -14,7 +14,7 @@ import {
   renderToStream,
   renderToString
 } from "@nova_js/web";
-import { createMemo, Loading } from "nova-js";
+import { createMemo, Loading } from "@nova_js/core";
 
 function collect(code: () => any, options?: any): Promise<{ chunks: string[]; html: string }> {
   return new Promise(resolve => {

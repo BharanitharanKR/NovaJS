@@ -7,7 +7,7 @@
 // fails again leaves the same fallback in place (D-39: the error fallback
 // is the display until a new answer replaces the error).
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
-import { Errored, Loading, Show, createMemo, flush, isPending } from "nova-js";
+import { Errored, Loading, Show, createMemo, flush, isPending } from "@nova_js/core";
 import { render } from "../src/index.js";
 
 beforeEach(() => vi.useFakeTimers());

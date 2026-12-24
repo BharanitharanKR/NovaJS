@@ -3,7 +3,7 @@
  */
 import { describe, expect, test } from "vitest";
 import { renderToString } from "@nova_js/web";
-import { createSignal } from "nova-js";
+import { createSignal } from "@nova_js/core";
 
 function extractHydrationKeys(html: string): string[] {
   const matches = [...html.matchAll(/_hk=([^\s>]+)/g)];

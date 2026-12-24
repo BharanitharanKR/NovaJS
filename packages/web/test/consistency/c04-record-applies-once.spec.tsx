@@ -23,7 +23,7 @@
  * counted through `frame:applied` (reason "morph") and the DOM frames.
  */
 import { afterEach, describe, expect, test, vi } from "vitest";
-import { createRenderEffect } from "nova-js";
+import { createRenderEffect } from "@nova_js/core";
 import { hydrate } from "@nova_js/web";
 import {
   bootPage,

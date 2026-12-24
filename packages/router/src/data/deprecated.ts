@@ -1,9 +1,9 @@
-import { DEV } from "nova-js";
+import { DEV } from "@nova_js/core";
 import { formAction, type FormAction } from "./action.js";
 
 /**
  * @deprecated Renamed to `formAction` (the router's action is the form layer;
- * `action` is nova-js's own primitive). Will be removed in the next major.
+ * `action` is @nova_js/core's own primitive). Will be removed in the next major.
  */
 export const action: typeof formAction = /* #__PURE__ */ (() => {
   if (!DEV) return formAction;

@@ -19,7 +19,7 @@ import {
   lazy,
   Loading,
   type Component
-} from "nova-js";
+} from "@nova_js/core";
 import { hydrate } from "@nova_js/web";
 
 const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));

@@ -30,11 +30,11 @@ import {
   createRoot,
   createSignal,
   flush
-} from "nova-js";
-import type { RecordListener, RecordLive, RecordType } from "nova-js";
-import { createLoadingBoundary } from "nova-js/internal";
-import { attribution, formatOrigin, formatRerun } from "nova-js/attribution";
-import type { InteractionEvent, RerunEvent, HoldEvent } from "nova-js/attribution";
+} from "@nova_js/core";
+import type { RecordListener, RecordLive, RecordType } from "@nova_js/core";
+import { createLoadingBoundary } from "@nova_js/core/internal";
+import { attribution, formatOrigin, formatRerun } from "@nova_js/core/attribution";
+import type { InteractionEvent, RerunEvent, HoldEvent } from "@nova_js/core/attribution";
 import type { CallEvent } from "@nova_js/web";
 import { enablePerformanceTracks } from "../performance-tracks/src/index.js";
 

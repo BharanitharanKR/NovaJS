@@ -12,7 +12,7 @@
 // for holds nothing, the hold lands and `params` re-derives (A15).
 import { expect, test } from "vitest";
 import { render } from "@nova_js/web";
-import { createMemo, createSignal, flush, isPending, latest, Loading, Show } from "nova-js";
+import { createMemo, createSignal, flush, isPending, latest, Loading, Show } from "@nova_js/core";
 
 const tick = async () => {
   for (let i = 0; i < 8; i++) await Promise.resolve();

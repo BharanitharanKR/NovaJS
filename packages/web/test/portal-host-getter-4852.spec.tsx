@@ -3,7 +3,7 @@
  * @vitest-environment jsdom
  */
 import { expect, test } from "vitest";
-import { flush } from "nova-js";
+import { flush } from "@nova_js/core";
 import { render, Portal } from "../src/index.js";
 
 // #4852: the `_$host` getter on a portal's nodes was the slot's own closure.

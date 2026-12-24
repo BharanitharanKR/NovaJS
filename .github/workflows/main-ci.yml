@@ -49,10 +49,10 @@ jobs:
     run: pnpm run build
 
   - name: Testing & Coverage
-    # Coveralls only reads nova-js's lcov, so signals and web skip a second run.
+    # Coveralls only reads @nova_js/core's lcov, so signals and web skip a second run.
     run: |
       pnpm run test
-      pnpm run coverage --filter=nova-js
+      pnpm run coverage --filter=@nova_js/core
 
   - name: Coveralls
     # Coverage reporting is informational: an outage or a bad release of the

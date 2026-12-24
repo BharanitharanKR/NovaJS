@@ -13,7 +13,7 @@ import {
   createRoot,
   createSignal,
   flush
-} from "nova-js";
+} from "@nova_js/core";
 import { render } from "../src/index.js";
 
 const tick = async () => {

@@ -62,12 +62,12 @@ describe('readPackageVersion', () => {
   it('finds a package installed above the root', () => {
     const workspace = makeDirectory();
     writeFile(
-      path.join(workspace, 'node_modules/nova-js/package.json'),
+      path.join(workspace, 'node_modules/@nova_js/core/package.json'),
       JSON.stringify({ version: '2.0.0' }),
     );
     const root = path.join(workspace, 'apps/site');
     mkdirSync(root, { recursive: true });
-    expect(readPackageVersion(root, 'nova-js')).toBe('2.0.0');
+    expect(readPackageVersion(root, '@nova_js/core')).toBe('2.0.0');
     expect(readPackageVersion(root, 'vite')).toBeUndefined();
   });
 });

@@ -11,7 +11,7 @@
  */
 import { describe, expect, test } from "vitest";
 import { render } from "@nova_js/web";
-import { flush } from "nova-js";
+import { flush } from "@nova_js/core";
 import { forms, makeRows, TriggerList, type Row } from "./harness/polymorphic.jsx";
 
 function mount(form: keyof typeof forms, rows: Row[]) {

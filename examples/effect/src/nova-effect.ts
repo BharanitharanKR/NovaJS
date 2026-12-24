@@ -31,7 +31,7 @@
 
 import { Cause, Effect, Exit, Fiber, Layer, ManagedRuntime } from "effect";
 import { YieldWrap, yieldWrapGet } from "effect/Utils";
-import { action, createContext, onCleanup, useContext } from "nova-js";
+import { action, createContext, onCleanup, useContext } from "@nova_js/core";
 
 /** Nova context carrying the Effect runtime. Provide with
  * `<RuntimeContext value={createRuntime(layer)}>`. The explicit `null`

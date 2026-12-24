@@ -958,7 +958,7 @@ export function schedule() {
  * HERE, not there: a runtime that only writes the key must not retain the
  * hook machinery (pay-for-use).
  */
-export const ROOT_ERROR_HOOK: unique symbol = Symbol.for("nova-js/root-error-hook") as any;
+export const ROOT_ERROR_HOOK: unique symbol = Symbol.for("@nova_js/core/root-error-hook") as any;
 
 const HALTED = "[REACTIVITY_HALTED]";
 

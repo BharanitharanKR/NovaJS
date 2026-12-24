@@ -19,8 +19,8 @@
 import {
   OBSERVE,
   createMemo,
-  // @ts-expect-error `createOwner` is `@internal` in nova-js's declarations (typed in
-  // nova-js/internal); importing it from nova-js keeps it one binding in the bundle.
+  // @ts-expect-error `createOwner` is `@internal` in @nova_js/core's declarations (typed in
+  // @nova_js/core/internal); importing it from @nova_js/core keeps it one binding in the bundle.
   createOwner,
   createRenderEffect,
   createSignal,
@@ -29,8 +29,8 @@ import {
   onHydrationEnd,
   runWithOwner,
   untrack
-} from "nova-js";
-import type { Element as NovaElement } from "nova-js";
+} from "@nova_js/core";
+import type { Element as NovaElement } from "@nova_js/core";
 // `insert` MUST resolve to the shared @nova_js/web instance the compiled app
 // already uses — importing it from the runtime source instead bundles a second
 // copy of `insert` and the reconcile/render machinery it drags in (~4kb the app
@@ -75,7 +75,7 @@ import {
   signalName,
   sharedConfig,
   storeName
-} from "nova-js/internal";
+} from "@nova_js/core/internal";
 
 // The container tier (DR-2 case 3): server projections cross the border as
 // TRACES (snapshot + patch batches) and materialize back into live local

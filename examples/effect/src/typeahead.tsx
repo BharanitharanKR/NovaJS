@@ -8,7 +8,16 @@
 // interrupted by Nova closing the flight's iterator. No debounce, no
 // AbortController, no request bookkeeping anywhere in this component.
 
-import { createMemo, createSignal, Errored, For, isPending, latest, Loading, Show } from "nova-js";
+import {
+  createMemo,
+  createSignal,
+  Errored,
+  For,
+  isPending,
+  latest,
+  Loading,
+  Show
+} from "@nova_js/core";
 import { searchPackages, type Package } from "./api";
 import { runEffect } from "./nova-effect";
 

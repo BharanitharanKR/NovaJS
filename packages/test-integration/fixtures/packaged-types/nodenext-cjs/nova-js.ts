@@ -1,1 +1,1 @@
-import {} from "nova-js";
+import {} from "@nova_js/core";

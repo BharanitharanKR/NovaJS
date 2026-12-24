@@ -15,7 +15,7 @@
  */
 import { describe, expect, it } from "vitest";
 import vm from "node:vm";
-import { createMemo, For } from "nova-js";
+import { createMemo, For } from "@nova_js/core";
 import { Loading, renderToStream } from "@nova_js/web";
 import {
   frameTransformDirectResult,

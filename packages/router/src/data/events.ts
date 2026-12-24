@@ -1,5 +1,5 @@
 import { delegateEvents, dispatchAsInteraction } from "@nova_js/web";
-import { onCleanup } from "nova-js";
+import { onCleanup } from "@nova_js/core";
 import type { LinkPreload, RouterContext } from "../types.js";
 import { isUnderBase } from "../utils.js";
 

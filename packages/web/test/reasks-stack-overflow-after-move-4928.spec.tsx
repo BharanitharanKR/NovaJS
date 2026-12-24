@@ -7,7 +7,15 @@
 // acceptance re-ask the columns involved; a rename guesses a row path. When
 // the last move's answer lands, `reasks()` must not recurse forever.
 import { expect, test } from "vitest";
-import { For, action, createSignal, createOptimisticStore, flush, refresh, latest } from "nova-js";
+import {
+  For,
+  action,
+  createSignal,
+  createOptimisticStore,
+  flush,
+  refresh,
+  latest
+} from "@nova_js/core";
 import { render } from "../src/index.js";
 const tick = async () => {
   for (let i = 0; i < 4; i++) {

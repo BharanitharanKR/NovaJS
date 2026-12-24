@@ -7,7 +7,11 @@ import novaPlugin from './index.js';
 
 let root: string;
 
-async function writePackage(dir: string, pkg: Record<string, unknown>, files: Record<string, string>) {
+async function writePackage(
+  dir: string,
+  pkg: Record<string, unknown>,
+  files: Record<string, string>,
+) {
   await mkdir(dir, { recursive: true });
   await writeFile(path.join(dir, 'package.json'), JSON.stringify(pkg));
   for (const [name, code] of Object.entries(files)) {
@@ -17,23 +21,24 @@ async function writePackage(dir: string, pkg: Record<string, unknown>, files: Re
 
 beforeAll(async () => {
   root = await mkdtemp(path.join(tmpdir(), 'nova-dedupe-'));
-  const fakeNova = (copy: string) => [
-    { name: 'nova-js', version: '2.0.0', type: 'module', exports: { '.': './index.js' } },
-    { 'index.js': `export const copy = ${JSON.stringify(copy)};\n` },
-  ] as const;
-  await writePackage(path.join(root, 'node_modules/nova-js'), ...fakeNova('root'));
-  // A dependency that ships its own nested copy of nova-js.
+  const fakeNova = (copy: string) =>
+    [
+      { name: '@nova_js/core', version: '2.0.0', type: 'module', exports: { '.': './index.js' } },
+      { 'index.js': `export const copy = ${JSON.stringify(copy)};\n` },
+    ] as const;
+  await writePackage(path.join(root, 'node_modules/@nova_js/core'), ...fakeNova('root'));
+  // A dependency that ships its own nested copy of @nova_js/core.
   const lib = path.join(root, 'node_modules/lib');
   await writePackage(
     lib,
     { name: 'lib', version: '1.0.0', type: 'module', exports: { '.': './index.js' } },
-    { 'index.js': "export { copy as libCopy } from 'nova-js';\n" },
+    { 'index.js': "export { copy as libCopy } from '@nova_js/core';\n" },
   );
-  await writePackage(path.join(lib, 'node_modules/nova-js'), ...fakeNova('nested'));
+  await writePackage(path.join(lib, 'node_modules/@nova_js/core'), ...fakeNova('nested'));
   await writeFile(path.join(root, 'package.json'), JSON.stringify({ name: 'app', type: 'module' }));
   await writeFile(
     path.join(root, 'entry.js'),
-    "import { copy } from 'nova-js';\nimport { libCopy } from 'lib';\nexport const copies = [copy, libCopy];\n",
+    "import { copy } from '@nova_js/core';\nimport { libCopy } from 'lib';\nexport const copies = [copy, libCopy];\n",
   );
 });
 
@@ -42,8 +47,8 @@ afterAll(async () => {
 });
 
 describe('resolve.dedupe', () => {
-  // #112: dev deduped nova-js, but production builds bundled the nested copy too.
-  it('bundles a single nova-js copy in production builds', async () => {
+  // #112: dev deduped @nova_js/core, but production builds bundled the nested copy too.
+  it('bundles a single @nova_js/core copy in production builds', async () => {
     const result = (await build({
       root,
       configFile: false,

@@ -19,7 +19,7 @@
 // which is exactly the no-wiring contract apps get.
 import { describe, expect, test } from "vitest";
 import { renderToStream, Loading } from "@nova_js/web";
-import { createStore, createProjection, createMemo } from "nova-js";
+import { createStore, createProjection, createMemo } from "@nova_js/core";
 import {
   renderServerComponent,
   frameTransformDirectResult,

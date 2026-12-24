@@ -20,7 +20,7 @@
  * held by the ledger and replayed at the boundary's registration), the
  * first case pre-done (the reveal swaps at once). Both are legal pages.
  */
-import { flush, untrack } from "nova-js";
+import { flush, untrack } from "@nova_js/core";
 import { hydrate } from "@nova_js/web";
 import { createGenericApp, type GenericApp } from "../../harness/generic-hydration.jsx";
 import { describeScenario, type Event, type Scenario, type Side } from "./scenario.js";

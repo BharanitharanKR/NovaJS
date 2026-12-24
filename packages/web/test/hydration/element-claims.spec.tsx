@@ -11,7 +11,7 @@
  */
 import { afterEach, beforeEach, describe, expect, test } from "vitest";
 import { hydrate, registerElementClaim } from "@nova_js/web";
-import { createSignal, flush, getOwner, onCleanup } from "nova-js";
+import { createSignal, flush, getOwner, onCleanup } from "@nova_js/core";
 
 describe("element claims under hydration", () => {
   const container = document.createElement("div");

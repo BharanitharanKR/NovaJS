@@ -1,4 +1,4 @@
-import type { Component, Owner, Signal } from "nova-js";
+import type { Component, Owner, Signal } from "@nova_js/core";
 import type { JSX, ResponseEnvelope } from "@nova_js/web";
 
 declare module "@nova_js/web" {
@@ -30,7 +30,7 @@ declare module "@nova_js/web" {
 }
 
 // Nova 2 type-checks `<a>` against `@nova_js/web/jsx-runtime` (`jsxImportSource`),
-// not `nova-js` and not the `@nova_js/web` entry. `link` stays on core.
+// not `@nova_js/core` and not the `@nova_js/web` entry. `link` stays on core.
 // Values match the other anchor props there: jsx-sync unwraps `FunctionMaybe`,
 // so these are `T | RemoveAttribute`. `preload` also accepts `"viewport"` and `"eager"`.
 declare module "@nova_js/web/jsx-runtime" {

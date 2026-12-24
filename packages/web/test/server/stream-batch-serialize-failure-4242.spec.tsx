@@ -13,7 +13,7 @@
 import vm from "node:vm";
 import { describe, expect, test } from "vitest";
 import { getHydrationWriter, renderToStream } from "@nova_js/web";
-import { createComponent, createMemo, Loading } from "nova-js";
+import { createComponent, createMemo, Loading } from "@nova_js/core";
 import { pipeSettle, watchEscapes } from "./stream-settle-harness.js";
 
 /** The hydration registry the page's scripts build, run as a browser would. */

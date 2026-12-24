@@ -2,7 +2,7 @@
  * @jsxImportSource @nova_js/web
  */
 import { describe, expect, it } from "vitest";
-import { children, createMemo, merge } from "nova-js";
+import { children, createMemo, merge } from "@nova_js/core";
 import { Loading } from "@nova_js/web";
 
 const asyncValue = <T,>(value: T, ms = 10): Promise<T> =>

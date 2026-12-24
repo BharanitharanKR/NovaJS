@@ -8,8 +8,8 @@ import {
   getNextChildId,
   type Component,
   type DynamicOptions
-} from "nova-js";
-import { dynamicCore } from "nova-js/internal";
+} from "@nova_js/core";
+import { dynamicCore } from "@nova_js/core/internal";
 import type { JSX } from "../jsx/jsx.js";
 // The container tier's server half: the runtime's trace plugin rides every
 // render's serializer (both faces — it is part of the codec's default
@@ -21,7 +21,7 @@ import {
   setAsyncIterableSharer,
   setContainerTraceResolver
 } from "../frames/src/frame-container-plugin.js";
-import { getProjectionTrace, shareAsyncIterable, sharedConfig } from "nova-js/internal";
+import { getProjectionTrace, shareAsyncIterable, sharedConfig } from "@nova_js/core/internal";
 
 setContainerTraceResolver(getProjectionTrace);
 // The same seam carries the async-iterable sharer: the border walk swaps
@@ -63,7 +63,7 @@ export {
   Errored,
   NoHydration,
   Hydration
-} from "nova-js";
+} from "@nova_js/core";
 
 /**
  * Build-time constant indicating whether code is running on the server. This
@@ -92,10 +92,10 @@ export type ComponentProps<T extends ValidComponent> =
       ? JSX.IntrinsicElements[T]
       : Record<string, unknown>;
 
-// `dynamicComponent` lives in `nova-js`. Re-exported so existing
+// `dynamicComponent` lives in `@nova_js/core`. Re-exported so existing
 // `@nova_js/web` imports keep working. The tag arm stays here.
-export type { DynamicOptions } from "nova-js";
-export { dynamicComponent } from "nova-js";
+export type { DynamicOptions } from "@nova_js/core";
+export { dynamicComponent } from "@nova_js/core";
 
 /** `dynamic`'s string arm on the server: a tag name is one `ssrElement()`. */
 const ssrTag = (tag: string, props: any) =>

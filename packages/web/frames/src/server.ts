@@ -8,7 +8,7 @@
 // shapes and the wire format may change between prereleases (RFC 11).
 // Every export in this entry is @experimental.
 
-import type { Element as NovaElement } from "nova-js";
+import type { Element as NovaElement } from "@nova_js/core";
 // The container tier's server half, installed HERE as well as in the main
 // server entry: the SSR runtime itself is external to this artifact
 // (`@nova_js/web`, see rollup.config.js externalizeFramesServerRuntime), but
@@ -16,10 +16,10 @@ import type { Element as NovaElement } from "nova-js";
 // it carries — is bundled (single-file outputs can't share a chunk), so this
 // copy's trace plugin needs the resolver and the sharer too. Wire
 // compatibility across copies is by plugin TAG, which every seam compares;
-// the resolver and sharer functions themselves come from external nova-js,
+// the resolver and sharer functions themselves come from external @nova_js/core,
 // so both copies answer identically.
 import { setAsyncIterableSharer, setContainerTraceResolver } from "./frame-container-plugin.js";
-import { getProjectionTrace, shareAsyncIterable } from "nova-js/internal";
+import { getProjectionTrace, shareAsyncIterable } from "@nova_js/core/internal";
 
 setContainerTraceResolver(getProjectionTrace);
 setAsyncIterableSharer(shareAsyncIterable);

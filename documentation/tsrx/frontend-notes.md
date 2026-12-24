@@ -11,7 +11,7 @@ samples, then cross-checked against this repo's current 2.0 RC APIs.
 | ------------------ | ------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | TSRX specification | Draft / June 7, 2026 (first edition)                                | Snapshot in `tsrx-specification-snapshot.md`                                                                                                           |
 | `@tsrx/core`       | 0.1.61                                                              | Official parser (acorn + `@sveltejs/acorn-typescript` + TSRXPlugin). ESTree AST + TSRX nodes. Babel-side parser.                                       |
-| `@tsrx/solid`      | 0.1.61                                                              | Oracle only — we do not port it. Peer-deps `nova-js`/`@nova_js/web` `2.0.0-beta.15`.                                                                  |
+| `@tsrx/solid`      | 0.1.61                                                              | Oracle only — we do not port it. Peer-deps `@nova_js/core`/`@nova_js/web` `2.0.0-beta.15`.                                                                  |
 | `oxc-tsrx`         | rev `6be6a8c7773407c84f79fad0e3f7d192b72e8102` (v0.6.0, 2026-08-23) | Rust-side parser. Git dependency (not on crates.io): crates `tsrx_parser_engine`, `tsrx_syntax`, `tsrx_tape_schema`, `oxc_adapter` (feature `parser`). |
 
 ### Oxc duplication
@@ -77,7 +77,7 @@ complete enough to be the primary checker.
 
 ## Lowering contract (oracle-verified, adapted to 2.0 RC)
 
-All flow-control imports come from `nova-js`; `dynamic` from `@nova_js/web`.
+All flow-control imports come from `@nova_js/core`; `dynamic` from `@nova_js/web`.
 Nova keeps property reads and accessor calls explicit: bindings pass through
 to `For` / `Errored` exactly as authored and nothing is rewritten after the
 lowering. Parsers that still produce `&{}` / `&[]` (TSRX has since removed the

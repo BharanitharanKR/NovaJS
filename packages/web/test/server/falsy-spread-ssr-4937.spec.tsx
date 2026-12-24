@@ -4,7 +4,7 @@
 // #4937 on the server: a spread that evaluates to a falsy value contributes no
 // props, on a component and on an element.
 import { test, expect } from "vitest";
-import { createSignal } from "nova-js";
+import { createSignal } from "@nova_js/core";
 import { renderToString } from "@nova_js/web";
 
 function Child(props: { k?: number }) {

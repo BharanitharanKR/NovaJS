@@ -8,8 +8,8 @@
  * removed.
  */
 import { afterEach, describe, expect, test } from "vitest";
-import { enableHydration, flush } from "nova-js";
-import { sharedConfig } from "nova-js/internal";
+import { enableHydration, flush } from "@nova_js/core";
+import { sharedConfig } from "@nova_js/core/internal";
 import { hydrate, render, runHydrationEvents } from "@nova_js/web";
 
 enableHydration();

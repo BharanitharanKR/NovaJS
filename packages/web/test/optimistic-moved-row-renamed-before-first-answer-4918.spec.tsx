@@ -7,7 +7,7 @@
 // renamed there by a path guess. Both writes are accepted and every answer
 // lands: at rest the row shows its store's last answer (the new title).
 import { test, expect } from "vitest";
-import { For, action, createSignal, createOptimisticStore, flush, refresh } from "nova-js";
+import { For, action, createSignal, createOptimisticStore, flush, refresh } from "@nova_js/core";
 import { render } from "../src/index.js";
 
 const tick = async () => {

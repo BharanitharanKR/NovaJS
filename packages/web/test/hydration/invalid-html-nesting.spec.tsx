@@ -11,7 +11,7 @@
 // markup below is renderToString's output for each app.
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import { hydrate } from "@nova_js/web";
-import { createSignal, flush, For } from "nova-js";
+import { createSignal, flush, For } from "@nova_js/core";
 
 const container = document.createElement("div");
 let dispose: (() => void) | undefined;

@@ -16,7 +16,7 @@ const App = _$$component(_REGISTRY, "App", function App() {
     console: console
   })
 });
-import { createSignal } from "nova-js";
+import { createSignal } from "@nova_js/core";
 const LIMIT = 10;
 export default App;
 if (import.meta.hot) {

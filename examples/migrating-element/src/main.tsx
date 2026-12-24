@@ -1,4 +1,4 @@
-import { createSignal, Show } from "nova-js";
+import { createSignal, Show } from "@nova_js/core";
 import { render } from "@nova_js/web";
 import { Canvas } from "./Canvas";
 

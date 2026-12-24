@@ -5,7 +5,7 @@
 // #3543: a <Show> condition's nested memo leaks one subscription per update
 // while an unrelated action is parked, and the leak survives the action.
 import { expect, test } from "vitest";
-import { DEV, Show, action, createSignal, flush, getOwner } from "nova-js";
+import { DEV, Show, action, createSignal, flush, getOwner } from "@nova_js/core";
 import { render } from "../src/index.js";
 
 test("Show condition subscriptions stay bounded while an unrelated action is parked", async () => {

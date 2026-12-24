@@ -17,7 +17,7 @@ import {
   untrack,
   merge as mergeProps,
   $PROXY
-} from "nova-js";
+} from "@nova_js/core";
 import {
   sharedConfig,
   ssrHandleError,
@@ -29,9 +29,9 @@ import {
   ssrSanitizeError,
   reportServerError,
   beginEdgesRender
-} from "nova-js/internal";
-import type { Owner } from "nova-js";
-import type { ServerErrorSite } from "nova-js/internal";
+} from "@nova_js/core/internal";
+import type { Owner } from "@nova_js/core";
+import type { ServerErrorSite } from "@nova_js/core/internal";
 import { effect, memo } from "./render.js";
 import { setRequestErrorHook } from "./request-error-hook.js";
 // Trace context (W3C `traceparent`): derived per request, exposed through
@@ -6644,7 +6644,7 @@ export interface ServerErrorsConfig {
   onError?: ServerErrorHook;
 }
 
-const ServerErrors: unique symbol = Symbol.for("nova-js/server/errors") as any;
+const ServerErrors: unique symbol = Symbol.for("@nova_js/core/server/errors") as any;
 
 /**
  * Registers the ambient server error hook — the one call a server

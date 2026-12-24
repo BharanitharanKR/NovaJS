@@ -6,7 +6,7 @@
 // #3457: a memo wrapping isPending(copy) must agree with a direct
 // isPending(copy) read in JSX while a sibling async memo holds the write.
 import { describe, expect, test } from "vitest";
-import { createMemo, createSignal, flush, isPending } from "nova-js";
+import { createMemo, createSignal, flush, isPending } from "@nova_js/core";
 import { render } from "@nova_js/web";
 
 const delay = <T = void,>(ms: number, value?: T) =>

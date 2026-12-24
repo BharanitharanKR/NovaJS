@@ -1,6 +1,6 @@
 /** @jsxImportSource @nova_js/web */
 import { expect, test } from "vitest";
-import { action, createMemo, createSignal, Errored, latest, onCleanup, Show } from "nova-js";
+import { action, createMemo, createSignal, Errored, latest, onCleanup, Show } from "@nova_js/core";
 import { render } from "@nova_js/web";
 
 const tick = () => new Promise<void>(resolve => setTimeout(resolve, 0));

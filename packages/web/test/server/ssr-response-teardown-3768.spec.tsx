@@ -17,7 +17,7 @@ import {
   renderToStream,
   type RequestEvent
 } from "@nova_js/web";
-import { OBSERVE, createMemo, onCleanup, type DiagnosticEvent } from "nova-js";
+import { OBSERVE, createMemo, onCleanup, type DiagnosticEvent } from "@nova_js/core";
 
 const TICK = 10;
 const LATE = TICK * 15;

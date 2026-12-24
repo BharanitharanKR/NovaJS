@@ -4,7 +4,7 @@ type Nova = typeof import("../src/index.js");
 
 const MESSAGE = "You appear to have multiple instances of Nova";
 
-/** A fresh, separate copy of nova-js (and its own @nova_js/signals). */
+/** A fresh, separate copy of @nova_js/core (and its own @nova_js/signals). */
 async function loadCopy(): Promise<Nova> {
   vi.resetModules();
   return import("../src/index.js");

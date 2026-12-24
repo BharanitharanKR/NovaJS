@@ -93,7 +93,7 @@ beforeAll(async () => {
 
   for (const pkg of Object.keys(manifest.dependencies)) link(pkg);
   link('vite');
-  link('nova-js');
+  link('@nova_js/core');
   link('@nova_js/web');
 
   writeFileSync(path.join(root, 'package.json'), '{"type":"module"}');

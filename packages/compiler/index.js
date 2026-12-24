@@ -194,7 +194,7 @@ const refreshOptionKeys = new Set([
   "sourceMap"
 ]);
 
-// The runtime modes `nova-js/refresh` knows (its `RuntimeType`).
+// The runtime modes `@nova_js/core/refresh` knows (its `RuntimeType`).
 const refreshBundlers = new Set(["vite", "standard"]);
 
 function validateRefreshOptions(options) {

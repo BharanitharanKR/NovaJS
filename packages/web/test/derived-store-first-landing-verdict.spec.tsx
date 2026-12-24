@@ -19,7 +19,7 @@ import {
   latest,
   Loading,
   Show
-} from "nova-js";
+} from "@nova_js/core";
 import { render } from "../src/index.js";
 
 const settle = async () => {

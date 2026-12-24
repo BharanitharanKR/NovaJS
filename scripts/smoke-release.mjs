@@ -61,7 +61,7 @@ await withRetries("install", 6, () => {
       "install",
       "--no-audit",
       "--no-fund",
-      `nova-js@${versionOf("nova-js")}`,
+      `@nova_js/core@${versionOf("@nova_js/core")}`,
       `@nova_js/web@${versionOf("@nova_js/web")}`,
       `@nova_js/compiler@${versionOf("@nova_js/compiler")}`
     ],
@@ -74,7 +74,7 @@ fs.writeFileSync(
   `
 import assert from "node:assert/strict";
 import { transform } from "@nova_js/compiler";
-import { createSignal, createMemo, flush } from "nova-js";
+import { createSignal, createMemo, flush } from "@nova_js/core";
 import { renderToString } from "@nova_js/web";
 
 // The native binary loads and compiles JSX.
@@ -95,4 +95,4 @@ console.log("smoke: compiler transform + runtime OK");
 );
 execFileSync("node", ["smoke.mjs"], { cwd: project, stdio: "inherit" });
 
-console.log(`Smoke test passed for nova-js@${versionOf("nova-js")}.`);
+console.log(`Smoke test passed for @nova_js/core@${versionOf("@nova_js/core")}.`);

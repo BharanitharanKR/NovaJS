@@ -3,7 +3,7 @@
  * @vitest-environment jsdom
  */
 import { describe, expect, test } from "vitest";
-import { For, action, createSignal, createOptimisticStore, flush } from "nova-js";
+import { For, action, createSignal, createOptimisticStore, flush } from "@nova_js/core";
 import { render } from "../src/index.js";
 
 // #4897: one keyed optimistic store over one answer source. An add guesses a

@@ -22,7 +22,7 @@
  * every distinct text the site showed is recorded (`watchFrames`).
  */
 import { afterEach, describe, expect, test, vi } from "vitest";
-import { createRoot, createSignal, Errored, Loading, type Component } from "nova-js";
+import { createRoot, createSignal, Errored, Loading, type Component } from "@nova_js/core";
 import { dynamic, dynamicComponent } from "@nova_js/web";
 import { installServerComponents } from "../../frames/src/client.js";
 import { createServerReference } from "../../server-functions/src/client.js";

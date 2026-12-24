@@ -1,4 +1,4 @@
-import { DEV, lazy } from "nova-js";
+import { DEV, lazy } from "@nova_js/core";
 import { isServerFunction } from "@nova_js/web";
 import { serverRoutes } from "filesystem-routing/flags";
 

@@ -16,8 +16,8 @@
  * spec covers component replacement via the HMR proxy instead.
  */
 import { describe, expect, test, vi, beforeEach, afterEach } from "vitest";
-import { createComponent, createMemo, flush, Loading } from "nova-js";
-import { $$component, $$refresh, $$registry } from "nova-js/refresh";
+import { createComponent, createMemo, flush, Loading } from "@nova_js/core";
+import { $$component, $$refresh, $$registry } from "@nova_js/core/refresh";
 import { hydrate } from "../../src/index.js";
 
 function setupHydration() {

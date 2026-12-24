@@ -9,9 +9,9 @@
 // The landing promise the mount awaits carries the request's start
 // (`OBSERVE.attribution.markFlight`) through the host's landing promise.
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
-import { createMemo, createRoot, flush, Loading, OBSERVE, Show } from "nova-js";
-import type { DiagnosticEvent } from "nova-js";
-import { attribution } from "nova-js/attribution";
+import { createMemo, createRoot, flush, Loading, OBSERVE, Show } from "@nova_js/core";
+import type { DiagnosticEvent } from "@nova_js/core";
+import { attribution } from "@nova_js/core/attribution";
 import { dynamic } from "../src/index.js";
 import { installServerComponents, createFrameHost } from "../frames/src/client.js";
 import { createJSONDataTable } from "../serialization/src/serializer.js";

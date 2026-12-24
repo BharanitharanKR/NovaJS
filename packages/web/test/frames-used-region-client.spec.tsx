@@ -13,7 +13,7 @@
 // which needs `_hk` on the adopted wrapper — can't engage here.)
 // Own spec file: the boundary marker index is a once-per-boot module cache.
 import { afterEach, beforeAll, describe, expect, test, vi } from "vitest";
-import { createRoot, flush, Loading } from "nova-js";
+import { createRoot, flush, Loading } from "@nova_js/core";
 import { dynamic } from "../src/index.js";
 import { installServerComponents, createFrameHost } from "../frames/src/client.js";
 import { prepareTier } from "../frames/src/frame-client.js";

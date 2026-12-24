@@ -1,5 +1,5 @@
-import lazy from 'nova-js';
-import * as nova from 'nova-js';
+import lazy from '@nova_js/core';
+import * as nova from '@nova_js/core';
 
 // Default and namespace bindings never match: the Babel plugin requires the
 // binding path to be an ImportSpecifier (a *named* import).

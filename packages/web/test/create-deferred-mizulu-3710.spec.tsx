@@ -3,7 +3,7 @@
  * @vitest-environment jsdom
  */
 import { expect, test } from "vitest";
-import { createDeferred, createMemo, createSignal, flush, Loading } from "nova-js";
+import { createDeferred, createMemo, createSignal, flush, Loading } from "@nova_js/core";
 import { render } from "@nova_js/web";
 
 /**

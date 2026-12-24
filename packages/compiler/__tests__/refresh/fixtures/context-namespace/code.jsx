@@ -1,5 +1,5 @@
-import * as nova from 'nova-js';
-import { createContext } from 'nova-js/web';
+import * as nova from '@nova_js/core';
+import { createContext } from '@nova_js/core/web';
 
 export const A = nova.createContext(0);
 export const B = createContext({ deep: [1, 2] });

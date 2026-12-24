@@ -6,7 +6,7 @@
 // record below, from `ssrLoadingBoundary` — and DECLARES the record onto
 // the core's `RecordTypes` by augmentation, so a consumer's `subscribe(
 // "boundary", …)` is typed. `@nova_js/web` declares its records the same
-// way, onto `HostRecordTypes` through `"nova-js"` (one augmenter per
+// way, onto `HostRecordTypes` through `"@nova_js/core"` (one augmenter per
 // interface: see `RecordTypes` in the core for why).
 //
 // What only the server has — the trace-context provider slot — lives on
@@ -18,13 +18,13 @@
 //
 // - Order. Web's server entry is what asks the trace provider, but an
 //   observer's `init()` runs before any request and imports only
-//   `nova-js`; while web's module init created the slot,
+//   `@nova_js/core`; while web's module init created the slot,
 //   `OBSERVE.server.trace` was `undefined` until something happened to import
-//   web first (J.23). This module is part of `nova-js`'s server entry, so the
-//   slot exists the moment `nova-js` is importable on the server.
+//   web first (J.23). This module is part of `@nova_js/core`'s server entry, so the
+//   slot exists the moment `@nova_js/core` is importable on the server.
 // - Copies. A host that bundles the runtime into its server build (`link:`ed
 //   packages, `noExternal`, workers) and instruments through a `--import`ed
-//   module holds two `nova-js` instances; a per-instance `OBSERVE.server`
+//   module holds two `@nova_js/core` instances; a per-instance `OBSERVE.server`
 //   made the provider installed on one invisible to the render running on the
 //   other (J.24). The registered key makes every copy find the same provider,
 //   the way the web runtime's own bundles already share state.
@@ -35,17 +35,17 @@
 // re-creates it with `Symbol.for`, it does not import from here) and types
 // it by augmenting `ServerTrace`, declared at the end of this module.
 //
-// The types here are re-exported by the CLIENT entry too (`nova-js`'s
+// The types here are re-exported by the CLIENT entry too (`@nova_js/core`'s
 // published types resolve to it under every condition), so an observer that
-// imports only `nova-js` types its listener — which is why this module
+// imports only `@nova_js/core` types its listener — which is why this module
 // imports nothing of the server runtime.
 import type { ServerObserve } from "@nova_js/signals";
 import type { RecoveryEvent, RecoveryLive } from "../recovery.js";
 
-const SERVER_SLOTS = Symbol.for("nova-js/observe/server");
-const SERVER_PROVIDER = Symbol.for("nova-js/observe/server/provider");
+const SERVER_SLOTS = Symbol.for("@nova_js/core/observe/server");
+const SERVER_PROVIDER = Symbol.for("@nova_js/core/observe/server/provider");
 
-/** The process-wide slots, created on first call from any copy of `nova-js`. */
+/** The process-wide slots, created on first call from any copy of `@nova_js/core`. */
 export function serverSlots(): ServerObserve {
   const g = globalThis as { [SERVER_SLOTS]?: ServerObserve };
   if (g[SERVER_SLOTS]) return g[SERVER_SLOTS];
@@ -138,7 +138,7 @@ export interface ServerTrace {}
 // This runtime's record, onto the core's catalogue; and the server surface's
 // member, onto the core's empty `ServerObserve`. These are the ONE
 // augmentation of each; web augments `HostRecordTypes` and `ServerTrace`,
-// through `"nova-js"`.
+// through `"@nova_js/core"`.
 declare module "@nova_js/signals" {
   interface RecordTypes {
     /** `<Loading>` boundaries that waited during a server render — see `BoundaryEvent`. */

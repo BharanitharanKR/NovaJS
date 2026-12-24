@@ -15,7 +15,7 @@
   "dependencies": {
     "@nova_js/router": "workspace:^",
     "@nova_js/web": "workspace:*",
-    "nova-js": "workspace:*",
+    "@nova_js/core": "workspace:*",
     "unstorage": "^1.17.5"
   },
   "devDependencies": {

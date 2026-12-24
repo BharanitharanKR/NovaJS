@@ -8,7 +8,7 @@
 // itself is universal: any later real use (a new navigation's preload or
 // read, forward or back) sees the miss and fetches fresh. A plain
 // revalidation with no navigation still sweeps everything.
-import { createMemo, getOwner, runWithOwner, Loading, type ParentProps } from "nova-js";
+import { createMemo, getOwner, runWithOwner, Loading, type ParentProps } from "@nova_js/core";
 import { render } from "@nova_js/web";
 import {
   createRouter,

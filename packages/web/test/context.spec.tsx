@@ -4,7 +4,7 @@
  */
 import { describe, expect, it } from "vitest";
 
-import { createContext, useContext, Show, Errored } from "nova-js";
+import { createContext, useContext, Show, Errored } from "@nova_js/core";
 import { render } from "../src/index.js";
 
 describe("Testing Context", () => {

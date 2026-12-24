@@ -7,7 +7,7 @@
  * test/hydration/errored-deferstream-rejection-4747.spec.tsx. The same
  * components run on both sides: `env.client` picks what `ask` answers.
  */
-import { createMemo } from "nova-js";
+import { createMemo } from "@nova_js/core";
 import { Errored } from "@nova_js/web";
 
 export const env: {

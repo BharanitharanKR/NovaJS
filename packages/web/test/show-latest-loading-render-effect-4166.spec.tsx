@@ -8,7 +8,7 @@
  * lands.
  */
 import { expect, test } from "vitest";
-import { Loading, Show, action, createSignal, flush, latest } from "nova-js";
+import { Loading, Show, action, createSignal, flush, latest } from "@nova_js/core";
 import { render } from "../src/index.js";
 
 async function settle() {

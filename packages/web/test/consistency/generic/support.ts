@@ -8,8 +8,8 @@ import { readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { vi } from "vitest";
-import { flush } from "nova-js";
-import { sharedConfig } from "nova-js/internal";
+import { flush } from "@nova_js/core";
+import { sharedConfig } from "@nova_js/core/internal";
 import type { Order } from "../../harness/generic-hydration.jsx";
 
 const here = dirname(fileURLToPath(import.meta.url));

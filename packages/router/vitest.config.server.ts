@@ -1,5 +1,5 @@
 // Server-mode test config: node resolve conditions so @nova_js/web and
-// nova-js resolve to their server builds (isServer true, real request-event
+// @nova_js/core resolve to their server builds (isServer true, real request-event
 // scoping via @nova_js/web/storage). Exercises the server integration in
 // src/server.ts, which the jsdom suite cannot reach. The nova plugin runs
 // in ssr mode so specs can hand JSX <Route> trees to the collector, and

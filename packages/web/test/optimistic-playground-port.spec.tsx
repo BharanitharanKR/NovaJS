@@ -7,7 +7,7 @@
  * only. The DOM is sampled on a fine timer into a deduped timeline.
  */
 import { describe, expect, test } from "vitest";
-import { action, createOptimisticStore, createRenderEffect, deep, Loading } from "nova-js";
+import { action, createOptimisticStore, createRenderEffect, deep, Loading } from "@nova_js/core";
 import { render } from "../src/index.js";
 
 const S = 30; // 1 playground second

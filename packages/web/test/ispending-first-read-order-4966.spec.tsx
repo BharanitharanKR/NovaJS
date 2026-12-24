@@ -6,7 +6,7 @@
 // a mounted binding updates while the fetch is in flight, as it does when it
 // is read before the check (F-6, D-23: either read order).
 import { test, expect } from "vitest";
-import { Loading, createProjection, createSignal, isPending, flush } from "nova-js";
+import { Loading, createProjection, createSignal, isPending, flush } from "@nova_js/core";
 import { render } from "../src/index.js";
 const tick = async () => {
   for (let i = 0; i < 4; i++) {

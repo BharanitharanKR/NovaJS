@@ -12,7 +12,7 @@
  * needs — with a dev-only console.error explaining why hydration stopped.
  */
 import { afterEach, describe, expect, test, vi } from "vitest";
-import { flush } from "nova-js";
+import { flush } from "@nova_js/core";
 import { hydrate } from "@nova_js/web";
 
 const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));

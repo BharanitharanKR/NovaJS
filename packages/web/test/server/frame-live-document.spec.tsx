@@ -11,7 +11,7 @@
 // pinned in document-live-holes.spec).
 import { describe, expect, test, vi } from "vitest";
 import { renderToStream, Loading } from "@nova_js/web";
-import { createMemo, OBSERVE } from "nova-js";
+import { createMemo, OBSERVE } from "@nova_js/core";
 import { frameTransformDirectResult, ServerComponentPlugin } from "../../frames/src/frame-sink.js";
 
 const LIVE_SOURCE = Symbol.for("nova.LiveSource");

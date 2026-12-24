@@ -10,7 +10,7 @@
  * that loads as soon as its link is parsed still finds the template.
  */
 import * as r from "../../src/server.js";
-import { sharedConfig } from "nova-js/internal";
+import { sharedConfig } from "@nova_js/core/internal";
 
 globalThis.TextEncoder = function () {
   return { encode: v => v };

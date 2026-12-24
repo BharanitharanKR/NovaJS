@@ -45,7 +45,7 @@ async function measure(stub) {
   );
   const bundle = await rollup({
     input: virtual,
-    external: id => id === "nova-js" || id.startsWith("nova-js/"),
+    external: id => id === "@nova_js/core" || id.startsWith("@nova_js/core/"),
     treeshake: { moduleSideEffects: "no-external" },
     plugins: [
       ...(stub ? [claimsStub] : []),

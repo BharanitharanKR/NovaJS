@@ -20,7 +20,7 @@
 // shape a live page is in once `live()`'s preload-at-call has landed;
 // `tier-wire-preload.spec` pins the load itself.
 import { afterEach, beforeAll, describe, expect, test, vi } from "vitest";
-import { createRoot, Loading } from "nova-js";
+import { createRoot, Loading } from "@nova_js/core";
 import { dynamic } from "../src/index.js";
 import { installServerComponents } from "../frames/src/client.js";
 import { prepareTier } from "../frames/src/frame-client.js";

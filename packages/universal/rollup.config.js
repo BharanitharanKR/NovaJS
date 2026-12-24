@@ -20,7 +20,7 @@ const plugins = [
   })
 ];
 
-// Two literals, three tiers (mirrors nova-js): dev sets both, observe sets
+// Two literals, three tiers (mirrors @nova_js/core): dev sets both, observe sets
 // only "_NOVA_OBSERVE_" (the renderer-effect labels survive, checks fold),
 // prod neither. Both must be replaced in every build.
 const replaceFlags = (isDev, isObserve) =>
@@ -34,7 +34,7 @@ const replaceFlags = (isDev, isObserve) =>
 const build = (name, isDev, isObserve) => ({
   input: "src/index.ts",
   output: { file: `dist/${name}.js`, format: "es" },
-  external: ["nova-js", "nova-js/internal"],
+  external: ["@nova_js/core", "@nova_js/core/internal"],
   plugins: [replaceFlags(isDev, isObserve)].concat(plugins)
 });
 

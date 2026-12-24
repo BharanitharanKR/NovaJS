@@ -4035,7 +4035,7 @@ export { NoHydrateContext };
 // touched it last, so an async failure would reach another request's hook.
 // Prod-tier code throughout: no `OBSERVE`, no finding text.
 const SAFE_ERROR = Symbol.for("nova.SafeError");
-const SERVER_ERRORS = Symbol.for("nova-js/server/errors");
+const SERVER_ERRORS = Symbol.for("@nova_js/core/server/errors");
 const REQUEST_CONTEXT = Symbol.for("nova.RequestContext");
 const GENERIC_SERVER_ERROR_MESSAGE = "Internal Server Error";
 
@@ -4946,7 +4946,7 @@ export interface ClientErrorsConfig {
 }
 export function configureClientErrors(_config: ClientErrorsConfig): void {}
 /** @internal */
-export const ROOT_ERROR_HOOK: unique symbol = Symbol.for("nova-js/root-error-hook") as any;
+export const ROOT_ERROR_HOOK: unique symbol = Symbol.for("@nova_js/core/root-error-hook") as any;
 
 export function resolve<T>(fn: () => T): Promise<T> {
   throw new Error("resolve is not implemented on the server");

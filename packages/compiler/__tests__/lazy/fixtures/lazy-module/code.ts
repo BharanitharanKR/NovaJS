@@ -1,4 +1,4 @@
-import { lazy, lazyModule } from "nova-js";
+import { lazy, lazyModule } from "@nova_js/core";
 
 const Page = lazy(() => import("./Page"));
 const admin = lazyModule(() => import("./admin/routes"));

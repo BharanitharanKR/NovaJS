@@ -3,7 +3,7 @@
  * @vitest-environment jsdom
  */
 import { test, expect } from "vitest";
-import { For, Loading, action, createOptimisticStore, refresh, flush } from "nova-js";
+import { For, Loading, action, createOptimisticStore, refresh, flush } from "@nova_js/core";
 import { render } from "../src/index.js";
 
 // #4988: four unanswered guesses on row 0 of a keyed optimistic store. A guess

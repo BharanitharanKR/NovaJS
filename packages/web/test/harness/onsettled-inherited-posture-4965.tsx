@@ -8,7 +8,7 @@
  * test/server/onsettled-inherited-posture-4965.gen.spec.tsx writes the
  * chunks test/hydration/onsettled-inherited-posture-4965.spec.tsx replays.
  */
-import { Show, createMemo, createSignal, latest, onSettled } from "nova-js";
+import { Show, createMemo, createSignal, latest, onSettled } from "@nova_js/core";
 import { isServer } from "@nova_js/web";
 
 // A live source branded as @nova_js/router's liveQuery brands one: the server

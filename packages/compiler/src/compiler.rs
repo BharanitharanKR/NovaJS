@@ -693,12 +693,12 @@ export const View = props => <div class={props.kind} onClick={props.onClick}>
     #[test]
     fn compile_program_keeps_the_import_source_gate_and_coverage_pragmas() {
         let gated = CompileOptions {
-            require_import_source: Some("nova-js".into()),
+            require_import_source: Some("@nova_js/core".into()),
             ..CompileOptions::default()
         };
         let skipped = "export const view = <div />;";
         assert_eq!(compile_parsed(skipped, &gated).code, skipped);
-        let opted_in = "/** @jsxImportSource nova-js */\nexport const view = <div>{a()}</div>;";
+        let opted_in = "/** @jsxImportSource @nova_js/core */\nexport const view = <div>{a()}</div>;";
         assert_eq!(
             compile_parsed(opted_in, &gated),
             compile(opted_in, &gated).unwrap()
@@ -1046,7 +1046,7 @@ export const view = <>
             &CompileOptions {
                 filename: Some("skip.tsrx".into()),
                 syntax: Syntax::Tsrx,
-                require_import_source: Some("nova-js".into()),
+                require_import_source: Some("@nova_js/core".into()),
                 source_map: true,
                 ..CompileOptions::default()
             },

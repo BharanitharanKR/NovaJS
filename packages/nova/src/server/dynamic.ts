@@ -5,7 +5,7 @@ import { sharedConfig } from "./shared.js";
 import { NotReadyError, createMemo, untrack } from "./signals.js";
 
 /**
- * Options for `dynamicComponent`. Same members as the client type; `nova-js`
+ * Options for `dynamicComponent`. Same members as the client type; `@nova_js/core`
  * publishes the client declaration.
  */
 export interface DynamicOptions {
@@ -226,7 +226,7 @@ function classifyLanding(resolved: any) {
  * The server twin of `dynamicComponent`. Same owner shape as `dynamic` on
  * both sides (factory / value / render memos), so hydration ids agree
  * whichever of the two mounts the same value. One signature with the client
- * (including `AsyncIterable`); `nova-js` ships a single types file.
+ * (including `AsyncIterable`); `@nova_js/core` ships a single types file.
  */
 export const dynamicComponent = dynamicCore as {
   <C extends Component<any>>(

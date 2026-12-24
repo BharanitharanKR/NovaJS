@@ -8,7 +8,7 @@
 // abort firing `request.signal` on the server — is the runtime's, exercised
 // by its own suites; this example only forwards the signal.
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { flush } from "nova-js";
+import { flush } from "@nova_js/core";
 import { render } from "@nova_js/web";
 import {
   captureArtifact,

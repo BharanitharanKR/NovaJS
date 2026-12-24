@@ -1,4 +1,4 @@
-import { lazy } from "nova-js";
+import { lazy } from "@nova_js/core";
 function scope() {
   const lazy = fn => fn;
   return lazy(() => import("./Shadowed"));

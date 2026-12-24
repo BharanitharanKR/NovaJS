@@ -17,7 +17,7 @@
 //               re-applied these).
 
 import { afterAll, bench } from "vitest";
-import { createRoot, createSignal, createStore, flush } from "nova-js";
+import { createRoot, createSignal, createStore, flush } from "@nova_js/core";
 import { insert } from "../src/index.js";
 
 const N = 500;

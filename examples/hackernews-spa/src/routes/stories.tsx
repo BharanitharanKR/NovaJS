@@ -5,7 +5,7 @@ import {
   type RouteProps,
   type SearchParams
 } from "@nova_js/router";
-import { For, Show, createMemo } from "nova-js";
+import { For, Show, createMemo } from "@nova_js/core";
 import Story from "~/components/story";
 import * as hn from "~/server/hn";
 import type { StoryTypes } from "~/types";

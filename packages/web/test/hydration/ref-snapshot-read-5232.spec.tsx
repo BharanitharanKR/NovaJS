@@ -11,7 +11,7 @@
  * (ssr generate, hydratable); a lowered `<Show>` numbers its keys differently.
  */
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
-import { createSignal, enableHydration, Errored, flush, Loading, Show } from "nova-js";
+import { createSignal, enableHydration, Errored, flush, Loading, Show } from "@nova_js/core";
 import { Dynamic, hydrate, render } from "@nova_js/web";
 
 enableHydration();

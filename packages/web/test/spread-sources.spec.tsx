@@ -11,7 +11,7 @@
  */
 import { describe, expect, test } from "vitest";
 import { render, spread } from "@nova_js/web";
-import { createSignal, createStore, flush, merge, omit } from "nova-js";
+import { createSignal, createStore, flush, merge, omit } from "@nova_js/core";
 
 const mount = (el: () => any) => {
   const container = document.createElement("div");

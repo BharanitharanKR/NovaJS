@@ -1,6 +1,6 @@
 import { render, hydrate } from "@nova_js/web";
 import * as web from "@nova_js/web";
-import { render as domRender } from "nova-js/web";
+import { render as domRender } from "@nova_js/core/web";
 const _cleanup = render(() => 1, document.body);
 if (import.meta.hot) import.meta.hot.dispose(_cleanup);
 const _cleanup2 = hydrate(() => 2, document.body);
@@ -19,5 +19,5 @@ if (ready) {
 	if (import.meta.hot) import.meta.hot.dispose(_cleanup5);
 }
 // This plugin version only matches render/hydrate from @nova_js/web;
-// nova-js/web render is left alone (frozen behavior).
+// @nova_js/core/web render is left alone (frozen behavior).
 domRender(() => 7, el5);

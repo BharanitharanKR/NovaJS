@@ -12,8 +12,8 @@ import { afterEach, expect, test, vi } from "vitest";
 import { readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { flush, onHydrationEnd } from "nova-js";
-import { sharedConfig } from "nova-js/internal";
+import { flush, onHydrationEnd } from "@nova_js/core";
+import { sharedConfig } from "@nova_js/core/internal";
 import { hydrate } from "@nova_js/web";
 import { createDismissApp } from "../harness/client-only-dismiss.jsx";
 

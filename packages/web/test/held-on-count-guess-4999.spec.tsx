@@ -3,7 +3,7 @@
  * @vitest-environment jsdom
  */
 import { test, expect } from "vitest";
-import { For, Loading, action, createSignal, createOptimisticStore, flush } from "nova-js";
+import { For, Loading, action, createSignal, createOptimisticStore, flush } from "@nova_js/core";
 import { render } from "../src/index.js";
 
 const tick = async () => {

@@ -1,5 +1,5 @@
-import type { Component, Element, ParentProps, ResolvedChildren } from "nova-js";
-import { children, createSignal, Show } from "nova-js";
+import type { Component, Element, ParentProps, ResolvedChildren } from "@nova_js/core";
+import { children, createSignal, Show } from "@nova_js/core";
 
 const [value] = createSignal(1);
 

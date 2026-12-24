@@ -34,7 +34,7 @@
  *
  * Runs the runtimes from source (the dev tier: the default is fidelity, so a
  * hook's mapping is visible against the original). The server-function
- * runtime is its built production artifact, whose `nova-js/internal`
+ * runtime is its built production artifact, whose `@nova_js/core/internal`
  * resolves to the same engine this render uses — one verdict cache, which
  * is what the direct-call case pins.
  */
@@ -53,7 +53,7 @@ import {
   respond,
   type ServerErrorContext
 } from "@nova_js/web";
-import { NotReadyError, createMemo } from "nova-js";
+import { NotReadyError, createMemo } from "@nova_js/core";
 import {
   createServerReference,
   handleServerFunctionRequest,

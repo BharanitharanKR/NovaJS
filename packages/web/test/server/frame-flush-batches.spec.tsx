@@ -10,7 +10,7 @@
  * one, so every write still lands, in order.
  */
 import { describe, expect, it } from "vitest";
-import { createMemo } from "nova-js";
+import { createMemo } from "@nova_js/core";
 import { Loading, useHead } from "@nova_js/web";
 import { createFrameSink, renderServerComponent } from "../../frames/src/frame-sink.js";
 import { writes } from "./wire.js";

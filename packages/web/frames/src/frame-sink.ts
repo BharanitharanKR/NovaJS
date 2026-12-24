@@ -53,7 +53,14 @@
  * not active scripts (the reason the frame consumer must not reuse the $df*
  * helpers).
  */
-import { createOwner, createMemo, getOwner, runWithOwner, NoHydration, Hydration } from "nova-js";
+import {
+  createOwner,
+  createMemo,
+  getOwner,
+  runWithOwner,
+  NoHydration,
+  Hydration
+} from "@nova_js/core";
 import {
   sharedConfig,
   runInServerComponentScope,
@@ -62,7 +69,7 @@ import {
   creationStamp,
   shareAsyncIterable,
   trackFillReads
-} from "nova-js/internal";
+} from "@nova_js/core/internal";
 
 // EXPERIMENTAL — the frames/server-components surface ships as an
 // experimental preview, excluded from the 2.0 stability guarantee: API

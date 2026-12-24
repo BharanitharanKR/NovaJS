@@ -15,14 +15,14 @@ const root = join(here, "..");
 
 const SHIMMED = ["@nova_js/web", "@nova_js/web/server-functions"];
 const EXT = "\0ext:";
-// nova-js stays external (its cost is counted separately), but app bundlers
+// @nova_js/core stays external (its cost is counted separately), but app bundlers
 // see `const DEV = undefined` from nova's production build and fold `DEV &&`
 // branches away — replicate that folding for our source.
 const devFold = {
   name: "dev-fold",
   transform(code, id) {
     if (id.includes("/src/"))
-      return code.replace(/import \{ DEV \} from "nova-js";/, "const DEV = undefined;");
+      return code.replace(/import \{ DEV \} from "@nova_js\/core";/, "const DEV = undefined;");
   }
 };
 const webShim = {
@@ -61,8 +61,14 @@ const stubs = {
     transform(code, id) {
       if (id.endsWith("/src/routers/history.ts"))
         return code
-          .replace(/function saveCurrentDepth\(\) \{[\s\S]*?\n\}/m, "function saveCurrentDepth() {}")
-          .replace(/function keepDepth\(state\) \{[\s\S]*?\n\}/m, "function keepDepth(state) { return state; }")
+          .replace(
+            /function saveCurrentDepth\(\) \{[\s\S]*?\n\}/m,
+            "function saveCurrentDepth() {}"
+          )
+          .replace(
+            /function keepDepth\(state\) \{[\s\S]*?\n\}/m,
+            "function keepDepth(state) { return state; }"
+          )
           .replace(
             /function notifyIfNotBlocked\([\s\S]*?\n\}/m,
             "function notifyIfNotBlocked(notify) { return () => notify(); }"
@@ -98,7 +104,7 @@ async function measure(stub) {
   );
   const bundle = await rollup({
     input: virtual,
-    external: id => id === "nova-js" || id.startsWith("nova-js/"),
+    external: id => id === "@nova_js/core" || id.startsWith("@nova_js/core/"),
     treeshake: { moduleSideEffects: "no-external" },
     plugins: [
       ...(stub ? [{ name: "stub", ...stub }] : []),
@@ -124,13 +130,16 @@ async function measure(stub) {
 }
 
 const base = await measure(null);
-console.log(`baseline        min ${(base.min / 1024).toFixed(2)} KB  gzip ${(base.gz / 1024).toFixed(2)} KB`);
+console.log(
+  `baseline        min ${(base.min / 1024).toFixed(2)} KB  gzip ${(base.gz / 1024).toFixed(2)} KB`
+);
 for (const [name, stub] of Object.entries(stubs)) {
   if (!stub) continue;
   const r = await measure(stub);
   console.log(
     `${name.padEnd(15)} costs  min ${((base.min - r.min) / 1024).toFixed(2)} KB  gzip ${(
-      (base.gz - r.gz) / 1024
+      (base.gz - r.gz) /
+      1024
     ).toFixed(2)} KB`
   );
 }

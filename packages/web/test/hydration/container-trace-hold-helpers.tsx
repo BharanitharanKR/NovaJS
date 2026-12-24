@@ -50,7 +50,7 @@
  */
 import { expect, vi } from "vitest";
 import { createStream } from "seroval";
-import { createSignal, flush, Loading, untrack } from "nova-js";
+import { createSignal, flush, Loading, untrack } from "@nova_js/core";
 import { getFrameHost, installServerComponents } from "../../frames/src/client.js";
 import { prepareTier, tierLoads } from "../../frames/src/frame-client.js";
 

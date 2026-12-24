@@ -6,7 +6,14 @@
  */
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { renderToStream } from "@nova_js/web";
-import { createComponent as h, createContext, createMemo, Errored, Loading, Show } from "nova-js";
+import {
+  createComponent as h,
+  createContext,
+  createMemo,
+  Errored,
+  Loading,
+  Show
+} from "@nova_js/core";
 
 const delay = <T,>(ms: number, v?: T) => new Promise<T>(r => setTimeout(() => r(v as T), ms));
 

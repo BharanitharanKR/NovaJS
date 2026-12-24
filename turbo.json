@@ -16,30 +16,30 @@
     },
     "@nova_js/diagnostics#build": {
       // Runtime imports are `@nova_js/signals` only; the record tables are
-      // typed off `nova-js`'s and `@nova_js/web`'s catalogue augmentations,
+      // typed off `@nova_js/core`'s and `@nova_js/web`'s catalogue augmentations,
       // so their generated declarations must exist first.
       "dependsOn": [
         "@nova_js/signals#build",
         "@nova_js/signals#types",
-        "nova-js#types",
+        "@nova_js/core#types",
         "@nova_js/web#types"
       ],
       "outputs": ["dist/**"]
     },
-    "nova-js#build": {
+    "@nova_js/core#build": {
       "dependsOn": ["@nova_js/signals#build", "@nova_js/signals#types"],
       "outputs": ["dist/**", "**/dist/**", "skills/nova-2.0-cheatsheet/**"]
     },
-    "nova-js#types": {
+    "@nova_js/core#types": {
       "dependsOn": ["@nova_js/signals#types"],
       "outputs": ["types/**", "**/types/**"]
     },
     "@nova_js/web#link": {
-      "dependsOn": ["nova-js#build"],
+      "dependsOn": ["@nova_js/core#build"],
       "outputs": []
     },
     "@nova_js/web#build": {
-      "dependsOn": ["nova-js#types", "@nova_js/web#link", "@nova_js/web#types"],
+      "dependsOn": ["@nova_js/core#types", "@nova_js/web#link", "@nova_js/web#types"],
       "outputs": ["dist/**", "**/dist/**"]
     },
     "@nova_js/h#link": {
@@ -51,7 +51,7 @@
       "outputs": ["dist/**", "**/dist/**"]
     },
     "@nova_js/element#build": {
-      "dependsOn": ["nova-js#types", "@nova_js/web#types"]
+      "dependsOn": ["@nova_js/core#types", "@nova_js/web#types"]
     },
     "types": {
       "dependsOn": ["^types"],
@@ -75,15 +75,15 @@
       "dependsOn": ["@nova_js/signals#build"],
       "outputs": []
     },
-    "nova-js#test": {
-      // `nova-js#types`: internal-surface.spec.ts reads the GENERATED
+    "@nova_js/core#test": {
+      // `@nova_js/core#types`: internal-surface.spec.ts reads the GENERATED
       // declarations — what `stripInternal` did or did not keep is the thing
       // under test (see src/internal.ts).
-      "dependsOn": ["@nova_js/signals#build", "nova-js#build", "nova-js#types"],
+      "dependsOn": ["@nova_js/signals#build", "@nova_js/core#build", "@nova_js/core#types"],
       "outputs": []
     },
     "@nova_js/web#test": {
-      "dependsOn": ["nova-js#build", "@nova_js/web#build"],
+      "dependsOn": ["@nova_js/core#build", "@nova_js/web#build"],
       "outputs": []
     },
     "@nova_js/h#test": {
@@ -95,18 +95,18 @@
       "outputs": []
     },
     "@nova_js/universal#test": {
-      "dependsOn": ["nova-js#build", "@nova_js/universal#build"],
+      "dependsOn": ["@nova_js/core#build", "@nova_js/universal#build"],
       "outputs": []
     },
     // The Vite plugin keeps @nova_js/compiler external (loaded at run time),
     // so its own build only needs the runtime's declarations — not a Rust
     // toolchain. Build the compiler with `pnpm build:compiler`.
     "@nova_js/vite-plugin#build": {
-      "dependsOn": ["nova-js#build", "nova-js#types", "@nova_js/web#build", "@nova_js/web#types"],
+      "dependsOn": ["@nova_js/core#build", "@nova_js/core#types", "@nova_js/web#build", "@nova_js/web#types"],
       "outputs": ["dist/**"]
     },
     "@nova_js/router#build": {
-      "dependsOn": ["nova-js#build", "nova-js#types", "@nova_js/web#build", "@nova_js/web#types", "@nova_js/babel-plugin#build"],
+      "dependsOn": ["@nova_js/core#build", "@nova_js/core#types", "@nova_js/web#build", "@nova_js/web#types", "@nova_js/babel-plugin#build"],
       "outputs": ["dist/**"]
     },
     "@nova_js/babel-plugin#build": {
@@ -115,15 +115,15 @@
     // These suites load the packages' built output, so they must not run
     // while a dependency's build is rewriting its dist/.
     "@nova_js/vite-plugin#test": {
-      "dependsOn": ["@nova_js/vite-plugin#build", "nova-js#build", "@nova_js/web#build"],
+      "dependsOn": ["@nova_js/vite-plugin#build", "@nova_js/core#build", "@nova_js/web#build"],
       "outputs": []
     },
     "@nova_js/router#test": {
-      "dependsOn": ["@nova_js/vite-plugin#build", "nova-js#build", "@nova_js/web#build"],
+      "dependsOn": ["@nova_js/vite-plugin#build", "@nova_js/core#build", "@nova_js/web#build"],
       "outputs": []
     },
     "chat-client-example#test": {
-      "dependsOn": ["@nova_js/vite-plugin#build", "nova-js#build", "@nova_js/web#build", "@nova_js/diagnostics#build"],
+      "dependsOn": ["@nova_js/vite-plugin#build", "@nova_js/core#build", "@nova_js/web#build", "@nova_js/diagnostics#build"],
       "outputs": []
     },
     "@nova_js/babel-plugin#test": {
@@ -136,14 +136,14 @@
     "test-integration#test": {
       "dependsOn": [
         "@nova_js/signals#build",
-        "nova-js#build",
+        "@nova_js/core#build",
         "@nova_js/web#build",
         "@nova_js/h#build",
         "@nova_js/html#build",
         "@nova_js/universal#build"
       ]
     },
-    "nova-js#test-types": {
+    "@nova_js/core#test-types": {
       "outputs": [],
       "dependsOn": ["types"]
     },

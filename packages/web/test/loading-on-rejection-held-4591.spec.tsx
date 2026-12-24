@@ -10,7 +10,7 @@
  * answer for `s1 = 0` never shows beside `s1=2`.
  */
 import { render } from "../src/index.js";
-import { createMemo, createSignal, Errored, flush, Loading, Show } from "nova-js";
+import { createMemo, createSignal, Errored, flush, Loading, Show } from "@nova_js/core";
 import { expect, it } from "vitest";
 
 const tick = async () => {

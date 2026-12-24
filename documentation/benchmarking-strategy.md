@@ -418,9 +418,9 @@ bench/next-<date> ~/Development/nova-next-bench <sha>` — a worktree cannot
 check out `next` itself while the main checkout is on it, hence the branch),
 `pnpm install --frozen-lockfile`, `pnpm --filter @nova_js/compiler build`
 (native binary, needs cargo, ~30 s), then
-`pnpm turbo run build --filter=@nova_js/signals --filter=nova-js
+`pnpm turbo run build --filter=@nova_js/signals --filter=@nova_js/core
 --filter=@nova_js/web --filter=@nova_js/babel-plugin` (~25 s).
-In the fork's `pnpm-workspace.yaml` `overrides:` block, point `nova-js`,
+In the fork's `pnpm-workspace.yaml` `overrides:` block, point `@nova_js/core`,
 `@nova_js/web`, `@nova_js/signals`, `@nova_js/compiler` and
 `@nova_js/babel-plugin` at `link:../nova-next-bench/packages/<name>`,
 then `pnpm install --no-frozen-lockfile` (the fork is on pnpm 12; ~40 s

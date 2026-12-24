@@ -241,7 +241,7 @@ export interface TransformRefreshOptions {
    */
   filename?: string;
   /**
-   * Selects the HMR API — the runtime modes `nova-js/refresh` knows:
+   * Selects the HMR API — the runtime modes `@nova_js/core/refresh` knows:
    * `import.meta.hot` (vite), or `module.hot` / `import.meta.webpackHot`
    * (standard: webpack, Rspack — the runtime probes for whichever exists).
    * @default "standard"
@@ -265,7 +265,7 @@ export interface TransformRefreshOptions {
   jsx?: false;
   /**
    * Module the runtime helpers (`$$registry`, `$$component`, `$$refresh`,
-   * `$$decline`) are imported from. The dev-only `nova-js/refresh` entry
+   * `$$decline`) are imported from. The dev-only `@nova_js/core/refresh` entry
    * exposes the same frozen ABI.
    * @default "nova-refresh"
    */
@@ -287,7 +287,7 @@ export function transformRefreshAsync(
  * after the identifier they are declared as. `const [count, setCount] =
  * createSignal(0)` becomes `createSignal(0, { name: "count" })`; inside a
  * non-component function the name is prefixed with that function's
- * (`createCounter.count`). Only calls resolving to imports from `nova-js` /
+ * (`createCounter.count`). Only calls resolving to imports from `@nova_js/core` /
  * `@nova_js/signals` are named, and an explicit `name` is never overridden.
  * Plain JavaScript in and out, so it applies to `.ts`/`.js` modules too.
  * This standalone pass is the single owner of primitive naming: the build

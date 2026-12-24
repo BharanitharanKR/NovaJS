@@ -4,10 +4,10 @@
 // navigation transition (lazy import -> profile -> gated record). The gate
 // memo re-runs mid-transition when the profile query re-reads (query()
 // returns a fresh `.then` chain per read), superseding the record's
-// in-flight fetch while re-parking on the profile. On nova-js < 2.0.0-rc.6
+// in-flight fetch while re-parking on the profile. On @nova_js/core < 2.0.0-rc.6
 // the superseded flight's stale self pending-source wedged the settle walk
 // and the Loading fallback never resolved (solidjs/solid#3226).
-import { createContext, createMemo, Errored, lazy, Loading, Show, useContext } from "nova-js";
+import { createContext, createMemo, Errored, lazy, Loading, Show, useContext } from "@nova_js/core";
 import { render } from "@nova_js/web";
 import type { JSX } from "@nova_js/web";
 import { vi } from "vitest";

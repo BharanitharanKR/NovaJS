@@ -2,7 +2,7 @@
  * @jsxImportSource @nova_js/web
  */
 import { describe, expect, test } from "vitest";
-import { Errored } from "nova-js";
+import { Errored } from "@nova_js/core";
 import { Dynamic, renderToString, ssrElement } from "@nova_js/web";
 
 // A spread's keys and a dynamic tag are runtime strings. The HTML tokenizer

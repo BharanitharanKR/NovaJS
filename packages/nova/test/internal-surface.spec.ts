@@ -3,14 +3,14 @@ import { resolve } from "node:path";
 import { expect, test } from "vitest";
 
 // The merge()/omit() view protocol and the server-scope seams are consumed by
-// `@nova_js/web` / `@nova_js/universal` through `nova-js/internal`. They are
+// `@nova_js/web` / `@nova_js/universal` through `@nova_js/core/internal`. They are
 // exported from the main entries at runtime (so that subpath shares this
 // module's state) but marked `@internal`, and `stripInternal` keeps them out
 // of the DECLARATIONS — that is what makes them not-public for TypeScript.
 //
 // This pins the boundary: a name added back to a main entry without an
 // `@internal` tag fails here, which is how #3454 leaked eleven of these onto
-// the `nova-js` surface without anyone noticing.
+// the `@nova_js/core` surface without anyone noticing.
 const INTERNAL = [
   // view protocol (pure @nova_js/signals, re-exported by src/internal.ts)
   "mergeSources",
@@ -54,11 +54,11 @@ const INTERNAL = [
 ];
 
 // The container-trace materializer's seams: exported from the client entry at
-// runtime (so `nova-js/internal/container-trace` shares this module's
+// runtime (so `@nova_js/core/internal/container-trace` shares this module's
 // state), `@internal`, and declared NOWHERE public — that entry types them
 // itself. The patch protocol, and the hydration helpers the store adapter
 // module that entry bundles its own copy of (client/store-hydration.ts)
-// reads back from the one `nova-js` instance. Checked against the main
+// reads back from the one `@nova_js/core` instance. Checked against the main
 // declarations only.
 const CONTAINER_TRACE_SEAMS = [
   "applyPatches",
@@ -107,7 +107,7 @@ test.each([
   expect(PUBLIC_FORMER_SEAMS.filter(name => !mentions(declarations, name))).toEqual([]);
 });
 
-test("nova-js/internal's declarations carry the protocol and the seams", () => {
+test("@nova_js/core/internal's declarations carry the protocol and the seams", () => {
   const declarations = read("internal.d.ts");
   const missing = INTERNAL.filter(name => !mentions(declarations, name));
   expect(missing).toEqual([]);
@@ -115,9 +115,9 @@ test("nova-js/internal's declarations carry the protocol and the seams", () => {
 
 // The materializer is its own entry (the store engine it builds on must be
 // assignable to a lazy chunk, which a re-export from the flat main module or
-// from `nova-js/internal` would prevent); the subpath declares it, and
+// from `@nova_js/core/internal` would prevent); the subpath declares it, and
 // neither eager entry does.
-test("nova-js/internal/container-trace declares the materializer; nova-js/internal does not", () => {
+test("@nova_js/core/internal/container-trace declares the materializer; @nova_js/core/internal does not", () => {
   expect(mentions(read("client/container-trace.d.ts"), "materializeContainerTrace")).toBe(true);
   expect(mentions(read("internal.d.ts"), "materializeContainerTrace")).toBe(false);
 });

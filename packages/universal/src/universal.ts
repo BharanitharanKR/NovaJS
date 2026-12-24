@@ -11,7 +11,7 @@ import {
   flush,
   getOwner,
   $PROXY
-} from "nova-js";
+} from "@nova_js/core";
 import {
   viewOf,
   OmitView,
@@ -24,7 +24,7 @@ import {
   SOURCE_OMIT,
   SOURCE_PROXY,
   SOURCE_MEMO
-} from "nova-js/internal";
+} from "@nova_js/core/internal";
 
 export interface RendererOptions<NodeType> {
   createElement(tag: string, staticProps?: Record<string, unknown>): NodeType;

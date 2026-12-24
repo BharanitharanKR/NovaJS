@@ -14,8 +14,8 @@ import { afterEach, describe, expect, test, vi } from "vitest";
 import { readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { flush } from "nova-js";
-import { sharedConfig } from "nova-js/internal";
+import { flush } from "@nova_js/core";
+import { sharedConfig } from "@nova_js/core/internal";
 import { hydrate } from "@nova_js/web";
 import { createNavApp } from "../harness/nav-before-resume.jsx";
 

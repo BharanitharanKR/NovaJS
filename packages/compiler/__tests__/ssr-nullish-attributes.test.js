@@ -19,8 +19,8 @@ export const SpreadObjects = p => <div style={{ ...p.style }} class={{ ...p.clas
 async function loadRuntime(code, generate = "ssr") {
   const aliases = {
     "@nova_js/web": `packages/web/src/${generate === "ssr" ? "index.server.ts" : "index.ts"}`,
-    "nova-js": `packages/nova/src/${generate === "ssr" ? "server/index.ts" : "index.ts"}`,
-    "nova-js/internal": "packages/nova/src/internal.ts",
+    "@nova_js/core": `packages/nova/src/${generate === "ssr" ? "server/index.ts" : "index.ts"}`,
+    "@nova_js/core/internal": "packages/nova/src/internal.ts",
     "@nova_js/signals": "packages/signals/src/index.ts"
   };
   const result = await build({
@@ -36,7 +36,7 @@ async function loadRuntime(code, generate = "ssr") {
         name: "workspace-ssr-runtime",
         setup(esbuild) {
           esbuild.onResolve(
-            { filter: /^(?:@nova_js\/web|nova-js(?:\/internal)?|@nova_js\/signals)$/ },
+            { filter: /^(?:@nova_js\/web|@nova_js\/core(?:\/internal)?|@nova_js\/signals)$/ },
             args => ({ path: path.join(repoRoot, aliases[args.path]) })
           );
           esbuild.onLoad({ filter: /\.ts$/ }, args => {

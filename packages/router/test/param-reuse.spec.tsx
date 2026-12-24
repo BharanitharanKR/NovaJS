@@ -1,4 +1,4 @@
-import { flush, onCleanup } from "nova-js";
+import { flush, onCleanup } from "@nova_js/core";
 import { render } from "@nova_js/web";
 import { describe, expect, it } from "vitest";
 import { createRouter, useNavigate, useParams } from "../src/index.js";

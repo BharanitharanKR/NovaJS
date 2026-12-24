@@ -3,7 +3,7 @@
  * @vitest-environment jsdom
  */
 import { expect, test } from "vitest";
-import { Errored, Loading, createMemo, flush } from "nova-js";
+import { Errored, Loading, createMemo, flush } from "@nova_js/core";
 import { render } from "../src/index.js";
 
 // #5114 (ruled 2026-11-20, D-41 "What it does not say"): a pass stops at its

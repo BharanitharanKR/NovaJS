@@ -1,5 +1,5 @@
 import { claimElement, setAttribute } from "@nova_js/web";
-import { createRoot, createSignal } from "nova-js";
+import { createRoot, createSignal } from "@nova_js/core";
 import { vi } from "vitest";
 import { setRouterFormHandler, setupNativeEvents } from "../../src/data/events.js";
 import { eagerPreload, intentPreload, tapPreload, viewportPreload } from "../../src/preload.js";

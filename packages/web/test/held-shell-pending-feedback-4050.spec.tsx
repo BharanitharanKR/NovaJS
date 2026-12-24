@@ -7,7 +7,15 @@
 // the feedback is a display-ahead read (F-6) and shows now, beside the held
 // page — as it does without the Provider.
 import { expect, test } from "vitest";
-import { Show, createContext, createMemo, createSignal, flush, isPending, latest } from "nova-js";
+import {
+  Show,
+  createContext,
+  createMemo,
+  createSignal,
+  flush,
+  isPending,
+  latest
+} from "@nova_js/core";
 import { render } from "../src/index.js";
 const tick = async () => {
   for (let i = 0; i < 8; i++) await Promise.resolve();

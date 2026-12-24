@@ -3,7 +3,7 @@
 // scheduler outside any Nova transaction, so entries commit immediately
 // even while an action's transition is in flight.
 
-import { createStore } from "nova-js";
+import { createStore } from "@nova_js/core";
 
 export type LogKind = "start" | "success" | "retry" | "interrupt" | "compensate" | "error";
 

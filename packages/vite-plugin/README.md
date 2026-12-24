@@ -24,7 +24,7 @@ Open an issue on [GitHub](https://github.com/BharanitharanKR/NovaJS/issues), and
 ## Requirements
 
 This module is 100% ESM compatible and requires Node.js `>=22.12.0` (the same
-floor as the `nova-js` 2.0 runtime packages).
+floor as the `@nova_js/core` 2.0 runtime packages).
 
 You can check your current Node.js version by running `node -v`. Use a version
 manager such as [Volta](https://volta.sh/) or [nvm](https://github.com/nvm-sh/nvm)
@@ -48,22 +48,22 @@ $ npm run build # builds to /dist
 
 ## Installation
 
-Install `vite` and `@nova_js/vite-plugin` as dev dependencies, and Nova's runtime, `nova-js`
+Install `vite` and `@nova_js/vite-plugin` as dev dependencies, and Nova's runtime, `@nova_js/core`
 and `@nova_js/web`, as dependencies. Both runtime packages are peer dependencies of the plugin,
 so you control which Nova version your code is compiled against.
 
 ```bash
 # with npm
 $ npm install -D vite @nova_js/vite-plugin
-$ npm install nova-js @nova_js/web
+$ npm install @nova_js/core @nova_js/web
 
 # with pnpm
 $ pnpm add -D vite @nova_js/vite-plugin
-$ pnpm add nova-js @nova_js/web
+$ pnpm add @nova_js/core @nova_js/web
 
 # with yarn
 $ yarn add -D vite @nova_js/vite-plugin
-$ yarn add nova-js @nova_js/web
+$ yarn add @nova_js/core @nova_js/web
 ```
 
 Add it as plugin to `vite.config.js`
@@ -117,7 +117,7 @@ A [picomatch](https://github.com/micromatch/picomatch) pattern, or array of patt
 - Type: Boolean
 - Default: undefined (development builds under `vite dev`, production builds otherwise)
 
-Use Nova's development builds: the `development` export condition of `nova-js` and
+Use Nova's development builds: the `development` export condition of `@nova_js/core` and
 `@nova_js/web`, which carry the extra checks, warnings and diagnostics, plus the compiler's
 dev output. Left unset, they are used under `vite dev` (and vitest) only. `true` forces them in
 `vite build` too, for example to debug a production bundle with the dev warnings on. `false`
@@ -1367,7 +1367,7 @@ plugin's errors are prefixed `[@nova_js/vite-plugin]`.
 ## Note on HMR
 
 HMR works out of the box under `vite dev`. The refresh transform is compiled
-natively by `@nova_js/compiler` and drives the dev-only `nova-js/refresh`
+natively by `@nova_js/compiler` and drives the dev-only `@nova_js/core/refresh`
 runtime entry that ships with Nova (the standalone
 [nova-refresh](https://github.com/solidjs/solid-refresh) package is no
 longer used). A few things to keep in mind:
@@ -1397,7 +1397,7 @@ This plugin adds `nova` to Vite's `resolve.conditions`. It also scans your depen
 
 ### package.json
 
-Put `nova` before `import` so Vite picks it first. Keep `import` for tools that do not know the `nova` condition. List `nova-js` and `@nova_js/web` as peer dependencies, so the app and the library share one copy.
+Put `nova` before `import` so Vite picks it first. Keep `import` for tools that do not know the `nova` condition. List `@nova_js/core` and `@nova_js/web` as peer dependencies, so the app and the library share one copy.
 
 ```json
 {
@@ -1417,7 +1417,7 @@ Put `nova` before `import` so Vite picks it first. Keep `import` for tools that 
   },
   "peerDependencies": {
     "@nova_js/web": "^2.0.0",
-    "nova-js": "^2.0.0"
+    "@nova_js/core": "^2.0.0"
   }
 }
 ```
@@ -1451,7 +1451,7 @@ TypeScript can write the JSX source and the type declarations in one step. Set `
 
 ### Compiled output
 
-Vite's [library mode](https://vite.dev/guide/build.html#library-mode) builds the `import` entry. Mark `nova-js` and `@nova_js/web` as external so they are not bundled into the library.
+Vite's [library mode](https://vite.dev/guide/build.html#library-mode) builds the `import` entry. Mark `@nova_js/core` and `@nova_js/web` as external so they are not bundled into the library.
 
 ```js
 // vite.config.js
@@ -1462,7 +1462,7 @@ export default defineConfig({
   plugins: [nova()],
   build: {
     lib: { entry: 'src/index.tsx', formats: ['es'], fileName: 'index' },
-    rolldownOptions: { external: [/^nova-js(\/|$)/, /^@nova_js\/web(\/|$)/] },
+    rolldownOptions: { external: [/^@nova_js/core(\/|$)/, /^@nova_js\/web(\/|$)/] },
   },
 });
 ```
@@ -1487,7 +1487,7 @@ The options are the same. Swap the packages and the import, and rename the `soli
 
 ```bash
 $ npm uninstall @solidjs/vite-plugin vite-plugin-solid solid-js @solidjs/web
-$ npm install nova-js @nova_js/web
+$ npm install @nova_js/core @nova_js/web
 $ npm install -D @nova_js/vite-plugin
 ```
 
@@ -1498,14 +1498,14 @@ import nova from '@nova_js/vite-plugin'; // was '@solidjs/vite-plugin'
 export default defineConfig({ plugins: [nova({ nova: { /* was `solid: {}` */ } })] });
 ```
 
-Then replace `solid-js` with `nova-js` and `@solidjs/*` with `@nova_js/*` in your imports and in
+Then replace `solid-js` with `@nova_js/core` and `@solidjs/*` with `@nova_js/*` in your imports and in
 `jsxImportSource`. The plugin requires Vite 8 or 9 and Node.js `>=22.12.0`.
 
 ## Testing
 
 If you are using [vitest](https://vitest.dev/), this plugin already injects the necessary configuration for you. It even automatically detects if you have `@testing-library/jest-dom` installed in your project and automatically adds it to the `setupFiles`. All you need to add (if you want) is `globals`, `coverage`, and other testing configuration of your choice. If you can live without those, enjoy using vitest without the need to configure it yourself.
 
-Tests default to the client posture, regardless of the app's `ssr` flag: DOM codegen, non-hydratable (nothing hydrates in a test), and browser export conditions. The plugin does not set `test.environment`: set `environment: 'jsdom'` (or `'happy-dom'`) for DOM component tests, as Vitest's own default is `node`. `nova-js`, `@nova_js/web` and the packages that import them (such as `@solidjs/testing-library`) are inlined, so their imports resolve the browser build through Vite on any host runtime, Deno included. A server-rendered app needs no `ssr: mode !== 'test'` workaround — DOM component tests just work.
+Tests default to the client posture, regardless of the app's `ssr` flag: DOM codegen, non-hydratable (nothing hydrates in a test), and browser export conditions. The plugin does not set `test.environment`: set `environment: 'jsdom'` (or `'happy-dom'`) for DOM component tests, as Vitest's own default is `node`. `@nova_js/core`, `@nova_js/web` and the packages that import them (such as `@solidjs/testing-library`) are inlined, so their imports resolve the browser build through Vite on any host runtime, Deno included. A server-rendered app needs no `ssr: mode !== 'test'` workaround — DOM component tests just work.
 
 Server-runtime unit tests (server functions, sessions, `renderToString` — anything that needs `isServer` to be `true` and the real server build of the framework) opt out per [vitest project](https://vitest.dev/guide/projects) by setting `test.environment: 'node'` (or `'edge-runtime'`) explicitly. That project gets the server posture end to end: server export conditions, ssr codegen, and the framework inlined so the whole graph — request-event storage included — resolves into one server-build instance. No inline/alias configuration needed. Both postures coexist in one workspace:
 

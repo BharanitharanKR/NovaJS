@@ -27,7 +27,7 @@
  * the preload's own promise (`dynamic(() => p1)` — no third request).
  */
 import { afterEach, describe, expect, test, vi } from "vitest";
-import { createMemo, createRoot, createSignal, Loading } from "nova-js";
+import { createMemo, createRoot, createSignal, Loading } from "@nova_js/core";
 import { dynamic } from "@nova_js/web";
 import { getFrameHost, installServerComponents } from "../../frames/src/client.js";
 import { createServerReference } from "../../server-functions/src/client.js";

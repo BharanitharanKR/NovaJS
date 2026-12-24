@@ -663,7 +663,7 @@ it("isPending inside Loading > Errored fallback does not loop when the source re
     return { promise, resolve, reject };
   }
 
-  // Mirror nova-js `<Show when={isPending(data)}>` exactly: a `condition value`
+  // Mirror @nova_js/core `<Show when={isPending(data)}>` exactly: a `condition value`
   // memo running the `when` expression, a `sync: true` `condition` memo, then the
   // value memo that consumes `condition()`. The intermediate links are normal
   // (untagged); only `data -> condition value` is the pending-observer link.

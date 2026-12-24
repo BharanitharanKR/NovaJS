@@ -57,7 +57,7 @@ describe("secondary passes for another front end's modules", () => {
 
   it("runs the lazy and refresh passes under that filename", () => {
     const lazy = transformLazy(
-      `import { lazy } from "nova-js";\nexport const Page = lazy(() => import("./Page.rx"));\n`,
+      `import { lazy } from "@nova_js/core";\nexport const Page = lazy(() => import("./Page.rx"));\n`,
       { filename: FILENAME }
     );
     expect(lazy.code).toContain("lazy(");

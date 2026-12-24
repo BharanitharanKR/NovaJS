@@ -16,7 +16,7 @@
  * binding, `settled`, `showing`, `resolveServerComponent`),
  * frames/src/client.ts `installServerComponents` (`_$SC.r` and its `c`/`b`
  * tables; `component: fnId => _$SC.r(fnId)` makes the transport's component
- * THE document placeholder), `nova-js` `dynamicCore` (`bindingOf`,
+ * THE document placeholder), `@nova_js/core` `dynamicCore` (`bindingOf`,
  * `resolveBinding`, `sameInstance`, `deliveredAddress`).
  *
  * Identity is read two ways: `COMPONENT_BINDING.component` on every
@@ -26,7 +26,7 @@
  * plain roots (a fill's claim is C1/C10's business).
  */
 import { afterEach, describe, expect, test, vi } from "vitest";
-import { createMemo, createRoot, createSignal, Loading, type Component } from "nova-js";
+import { createMemo, createRoot, createSignal, Loading, type Component } from "@nova_js/core";
 import { dynamic, dynamicComponent, hydrate } from "@nova_js/web";
 import { installServerComponents } from "../../frames/src/client.js";
 import {

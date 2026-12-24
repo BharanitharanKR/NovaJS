@@ -1,8 +1,8 @@
 import { $$component as _$$component } from "nova-refresh";
 import { $$refresh as _$$refresh } from "nova-refresh";
 import { $$registry as _$$registry } from "nova-refresh";
-import * as nova from "nova-js";
-import { createContext } from "nova-js/web";
+import * as nova from "@nova_js/core";
+import { createContext } from "@nova_js/core/web";
 const _REGISTRY = _$$registry();
 export const A = _$$component(_REGISTRY, "A", nova.createContext(0));
 export const B = _$$component(_REGISTRY, "B", createContext({

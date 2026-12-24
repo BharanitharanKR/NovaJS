@@ -4,7 +4,7 @@
  */
 import { afterEach, beforeEach, describe, expect, test } from "vitest";
 import { hydrate } from "@nova_js/web";
-import { createSignal, flush } from "nova-js";
+import { createSignal, flush } from "@nova_js/core";
 
 describe("class hydration", () => {
   const container = document.createElement("div");

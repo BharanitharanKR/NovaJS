@@ -10,7 +10,7 @@
  * and deferred: test/hydration/frame-nested-fill-context*.spec.tsx.)
  */
 import { afterEach, beforeAll, describe, expect, test, vi } from "vitest";
-import { createContext, createRoot, flush, Loading, useContext } from "nova-js";
+import { createContext, createRoot, flush, Loading, useContext } from "@nova_js/core";
 import { dynamic } from "@nova_js/web";
 import { installServerComponents } from "../../frames/src/client.js";
 import { prepareTier } from "../../frames/src/frame-client.js";

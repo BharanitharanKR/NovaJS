@@ -47,7 +47,7 @@ export { strictReadTracked } from "@nova_js/signals";
 export { ROOT_ERROR_HOOK } from "@nova_js/signals";
 // `createOwner`: a bare owner, for the runtimes' own scopes (`NoHydration`,
 // `Portal`, a frame's fill). Exported at runtime (typed for renderers through
-// `nova-js/internal`), `@internal` because application code hosts a scope
+// `@nova_js/core/internal`), `@internal` because application code hosts a scope
 // with `createRoot()` and re-enters one with `runWithOwner()`, as in 1.x.
 /** @internal */
 export { createOwner } from "@nova_js/signals";
@@ -130,7 +130,7 @@ export {
   isHydratable,
   onHydrationEnd
 } from "./client/hydration.js";
-// Seams for the runtimes in this repo, reached through `nova-js/internal`
+// Seams for the runtimes in this repo, reached through `@nova_js/core/internal`
 // (src/internal.ts): exported here at runtime so that entry shares this
 // module's state, `@internal` so they are stripped from the declarations.
 /** @internal */
@@ -138,11 +138,11 @@ export { sharedConfig } from "./client/hydration.js";
 // The server-component half of hydration (the hold, the claim window,
 // fragment ownership, the ledger's published answer): installed by the
 // integration that owns server markup wholesale (`@nova_js/web/frames`'
-// client, through `nova-js/internal`), so a page without one carries none
+// client, through `@nova_js/core/internal`), so a page without one carries none
 // of it. Runtime export so that entry shares this module's state.
 /** @internal */
 export { enableServerComponentHydration } from "./client/hydration.js";
-// The container-trace materializer's seams (`nova-js/internal/container-trace`,
+// The container-trace materializer's seams (`@nova_js/core/internal/container-trace`,
 // a separate dist entry so the store engine it builds on stays in a lazy
 // chunk): the projection patch protocol, and the hydration helpers the store
 // adapter module (client/store-hydration.ts) reads — that entry bundles its
@@ -172,7 +172,7 @@ export {
 /** @internal */
 export { $DEVCOMP } from "./client/core.js";
 // The boundary primitives behind `Errored`, `Loading` and `Reveal`: exported
-// at runtime (typed for renderers through `nova-js/internal`), `@internal`
+// at runtime (typed for renderers through `@nova_js/core/internal`), `@internal`
 // because application code should use the components.
 /** @internal */
 export {
@@ -269,7 +269,7 @@ export const DEV: Dev | undefined = IS_DEV ? _DEV : undefined;
 // types and the findings'. Here so the code that reaches for
 // `OBSERVE.attribution.withOrigin` finds `NavigationRef` beside it, and a
 // `records.subscribe` listener types from this import alone. The engine's
-// records (`RerunEvent`, `HoldEvent`, …) are `nova-js/attribution`'s, with
+// records (`RerunEvent`, `HoldEvent`, …) are `@nova_js/core/attribution`'s, with
 // the engine; `ChangeOrigin` is the one of them a slot method returns
 // (`currentOrigin`), so it is here too.
 export type {
@@ -302,7 +302,7 @@ export type {
 // that module declares: the published types resolve to THIS entry under
 // every condition, so this re-export is what puts them in an observer's
 // program (and what `@nova_js/web` builds on, augmenting `HostRecordTypes`
-// and `ServerTrace` through `"nova-js"`). Type-only — the module's runtime
+// and `ServerTrace` through `"@nova_js/core"`). Type-only — the module's runtime
 // never enters the client build.
 export type {
   BoundaryEvent,

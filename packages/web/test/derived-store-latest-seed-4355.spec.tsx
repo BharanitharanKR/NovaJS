@@ -9,7 +9,7 @@
 // not change the result). The signals-side pins are
 // `packages/signals/tests/derived-store-latest-seed-4355.test.ts`.
 import { describe, expect, test } from "vitest";
-import { createMemo, createStore, latest, Loading } from "nova-js";
+import { createMemo, createStore, latest, Loading } from "@nova_js/core";
 import { render } from "../src/index.js";
 
 const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));

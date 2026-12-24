@@ -9,7 +9,7 @@
  * Shared by test/server/use-head-loading-4809.spec.tsx (writes the artifacts)
  * and test/hydration/use-head-loading-4809.spec.tsx (replays them).
  */
-import { createMemo, createProjection, Loading } from "nova-js";
+import { createMemo, createProjection, Loading } from "@nova_js/core";
 import { useHead } from "@nova_js/web";
 
 const sleep = (ms: number) => new Promise<void>(r => setTimeout(r, ms));

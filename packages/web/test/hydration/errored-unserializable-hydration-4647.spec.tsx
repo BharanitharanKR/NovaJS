@@ -23,7 +23,7 @@ import { readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { afterEach, beforeEach, describe, expect, test } from "vitest";
-import { enableHydration, flush } from "nova-js";
+import { enableHydration, flush } from "@nova_js/core";
 import { hydrate } from "@nova_js/web";
 import { AppBare, AppInside, AppOutside, env } from "../harness/errored-unserializable-4647.jsx";
 

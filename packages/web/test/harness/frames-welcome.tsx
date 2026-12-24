@@ -22,7 +22,7 @@
  * The fill reads all three under nested <Loading> boundaries, exactly like
  * the chat example's Status ticker.
  */
-import { createMemo, createProjection, Loading } from "nova-js";
+import { createMemo, createProjection, Loading } from "@nova_js/core";
 
 const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));
 

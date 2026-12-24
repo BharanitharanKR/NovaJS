@@ -3,7 +3,7 @@
  * @vitest-environment jsdom
  */
 import { describe, expect, test } from "vitest";
-import { createRoot, createStore, flush, For } from "nova-js";
+import { createRoot, createStore, flush, For } from "@nova_js/core";
 
 describe("<For keyed={false}> backed by a store (#2687)", () => {
   test("item() and store[i()] both reflect per-index store writes", () => {

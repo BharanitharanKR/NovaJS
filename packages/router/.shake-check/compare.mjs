@@ -1,5 +1,5 @@
 // Size comparison: published 0.16.2 (npm, ./baseline/package/dist) vs the
-// local v1 build (../dist) for equivalent app profiles. nova-js and
+// local v1 build (../dist) for equivalent app profiles. @nova_js/core and
 // @nova_js/web stay external — we are measuring router code only. Reported
 // minified (terser) and gzipped.
 import { rollup } from "rollup";
@@ -52,7 +52,7 @@ for (const [name, source] of Object.entries(entries)) {
   const bundle = await rollup({
     input: virtual,
     external: id =>
-      id === "nova-js" || id.startsWith("nova-js/") || id.startsWith("@nova_js/web"),
+      id === "@nova_js/core" || id.startsWith("@nova_js/core/") || id.startsWith("@nova_js/web"),
     treeshake: { moduleSideEffects: "no-external" },
     plugins: [
       nodeResolve({

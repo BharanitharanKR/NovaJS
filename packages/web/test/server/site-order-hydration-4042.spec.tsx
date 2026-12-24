@@ -6,7 +6,7 @@
  * hydration spec replays.
  */
 import { describe, expect, test } from "vitest";
-import { Loading } from "nova-js";
+import { Loading } from "@nova_js/core";
 import { dynamic } from "@nova_js/web";
 import { frameTransformDirectResult, ServerComponentPlugin } from "../../frames/src/frame-sink.js";
 import { frameAddress } from "../../server-functions/src/shared.js";

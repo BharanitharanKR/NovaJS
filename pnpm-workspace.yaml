@@ -10,7 +10,7 @@ confirmModulesPurge: false
 
 overrides:
   '@nova_js/signals': workspace:*
-  nova-js: workspace:*
+  '@nova_js/core': workspace:*
   '@nova_js/web': workspace:*
   '@nova_js/babel-plugin': workspace:*
   '@nova_js/diagnostics': workspace:*

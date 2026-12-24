@@ -20,7 +20,7 @@ pnpm test             # unit, type and typecheck suites
 Useful filters:
 
 ```sh
-pnpm --filter nova-js test
+pnpm --filter @nova_js/core test
 pnpm --filter @nova_js/web test
 pnpm --filter @nova_js/router test
 pnpm --filter todos-example dev

@@ -6,8 +6,8 @@
  * the fix the hook was always awaited, so the read reached the network.
  */
 import { afterEach, expect, test, vi } from "vitest";
-import { createMemo, createRoot, enableHydration, flush } from "nova-js";
-import { sharedConfig } from "nova-js/internal";
+import { createMemo, createRoot, enableHydration, flush } from "@nova_js/core";
+import { sharedConfig } from "@nova_js/core/internal";
 import {
   configureServerFunctionsClient,
   createServerReference

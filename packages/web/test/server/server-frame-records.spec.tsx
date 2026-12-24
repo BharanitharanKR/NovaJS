@@ -22,7 +22,7 @@
 //
 // This suite imports source (the dev tier).
 import { afterEach, describe, expect, test, vi } from "vitest";
-import { OBSERVE, createMemo } from "nova-js";
+import { OBSERVE, createMemo } from "@nova_js/core";
 import { Loading } from "@nova_js/web";
 import type { FrameEvent, FrameLive, InvocationEvent } from "@nova_js/web";
 import {

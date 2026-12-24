@@ -7,7 +7,7 @@
  * first render.
  */
 import { describe, expect, test, vi } from "vitest";
-import { flush, type Component } from "nova-js";
+import { flush, type Component } from "@nova_js/core";
 import { render, clientOnly } from "../src/index.js";
 
 function deferredModule<T extends Component<any>>(component: T) {

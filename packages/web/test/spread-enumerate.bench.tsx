@@ -15,7 +15,7 @@
 //   plain     — a fresh plain object per update: the floor.
 
 import { afterAll, bench } from "vitest";
-import { createRoot, createSignal, createStore, flush, merge } from "nova-js";
+import { createRoot, createSignal, createStore, flush, merge } from "@nova_js/core";
 import { spread } from "../src/index.js";
 
 const N = 500;

@@ -1,4 +1,4 @@
-import { isPending, lazy, Match, Switch } from "nova-js";
+import { isPending, lazy, Match, Switch } from "@nova_js/core";
 import { Link, RouteHOC, useRouter } from "../router";
 import Profile from "./Profile";
 

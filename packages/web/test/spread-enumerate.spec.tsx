@@ -10,7 +10,7 @@
  * excluded, and store-record sources stay reactive to key add/remove.
  */
 import { describe, expect, test } from "vitest";
-import { createRoot, createSignal, createStore, flush, merge } from "nova-js";
+import { createRoot, createSignal, createStore, flush, merge } from "@nova_js/core";
 import { spread } from "../src/index.js";
 
 const SYM = Symbol("s");

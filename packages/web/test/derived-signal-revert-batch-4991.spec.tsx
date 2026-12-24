@@ -3,7 +3,7 @@
  * @vitest-environment jsdom
  */
 import { expect, test } from "vitest";
-import { createSignal, flush } from "nova-js";
+import { createSignal, flush } from "@nova_js/core";
 import { render } from "../src/index.js";
 
 // #4991: a binding reading a plain signal and a derived writable signal

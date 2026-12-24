@@ -26,7 +26,7 @@ import {
   isPending,
   refresh,
   Loading
-} from "nova-js";
+} from "@nova_js/core";
 import { dynamic } from "../src/index.js";
 import { installServerComponents } from "../frames/src/client.js";
 import { FRAME_ID_ATTR, prepareTier } from "../frames/src/frame-client.js";

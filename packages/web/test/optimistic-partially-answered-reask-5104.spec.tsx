@@ -13,7 +13,7 @@ import {
   createSignal,
   flush,
   refresh
-} from "nova-js";
+} from "@nova_js/core";
 import { render } from "../src/index.js";
 
 type Row = { id: number };

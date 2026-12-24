@@ -2,7 +2,7 @@
  * @jsxImportSource @nova_js/web
  */
 import { describe, expect, test } from "vitest";
-import { createSignal, isStatic, omit } from "nova-js";
+import { createSignal, isStatic, omit } from "@nova_js/core";
 import { renderToString, dynamic, type JSX } from "@nova_js/web";
 
 const SVG = "http://www.w3.org/2000/svg";

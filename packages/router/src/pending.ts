@@ -1,4 +1,4 @@
-import { createMemo, DEV, isPending, latest, NotReadyError, runWithOwner } from "nova-js";
+import { createMemo, DEV, isPending, latest, NotReadyError, runWithOwner } from "@nova_js/core";
 import type { LinksPlugin, LocationChange, RouterContext } from "./types.js";
 import { linkMatcher } from "./utils.js";
 

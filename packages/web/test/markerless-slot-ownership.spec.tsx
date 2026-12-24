@@ -3,7 +3,7 @@
  * @vitest-environment jsdom
  */
 import { describe, expect, test } from "vitest";
-import { createSignal, flush, Show, For, children } from "nova-js";
+import { createSignal, flush, Show, For, children } from "@nova_js/core";
 import { render, insert } from "@nova_js/web";
 
 describe("slot ownership in a markerless hole", () => {

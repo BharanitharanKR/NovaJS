@@ -15,8 +15,8 @@ import {
   refresh,
   flush,
   untrack
-} from "nova-js";
-import * as Nova from "nova-js";
+} from "@nova_js/core";
+import * as Nova from "@nova_js/core";
 import { render } from "../src/index.js";
 
 // Not in the public types: the boundary `x catch () => alt` compiles to.

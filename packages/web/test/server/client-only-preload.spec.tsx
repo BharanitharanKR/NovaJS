@@ -13,7 +13,7 @@
 // module legitimately appears in both places.
 import { describe, expect, test } from "vitest";
 import { renderToStream, clientOnly } from "@nova_js/web";
-import { lazy } from "nova-js";
+import { lazy } from "@nova_js/core";
 
 function collect(code: () => any, options?: any): Promise<string> {
   return new Promise(resolve => {

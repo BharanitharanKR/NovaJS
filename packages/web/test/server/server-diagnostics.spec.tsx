@@ -36,8 +36,8 @@ import {
   renderToString,
   useHead
 } from "@nova_js/web";
-import { OBSERVE, createMemo, lazy, NotReadyError, type DiagnosticEvent } from "nova-js";
-import { sharedConfig } from "nova-js/internal";
+import { OBSERVE, createMemo, lazy, NotReadyError, type DiagnosticEvent } from "@nova_js/core";
+import { sharedConfig } from "@nova_js/core/internal";
 import type { JSX } from "@nova_js/web";
 
 function delay(ms: number) {
@@ -502,8 +502,8 @@ describe("the observe tier, in the built artifacts", () => {
     expect(error).toHaveBeenCalledTimes(1);
     expect(String(error.mock.calls[0][0])).toContain("[LATE_HEADER_WRITE]");
     // …and the observe tier adds the structured record, on the one channel
-    // the test's own `nova-js` import sees (the artifact reaches it through
-    // `nova-js`, one instance).
+    // the test's own `@nova_js/core` import sees (the artifact reaches it through
+    // `@nova_js/core`, one instance).
     const [finding, ...rest] = byCode("LATE_HEADER_WRITE");
     expect(rest).toHaveLength(0);
     expect(finding.data).toEqual({ method: "set", name: "x-late" });

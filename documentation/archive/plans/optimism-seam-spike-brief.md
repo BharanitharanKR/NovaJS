@@ -115,7 +115,7 @@ ruling, not a spike target: a mismatch there is a finding.
 | ------------------------------------------------- | --------------------------------------------------------------------------------------------- |
 | `@nova_js/signals` full                           | 481 files, 6,744 passed, 14 expected fail, 2 skipped                                          |
 | scalar pin set (275 files)                        | 3,834 passed, 12 expected fail, 7 skipped                                                     |
-| `nova-js`                                        | 55 files, 926 passed                                                                          |
+| `@nova_js/core`                                        | 55 files, 926 passed                                                                          |
 | `@nova_js/web`                                    | 2,006 passed, 3 expected fail; one failure on the first run that did not reproduce (see §4.1) |
 | seat shadow, scalar pins                          | 80 mismatch classes; top: Vp1 C→P ×66/×38/×36, V2 C→P ×29, V6 ×28, D6 C→P ×26                 |
 | generator 2k × {3289, 91501, 7}                   | 0 findings; recordings `/tmp/gen-<seed>-2k.json`                                              |

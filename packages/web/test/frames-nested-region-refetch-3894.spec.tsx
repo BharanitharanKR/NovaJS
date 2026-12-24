@@ -9,7 +9,7 @@
 // region keyed by the function id, not the call address. Refetching id 1
 // and then requesting 2 must show 2 inside the nested section.
 import { afterEach, beforeAll, beforeEach, describe, expect, test, vi } from "vitest";
-import { createRoot, createSignal, flush, Loading } from "nova-js";
+import { createRoot, createSignal, flush, Loading } from "@nova_js/core";
 import { dynamic } from "../src/index.js";
 import { installServerComponents, createFrameHost } from "../frames/src/client.js";
 import { prepareTier } from "../frames/src/frame-client.js";

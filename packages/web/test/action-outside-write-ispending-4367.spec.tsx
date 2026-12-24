@@ -11,7 +11,7 @@
 // tick's writes net to the committed value, so it never shows `pending`,
 // D-8.)
 import { expect, test } from "vitest";
-import { Show, action, createSignal, flush, isPending } from "nova-js";
+import { Show, action, createSignal, flush, isPending } from "@nova_js/core";
 import { render } from "../src/index.js";
 
 const tick = async () => {

@@ -12,7 +12,7 @@
 // the button keeps `v41` until `v42` lands. `affects(likes)` declares the
 // reload: `pending`, then `v42`.
 import { expect, test } from "vitest";
-import { Loading, action, affects, createMemo, flush, isPending, refresh } from "nova-js";
+import { Loading, action, affects, createMemo, flush, isPending, refresh } from "@nova_js/core";
 import { render } from "../src/index.js";
 
 const tick = async () => {

@@ -1,5 +1,5 @@
 import { expect, test, vi } from "vitest";
-import { createMemo, onCleanup } from "nova-js";
+import { createMemo, onCleanup } from "@nova_js/core";
 import { renderToStream, ssr, escape } from "@nova_js/web";
 import { watchEscapes } from "./stream-settle-harness.js";
 

@@ -25,7 +25,7 @@ for (const template of ["basic", "router"]) {
     assert.ok(existsSync(join(app, "src/index.tsx")));
     const pkg = JSON.parse(readFileSync(join(app, "package.json"), "utf8"));
     assert.equal(pkg.name, "my-app");
-    assert.match(pkg.dependencies["nova-js"], /^\^\d+\.\d+\.\d+/);
+    assert.match(pkg.dependencies["@nova_js/core"], /^\^\d+\.\d+\.\d+/);
     assert.match(pkg.devDependencies["@nova_js/vite-plugin"], /^\^\d+\.\d+\.\d+/);
     if (template === "router") assert.match(pkg.dependencies["@nova_js/router"], /^\^\d/);
   });
@@ -37,9 +37,9 @@ test("--local links packages from a checkout", () => {
   run(["app", "--local", repo], cwd);
   const pkg = JSON.parse(readFileSync(join(cwd, "app/package.json"), "utf8"));
   // `file:` for npm and bun, `link:` for pnpm and yarn (read from npm_config_user_agent).
-  assert.match(pkg.dependencies["nova-js"], /^(file|link):/);
+  assert.match(pkg.dependencies["@nova_js/core"], /^(file|link):/);
   assert.equal(
-    pkg.dependencies["nova-js"].replace(/^(file|link):/, ""),
+    pkg.dependencies["@nova_js/core"].replace(/^(file|link):/, ""),
     join(repo, "packages/nova")
   );
 });

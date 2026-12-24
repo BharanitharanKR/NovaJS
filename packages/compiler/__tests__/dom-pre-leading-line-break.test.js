@@ -28,14 +28,17 @@ const aliases = server =>
       "@nova_js/web",
       path.join(repoRoot, "packages/web/src", server ? "index.server.ts" : "index.ts")
     ],
-    ["nova-js", path.join(repoRoot, "packages/nova/src", server ? "server/index.ts" : "index.ts")],
-    ["nova-js/internal", path.join(repoRoot, "packages/nova/src/internal.ts")],
+    [
+      "@nova_js/core",
+      path.join(repoRoot, "packages/nova/src", server ? "server/index.ts" : "index.ts")
+    ],
+    ["@nova_js/core/internal", path.join(repoRoot, "packages/nova/src/internal.ts")],
     ["@nova_js/signals", path.join(repoRoot, "packages/signals/src/index.ts")]
   ]);
 
 const source = `
 import { render } from "@nova_js/web";
-import { createSignal, flush } from "nova-js";
+import { createSignal, flush } from "@nova_js/core";
 export { flush };
 
 const [value, setValue] = createSignal("x");
@@ -63,7 +66,7 @@ export function mount(root, view) {
 `;
 
 const hydrationViews = `
-import { createSignal, flush } from "nova-js";
+import { createSignal, flush } from "@nova_js/core";
 export { flush };
 
 const [value, setValue] = createSignal("x");
@@ -90,7 +93,7 @@ async function loadModule(code, server = false) {
         name: "workspace-runtime-sources",
         setup(esbuild) {
           esbuild.onResolve(
-            { filter: /^(?:@nova_js\/web|nova-js(?:\/internal)?|@nova_js\/signals)$/ },
+            { filter: /^(?:@nova_js\/web|@nova_js\/core(?:\/internal)?|@nova_js\/signals)$/ },
             args => ({ path: aliases(server).get(args.path) })
           );
           esbuild.onLoad({ filter: /\.ts$/ }, args => {

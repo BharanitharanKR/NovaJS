@@ -8,7 +8,7 @@
  */
 import { describe, expect, test } from "vitest";
 import { renderToString, renderToStream, Loading } from "@nova_js/web";
-import { createMemo, createSignal } from "nova-js";
+import { createMemo, createSignal } from "@nova_js/core";
 
 function asyncValue<T>(value: T, ms = 10): Promise<T> {
   return new Promise(r => setTimeout(() => r(value), ms));

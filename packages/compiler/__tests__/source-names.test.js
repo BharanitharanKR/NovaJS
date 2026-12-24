@@ -5,7 +5,7 @@
 const { transformSourceNames, transformSourceNamesAsync } = require("../index");
 
 const IMPORT =
-  'import { createSignal, createMemo, createStore, createProjection, createOptimistic } from "nova-js";\n';
+  'import { createSignal, createMemo, createStore, createProjection, createOptimistic } from "@nova_js/core";\n';
 
 // The naming tests read the `name` alone; `locations` (on by default, see
 // below) is switched off so the literals stay one-line.
@@ -49,7 +49,7 @@ describe("transformSourceNames", () => {
     it("createOptimistic, createStore, createProjection, createOptimisticStore", () => {
       const out = transformSourceNames(
         [
-          'import { createOptimistic, createStore, createProjection, createOptimisticStore } from "nova-js";',
+          'import { createOptimistic, createStore, createProjection, createOptimisticStore } from "@nova_js/core";',
           "const [opt] = createOptimistic(0);",
           "const [store, setStore] = createStore({ a: 1 });",
           "const [shallow] = createStore({ a: 1 }, { shallow: true });",
@@ -140,7 +140,7 @@ describe("transformSourceNames", () => {
     it("calls that do not resolve to a Nova import", () => {
       const out = transformSourceNames(
         [
-          'import { createSignal } from "nova-js";',
+          'import { createSignal } from "@nova_js/core";',
           'import { createSignal as other } from "other-lib";',
           "function local() { const createSignal = () => 1; const [shadowed] = createSignal(); return shadowed; }",
           "const [foreign] = other(0);",
@@ -158,7 +158,7 @@ describe("transformSourceNames", () => {
     it("primitives without a nameable target (effects, roots, contexts)", () => {
       const out = transformSourceNames(
         [
-          'import { createEffect, createRoot, createContext } from "nova-js";',
+          'import { createEffect, createRoot, createContext } from "@nova_js/core";',
           "const dispose = createRoot(d => d);",
           "const Ctx = createContext();",
           "createEffect(() => 1, () => {});"
@@ -170,10 +170,10 @@ describe("transformSourceNames", () => {
   });
 
   describe("the import binding", () => {
-    it("follows an alias and a namespace import, from nova-js or @nova_js/signals", () => {
+    it("follows an alias and a namespace import, from @nova_js/core or @nova_js/signals", () => {
       const out = transformSourceNames(
         [
-          'import { createSignal as sig } from "nova-js";',
+          'import { createSignal as sig } from "@nova_js/core";',
           'import * as S from "@nova_js/signals";',
           "const [a] = sig(0);",
           "const [b] = S.createMemo(() => 1);",
@@ -235,7 +235,7 @@ describe("transformSourceNames", () => {
     it("returns the source untouched when nothing imports a primitive module", () => {
       const code = "const [count] = createSignal(0);\n";
       expect(transformSourceNames(code, { filename: "a.ts" }).code).toBe(code);
-      const unrelated = 'import { x } from "nova-js";\nconst y = x();\n';
+      const unrelated = 'import { x } from "@nova_js/core";\nconst y = x();\n';
       expect(transformSourceNames(unrelated, { filename: "a.ts" }).code).toBe(unrelated);
     });
 

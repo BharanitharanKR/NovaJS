@@ -4,9 +4,9 @@
  */
 import { afterEach, describe, expect, test, vi } from "vitest";
 import { render } from "@nova_js/web";
-import { OBSERVE, createEffect, createSignal, flush } from "nova-js";
-import type { RecordListener, RecordType } from "nova-js";
-import { attribution } from "nova-js/attribution";
+import { OBSERVE, createEffect, createSignal, flush } from "@nova_js/core";
+import type { RecordListener, RecordType } from "@nova_js/core";
+import { attribution } from "@nova_js/core/attribution";
 
 /**
  * Every JSX event reaches user code through the web runtime's two dispatch

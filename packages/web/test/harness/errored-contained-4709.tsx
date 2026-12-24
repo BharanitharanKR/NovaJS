@@ -10,7 +10,7 @@
  * test/hydration/errored-contained-hydration-4709.spec.tsx. The same
  * component runs on both sides: `env.client` picks what `ask` answers.
  */
-import { createMemo } from "nova-js";
+import { createMemo } from "@nova_js/core";
 import { Errored } from "@nova_js/web";
 
 export const env: {

@@ -13,7 +13,7 @@
  */
 import { describe, expect, test, vi } from "vitest";
 import { render, spread } from "@nova_js/web";
-import { createRoot, createSignal, createStore, flush, getOwner, merge, omit } from "nova-js";
+import { createRoot, createSignal, createStore, flush, getOwner, merge, omit } from "@nova_js/core";
 
 const mount = (el: () => any) => {
   const container = document.createElement("div");

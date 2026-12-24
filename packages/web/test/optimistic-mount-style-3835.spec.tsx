@@ -3,7 +3,7 @@
  * @vitest-environment jsdom
  */
 import { expect, test } from "vitest";
-import { Show, action, createMemo, createOptimistic, createSignal, flush } from "nova-js";
+import { Show, action, createMemo, createOptimistic, createSignal, flush } from "@nova_js/core";
 import { render } from "../src/index.js";
 import type { JSX } from "@nova_js/web";
 

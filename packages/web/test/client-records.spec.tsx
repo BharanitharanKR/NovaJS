@@ -34,13 +34,17 @@
 //    own `bodies` opt-in governs `live.request`.
 //
 // The channel is the core's, reached by its registered symbol (this runtime
-// imports no framework): `OBSERVE.records` from `nova-js` IS what the
+// imports no framework): `OBSERVE.records` from `@nova_js/core` IS what the
 // emitter found.
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { afterEach, describe, expect, test, vi } from "vitest";
-import { OBSERVE, createMemo, createRoot, createSignal, flush } from "nova-js";
-import { attribution, type InteractionEvent, type NavigationEvent } from "nova-js/attribution";
+import { OBSERVE, createMemo, createRoot, createSignal, flush } from "@nova_js/core";
+import {
+  attribution,
+  type InteractionEvent,
+  type NavigationEvent
+} from "@nova_js/core/attribution";
 import type { CallEvent, CallLive, CallRequestEvent, FrameEvent, FrameLive } from "@nova_js/web";
 import {
   GET,

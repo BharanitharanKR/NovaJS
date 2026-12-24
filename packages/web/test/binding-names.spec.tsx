@@ -6,7 +6,7 @@
  * label (`_name`) and source location (`_loc`).
  */
 import { describe, expect, test } from "vitest";
-import { createRoot, createSignal, getOwner, flush, OBSERVE } from "nova-js";
+import { createRoot, createSignal, getOwner, flush, OBSERVE } from "@nova_js/core";
 import { dynamic, effect, insert, spread } from "@nova_js/web";
 
 function ownerName(): string | undefined {

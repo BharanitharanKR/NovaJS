@@ -4,8 +4,8 @@
  */
 import { afterEach, describe, expect, test, vi } from "vitest";
 import { render } from "@nova_js/web";
-import { createSignal, flush, OBSERVE } from "nova-js";
-import { attribution } from "nova-js/attribution";
+import { createSignal, flush, OBSERVE } from "@nova_js/core";
+import { attribution } from "@nova_js/core/attribution";
 
 /**
  * Binding effects the compiler emits are tagged (dev only) with the element

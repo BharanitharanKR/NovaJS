@@ -32,13 +32,13 @@ function checkError(error) {
   // identifier when running in node vs browser).  SO we silence them by not
   // re-throwing them here as we don't want to fail the test in those cases,
   // because we're testing only that ESM exports are set up correctly.
-  // Importing `nova-js/h` will fail in node even if modules are resolved
+  // Importing `@nova_js/core/h` will fail in node even if modules are resolved
   // properly, for example.
 }
 
 const specifiers = [
-  "nova-js",
-  "nova-js/attribution",
+  "@nova_js/core",
+  "@nova_js/core/attribution",
 
   "@nova_js/signals",
   "@nova_js/signals/attribution",

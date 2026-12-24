@@ -7,7 +7,7 @@
 // flight — a flight the `setA(1)` re-ask has since superseded — published
 // `Show: true` beside `Panel: hidden`; Panel caught up seconds later.
 import { expect, test } from "vitest";
-import { createMemo, createSignal, flush } from "nova-js";
+import { createMemo, createSignal, flush } from "@nova_js/core";
 import { render } from "@nova_js/web";
 
 const delay = <T = void,>(ms: number, value?: T) => new Promise<T>(r => setTimeout(r, ms, value));

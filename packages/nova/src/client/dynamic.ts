@@ -55,7 +55,7 @@ type TagArm = (tag: string, props: any) => any;
 /**
  * Shared implementation behind `dynamicComponent` and a renderer's `dynamic`.
  * The tag arm is the only DOM/SSR-specific part. Not application API —
- * `@internal`, read back through `nova-js/internal`.
+ * `@internal`, read back through `@nova_js/core/internal`.
  *
  * @internal
  */

@@ -23,7 +23,7 @@ import {
   renderToStream,
   type ServerErrorContext
 } from "@nova_js/web";
-import { createMemo, onCleanup } from "nova-js";
+import { createMemo, onCleanup } from "@nova_js/core";
 import { pipeSettle, settle, watchEscapes } from "./stream-settle-harness.js";
 
 type Heard = { error: unknown; context: ServerErrorContext };

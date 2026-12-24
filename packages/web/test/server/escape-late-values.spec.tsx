@@ -14,7 +14,7 @@ import {
   dynamic,
   escape
 } from "@nova_js/web";
-import { createMemo } from "nova-js";
+import { createMemo } from "@nova_js/core";
 
 // SSR escaping contract: `escape(x)` at a template hole covers everything
 // reachable from `x` — including what a function yields when the resolver

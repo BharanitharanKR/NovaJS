@@ -9,7 +9,7 @@
  * One page per file: the frames client's boundary index is module state.
  */
 import { expect, test, vi } from "vitest";
-import { flush } from "nova-js";
+import { flush } from "@nova_js/core";
 import { hydrate } from "@nova_js/web";
 import { installServerComponents } from "../../frames/src/client.js";
 import { createServerReference } from "../../server-functions/src/client.js";

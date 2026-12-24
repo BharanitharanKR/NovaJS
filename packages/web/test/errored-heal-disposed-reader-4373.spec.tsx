@@ -9,7 +9,7 @@
 // nothing keeps the boundary errored: the screen is what a fresh render with
 // `s = 1` shows, which is empty.
 import { expect, test } from "vitest";
-import { Errored, Show, action, createMemo, createSignal, flush, isPending } from "nova-js";
+import { Errored, Show, action, createMemo, createSignal, flush, isPending } from "@nova_js/core";
 import { render } from "../src/index.js";
 
 const tick = async () => {

@@ -4,7 +4,7 @@
 
 **Start here:** If you’re migrating an app, read the migration guide first: [MIGRATION.md](MIGRATION.md). This RFC builds directly on [10 — Server functions](10-server-functions.md).
 
-> **Status note:** Shipped as an **experimental preview** in the 2.0 prerelease line (`nova-js`/`@nova_js/web` ≥ 2.0.0-beta.24). Server components ride the Nova 2.0 release but are **excluded from 2.0’s stability guarantees**: the API surface and the wire format may change between prereleases, and stabilization will be announced separately. The runtime and wire live in `@nova_js/web` (frames, transport, document SSR). This document is the Nova-facing surface and its decision record.
+> **Status note:** Shipped as an **experimental preview** in the 2.0 prerelease line (`@nova_js/core`/`@nova_js/web` ≥ 2.0.0-beta.24). Server components ride the Nova 2.0 release but are **excluded from 2.0’s stability guarantees**: the API surface and the wire format may change between prereleases, and stabilization will be announced separately. The runtime and wire live in `@nova_js/web` (frames, transport, document SSR). This document is the Nova-facing surface and its decision record.
 
 ## Summary
 
@@ -103,7 +103,7 @@ async function getStory(id: number) {
 ### Using one
 
 ```tsx
-import { dynamicComponent } from "nova-js";
+import { dynamicComponent } from "@nova_js/core";
 
 function StoryPage(props) {
   const Story = dynamicComponent(() => getStory(props.storyId));

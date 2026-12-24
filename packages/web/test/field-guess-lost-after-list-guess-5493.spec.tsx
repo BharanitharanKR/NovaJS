@@ -3,7 +3,7 @@
  * @vitest-environment jsdom
  */
 import { test, expect } from "vitest";
-import { For, action, createOptimisticStore, createSignal, flush } from "nova-js";
+import { For, action, createOptimisticStore, createSignal, flush } from "@nova_js/core";
 import { render } from "@nova_js/web";
 
 type Card = { id: number; title: string };

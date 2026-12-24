@@ -23,7 +23,7 @@ import {
   Show,
   Switch,
   type Accessor
-} from "nova-js";
+} from "@nova_js/core";
 import { render } from "@nova_js/web";
 
 const wait = (ms: number) => new Promise(r => setTimeout(r, ms));

@@ -1,5 +1,5 @@
 /**
- * `nova-js/refresh` — the development-only HMR runtime for Nova components.
+ * `@nova_js/core/refresh` — the development-only HMR runtime for Nova components.
  *
  * Compiled component wrappers (emitted by the `nova-refresh` Babel plugin and
  * by the native compiler pass that shares the same ABI) import this module and
@@ -42,8 +42,8 @@ import {
   resetErrorHalt,
   untrack,
   DEV
-} from "nova-js";
-import { $DEVCOMP, sharedConfig } from "nova-js/internal";
+} from "@nova_js/core";
+import { $DEVCOMP, sharedConfig } from "@nova_js/core/internal";
 import { IS_DEV } from "../client/core.js";
 import type { Element as NovaElement } from "../types.js";
 
@@ -324,7 +324,7 @@ function patchRegistry(oldRegistry: Registry, newRegistry: Registry): boolean {
  * tracked nodes. Outside a hydration pass the patch applies synchronously.
  *
  * The probes live on sharedConfig (internal machinery channel) rather than as
- * named nova-js exports, so app code isn't invited to branch on hydration
+ * named @nova_js/core exports, so app code isn't invited to branch on hydration
  * state. They are absent on the server sharedConfig, where there is no client
  * hydration pass — the optional call falls through to the synchronous path.
  */
@@ -404,7 +404,7 @@ function bailInvalidate(hot?: { invalidate?: () => void }): void {
   }
   if (!warnedNoInvalidate) {
     console.warn(
-      "[nova-js/refresh] A module needs to be invalidated, but no hot invalidation " +
+      "[@nova_js/core/refresh] A module needs to be invalidated, but no hot invalidation " +
         "mechanism is available in this environment. Configure one via " +
         "configureRefresh({ invalidate }) or reload manually to see the latest code."
     );
@@ -454,7 +454,7 @@ let warnedProduction = false;
 function warnProductionUse(): void {
   if (warnedProduction) return;
   console.warn(
-    "[nova-js/refresh] This module is development-only. Compiled HMR wrappers " +
+    "[@nova_js/core/refresh] This module is development-only. Compiled HMR wrappers " +
       "should not be part of a production build; the refresh runtime is inert here."
   );
   warnedProduction = true;
@@ -462,15 +462,15 @@ function warnProductionUse(): void {
 
 let warnedNoDev = false;
 function shouldWarnAndDecline(): boolean {
-  // DEV is undefined when the resolved nova-js build is the production one —
-  // i.e. the "development" export condition matched for nova-js/refresh but
-  // not for nova-js itself.
+  // DEV is undefined when the resolved @nova_js/core build is the production one —
+  // i.e. the "development" export condition matched for @nova_js/core/refresh but
+  // not for @nova_js/core itself.
   if (DEV) {
     return false;
   }
   if (!warnedNoDev) {
     console.warn(
-      "[nova-js/refresh] The production build of nova-js was loaded alongside the " +
+      "[@nova_js/core/refresh] The production build of @nova_js/core was loaded alongside the " +
         "development refresh runtime. Make sure your build system enables the " +
         "'development' export condition consistently."
     );

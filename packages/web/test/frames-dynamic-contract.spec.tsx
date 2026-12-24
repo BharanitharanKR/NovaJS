@@ -18,9 +18,9 @@ import {
   flush,
   type Component,
   type Element as NovaElement
-} from "nova-js";
+} from "@nova_js/core";
 import { dynamic } from "../src/index.js";
-import { Loading } from "nova-js";
+import { Loading } from "@nova_js/core";
 
 describe("dynamic async-source contract for server components", () => {
   test("source runs once per dep change; same-ref resolution keeps the instance; pending keeps stale content", async () => {

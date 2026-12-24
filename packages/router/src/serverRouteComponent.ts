@@ -38,9 +38,9 @@
 // helper does not pretend otherwise. Write the wrapper for that route.
 import { dynamicComponent, getServerFunctionMetadata, isServer } from "@nova_js/web";
 import type { JSX } from "@nova_js/web";
-import { createComponent, DEV, untrack } from "nova-js";
+import { createComponent, DEV, untrack } from "@nova_js/core";
 import { getIntent } from "./routing.js";
-import type { Component } from "nova-js";
+import type { Component } from "@nova_js/core";
 import { SERVER_ROUTE, type BrandedRouteComponent } from "./serverRouteShared.js";
 import type {
   Params,

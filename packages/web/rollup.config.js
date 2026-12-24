@@ -48,7 +48,7 @@ const plugins = [
   })
 ];
 
-// Two literals, three tiers (mirrors nova-js and @nova_js/signals):
+// Two literals, three tiers (mirrors @nova_js/core and @nova_js/signals):
 //   dev      "_NOVA_DEV_" true   "_NOVA_OBSERVE_" true   (*.dev.*)
 //   observe  "_NOVA_DEV_" false  "_NOVA_OBSERVE_" true   (*.observe.*)
 //   prod     both false                                    (default)
@@ -195,7 +195,7 @@ export default [
   {
     input: "src/index.ts",
     output: { file: "dist/web.js", format: "es" },
-    external: ["nova-js", "nova-js/internal"],
+    external: ["@nova_js/core", "@nova_js/core/internal"],
     plugins: [replaceDev(false)].concat(plugins)
   },
   {
@@ -207,7 +207,7 @@ export default [
     // and falls through to prod under `observe`.
     input: "src/index.ts",
     output: { file: "dist/web.observe.js", format: "es" },
-    external: ["nova-js", "nova-js/internal"],
+    external: ["@nova_js/core", "@nova_js/core/internal"],
     plugins: [replaceFlags(false, true)].concat(plugins)
   },
   {
@@ -222,7 +222,13 @@ export default [
     // scan can't catch this: the folding erases the marker either way).
     input: "src/index.server.ts",
     output: { file: "dist/server.js", format: "es" },
-    external: ["nova-js", "nova-js/internal", "stream", "seroval", "seroval-plugins/web"],
+    external: [
+      "@nova_js/core",
+      "@nova_js/core/internal",
+      "stream",
+      "seroval",
+      "seroval-plugins/web"
+    ],
     plugins: [replaceDev(false)].concat(plugins)
   },
   {
@@ -236,24 +242,36 @@ export default [
     // artifact must THROW on a late header write where prod reports and drops.
     input: "src/index.server.ts",
     output: { file: "dist/server.dev.js", format: "es" },
-    external: ["nova-js", "nova-js/internal", "stream", "seroval", "seroval-plugins/web"],
+    external: [
+      "@nova_js/core",
+      "@nova_js/core/internal",
+      "stream",
+      "seroval",
+      "seroval-plugins/web"
+    ],
     plugins: [replaceDev(true)].concat(plugins)
   },
   {
     // Observe server build (`observe` condition nested under node/worker/deno
     // like `development`): the server observe surface — `OBSERVE.server`
     // population in src/server-observe.ts — survives at production speed
-    // while every `_NOVA_DEV_` check folds out. Pairs with nova-js's
+    // while every `_NOVA_DEV_` check folds out. Pairs with @nova_js/core's
     // dist/server.observe.* so `OBSERVE` is one live object across the hop.
     input: "src/index.server.ts",
     output: { file: "dist/server.observe.js", format: "es" },
-    external: ["nova-js", "nova-js/internal", "stream", "seroval", "seroval-plugins/web"],
+    external: [
+      "@nova_js/core",
+      "@nova_js/core/internal",
+      "stream",
+      "seroval",
+      "seroval-plugins/web"
+    ],
     plugins: [replaceFlags(false, true)].concat(plugins)
   },
   {
     input: "src/index.ts",
     output: { file: "dist/web.dev.js", format: "es" },
-    external: ["nova-js", "nova-js/internal"],
+    external: ["@nova_js/core", "@nova_js/core/internal"],
     plugins: [replaceDev(true)].concat(plugins)
   },
   {
@@ -267,14 +285,14 @@ export default [
   // the prod artifact folds to `enablePerformanceTracks = () => noop` behind
   // `"_NOVA_OBSERVE_"` (the engine it would subscribe to is inert there),
   // observe paints with `console.timeStamp`, dev adds the rich
-  // `performance.measure` tooltips by default. `nova-js/attribution` stays
+  // `performance.measure` tooltips by default. `@nova_js/core/attribution` stays
   // external so the adapter subscribes to the ONE engine the app's build
   // resolved (dev/observe real, prod inert) — a bundled copy would be a
   // second engine hearing nothing.
   {
     input: "performance-tracks/src/index.ts",
     output: { file: "performance-tracks/dist/performance-tracks.js", format: "es" },
-    external: ["nova-js", "nova-js/attribution", "@nova_js/web"],
+    external: ["@nova_js/core", "@nova_js/core/attribution", "@nova_js/web"],
     // Once the body has folded, the externals are unused; both are
     // `sideEffects: false` packages, so the bare imports go too and the
     // prod artifact is the no-op alone.
@@ -284,13 +302,13 @@ export default [
   {
     input: "performance-tracks/src/index.ts",
     output: { file: "performance-tracks/dist/performance-tracks.observe.js", format: "es" },
-    external: ["nova-js", "nova-js/attribution", "@nova_js/web"],
+    external: ["@nova_js/core", "@nova_js/core/attribution", "@nova_js/web"],
     plugins: [replaceFlags(false, true)].concat(plugins)
   },
   {
     input: "performance-tracks/src/index.ts",
     output: { file: "performance-tracks/dist/performance-tracks.dev.js", format: "es" },
-    external: ["nova-js", "nova-js/attribution", "@nova_js/web"],
+    external: ["@nova_js/core", "@nova_js/core/attribution", "@nova_js/web"],
     plugins: [replaceDev(true)].concat(plugins)
   },
   {
@@ -317,19 +335,19 @@ export default [
   {
     input: "server-functions/src/client.ts",
     output: { file: "server-functions/dist/client.js", format: "es" },
-    external: ["nova-js/internal", "seroval", "seroval-plugins/web"],
+    external: ["@nova_js/core/internal", "seroval", "seroval-plugins/web"],
     plugins: [replaceDev(false)].concat(plugins)
   },
   {
     input: "server-functions/src/client.ts",
     output: { file: "server-functions/dist/client.observe.js", format: "es" },
-    external: ["nova-js/internal", "seroval", "seroval-plugins/web"],
+    external: ["@nova_js/core/internal", "seroval", "seroval-plugins/web"],
     plugins: [replaceFlags(false, true)].concat(plugins)
   },
   {
     input: "server-functions/src/client.ts",
     output: { file: "server-functions/dist/client.dev.js", format: "es" },
-    external: ["nova-js/internal", "seroval", "seroval-plugins/web"],
+    external: ["@nova_js/core/internal", "seroval", "seroval-plugins/web"],
     plugins: [replaceDev(true)].concat(plugins)
   },
   {
@@ -349,7 +367,7 @@ export default [
     // the default resolution — plain node, production bundles.
     input: "server-functions/src/server.ts",
     output: { file: "server-functions/dist/server.js", format: "es" },
-    external: ["nova-js", "nova-js/internal", "seroval", "seroval-plugins/web"],
+    external: ["@nova_js/core", "@nova_js/core/internal", "seroval", "seroval-plugins/web"],
     plugins: [replaceDev(false)].concat(plugins)
   },
   {
@@ -359,7 +377,7 @@ export default [
     // mirroring the frames client's dev/prod split.
     input: "server-functions/src/server.ts",
     output: { file: "server-functions/dist/server.dev.js", format: "es" },
-    external: ["nova-js", "nova-js/internal", "seroval", "seroval-plugins/web"],
+    external: ["@nova_js/core", "@nova_js/core/internal", "seroval", "seroval-plugins/web"],
     plugins: [replaceDev(true)].concat(plugins)
   },
   {
@@ -369,7 +387,7 @@ export default [
     // under node/worker/deno, exactly like `development`.
     input: "server-functions/src/server.ts",
     output: { file: "server-functions/dist/server.observe.js", format: "es" },
-    external: ["nova-js", "nova-js/internal", "seroval", "seroval-plugins/web"],
+    external: ["@nova_js/core", "@nova_js/core/internal", "seroval", "seroval-plugins/web"],
     plugins: [replaceFlags(false, true)].concat(plugins)
   },
   // @nova_js/web/frames — the server-component transport. The client half
@@ -392,8 +410,8 @@ export default [
     input: "frames/src/client.ts",
     output: { file: "frames/dist/client.js", format: "es" },
     external: [
-      "nova-js",
-      "nova-js/internal",
+      "@nova_js/core",
+      "@nova_js/core/internal",
       "@nova_js/web",
       "seroval",
       "seroval-plugins/web",
@@ -436,7 +454,7 @@ export default [
     input: "frames/src/client.ts",
     output: { file: "frames/dist/client.observe.js", format: "es" },
     external: [
-      "nova-js",
+      "@nova_js/core",
       "@nova_js/web",
       "seroval",
       "seroval-plugins/web",
@@ -457,8 +475,8 @@ export default [
     input: "frames/src/client.ts",
     output: { file: "frames/dist/client.dev.js", format: "es" },
     external: [
-      "nova-js",
-      "nova-js/internal",
+      "@nova_js/core",
+      "@nova_js/core/internal",
       "@nova_js/web",
       "seroval",
       "seroval-plugins/web",
@@ -479,14 +497,19 @@ export default [
     // loads through `prepareTier("trace")`. Bundles the plugin's client half
     // (frame-container-plugin.js: the shared hook state, the memo, the
     // marker test, the revive walk); nova's materializer stays the external
-    // `nova-js/internal/container-trace` entry so the app's bundler can
+    // `@nova_js/core/internal/container-trace` entry so the app's bundler can
     // give the store engine to this chunk (bundled here it would be a second
     // engine). The eager client entry is external by instance (see
     // externalizeFramesClient). No `_NOVA_DEV_` gates of its own, so one
     // build serves every condition.
     input: "frames/src/trace-tier.ts",
     output: { file: "frames/dist/trace.js", format: "es" },
-    external: ["nova-js", "nova-js/internal", "nova-js/internal/container-trace", "@nova_js/web"],
+    external: [
+      "@nova_js/core",
+      "@nova_js/core/internal",
+      "@nova_js/core/internal/container-trace",
+      "@nova_js/web"
+    ],
     plugins: [externalizeFramesClient].concat(plugins)
   },
   {
@@ -502,7 +525,7 @@ export default [
     // `_NOVA_DEV_` gates of its own, so one build serves every condition.
     input: "frames/src/regions-tier.ts",
     output: { file: "frames/dist/regions.js", format: "es" },
-    external: ["nova-js", "nova-js/internal", "@nova_js/web"],
+    external: ["@nova_js/core", "@nova_js/core/internal", "@nova_js/web"],
     plugins: [externalizeFramesClient].concat(plugins)
   },
   {
@@ -538,7 +561,7 @@ export default [
     // one build serves every condition.
     input: "frames/src/wire-tier.ts",
     output: { file: "frames/dist/wire.js", format: "es" },
-    external: ["nova-js", "nova-js/internal", "@nova_js/web"],
+    external: ["@nova_js/core", "@nova_js/core/internal", "@nova_js/web"],
     plugins: [externalizeFramesClient, externalizeSharedTransport].concat(plugins)
   },
   {
@@ -551,8 +574,8 @@ export default [
     input: "frames/src/server.ts",
     output: { file: "frames/dist/server.js", format: "es" },
     external: [
-      "nova-js",
-      "nova-js/internal",
+      "@nova_js/core",
+      "@nova_js/core/internal",
       "stream",
       "seroval",
       "seroval-plugins/web",
@@ -569,8 +592,8 @@ export default [
     input: "frames/src/server.ts",
     output: { file: "frames/dist/server.dev.js", format: "es" },
     external: [
-      "nova-js",
-      "nova-js/internal",
+      "@nova_js/core",
+      "@nova_js/core/internal",
       "stream",
       "seroval",
       "seroval-plugins/web",
@@ -587,8 +610,8 @@ export default [
     input: "frames/src/server.ts",
     output: { file: "frames/dist/server.observe.js", format: "es" },
     external: [
-      "nova-js",
-      "nova-js/internal",
+      "@nova_js/core",
+      "@nova_js/core/internal",
       "stream",
       "seroval",
       "seroval-plugins/web",

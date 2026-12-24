@@ -7,7 +7,7 @@
  * (reading 'emit')` escaped from `traceMetaMarkup`/`doShell`, and the
  * awaited promise never settled (a hung request). Two independent layers:
  *
- *  (a) ROUTING (nova-js, `runDiscovery`): a template hole
+ *  (a) ROUTING (@nova_js/core, `runDiscovery`): a template hole
  *      (`<p>{data()}</p>`) that throws is routed through `ssrHandleError` to
  *      the boundary's own ErrorContext handler, which — once the fragment is
  *      registered — owns the error: `<key>_fr` rejects and the client
@@ -48,7 +48,7 @@ import {
   Errored,
   type ServerErrorContext
 } from "@nova_js/web";
-import { NotReadyError, createMemo } from "nova-js";
+import { NotReadyError, createMemo } from "@nova_js/core";
 import type { JSX } from "@nova_js/web";
 import { hydrationRecordKeys } from "../harness/hydration-records.js";
 

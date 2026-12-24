@@ -10,7 +10,7 @@ alwaysApply: false
 
 Vitest with globals enabled — `describe`, `test`, `expect`, `vi` are available without imports. Environment is `jsdom` (set per-file via `/** @vitest-environment jsdom */` directive or in config).
 
-JSX files use the `@jsxImportSource nova-js` directive.
+JSX files use the `@jsxImportSource @nova_js/core` directive.
 
 ## Flush After Writes
 
@@ -98,13 +98,13 @@ test("dispose", () => disposer());
 
 ```typescript
 // Reactive primitives
-import { createSignal, createMemo, createEffect, createRoot, flush } from "nova-js";
+import { createSignal, createMemo, createEffect, createRoot, flush } from "@nova_js/core";
 
 // DOM utilities
 import { render, insert, clearDelegatedEvents } from "@nova_js/web";
 
 // Flow controls
-import { For, Show, Switch, Match } from "nova-js";
+import { For, Show, Switch, Match } from "@nova_js/core";
 ```
 
 ## Commands

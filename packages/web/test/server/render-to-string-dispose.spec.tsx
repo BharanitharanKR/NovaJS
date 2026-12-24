@@ -21,7 +21,7 @@ import {
   renderToString
 } from "@nova_js/web";
 import type { RequestEvent, ResponseStub } from "@nova_js/web";
-import { onCleanup } from "nova-js";
+import { onCleanup } from "@nova_js/core";
 
 type HttpEvent = RequestEvent & { response: ResponseStub };
 

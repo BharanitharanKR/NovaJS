@@ -17,7 +17,15 @@
  * while the action stays open.
  */
 import { describe, expect, test } from "vitest";
-import { action, createOptimistic, createSignal, flush, isPending, latest, Show } from "nova-js";
+import {
+  action,
+  createOptimistic,
+  createSignal,
+  flush,
+  isPending,
+  latest,
+  Show
+} from "@nova_js/core";
 import { render } from "@nova_js/web";
 
 const delay = (ms: number) => new Promise<void>(r => setTimeout(r, ms));

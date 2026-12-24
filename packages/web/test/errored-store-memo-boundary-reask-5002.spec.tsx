@@ -17,8 +17,8 @@ import {
   createOptimisticStore,
   flush,
   untrack
-} from "nova-js";
-import * as Nova from "nova-js";
+} from "@nova_js/core";
+import * as Nova from "@nova_js/core";
 import { render } from "../src/index.js";
 const createErrorBoundary = (Nova as any).createErrorBoundary;
 const tick = async () => {

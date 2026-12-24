@@ -13,7 +13,7 @@
 // here is the test's timeout — the assertion is completion, not a duration.
 import { describe, expect, test } from "vitest";
 import { Loading, dynamic, renderToStream } from "@nova_js/web";
-import { createMemo, createProjection, OBSERVE, type BoundaryEvent } from "nova-js";
+import { createMemo, createProjection, OBSERVE, type BoundaryEvent } from "@nova_js/core";
 
 /** Streams through a sink like a response does; resolves with everything written. */
 function stream(code: () => any): Promise<string> {

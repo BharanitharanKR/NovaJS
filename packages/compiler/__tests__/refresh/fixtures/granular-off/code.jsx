@@ -1,4 +1,4 @@
-import { createSignal } from 'nova-js';
+import { createSignal } from '@nova_js/core';
 
 export const Counter = () => {
   const [count, setCount] = createSignal(0);

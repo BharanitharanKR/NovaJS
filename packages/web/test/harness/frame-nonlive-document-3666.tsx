@@ -15,7 +15,7 @@
  * Shared by test/server/frame-nonlive-document-3666.spec.tsx (writes the
  * artifacts) and test/hydration/frame-nonlive-document-3666.spec.tsx.
  */
-import { createSignal, Loading } from "nova-js";
+import { createSignal, Loading } from "@nova_js/core";
 import { dynamic } from "@nova_js/web";
 
 export const VARIANTS = ["inline", "streamed"] as const;

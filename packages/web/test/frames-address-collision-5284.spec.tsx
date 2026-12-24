@@ -10,7 +10,7 @@
  * showed the other's markup.
  */
 import { afterEach, expect, test, vi } from "vitest";
-import { createRoot, Loading } from "nova-js";
+import { createRoot, Loading } from "@nova_js/core";
 import { dynamic } from "../src/index.js";
 import { installServerComponents } from "../frames/src/client.js";
 import { createServerReference } from "../server-functions/src/client.js";

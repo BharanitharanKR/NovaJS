@@ -9,8 +9,16 @@
 // out (F-11). The re-ask of To do's answer, over the held add's write, was
 // classed as a new question (the same cause as #4887).
 import { test, expect } from "vitest";
-import { For, action, createSignal, untrack, createOptimisticStore, flush, refresh } from "nova-js";
-import { createErrorBoundary } from "nova-js/internal";
+import {
+  For,
+  action,
+  createSignal,
+  untrack,
+  createOptimisticStore,
+  flush,
+  refresh
+} from "@nova_js/core";
+import { createErrorBoundary } from "@nova_js/core/internal";
 import { render } from "../src/index.js";
 const tick = async () => {
   for (let i = 0; i < 4; i++) {

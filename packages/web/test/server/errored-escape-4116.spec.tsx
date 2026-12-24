@@ -2,7 +2,7 @@
  * @jsxImportSource @nova_js/web
  */
 import { describe, expect, test } from "vitest";
-import { createComponent, Errored, Loading } from "nova-js";
+import { createComponent, Errored, Loading } from "@nova_js/core";
 import { renderToString } from "@nova_js/web";
 
 // A boundary's content never passes a compiled `escape` hole: the boundary

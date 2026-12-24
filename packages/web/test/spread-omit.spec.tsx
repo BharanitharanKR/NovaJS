@@ -11,7 +11,7 @@
  */
 import { describe, expect, test, vi } from "vitest";
 import { render } from "@nova_js/web";
-import { createSignal, flush, omit } from "nova-js";
+import { createSignal, flush, omit } from "@nova_js/core";
 
 function Field(
   props: {

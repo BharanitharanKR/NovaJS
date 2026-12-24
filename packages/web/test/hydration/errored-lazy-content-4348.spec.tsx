@@ -21,8 +21,8 @@ import { describe, expect, test, vi } from "vitest";
 import { existsSync, readFileSync } from "node:fs";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { flush } from "nova-js";
-import { sharedConfig } from "nova-js/internal";
+import { flush } from "@nova_js/core";
+import { sharedConfig } from "@nova_js/core/internal";
 import { hydrate } from "@nova_js/web";
 import {
   lazyErroredShapes,

@@ -62,7 +62,7 @@ Define your routes as config objects and create the router outside JSX. The inst
 
 ```tsx
 // app/router.ts
-import { lazy } from "nova-js";
+import { lazy } from "@nova_js/core";
 import { createRouter } from "@nova_js/router";
 
 export const Router = createRouter({
@@ -609,7 +609,7 @@ Whether a strategy also preloads data is its own `data` option, not a per-link c
 Even with smart caches, waterfalls happen when data fetching waits on view logic or lazy-loaded code. Preload functions start fetching data in parallel with loading the route — called when a route renders, and eagerly when the router [preloads a link](#preloading) with data.
 
 ```tsx
-import { lazy } from "nova-js";
+import { lazy } from "@nova_js/core";
 
 const User = lazy(() => import("./pages/users/[id].js"));
 
@@ -752,7 +752,7 @@ Delegation doesn't require the action's module on the client either. A form boun
 For optimistic UI, attach owner-scoped hooks to the action and use Nova's optimistic primitives for rendered state:
 
 ```tsx
-import { createOptimisticStore } from "nova-js";
+import { createOptimisticStore } from "@nova_js/core";
 import { formAction, query } from "@nova_js/router";
 
 const getTodos = query(async () => fetchTodos(), "todos");
@@ -933,14 +933,14 @@ return <div classList={{ "grey-out": isRouting() }}>...</div>;
 The router doesn't expose where a navigation is heading; read it off the location with Nova's `isPending` and `latest`. It covers back/forward traversals too:
 
 ```tsx
-import { isPending, latest } from "nova-js";
+import { isPending, latest } from "@nova_js/core";
 
 const location = useLocation();
 const target = () =>
   isPending(() => location.pathname) ? latest(() => location.pathname) : undefined;
 ```
 
-In Nova's dev and observe builds the router also declares every navigation to the attribution engine (`nova-js/attribution`): holds and re-runs caused by a navigation are named after the route pattern (`navigation to /users/:id`), timed from the user event that started it, and redirect hops fold onto the navigation they belong to. A link click or a native form submit the router handles runs in the interaction Nova records for that event, so the navigation or action belongs to the same record as any `onClick` work for that click. `attribution.history("navigation")` and `feedback().navigations` list them; nothing of this exists in production builds.
+In Nova's dev and observe builds the router also declares every navigation to the attribution engine (`@nova_js/core/attribution`): holds and re-runs caused by a navigation are named after the route pattern (`navigation to /users/:id`), timed from the user event that started it, and redirect hops fold onto the navigation they belong to. A link click or a native form submit the router handles runs in the interaction Nova records for that event, so the navigation or action belongs to the same record as any `onClick` work for that click. `attribution.history("navigation")` and `feedback().navigations` list them; nothing of this exists in production builds.
 
 ### useMatch
 
@@ -1127,7 +1127,7 @@ Route props map 1:1 onto definition keys (`path`, `component`, `preload`, `match
 - `redirect` / `reload` → import from `@nova_js/web`; they're protocol-level and work without the router
 - `json(data, init)` → `respond(data, init)` from `@nova_js/web`
 - `cache` (deprecated alias) → `query`
-- `action` → `formAction` (`Action` → `FormAction`); the old names remain as deprecated aliases with a dev warning. `action` is nova-js's own primitive.
+- `action` → `formAction` (`Action` → `FormAction`); the old names remain as deprecated aliases with a dev warning. `action` is @nova_js/core's own primitive.
 - `useAction` → deprecated with no replacement; call the server function or a core `action` directly
 - `RouterContext`'s `isRouting` / `pendingTarget` → `useIsRouting()`; for the in-flight destination, the [`isPending`/`latest` recipe](#useisrouting)
 

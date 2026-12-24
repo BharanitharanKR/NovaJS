@@ -23,7 +23,7 @@
 // across iterations.
 
 import { afterAll, bench } from "vitest";
-import { createRoot, createSignal, flush, For, getOwner } from "nova-js";
+import { createRoot, createSignal, flush, For, getOwner } from "@nova_js/core";
 import { insert } from "../src/index.js";
 
 interface Row {

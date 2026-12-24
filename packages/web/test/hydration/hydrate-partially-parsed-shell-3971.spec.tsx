@@ -12,7 +12,7 @@
  *   <main _hk=0><p>one</p><!--$--><button _hk=1 disabled>edit</button><!--/--></main>
  */
 import { afterEach, describe, expect, test } from "vitest";
-import { createSignal, enableHydration, flush } from "nova-js";
+import { createSignal, enableHydration, flush } from "@nova_js/core";
 import { hydrate } from "@nova_js/web";
 
 enableHydration();

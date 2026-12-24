@@ -1,5 +1,5 @@
 import { vi } from "vitest";
-import { DEV, createRoot, flush } from "nova-js";
+import { DEV, createRoot, flush } from "@nova_js/core";
 import {
   createServerReference,
   getServerFunctionMetadata,
@@ -516,7 +516,12 @@ describe("liveQuery", () => {
 
 describe("liveQuery through nova's reactive consumption", () => {
   test("a memo consumes the channel: successive yields become memo values", async () => {
-    const { createMemo, createRoot, createSignal: novaSignal, flush } = await import("nova-js");
+    const {
+      createMemo,
+      createRoot,
+      createSignal: novaSignal,
+      flush
+    } = await import("@nova_js/core");
     const producer = makeProducer();
     const lq = liveQuery(producer.fn, uniqueName());
     await createRoot(async dispose => {
@@ -539,7 +544,12 @@ describe("liveQuery through nova's reactive consumption", () => {
   });
 
   test("two memos share one connection; key switch moves channels", async () => {
-    const { createMemo, createRoot, createSignal: novaSignal, flush } = await import("nova-js");
+    const {
+      createMemo,
+      createRoot,
+      createSignal: novaSignal,
+      flush
+    } = await import("@nova_js/core");
     const producer = makeProducer();
     const lq = liveQuery(producer.fn, uniqueName());
     await createRoot(async dispose => {

@@ -1,5 +1,5 @@
 /**
- * @jsxImportSource nova-js
+ * @jsxImportSource @nova_js/core
  * @vitest-environment jsdom
  *
  * The client half of the trace context is a stub: the trace a request

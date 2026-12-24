@@ -23,7 +23,7 @@
 // bench exists to drive down.
 
 import { afterAll, bench } from "vitest";
-import { createRoot, createSignal, flush, getOwner } from "nova-js";
+import { createRoot, createSignal, flush, getOwner } from "@nova_js/core";
 import { insert } from "../src/index.js";
 import { forms, makeRows, TriggerList, type Row } from "./harness/polymorphic.jsx";
 

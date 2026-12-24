@@ -3,7 +3,7 @@
  * @vitest-environment jsdom
  */
 import { describe, expect, test } from "vitest";
-import { createSignal, createRoot, flush } from "nova-js";
+import { createSignal, createRoot, flush } from "@nova_js/core";
 
 // Dynamic text sharing a slot with element siblings (the `multi` insert
 // path). Text updates must adopt the existing text node with a `.data`

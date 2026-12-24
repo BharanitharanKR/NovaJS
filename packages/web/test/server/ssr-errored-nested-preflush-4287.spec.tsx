@@ -10,7 +10,7 @@
  */
 import { describe, expect, test } from "vitest";
 import { renderToStream, useHead } from "@nova_js/web";
-import { createMemo, Errored, Loading } from "nova-js";
+import { createMemo, Errored, Loading } from "@nova_js/core";
 import { recordStream } from "./artifact-recorder.js";
 import { hydrationRecordKeys } from "../harness/hydration-records.js";
 

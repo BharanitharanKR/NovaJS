@@ -26,7 +26,7 @@
  * where a mount can follow — that a fresh mount is unaffected by the dead one.
  */
 import { afterEach, describe, expect, test, vi } from "vitest";
-import { createMemo, createRoot, Loading, onCleanup } from "nova-js";
+import { createMemo, createRoot, Loading, onCleanup } from "@nova_js/core";
 import { dynamic, hydrate } from "@nova_js/web";
 import { installServerComponents } from "../../frames/src/client.js";
 import { createServerReference } from "../../server-functions/src/client.js";

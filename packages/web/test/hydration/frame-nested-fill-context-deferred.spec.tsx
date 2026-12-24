@@ -6,7 +6,7 @@
 // outermost first: the panel, then the badge in its content — which reads
 // the panel's theme and sees the event that woke it.
 import { afterAll, beforeAll, describe, expect, test } from "vitest";
-import { flush } from "nova-js";
+import { flush } from "@nova_js/core";
 import { setDeferredHydration } from "../../frames/src/client.js";
 import { seen } from "../harness/frame-nested-fill-context.jsx";
 import { bootNestedContext } from "./frame-nested-fill-context-helpers.jsx";

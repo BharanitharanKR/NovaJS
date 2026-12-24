@@ -2,8 +2,8 @@
 // consumer that actually turns attribution on ships. The delta against the
 // observe CSR scenario is the engine's whole cost.
 import { render, Show, For, Loading, Errored } from "@nova_js/web";
-import { createSignal, createMemo, lazy, OBSERVE } from "nova-js";
-import { attribution, formatRerun } from "nova-js/attribution";
+import { createSignal, createMemo, lazy, OBSERVE } from "@nova_js/core";
+import { attribution, formatRerun } from "@nova_js/core/attribution";
 
 // A records consumer: enable, subscribe on the channel, format — no folds
 // (`costs`, `feedback`), which are named exports a production adapter never

@@ -11,7 +11,7 @@
  * `errored-section-loading-postflush-rejection-4287`.
  */
 import { describe, expect, test } from "vitest";
-import { createMemo, Errored, Loading } from "nova-js";
+import { createMemo, Errored, Loading } from "@nova_js/core";
 import { recordStream } from "./artifact-recorder.js";
 
 const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));

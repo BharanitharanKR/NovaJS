@@ -1,7 +1,7 @@
 //! `lazy()` / `lazyModule()` module-URL pass, ported from the Babel
 //! implementation in @nova_js/vite-plugin (`src/lazy-module-url.ts`). Detects
 //! `lazy(() => import("specifier"))` and `lazyModule(() => import("specifier"))`
-//! calls where the callee is a named import from `nova-js`, and appends a
+//! calls where the callee is a named import from `@nova_js/core`, and appends a
 //! placeholder string argument (`"__NOVA_LAZY_MODULE__:<specifier>"`). The
 //! placeholder format is a frozen contract: the bundler plugin's
 //! `resolveLazyModuleUrls` regex (`"__NOVA_LAZY_MODULE__:([^"]+)"`) rewrites
@@ -124,7 +124,7 @@ struct Target {
 /// `clientOnly(...)` call. Eligibility mirrors the Babel plugin exactly:
 /// - callee is the bare identifier `lazy`, `lazyModule`, or `clientOnly`,
 /// - it resolves to a *named* import specifier whose declaration imports
-///   from `nova-js` (`lazy` / `lazyModule`) or `@nova_js/web`
+///   from `@nova_js/core` (`lazy` / `lazyModule`) or `@nova_js/web`
 ///   (`clientOnly`) — local shadowing wins; default/namespace imports and
 ///   aliased locals don't match because the callee must be spelled with the
 ///   canonical name,
@@ -149,7 +149,7 @@ fn collect_targets(program: &Program<'_>) -> Vec<Target> {
             continue;
         };
         let set = match import.source.value.as_str() {
-            "nova-js" => &mut lazy_symbols,
+            "@nova_js/core" => &mut lazy_symbols,
             "@nova_js/web" => &mut client_only_symbols,
             _ => continue,
         };

@@ -1,15 +1,15 @@
 // Acceptance test for the `OBSERVE.records` type layering: the core declares
 // the channel (`Records`) generic over a catalogue split in two — it
-// declares `RecordTypes` (which nova-js augments, once, through
+// declares `RecordTypes` (which @nova_js/core augments, once, through
 // `@nova_js/signals`, with its `"boundary"` record) extending
-// `HostRecordTypes` (which this package augments, once, through `nova-js`,
+// `HostRecordTypes` (which this package augments, once, through `@nova_js/core`,
 // with `"invocation"`, `"call"`, `"request"` and `"frame"`). Beside it,
 // `OBSERVE.server`:
-// the core declares it empty, nova-js augments it with `trace:
+// the core declares it empty, @nova_js/core augments it with `trace:
 // ServerTrace`, and this package's trace.ts augments `ServerTrace` with
 // `provide`.
 // Each merge has to follow a re-export alias to its declaration: a consumer
-// reading `OBSERVE.records` off the `nova-js` import must find EVERY record
+// reading `OBSERVE.records` off the `@nova_js/core` import must find EVERY record
 // type, and the event/live types must be the ones each package exports.
 // Compile-only — runs under `test-types` against the BUILT package types via
 // the self-link (`pnpm types` first), so the augmentations are checked
@@ -25,7 +25,7 @@ import {
   type RecoveryEvent,
   type RecoveryLive,
   type ServerTrace
-} from "nova-js";
+} from "@nova_js/core";
 import type {
   CallEvent,
   CallLive,
@@ -111,7 +111,7 @@ observe.records.subscribe("render", (event, live) => {
   live.event satisfies RequestEvent | undefined;
 });
 
-// nova-js's own record merges onto the same channel, from its module.
+// @nova_js/core's own record merges onto the same channel, from its module.
 observe.records.subscribe("boundary", (event, live) => {
   event satisfies BoundaryEvent;
   live satisfies BoundaryLive;
@@ -276,9 +276,9 @@ observe.records.emit("frame", {} as BoundaryEvent, {});
 const off: () => void = observe.records.subscribe("invocation", () => {});
 off();
 
-// The trace-provider slot: the member is nova-js's (`ServerTrace`), the
+// The trace-provider slot: the member is @nova_js/core's (`ServerTrace`), the
 // `provide` on it is this package's augmentation (trace.ts) — a second
-// nova-js interface filled in from a second module; both merges land.
+// @nova_js/core interface filled in from a second module; both merges land.
 observe.server.trace satisfies ServerTrace;
 const slot: ServerTrace = observe.server.trace;
 slot.provide satisfies (provider: TraceProvider) => () => void;

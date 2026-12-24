@@ -14,7 +14,7 @@
 // at a settled slot adopts its answer.
 import { describe, expect, test } from "vitest";
 import { renderToStream, Loading } from "@nova_js/web";
-import { createProjection, createStore } from "nova-js";
+import { createProjection, createStore } from "@nova_js/core";
 
 function renderComplete(code: () => any, options: any = {}): Promise<string> {
   return new Promise(resolve => {

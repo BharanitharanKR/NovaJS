@@ -4,7 +4,7 @@
 import { describe, expect, test } from "vitest";
 import { Loading, renderToStream, type ServerErrorContext } from "@nova_js/web";
 import { createHydrationSerializer } from "@nova_js/web/serialization";
-import { NotReadyError, createMemo, createProjection } from "nova-js";
+import { NotReadyError, createMemo, createProjection } from "@nova_js/core";
 
 const TICK = 10;
 

@@ -11,8 +11,8 @@
  * The signals-only twin: `packages/signals/tests/loading-on-errorboundary-through-4639.test.ts`.
  */
 import { expect, test } from "vitest";
-import { Loading, createMemo, createSignal, flush, untrack } from "nova-js";
-import { createErrorBoundary } from "nova-js/internal";
+import { Loading, createMemo, createSignal, flush, untrack } from "@nova_js/core";
+import { createErrorBoundary } from "@nova_js/core/internal";
 import { render } from "../src/index.js";
 
 const tick = async () => {

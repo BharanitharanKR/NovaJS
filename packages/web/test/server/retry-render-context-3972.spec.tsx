@@ -13,8 +13,8 @@ import {
   createSignal,
   createStore,
   Show
-} from "nova-js";
-import { sharedConfig } from "nova-js/internal";
+} from "@nova_js/core";
+import { sharedConfig } from "@nova_js/core/internal";
 
 const render = (code: () => any) => renderToStream(code).pipeTo(new WritableStream({ write() {} }));
 

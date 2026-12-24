@@ -34,7 +34,7 @@
  * is module state, so a spec that needs a fresh page gets its own file.
  */
 import { afterEach, describe, expect, test, vi } from "vitest";
-import { flush } from "nova-js";
+import { flush } from "@nova_js/core";
 import { hydrate } from "@nova_js/web";
 import { installServerComponents } from "../../frames/src/client.js";
 import { createServerReference, live } from "../../server-functions/src/client.js";

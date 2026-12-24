@@ -6,7 +6,7 @@
 // Perf/graph/responsiveness codes additionally name the attribution surface.
 // This breaks a discovery circularity: the sensitive detectors (HUGE_FAN_OUT
 // at the engine's threshold, HOT_SCOPE_*, ASYNC_WATERFALL, SILENT_HOLD, …) only fire while the
-// `nova-js/attribution` engine is enabled, and a reader who doesn't know the
+// `@nova_js/core/attribution` engine is enabled, and a reader who doesn't know the
 // entry exists never enables it — so the always-on graph warnings (and any such
 // code that does fire) are the moments to teach that deeper evidence is one
 // call away. Dev-tier: the footer is console text.
@@ -29,7 +29,7 @@
 import { DEV, setConsoleFooter } from "@nova_js/signals";
 
 const SKILLS_URL = "https://github.com/BharanitharanKR/NovaJS/blob/main/packages";
-const SKILL_PATH = "nova-js/skills/reactivity-diagnostics/SKILL.md";
+const SKILL_PATH = "@nova_js/core/skills/reactivity-diagnostics/SKILL.md";
 
 /** Dev-only; the callers gate on their build's dev literal, where `DEV` is defined. */
 export function installConsoleFooter(): void {
@@ -43,7 +43,7 @@ export function installConsoleFooter(): void {
       `— ${SKILLS_URL}/nova/skills/reactivity-diagnostics/SKILL.md${anchor}`;
     return event.kind === "perf" || event.kind === "graph" || event.kind === "responsiveness"
       ? base +
-          `\n[${event.code}] deeper evidence: import { attribution } from "nova-js/attribution"; ` +
+          `\n[${event.code}] deeper evidence: import { attribution } from "@nova_js/core/attribution"; ` +
           `attribution.enable() explains every re-run — why-chains, costs(), feedback(), ` +
           `history("hold" | "waterfall") — agent loop: ` +
           `node_modules/@nova_js/diagnostics/skills/agent-loops/SKILL.md — ` +

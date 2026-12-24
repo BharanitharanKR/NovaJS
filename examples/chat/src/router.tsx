@@ -3,7 +3,7 @@
 //
 // The sidebar's list lives here too, as the root preload: every route shows
 // it.
-import { createMemo, onCleanup } from "nova-js";
+import { createMemo, onCleanup } from "@nova_js/core";
 import { getRequestEvent } from "@nova_js/web";
 import { createRouter, defineRoute, liveQuery } from "@nova_js/router";
 import Home from "~/routes/home";

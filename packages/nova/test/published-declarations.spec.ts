@@ -18,10 +18,10 @@ const signalsDir = realpathSync(resolve(packageDir, "node_modules/@nova_js/signa
 const webDir = realpathSync(resolve(packageDir, "../web"));
 const TYPE_DIRS = [resolve(packageDir, "types"), resolve(signalsDir, "dist/types")];
 const ENTRIES: Record<string, string> = {
-  "nova-js": resolve(packageDir, "types/index.d.ts"),
-  "nova-js/internal": resolve(packageDir, "types/internal.d.ts"),
-  "nova-js/refresh": resolve(packageDir, "types/refresh/index.d.ts"),
-  "nova-js/attribution": resolve(packageDir, "types/attribution.d.ts"),
+  "@nova_js/core": resolve(packageDir, "types/index.d.ts"),
+  "@nova_js/core/internal": resolve(packageDir, "types/internal.d.ts"),
+  "@nova_js/core/refresh": resolve(packageDir, "types/refresh/index.d.ts"),
+  "@nova_js/core/attribution": resolve(packageDir, "types/attribution.d.ts"),
   "@nova_js/signals": resolve(signalsDir, "dist/types/index.d.ts"),
   "@nova_js/signals/attribution": resolve(signalsDir, "dist/types/attribution.d.ts")
 };
@@ -32,7 +32,7 @@ const WEB_ENTRY = { "@nova_js/web": resolve(webDir, "types/index.d.ts") };
 
 // The public hydration API, typed as the published declarations must type it.
 const HYDRATION_API = `
-import { isHydrating, isHydratable, onHydrationEnd } from "nova-js";
+import { isHydrating, isHydratable, onHydrationEnd } from "@nova_js/core";
 const hydrating: boolean = isHydrating();
 const hydratable: boolean = isHydratable();
 const ended: void = onHydrationEnd(() => {});
@@ -149,7 +149,7 @@ test("the published declarations type-check under skipLibCheck: false", () => {
   run(
     check(
       ["lib.es2022.d.ts", "lib.dom.d.ts"],
-      `import type { UntilOptions } from "nova-js";
+      `import type { UntilOptions } from "@nova_js/core";
 declare const options: UntilOptions;
 void fetch("/", { signal: options.signal });
 ${HYDRATION_API}`

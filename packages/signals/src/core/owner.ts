@@ -375,7 +375,7 @@ export function getOwner(): Owner | null {
 
 /**
  * Low-level: registers `fn` as a disposal callback on the current owner.
- * Most code should use `onCleanup()` from `nova-js`, which adds dev-mode
+ * Most code should use `onCleanup()` from `@nova_js/core`, which adds dev-mode
  * checks. `cleanup()` is the unchecked primitive used by internals; `owner`
  * (internal) targets a specific owner's disposal list instead of the ambient
  * one.

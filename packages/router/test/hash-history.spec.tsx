@@ -1,4 +1,4 @@
-import { flush } from "nova-js";
+import { flush } from "@nova_js/core";
 import { render, redirect, isHref } from "@nova_js/web";
 import { beforeEach, describe, expect, it } from "vitest";
 import { createRouter, hashHistory, useNavigate, useLocation } from "../src/index.js";

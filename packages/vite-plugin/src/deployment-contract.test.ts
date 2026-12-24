@@ -185,7 +185,7 @@ describe('deployment contract', () => {
     await writeFile(
       path.join(root, 'src/LazyApp.tsx'),
       [
-        "import { lazy } from 'nova-js';",
+        "import { lazy } from '@nova_js/core';",
         "const Page = lazy(() => import('./Page'));",
         'export default function LazyApp() {',
         '  return <Page />;',

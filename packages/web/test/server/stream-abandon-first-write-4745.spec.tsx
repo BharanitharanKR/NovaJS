@@ -17,7 +17,7 @@
  */
 import { describe, expect, test } from "vitest";
 import { createRequestEvent, createSSRResponse, renderToStream } from "@nova_js/web";
-import { onCleanup } from "nova-js";
+import { onCleanup } from "@nova_js/core";
 import { watchEscapes } from "./stream-settle-harness.js";
 
 // `coalesceWrites` writes through once its buffer holds this many characters.

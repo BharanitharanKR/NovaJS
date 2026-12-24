@@ -3,12 +3,12 @@
 // through `dynamicComponent()` over a server-function reference — the
 // documented mount (2026-10-07; `dynamic()` would also carry the element
 // runtime for its tag arm). This is the whole eager graph such a page ships
-// — signals floor, nova-js hydration, the web runtime, the frames client
+// — signals floor, @nova_js/core hydration, the web runtime, the frames client
 // and the server-function transport — with the seroval codec left lazy as
 // it is in production. Unlike the "frames: eager client consumer" scenario,
 // nothing is external here: this measures the page, not the package.
 import { hydrate, Show, For, Loading, Errored } from "@nova_js/web";
-import { createSignal, createMemo, lazy, dynamicComponent } from "nova-js";
+import { createSignal, createMemo, lazy, dynamicComponent } from "@nova_js/core";
 import { installServerComponents } from "@nova_js/web/frames";
 import { createServerReference } from "@nova_js/web/server-functions/client";
 

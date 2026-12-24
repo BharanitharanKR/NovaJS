@@ -9,7 +9,7 @@
  * read the screen's value, not halt. The branch closes when the hold lands.
  */
 import { afterEach, describe, expect, test, vi } from "vitest";
-import { createMemo, createSignal, flush, Loading, resetErrorHalt, Show } from "nova-js";
+import { createMemo, createSignal, flush, Loading, resetErrorHalt, Show } from "@nova_js/core";
 import { render } from "../src/index.js";
 
 afterEach(() => {

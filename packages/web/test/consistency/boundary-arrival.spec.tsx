@@ -16,7 +16,7 @@
  * read as exhaustion and a waiter released on exhaustion waited forever.
  */
 import { afterEach, describe, expect, test } from "vitest";
-import { createRoot, Loading } from "nova-js";
+import { createRoot, Loading } from "@nova_js/core";
 import { hydrate } from "@nova_js/web";
 import {
   bootPage,

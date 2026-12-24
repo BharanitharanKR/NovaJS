@@ -28,8 +28,8 @@
  *    trace moved past the markup before the client booted).
  */
 import { afterEach, describe, expect, test, vi } from "vitest";
-import { createSignal, flush } from "nova-js";
-import { materializeContainerTrace } from "nova-js/internal/container-trace";
+import { createSignal, flush } from "@nova_js/core";
+import { materializeContainerTrace } from "@nova_js/core/internal/container-trace";
 import { hydrate } from "@nova_js/web";
 import { createStream } from "seroval";
 import {

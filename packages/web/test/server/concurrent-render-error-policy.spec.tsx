@@ -23,8 +23,8 @@ import {
   renderToString,
   type ServerErrorContext
 } from "@nova_js/web";
-import { NotReadyError, createMemo } from "nova-js";
-import { sharedConfig } from "nova-js/internal";
+import { NotReadyError, createMemo } from "@nova_js/core";
+import { sharedConfig } from "@nova_js/core/internal";
 import {
   createServerReference,
   handleServerFunctionRequest,

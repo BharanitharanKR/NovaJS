@@ -20,7 +20,7 @@ import {
   createSignal,
   createOptimistic,
   flush
-} from "nova-js";
+} from "@nova_js/core";
 import { render } from "@nova_js/web";
 
 const tick = async () => {

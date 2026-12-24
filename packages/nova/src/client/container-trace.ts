@@ -1,8 +1,8 @@
 /**
- * `nova-js/internal/container-trace` — the client half of the container tier
+ * `@nova_js/core/internal/container-trace` — the client half of the container tier
  * at the slot border (DR-2 case 3): a server projection crosses a
  * serialization boundary as its TRACE and materializes back into a live local
- * projection. NOT public API (the `nova-js/internal` namespace): consumed by
+ * projection. NOT public API (the `@nova_js/core/internal` namespace): consumed by
  * `@nova_js/web/frames`' traces tier (`@nova_js/web/frames/trace`), which the
  * frames client loads lazily — the server announces the tier when it
  * serializes a trace, and an un-announced marker in a record's args starts
@@ -10,16 +10,16 @@
  * (`createProjection` and everything `@nova_js/signals/store` drags in, ~8 KB
  * brotli) stays out of a server-component page that never meets one.
  *
- * Its own dist entry, not a member of `nova-js`: that build is one flat
+ * Its own dist entry, not a member of `@nova_js/core`: that build is one flat
  * module, so any binding in it that references the engine welds the engine to
  * the eager chunk the moment anything imports the binding — a lazy
- * `import("nova-js/internal")` would split off a facade and leave the engine
+ * `import("@nova_js/core/internal")` would split off a facade and leave the engine
  * where it was. This module reaches `createProjection` through
  * `@nova_js/signals` (per-module files the app bundler can assign to this
  * chunk), bundles its own copy of the store hydration adapter
  * (store-hydration.ts — see there: reading the eager slot through the main
  * entry pinned the adapter into every server-component page's entry chunk),
- * and takes the patch protocol and the adapter's helpers from `nova-js` by
+ * and takes the patch protocol and the adapter's helpers from `@nova_js/core` by
  * name, so it behaves exactly as the wrapper did at every call site while
  * retaining nothing of the engine, and nothing of the adapter, on the eager
  * side.
@@ -36,9 +36,9 @@ import {
 // Read back from the main entry (external: the app's one instance). Property
 // reads, not named imports, so a server-tier resolution of this entry (which
 // has none of these) stays inert until something calls it.
-import * as core from "nova-js";
+import * as core from "@nova_js/core";
 // This entry's OWN copy (rollup.config.js bundles the module here; its
-// `./hydration.js` import resolves to the external `nova-js`, so the copy
+// `./hydration.js` import resolves to the external `@nova_js/core`, so the copy
 // reads the one instance's state). Not the slot `enableHydration()` fills: a
 // read of that slot from here is an import of the flat main module's binding,
 // and the app bundler keeps the adapter eager for it — on a page that never
@@ -50,7 +50,7 @@ import { hydrateStoreLike } from "./store-hydration.js";
 // for the same member-read discipline (the same arrangement as
 // src/internal.ts). Each is a member read ON THE NAMESPACE BINDING at the
 // call — never `const x = core` — so the bundler rewrites them to named
-// imports of the one `nova-js` instance; a namespace that escapes into a
+// imports of the one `@nova_js/core` instance; a namespace that escapes into a
 // variable retains every export of the flat main module (measured: +32 KB
 // minified on the page, the store wrappers' engine edge included).
 interface Seams {
@@ -65,7 +65,7 @@ const forwardIteratorReturn = (it: any, value?: any) =>
 
 /**
  * The projection constructor with nova's hydration dispatch — what
- * `createProjection` from `nova-js` does, minus the wrapper's own engine
+ * `createProjection` from `@nova_js/core` does, minus the wrapper's own engine
  * edge: under hydration the store adapter (this entry's copy) runs with the
  * engine's constructor, otherwise the constructor runs directly. `hydrating`
  * can only be true once `enableHydration()` ran, the same precondition the
@@ -97,7 +97,7 @@ function afterHydration(callback: () => void) {
 /**
  * Materialize a container TRACE — snapshot then patch batches, the
  * continuation protocol a server projection serializes as when it crosses a
- * boundary (hydration resume in nova-js; the slot border via the serializer's
+ * boundary (hydration resume in @nova_js/core; the slot border via the serializer's
  * container plugin) — into a live local projection. The result reads like
  * the server value did: not-ready until the snapshot lands, then a
  * read-only store the batches keep updating, done when the trace ends.

@@ -8,10 +8,10 @@
 // always-on backstop, still does.
 import { afterEach, describe, expect, test, vi } from "vitest";
 import { render } from "@nova_js/web";
-import { createComponent, createMemo, createStore, flush, For, OBSERVE, Show } from "nova-js";
-import type { DiagnosticEvent } from "nova-js";
-import { attribution } from "nova-js/attribution";
-import { $$component, $$registry } from "nova-js/refresh";
+import { createComponent, createMemo, createStore, flush, For, OBSERVE, Show } from "@nova_js/core";
+import type { DiagnosticEvent } from "@nova_js/core";
+import { attribution } from "@nova_js/core/attribution";
+import { $$component, $$registry } from "@nova_js/core/refresh";
 
 const disposers: Array<() => void> = [];
 afterEach(() => {

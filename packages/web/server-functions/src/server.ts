@@ -22,7 +22,7 @@ import {
 import { COMPOSED_BODY_FRAMING, isHttpNavigationTarget } from "../../src/constants.js";
 import { RequestContext, commitEventResponse, getRequestEvent } from "../../src/server.js";
 import { sharedCacheMayStore, traceForEvent } from "../../src/trace.js";
-import { reportServerError } from "nova-js/internal";
+import { reportServerError } from "@nova_js/core/internal";
 import { requestErrorHook } from "../../src/request-error-hook.js";
 import { observeInvocation } from "../../src/server-observe.js";
 import { emitFinding, errorText } from "../../src/diagnostics.js";

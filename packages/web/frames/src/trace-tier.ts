@@ -4,7 +4,7 @@
  * demand through the tier mechanism (`prepareTier("trace")`, frame-client.ts).
  *
  * What rides in this chunk, and so leaves the eager frames client: nova's
- * container-trace materializer (`nova-js/internal/container-trace` — the
+ * container-trace materializer (`@nova_js/core/internal/container-trace` — the
  * store engine's one edge into a server-component page, ~8 KB brotli with
  * the projection/reconcile machinery it builds on) and the plugin's client
  * half that reaches it (`frame-container-plugin.js`: the shared hook state,
@@ -37,7 +37,7 @@
  * check and holds (the same DOM, later).
  * @experimental
  */
-import { materializeContainerTrace } from "nova-js/internal/container-trace";
+import { materializeContainerTrace } from "@nova_js/core/internal/container-trace";
 // The eager frames client — the SHARED instance the app runs (external in the
 // dist build: rollup.config.js's externalizeFramesClient resolves this to
 // `@nova_js/web/frames`; a bundled copy would wire a host nobody mounts in).

@@ -15,7 +15,7 @@
  * Compiled with both generates: test/server/truncated-fragment-fresh-render.gen.spec.tsx
  * writes the chunks test/hydration/truncated-fragment-fresh-render.spec.tsx replays.
  */
-import { createMemo, Errored, Loading } from "nova-js";
+import { createMemo, Errored, Loading } from "@nova_js/core";
 import { isServer } from "@nova_js/web";
 
 const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));

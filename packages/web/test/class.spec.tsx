@@ -4,7 +4,7 @@
  */
 import { describe, expect, test } from "vitest";
 import { className, render } from "@nova_js/web";
-import { createSignal, flush } from "nova-js";
+import { createSignal, flush } from "@nova_js/core";
 
 describe("class", () => {
   test("removes spread class keys that match Object.prototype properties", () => {

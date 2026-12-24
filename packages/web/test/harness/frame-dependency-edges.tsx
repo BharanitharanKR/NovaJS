@@ -37,7 +37,7 @@ import {
   useContext,
   type Accessor,
   type Setter
-} from "nova-js";
+} from "@nova_js/core";
 import { dynamic, type JSX } from "@nova_js/web";
 
 export const FID = "frame-edges/page";

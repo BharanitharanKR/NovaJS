@@ -47,8 +47,8 @@ const RequestContext = Symbol.for("nova.RequestContext");
 // nova's server build, which runs no actions, so this stands in for the
 // client's action stack.
 const actionStack = vi.hoisted(() => ({ depth: 0 }));
-vi.mock("nova-js/internal", async importOriginal => ({
-  ...(await importOriginal<typeof import("nova-js/internal")>()),
+vi.mock("@nova_js/core/internal", async importOriginal => ({
+  ...(await importOriginal<typeof import("@nova_js/core/internal")>()),
   get actionDepth() {
     return actionStack.depth;
   }

@@ -3,8 +3,15 @@
  * @vitest-environment jsdom
  */
 import { test, expect } from "vitest";
-import * as Nova from "nova-js";
-import { refresh, createSignal, createMemo, createOptimisticStore, flush, untrack } from "nova-js";
+import * as Nova from "@nova_js/core";
+import {
+  refresh,
+  createSignal,
+  createMemo,
+  createOptimisticStore,
+  flush,
+  untrack
+} from "@nova_js/core";
 import { render } from "../src/index.js";
 
 // #5022: a failed re-ask read through an error boundary over a memo is

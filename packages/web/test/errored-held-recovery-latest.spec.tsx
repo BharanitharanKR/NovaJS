@@ -10,7 +10,7 @@
  */
 import { expect, test } from "vitest";
 import { render } from "../src/index.js";
-import { Errored, action, createMemo, createSignal, flush, latest } from "nova-js";
+import { Errored, action, createMemo, createSignal, flush, latest } from "@nova_js/core";
 
 const settle = async () => {
   for (let i = 0; i < 6; i++) {

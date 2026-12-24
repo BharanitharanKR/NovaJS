@@ -13,7 +13,7 @@
 // first load); the load itself — the hold, the buffered record — is pinned
 // in `test/consistency/tier-regions-hold.spec.tsx`. See MATRIX.md.
 import { afterEach, beforeAll, describe, expect, test, vi } from "vitest";
-import { createMemo, createRoot, createSignal, flush, Loading } from "nova-js";
+import { createMemo, createRoot, createSignal, flush, Loading } from "@nova_js/core";
 import { dynamic } from "../../src/index.js";
 import { installServerComponents } from "../../frames/src/client.js";
 import { prepareTier } from "../../frames/src/frame-client.js";

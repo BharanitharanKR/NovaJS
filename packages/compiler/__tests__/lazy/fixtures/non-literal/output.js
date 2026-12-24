@@ -1,4 +1,4 @@
-import { lazy } from 'nova-js';
+import { lazy } from '@nova_js/core';
 
 // None of these match extractDynamicImportSpecifier:
 const H = lazy(() => import(path)); // non-literal specifier

@@ -7,7 +7,7 @@
 // condition reads a memo.
 import { describe, expect, test } from "vitest";
 import { render, type JSX } from "@nova_js/web";
-import { createMemo, createSignal, Loading, Show } from "nova-js";
+import { createMemo, createSignal, Loading, Show } from "@nova_js/core";
 
 const wait = (ms: number) => new Promise(r => setTimeout(r, ms));
 

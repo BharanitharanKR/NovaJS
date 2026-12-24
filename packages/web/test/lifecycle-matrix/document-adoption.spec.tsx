@@ -18,7 +18,7 @@
 // adopt-mode frame whose callback answers `undefined`); the compiled-JSX
 // claim half lives in the local hydration and frame-client suites.
 import { afterAll, afterEach, beforeAll, describe, expect, test, vi } from "vitest";
-import { createMemo, createRoot, createSignal, flush, isPending, Loading } from "nova-js";
+import { createMemo, createRoot, createSignal, flush, isPending, Loading } from "@nova_js/core";
 import { dynamic } from "../../src/index.js";
 import { installServerComponents, createFrame } from "../../frames/src/client.js";
 import { createServerReference } from "../../server-functions/src/client.js";

@@ -18,7 +18,7 @@ import {
   lazy,
   Loading,
   Show
-} from "nova-js";
+} from "@nova_js/core";
 
 const delay = <T,>(value: T, ms: number) => new Promise<T>(r => setTimeout(() => r(value), ms));
 

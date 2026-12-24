@@ -9,7 +9,7 @@
  * screen (F-3), nor are its head tags; they come back when it reveals.
  */
 import { afterEach, expect, test } from "vitest";
-import { createMemo, createSignal, Errored, flush, Loading } from "nova-js";
+import { createMemo, createSignal, Errored, flush, Loading } from "@nova_js/core";
 import { render, useHead } from "@nova_js/web";
 
 const tick = () => new Promise(r => setTimeout(r, 0));

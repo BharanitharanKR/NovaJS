@@ -10,7 +10,15 @@
 // its own flight was up and was re-queued at every reveal of a lane that had
 // shown and was not held. It now re-derives when that flight lands.
 import { test, expect } from "vitest";
-import { For, Loading, action, createOptimistic, createMemo, createSignal, flush } from "nova-js";
+import {
+  For,
+  Loading,
+  action,
+  createOptimistic,
+  createMemo,
+  createSignal,
+  flush
+} from "@nova_js/core";
 import { render } from "../src/index.js";
 
 const tick = async () => {

@@ -234,7 +234,7 @@ Order, each on the `SIGNALS_TEST_DEFINE` build where needed:
 VISIBILITY_ORACLE_REPORT=/tmp/oracle.md pnpm exec vitest run
 tests/visibility-oracle-posture.test.ts tests/visibility-oracle.test.ts
 tests/visibility-oracle-store.test.ts` in `packages/signals`.
-3. `pnpm --filter nova-js test`, `pnpm --filter @nova_js/web test`.
+3. `pnpm --filter @nova_js/core test`, `pnpm --filter @nova_js/web test`.
 4. Generator (`packages/web/test/async-gen`): `ASYNC_GEN=1
 ASYNC_GEN_SEED={3289,91501,7} ASYNC_GEN_CASES=2000 ASYNC_GEN_PAIRS=all
 ASYNC_GEN_MODE=survey`, owned and unowned; then `ASYNC_GEN_CASES=50000`.

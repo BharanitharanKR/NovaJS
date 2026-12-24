@@ -22,7 +22,7 @@
 import vm from "node:vm";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { getHydrationWriter, renderToStream, type ServerErrorContext } from "@nova_js/web";
-import { createMemo, Loading, onCleanup } from "nova-js";
+import { createMemo, Loading, onCleanup } from "@nova_js/core";
 import { settle, watchEscapes } from "./stream-settle-harness.js";
 
 class Unserializable {}

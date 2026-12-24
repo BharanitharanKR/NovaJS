@@ -40,7 +40,7 @@ import {
   Loading,
   resetErrorHalt,
   type Component
-} from "nova-js";
+} from "@nova_js/core";
 import { dynamic, dynamicComponent } from "../src/index.js";
 import { installServerComponents } from "../frames/src/client.js";
 import { createServerReference, GET } from "../server-functions/src/client.js";

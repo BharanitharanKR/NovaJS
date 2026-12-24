@@ -2,7 +2,7 @@
 // The table's code loads on demand — hover intent or navigation kicks it and
 // the load folds into the navigation transition — while matching, params,
 // preloads, and `match()` all continue through the resolved routes.
-import { Errored } from "nova-js";
+import { Errored } from "@nova_js/core";
 import { render } from "@nova_js/web";
 import { vi } from "vitest";
 import {

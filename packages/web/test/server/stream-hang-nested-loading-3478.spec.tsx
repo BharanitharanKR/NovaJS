@@ -7,7 +7,7 @@
 // controls: they complete.
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { Loading, renderToStream } from "@nova_js/web";
-import { OBSERVE, createMemo, type DiagnosticEvent } from "nova-js";
+import { OBSERVE, createMemo, type DiagnosticEvent } from "@nova_js/core";
 
 function delay(ms: number) {
   return new Promise(r => setTimeout(r, ms));

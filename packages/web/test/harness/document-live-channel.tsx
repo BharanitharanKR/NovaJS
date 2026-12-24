@@ -9,7 +9,7 @@
  * rides the document's `sc:live` channel as a `hole` op the adopted
  * boundary morphs into its range — the card "streams in as the page loads".
  */
-import { createMemo, Loading } from "nova-js";
+import { createMemo, Loading } from "@nova_js/core";
 
 export const FID = "parity/document-live-channel";
 

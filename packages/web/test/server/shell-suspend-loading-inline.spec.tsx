@@ -10,7 +10,7 @@
 import { describe, expect, test } from "vitest";
 import { renderToStream, dynamic, Errored, Loading } from "@nova_js/web";
 import type { JSX } from "@nova_js/web";
-import { createMemo, NotReadyError } from "nova-js";
+import { createMemo, NotReadyError } from "@nova_js/core";
 import { frameTransformDirectResult, ServerComponentPlugin } from "../../frames/src/frame-sink.js";
 
 const delay = (ms: number) => new Promise<void>(r => setTimeout(r, ms));

@@ -132,7 +132,7 @@ Four corollaries, one per seam and one for the boundary the seams meet at:
    (`initBoundaryResume`), and there is no parallel accounting, no second
    "done", no SC consumer API. `onHydrationEnd` and `isHydrationInProgress()`
    mean the same thing with or without SC. Seam 3 (3.1, with 3.2 as its
-   mechanism). `onHydrationEnd` is the one public signal for it (`nova-js`,
+   mechanism). `onHydrationEnd` is the one public signal for it (`@nova_js/core`,
    `@experimental`, #4000; `isHydrationInProgress` stays internal), so SC
    pages get the same channel, not one of their own.
 4. **A frame is one async value outward; its inner boundaries are the
@@ -1209,7 +1209,7 @@ update it is. The claim pass never rewrites a hole.**
   `#invokeSlot`'s `adopted` → `#resolveArgs(occurrence, record, claiming)` →
   `FrameHostOptions.revive(value, claiming)` → `reviveContainerTraces(value,
 claiming)` → `materialize(marker, claiming)` → `materializeContainerTrace
-(marker, claiming)` (now `nova-js/internal/container-trace`, the traces
+(marker, claiming)` (now `@nova_js/core/internal/container-trace`, the traces
   tier's entry) — and the materializer parks only when `claiming` is true:
   every adopt-time mount of an adopt frame (t = 0, under the tier's hold,
   at a fragment's reveal, on a frame adopted after done — `ctx.adopted` is

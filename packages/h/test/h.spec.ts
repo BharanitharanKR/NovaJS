@@ -1,5 +1,5 @@
 import { describe, expect, test, beforeEach } from "vitest";
-import { createSignal, flush, For, onCleanup } from "nova-js";
+import { createSignal, flush, For, onCleanup } from "@nova_js/core";
 import { render } from "@nova_js/web";
 import h from "@nova_js/h";
 

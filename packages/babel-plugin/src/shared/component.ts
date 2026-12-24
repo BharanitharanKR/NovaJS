@@ -374,7 +374,7 @@ export default function transformComponent(
   const componentArgs = [tagId, props[0]];
   // `sourceNames.components` carries the source tag name into the call so the
   // dev/observe runtimes can label the owner after minification renames the
-  // function — on the client (`createComponent` in nova-js's client entry)
+  // function — on the client (`createComponent` in @nova_js/core's client entry)
   // and on the server (its server entry's, which runs the body under a
   // transparent `<Name>` owner in observe/dev so a server finding's
   // `ownerPath` reads like the client's). Not for the universal renderer,

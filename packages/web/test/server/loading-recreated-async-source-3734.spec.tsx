@@ -10,7 +10,7 @@
  */
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { renderToStream, ssr, escape } from "@nova_js/web";
-import { createComponent, createMemo, Loading } from "nova-js";
+import { createComponent, createMemo, Loading } from "@nova_js/core";
 
 const tick = <T,>(v: T) => new Promise<T>(r => setTimeout(() => r(v), 1));
 const delay = (ms: number) => new Promise(r => setTimeout(r, ms));

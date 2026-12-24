@@ -1,4 +1,4 @@
-import { DEV } from "nova-js";
+import { DEV } from "@nova_js/core";
 import {
   createSignal,
   getObserver,
@@ -9,7 +9,7 @@ import {
   onCleanup,
   untrack,
   type Signal
-} from "nova-js";
+} from "@nova_js/core";
 // Everything server-function-shaped comes off the CORE entry: detection
 // (isServerFunction/getServerFunctionMetadata, registered-symbol reads) and
 // the late-bound RPC seam (getServerFunctionRPC). The transport itself —
@@ -53,7 +53,7 @@ import { isUnderBase } from "../utils.js";
  * which folds out of shipped bundles.
  */
 function stampFlight(flight: object, from?: object) {
-  // Optional: nova-js versions before the core slot carried stamps lack these.
+  // Optional: @nova_js/core versions before the core slot carried stamps lack these.
   const slot = OBSERVE!.attribution as {
     markFlight?: (flight: object, startedAt?: number) => void;
     flightOrigin?: (flight: object) => number | undefined;

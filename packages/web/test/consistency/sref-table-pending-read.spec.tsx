@@ -23,7 +23,7 @@
  * c), where no earlier pin reached the rejection.
  */
 import { afterEach, describe, expect, test, vi } from "vitest";
-import { createMemo, createRoot, Errored, Loading } from "nova-js";
+import { createMemo, createRoot, Errored, Loading } from "@nova_js/core";
 import { dynamic } from "@nova_js/web";
 import { getFrameHost, installServerComponents } from "../../frames/src/client.js";
 import { createJSONDataTable } from "../../serialization/src/serializer.js";

@@ -2,7 +2,7 @@
  * `@nova_js/web/performance-tracks` — Nova's records on the Chrome
  * Performance panel.
  *
- * The attribution engine (`nova-js/attribution`) already knows why every
+ * The attribution engine (`@nova_js/core/attribution`) already knows why every
  * effect and memo ran, what each click cost until the screen settled, which
  * holds the user waited in and what they waited on, which route a
  * navigation was; the web runtime knows every server-function call the
@@ -31,8 +31,8 @@
  * disable();
  * ```
  */
-import { DEV, OBSERVE } from "nova-js";
-import type { ChangeOrigin, DiagnosticEvent, DiagnosticSubject } from "nova-js";
+import { DEV, OBSERVE } from "@nova_js/core";
+import type { ChangeOrigin, DiagnosticEvent, DiagnosticSubject } from "@nova_js/core";
 import type { CallEvent, CallLive, FrameEvent } from "@nova_js/web";
 import {
   attribution,
@@ -50,7 +50,7 @@ import {
   type InteractionEvent,
   type NavigationEvent,
   type RerunEvent
-} from "nova-js/attribution";
+} from "@nova_js/core/attribution";
 
 // Replaced per build (see rollup.config.js); module consts so the gates
 // below read as booleans and the prod build folds every branch.

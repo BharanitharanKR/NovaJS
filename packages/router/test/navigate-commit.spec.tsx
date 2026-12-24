@@ -5,7 +5,7 @@
  * only the canonical source write that actually lands.
  */
 import { render } from "@nova_js/web";
-import { createEffect, createMemo, flush, Loading, untrack } from "nova-js";
+import { createEffect, createMemo, flush, Loading, untrack } from "@nova_js/core";
 import { vi } from "vitest";
 import {
   createRouter,

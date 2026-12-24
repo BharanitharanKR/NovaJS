@@ -10,7 +10,7 @@
 // for the swap" flavor of a missing boundary is pinned in
 // test/frames-late-boundary-client.spec.tsx.)
 import { afterEach, describe, expect, test, vi } from "vitest";
-import { createRoot, createSignal, flush, Loading } from "nova-js";
+import { createRoot, createSignal, flush, Loading } from "@nova_js/core";
 import { installServerComponents } from "../../frames/src/client.js";
 import { makeHost, pump } from "./harness.js";
 import { encodeFrameChunk } from "../wire-fixture.js";

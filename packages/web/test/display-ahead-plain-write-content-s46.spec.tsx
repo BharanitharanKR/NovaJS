@@ -19,7 +19,7 @@
  * passes because one render effect has no per-hole inserts to leave empty.
  */
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
-import { Loading, Show, createMemo, createSignal, flush, latest } from "nova-js";
+import { Loading, Show, createMemo, createSignal, flush, latest } from "@nova_js/core";
 import { render } from "../src/index.js";
 
 beforeEach(() => vi.useFakeTimers());

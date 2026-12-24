@@ -7,7 +7,7 @@
  * the same position still reuses its site.
  *
  * Runs the built production artifacts in a child process (the rest of this
- * suite aliases nova-js to source), so it needs a prior `pnpm build`.
+ * suite aliases @nova_js/core to source), so it needs a prior `pnpm build`.
  */
 import { expect, test } from "vitest";
 import { execFileSync } from "node:child_process";

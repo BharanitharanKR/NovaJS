@@ -5,7 +5,7 @@
 // setter call on it mounts only the unmounted occurrences that read the
 // store (any property, at any depth), before the write applies.
 import { describe, expect, test } from "vitest";
-import { flush } from "nova-js";
+import { flush } from "@nova_js/core";
 import { shop } from "../harness/frame-dependency-edges.jsx";
 import { bootEdges, deferredHydration } from "./frame-dependency-edges-helpers.jsx";
 

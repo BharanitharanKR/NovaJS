@@ -9,7 +9,7 @@
 // from a settled value. In dev the cut-off is named once per response, with
 // `live()` as the declared way past the bound.
 import { afterEach, describe, expect, test, vi } from "vitest";
-import { createRoot, Loading } from "nova-js";
+import { createRoot, Loading } from "@nova_js/core";
 import { dynamic } from "../src/index.js";
 import { installServerComponents } from "../frames/src/client.js";
 import { createServerReference } from "../server-functions/src/client.js";

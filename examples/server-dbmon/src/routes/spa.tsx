@@ -1,7 +1,7 @@
 // The same dashboard the client-rendered way, for comparison: the server
 // streams the databases as data after every tick, and the browser renders
 // the table with keyed `<For>`s.
-import { For, Loading, Show, createMemo, createSignal, onSettled } from "nova-js";
+import { For, Loading, Show, createMemo, createSignal, onSettled } from "@nova_js/core";
 import { broadcast } from "@nova_js/web/server-functions";
 import { watchDatabases, type Database } from "~/server/databases";
 

@@ -250,7 +250,7 @@ export function novaDiagnostics(mode: true | 'auto' = 'auto'): Plugin {
             `(GET status; POST {"method":"begin"|"end"|"whyDidRun"|"costs"})` +
             (mode === 'auto' ? ' — auto-enabled; `diagnostics: false` opts out' : '') +
             `\n  ➜  Agent skills: node_modules/${DIAGNOSTICS_PACKAGE}/skills/agent-loops/SKILL.md, ` +
-            `node_modules/nova-js/skills/reactivity-diagnostics/SKILL.md`,
+            `node_modules/@nova_js/core/skills/reactivity-diagnostics/SKILL.md`,
         );
       };
 

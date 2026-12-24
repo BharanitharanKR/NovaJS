@@ -1,4 +1,4 @@
-import { createContext, createSignal } from 'nova-js';
+import { createContext, createSignal } from '@nova_js/core';
 
 export const ThemeContext = createContext({ theme: 'light' });
 const InternalContext = createContext();

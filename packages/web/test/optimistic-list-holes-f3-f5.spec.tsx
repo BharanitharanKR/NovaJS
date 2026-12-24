@@ -22,7 +22,7 @@
  * a hole after.
  */
 import { describe, expect, test } from "vitest";
-import { action, createOptimisticStore, createSignal, flush, For } from "nova-js";
+import { action, createOptimisticStore, createSignal, flush, For } from "@nova_js/core";
 import { render } from "../src/index.js";
 
 interface Card {

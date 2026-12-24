@@ -8,7 +8,7 @@
 // mounting with the write that brings it and unmounting with the one that
 // drops it, and the occurrences outside the hole untouched.
 import { afterEach, beforeAll, beforeEach, describe, expect, test, vi } from "vitest";
-import { flush, Loading, onCleanup } from "nova-js";
+import { flush, Loading, onCleanup } from "@nova_js/core";
 import { dynamic, render } from "@nova_js/web";
 import { installServerComponents, createFrameHost } from "../frames/src/client.js";
 import { prepareTier } from "../frames/src/frame-client.js";

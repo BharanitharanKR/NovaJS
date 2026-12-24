@@ -7,7 +7,7 @@
 // encrypted (solidjs/solid#3239) — so the seeding read parks on the
 // not-ready protocol until the decode settles. Fresh module instances per
 // test — the decoder slot is module-global and first-provide-wins.
-import { createRoot, createSignal, NotReadyError } from "nova-js";
+import { createRoot, createSignal, NotReadyError } from "@nova_js/core";
 import { vi } from "vitest";
 import { provideRequestEvent } from "@nova_js/web/storage";
 import { decodeFlashCookie, encodeFlashCookie } from "@nova_js/web/server-functions/server";
@@ -97,7 +97,7 @@ describe("SSR flash seeding", () => {
   test("the client module graph carries no static import of the runtime's server entry (#616)", async () => {
     // Vite dev doesn't tree-shake: a static `import ... from
     // "@nova_js/web/server-functions/server"` anywhere in the client graph
-    // ships the server codec (and nova-js/internal behind it) to every dev
+    // ships the server codec (and @nova_js/core/internal behind it) to every dev
     // page. Only erased `import type` statements may name the entry; runtime
     // access goes through a dynamic import inside the isServer branch.
     const fs = await import("node:fs");

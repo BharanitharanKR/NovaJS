@@ -31,7 +31,7 @@
  * is `container-trace-hold-snapshot.spec` (test/hydration).
  */
 import { afterEach, beforeAll, describe, expect, test, vi } from "vitest";
-import { createSignal, flush, untrack } from "nova-js";
+import { createSignal, flush, untrack } from "@nova_js/core";
 import { hydrate } from "@nova_js/web";
 import { prepareTier } from "../../frames/src/frame-client.js";
 import "../../frames/src/client.js";

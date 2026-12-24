@@ -46,7 +46,7 @@ function compileRuntime(source, compiler, generate) {
 }
 
 // The runtime bundle is prod: `__DEV__` / `__OBSERVE__` (signals) are
-// `define`s below, but nova-js / @nova_js/web gate dev code and observe
+// `define`s below, but @nova_js/core / @nova_js/web gate dev code and observe
 // wiring on the `"_NOVA_DEV_"` / `"_NOVA_OBSERVE_"` string literals that
 // rollup's replace plugin rewrites at build time — esbuild `define` can't
 // reach a string literal, so a source-text replace mirrors the build here.
@@ -70,9 +70,9 @@ async function loadRuntimeModule(code, generate) {
             generate === "ssr" ? "index.server.ts" : "index.ts"
           )
     ],
-    ["nova-js", path.join(repoRoot, "packages/nova/src/index.ts")],
-    // The web runtime reaches nova-js's seams through this subpath (#3470).
-    ["nova-js/internal", path.join(repoRoot, "packages/nova/src/internal.ts")],
+    ["@nova_js/core", path.join(repoRoot, "packages/nova/src/index.ts")],
+    // The web runtime reaches @nova_js/core's seams through this subpath (#3470).
+    ["@nova_js/core/internal", path.join(repoRoot, "packages/nova/src/internal.ts")],
     ["@nova_js/signals", path.join(repoRoot, "packages/signals/src/index.ts")]
   ]);
   const result = await build({
@@ -100,13 +100,13 @@ async function loadRuntimeModule(code, generate) {
         name: "workspace-runtime-sources",
         setup(esbuild) {
           esbuild.onResolve(
-            { filter: /^(?:@nova_js\/web|nova-js(?:\/internal)?|@nova_js\/signals)$/ },
+            { filter: /^(?:@nova_js\/web|@nova_js\/core(?:\/internal)?|@nova_js\/signals)$/ },
             args => ({
               path: aliases.get(args.path)
             })
           );
           esbuild.onLoad({ filter: /[\\/]universal[\\/]test[\\/]custom\.js$/ }, args => ({
-            contents: fs.readFileSync(args.path, "utf8") + '\nexport * from "nova-js";',
+            contents: fs.readFileSync(args.path, "utf8") + '\nexport * from "@nova_js/core";',
             loader: "js",
             resolveDir: path.dirname(args.path)
           }));
@@ -234,7 +234,7 @@ describe.each(["babel", "oxc"])("%s TSRX runtime behavior", compiler => {
     // #3474: the bindings are the accessors Nova hands out. `row()` and `i()`
     // read live under a custom key, `err()` is the ErrorAccessor.
     const source = `
-      import { createSignal, flush } from "nova-js";
+      import { createSignal, flush } from "@nova_js/core";
       import { render } from "@nova_js/web";
 
       const [rows, setRows] = createSignal([
@@ -302,7 +302,7 @@ describe.each(["babel", "oxc"])("%s TSRX runtime behavior", compiler => {
     )
   )("renders a statement-position annotated loop in %s with %s", async (mode, annotation) => {
     const source = `
-      import { createSignal, flush } from "nova-js";
+      import { createSignal, flush } from "@nova_js/core";
       import { ${mode === "ssr" ? "renderToString" : "render"} } from "@nova_js/web";
       const [items, setItems] = createSignal([
         { id: 1, label: "one" }, { id: 2, label: "two" }

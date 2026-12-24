@@ -8,7 +8,7 @@
 // toggle.
 import { describe, expect, test } from "vitest";
 import { render } from "@nova_js/web";
-import { createSignal, flush } from "nova-js";
+import { createSignal, flush } from "@nova_js/core";
 
 describe("class object values", () => {
   test("an undefined value is off", () => {

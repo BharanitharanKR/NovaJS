@@ -1,4 +1,4 @@
-import { createSignal, onSettled } from "nova-js";
+import { createSignal, onSettled } from "@nova_js/core";
 
 export type Filter = "all" | "active" | "completed";
 

@@ -17,7 +17,7 @@
 // the wall clock was retired.
 import { describe, expect, test } from "vitest";
 import { Loading, Errored } from "@nova_js/web";
-import { createMemo, lazy } from "nova-js";
+import { createMemo, lazy } from "@nova_js/core";
 import { collect, drain, gate } from "./shell-gating-harness.js";
 
 const manifest = { "./Slow.tsx": { file: "assets/slow.js" } };

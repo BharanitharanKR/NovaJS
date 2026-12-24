@@ -13,7 +13,14 @@
  * Server markup captured from renderToStream of the identical components.
  */
 import { describe, expect, test, beforeEach, afterEach } from "vitest";
-import { createEffect, createMemo, createSignal, flush, enableHydration, onSettled } from "nova-js";
+import {
+  createEffect,
+  createMemo,
+  createSignal,
+  flush,
+  enableHydration,
+  onSettled
+} from "@nova_js/core";
 import { Errored, hydrate } from "@nova_js/web";
 
 enableHydration();

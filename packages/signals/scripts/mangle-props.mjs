@@ -62,13 +62,13 @@ for (const dir of process.argv.slice(2)) {
         keep_classnames: true,
         keep_fnames: true,
         module: false,
-        // Three cross-package owner fields, all reserved: `_name` — nova-js
+        // Three cross-package owner fields, all reserved: `_name` — @nova_js/core
         // writes the component label onto signals' owners (`owner._name =
         // "<App>"`) and `ownerPath` reads it — `_loc`, the source location
-        // nova-js writes beside it (`owner._loc = "src/App.tsx:3:5"`) and
+        // @nova_js/core writes beside it (`owner._loc = "src/App.tsx:3:5"`) and
         // `emitDiagnostic` reads for `event.loc` — and `_parent`, the owner-tree
-        // link, which nova-js walks on signals' owners (client hydration's
-        // root lookup) and which the core walks on nova-js's server owners
+        // link, which @nova_js/core walks on signals' owners (client hydration's
+        // root lookup) and which the core walks on @nova_js/core's server owners
         // (`ownerPath`, `OBSERVE.exclude`/`isExcluded`). Mangling either
         // puts the write and the read on different properties: before
         // `_parent` was reserved, the prod client marked the wrong snapshot

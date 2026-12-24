@@ -1,6 +1,6 @@
 /** @jsxImportSource @nova_js/web */
 
-import { createSignal, For, Match, Show, Switch } from "nova-js";
+import { createSignal, For, Match, Show, Switch } from "@nova_js/core";
 
 const [count] = createSignal(1);
 

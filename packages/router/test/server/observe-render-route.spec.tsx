@@ -6,7 +6,7 @@
 // parameters. There is no attribution engine on the server; the declaration
 // is the whole of what the call does there.
 import { vi } from "vitest";
-import { OBSERVE } from "nova-js";
+import { OBSERVE } from "@nova_js/core";
 import { renderToStream, renderToString } from "@nova_js/web";
 import type { RenderEvent } from "@nova_js/web";
 import { provideRequestEvent } from "@nova_js/web/storage";

@@ -228,7 +228,7 @@ function insert(accessor: () => unknown, apply: (v: unknown) => void) {
   );
 }
 
-/** nova-js's `<Show keyed>`: a condition memo over `when`, a sync value memo
+/** @nova_js/core's `<Show keyed>`: a condition memo over `when`, a sync value memo
  * picking the child. A function child with parameters is a render callback,
  * invoked per key; a static child is a getter, evaluated per key. */
 function Show(props: { when: () => unknown; children: unknown }) {

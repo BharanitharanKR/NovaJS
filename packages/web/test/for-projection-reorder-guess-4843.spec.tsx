@@ -7,7 +7,14 @@
 // reversed rows, while the store and the projection read the new order. The
 // signals version is packages/signals/tests/projection-reorder-guess-4843.test.ts.
 import { test, expect } from "vitest";
-import { For, action, createOptimisticStore, createProjection, flush, refresh } from "nova-js";
+import {
+  For,
+  action,
+  createOptimisticStore,
+  createProjection,
+  flush,
+  refresh
+} from "@nova_js/core";
 import { render } from "../src/index.js";
 
 const settle = async () => {

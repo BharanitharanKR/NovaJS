@@ -11,7 +11,7 @@
  * and the document completes.
  */
 import { describe, expect, it } from "vitest";
-import { createMemo, createProjection, createStore } from "nova-js";
+import { createMemo, createProjection, createStore } from "@nova_js/core";
 import { Loading, renderToStream } from "@nova_js/web";
 import {
   frameTransformDirectResult,

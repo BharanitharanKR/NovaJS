@@ -46,12 +46,12 @@ In a browser, a report about a compiled JSX binding effect (an attribute,
 class, style, or insert) also carries the element it writes as a second
 console argument — hover to highlight it on the page, click to jump to it in
 the Elements panel. That is the fastest way from a `HOT_SCOPE_*` warning to
-"which row on screen." Why-chains (`attribution.enable()` from `nova-js/attribution`) print as
+"which row on screen." Why-chains (`attribution.enable()` from `@nova_js/core/attribution`) print as
 collapsed console groups: one headline per run, the causes inside.
 
 The first report of each code ends with a two-line footer: for a human, the
 code's page on the docs site (what the finding means and how to fix it); for
-an agent, a pointer here — the installed copy (`node_modules/nova-js/skills/...`)
+an agent, a pointer here — the installed copy (`node_modules/@nova_js/core/skills/...`)
 for tooling in the repo, and the same file on GitHub — anchored to the code's
 section.
 
@@ -491,7 +491,7 @@ culprit is on one of them. Look for, in order:
 
 Do NOT reach for `dispose()` on the app root or a periodic sweep; the fix is
 ownership — create the thing under the owner whose lifetime it should share.
-`graphSize()` from `nova-js/attribution` gives the count on demand;
+`graphSize()` from `@nova_js/core/attribution` gives the count on demand;
 `OBSERVE.records.subscribe("graph", …)` gives it at every navigation's settle.
 
 The initial route declaration (`initial: true`) emits a `graph` record but is
@@ -568,7 +568,7 @@ warning shows. (The server's `<Loading>` boundary counterpart is
    preloaders, hover preloads) or join the requests server-side.
 3. False positive only if the work was ALREADY started by a layer the graph
    cannot see (a preloader or request cache handing out wrapper promises):
-   that layer should call `attribution.markFlight(promise, startedAt)` (from `nova-js/attribution`)
+   that layer should call `attribution.markFlight(promise, startedAt)` (from `@nova_js/core/attribution`)
    on what it hands out; the chain then breaks on origin proof. Depth-2
    chains are `info` severity for exactly this reason — treat them as leads,
    not verdicts.
@@ -846,7 +846,7 @@ up only as the reader's re-run.
 
 Before chasing individual `SILENT_HOLD` events, read the ranked tables — the
 same fold over holds and re-runs that `costs()` is over scopes and writes.
-Both are named exports (`import { feedback, costs } from "nova-js/attribution"`),
+Both are named exports (`import { feedback, costs } from "@nova_js/core/attribution"`),
 not methods of `attribution`: importing one is what turns its accounting on,
 so a records-only consumer never ships the tables. A captured artifact has
 them as `artifact.attribution.feedback` / `.costs` already.

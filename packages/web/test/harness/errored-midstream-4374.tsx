@@ -12,7 +12,7 @@
  * Compiled with both generates: test/server/errored-midstream-4374.gen.spec.tsx
  * writes the chunks test/hydration/errored-midstream-4374.spec.tsx replays.
  */
-import { createMemo, createSignal, Errored, Loading } from "nova-js";
+import { createMemo, createSignal, Errored, Loading } from "@nova_js/core";
 import { isServer } from "@nova_js/web";
 
 const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));

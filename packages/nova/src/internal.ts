@@ -1,5 +1,5 @@
 /**
- * `nova-js/internal` — the seams `@nova_js/web`, `@nova_js/universal`, and
+ * `@nova_js/core/internal` — the seams `@nova_js/web`, `@nova_js/universal`, and
  * the other runtimes in this repo consume from the core. NOT public API: no
  * semver guarantee, no docs, may change or vanish in any release.
  *
@@ -12,13 +12,13 @@
  *    by leaf with `sourceKeys`/`sourceHas`/`sourceGet` instead of trapping
  *    through the proxy key by key; `resolvedTable`/`hasStaticKeys` shortcut
  *    the walk when every leaf is a plain object. The runtimes depend on
- *    `nova-js` alone (never on `@nova_js/signals` directly), so this is how
- *    they reach the protocol while `nova-js`'s own surface stays `merge`,
+ *    `@nova_js/core` alone (never on `@nova_js/signals` directly), so this is how
+ *    they reach the protocol while `@nova_js/core`'s own surface stays `merge`,
  *    `omit`, and friends.
  *
- * 2. SERVER-SCOPE SEAMS — functions of the `nova-js` runtime itself (owner
+ * 2. SERVER-SCOPE SEAMS — functions of the `@nova_js/core` runtime itself (owner
  *    stacks, request scope, projection traces), real on the server entry and
- *    stubs on the client. They are read back from `"nova-js"` (external, so
+ *    stubs on the client. They are read back from `"@nova_js/core"` (external, so
  *    the platform/tier conditions pick the same build the app runs) and
  *    declared here with their signatures spelled out, because the main
  *    entries mark them `@internal` and strip them from their declarations.
@@ -29,11 +29,11 @@
  *    `createOwner` (a bare owner for a runtime's own scope).
  *
  * Not here: the container-trace materializer. It lives in its own entry,
- * `nova-js/internal/container-trace`, so the store engine it builds on can
+ * `@nova_js/core/internal/container-trace`, so the store engine it builds on can
  * be a lazy chunk — a re-export from this (eagerly imported) module would
  * weld the engine back into the main chunk.
  */
-import * as core from "nova-js";
+import * as core from "@nova_js/core";
 import type {
   Accessor,
   Component,
@@ -42,7 +42,7 @@ import type {
   RevealOrder,
   ServerErrorHook,
   ServerErrorSite
-} from "nova-js";
+} from "@nova_js/core";
 import type { HydrationContext } from "./server/shared.js";
 
 /**
@@ -128,7 +128,7 @@ export const reportServerError: (
   hook?: ServerErrorHook,
   scope?: object
 ) => { mapped: boolean; value?: unknown } = core.reportServerError as any;
-export type { ServerErrorSite, ServerErrorHook } from "nova-js";
+export type { ServerErrorSite, ServerErrorHook } from "@nova_js/core";
 
 /** Server: a monotonic stamp for owner creation order. Client: `0`. */
 export const creationStamp: () => number = core.creationStamp;

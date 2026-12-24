@@ -30,7 +30,7 @@ async function bundle(names: string) {
     logLevel: "silent",
     // seroval stays bundled (it resolves from this package's own
     // dependency edge): its retention is the thing under test.
-    external: ["nova-js", "nova-js/*", "@nova_js/signals"]
+    external: ["@nova_js/core", "@nova_js/core/*", "@nova_js/signals"]
   });
   const [output] = Object.values(result.metafile.outputs);
   const retained = Object.entries(output.inputs)

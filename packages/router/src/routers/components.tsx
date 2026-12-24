@@ -1,8 +1,16 @@
 /*@refresh skip*/
 
-import type { Component } from "nova-js";
+import type { Component } from "@nova_js/core";
 import type { JSX } from "@nova_js/web";
-import { createMemo, createRoot, getOwner, onCleanup, runWithOwner, untrack, Show } from "nova-js";
+import {
+  createMemo,
+  createRoot,
+  getOwner,
+  onCleanup,
+  runWithOwner,
+  untrack,
+  Show
+} from "@nova_js/core";
 import { getRequestEvent, isServer, type RequestEvent } from "@nova_js/web";
 import {
   createRouteContext,

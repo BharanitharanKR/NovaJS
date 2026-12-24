@@ -1,7 +1,7 @@
 import { $$component as _$$component } from "nova-refresh";
 import { $$refresh as _$$refresh } from "nova-refresh";
 import { $$registry as _$$registry } from "nova-refresh";
-import { createContext, createSignal } from "nova-js";
+import { createContext, createSignal } from "@nova_js/core";
 const _REGISTRY = _$$registry();
 export const ThemeContext = _$$component(_REGISTRY, "ThemeContext", createContext({
   theme: "light"

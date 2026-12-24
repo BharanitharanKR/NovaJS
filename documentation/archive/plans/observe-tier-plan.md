@@ -23,7 +23,7 @@ byte-identical to today under every bundler.
 ## Decisions
 
 - **D1 — Names.** Flag `__OBSERVE__` (signals) / `"_NOVA_OBSERVE_"`
-  (nova-js, web); export condition `observe`; runtime export `OBSERVE`.
+  (@nova_js/core, web); export condition `observe`; runtime export `OBSERVE`.
 - **D2 — Invariant `__DEV__ ⇒ __OBSERVE__`.** Dev builds replace both true;
   observe builds `__DEV__: false, __OBSERVE__: true`; prod both false.
   Asserted where the flags are consumed (`dev.ts`) so a misconfigured build
@@ -39,12 +39,12 @@ byte-identical to today under every bundler.
   packages ship an observe flavor only for entries that contain wiring:
   - `@nova_js/signals`: `dist/observe/` (per-module tree like `prod/`,
     mangled).
-  - `nova-js`: `dist/nova.observe.js` — the component root + label
+  - `@nova_js/core`: `dist/nova.observe.js` — the component root + label
     and the flow-control memo names (`<For>`, `<Repeat>`, `<Show>`'s
     "condition value"/"condition"/"value", `<Match>`'s, `children`); and
     `dist/server.observe.js`, which today differs from prod only in
     exporting a live `OBSERVE` — it exists so `import { OBSERVE } from
-"nova-js"` agrees with `@nova_js/signals` when both resolve under
+"@nova_js/core"` agrees with `@nova_js/signals` when both resolve under
     `observe` in one process. P1's server labels give it content.
   - `@nova_js/web`: `dist/web.observe.js` (3 `withInteraction` sites).
   - `@nova_js/universal`: `dist/universal.observe.js` (renderer-effect
@@ -53,7 +53,7 @@ byte-identical to today under every bundler.
     wiring → no flavor; under `observe` they fall through to prod (pinned by
     the exports-resolution test).
 - **D4 — `_name` is reserved from property mangling** in observe (and prod,
-  harmlessly). It is the one cross-package field: `nova-js` writes it on
+  harmlessly). It is the one cross-package field: `@nova_js/core` writes it on
   signals' owners for component labels. Every other `_`-field stays private
   to signals. Server owners (`SSROwner`) are not signals' owners, so the
   server never relies on signals walking its `_parent`: `emit` accepts an
@@ -65,7 +65,7 @@ records: { subscribe, observed, emit } }` (the live node travels as a
 getSources, getObservers, report, setConsoleFooter }`. _(As landed, then
   pruned: `attribution.install` is internal to `@nova_js/signals` — only
   `installed` is public, as an opaque presence check; `setConsoleFooter` is an
-  `@internal` seam `nova-js` imports, not a `DEV` member; `OBSERVE` also
+  `@internal` seam `@nova_js/core` imports, not a `DEV` member; `OBSERVE` also
   carries `ownerPath(subject)`, and `DEV` carries `guideUrl(code)`.)_
 - **D6 — The engine is an entry, not a member.** `OBSERVE.attribution` is the
   core's side only: the hook slot (`install(hooks)` — since made internal;
@@ -74,7 +74,7 @@ getSources, getObservers, report, setConsoleFooter }`. _(As landed, then
   dispatch and which is `fn()` with no engine installed). The engine —
   `enable/disable/history(type)/why/costs/feedback/markFlight/
 formatRerun/formatOrigin` — is `@nova_js/signals/attribution` (re-exported as
-  `nova-js/attribution`). Nothing reachable from the core index may import
+  `@nova_js/core/attribution`). Nothing reachable from the core index may import
   `core/attribution.ts`. Measured 2026-09-08: with the engine referenced
   statically from `OBSERVE.attribution` the observe CSR scenario was 23.79 KB
   against prod's 12.91; as an entry it is 14.20 KB (+1.29 KB, the wiring
@@ -127,7 +127,7 @@ calls, `devTrack*`/`devCheck*`, strict-read state, `Symbol(__DEV__ ? … : 0)`
 descriptions, `__DEV__ ? "message" : ""` error text, `verdict.ts:662`
 invariant hook install.
 
-### `nova-js`
+### `@nova_js/core`
 
 - `client/core.ts`: `IS_OBSERVE = "_NOVA_OBSERVE_"`. Component wrapper:
   under `IS_OBSERVE`, a transparent root with `owner._name = "<Name>"`
@@ -163,7 +163,7 @@ skills and README text `DEV.attribution` → `OBSERVE.attribution`;
   `observe/index.js`; frames/server-functions fall through to prod;
   `browser+development` still wins over `observe` when both are present
   (dev ⊃ observe, so `development` must be listed first).
-- `nova-js` client under observe: component label appears in `ownerPath`
+- `@nova_js/core` client under observe: component label appears in `ownerPath`
   of an emitted event; prod artifact has no `_name` write (string scan).
 
 ### Size and perf
@@ -175,9 +175,9 @@ skills and README text `DEV.attribution` → `OBSERVE.attribution`;
   `const OBSERVE = undefined` + its export).
 - Measured observe cost: 14.20 KB vs prod CSR 12.91 KB (+1.29 KB — the
   wiring, labels, edge counters with their two warning texts, the channel,
-  the interaction frame, nova-js's labelled component root). A second
+  the interaction frame, @nova_js/core's labelled component root). A second
   scenario, "observe tier + attribution engine enabled", imports
-  `nova-js/attribution` and measures 23.91 KB: the engine is 9.7 KB brotli,
+  `@nova_js/core/attribution` and measures 23.91 KB: the engine is 9.7 KB brotli,
   opt-in. Before D6 the observe scenario alone was 23.79 KB.
 - Signals bench: `SIGNALS_TIER=observe pnpm bench` compiles the source as
   the observe tier (`__DEV__` false, `__OBSERVE__` true, hooks not

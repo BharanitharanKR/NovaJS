@@ -3,7 +3,7 @@
 // down to the page render; the generated entries pass the nonce to
 // renderToStream.
 import type { CSPNonce, RequestEvent, ResponseStub } from '@nova_js/web';
-import type { Component } from 'nova-js';
+import type { Component } from '@nova_js/core';
 
 declare module '@nova_js/web' {
   interface RequestEvent {

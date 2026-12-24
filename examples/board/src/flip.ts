@@ -11,7 +11,7 @@
 // plays the difference backwards (first, last, invert, play). An element
 // caught mid-slide is measured where it visibly is, so a second move starts
 // from there.
-import { createEffect } from "nova-js";
+import { createEffect } from "@nova_js/core";
 
 const MOVING = "[data-card], [data-list]";
 

@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { createSignal, Show, type ParentProps } from "nova-js";
+import { createSignal, Show, type ParentProps } from "@nova_js/core";
 import { render } from "@nova_js/web";
 import { createRouter, memoryHistory, useNavigate } from "../src/index.js";
 

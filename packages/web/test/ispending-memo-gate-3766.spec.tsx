@@ -4,7 +4,7 @@
  */
 
 import { describe, expect, test } from "vitest";
-import { createMemo, createSignal, flush, isPending } from "nova-js";
+import { createMemo, createSignal, flush, isPending } from "@nova_js/core";
 import { render } from "@nova_js/web";
 
 const delay = <T,>(value: T, ms: number): Promise<T> =>

@@ -15,7 +15,7 @@
  * (as hydration/loading-lazy-resume-3749.spec.tsx builds its preload).
  */
 import { afterEach, describe, expect, test, vi } from "vitest";
-import { createSignal, flush, Loading } from "nova-js";
+import { createSignal, flush, Loading } from "@nova_js/core";
 import { getNextElement, hydrate } from "@nova_js/web";
 import {
   bootHy,

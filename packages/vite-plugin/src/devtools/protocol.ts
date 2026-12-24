@@ -26,7 +26,7 @@ export interface DevServerHello {
 
 /** Package versions resolved from the app root. A package that was not found is left out. */
 export interface DevServerVersions {
-  'nova-js'?: string;
+  '@nova_js/core'?: string;
   '@nova_js/web'?: string;
   '@nova_js/vite-plugin'?: string;
   vite?: string;

@@ -203,7 +203,7 @@ export const CONFIG_FRESH_READ = 1 << 16;
  * a write is promoted at that recompute's end: readers in the same block see
  * it. Cleared when the next flush begins; set only on that rare path. */
 export const CONFIG_PROMOTED = 1 << 22;
-/** Observe tiers only: the node is framework plumbing (the `nova-js/refresh`
+/** Observe tiers only: the node is framework plumbing (the `@nova_js/core/refresh`
  * HMR memo between a component's root and its body) — it has no name, is no
  * segment of any owner path, and the attribution engine records nothing about
  * it (creation, re-runs, checks) and does not count it toward another scope's

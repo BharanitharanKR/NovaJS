@@ -21,7 +21,7 @@ import {
   For,
   Loading,
   refresh
-} from "nova-js";
+} from "@nova_js/core";
 import { afterEach, expect, it, vi } from "vitest";
 
 const tick = async () => {

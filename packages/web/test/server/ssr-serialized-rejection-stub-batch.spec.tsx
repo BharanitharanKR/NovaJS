@@ -20,8 +20,8 @@
  */
 import { describe, expect, test } from "vitest";
 import { renderToStream, Loading, Errored } from "@nova_js/web";
-import { createMemo } from "nova-js";
-import { sharedConfig } from "nova-js/internal";
+import { createMemo } from "@nova_js/core";
+import { sharedConfig } from "@nova_js/core/internal";
 
 function delay(ms: number) {
   return new Promise(r => setTimeout(r, ms));

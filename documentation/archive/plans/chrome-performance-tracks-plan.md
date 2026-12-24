@@ -97,11 +97,11 @@ interaction.at`).
   (`createCounter.value`), on `.ts`/`.js` modules too; stores honour
   `options.name` (`todos.title`, not `store.title`). Without this the
   Propagation track read `signal → computed → effect`.
-- **Stage 4 — dev enrichments** (`@nova_js/web`, `nova-js`): diagnostics
+- **Stage 4 — dev enrichments** (`@nova_js/web`, `@nova_js/core`): diagnostics
   as Timings markers with `performanceIssue` at `warn`+ (`learnMoreUrl` =
   the repair guide's section for the code — since landed as
   `DEV.guideUrl(code)` (dev tier; the link is omitted in observe builds), the
-  `diagnosticGuideUrl` export from `nova-js` it began as is gone; `info` stays a plain marker; under the scrub only code, kind
+  `diagnosticGuideUrl` export from `@nova_js/core` it began as is gone; `info` stays a plain marker; under the scrub only code, kind
   and owner travel); `console.createTask(label)` on the dev component
   record (`_component.task`) and every span/marker emitted inside the
   nearest component's task so its stack in the panel is the JSX site;

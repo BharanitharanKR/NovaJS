@@ -1,4 +1,4 @@
-import { createEffect, createRoot, flush } from "nova-js";
+import { createEffect, createRoot, flush } from "@nova_js/core";
 import { vi } from "vitest";
 import {
   formAction,
@@ -284,7 +284,7 @@ describe("action", () => {
 
   test("should support onSubmit writing to an optimistic primitive", async () => {
     return createRoot(async () => {
-      const nova = (await import("nova-js")) as any;
+      const nova = (await import("@nova_js/core")) as any;
       const [value, setValue] = nova.createOptimistic("initial");
       const testAction = formAction(async (next: string) => {
         // A28 (5): an optimistic write becomes the override at the flush that

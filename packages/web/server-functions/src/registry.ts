@@ -213,7 +213,7 @@ export const LIVE_SOURCE = Symbol.for("nova.LiveSource");
 // adopted SSR value); the client's `live()` iteration digests it into the
 // position its first connection names, so a takeover that finds the same
 // value on the server costs nothing on the wire. Registered for the same
-// reason as the brand above: stamped by nova-js, read by this package.
+// reason as the brand above: stamped by @nova_js/core, read by this package.
 export const LIVE_RESUME_FROM = Symbol.for("nova.LiveResumeFrom");
 
 // The document's answer for a live call. When an integration already shows
@@ -223,7 +223,7 @@ export const LIVE_RESUME_FROM = Symbol.for("nova.LiveResumeFrom");
 // is no serialized value to hydrate, the markup is the value — and takes
 // over at its scope's release; any other consumer's iteration yields it
 // first and then connects. Registered for the same reason as the brand
-// above: filed by this package, read by nova-js's hydration wrapper.
+// above: filed by this package, read by @nova_js/core's hydration wrapper.
 export const LIVE_LOCAL = Symbol.for("nova.LiveLocal");
 
 // ---- late-bound RPC seam ----

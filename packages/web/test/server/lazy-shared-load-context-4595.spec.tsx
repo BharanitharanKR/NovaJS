@@ -10,7 +10,7 @@
  */
 import { expect, test } from "vitest";
 import { renderToStream } from "@nova_js/web";
-import { createMemo, lazy } from "nova-js";
+import { createMemo, lazy } from "@nova_js/core";
 
 const later = <T,>(value: T, ms: number) => new Promise<T>(r => setTimeout(() => r(value), ms));
 

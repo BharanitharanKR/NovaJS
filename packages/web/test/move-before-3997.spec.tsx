@@ -8,7 +8,7 @@
 // the mock below throws where browsers do (a node or parent outside the
 // document), keeps focus as browsers do, and records each node it moves.
 import { afterEach, beforeEach, expect, test } from "vitest";
-import { createSignal, flush, For } from "nova-js";
+import { createSignal, flush, For } from "@nova_js/core";
 import { render } from "../src/index.js";
 import reconcileArrays from "../src/reconcile.js";
 

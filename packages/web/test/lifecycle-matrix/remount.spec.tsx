@@ -8,7 +8,7 @@
 // LATEST call's address — the turnkey regression), and an adopted document
 // boundary whose interior was captured at last-unmount.
 import { afterAll, afterEach, beforeAll, describe, expect, test, vi } from "vitest";
-import { createRoot, createSignal, flush, Loading } from "nova-js";
+import { createRoot, createSignal, flush, Loading } from "@nova_js/core";
 import { dynamic } from "../../src/index.js";
 import { installServerComponents } from "../../frames/src/client.js";
 import { createServerReference } from "../../server-functions/src/client.js";

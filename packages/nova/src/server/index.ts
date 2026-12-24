@@ -64,7 +64,7 @@ export { strictReadTracked } from "./signals.js";
 export type { ClientErrorContext, ClientErrorHook, ClientErrorsConfig } from "./signals.js";
 // `createOwner`: a bare owner, for the runtimes' own scopes (`NoHydration`,
 // `Portal`, a frame's fill). Exported at runtime (typed for renderers through
-// `nova-js/internal`), `@internal` because application code hosts a scope
+// `@nova_js/core/internal`), `@internal` because application code hosts a scope
 // with `createRoot()` and re-enters one with `runWithOwner()`, as in 1.x.
 /** @internal */
 export { createOwner } from "./signals.js";
@@ -150,7 +150,7 @@ export type { ArrayElement, Element } from "../types.js";
 export { NoHydration, Hydration, isHydrating, isHydratable, onHydrationEnd } from "./hydration.js";
 export type { HydrationContext } from "./hydration.js";
 
-// Seams for the runtimes in this repo, reached through `nova-js/internal`
+// Seams for the runtimes in this repo, reached through `@nova_js/core/internal`
 // (src/internal.ts): exported here at runtime so that entry shares this
 // module's state, `@internal` so they are stripped from the declarations.
 /** @internal */
@@ -207,9 +207,9 @@ export { ssrHandleError, ssrScope } from "./hydration.js";
 import { installServerWithOrigin } from "./shared.js";
 
 // The container-trace materializer's seams (client/hydration.ts; consumed by
-// `nova-js/internal/container-trace`, a client-only entry): the patch
+// `@nova_js/core/internal/container-trace`, a client-only entry): the patch
 // protocol, and the hydration helpers the store adapter copy that entry
-// bundles (client/store-hydration.ts) reads off the `nova-js` namespace.
+// bundles (client/store-hydration.ts) reads off the `@nova_js/core` namespace.
 // Mirrored here for export parity (test/server/export-parity.spec), inert:
 // nothing delivers a trace TO a server, so nothing applies a patch batch,
 // and the adapter is never called on this entry (`sharedConfig.hydrating` is
@@ -270,7 +270,7 @@ export function syncThenable(value: any): { then(fn: (value: any) => void): void
 /** @internal */
 export const UNASKED: PromiseLike<never> = { then() {} } as any;
 // The server-component half of client hydration (client/hydration.ts;
-// installed by `@nova_js/web/frames`' client through `nova-js/internal`).
+// installed by `@nova_js/web/frames`' client through `@nova_js/core/internal`).
 // Mirrored for export parity, inert: there is no claim window, hold or
 // reveal ledger on a server.
 /** @internal */
@@ -290,7 +290,7 @@ export function forwardIteratorReturn(it: any, value?: any): any {
 //
 // `OBSERVE.server` is the one member this entry fills in: the core ships it
 // empty and the process-wide slots (see observe.ts) replace it here, so they
-// exist for anything that imports `nova-js` on the server — before, and
+// exist for anything that imports `@nova_js/core` on the server — before, and
 // regardless of, the web runtime that emits into them.
 const IS_DEV = "_NOVA_DEV_" as string | boolean;
 const IS_OBSERVE = "_NOVA_OBSERVE_" as string | boolean;

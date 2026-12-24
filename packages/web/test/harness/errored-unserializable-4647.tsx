@@ -9,7 +9,7 @@
  * test/hydration/errored-unserializable-hydration-4647.spec.tsx. The same
  * components run on both sides: `env.client` picks what `ask` answers.
  */
-import { createMemo, createSignal, Loading } from "nova-js";
+import { createMemo, createSignal, Loading } from "@nova_js/core";
 import { Errored } from "@nova_js/web";
 
 export class Unserializable {}

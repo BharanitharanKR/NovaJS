@@ -30,7 +30,7 @@
 // own identity, but exposes intermediate views as accidental footguns; the
 // single-primitive form is canonical.
 
-import { action, createOptimisticStore, refresh } from "nova-js";
+import { action, createOptimisticStore, refresh } from "@nova_js/core";
 import { api, type Todo as ServerTodo } from "./api";
 
 export type TodoError = {

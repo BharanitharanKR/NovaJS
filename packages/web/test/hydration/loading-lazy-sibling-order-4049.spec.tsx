@@ -13,7 +13,7 @@
  * render, a manifest answering "/assets/part.js").
  */
 import { afterEach, describe, expect, test } from "vitest";
-import { createSignal, flush, lazy, Loading } from "nova-js";
+import { createSignal, flush, lazy, Loading } from "@nova_js/core";
 import { hydrate } from "@nova_js/web";
 
 const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));

@@ -982,7 +982,7 @@ Finding:
 
 Setup:
 
-- Rebuilt local `@nova_js/signals`, `nova-js`, and `@nova_js/web`.
+- Rebuilt local `@nova_js/signals`, `@nova_js/core`, and `@nova_js/web`.
 - Rebuilt `js-framework-benchmark` keyed entries for `vanillajs`, `nova`, and `nova-next`.
 - Ran CPU benchmarks `01`-`09` with `--count 5`; values below are medians.
 
@@ -2229,7 +2229,7 @@ Goal:
 - Compare the synthetic `03` ladder directly against Solid 1 before making more runtime changes.
 - Browser production bundles:
   - Nova 2: `packages/nova-signals/dist/prod.js`
-  - Solid 1: `nova-js@1.9.12/dist/nova.js` from `js-framework-benchmark/frameworks/keyed/solid`
+  - Solid 1: `@nova_js/core@1.9.12/dist/nova.js` from `js-framework-benchmark/frameworks/keyed/solid`
 - Shape: 1,000 signals, update every 10th signal, 16 separate flush/batch passes per operation, CPU throttling `4x`.
 - Each sample averaged 20 operations; 80 samples per rung.
 
@@ -2284,7 +2284,7 @@ Goal:
   - Nova batch/flush -> R3 `stabilize()`
 - Browser production/local bundles:
   - Nova 2: `packages/nova-signals/dist/prod.js`
-  - Solid 1: `nova-js@1.9.12/dist/nova.js`
+  - Solid 1: `@nova_js/core@1.9.12/dist/nova.js`
   - R3: `js-reactivity-benchmark/packages/core/src/lib/r3.js`
 - Shape: 1,000 signals, update every 10th signal, 16 separate batch/stabilize passes per operation, CPU throttling `4x`.
 - Each sample averaged 20 operations; 80 samples per rung.
@@ -2562,7 +2562,7 @@ Probe:
 - All other call sites (`mapArray`, server hydration, etc.) already use `owner.dispose(...)` method form, so `this`
   is preserved.
 - Bundle: `+28` bytes raw.
-- Tests: all 686 nova-signals tests and 409 nova-js tests pass.
+- Tests: all 686 nova-signals tests and 409 @nova_js/core tests pass.
 
 Median results (`nova-next`, 25 samples each, headless Chromium, full CPU suite):
 
@@ -2624,7 +2624,7 @@ Probe:
 - `runEffect` switched from `this`-style to `(el)`-arg-style and is registered on `GlobalQueue._runEffect` so
   `recompute()` can reach it without a circular import.
 - Bundle: `37,258` bytes raw (vs `37,324` before this probe; **`-66` bytes**, two closures' worth of source removed).
-- Tests: all 686 nova-signals tests and 409 nova-js tests pass.
+- Tests: all 686 nova-signals tests and 409 @nova_js/core tests pass.
 
 Allocation impact per render-effect lifecycle:
 
@@ -2762,7 +2762,7 @@ Probe:
   then transitively disposes iter 1, which broke `createRevealOrder` tests for keyed mapArray with loading
   boundaries. The two-`setContext`-per-iter pattern fixes this.
 - Bundle: `37,585` bytes raw (vs `37,258` before this probe; **`+327` bytes**, helper + lift code).
-- Tests: all 686 nova-signals tests and 409 nova-js tests pass.
+- Tests: all 686 nova-signals tests and 409 @nova_js/core tests pass.
 
 Median results (`nova-next`, `25` samples each, headless Chromium, on top of the shared-dispose and effect-shape
 probes):
@@ -2885,7 +2885,7 @@ Implementation:
 - Removed the now-unused `static _runEffect` from `GlobalQueue` and the `GlobalQueue._runEffect = ...`
   module-level assignment in `effect.ts`.
 - Bundle: `96,441` bytes (vs `96,484` before; **`-43` bytes**).
-- Tests: all 686 nova-signals + 409 nova-js pass.
+- Tests: all 686 nova-signals + 409 @nova_js/core pass.
 
 Median results (`nova-next`, count=25, headless Chromium):
 
@@ -2951,7 +2951,7 @@ Implementation (`packages/nova-signals/src/core/core.ts`):
 Bundle: `97,440` bytes (vs `96,484` before; **`+956` bytes**, from the duplicated 28-field
 literal — unavoidable if we want a single allocation per effect).
 
-Tests: all 686 nova-signals + 409 nova-js pass (1095 total).
+Tests: all 686 nova-signals + 409 @nova_js/core pass (1095 total).
 
 Median results (`nova-next`, count=25, headless Chromium, 3 back-to-back runs each):
 
@@ -3043,7 +3043,7 @@ Files touched this session:
 - `packages/nova-signals/src/core/effect.ts` — `effect()` now uses `createEffectNode()`.
 - `packages/nova-signals/src/core/scheduler.ts` — unchanged in this session (kept `static _runEffect` from prior session's effect-shape probe).
 
-Tests: 686 nova-signals + 409 nova-js = **1095 passing**.
+Tests: 686 nova-signals + 409 @nova_js/core = **1095 passing**.
 
 Bundle: `97,440` bytes (`+956` from start of session, `+182` from `next` HEAD).
 
@@ -3321,7 +3321,7 @@ computed`) are aggregated into the `1002`-count bucket, not separated.
   Each of those is the bigger fixed-cost site, but the probe only sees
   the aggregate.
 - `<For>` setup work (the wrapping `createBoundary` + `createMemo` in
-  `nova-js/client/flow.ts`) ran at page load, before the counter
+  `@nova_js/core/client/flow.ts`) ran at page load, before the counter
   reset, so it didn't show up.
 
 Wall time during the probe-on run was ~`74 ms` median (vs. `~37 ms`
@@ -3399,7 +3399,7 @@ hop would show up as a `script`-time win in js-framework-benchmark.
 Implementation:
 
 - Modified `frameworks/keyed/solid-next/src/main.jsx` to import `flush`
-  from `nova-js` and wrap every handler (`run`, `runLots`, `add`,
+  from `@nova_js/core` and wrap every handler (`run`, `runLots`, `add`,
   `update`, `clear`, `swapRows`, `setSelectedId`, `remove`) in
   `flush(() => ...)`.
 - Current `flush(fn)` already buffers via `syncDepth++` and skips the
@@ -3447,7 +3447,7 @@ independent of this perf result and is a separate decision.
 Reproduction (under one minute, one rebuild each):
 
 1. Edit `frameworks/keyed/solid-next/src/main.jsx`: add `flush` to the
-   `nova-js` import, wrap every handler body in `flush(() => …)`.
+   `@nova_js/core` import, wrap every handler body in `flush(() => …)`.
 2. `cd frameworks/keyed/solid-next && npm run build-prod`.
 3. Start `server/`. Run focused benches:
    `cd webdriver-ts && node dist/benchmarkRunner.js --headless
@@ -3587,7 +3587,7 @@ merits.
 
 #### Validation
 
-- **Unit tests:** all `686` nova-signals tests + all `409` nova-js
+- **Unit tests:** all `686` nova-signals tests + all `409` @nova_js/core
   tests pass (covers Suspense / loading boundaries / async memos /
   hydration / SSR-async).
 - **Async-aware paths preserved:** `createMemo(async () => …)`,
@@ -3828,7 +3828,7 @@ outermost callback` renamed to `nested flush(fn) drains at each
 level`; the inner-boundary expectation flipped from "still 1 call" to
 "already 2 calls".
 
-The full suite (`689` nova-signals tests + `409` nova-js tests
+The full suite (`689` nova-signals tests + `409` @nova_js/core tests
 including SSR-async, hydration, loading boundaries, suspense) passes
 with both correctness fixes.
 
@@ -4340,7 +4340,7 @@ Two scenarios are tracked because they exercise different cost models:
 
 `nova-uibench` `package.json` switched to local workspace deps:
 
-- `nova-js` → `link:../nova/packages/nova`
+- `@nova_js/core` → `link:../nova/packages/nova`
 - `@nova_js/web` → `link:../nova/packages/nova-web`
 - `babel-preset-solid` → `link:../nova/packages/babel-preset-solid`
 
@@ -4350,7 +4350,7 @@ Two scenarios are tracked because they exercise different cost models:
 linked babel preset compiles with the local dom-expressions plugin
 (picks up the `wrapDynamics` compact init-branch and static-class-array patches).
 
-Build chain after wiring: rebuild `@nova_js/signals` → `nova-js` → `@nova_js/web`,
+Build chain after wiring: rebuild `@nova_js/signals` → `@nova_js/core` → `@nova_js/web`,
 then `pnpm build` in `nova-uibench` to refresh `dist/main.js`.
 
 Probe harness: Playwright + system Chrome, navigates to `run-{name}.html?i=N&...`
@@ -5039,7 +5039,7 @@ on every recursion. That's the next budget if we want to push further.
 ### Tier-2 result: combined Opt #2 + Opt #3 vs `s007`
 
 Sweep at `i=20` for both modes after rebuilding the full stack
-(`@nova_js/signals` → `nova-js` → `@nova_js/web` → `nova-uibench`):
+(`@nova_js/signals` → `@nova_js/core` → `@nova_js/web` → `nova-uibench`):
 
 | mode                  | pre-Opts current | post-Opts current |     `s007` |   Δ gap |           gap % now |
 | --------------------- | ---------------: | ----------------: | ---------: | ------: | ------------------: |
@@ -5500,7 +5500,7 @@ Goal: validate Nova 2.0's competitive position on `js-framework-benchmark` after
 
 #### Method
 
-- Full Nova monorepo `pnpm build`; rebuilt `nova-next` j-f-b entry against local `@nova_js/signals`/`nova-js`/`@nova_js/web` workspace via `file:` deps. Bundle: `36,300 bytes`, surgical fix verified in compiled bundle (`e.insertBefore(t[--o], i)` in the swap-backward branch, no `nextSibling)` from old udomdiff).
+- Full Nova monorepo `pnpm build`; rebuilt `nova-next` j-f-b entry against local `@nova_js/signals`/`@nova_js/core`/`@nova_js/web` workspace via `file:` deps. Bundle: `36,300 bytes`, surgical fix verified in compiled bundle (`e.insertBefore(t[--o], i)` in the swap-backward branch, no `nextSibling)` from old udomdiff).
 - Comparison frameworks rebuilt fresh: `solid-1.x` (1.9.12), `react-hooks` (19.0.0), `svelte` (5.55.5), `vanillajs`. Inferno omitted; user requested Svelte 5 as the second comparison point.
 - Headless Chromium via Playwright runner (`benchmarkRunner.js --headless --runner playwright`), `count 10`, all 9 standard CPU benchmarks (`01_run1k` through `09_clear1k_x8`). 4× CPU throttling (j-f-b default).
 - Power: AC. No other applications running.
@@ -5563,7 +5563,7 @@ Re-evaluating cost/benefit with concrete j-f-b numbers in hand:
 - **Range-dispatch on `repeat`**: not exercised by standard j-f-b at all. Real-world impact in pagination/virtualization scenarios is plausibly meaningful but unmeasured here.
 - **Architectural mount cost** (`07_create10k`, `*/render` in UIBench): the largest absolute gap (`+12.0 ms`). Not addressable via metadata channel — needs work on Signal shape, store-proxy dispatcher, render-effect machinery.
 
-Decision: **defer the metadata-channel work**. The optimization is well-designed but addresses a polish-tier gap on a single bench where Nova is already competitive. Cross-package surface-area cost (signals → nova-js → nova-web/core → rxcore → dom-expressions) doesn't pay back at this magnitude. The bigger lever is the architectural mount cost, which is a different lane entirely.
+Decision: **defer the metadata-channel work**. The optimization is well-designed but addresses a polish-tier gap on a single bench where Nova is already competitive. Cross-package surface-area cost (signals → @nova_js/core → nova-web/core → rxcore → dom-expressions) doesn't pay back at this magnitude. The bigger lever is the architectural mount cost, which is a different lane entirely.
 
 Design preserved for future revisit (see `documentation/performance-experiments.md` discussion of `arrayMeta` WeakMap channel through `rxcore`).
 
@@ -5588,14 +5588,14 @@ Tier-2 anchor for the SSR/hydration lane. Sibling repo at `../isomorphic-ui-benc
 
 ### Setup
 
-- `nova/` directory holds the published 1.x baseline (`nova-js@1.9.12`, `babel-preset-solid@1.9.12`). This is the northstar — untouched, npm-published version.
+- `nova/` directory holds the published 1.x baseline (`@nova_js/core@1.9.12`, `babel-preset-solid@1.9.12`). This is the northstar — untouched, npm-published version.
 - `nova-next/` directory is a parallel copy of the 1.x bench wired against local Nova 2.0 workspace packages via `file:` deps:
   - `nova-js-next` → `../nova/packages/nova`
   - `babel-preset-solid-next` → `../nova/packages/babel-preset-solid`
   - `@nova_js/web` → `../nova/packages/nova-web`
   - `@nova_js/signals` → `../nova/packages/nova-signals`
-- The two-name split (`nova-js-next` vs the published `nova-js@1.9.12`) lets npm resolve both 1.x and 2.0 in the same install tree.
-- `@rollup/plugin-alias` rewrites bare `nova-js` imports inside the `nova-next/` source to `nova-js-next` before node-resolve runs. `customResolver` chains through `nodeResolvePlugin` so the alias replacement is treated as a module name, not a literal file path.
+- The two-name split (`nova-js-next` vs the published `@nova_js/core@1.9.12`) lets npm resolve both 1.x and 2.0 in the same install tree.
+- `@rollup/plugin-alias` rewrites bare `@nova_js/core` imports inside the `nova-next/` source to `nova-js-next` before node-resolve runs. `customResolver` chains through `nodeResolvePlugin` so the alias replacement is treated as a module name, not a literal file path.
 - `preserveSymlinks: true` on both rollup top-level and inside `nodeResolvePlugin` keeps the importer path inside the bench's `node_modules` tree when resolving transitive deps from inside the symlinked `@nova_js/web` package — without it, node-resolve walks up from the workspace's real path, which has no `nova-js-next` or `@nova_js/signals` visible.
 - 2.0 component migration in `nova-next/` entries: `onMount` → `onSettled`, `<Index>` → `<For>` with accessor pass-through (`item={item}`, child component receives an accessor and calls it).
 - Run: `PATH="$PWD/node_modules/.bin:$PATH" node ./scripts/rollup.js <lib>` to bundle, then `node --expose-gc benchmark-server/run.js` to measure.
@@ -6316,7 +6316,7 @@ Wall-time flat on both benches but the _structural_ simplification is real:
 
 Work that V8 was attributing to the inner arrow (`(anon)` frame) folds into `pull`'s self-time — same total, fewer call frames, fewer per-pull allocations. V8's escape analysis was already eliminating the `() => compute(value)` arrow allocation in steady state in many cases, which explains the flat wall-time. The inline removes the call-site fragility — pull stays monomorphic and inlinable into callers.
 
-Kept for: smaller hot-path call graph, slightly less GC pressure (closure escape isn't always reliable across IC tier transitions), and clearer intent. Tests: all `408` `nova-js` tests pass.
+Kept for: smaller hot-path call graph, slightly less GC pressure (closure escape isn't always reliable across IC tier transitions), and clearer intent. Tests: all `408` `@nova_js/core` tests pass.
 
 ### Investigation 17: Grouped dynamic-attribute closures (2026-05-09)
 
@@ -6389,7 +6389,7 @@ The branch placement matters more than the keyword-vs-helper split: putting the 
 
 **Retry cost (addressed).** First sketch had each retry slot call `escFn()[idx]` independently — `N²` attribute evaluations on a successful retry pass for an `N`-slot group, and another `N²` on every failure pass. Replaced with a module-scoped `(_lastGroupFn, _lastGroupArr, _lastGroupErr)` cache consulted by every grouped slot. Slots fire contiguously in queue order, so within a pass slot 0 evaluates `state.fn()` once and caches the array (success) or error (failure) on the module slots; slots `1..N-1` short-circuit on `_lastGroupFn === state.fn`. Cache invalidates two ways: a different `state.fn` (next group's slot 0), or the same `state.fn` re-firing at `idx === 0` (next retry pass for the same group, including the solo-group case where no other fn fires between passes). Net cost: 1 evaluation per group per pass — `N²` → `N` on success, `N²` → `1` on failure — with no per-state bookkeeping.
 
-**Tests.** All `118` `babel-plugin-jsx-dom-expressions` fixtures pass (6 SSR fixtures regenerated for the new emission). All `176` `dom-expressions` SSR runtime tests, `81` `nova-web` server tests, `13` `nova-web` hydration tests, and `405` `nova-js` tests pass.
+**Tests.** All `118` `babel-plugin-jsx-dom-expressions` fixtures pass (6 SSR fixtures regenerated for the new emission). All `176` `dom-expressions` SSR runtime tests, `81` `nova-web` server tests, `13` `nova-web` hydration tests, and `405` `@nova_js/core` tests pass.
 
 ### Investigation 18: Mode-specific control-flow callback shapes (2026-05-12)
 
@@ -7591,7 +7591,7 @@ which is the compiler's own static/dynamic classification (`as="a"` is a
 data property, `as={expr}` a getter), seen through merge/omit layers.
 
 **3. Lazy `merge`/`omit` views** (#3454, protocol behind
-`nova-js/internal` #3470, table-on-enumeration-or-16-reads #3475, omit
+`@nova_js/core/internal` #3470, table-on-enumeration-or-16-reads #3475, omit
 holds the merge _record_ #3497; #3487 closed unmerged — no fold form of
 the hidden-key list beat `slice()`+`push` on instruction count). A view is
 a record + one Proxy, O(1) per layer; consumers (`spread`, `ssrElement`, a
@@ -7811,7 +7811,7 @@ pays no nodes; its per-row cost is fibers and object spreads.
 
 ### Addendum (2026-09-29 → 30): the public board, and the HTML
 
-jantimon/css-in-js-bench re-ran 2026-09-28 22:00Z on `nova-js` rc.11
+jantimon/css-in-js-bench re-ran 2026-09-28 22:00Z on `@nova_js/core` rc.11
 and `@yak/solid` 0.3.0 (#658 + #659 in), AMD EPYC 9845, 4× CPU
 throttle on the browser passes — the first public board with the
 primitives in. Raw results pulled to `result/measurement-*.json`;
@@ -7955,7 +7955,7 @@ invalidated (below) are marked as such.
   edits to the Nova fixtures' `package.json` / `vite.config.js` were
   byte-identical to our rc.8 pin commit, so that commit dropped out and the
   only conflicts were `pnpm-workspace.yaml` / `pnpm-lock.yaml` (upstream's
-  side taken). Pins upstream moved: `nova-js` / `@nova_js/web` rc.14,
+  side taken). Pins upstream moved: `@nova_js/core` / `@nova_js/web` rc.14,
   `@nova_js/vite-plugin` 3.0.0-next.49, `vue` 3.6.0-rc.1 → **rc.10**,
   `svelte` 5.56.7 → 5.57.2. Unchanged: React 19.2.7, Playwright 1.61.1.
   Recipe in [`benchmarking-strategy.md` → Octane board
@@ -9277,7 +9277,7 @@ solidjs/solid):
 | -------------------------------------------------------------- | ------------------------------ | -------------------------------------------------------- | ------------------------------------------ |
 | trace ids from `Math.random`                                   | `@nova_js/web` `trace.ts`      | −3% warm shell CPU (97.5 vs 100.9 µs attributed)         | PR #4115, open                             |
 | fragment stubs by script                                       | `@nova_js/web` `server.ts`     | −2 µs (seroval's cost is per write, not per promise)     | branch `perf/ssr-fragment-stubs`, parked   |
-| one handler frame per owner scope; one pull per suspended hole | `nova-js` server `signals.ts` | −4.5 µs on the boundary subtree by profile               | branch `perf/ssr-suspend-unwind` 149adbdcc |
+| one handler frame per owner scope; one pull per suspended hole | `@nova_js/core` server `signals.ts` | −4.5 µs on the boundary subtree by profile               | branch `perf/ssr-suspend-unwind` 149adbdcc |
 | list memos pull at the read                                    | same                           | CardBody subtree 32 → 28 µs; warm shell 0.098 → 0.093 ms | same branch, 960bcc498                     |
 
 Harness and fixture changes, which change what is measured and not the
@@ -9361,7 +9361,7 @@ inclusive + `settle` 1.6 inclusive + `storeSetter` 1.55 inclusive; the
 DOM part is 1 µs (`className` 0.52, `setAttribute` 0.47). Vapor compiles
 `:class="{danger: row.id === selected}"` to a keyed selector:
 `setClassName` 0.65 + flush 0.4. Our like-for-like idiom is
-`createSelector` (exported from `nova-js`): fixture lever. The store's
+`createSelector` (exported from `@nova_js/core`): fixture lever. The store's
 single-key write cost on a map-shaped object (clone on delete) is a core
 item for the store-using suites (dbmon, todomvc), separately.
 
@@ -9725,7 +9725,7 @@ before it has the old package layout (`nova-signals`, `nova-web`,
 pre-rxcore-collapse), so the comparison used the published packages:
 standalone copies of the js-framework Nova fixture (same `delete`-form
 source, outside the fork's workspace so its `link:` overrides do not
-apply) on `nova-js` / `@nova_js/web` / `@nova_js/signals` 2.0.0-rc.0
+apply) on `@nova_js/core` / `@nova_js/web` / `@nova_js/signals` 2.0.0-rc.0
 (2026-08-12, the last legacy-store release) and 2.0.0-rc.1 (the rewrite as
 first shipped; `@nova_js/signals` pinned by override, since rc.1's range
 resolves to rc.15 today), each with the `@nova_js/vite-plugin` published

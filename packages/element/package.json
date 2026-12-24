@@ -3,7 +3,7 @@
   "description": "Webcomponents wrapper for Nova",
   "author": "NovaJS contributors",
   "license": "MIT",
-  "version": "2.0.2",
+  "version": "2.0.3",
   "homepage": "https://github.com/BharanitharanKR/NovaJS/tree/main/packages/element#readme",
   "repository": {
     "type": "git",
@@ -30,11 +30,11 @@
     "component-register": "^0.8.7"
   },
   "peerDependencies": {
-    "nova-js": "^2.0.6",
-    "@nova_js/web": "^2.0.6"
+    "@nova_js/core": "^2.0.7",
+    "@nova_js/web": "^2.0.7"
   },
   "devDependencies": {
-    "nova-js": "workspace:*",
+    "@nova_js/core": "workspace:*",
     "@nova_js/web": "workspace:*"
   },
   "contributors": [

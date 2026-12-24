@@ -1,4 +1,4 @@
-import type { ServerErrorHook } from "nova-js";
+import type { ServerErrorHook } from "@nova_js/core";
 
 // The server error hook of the render serving each request (its `onError`),
 // keyed by the request event. An in-process server-function call reports its
@@ -7,7 +7,7 @@ import type { ServerErrorHook } from "nova-js";
 // SSR context may by then be another request's render. Process-wide under a
 // registered symbol — the server-function runtime inlines its own copy of
 // this module beside the renderer's, and both must read one table.
-const REQUEST_ERROR_HOOK = Symbol.for("nova-js/server/request-error-hook");
+const REQUEST_ERROR_HOOK = Symbol.for("@nova_js/core/server/request-error-hook");
 
 function hooks(): WeakMap<object, ServerErrorHook> {
   const g = globalThis as any;

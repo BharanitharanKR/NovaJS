@@ -20,7 +20,7 @@ import {
   Match,
   Show,
   Switch
-} from "nova-js";
+} from "@nova_js/core";
 
 const tick = async () => {
   for (let i = 0; i < 2; i++) {

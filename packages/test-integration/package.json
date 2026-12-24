@@ -15,7 +15,7 @@
     "@nova_js/signals": "workspace:*",
     "@nova_js/universal": "workspace:*",
     "@nova_js/web": "workspace:*",
-    "nova-js": "workspace:*"
+    "@nova_js/core": "workspace:*"
   },
   "devDependencies": {
     "gitly": "^2.2.1",

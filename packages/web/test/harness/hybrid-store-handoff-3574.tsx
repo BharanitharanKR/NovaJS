@@ -17,7 +17,7 @@
  * swaps them for gates it releases, so every step of the handoff is observed
  * deterministically rather than raced against wall-clock.
  */
-import { createStore, Loading } from "nova-js";
+import { createStore, Loading } from "@nova_js/core";
 
 const sleep = (ms: number) => new Promise<void>(r => setTimeout(r, ms));
 

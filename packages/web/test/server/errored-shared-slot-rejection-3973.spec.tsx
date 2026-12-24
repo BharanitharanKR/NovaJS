@@ -9,8 +9,8 @@
  */
 import { describe, expect, test } from "vitest";
 import { renderToStream, Loading, Errored } from "@nova_js/web";
-import { createMemo } from "nova-js";
-import type { ParentProps } from "nova-js";
+import { createMemo } from "@nova_js/core";
+import type { ParentProps } from "@nova_js/core";
 
 function delay(ms: number) {
   return new Promise(r => setTimeout(r, ms));
