@@ -6,12 +6,12 @@ This library extends [NovaJS](https://github.com/BharanitharanKR/NovaJS) by addi
 
 ## Example
 
-[See here](./sample.jsx) for an example of a webcomponent created by `nova-element`.
+[See here](./sample.jsx) for an example of a webcomponent created by `@nova_js/element`.
 
 ## Installation
 
 ```sh
-npm i nova-element @nova_js/core @nova_js/babel-plugin
+npm i @nova_js/element @nova_js/core @nova_js/babel-plugin
 ```
 
 ## Custom Elements
@@ -25,7 +25,7 @@ The arguments of `customElement` are:
  }`)
 
 ```jsx
-import { customElement } from 'nova-element';
+import { customElement } from '@nova_js/element';
 
 customElement('my-component', {someProp: 'one', otherProp: 'two'}, (props, { element }) => {
   // ... Nova code
@@ -42,7 +42,7 @@ This is all you need to get started with Nova Element.
 A shadow DOM is used by default for style isolation. If you want to disable the shadow DOM, you can do it with `noShadowDOM()` like this:
 
 ```jsx
-import { customElement, noShadowDOM } from 'nova-element';
+import { customElement, noShadowDOM } from '@nova_js/element';
 
 customElement('my-component', {someProp: 'one', otherProp: 'two'}, (props, { element }) => {
   noShadowDOM();
@@ -59,7 +59,7 @@ customElement('my-component', {someProp: 'one', otherProp: 'two'}, (props, { ele
 Nova Element exposes Component Register's Hot Module Replacement solution for Webpack and Parcel. It does not preserve state, swapping Components that are changed and their descendants. This approach is simple but predictable. It works by indicating the component to be Hot Replaced with the `hot` method in your file.
 
 ```js
-import { customElement, hot } from 'nova-element';
+import { customElement, hot } from '@nova_js/element';
 
 hot(module, 'my-component');
 ```
@@ -86,7 +86,7 @@ Component Register exposes a convenient compose method (a reduce right) that mak
 
 ```jsx
 import { register, compose } from 'component-register';
-import { withNova } from 'nova-element';
+import { withNova } from '@nova_js/element';
 
 /*
 withNova
