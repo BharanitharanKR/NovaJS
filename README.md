@@ -7,8 +7,7 @@
 <p align="center">
   A fine-grained reactive JavaScript framework. No virtual DOM — templates compile to real DOM, and only the code that depends on a piece of state re-runs when it changes.
 </p>
-
-NovaJS is built on the [SolidJS](https://github.com/solidjs/solid) 2.0 codebase (see [NOTICE.md](NOTICE.md)). It ships everything an app needs from one monorepo: the reactive runtime, the web renderer, a native Rust JSX compiler, a Vite plugin, a router, and a project generator.
+.
 
 ## Quick start
 
