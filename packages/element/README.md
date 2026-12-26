@@ -1,100 +1,96 @@
 # Nova Element
+
 [![npm](https://img.shields.io/npm/v/@nova_js/element?label=%40nova_js%2Felement)](https://www.npmjs.com/package/@nova_js/element)
 [![CI](https://github.com/BharanitharanKR/NovaJS/actions/workflows/main-ci.yml/badge.svg?branch=main)](https://github.com/BharanitharanKR/NovaJS/actions/workflows/main-ci.yml)
 
-This library extends [NovaJS](https://github.com/BharanitharanKR/NovaJS) by adding Custom Web Components and extensions to manage modular behaviors and composition. It uses [Component Register](https://github.com/ryansolid/component-register) to create Web Components and its composed mixin pattern to construct modular re-usable behaviors. This allows your code to available as simple HTML elements for library interop and to leverage Shadow DOM style isolation. Nova already supports binding to Web Components so this fills the gap allowing full modular applications to be built out of nested Web Components. Component Register makes use of the V1 Standards and on top of being compatible with the common webcomponent.js polyfills, has a solution for Polyfilling Shadow DOM CSS using the ShadyCSS Parser from Polymer in a generic framework agnostic way (unlike the ShadyCSS package).
+`@nova_js/element` turns NovaJS components into standard custom elements. The result is a plain HTML tag that can be used in any page or framework, with shadow DOM style isolation by default.
 
-## Example
+Reach for it when you want to publish a component as a web component, or build an app out of nested custom elements. It is built on [Component Register](https://github.com/ryansolid/component-register) and its mixin pattern for composing behaviour.
 
-[See here](./sample.jsx) for an example of a webcomponent created by `@nova_js/element`.
+## Quick start
 
-## Installation
+The easiest way to start is a new Vite project:
 
 ```sh
-npm i @nova_js/element @nova_js/core @nova_js/babel-plugin
+npm create novajs@latest
 ```
 
-## Custom Elements
+To add custom elements to an existing Vite project, install the package and the Vite plugin:
 
-The simplest way to create a Web Component is to use the `customElement` method.
+```sh
+npm i @nova_js/element @nova_js/core
+npm i -D @nova_js/vite-plugin
+```
 
-The arguments of `customElement` are:
-1) custom element tag (e.g. `'my-component'`)
-2) (optional) Default prop values (e.g. `{someProp: 'one', otherProp: 'two'}`). Props without default values will be ignored by the customElement.
-3) the Nova template function. The arguments of this function are state wrapped props as the first argument, and the underlying element as the 2nd (e.g. `(props, { element }) => {  nova code here
- }`)
+Then add the plugin to your Vite config:
+
+```ts
+// vite.config.ts
+import { defineConfig } from "vite";
+import nova from "@nova_js/vite-plugin";
+
+export default defineConfig({
+  plugins: [nova()],
+});
+```
+
+## Custom elements
+
+The simplest way to create a web component is the `customElement` method. Its arguments are:
+
+1. The custom element tag, for example `"my-component"`. Tags must contain a hyphen.
+2. Optional default prop values, for example `{ someProp: "one" }`. Props without a default are ignored by `customElement`.
+3. The component function. It receives the wrapped props as the first argument and an object with the underlying `element` as the second.
 
 ```jsx
-import { customElement } from '@nova_js/element';
+import { customElement } from "@nova_js/element";
 
-customElement('my-component', {someProp: 'one', otherProp: 'two'}, (props, { element }) => {
-  // ... Nova code
-})
+customElement("my-component", { someProp: "one", otherProp: "two" }, (props, { element }) => {
+  return <div>{props.someProp} {props.otherProp}</div>;
+});
 ```
 
-Props get assigned as element properties and hyphenated attributes. This exposes the component that can be used in HTML/JSX as:
+Import the file that defines the element once, then use the tag anywhere in your HTML:
+
 ```html
-<my-component some-prop="some value" other-prop="some value"></my-component>
+<my-component some-prop="hello"></my-component>
 ```
 
-This is all you need to get started with Nova Element.
+See [sample.jsx](./sample.jsx) for a complete example.
 
-A shadow DOM is used by default for style isolation. If you want to disable the shadow DOM, you can do it with `noShadowDOM()` like this:
+## Disabling the shadow DOM
+
+A shadow DOM is used by default for style isolation. Call `noShadowDOM()` inside the component to render into the light DOM instead:
 
 ```jsx
-import { customElement, noShadowDOM } from '@nova_js/element';
+import { customElement, noShadowDOM } from "@nova_js/element";
 
-customElement('my-component', {someProp: 'one', otherProp: 'two'}, (props, { element }) => {
+customElement("my-component", { someProp: "one" }, (props, { element }) => {
   noShadowDOM();
-  // ... Nova code
-})
+  return <div>{props.someProp}</div>;
+});
 ```
 
-## Examples
+## Exports
 
-[Web Component Todos](https://wc-todo.firebaseapp.com/) Simple Todos Comparison
+- `customElement(tag, defaultProps, component)` registers a NovaJS component as a custom element.
+- `noShadowDOM()` opts the current component out of shadow DOM rendering.
+- `withNova` is the mixin used by `customElement`, for composing your own element with Component Register.
+- `getCurrentElement()` returns the custom element for the component currently rendering.
+- `hot(module, tag)` marks a component for hot replacement with Component Register. Vite projects using `@nova_js/vite-plugin` do not need to call it directly.
 
-## Hot Module Replacement (new)
+## Composing with withNova
 
-Nova Element exposes Component Register's Hot Module Replacement solution for Webpack and Parcel. It does not preserve state, swapping Components that are changed and their descendants. This approach is simple but predictable. It works by indicating the component to be Hot Replaced with the `hot` method in your file.
-
-```js
-import { customElement, hot } from '@nova_js/element';
-
-hot(module, 'my-component');
-```
-This is a new feature that is actively seeking feedback. Read more: [Component Register](https://github.com/ryansolid/component-register#hot-module-replacement-new)
-
-There is also a webpack loader that handles adding this automatically. Check out [Component Register Loader](https://github.com/ryansolid/component-register-loader)
-
-## withNova
-
-Under the hood the customElement method is using Component Register's mixins to create our Custom Element. So this library also provides the way to do so directly if you wish to mixin your own functionality. It all starts by using the register HOC which upgrades your class or method to a WebComponent. It is always the start of the chain.
+Under the hood, `customElement` uses Component Register mixins. If you want to add your own mixins, compose them with `withNova`:
 
 ```jsx
-import { register } from 'component-register';
+import { register, compose } from "component-register";
+import { withNova } from "@nova_js/element";
 
-/*
-register(tag, defaultProps)
-*/
-register('my-component', {someProp: 'one', otherProp: 'two'})((props, options) =>
-  // ....
-)
-```
-
-Component Register exposes a convenient compose method (a reduce right) that makes it easier compose multiple mixins. From there we can use withNova mixin to basically produce the Component method above. However, now you are able to add more HOC mixins in the middle to add additional behavior in your components.
-
-```jsx
-import { register, compose } from 'component-register';
-import { withNova } from '@nova_js/element';
-
-/*
-withNova
-*/
 compose(
-  register('my-component'),
-  withNova
-)((props, options) =>
-  // ....
-)
+  register("my-component", { someProp: "one", otherProp: "two" }),
+  withNova,
+)((props, { element }) => {
+  return <div>{props.someProp}</div>;
+});
 ```
