@@ -1,6 +1,6 @@
 # @nova_js/signals
 
-The reactive core that powers [NovaJS 2.0](https://github.com/solidjs/solid). It is developed in the Nova monorepo and includes first-class support for async, transitions, optimistic updates, and deeply reactive stores that go beyond what general-purpose signals libraries offer.
+The reactive core that powers [NovaJS 2.0](https://github.com/BharanitharanKR/NovaJS). It is developed in the Nova monorepo and includes first-class support for async, transitions, optimistic updates, and deeply reactive stores that go beyond what general-purpose signals libraries offer.
 
 > This package is the reactive foundation of NovaJS 2.0.
 

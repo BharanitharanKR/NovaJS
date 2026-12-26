@@ -75,7 +75,7 @@ _$delegateEvents(["click"]);
 
 ## Configuration
 
-Omitted options are the Nova 2.0 defaults that used to live in `babel-preset-solid`: `moduleName: "@nova_js/web"`, `generate: "dom"`, `wrapConditionals`, `contextToCustomElements`, and auto-import of `For` / `Show` / `Switch` / `Match` / `Loading` / `Reveal` / `Portal` / `Repeat` / `Dynamic` / `Errored`.
+Omitted options take the Nova 2.0 defaults: `moduleName: "@nova_js/web"`, `generate: "dom"`, `wrapConditionals`, `contextToCustomElements`, and auto-import of `For` / `Show` / `Switch` / `Match` / `Loading` / `Reveal` / `Portal` / `Repeat` / `Dynamic` / `Errored`.
 
 ```js
 {

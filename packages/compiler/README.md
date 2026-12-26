@@ -21,7 +21,7 @@ A WASI fallback covers environments such as StackBlitz WebContainers, where Node
 
 ## Usage
 
-Omitted options match `@nova_js/babel-plugin` (and the old `babel-preset-solid`): `moduleName` is `"@nova_js/web"`, `generate` is `"dom"`, and control-flow tags (`For`, `Show`, `Switch`, `Match`, `Loading`, `Reveal`, `Portal`, `Repeat`, `Dynamic`, `Errored`) are auto-imported from that module.
+Omitted options match `@nova_js/babel-plugin`: `moduleName` is `"@nova_js/web"`, `generate` is `"dom"`, and control-flow tags (`For`, `Show`, `Switch`, `Match`, `Loading`, `Reveal`, `Portal`, `Repeat`, `Dynamic`, `Errored`) are auto-imported from that module.
 
 ```js
 const { transform } = require("@nova_js/compiler");

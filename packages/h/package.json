@@ -66,9 +66,5 @@
   "devDependencies": {
     "@nova_js/web": "workspace:*",
     "@nova_js/core": "workspace:*"
-  },
-  "contributors": [
-    "Ryan Carniato",
-    "SolidJS contributors"
-  ]
+  }
 }

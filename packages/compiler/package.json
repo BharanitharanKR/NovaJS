@@ -68,9 +68,5 @@
     "@nova_js/compiler-linux-arm64-gnu": "2.0.6",
     "@nova_js/compiler-win32-x64-msvc": "2.0.6",
     "@nova_js/compiler-wasm32-wasi": "2.0.6"
-  },
-  "contributors": [
-    "Ryan Carniato",
-    "SolidJS contributors"
-  ]
+  }
 }

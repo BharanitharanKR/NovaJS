@@ -1,10 +1,8 @@
 # Nova Element
-[![Build Status](https://github.com/solidjs/solid/workflows/Solid%20CI/badge.svg)](https://github.com/solidjs/solid/actions/workflows/main-ci.yml)
-[![NPM Version](https://img.shields.io/npm/v/solid-element.svg?style=flat)](https://www.npmjs.com/package/solid-element)
-![](https://img.shields.io/librariesio/release/npm/solid-element)
-![](https://img.shields.io/npm/dm/solid-element.svg?style=flat)
+[![npm](https://img.shields.io/npm/v/@nova_js/element?label=%40nova_js%2Felement)](https://www.npmjs.com/package/@nova_js/element)
+[![CI](https://github.com/BharanitharanKR/NovaJS/actions/workflows/main-ci.yml/badge.svg?branch=main)](https://github.com/BharanitharanKR/NovaJS/actions/workflows/main-ci.yml)
 
-This library extends [Nova](https://github.com/solidjs/solid) by adding Custom Web Components and extensions to manage modular behaviors and composition. It uses [Component Register](https://github.com/ryansolid/component-register) to create Web Components and its composed mixin pattern to construct modular re-usable behaviors. This allows your code to available as simple HTML elements for library interop and to leverage Shadow DOM style isolation. Nova already supports binding to Web Components so this fills the gap allowing full modular applications to be built out of nested Web Components. Component Register makes use of the V1 Standards and on top of being compatible with the common webcomponent.js polyfills, has a solution for Polyfilling Shadow DOM CSS using the ShadyCSS Parser from Polymer in a generic framework agnostic way (unlike the ShadyCSS package).
+This library extends [NovaJS](https://github.com/BharanitharanKR/NovaJS) by adding Custom Web Components and extensions to manage modular behaviors and composition. It uses [Component Register](https://github.com/ryansolid/component-register) to create Web Components and its composed mixin pattern to construct modular re-usable behaviors. This allows your code to available as simple HTML elements for library interop and to leverage Shadow DOM style isolation. Nova already supports binding to Web Components so this fills the gap allowing full modular applications to be built out of nested Web Components. Component Register makes use of the V1 Standards and on top of being compatible with the common webcomponent.js polyfills, has a solution for Polyfilling Shadow DOM CSS using the ShadyCSS Parser from Polymer in a generic framework agnostic way (unlike the ShadyCSS package).
 
 ## Example
 

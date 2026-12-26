@@ -6,7 +6,6 @@
 
 The [Vite](https://github.com/vitejs/vite) integration for [NovaJS](https://github.com/BharanitharanKR/NovaJS):
 JSX compilation (native Rust compiler by default), HMR, SSR, server functions and a production server.
-It is a fork of [`@solidjs/vite-plugin`](https://github.com/solidjs/solid-vite-plugin) (MIT).
 
 ## Got a question? / Need help?
 
@@ -165,7 +164,7 @@ panel, without the app calling `enablePerformanceTracks()` itself. Record a trac
 Performance panel while the dev server serves the page; the `Nova` group appears beside
 Chrome's main-thread and network tracks (`Interactions`, `Propagation`, `Effects`, `Memos`,
 `Async`, `Holds`, `Navigations`, `Server`), every span labelled by *why* it ran, findings as
-markers on the Timings track. See [Chrome Performance panel](https://github.com/solidjs/solid/blob/next/documentation/solid-2.0/08-dev-diagnostics.md#chrome-performance-panel-solidjswebperformance-tracks)
+markers on the Timings track. See [Chrome Performance panel](https://github.com/BharanitharanKR/NovaJS/blob/main/documentation/nova-2.0/08-dev-diagnostics.md#chrome-performance-panel-nova_jswebperformance-tracks)
 in the Nova 2.0 diagnostics guide for how to read them.
 
 The plugin injects a small client module that enables the tracks *ahead of the app's entry*
@@ -226,7 +225,7 @@ mode — see below.
 - Type: Boolean | Object
 - Default: undefined
 
-**Start mode** is the plugin's application layer, in place of SolidStart:
+**Start mode** is the plugin's application layer:
 the plugin owns the entries, dev serving and the build, so there are no
 entry files, no `index.html` and no dev server script. `start: true` is the
 zero-config spelling; add `ssr: true` for streaming SSR:
@@ -652,8 +651,7 @@ Streaming flushes the document shell as soon as it is ready, with every
 in later chunks; inline scripts swap that content into the page as it
 arrives. That is the best time-to-first-byte a server render can have, but a
 client that never runs JavaScript — a crawler, `curl`, a browser with
-scripts disabled — is left looking at the fallbacks forever
-([solidjs/solid#3280](https://github.com/solidjs/solid/issues/3280)).
+scripts disabled — is left looking at the fallbacks forever.
 `'async'` is the other end of that trade: the handler awaits the render until
 every boundary has settled and sends one complete document.
 
@@ -1157,7 +1155,7 @@ With the native compiler these options normally run before JSX lowering; for
 
 #### options.nova
 
-- Type: [@nova_js/compiler](https://github.com/solidjs/solid/tree/main/packages/compiler) / [@nova_js/babel-plugin](https://github.com/solidjs/solid/tree/main/packages/babel-plugin)
+- Type: [@nova_js/compiler](https://github.com/BharanitharanKR/NovaJS/tree/main/packages/compiler) / [@nova_js/babel-plugin](https://github.com/BharanitharanKR/NovaJS/tree/main/packages/babel-plugin)
 - Default: {}
 
 Pass additional Nova JSX compiler options. Both backends carry the Nova
@@ -1368,9 +1366,7 @@ plugin's errors are prefixed `[@nova_js/vite-plugin]`.
 
 HMR works out of the box under `vite dev`. The refresh transform is compiled
 natively by `@nova_js/compiler` and drives the dev-only `@nova_js/core/refresh`
-runtime entry that ships with Nova (the standalone
-[nova-refresh](https://github.com/solidjs/solid-refresh) package is no
-longer used). A few things to keep in mind:
+runtime entry that ships with Nova. A few things to keep in mind:
 
 - When you modify a file every state below this component will be reset to default state (including the current file). The state in parent component is preserved.
 
@@ -1481,26 +1477,6 @@ If a library ships only compiled code and fails during SSR, ask its author to ad
 
 - If a dependency outputs React code instead of Nova, it doesn't expose its JSX source properly. Exclude it from [dependency optimization](https://vitejs.dev/config/dep-optimization-options.html#optimizedeps-exclude) to work around it.
 
-## Migrating from `@solidjs/vite-plugin`
-
-The options are the same. Swap the packages and the import, and rename the `solid` option to `nova`:
-
-```bash
-$ npm uninstall @solidjs/vite-plugin vite-plugin-solid solid-js @solidjs/web
-$ npm install @nova_js/core @nova_js/web
-$ npm install -D @nova_js/vite-plugin
-```
-
-```ts
-// vite.config.ts
-import nova from '@nova_js/vite-plugin'; // was '@solidjs/vite-plugin'
-
-export default defineConfig({ plugins: [nova({ nova: { /* was `solid: {}` */ } })] });
-```
-
-Then replace `solid-js` with `@nova_js/core` and `@solidjs/*` with `@nova_js/*` in your imports and in
-`jsxImportSource`. The plugin requires Vite 8 or 9 and Node.js `>=22.12.0`.
-
 ## Testing
 
 If you are using [vitest](https://vitest.dev/), this plugin already injects the necessary configuration for you. It even automatically detects if you have `@testing-library/jest-dom` installed in your project and automatically adds it to the `setupFiles`. All you need to add (if you want) is `globals`, `coverage`, and other testing configuration of your choice. If you can live without those, enjoy using vitest without the need to configure it yourself.
@@ -1529,5 +1505,4 @@ The posture is chosen while each project resolves its own Vite config. Vitest 5 
 
 ## Credits
 
-- [SolidJS](https://github.com/solidjs/solid) and [solid-vite-plugin](https://github.com/solidjs/solid-vite-plugin), which this plugin is forked from
 - [vite](https://github.com/vitejs/vite)

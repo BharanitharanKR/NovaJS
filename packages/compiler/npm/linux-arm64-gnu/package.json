@@ -21,9 +21,5 @@
   ],
   "libc": [
     "glibc"
-  ],
-  "contributors": [
-    "Ryan Carniato",
-    "SolidJS contributors"
   ]
 }

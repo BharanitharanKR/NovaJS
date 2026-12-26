@@ -98,9 +98,5 @@
     "@testing-library/jest-dom": {
       "optional": true
     }
-  },
-  "contributors": [
-    "Alexandre Mouton-Brady",
-    "SolidJS contributors"
-  ]
+  }
 }

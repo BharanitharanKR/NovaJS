@@ -1,17 +1,8 @@
 blank_issues_enabled: true
 contact_links:
-  - name: 🤔 Long question or idea
-    url: https://github.com/solidjs/solid/discussions
-    about: Ask long-form questions and discuss ideas.
-  - name: 💬 Community Chat
-    url: https://discord.com/invite/solidjs
-    about: Ask quick questions or simply chat on the NovaJS Discord server.
-  - name: 💬 New Updates (Twitter)
-    url: https://twitter.com/solid_js
-    about: Link to our twitter account if you want to follow us and stay up to date with news
-  - name: 💬 New Updates (Reddit)
-    url: https://www.reddit.com/r/solidjs/
-    about: Link to our twitter account if you want to follow us and stay up to date with news
-  - name: 🍿 YouTube Channel
-    url: https://www.youtube.com/c/RyanCarniato9
-    about: Are you a techlead or wanting to learn more about NovaJS? Watch Ryan Carniato (creator of novaJS) share detailed technical deep dives into topics like how NovaJS, Server Side Rendering (SSR), ReactJS, Svelte, MarkoJS & Partial Hydration works under the hood and so much more
+  - name: Question or idea
+    url: https://github.com/BharanitharanKR/NovaJS/discussions
+    about: Ask how to do something, or talk an idea through before it becomes an issue.
+  - name: Security vulnerability
+    url: https://github.com/BharanitharanKR/NovaJS/security/advisories/new
+    about: Report it privately. Please don't open a public issue.

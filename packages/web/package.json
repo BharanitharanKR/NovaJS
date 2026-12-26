@@ -396,9 +396,5 @@
     "ssr",
     "hydration",
     "tanstack-intent"
-  ],
-  "contributors": [
-    "Ryan Carniato",
-    "SolidJS contributors"
   ]
 }

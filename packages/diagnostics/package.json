@@ -80,9 +80,5 @@
     "attribution",
     "agents",
     "tanstack-intent"
-  ],
-  "contributors": [
-    "Ryan Carniato",
-    "SolidJS contributors"
   ]
 }

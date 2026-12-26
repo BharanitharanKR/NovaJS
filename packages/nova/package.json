@@ -137,9 +137,5 @@
     "@nova_js/signals": "^2.0.7",
     "seroval": "^1.8.0",
     "seroval-plugins": "^1.8.0"
-  },
-  "contributors": [
-    "Ryan Carniato",
-    "SolidJS contributors"
-  ]
+  }
 }

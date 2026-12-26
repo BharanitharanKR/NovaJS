@@ -2,11 +2,6 @@
   "name": "@nova_js/router",
   "description": "Universal router for NovaJS",
   "author": "NovaJS contributors",
-  "contributors": [
-    "Ryan Turnquist",
-    "Ryan Carniato",
-    "SolidJS contributors"
-  ],
   "license": "MIT",
   "version": "2.0.2",
   "homepage": "https://github.com/BharanitharanKR/NovaJS/tree/main/packages/router#readme",

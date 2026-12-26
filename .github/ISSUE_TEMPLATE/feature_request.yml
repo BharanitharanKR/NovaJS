@@ -1,0 +1,52 @@
+name: Feature request
+description: Suggest a new API, option or improvement
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please wait for agreement here before writing code for a feature. Changes to the public API are discussed first.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem are you trying to solve?
+      description: Describe the situation you're in, not the solution yet.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What would you like NovaJS to do?
+      description: Show the code you'd like to be able to write.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: What do you do today instead?
+      description: Workarounds you use now, or other approaches you considered.
+  - type: dropdown
+    id: package
+    attributes:
+      label: Package
+      multiple: true
+      options:
+        - "@nova_js/core"
+        - "@nova_js/signals"
+        - "@nova_js/web"
+        - "@nova_js/router"
+        - "@nova_js/vite-plugin"
+        - "@nova_js/compiler"
+        - "@nova_js/babel-plugin"
+        - "@nova_js/universal"
+        - "@nova_js/element"
+        - "@nova_js/h"
+        - "@nova_js/html"
+        - "create-novajs"
+        - "Not sure"
+  - type: checkboxes
+    id: contribute
+    attributes:
+      label: Contributing
+      options:
+        - label: I'd like to open a pull request for this once the approach is agreed.

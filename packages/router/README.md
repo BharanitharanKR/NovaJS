@@ -2,17 +2,14 @@
 
 <div align="center">
 
-[![Version](https://img.shields.io/npm/v/@solidjs/router.svg?style=for-the-badge&color=blue&logo=npm)](https://npmjs.com/package/@solidjs/router)
-[![Downloads](https://img.shields.io/npm/dm/@solidjs/router.svg?style=for-the-badge&color=green&logo=npm)](https://npmjs.com/package/@solidjs/router)
-[![Stars](https://img.shields.io/github/stars/solidjs/solid-router?style=for-the-badge&color=yellow&logo=github)](https://github.com/solidjs/solid-router)
-[![Discord](https://img.shields.io/discord/722131463138705510?label=join&style=for-the-badge&color=5865F2&logo=discord&logoColor=white)](https://discord.com/invite/solidjs)
-[![Reddit](https://img.shields.io/reddit/subreddit-subscribers/solidjs?label=join&style=for-the-badge&color=FF4500&logo=reddit&logoColor=white)](https://reddit.com/r/solidjs)
+[![npm](https://img.shields.io/npm/v/@nova_js/router?label=%40nova_js%2Frouter)](https://www.npmjs.com/package/@nova_js/router)
+[![License](https://img.shields.io/badge/license-MIT-blue)](https://github.com/BharanitharanKR/NovaJS/blob/main/LICENSE)
 
 </div>
 
 **Nova Router** brings fine-grained reactivity to route navigation. Routes are config objects — the single source of truth for matching _and_ types — and the router upgrades HTML's own interaction verbs instead of wrapping them: `<a href={path}>` and `<form action={action}>` carry typed, URL-addressable values on real platform elements, intercepted by delegation, decorated with a shared attribute vocabulary, and fully functional without JavaScript.
 
-Explore the official [documentation](https://docs.solidjs.com/solid-router) for detailed guides and examples.
+This README is the full reference. The [router template](https://github.com/BharanitharanKR/NovaJS/tree/main/packages/create-novajs/templates/router) (`npm create novajs@latest -- --template router`) shows it in a working app.
 
 ## Core Features
 
@@ -48,7 +45,6 @@ Explore the official [documentation](https://docs.solidjs.com/solid-router) for 
 - [Router Primitives](#router-primitives)
 - [Other Environments](#other-environments)
 - [Server Integration](#server-integration)
-- [Migration from 0.x](#migration-from-0x)
 - [SPAs in Deployed Environments](#spas-in-deployed-environments)
 
 ## Getting Started
@@ -374,7 +370,7 @@ Resolution is cached per thunk and append-only: the tree never changes shape aft
 
 ### Server Component Routes (experimental)
 
-Nova's experimental [server components](https://github.com/solidjs/solid/blob/main/documentation/solid-2.0/11-server-components.md) are `"use server"` functions that return a component. `serverRouteComponent` takes a `query` over one and uses it as a route's `component` directly — the router owns the URL → call translation a client wrapper used to spell out:
+Nova's experimental [server components](https://github.com/BharanitharanKR/NovaJS/blob/main/documentation/nova-2.0/11-server-components.md) are `"use server"` functions that return a component. `serverRouteComponent` takes a `query` over one and uses it as a route's `component` directly — the router owns the URL → call translation a client wrapper used to spell out:
 
 ```tsx
 // story.tsx — the source owns its key
@@ -1073,94 +1069,9 @@ import { Router } from "./app/router";
 const collectFlightData = createFlightDataCollector(Router);
 ```
 
-`createFlightDataCollector` produces the single-flight hook: after a mutation it reruns the route data the mutation invalidated for the page the client is on (or is redirected to), folding fresh data into the same response. This policy previously lived inside SolidStart; the router now owns it, so custom server setups get single-flight mutations without a framework.
+`createFlightDataCollector` produces the single-flight hook: after a mutation it reruns the route data the mutation invalidated for the page the client is on (or is redirected to), folding fresh data into the same response. The router owns this policy, so custom server setups get single-flight mutations without a framework.
 
 The no-JS form convention needs no wiring at all: the server function runtime answers form posts made without the client runtime by redirecting back with the outcome in a one-shot flash cookie, and the router's SSR reads it into submission state. To configure it (e.g. a base path), pass `createNoJSHandler(options)` from `@nova_js/web/server-functions/server` as the handler's `handleNoJS`.
-
-## Migration from 0.x
-
-This guide maps from the stable 0.x releases (Solid 1). 1.0 removes the component-based API — the `createRouter` factory is the only way to set up the router, and plain `<a>` elements are the only link primitive. 1.0 also targets Nova 2, so the async data patterns change alongside the router API.
-
-### Router components → `createRouter`
-
-```tsx
-// 0.x
-<Router root={App}>
-  <Route path="/users" component={Users} />
-  <Route path="/users/:id" component={User} />
-</Router>;
-
-// 1.0
-const Router = createRouter({
-  routes: [
-    { path: "/users", component: Users },
-    { path: "/users/:id", component: User }
-  ]
-});
-
-<Router>{props => <App {...props} />}</Router>;
-```
-
-- `<HashRouter>` → `createRouter({ routes, history: hashHistory() })`
-- `<MemoryRouter>` / `createMemoryHistory` → `createRouter({ routes, history: memoryHistory("/initial") })`
-- `<StaticRouter url>` / `<Router url>` for SSR → automatic from the request URL; without a request event, pass `memoryHistory(url)`
-- `root` prop → the render-prop child; `rootPreload` → the factory's `preload` option
-
-### JSX `<Route>` → config objects
-
-Route props map 1:1 onto definition keys (`path`, `component`, `preload`, `matchFilters`, `info`); nesting becomes `children` arrays. Wrap extracted route trees in `defineRoutes` to get typed `paths`. File-based routing generates config.
-
-### `<A>` → plain `<a>`
-
-- `<A href replace noScroll state>` → `<a href replace noscroll state>` (attributes, all lowercase)
-- `activeClass` / `inactiveClass` → CSS attribute selectors on `[data-active]` / `[aria-current="page"]`
-- `end` → style exact matches with `[aria-current="page"]` (which also compares the query) instead of `[data-active]`; the root path already only matches exactly
-- Pending link styling → `[data-pending]`, opt-in with `createRouter({ routes, links: pendingLinks })`
-- Route-relative hrefs → typed `paths`; `useResolvedPath` / `useHref` remain for manual resolution
-- Custom link components → `useLinkState`
-- Hover/focus preloading is opt-in → `createRouter({ routes, preloadLinks: intentPreload() })`; `preload="false"` on a link skips it entirely. `<A>` preloaded on hover by default
-
-### Removed and renamed
-
-- `<Navigate>` → call `useNavigate()` during component setup, or redirect from a preload
-- `useCurrentMatches` → `useRouteMatches` (same behavior)
-- `redirect` / `reload` → import from `@nova_js/web`; they're protocol-level and work without the router
-- `json(data, init)` → `respond(data, init)` from `@nova_js/web`
-- `cache` (deprecated alias) → `query`
-- `action` → `formAction` (`Action` → `FormAction`); the old names remain as deprecated aliases with a dev warning. `action` is @nova_js/core's own primitive.
-- `useAction` → deprecated with no replacement; call the server function or a core `action` directly
-- `RouterContext`'s `isRouting` / `pendingTarget` → `useIsRouting()`; for the in-flight destination, the [`isPending`/`latest` recipe](#useisrouting)
-
-### Data APIs (Nova 2)
-
-- `createAsync` / `createAsyncStore` are gone — read `query()` results with Nova 2 primitives: `createMemo`, `createProjection`, `createOptimistic`, `createOptimisticStore`.
-
-```tsx
-// 0.x
-const user = createAsync(() => getUser(params.id));
-
-// 1.0
-const user = createMemo(() => getUser(params.id));
-```
-
-- `query()` stays the source of truth for cached reads and invalidation.
-- `useSubmission` (singular) is gone, and submissions are now settled history rather than in-flight state. Pending/optimistic UI moves to Nova's optimistic primitives fed by the action's `.onSubmit(...)` hook; read settled results with `useSubmissions()` and select the latest with `.at(-1)` (clear old records in `.onSubmit` when a form shows only its latest outcome).
-
-```tsx
-// 0.x — read in-flight state off the submission
-const submitting = useSubmission(addTodo);
-<span>{submitting.pending && "Saving..."}</span>;
-
-// 1.0 — optimistic primitives own in-flight state
-const [todos, setTodos] = createOptimisticStore(() => getTodos(), []);
-const addTodo = formAction(saveTodo).onSubmit(todo =>
-  setTodos(items => {
-    items.push({ ...todo, pending: true });
-  })
-);
-```
-
-- Action lifecycle centers on instance methods: `.onSubmit(...)` for owner-scoped optimistic work, `.onSettled(...)` for observing completions. Returned values are the expected result channel; thrown errors land on `Submission.error`.
 
 ## SPAs in Deployed Environments
 

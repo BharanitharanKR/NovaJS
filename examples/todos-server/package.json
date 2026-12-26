@@ -21,9 +21,5 @@
   "devDependencies": {
     "@nova_js/vite-plugin": "workspace:*",
     "vite": "^8.0.0"
-  },
-  "contributors": [
-    "Ryan Carniato",
-    "SolidJS contributors"
-  ]
+  }
 }

@@ -42,9 +42,5 @@
     "@tsrx/core": "0.1.63",
     "@types/babel__core": "^7.20.5",
     "@types/babel__traverse": "^7.28.0"
-  },
-  "contributors": [
-    "Ryan Carniato",
-    "SolidJS contributors"
-  ]
+  }
 }

@@ -25,9 +25,5 @@
     "@napi-rs/wasm-runtime": "^1.1.6",
     "@emnapi/core": "1.11.3",
     "@emnapi/runtime": "1.11.3"
-  },
-  "contributors": [
-    "Ryan Carniato",
-    "SolidJS contributors"
-  ]
+  }
 }

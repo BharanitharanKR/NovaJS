@@ -27,9 +27,5 @@
     "@nova_js/core": "workspace:*",
     "typescript": "^6.0.2",
     "vite": "^8.0.0"
-  },
-  "contributors": [
-    "Ryan Carniato",
-    "SolidJS contributors"
-  ]
+  }
 }

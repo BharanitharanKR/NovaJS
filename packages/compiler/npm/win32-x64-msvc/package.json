@@ -18,9 +18,5 @@
   },
   "os": [
     "win32"
-  ],
-  "contributors": [
-    "Ryan Carniato",
-    "SolidJS contributors"
   ]
 }

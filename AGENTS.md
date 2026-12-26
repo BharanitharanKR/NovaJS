@@ -2,7 +2,7 @@
 
 This file is the one agent instruction file for the repo (Codex, Cursor, Copilot, Gemini CLI and Claude Code all read a root `AGENTS.md`). Package guides with more detail are in `.cursor/rules/`: read `signals.mdc`, `nova-core.mdc`, `web.mdc` or `testing-patterns.mdc` before changing that package or its tests.
 
-`main` is Nova 2.0, forked from SolidJS 2.0.6 (see `NOTICE.md`). Docs inherited from upstream that say "on `next`" mean what is now `main`; "Solid 1.x" means the upstream 1.x line.
+`main` is Nova 2.0. Older docs that say "on `next`" mean what is now `main`; "Solid 1.x" means the 1.x API line that 2.0 replaced.
 
 ## Which docs are current
 
@@ -29,8 +29,8 @@ PNPM workspaces + Turborepo. Changesets versioning: the core runtime (`@nova_js/
 - **`@nova_js/universal`** (`packages/universal/`): Universal runtime for custom renderers.
 - **`@nova_js/babel-plugin`** (`packages/babel-plugin/`): Babel plugin for JSX compilation.
 - **`@nova_js/compiler`** (`packages/compiler/`): Native (Oxc) JSX compiler.
-- **`@nova_js/vite-plugin`** (`packages/vite-plugin/`): Vite integration — JSX compile through `@nova_js/compiler`, HMR, SSR, server functions, the `start` framework layer. Forked from solid-vite-plugin.
-- **`@nova_js/router`** (`packages/router/`): Universal router. Forked from solid-router.
+- **`@nova_js/vite-plugin`** (`packages/vite-plugin/`): Vite integration — JSX compile through `@nova_js/compiler`, HMR, SSR, server functions, the `start` framework layer.
+- **`@nova_js/router`** (`packages/router/`): Universal router.
 - **`create-novajs`** (`packages/create-novajs/`): Project generator (`npm create novajs`) and its templates.
 - **`test-integration`** (`packages/test-integration/`): Integration tests against external repos.
 

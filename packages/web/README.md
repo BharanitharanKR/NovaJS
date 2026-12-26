@@ -2,9 +2,7 @@
 
 Nova 2.0's web platform runtime — DOM rendering, hydration, server-side rendering, and the web-only control-flow components (`Portal`, `Dynamic`).
 
-> **Nova 2.0.** In 1.x this package was the `@nova_js/core/web` subpath; in 2.0 it's a separate `@nova_js/web` package.
->
-> See [`@nova_js/core`'s CHEATSHEET](https://github.com/solidjs/solid/blob/main/packages/solid/CHEATSHEET.md) and [MIGRATION guide](https://github.com/solidjs/solid/blob/main/documentation/solid-2.0/MIGRATION.md) for the 2.0 surface.
+> See the [`@nova_js/core` cheatsheet](https://github.com/BharanitharanKR/NovaJS/blob/main/packages/nova/CHEATSHEET.md) for the whole 2.0 API.
 
 ## Entry points
 
@@ -20,6 +18,6 @@ The control-flow components from `@nova_js/core` (`For`, `Show`, `Switch`/`Match
 
 ## More
 
-- [Documentation](https://docs.solidjs.com)
-- [Cheatsheet (2.0 public API)](https://github.com/solidjs/solid/blob/main/packages/solid/CHEATSHEET.md)
-- [Migration guide (1.x → 2.0)](https://github.com/solidjs/solid/blob/main/documentation/solid-2.0/MIGRATION.md)
+- [NovaJS on GitHub](https://github.com/BharanitharanKR/NovaJS)
+- [Cheatsheet (2.0 public API)](https://github.com/BharanitharanKR/NovaJS/blob/main/packages/nova/CHEATSHEET.md)
+- [Design notes](https://github.com/BharanitharanKR/NovaJS/tree/main/documentation/nova-2.0)

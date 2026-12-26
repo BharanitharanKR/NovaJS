@@ -18,9 +18,5 @@
   },
   "os": [
     "darwin"
-  ],
-  "contributors": [
-    "Ryan Carniato",
-    "SolidJS contributors"
   ]
 }
