@@ -522,6 +522,10 @@ pub(crate) fn has_jsx_import_source(program: &Program<'_>, source: &str, require
 }
 
 fn source_type_for_filename(filename: Option<&str>) -> Result<SourceType, CompileError> {
+    // Oxc does not know the extension; `syntax: "jsx"` sends such files here.
+    if filename.is_some_and(|filename| filename.ends_with(".tsrx")) {
+        return Ok(SourceType::tsx());
+    }
     filename
         .map(SourceType::from_path)
         .transpose()

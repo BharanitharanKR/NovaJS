@@ -379,6 +379,13 @@ function validateOptions(code, options) {
     // Removed with binding slots (2026-10-16). Still accepted, and ignored,
     // because @nova_js/vite-plugin passes it for server-component builds.
     if (key === "serverComponents") continue;
+    if (key === "syntax") {
+      if (value !== undefined && value !== "auto" && value !== "jsx" && value !== "tsrx") {
+        throw new TypeError('@nova_js/compiler `syntax` option must be "auto", "jsx" or "tsrx"');
+      }
+      nativeOptions.syntax = value;
+      continue;
+    }
     if (key === "root") {
       if (typeof value !== "string") {
         throw new TypeError("@nova_js/compiler `root` option must be a string");

@@ -411,6 +411,18 @@ fn explicit_syntax_overrides_the_filename() {
         },
     );
     assert!(refused.is_err(), "syntax: jsx must not parse TSRX");
+
+    let forced_jsx = compile(
+        "export const V = (p: { n: number }) => <div>{p.n}</div>;",
+        &CompileOptions {
+            filename: Some("component.tsrx".into()),
+            syntax: Syntax::Jsx,
+            ..fixture_options(Generate::Dom)
+        },
+    )
+    .expect("syntax: jsx compiles TSX in a .tsrx file");
+    assert!(forced_jsx.code.contains("_$template"));
+    assert!(forced_jsx.css.is_none());
 }
 
 // -- diagnostics -------------------------------------------------------------
