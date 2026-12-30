@@ -1,5 +1,17 @@
 # @nova_js/vite-plugin
 
+## 3.0.3
+
+### Patch Changes
+
+- a7a2428: Refresh the npm package pages: READMEs, badges and links now point at NovaJS, and the package metadata lists NovaJS only. `@nova_js/babel-plugin` no longer ships its build logs or its tsconfig and Vite config.
+- Updated dependencies [7aee69a]
+- Updated dependencies [a7a2428]
+  - @nova_js/compiler@2.0.7
+  - @nova_js/core@2.0.8
+  - @nova_js/web@2.0.8
+  - @nova_js/babel-plugin@2.0.7
+
 ## 3.0.2
 
 ### Patch Changes

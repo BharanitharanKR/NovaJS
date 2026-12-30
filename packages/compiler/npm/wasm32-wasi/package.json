@@ -1,6 +1,6 @@
 {
   "name": "@nova_js/compiler-wasm32-wasi",
-  "version": "2.0.6",
+  "version": "2.0.7",
   "main": "compiler.wasi.cjs",
   "files": [
     "compiler.wasm32-wasi.wasm",

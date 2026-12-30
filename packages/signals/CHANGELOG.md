@@ -1,5 +1,11 @@
 # @nova_js/signals
 
+## 2.0.8
+
+### Patch Changes
+
+- a7a2428: Refresh the npm package pages: READMEs, badges and links now point at NovaJS, and the package metadata lists NovaJS only. `@nova_js/babel-plugin` no longer ships its build logs or its tsconfig and Vite config.
+
 ## 2.0.7
 
 ### Patch Changes
