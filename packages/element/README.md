@@ -1,7 +1,7 @@
 # @nova_js/element
 
 [![npm](https://img.shields.io/npm/v/@nova_js/element?label=%40nova_js%2Felement)](https://www.npmjs.com/package/@nova_js/element)
-[![CI](https://github.com/BharanitharanKR/NovaJS/actions/workflows/main-ci.yml/badge.svg?branch=main)](https://github.com/BharanitharanKR/NovaJS/actions/workflows/main-ci.yml)
+[![CI](https://github.com/novajs-org/NovaJS/actions/workflows/main-ci.yml/badge.svg?branch=main)](https://github.com/novajs-org/NovaJS/actions/workflows/main-ci.yml)
 
 Write a Web Component as a NovaJS component. `@nova_js/element` registers a custom element whose props are reactive and whose content NovaJS renders, inside a shadow root by default.
 
@@ -14,7 +14,7 @@ npm i @nova_js/element @nova_js/core @nova_js/web
 npm i -D vite @nova_js/vite-plugin
 ```
 
-Or start from `npm create novajs@latest` and add `@nova_js/element`. The [NovaJS README](https://github.com/BharanitharanKR/NovaJS#add-novajs-to-an-existing-vite-project) has the Vite and TypeScript setup.
+Or start from `npm create novajs@latest` and add `@nova_js/element`. The [NovaJS README](https://github.com/novajs-org/NovaJS#add-novajs-to-an-existing-vite-project) has the Vite and TypeScript setup.
 
 ## Define an element
 

@@ -1,15 +1,15 @@
-<p align="center"><img src="https://raw.githubusercontent.com/BharanitharanKR/NovaJS/main/assets/logo.svg" alt="NovaJS" width="96" height="96" /></p>
+<p align="center"><img src="https://raw.githubusercontent.com/novajs-org/NovaJS/main/assets/logo.svg" alt="NovaJS" width="96" height="96" /></p>
 
 <div align="center">
 
 [![npm](https://img.shields.io/npm/v/@nova_js/router?label=%40nova_js%2Frouter)](https://www.npmjs.com/package/@nova_js/router)
-[![License](https://img.shields.io/badge/license-MIT-blue)](https://github.com/BharanitharanKR/NovaJS/blob/main/LICENSE)
+[![License](https://img.shields.io/badge/license-MIT-blue)](https://github.com/novajs-org/NovaJS/blob/main/LICENSE)
 
 </div>
 
 **Nova Router** brings fine-grained reactivity to route navigation. Routes are config objects — the single source of truth for matching _and_ types — and the router upgrades HTML's own interaction verbs instead of wrapping them: `<a href={path}>` and `<form action={action}>` carry typed, URL-addressable values on real platform elements, intercepted by delegation, decorated with a shared attribute vocabulary, and fully functional without JavaScript.
 
-This README is the full reference. The [router template](https://github.com/BharanitharanKR/NovaJS/tree/main/packages/create-novajs/templates/router) (`npm create novajs@latest -- --template router`) shows it in a working app.
+This README is the full reference. The [router template](https://github.com/novajs-org/NovaJS/tree/main/packages/create-novajs/templates/router) (`npm create novajs@latest -- --template router`) shows it in a working app.
 
 ## Core Features
 
@@ -370,7 +370,7 @@ Resolution is cached per thunk and append-only: the tree never changes shape aft
 
 ### Server Component Routes (experimental)
 
-Nova's experimental [server components](https://github.com/BharanitharanKR/NovaJS/blob/main/documentation/nova-2.0/11-server-components.md) are `"use server"` functions that return a component. `serverRouteComponent` takes a `query` over one and uses it as a route's `component` directly — the router owns the URL → call translation a client wrapper used to spell out:
+Nova's experimental [server components](https://github.com/novajs-org/NovaJS/blob/main/documentation/nova-2.0/11-server-components.md) are `"use server"` functions that return a component. `serverRouteComponent` takes a `query` over one and uses it as a route's `component` directly — the router owns the URL → call translation a client wrapper used to spell out:
 
 ```tsx
 // story.tsx — the source owns its key

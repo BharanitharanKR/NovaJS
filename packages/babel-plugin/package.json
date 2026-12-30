@@ -6,7 +6,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/BharanitharanKR/NovaJS.git",
+    "url": "git+https://github.com/novajs-org/NovaJS.git",
     "directory": "packages/babel-plugin"
   },
   "main": "index.js",

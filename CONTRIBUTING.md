@@ -6,10 +6,10 @@ By taking part you agree to follow the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## Ways to help
 
-- **Report a bug.** Open a [bug report](https://github.com/BharanitharanKR/NovaJS/issues/new?template=bug_report.yml) with a small reproduction. A StackBlitz or repo made with `npm create novajs@latest` that shows only the problem is the fastest way to a fix.
+- **Report a bug.** Open a [bug report](https://github.com/novajs-org/NovaJS/issues/new?template=bug_report.yml) with a small reproduction. A StackBlitz or repo made with `npm create novajs@latest` that shows only the problem is the fastest way to a fix.
 - **Confirm someone else's bug.** Reproducing a report on another OS or browser, or cutting it down to fewer lines, is real help.
 - **Improve the docs.** Typos, unclear explanations, missing examples: send a pull request directly.
-- **Fix a bug or build a feature.** Issues labelled [`good first issue`](https://github.com/BharanitharanKR/NovaJS/labels/good%20first%20issue) and [`help wanted`](https://github.com/BharanitharanKR/NovaJS/labels/help%20wanted) are ready to pick up. For anything bigger than a bug fix, open an issue first so the approach is agreed before you write code.
+- **Fix a bug or build a feature.** Issues labelled [`good first issue`](https://github.com/novajs-org/NovaJS/labels/good%20first%20issue) and [`help wanted`](https://github.com/novajs-org/NovaJS/labels/help%20wanted) are ready to pick up. For anything bigger than a bug fix, open an issue first so the approach is agreed before you write code.
 
 Security problems go through [SECURITY.md](SECURITY.md), not public issues.
 

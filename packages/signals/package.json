@@ -4,10 +4,10 @@
   "description": "Nova's reactive primitives: signals, memos, effects, stores, and async-aware computations.",
   "author": "NovaJS contributors",
   "license": "MIT",
-  "homepage": "https://github.com/BharanitharanKR/NovaJS/tree/main/packages/signals#readme",
+  "homepage": "https://github.com/novajs-org/NovaJS/tree/main/packages/signals#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/BharanitharanKR/NovaJS.git",
+    "url": "git+https://github.com/novajs-org/NovaJS.git",
     "directory": "packages/signals"
   },
   "publishConfig": {

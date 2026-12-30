@@ -13,7 +13,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/BharanitharanKR/NovaJS.git",
+    "url": "git+https://github.com/novajs-org/NovaJS.git",
     "directory": "packages/compiler/npm/win32-x64-msvc"
   },
   "os": [

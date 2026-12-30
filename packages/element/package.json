@@ -4,10 +4,10 @@
   "author": "NovaJS contributors",
   "license": "MIT",
   "version": "2.0.4",
-  "homepage": "https://github.com/BharanitharanKR/NovaJS/tree/main/packages/element#readme",
+  "homepage": "https://github.com/novajs-org/NovaJS/tree/main/packages/element#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/BharanitharanKR/NovaJS.git",
+    "url": "git+https://github.com/novajs-org/NovaJS.git",
     "directory": "packages/element"
   },
   "type": "module",

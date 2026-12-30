@@ -1,6 +1,6 @@
 # NovaJS app
 
-Created with [`create-novajs`](https://github.com/BharanitharanKR/NovaJS/tree/main/packages/create-novajs).
+Created with [`create-novajs`](https://github.com/novajs-org/NovaJS/tree/main/packages/create-novajs).
 
 ```sh
 npm install

@@ -5,9 +5,9 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thanks for taking the time to report this. Please search [open and closed issues](https://github.com/BharanitharanKR/NovaJS/issues?q=is%3Aissue) first, in case someone has reported it already.
+        Thanks for taking the time to report this. Please search [open and closed issues](https://github.com/novajs-org/NovaJS/issues?q=is%3Aissue) first, in case someone has reported it already.
 
-        Security problems don't go here. See [SECURITY.md](https://github.com/BharanitharanKR/NovaJS/blob/main/SECURITY.md).
+        Security problems don't go here. See [SECURITY.md](https://github.com/novajs-org/NovaJS/blob/main/SECURITY.md).
   - type: dropdown
     id: package
     attributes:
@@ -50,7 +50,7 @@ body:
     attributes:
       label: Reproduction
       description: |
-        A link to a StackBlitz or a GitHub repo that shows the bug. Start from [the starter app in StackBlitz](https://stackblitz.com/github/BharanitharanKR/NovaJS/tree/main/packages/create-novajs/templates/basic) or `npm create novajs@latest`, and remove everything the bug doesn't need. Please don't use localhost URLs.
+        A link to a StackBlitz or a GitHub repo that shows the bug. Start from [the starter app in StackBlitz](https://stackblitz.com/github/novajs-org/NovaJS/tree/main/packages/create-novajs/templates/basic) or `npm create novajs@latest`, and remove everything the bug doesn't need. Please don't use localhost URLs.
       placeholder: https://stackblitz.com/edit/...
     validations:
       required: true

@@ -1,8 +1,8 @@
 blank_issues_enabled: true
 contact_links:
   - name: Question or idea
-    url: https://github.com/BharanitharanKR/NovaJS/discussions
+    url: https://github.com/novajs-org/NovaJS/discussions
     about: Ask how to do something, or talk an idea through before it becomes an issue.
   - name: Security vulnerability
-    url: https://github.com/BharanitharanKR/NovaJS/security/advisories/new
+    url: https://github.com/novajs-org/NovaJS/security/advisories/new
     about: Report it privately. Please don't open a public issue.

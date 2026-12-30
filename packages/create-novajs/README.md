@@ -1,6 +1,6 @@
 # create-novajs
 
-Scaffold a [NovaJS](https://github.com/BharanitharanKR/NovaJS) app.
+Scaffold a [NovaJS](https://github.com/novajs-org/NovaJS) app.
 
 ```sh
 npm create novajs@latest my-app

@@ -1,10 +1,10 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/BharanitharanKR/NovaJS/main/assets/logo.svg" alt="NovaJS" width="96" height="96" />
+  <img src="https://raw.githubusercontent.com/novajs-org/NovaJS/main/assets/logo.svg" alt="NovaJS" width="96" height="96" />
 </p>
 
 # @nova_js/core
 
-**[GitHub](https://github.com/BharanitharanKR/NovaJS) • [Cheatsheet](./CHEATSHEET.md) • [Primer](./skills/nova-2.0/SKILL.md) • [Create an app](https://github.com/BharanitharanKR/NovaJS/tree/main/packages/create-novajs)**
+**[GitHub](https://github.com/novajs-org/NovaJS) • [Cheatsheet](./CHEATSHEET.md) • [Primer](./skills/nova-2.0/SKILL.md) • [Create an app](https://github.com/novajs-org/NovaJS/tree/main/packages/create-novajs)**
 
 Nova is a declarative JavaScript library for building user interfaces. Instead of a Virtual DOM, it compiles templates to real DOM nodes and updates them with fine-grained reactivity. Declare your state and use it throughout your app — when a piece of state changes, only the code that depends on it re-runs.
 
@@ -64,7 +64,7 @@ If you're an AI tool or model generating Nova 2.0 code: the API is not React's. 
 
 ## Learn more
 
-- **Repository, packages and contributing** — the [NovaJS README](https://github.com/BharanitharanKR/NovaJS#readme).
-- **Design notes** — [`documentation/nova-2.0/`](https://github.com/BharanitharanKR/NovaJS/tree/main/documentation/nova-2.0).
-- **Examples** — the [`examples/`](https://github.com/BharanitharanKR/NovaJS/tree/main/examples) folder.
+- **Repository, packages and contributing** — the [NovaJS README](https://github.com/novajs-org/NovaJS#readme).
+- **Design notes** — [`documentation/nova-2.0/`](https://github.com/novajs-org/NovaJS/tree/main/documentation/nova-2.0).
+- **Examples** — the [`examples/`](https://github.com/novajs-org/NovaJS/tree/main/examples) folder.
 - **Start a project** — `npm create novajs@latest`.

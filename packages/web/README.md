@@ -2,7 +2,7 @@
 
 Nova 2.0's web platform runtime — DOM rendering, hydration, server-side rendering, and the web-only control-flow components (`Portal`, `Dynamic`).
 
-> See the [`@nova_js/core` cheatsheet](https://github.com/BharanitharanKR/NovaJS/blob/main/packages/nova/CHEATSHEET.md) for the whole 2.0 API.
+> See the [`@nova_js/core` cheatsheet](https://github.com/novajs-org/NovaJS/blob/main/packages/nova/CHEATSHEET.md) for the whole 2.0 API.
 
 ## Entry points
 
@@ -18,6 +18,6 @@ The control-flow components from `@nova_js/core` (`For`, `Show`, `Switch`/`Match
 
 ## More
 
-- [NovaJS on GitHub](https://github.com/BharanitharanKR/NovaJS)
-- [Cheatsheet (2.0 public API)](https://github.com/BharanitharanKR/NovaJS/blob/main/packages/nova/CHEATSHEET.md)
-- [Design notes](https://github.com/BharanitharanKR/NovaJS/tree/main/documentation/nova-2.0)
+- [NovaJS on GitHub](https://github.com/novajs-org/NovaJS)
+- [Cheatsheet (2.0 public API)](https://github.com/novajs-org/NovaJS/blob/main/packages/nova/CHEATSHEET.md)
+- [Design notes](https://github.com/novajs-org/NovaJS/tree/main/documentation/nova-2.0)

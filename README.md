@@ -8,7 +8,7 @@
 
 <p align="center">
   <a href="https://www.npmjs.com/package/@nova_js/core"><img src="https://img.shields.io/npm/v/@nova_js/core?label=%40nova_js%2Fcore" alt="npm version" /></a>
-  <a href="https://github.com/BharanitharanKR/NovaJS/actions/workflows/main-ci.yml"><img src="https://github.com/BharanitharanKR/NovaJS/actions/workflows/main-ci.yml/badge.svg?branch=main" alt="CI status" /></a>
+  <a href="https://github.com/novajs-org/NovaJS/actions/workflows/main-ci.yml"><img src="https://github.com/novajs-org/NovaJS/actions/workflows/main-ci.yml/badge.svg?branch=main" alt="CI status" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license" /></a>
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-brightgreen" alt="Pull requests welcome" /></a>
 </p>
@@ -31,7 +31,7 @@
 
 ## Quick start
 
-Try it in the browser, with nothing to install: [open the starter app in StackBlitz](https://stackblitz.com/github/BharanitharanKR/NovaJS/tree/main/packages/create-novajs/templates/basic).
+Try it in the browser, with nothing to install: [open the starter app in StackBlitz](https://stackblitz.com/github/novajs-org/NovaJS/tree/main/packages/create-novajs/templates/basic).
 
 Or create a project on your machine:
 
@@ -195,7 +195,7 @@ The last two years of Chrome, Edge, Firefox and Safari, on desktop and mobile. O
 Bug reports, reproductions, docs fixes and pull requests are all welcome.
 
 - [CONTRIBUTING.md](CONTRIBUTING.md) covers setup, tests and the pull request checklist.
-- Issues labelled [`good first issue`](https://github.com/BharanitharanKR/NovaJS/labels/good%20first%20issue) and [`help wanted`](https://github.com/BharanitharanKR/NovaJS/labels/help%20wanted) are a good place to start.
+- Issues labelled [`good first issue`](https://github.com/novajs-org/NovaJS/labels/good%20first%20issue) and [`help wanted`](https://github.com/novajs-org/NovaJS/labels/help%20wanted) are a good place to start.
 - Report security problems privately, as described in [SECURITY.md](SECURITY.md).
 
 To build and test locally you need Node.js 22.12+, pnpm 11 and a Rust toolchain:

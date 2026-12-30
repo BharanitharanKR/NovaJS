@@ -8,7 +8,7 @@ Security fixes go into the latest published version of each `@nova_js/*` package
 
 Please don't open a public issue for a security problem.
 
-Report it privately through GitHub instead: open the **Security** tab of this repository and choose **Report a vulnerability**, or use [this link](https://github.com/BharanitharanKR/NovaJS/security/advisories/new).
+Report it privately through GitHub instead: open the **Security** tab of this repository and choose **Report a vulnerability**, or use [this link](https://github.com/novajs-org/NovaJS/security/advisories/new).
 
 Please include:
 

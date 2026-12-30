@@ -6,10 +6,10 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/BharanitharanKR/NovaJS.git",
+    "url": "git+https://github.com/novajs-org/NovaJS.git",
     "directory": "packages/create-novajs"
   },
-  "homepage": "https://github.com/BharanitharanKR/NovaJS/tree/main/packages/create-novajs#readme",
+  "homepage": "https://github.com/novajs-org/NovaJS/tree/main/packages/create-novajs#readme",
   "type": "module",
   "bin": {
     "create-novajs": "index.js"

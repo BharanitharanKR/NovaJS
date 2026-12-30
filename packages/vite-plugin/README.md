@@ -1,15 +1,15 @@
 <p>
-  <img src="https://raw.githubusercontent.com/BharanitharanKR/NovaJS/main/assets/logo.svg" alt="NovaJS" width="96" height="96" />
+  <img src="https://raw.githubusercontent.com/novajs-org/NovaJS/main/assets/logo.svg" alt="NovaJS" width="96" height="96" />
 </p>
 
 # ⚡ @nova_js/vite-plugin
 
-The [Vite](https://github.com/vitejs/vite) integration for [NovaJS](https://github.com/BharanitharanKR/NovaJS):
+The [Vite](https://github.com/vitejs/vite) integration for [NovaJS](https://github.com/novajs-org/NovaJS):
 JSX compilation (native Rust compiler by default), HMR, SSR, server functions and a production server.
 
 ## Got a question? / Need help?
 
-Open an issue on [GitHub](https://github.com/BharanitharanKR/NovaJS/issues), and check the [troubleshooting section](#troubleshooting) to see if your question hasn't been already answered.
+Open an issue on [GitHub](https://github.com/novajs-org/NovaJS/issues), and check the [troubleshooting section](#troubleshooting) to see if your question hasn't been already answered.
 
 ## Features
 
@@ -164,7 +164,7 @@ panel, without the app calling `enablePerformanceTracks()` itself. Record a trac
 Performance panel while the dev server serves the page; the `Nova` group appears beside
 Chrome's main-thread and network tracks (`Interactions`, `Propagation`, `Effects`, `Memos`,
 `Async`, `Holds`, `Navigations`, `Server`), every span labelled by *why* it ran, findings as
-markers on the Timings track. See [Chrome Performance panel](https://github.com/BharanitharanKR/NovaJS/blob/main/documentation/nova-2.0/08-dev-diagnostics.md#chrome-performance-panel-nova_jswebperformance-tracks)
+markers on the Timings track. See [Chrome Performance panel](https://github.com/novajs-org/NovaJS/blob/main/documentation/nova-2.0/08-dev-diagnostics.md#chrome-performance-panel-nova_jswebperformance-tracks)
 in the Nova 2.0 diagnostics guide for how to read them.
 
 The plugin injects a small client module that enables the tracks *ahead of the app's entry*
@@ -1155,7 +1155,7 @@ With the native compiler these options normally run before JSX lowering; for
 
 #### options.nova
 
-- Type: [@nova_js/compiler](https://github.com/BharanitharanKR/NovaJS/tree/main/packages/compiler) / [@nova_js/babel-plugin](https://github.com/BharanitharanKR/NovaJS/tree/main/packages/babel-plugin)
+- Type: [@nova_js/compiler](https://github.com/novajs-org/NovaJS/tree/main/packages/compiler) / [@nova_js/babel-plugin](https://github.com/novajs-org/NovaJS/tree/main/packages/babel-plugin)
 - Default: {}
 
 Pass additional Nova JSX compiler options. Both backends carry the Nova

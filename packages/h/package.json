@@ -4,10 +4,10 @@
   "version": "2.0.5",
   "author": "NovaJS contributors",
   "license": "MIT",
-  "homepage": "https://github.com/BharanitharanKR/NovaJS/tree/main/packages/h#readme",
+  "homepage": "https://github.com/novajs-org/NovaJS/tree/main/packages/h#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/BharanitharanKR/NovaJS.git",
+    "url": "git+https://github.com/novajs-org/NovaJS.git",
     "directory": "packages/h"
   },
   "publishConfig": {
