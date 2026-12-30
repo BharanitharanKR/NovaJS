@@ -1,7 +1,7 @@
 {
   "name": "@nova_js/web",
   "description": "Nova's web runtime: client rendering, hydration, SSR, and DOM-specific control flow (Portal, Dynamic).",
-  "version": "2.0.7",
+  "version": "2.0.8",
   "author": "NovaJS contributors",
   "license": "MIT",
   "homepage": "https://github.com/BharanitharanKR/NovaJS/tree/main/packages/web#readme",
@@ -380,7 +380,7 @@
     "seroval-plugins": "^1.8.0"
   },
   "peerDependencies": {
-    "@nova_js/core": "^2.0.7"
+    "@nova_js/core": "^2.0.8"
   },
   "devDependencies": {
     "@codspeed/vitest-plugin": "^5.4.0",

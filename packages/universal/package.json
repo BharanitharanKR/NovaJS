@@ -1,7 +1,7 @@
 {
   "name": "@nova_js/universal",
   "description": "Nova's universal runtime for creating custom renderers",
-  "version": "2.0.7",
+  "version": "2.0.8",
   "author": "NovaJS contributors",
   "license": "MIT",
   "homepage": "https://github.com/BharanitharanKR/NovaJS/tree/main/packages/universal#readme",
@@ -51,7 +51,7 @@
     "test": "vitest run"
   },
   "peerDependencies": {
-    "@nova_js/core": "^2.0.7"
+    "@nova_js/core": "^2.0.8"
   },
   "devDependencies": {
     "@nova_js/core": "workspace:*"

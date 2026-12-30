@@ -1,5 +1,13 @@
 # @nova_js/html
 
+## 2.0.6
+
+### Patch Changes
+
+- a7a2428: Refresh the npm package pages: READMEs, badges and links now point at NovaJS, and the package metadata lists NovaJS only. `@nova_js/babel-plugin` no longer ships its build logs or its tsconfig and Vite config.
+- Updated dependencies [a7a2428]
+  - @nova_js/web@2.0.8
+
 ## 2.0.5
 
 ### Patch Changes
