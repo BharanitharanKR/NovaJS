@@ -383,7 +383,3 @@ const MyComp = props => {
 ## Fragments
 
 `<></>` compiles to arrays.
-
-## Acknowledgements
-
-The concept of compiling JSX to DOM operations (rather than HTML strings) was inspired by [Surplus](https://github.com/adamhaile/surplus).
