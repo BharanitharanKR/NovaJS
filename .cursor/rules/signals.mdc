@@ -8,7 +8,7 @@ alwaysApply: false
 
 ## Source Map
 
-- **`src/core/`** — the engine: `core.ts` (nodes, read/write, recompute), `scheduler.ts` + `heap.ts` (height-ordered flush), `effect.ts`, `async.ts` (promise/iterable protocols, `handleAsync`), `verdict.ts` (`isPending`/`latest`, pending-signal companions, latest shadows), `optimistic.ts` + `lanes.ts` (optimistic lane engine — pay-for-use, installed on first use), `owner.ts`/`context.ts`, `error.ts` (`NotReadyError`), `constants.ts` (STATUS_* flags), `invariants.ts` (dev checks).
+- **`src/core/`** — the engine: `core.ts` (nodes, read/write, recompute), `scheduler.ts` + `heap.ts` (height-ordered flush), `effect.ts`, `async.ts` (promise/iterable protocols, `handleAsync`), `verdict.ts` (`isPending`/`latest`, pending-signal companions, latest shadows), `guesses.ts` + `lanes.ts` (optimistic lane engine — pay-for-use, installed on first use), `owner.ts`/`context.ts`, `error.ts` (`NotReadyError`), `constants.ts` (STATUS_* flags), `invariants.ts` (dev checks).
 - **`src/store/next/`** — the store: `store.ts` (proxy traps, targets, folds), `projection.ts`, `optimistic.ts`, `reconcile.ts`, `target.ts`.
 - **`src/signals.ts`**, `boundaries.ts`, `affects.ts`, `map.ts` — public primitives layered on core.
 
