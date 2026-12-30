@@ -3,7 +3,7 @@
 </h1>
 
 <p align="center">
-  A fine-grained reactive UI framework. JSX compiles to real DOM, components run once, and when state changes only the code that reads it runs again.
+  A fine-grained reactive UI framework. JSX compiles to real DOM, components run once, and when state changes, only the code that reads it runs again.
 </p>
 
 <p align="center">
