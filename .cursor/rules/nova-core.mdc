@@ -19,7 +19,7 @@ Two parallel runtimes selected by conditional exports — keep them in sync when
 
 ## Component Creation
 
-`createComponent(Comp, props)` wraps execution in `untrack()` — components never track during creation. Dev mode wraps with `devComponent()` attaching `_props`, `_name`, `_component` to the owner.
+`createComponent(Comp, props)` wraps execution in `untrack()` — components never track during creation. Dev mode wraps with `observedComponent()` attaching `_props`, `_name`, `_component` to the owner.
 
 `lazy(fn, options?, moduleUrl?)` — supports `{ export }` for named exports; returns the component augmented with `.preload()` and `moduleUrl`. Loading rides async-memo semantics (NotReady suspension), not a sentinel return.
 
