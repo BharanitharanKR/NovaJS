@@ -31,6 +31,10 @@
 
 ## Quick start
 
+Try it in the browser, with nothing to install: [open the starter app in StackBlitz](https://stackblitz.com/github/BharanitharanKR/NovaJS/tree/main/packages/create-novajs/templates/basic).
+
+Or create a project on your machine:
+
 ```sh
 npm create novajs@latest my-app
 cd my-app

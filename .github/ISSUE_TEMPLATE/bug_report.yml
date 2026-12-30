@@ -50,7 +50,7 @@ body:
     attributes:
       label: Reproduction
       description: |
-        A link to a StackBlitz or a GitHub repo that shows the bug. Start from `npm create novajs@latest` and remove everything the bug doesn't need. Please don't use localhost URLs.
+        A link to a StackBlitz or a GitHub repo that shows the bug. Start from [the starter app in StackBlitz](https://stackblitz.com/github/BharanitharanKR/NovaJS/tree/main/packages/create-novajs/templates/basic) or `npm create novajs@latest`, and remove everything the bug doesn't need. Please don't use localhost URLs.
       placeholder: https://stackblitz.com/edit/...
     validations:
       required: true
