@@ -17,7 +17,8 @@ const templatesDir = join(here, "templates");
 
 const TEMPLATES = {
   basic: "Counter, store-backed todo list and async data — the essentials",
-  router: "Multi-page SPA with @nova_js/router, typed params and async routes"
+  router: "Multi-page SPA with @nova_js/router, typed params and async routes",
+  three: "Three.js scene with a NovaJS HUD on top"
 };
 
 const color = code => s =>

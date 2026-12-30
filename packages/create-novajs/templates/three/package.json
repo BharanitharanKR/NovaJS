@@ -1,0 +1,23 @@
+{
+  "name": "nova-app",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@nova_js/web": "*",
+    "@nova_js/core": "*",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@nova_js/vite-plugin": "*",
+    "@types/three": "^0.188.0",
+    "typescript": "^6.0.3",
+    "vite": "^8.0.0"
+  }
+}

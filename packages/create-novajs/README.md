@@ -14,7 +14,7 @@ bun create novajs my-app
 
 | Option                  | Description                                                                 |
 | ----------------------- | --------------------------------------------------------------------------- |
-| `-t, --template <name>` | `basic` (default) or `router`                                                |
+| `-t, --template <name>` | `basic` (default), `router` or `three`                                      |
 | `-f, --force`           | Write into a directory that is not empty                                     |
 | `--local <path>`        | Link the NovaJS packages from a local checkout instead of the npm registry  |
 | `-h, --help`            | Show help                                                                    |
@@ -25,8 +25,9 @@ Without a directory or template, the CLI asks for them in an interactive termina
 
 - **basic** — signals and memos, a store-backed todo list with `<For>`, and async data with `<Loading>` and `isPending`.
 - **router** — a multi-page SPA with `@nova_js/router`: lazy pages, typed params, plain `<a>` links and per-route async data.
+- **three** — a full-window Three.js scene with a NovaJS HUD on top. The render loop reports to a signal, and the HUD controls the scene.
 
-Both use Vite, TypeScript and `@nova_js/vite-plugin`.
+All use Vite, TypeScript and `@nova_js/vite-plugin`.
 
 ## Trying unreleased NovaJS
 

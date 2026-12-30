@@ -14,7 +14,7 @@ const run = (args, cwd) =>
     env: { ...process.env, NO_COLOR: "1" }
   });
 
-for (const template of ["basic", "router"]) {
+for (const template of ["basic", "router", "three"]) {
   test(`scaffolds the ${template} template`, () => {
     const cwd = mkdtempSync(join(tmpdir(), "create-novajs-"));
     const out = run(["My App", "--template", template], cwd);
@@ -28,6 +28,7 @@ for (const template of ["basic", "router"]) {
     assert.match(pkg.dependencies["@nova_js/core"], /^\^\d+\.\d+\.\d+/);
     assert.match(pkg.devDependencies["@nova_js/vite-plugin"], /^\^\d+\.\d+\.\d+/);
     if (template === "router") assert.match(pkg.dependencies["@nova_js/router"], /^\^\d/);
+    if (template === "three") assert.match(pkg.dependencies.three, /^\^\d/);
   });
 }
 
